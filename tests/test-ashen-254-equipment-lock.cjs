@@ -9,5 +9,5 @@ const first=z.initial({story:'ostatni-sygnal'});assert.equal(first.status,'playi
 for(let i=0;i<4;i++)z.pick(first,i%3,{},()=>0);assert.equal(first.status,'combat_pending');
 z.setCombat(first,{won:true});z.pick(first,1,{},()=>0);assert.equal(first.status,'finished');
 const test=z.initial({testMode:true,cooldownUntil:Date.now()+1000,story:'dom-pod-korzeniami'});assert.equal(test.testMode,true);
-assert(fs.readFileSync(base+'/index.html','utf8').includes('Build 256'));
+assert(fs.readFileSync(base+'/index.html','utf8').includes('Build 257'));
 console.log('PASS 254: equipment+socket+workshop guards, snapshot persisted, 36 stories, test sessions, build');

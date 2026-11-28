@@ -1519,3 +1519,24 @@ body.arena-report-modal-open{overflow:hidden}
 .ashen-zone-resonator{border:1px solid rgba(201,150,65,.4)}
 .ashen-zone-recharge{height:11px;overflow:hidden;border-radius:20px;background:rgba(128,128,128,.25);margin:13px 0}
 .ashen-zone-recharge>span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#806343,#d1a353)}
+
+/* ASHEN 257 — czytelna karta postaci, bez zmian mechaniki */
+.ashen-character-shell .ashen-257-attributes{display:grid;gap:12px;padding:14px 0 16px;border-top:1px solid rgba(194,157,94,.25);border-bottom:1px solid rgba(194,157,94,.25)}
+.ashen-257-attributes-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ashen-257-attributes-heading h3{margin:0;color:#e8c995;font-size:1.13rem}
+.ashen-257-points{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;border:1px solid #bc9155;background:rgba(160,118,60,.13);padding:8px 11px;border-radius:8px;color:#edcf98;font-size:.95rem}
+.ashen-257-points strong{font-size:1.18rem;color:#ffe0a6}
+.ashen-character-shell .ashen-257-attributes .character-attr-grid{grid-template-columns:1fr;gap:8px}
+.ashen-257-attributes .character-attr-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 12px;align-items:center;padding:11px 14px;border-radius:9px}
+.ashen-257-attributes .character-attr-head{grid-column:1;grid-row:1}
+.ashen-257-attributes .character-attr-card>.small{grid-column:1;grid-row:2}
+.ashen-257-attributes .character-attr-card>button{grid-column:2;grid-row:1 / span 2;justify-self:end}
+.ashen-257-effect-list{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.ashen-257-effect{border:1px solid;border-radius:7px;padding:5px 9px;font-size:.86rem;font-weight:650}
+.ashen-257-effect.is-earned{color:#8ee4ab;border-color:#487e5a;background:rgba(54,125,78,.2)}
+.ashen-257-effect.is-potential{color:#ffaaa3;border-color:#96514d;background:rgba(144,54,49,.16)}
+.ashen-257-earned-label{color:#8ee4ab;margin:10px 0 3px;font-weight:700}
+.ashen-257-pending-label{color:#f5a4a0;margin:10px 0 3px;font-weight:700}
+.ashen-257-artifact-summary h4{margin:14px 0 6px;color:#e9c68a}
+.ashen-257-attacks-summary{margin:8px 0 14px;padding:11px 14px;border:1px solid rgba(181,149,94,.45);border-radius:8px;color:#e3ddcf;background:rgba(96,81,51,.13);line-height:1.55}
+@media(max-width:540px){.ashen-257-attributes-heading{align-items:flex-start}.ashen-257-points{width:100%}.ashen-257-attributes .character-attr-card{padding:10px}}
