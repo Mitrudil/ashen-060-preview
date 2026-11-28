@@ -1,0 +1,13 @@
+const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');
+const dir=path.join(__dirname,'..');const game=fs.readFileSync(path.join(dir,'js/game.js'),'utf8'),css=fs.readFileSync(path.join(dir,'css/style.css'),'utf8'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+assert(html.includes('Build 259'));
+const tiers=game.slice(game.indexOf('function setTierRequirements('),game.indexOf('// ASHEN v0.4.7.8'));
+assert(tiers.includes('Math.ceil((level===2?7:10)') && tiers.includes('function setTierDisplayHtml'));
+assert(tiers.includes('spec?.y')&&tiers.includes('spec?.z')&&tiers.includes('NIEAKTYWNY'));
+assert(!tiers.includes('Y: zablokowany')&&!tiers.includes('Z: zablokowany'));
+assert(game.includes('${setTierDisplayHtml(s)}'));
+assert(game.includes('NIEAKTYWNY · ${r.count}/3'));
+assert(game.includes('is-pending')&&css.includes('.ashen-259-tier.is-locked')&&css.includes('.inventory-set-card.pending strong'));
+assert(css.includes('.ashen-set-item-info.is-pending'));
+assert(game.includes('function setTooltipHtml(hint)')&&css.includes('.ashen-259-tooltip-part.is-locked'));
+console.log('PASS 259: X/Y/Z descriptions, quality thresholds, red inactive, green active');

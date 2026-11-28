@@ -17,5 +17,5 @@ for(let run=0;run<5;run++){
  assert.equal(z.resonator(t,x.finishedAt+100).nextAt,deadline);
  assert.equal(t.testMode,true);
 }
-assert(fs.readFileSync(base+'/index.html','utf8').includes('Build 258'));
+assert(fs.readFileSync(base+'/index.html','utf8').includes('Build 259'));
 console.log('PASS 253: journal 36 stories, unlimited test entry, cooldown preservation, no test rewards');

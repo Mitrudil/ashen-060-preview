@@ -1571,3 +1571,19 @@ body.arena-report-modal-open{overflow:hidden}
 .ashen-258-equip-first{margin:14px 0 8px;padding:11px;border:1px solid #806c4b;background:#c9a56c0b;border-radius:9px}
 .ashen-258-equip-first .primary{font-weight:800}
 @media(max-width:620px){.ashen-258-presets .ashen-preset-tile:nth-child(n) .ashen-preset-popover{left:0;right:auto}.ashen-258-presets .ashen-preset-tile:nth-child(5n) .ashen-preset-popover{left:auto;right:0}.ashen-socket-line .ashen-socket-tooltip{width:170px}}
+
+/* Build 259 — statusy setów: czerwone = nieaktywne, zielone = działające. */
+.inventory-set-card.pending,.ashen-set-card:not(.is-active){border-color:rgba(207,87,83,.56)}
+.inventory-set-card.pending strong,.inventory-set-card.pending span,.inventory-set-card.pending small,.inventory-set-card .ashen-259-pending{color:#ffaaa3!important}
+.inventory-set-card.active>.ashen-259-tier-list{margin-top:5px}
+.ashen-259-tier-list{display:grid;gap:6px;margin:6px 0}
+.ashen-259-tier{display:grid;gap:2px;border-radius:6px;padding:7px 9px;border:1px solid}
+.ashen-259-tier.is-earned{color:#96e7ac;background:rgba(46,114,64,.18);border-color:rgba(75,170,102,.6)}
+.ashen-259-tier.is-locked{color:#ffaaa3;background:rgba(124,48,47,.15);border-color:rgba(210,85,80,.5)}
+.ashen-259-tier strong,.ashen-259-tier span,.ashen-259-tier small{color:inherit!important}
+.ashen-259-tier small{opacity:.9}
+.ashen-mod-tooltip .ashen-set-tooltip-hint{color:inherit;white-space:normal}
+.ashen-259-tooltip-part{display:block;padding:2px 0}
+.ashen-259-tooltip-part.is-earned{color:#96e7ac}
+.ashen-259-tooltip-part.is-locked{color:#ffaaa3}
+.ashen-set-item-info.is-pending,.ashen-set-item-info.is-pending *{color:#f0a39c!important}

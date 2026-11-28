@@ -912,9 +912,28 @@ function setEngineEffects(){
  return {effects,active};
 }
 Object.assign(SET_V05_LABELS,{hpFlat:'PŻ',armorFlat:'Pancerz',initiative:'Inicjatywa',mobility:'Mobilność',startShield:'Osłona początkowa',physicalResist:'Redukcja fizyczna %',afterDodgeAccuracy:'Celność po uniku',earlyAccuracy:'Celność rund 1–2',afterMissAccuracy:'Celność po chybieniu',afterCritResist:'Ochrona po krytyku %',critDamagePct:'Obrażenia krytyczne %',lateResist:'Ochrona od rundy 5 %',afterMissDamage:'Obrażenia po chybieniu %'});
+// Build 259: X/Y/Z to progi JAKOSCI zestawu, nie osobne sety.
+// Aktywnosc X wymaga 3 zgodnych czesci (dla akcesoriow dokladnie 3/3).
+// Y: 3 * suma jakosci >= 7 * liczba czesci, Z: >= 10 * liczba czesci.
+function setTierRequirements(set,level){
+ const count=Number(set.count)||0,Q=Number(set.qualityPoints)||0;
+ const needed=Math.ceil((level===2?7:10)*Math.max(3,count)/3);
+ const missing=Math.max(0,needed-Q);
+ return `wymagana suma jakości ${needed} pkt (${missing?`brakuje ${missing} pkt`:'próg jakości osiągnięty'})`;
+}
+function setTierSpec(set){
+ return EVOLUTION_V05_FAMILIES.find(f=>f.name===set.name&&f.kind===(set.category==='clothing'?'Odzież':'Akcesoria'));
+}
 function activeSetEffectText(set){
- const spec=EVOLUTION_V05_FAMILIES.find(f=>f.name===set.name&&f.kind===(set.category==='clothing'?'Odzież':'Akcesoria'));
- return `X: ${set.x} pkt · ${set.level>=2?'Y: '+(spec?.y||'odblokowany'):'Y: zablokowany'} · ${set.level===3?'Z: '+(spec?.z||'Mistrzostwo aktywne'):'Z: zablokowany'}`;
+ const spec=setTierSpec(set);
+ const y=set.level>=2?`Y aktywny: ${spec?.y||'premia jakości Y'}`:`Y nieaktywny (${setTierRequirements(set,2)}): ${spec?.y||'premia jakości Y'}`;
+ const z=set.level===3?`Z aktywny: ${spec?.z||'mistrzostwo Z'}`:`Z nieaktywny (${setTierRequirements(set,3)}): ${spec?.z||'mistrzostwo Z'}`;
+ return `X aktywny: ${set.x} pkt · ${y} · ${z}`;
+}
+function setTierDisplayHtml(set){
+ const spec=setTierSpec(set);
+ const tier=(label,active,bonus,condition='')=>`<div class="ashen-259-tier ${active?'is-earned':'is-locked'}"><strong>${label} · ${active?'AKTYWNY':'NIEAKTYWNY'}</strong><span>${escape(bonus)}</span>${!active?`<small>${escape(condition)}</small>`:''}</div>`;
+ return `<div class="ashen-259-tier-list">${tier('X',true,`Premia X: ${set.x} pkt`)}${tier('Y',set.level>=2,spec?.y||'Premia dodatkowa Y',setTierRequirements(set,2))}${tier('Z',set.level===3,spec?.z||'Mistrzostwo Z',setTierRequirements(set,3))}</div>`;
 }
 // ASHEN v0.4.7.8: stan rozwiniętych paneli projektu jest niezależny od renderowania.
 // Katalog wewnątrz Planera nie może zamknąć się przy zmianie wyboru, przewijaniu
@@ -1151,7 +1170,7 @@ function characterEquippedSetsPanel(){
 }
 function itemSetPanel(inst){const id=setPrefixId(inst);if(!id)return '';
  const r=setResults().find(x=>x.id===id),n=r?.count||0;
- return `<div class="ashen-set-item-info"><strong>${escape(SETS[id].name)} · ${n}/6</strong><div>${r?.active?`Bonus X${r.level>=2?' + Y':''}${r.level>=3?' + Z':''} · ${setQualityProgress(r.qualityPoints,r.count)}`:`Brakuje ${Math.max(0,3-n)} części do aktywacji`}</div></div>`;
+ return `<div class="ashen-set-item-info ${r?.active?'is-active':'is-pending'}"><strong>${escape(SETS[id].name)} · ${n}/6</strong><div>${r?.active?`Bonus X${r.level>=2?' + Y':''}${r.level>=3?' + Z':''} · ${setQualityProgress(r.qualityPoints,r.count)}`:`Brakuje ${Math.max(0,3-n)} części do aktywacji`}</div></div>`;
 }
 // ASHEN 0.4.7.1 — sety zwyklych akcesoriow (3/3) oraz wspolistnienie wielu setow ubioru.
 // Prefiks decyduje o rodzinie. Sufiks pozostaje niezalezny; 1/3 i 2/3 nie daja premii.
@@ -1188,7 +1207,7 @@ function accessorySetPanel(){const rows=accessorySetResults();
 }
 function accessorySetItemPanel(inst){const id=accessorySetPrefixId(inst);if(!id)return '';
  const r=accessorySetResults().find(x=>x.id===id);
- return `<div class="ashen-set-item-info"><strong>Akcesoria ${escape(ACCESSORY_SETS[id].name)} · ${r?.count||0}/3</strong><div>${r?.active?`X${r.level>=2?' + Y':''}${r.level>=3?' + Z':''} · ${setQualityProgress(r.qualityPoints,r.count)}`:'Brak premii — wymagane 3/3'}</div></div>`;
+ return `<div class="ashen-set-item-info ${r?.active?'is-active':'is-pending'}"><strong>Akcesoria ${escape(ACCESSORY_SETS[id].name)} · ${r?.count||0}/3</strong><div>${r?.active?`X${r.level>=2?' + Y':''}${r.level>=3?' + Z':''} · ${setQualityProgress(r.qualityPoints,r.count)}`:'Brak premii — wymagane 3/3'}</div></div>`;
 }
 function artifactSocketPassives(){
  return window.Ashen235ArtifactPassives?.calculate(state.equip,state.inventory,
@@ -2923,12 +2942,19 @@ function modifierMotif(mod,kind){
  if(b.int)return 'circuit';
  return kind==='prefix'?'shield':'spark';
 }
+function setTooltipHtml(hint){
+ const fragments=String(hint).split(' · ');
+ return `<span class="ashen-set-tooltip-hint">${fragments.map(piece=>{
+  const inactive=/NIEAKTYWNY|nieaktywny|brakuje|wymagane/i.test(piece);
+  return `<span class="ashen-259-tooltip-part ${inactive?'is-locked':'is-earned'}">${escape(piece)}</span>`;
+ }).join('')}</span>`;
+}
 function modifierGlyph(kind,d,mod=null,setHint=''){
  const cat=categoryOf(d||{}),motif=modifierMotif(mod,kind);
  const title=(kind==='prefix'?'Prefiks':'Sufiks')+(mod?': '+mod.name:'');
  const bonus=mod?modifierText(mod):'';
  const tip=(bonus?title+' — '+bonus:title)+(setHint?' | '+setHint:'');
- return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" title="${escape(tip)}" role="img" aria-label="${escape(tip)}"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MOD_SYMBOLS[motif]}</svg><span class="ashen-mod-tooltip"><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?`<span class="ashen-set-tooltip-hint">${escape(setHint)}</span>`:''}</span></span>`;
+ return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" title="${escape(tip)}" role="img" aria-label="${escape(tip)}"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MOD_SYMBOLS[motif]}</svg><span class="ashen-mod-tooltip"><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
 }
 function itemAffixBadges(o,d,inst=null){
  if(!o?.prefixName&&!o?.suffixName)return '';
@@ -3206,12 +3232,12 @@ function equippedSetBonusHint(inst){
  const id=setPrefixId(inst);
  if(id){const result=setResults().find(x=>x.id===id);if(!result)return '';
   if(result.active){const active=setEngineEffects().active.find(x=>x.category==='clothing'&&x.id===id);return `Set ${SETS[id].name} (${result.count}/6) — ${active?activeSetEffectText(active):'aktywna premia zestawu'}`;}
-  return `Set ${SETS[id].name} (${result.count}/6): jeszcze nieaktywny, wymagane minimum 3 elementy.`;
+  return `NIEAKTYWNY — Set ${SETS[id].name} (${result.count}/6): potrzeba minimum 3 zgodnych elementów, aby uzyskać bonus X.`;
  }
  const aid=accessorySetPrefixId(inst);
  if(aid){const result=accessorySetResults().find(x=>x.id===aid);if(!result)return '';
   const active=setEngineEffects().active.find(x=>x.category==='accessories'&&x.id===aid);
-  return `Set akcesoriów ${ACCESSORY_SETS[aid].name} (${result.count}/3): ${active?activeSetEffectText(active):'nieaktywny, wymagane 3/3'}`;
+  return `Set akcesoriów ${ACCESSORY_SETS[aid].name} (${result.count}/3): ${active?activeSetEffectText(active):'NIEAKTYWNY — wymagane 3/3'}`;
  }
  return '';
 }
@@ -3448,8 +3474,8 @@ function inventorySummaryPanels(){
  ].map(([label,val])=>`<div class="inventory-metric"><span>${label}</span><strong>${val}</strong></div>`).join('');
  const attrBlock=Object.entries(attrNames).map(([id,label])=>`<div class="inventory-attr"><span>${label}</span><strong>${a[id]||0}</strong></div>`).join('');
  const support=`<div class="inventory-support-line"><span>Towarzysz</span><strong>${companionId()?COMPANIONS[companionId()].name+' · '+companionBonus():'Brak'}</strong></div><div class="inventory-support-line"><span>Transport</span><strong>${vehicleDef().name}${vehicleDef().id!=='foot'?' · etap '+(vehicleStage()+1):''}</strong></div>`;
- const setHtml=actualSets.active.filter(x=>x.category==='clothing').map(s=>`<div class="inventory-set-card active"><strong>${escape(s.name)}</strong><span>${escape(activeSetEffectText(s))}</span><small>${s.count}/6 części · jakość ${s.qualityPoints} pkt · poziom ${s.level===3?'III':s.level===2?'II':'I'} · ${s.level>=2?'X + Y':'X'}${s.level>=3?' + Z':''}</small></div>`).join('') + pendingSets.map(s=>`<div class="inventory-set-card pending"><strong>${escape(s.config.name)}</strong><span>Postęp ${s.count}/3 · premia od 3 zgodnych elementów</span></div>`).join('');
- const accessorySetHtml=accessorySets.map(r=>{const active=actualSets.active.find(x=>x.category==='accessories'&&x.id===r.id);return `<div class="inventory-set-card ${active?'active':'pending'}"><strong>Akcesoria · ${escape(r.name)}</strong><span>${active?escape(activeSetEffectText(active)):`${r.count}/3 · brak premii (wymagane 3/3)`}</span></div>`}).join('');
+ const setHtml=actualSets.active.filter(x=>x.category==='clothing').map(s=>`<div class="inventory-set-card active"><strong>${escape(s.name)}</strong>${setTierDisplayHtml(s)}<small>${s.count}/6 części · jakość ${s.qualityPoints} pkt · poziom ${s.level===3?'III':s.level===2?'II':'I'} · ${s.level>=2?'X + Y':'X'}${s.level>=3?' + Z':''}</small></div>`).join('') + pendingSets.map(s=>`<div class="inventory-set-card pending"><strong>${escape(s.config.name)}</strong><span class="ashen-259-pending">NIEAKTYWNY · ${s.count}/6 · potrzeba minimum 3 zgodnych elementów</span></div>`).join('');
+ const accessorySetHtml=accessorySets.map(r=>{const active=actualSets.active.find(x=>x.category==='accessories'&&x.id===r.id);return `<div class="inventory-set-card ${active?'active':'pending'}"><strong>Akcesoria · ${escape(r.name)}</strong>${active?setTierDisplayHtml(active):`<span class="ashen-259-pending">NIEAKTYWNY · ${r.count}/3 · wymagane 3/3</span>`}</div>`}).join('');
  const resonanceHtml=(resonance.active||[]).map(r=>`<div class="inventory-set-card active"><strong>${r.kind==='prefix'?'Prefiks':'Sufiks'} · ${escape(r.config.name)}</strong><span>${escape(r.config.description)}</span><small>Bonus: ${Object.keys(r.config.bonus||{}).length?Object.entries(r.config.bonus).map(([k,v])=>`${attrNames[k]} +${v}`).join(' · '):'brak statystyk'}${r.config.luck?` · Szczęście +${r.config.luck}`:''}${r.config.explore?` · Eksploracja +${r.config.explore}%`:''}</small></div>`).join('');
  return `
  <aside class="inventory-summary-stack">
