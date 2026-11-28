@@ -1587,3 +1587,7 @@ body.arena-report-modal-open{overflow:hidden}
 .ashen-259-tooltip-part.is-earned{color:#96e7ac}
 .ashen-259-tooltip-part.is-locked{color:#ffaaa3}
 .ashen-set-item-info.is-pending,.ashen-set-item-info.is-pending *{color:#f0a39c!important}
+
+/* ASHEN 261 — Wyprawy bez dekoracyjnego bocznego panelu */
+.mission-screen .mission-board{display:block;max-width:none;}
+.mission-screen .mission-stage{width:100%;min-width:0;}

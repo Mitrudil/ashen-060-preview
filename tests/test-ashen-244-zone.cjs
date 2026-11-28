@@ -43,5 +43,5 @@ assert(game.includes("initial({testMode:true,cooldownUntil:"));assert(game.inclu
 assert(game.includes('initial({luck:explorationStats().luck})'));
 assert(game.includes('zone239Write(session);if(session.reward)zone244Claim(session)'));
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert(html.includes('Build 260')&&html.indexOf('ashen-zone-244-rewards.js')<html.indexOf('game.js?v=260'));
+assert(html.includes('Build 261')&&html.indexOf('ashen-zone-244-rewards.js')<html.indexOf('game.js?v=261'));
 console.log('PASS 244: 3 finales, random chance & duplicates, one-time reward, inventory stock, restore and test-mode no rewards');
