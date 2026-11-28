@@ -4230,6 +4230,40 @@ if(arenaReportPosition&&page==='arena'&&arenaReportOpen===arenaReportPosition.re
  }
  if(window.scrollY!==arenaReportPosition.page)window.scrollTo(0,arenaReportPosition.page);
 }
+// Build 253 — dziennik historii oparty na istniejącym zapisie pierwszych ukończeń.
+// Nie tworzymy nowych walut ani nowych zapisów osiągnięć.
+function zone253JournalAndTest(){
+ if(page!=='zone'||!window.AshenZone239||!state.created)return;
+ const host=document.querySelector('.ashen-zone-239');if(!host)return;
+ const session=zone239Read();
+ const completed=new Set(Array.isArray(state.zoneStoryFirstCompletionIds)?state.zoneStoryFirstCompletionIds:[]);
+ const storyKey=story=>({'Martwy Las':'martwy-las','Złamany Wiadukt':'zlamany-wiadukt','Serce Anomalii':'serce-anomalii'})[story.region]+':'+story.id;
+ const all=window.AshenZone239.fullStories;
+ const cleared=all.filter(story=>completed.has(storyKey(story)));
+ const journal=document.createElement('details');journal.className='panel ashen-zone-253-journal';
+ const heading=document.createElement('summary');heading.textContent='Dziennik odkryć · '+cleared.length+'/36 ukończonych historii';journal.appendChild(heading);
+ const intro=document.createElement('p');intro.className='small muted';intro.textContent='Ukończenie oznacza prawdziwą wyprawę z rozliczonymi nagrodami. Testowe powtórki bez nagród nie zaliczają postępu.';journal.appendChild(intro);
+ for(const region of window.AshenZone239.regions){
+  const entries=all.filter(story=>story.region===region),count=entries.filter(story=>completed.has(storyKey(story))).length;
+  const group=document.createElement('details');group.open=false;
+  const groupTitle=document.createElement('summary');groupTitle.textContent=region+' · '+count+'/12';group.appendChild(groupTitle);
+  const list=document.createElement('ul');list.className='ashen-zone-253-journal-list';
+  for(const story of entries){const li=document.createElement('li');const done=completed.has(storyKey(story));li.textContent=(done?'✓ ':'◇ ')+story.title+(done?' — ukończono':' — nieodkryta');list.appendChild(li)}
+  group.appendChild(list);journal.appendChild(group);
+ }
+ host.insertBefore(journal,host.firstChild.nextSibling);
+ if(session&&session.status!=='finished')return; // zachowujemy jedną aktywną historię
+ const testing=document.createElement('section');testing.className='panel ashen-zone-253-testing';
+ const title=document.createElement('h3');title.textContent='Tryb testowy · 36 historii bez limitu';testing.appendChild(title);
+ const info=document.createElement('p');info.className='small muted';info.textContent='Możesz wielokrotnie przetestować dowolną historię — również w trakcie 72-godzinnej regeneracji. Powtórki nie dają PD, surowców ani artefaktów i nie przesuwają terminu Rezonatora.';testing.appendChild(info);
+ const picker=document.createElement('select');picker.id='zone-253-story';picker.setAttribute('aria-label','Historia do testowania');
+ for(const story of all){const option=document.createElement('option');option.value=story.id;option.textContent=story.region+' · '+story.title;if(story.id===session?.story)option.selected=true;picker.appendChild(option)}
+ testing.appendChild(picker);
+ const btn=document.createElement('button');btn.type='button';btn.className='primary';btn.dataset.zoneTest253='1';btn.textContent='Rozpocznij test wybranej historii · bez nagród';testing.appendChild(btn);
+ host.insertBefore(testing,journal.nextSibling);
+}
+
+zone253JournalAndTest();
 // Build 245: opcja widoczna tylko dla ukonczonej historii w czasie cooldownu.
 if(page==='zone'&&zone245CanRewardTest()){
  const doneSection=document.querySelector('.ashen-zone-239');
@@ -4408,7 +4442,8 @@ function updateZoneResonator(){
  const fill=bar?.querySelector('span');if(fill)fill.style.width=pct+'%';
 }
 
-function act(e){if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-start')){try{const current=zone239Read();if(!current||window.AshenZone239.resonator(current).ready)zone239Write(window.AshenZone239.initial({story:b.dataset.zoneStart,luck:explorationStats().luck}));else throw Error('Rezonator nadal się regeneruje lub przygoda trwa.');render()}catch(err){message=err.message;render()}return}
+function act(e){if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.RESONATOR_COOLDOWN_MS:null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:explorationStats().luck}));render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-start')){try{const current=zone239Read();if(!current||window.AshenZone239.resonator(current).ready)zone239Write(window.AshenZone239.initial({story:b.dataset.zoneStart,luck:explorationStats().luck}));else throw Error('Rezonator nadal się regeneruje lub przygoda trwa.');render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-reward-test')){try{zone245StartRewardTest();render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-reward-test-246')){try{zone246StartRewardTest();render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-test-252')){try{zone252StartTest(document.getElementById('zone-252-test-story')?.value);render()}catch(err){message=err.message;render()}return}

@@ -28,5 +28,5 @@ assert.equal(z.resonator(replay,lockUntil+1).ready,true);
 const html=z.html(null);for(const story of z.fullStories)assert(html.includes('data-zone-start="'+story.id+'"'));
 const game=fs.readFileSync(base+'/js/game.js','utf8');assert(game.includes('function zone252StartTest(')&&game.includes('data-zone-test-252'));assert(game.includes("document.getElementById('ashen-zone-test-story')"));
 assert(game.includes("const storyId=regionKey+':'+session.story"));
-const index=fs.readFileSync(base+'/index.html','utf8');assert(index.includes('Build 252'));
+const index=fs.readFileSync(base+'/index.html','utf8');assert(index.includes('Build 253'));
 console.log('PASS 252: 36 story IDs, 12 per region, 180 scenes, 540 choices, mandatory fight per story, unique reward source, cooldown test');
