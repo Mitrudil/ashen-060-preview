@@ -1143,7 +1143,7 @@ function equippedSetBonusPanel(){
  const rows=active.map(s=>`<div class="ashen-set-member"><strong>${escape(s.name)} · ${s.category==='clothing'?'Odzież':'Akcesoria'} · ${s.count}/${s.category==='clothing'?6:3}</strong><span> X${s.level>=2?' / Y':''}${s.level>=3?' / Z':''} · ${escape(setQualityProgress(s.qualityPoints,s.count))}</span></div>`).join('');
  return `<section class="ashen-set-actual-summary"><h3>◈ Aktywne bonusy zestawów</h3>${active.length?`<p class="small muted">Bonusy poniżej są liczone z założonego ekwipunku, po uwzględnieniu wspólnych limitów. Planer nie wpływa na postać.</p><div class="ashen-set-actual-members">${rows}</div><div class="ashen-set-effect-list">${effectLines||'<span class="small muted">Brak premii liczbowych.</span>'}</div>`:'<p class="small muted">Brak aktywnych zestawów. Odzież wymaga 3 zgodnych części, akcesoria 3/3.</p>'}</section>`;
 }
-// Build 257: jeden panel zestawow zamiast osobnych kopii bonusow.
+// Build 258: jeden panel zestawow zamiast osobnych kopii bonusow.
 function characterEquippedSetsPanel(){
  const effects=setEngineEffects().effects;
  const total=setEffectChips(effects);
@@ -2923,16 +2923,16 @@ function modifierMotif(mod,kind){
  if(b.int)return 'circuit';
  return kind==='prefix'?'shield':'spark';
 }
-function modifierGlyph(kind,d,mod=null){
+function modifierGlyph(kind,d,mod=null,setHint=''){
  const cat=categoryOf(d||{}),motif=modifierMotif(mod,kind);
  const title=(kind==='prefix'?'Prefiks':'Sufiks')+(mod?': '+mod.name:'');
  const bonus=mod?modifierText(mod):'';
- const tip=bonus?title+' — '+bonus:title;
- return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" title="${escape(tip)}" role="img" aria-label="${escape(tip)}"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MOD_SYMBOLS[motif]}</svg><span class="ashen-mod-tooltip"><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span></span></span>`;
+ const tip=(bonus?title+' — '+bonus:title)+(setHint?' | '+setHint:'');
+ return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" title="${escape(tip)}" role="img" aria-label="${escape(tip)}"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MOD_SYMBOLS[motif]}</svg><span class="ashen-mod-tooltip"><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?`<span class="ashen-set-tooltip-hint">${escape(setHint)}</span>`:''}</span></span>`;
 }
 function itemAffixBadges(o,d,inst=null){
  if(!o?.prefixName&&!o?.suffixName)return '';
- return `<span class="ashen-mod-badges" aria-label="Modyfikatory przedmiotu">${o.prefixName?modifierGlyph('prefix',d,findModifier(prefixDefs,inst?.prefix)):''}${o.suffixName?modifierGlyph('suffix',d,findModifier(suffixDefs,inst?.suffix)):''}</span>`;
+ return `<span class="ashen-mod-badges" aria-label="Modyfikatory przedmiotu">${o.prefixName?modifierGlyph('prefix',d,findModifier(prefixDefs,inst?.prefix),inst?equippedSetBonusHint(inst):''):''}${o.suffixName?modifierGlyph('suffix',d,findModifier(suffixDefs,inst?.suffix)):''}</span>`;
 }
 // Sumaryczne parametry walki zapisywane przy ukończeniu wyprawy. Historyczne
 // raporty pozbawione statystyk odczytujemy z ich tekstu, bez zgadywania krytyków wroga.
@@ -3189,6 +3189,32 @@ function item060PreviewPanel(inst,targetSlot){
  if(ownedCapacity===0)return `<details class="ashen-060-in-item" style="margin-top:14px;padding:12px;border:1px solid var(--border,#566);border-radius:10px"><summary style="cursor:pointer;font-weight:700">◈ ASHEN 0.6 — gniazda artefaktów</summary><p class="small muted">Brak gniazd artefaktów</p><p class="small muted">Ten przedmiot nie ma gniazd. Nie można w nim osadzać artefaktów. Podgląd dostępnych efektów dotyczy tylko przedmiotów z gniazdami.</p></details>`;
  return `<details class="ashen-060-in-item" style="margin-top:14px;padding:12px;border:1px solid var(--border,#566);border-radius:10px"><summary style="cursor:pointer;font-weight:700">◈ ASHEN 0.6 — podgląd artefaktów w tym przedmiocie</summary><p class="small muted">${escape(status)}</p><p class="small muted">Wybierz artefakt, aby sprawdzić planowany efekt w kategorii <strong>${escape(engine.SLOT_CATEGORY[adapter.categoryOfGameSlot(slot)]||'wyposażenia')}</strong>. To tylko odczyt z nowego modułu — nie osadza artefaktu, nie zmienia statystyk ani zapisu.</p><div class="actions" style="flex-wrap:wrap">${choices.map(x=>`<button type="button" data-ashen060-artifact="${escape(x.name)}" class="${x.name===selected.name?'primary':''}">${escape(x.name)}</button>`).join('')}</div><p style="margin:12px 0 4px"><strong>${escape(selected.name)} · ${escape(selected.family)}</strong></p><p class="small">Efekt: <strong>${desc(selected)}</strong>${selected.condition?` · ${escape(selected.condition)}`:''}</p>${ownedCapacity>0?`<section class="ashen-socket-lab"><strong>Osadzanie z magazynu · Build 237</strong><p class="small muted">Możesz osadzać tylko posiadane i wolne egzemplarze zgodne z kategorią gniazda. Wybór powyżej to wyłącznie podgląd efektu.</p><div class="actions">${(state.artifactStock||[]).filter(x=>!x.socketItemUid&&choices.some(c=>c.name===artifactCatalogName(x.name))).map(x=>`<button type="button" data-socket-install="${escape(inst.uid)}" data-socket-name="${escape(x.uid)}" ${state.mission||zone254EquipLocked()||((inst.socketedArtifacts||[]).length>=ownedCapacity)?'disabled':''}>Osadź: ${escape(x.name)}</button>`).join('')||'<span class="small muted">Brak zgodnych artefaktów w magazynie.</span>'}</div>${(inst.socketedArtifacts||[]).map((name,i)=>`<div class="ashen-socket-lab-row"><span>${escape(name)}</span><button type="button" data-socket-remove="${escape(inst.uid)}" data-socket-index="${i}" ${state.mission||zone255EquipmentLocked()?'disabled':''}>Wyjmij</button></div>`).join('')}</section>`:''}<p class="small muted">Artefakty można zdobywać podczas przygód w Strefie Anomalii. Rezonans prefiksów i sufiksów dotyczy osadzonych, archiwalnych egzemplarzy z zachowanymi modyfikatorami. PvP bez zmian.</p></details>`;
 }
+// Build 258: podpowiedzi osadzonych artefaktów na podstawie właściwego slotu.
+function artifactSocketEffectText(name,inst){
+ const catalog=window.Ashen060Catalog,engine=window.Ashen060Bonuses,adapter=window.Ashen060EquipmentPreview;
+ const equippedSlot=Object.keys(state.equip||{}).find(slot=>state.equip[slot]===inst?.uid);
+ const slot=equippedSlot||itemEquipDefaultSlot(inst);
+ const category=engine?.SLOT_CATEGORY?.[adapter?.categoryOfGameSlot(slot)];
+ const row=catalog?.artifact_effects?.find(x=>x.artifact===name&&x.slot_category===category);
+ if(!row)return 'Efekt zależy od kategorii wyposażenia; otwórz szczegóły przedmiotu.';
+ const readable={armor:'Pancerz',hp:'PŻ',accuracy:'Celność',dodge:'Unik',endurance:'Wytrzymałość',agility:'Zręczność',perception:'Percepcja',intelligence:'Inteligencja',charisma:'Charyzma',penetration_points:'Przebicie pancerza',damage_reduction_pct:'Redukcja obrażeń',expedition_resources_pct:'Surowce z wypraw',extra_attacks:'Dodatkowe ataki'};
+ const label=readable[row.key]||String(row.key).replaceAll('_',' ');
+ const amount=String(row.value||'0');
+ return `${label}: ${amount.startsWith('-')?'':'+'}${amount}${row.condition?' · Warunek: '+row.condition:''}`;
+}
+function equippedSetBonusHint(inst){
+ const id=setPrefixId(inst);
+ if(id){const result=setResults().find(x=>x.id===id);if(!result)return '';
+  if(result.active){const active=setEngineEffects().active.find(x=>x.category==='clothing'&&x.id===id);return `Set ${SETS[id].name} (${result.count}/6) — ${active?activeSetEffectText(active):'aktywna premia zestawu'}`;}
+  return `Set ${SETS[id].name} (${result.count}/6): jeszcze nieaktywny, wymagane minimum 3 elementy.`;
+ }
+ const aid=accessorySetPrefixId(inst);
+ if(aid){const result=accessorySetResults().find(x=>x.id===aid);if(!result)return '';
+  const active=setEngineEffects().active.find(x=>x.category==='accessories'&&x.id===aid);
+  return `Set akcesoriów ${ACCESSORY_SETS[aid].name} (${result.count}/3): ${active?activeSetEffectText(active):'nieaktywny, wymagane 3/3'}`;
+ }
+ return '';
+}
 // Build 233: read-only icons for actual socket contents, never simulated artifact choices.
 function artifactSocketVisuals(inst,large=false){
  if(!inst||!Number.isInteger(inst.socketCapacity)||inst.socketCapacity<=0)return '';
@@ -3200,8 +3226,8 @@ function artifactSocketVisuals(inst,large=false){
   // Stable visual identity based on the saved artifact name; no extra assets or save migration.
   const sum=Array.from(name).reduce((n,c)=>((n*31+c.codePointAt(0))>>>0),0);
   const symbol=name?glyphs[sum%glyphs.length]:'◇';
-  const title=name?`Artefakt ${i+1}: ${name}`:`Gniazdo ${i+1}: puste`;
-  return `<span class="ashen-socket-symbol ${name?'filled':'empty'}" title="${escape(title)}" aria-label="${escape(title)}" role="img"><span aria-hidden="true">${symbol}</span></span>`;
+  const title=name?`Artefakt ${i+1}: ${name} — ${artifactSocketEffectText(name,inst)}`:`Gniazdo ${i+1}: puste`;
+  return `<span class="ashen-socket-symbol ${name?'filled':'empty'}" title="${escape(title)}" aria-label="${escape(title)}" role="img" tabindex="0"><span aria-hidden="true">${symbol}</span>${name?`<span class="ashen-socket-tooltip"><strong>${escape(name)}</strong><span>${escape(artifactSocketEffectText(name,inst))}</span></span>`:""}</span>`;
  }).join('');
  if(!large)return `<span class="ashen-socket-line" aria-label="Gniazda artefaktów">${icons}</span>`;
  const names=assigned.filter(x=>typeof x==='string'&&x.trim()).map(x=>`<span class="ashen-socket-name">${escape(x)}</span>`).join('');
@@ -3215,7 +3241,7 @@ function itemDetailContent(){if(!openItemDetail)return '';
  const wornSlot=owned?Object.keys(state.equip).find(slot=>state.equip[slot]===owned.uid):null;
  const previewSlot=owned?(itemEquipSlots(owned).includes(itemCompareSlot)?itemCompareSlot:itemEquipDefaultSlot(owned)):null;
  const equipActions=!owned||defn.slot==='material'?'':wornSlot?`<button class="primary" data-unequip="${wornSlot}" ${zone255EquipmentLocked()?'disabled':''}>Zdejmij</button>`:`<button class="primary" data-equip="${escape(owned.uid)}" ${zone255EquipmentLocked()?'disabled':''} ${defn.slot==='hand1'?`data-hand="${previewSlot}"`:''} ${defn.slot==='extra'?`data-extra-slot="${previewSlot}"`:''}>Załóż · ${escape(slotLabels[previewSlot]||'wybrany slot')}</button>`;
- return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${escape(o.name)}</h2><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${owned?artifactSocketVisuals(owned,true):''}${itemDetailImage(defn)}</div></div><div class="ashen-item-facts"><p class="small muted">${escape(defn.flavor||'Przedmiot zdobyty na Pustkowiach.')}</p><div class="detail-stat"><span>${weaponSlot(o.slot)?'Obrażenia':o.slot==='material'?'Rodzaj':'Pancerz'}</span><strong>${weaponSlot(o.slot)?`${Number(o.min)||0}–${Number(o.max)||0}`:o.slot==='material'?'Surowiec':String(Number(o.armor)||0)}</strong></div><div class="detail-stat"><span>Rzadkość</span><strong>${escape(o.rarity||'Zwykły')}</strong></div>${owned&&Number.isInteger(owned.socketCapacity)?`<div class="detail-stat"><span>Gniazda artefaktów</span><strong>${owned.socketCapacity===0?"Brak gniazd artefaktów":`${owned.socketCapacity} / 3`}</strong></div>`:""}${owned?`<div class="detail-stat"><span>Ulepszenie</span><strong>+${owned.upgrade||0}</strong></div>`:''}${weaponSlot(defn.slot)?`<div class="detail-stat"><span>Ręce</span><strong>${defn.slot==='hand1'?'Jedna':'Dwie'}</strong></div><div class="detail-stat"><span>Ataki bazowe PvE</span><strong>${Number(o.approvedPvEAttacks)||Number(o.baseAttacks)||1}</strong></div>${o.combatV2?`<div class="detail-stat"><span>Model walki</span><strong>ASHEN 0.5 · test bojowy</strong></div>`:''}`:''}<div class="detail-affix"><strong>${modifierGlyph('prefix',defn,owned?findModifier(prefixDefs,owned.prefix):null)} Prefiks</strong><span>${escape(o.prefixName||'Brak')}</span></div><div class="detail-affix"><strong>${modifierGlyph('suffix',defn,owned?findModifier(suffixDefs,owned.suffix):null)} Sufiks</strong><span>${escape(o.suffixName||'Brak')}</span></div>${owned?`<div class="small muted">${statDetails(o)}${itemBonusSourceHtml(owned)}</div>${itemSetPanel(owned)}${accessorySetItemPanel(owned)}${artifactDetailPanel(owned)}`:''}</div></div>${owned&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}${owned?item060PreviewPanel(owned,wornSlot||previewSlot):''}<div class="actions ashen-modal-equip-actions">${equipActions}${owned&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
+ return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${escape(o.name)}</h2><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${owned?artifactSocketVisuals(owned,true):''}${itemDetailImage(defn)}</div></div><div class="ashen-item-facts"><p class="small muted">${escape(defn.flavor||'Przedmiot zdobyty na Pustkowiach.')}</p><div class="detail-stat"><span>${weaponSlot(o.slot)?'Obrażenia':o.slot==='material'?'Rodzaj':'Pancerz'}</span><strong>${weaponSlot(o.slot)?`${Number(o.min)||0}–${Number(o.max)||0}`:o.slot==='material'?'Surowiec':String(Number(o.armor)||0)}</strong></div><div class="detail-stat"><span>Rzadkość</span><strong>${escape(o.rarity||'Zwykły')}</strong></div>${owned&&Number.isInteger(owned.socketCapacity)?`<div class="detail-stat"><span>Gniazda artefaktów</span><strong>${owned.socketCapacity===0?"Brak gniazd artefaktów":`${owned.socketCapacity} / 3`}</strong></div>`:""}${owned?`<div class="detail-stat"><span>Ulepszenie</span><strong>+${owned.upgrade||0}</strong></div>`:''}${weaponSlot(defn.slot)?`<div class="detail-stat"><span>Ręce</span><strong>${defn.slot==='hand1'?'Jedna':'Dwie'}</strong></div><div class="detail-stat"><span>Ataki bazowe PvE</span><strong>${Number(o.approvedPvEAttacks)||Number(o.baseAttacks)||1}</strong></div>${o.combatV2?`<div class="detail-stat"><span>Model walki</span><strong>ASHEN 0.5 · test bojowy</strong></div>`:''}`:''}<div class="detail-affix"><strong>${modifierGlyph('prefix',defn,owned?findModifier(prefixDefs,owned.prefix):null,owned?equippedSetBonusHint(owned):'')} Prefiks</strong><span>${escape(o.prefixName||'Brak')}</span></div><div class="detail-affix"><strong>${modifierGlyph('suffix',defn,owned?findModifier(suffixDefs,owned.suffix):null)} Sufiks</strong><span>${escape(o.suffixName||'Brak')}</span></div>${owned?`<div class="small muted">${statDetails(o)}${itemBonusSourceHtml(owned)}</div>${itemSetPanel(owned)}${accessorySetItemPanel(owned)}${artifactDetailPanel(owned)}`:''}</div></div><div class="actions ashen-modal-equip-actions ashen-258-equip-first">${equipActions}</div>${owned&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}${owned?item060PreviewPanel(owned,wornSlot||previewSlot):''}<div class="actions ashen-modal-equip-actions">${owned&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
 }
 function slotChip(slot,uid){
  const inst=instance(uid),o=statsOf(inst),empty=!o,label=slotLabels[slot];
@@ -3432,11 +3458,6 @@ function inventorySummaryPanels(){
       <div class="inventory-summary-head"><div><span class="tag">PODSUMOWANIE BOJOWE</span><h3>Stan ocalałego</h3></div><div class="inventory-rarity-chip">Broń główna: ${escape(combat.weapon?.name||'Nóż')}</div></div>
       <div class="inventory-metric-grid">${lines}</div>
       <div class="inventory-damage-highlight"><span>Łączne obrażenia na rundę · ${combat.attacks} ${combat.attacks===1?'atak':'ataki/ataków'}</span><strong>${combat.range.low}–${combat.range.high}</strong><small>Suma ${combat.attacks} ${combat.attacks===1?'ataku':'ataków'} przed redukcją pancerza, trafieniami i krytykami. Każdy atak uwzględnia swoją broń i mnożnik drugiej ręki.</small><details class="ashen-damage-breakdown"><summary>Rozpisz obrażenia poszczególnych ataków</summary>${combat.attackRanges.map((at,i)=>`<div><span>Atak ${i+1} · ${escape(at.weapon.name)} · ${Math.round(at.power*100)}%</span><strong>${at.low}–${at.high}</strong></div>`).join('')}</details></div>
-   </section>
-   <section class="inventory-summary-card">
-      <div class="inventory-summary-head"><div><span class="tag">Atrybuty</span><h3>Profil postaci</h3></div><div class="inventory-rarity-chip">Poziom ${state.level}</div></div>
-      <div class="inventory-attr-grid">${attrBlock}</div>
-      <div class="inventory-support-box">${support}</div>
    </section>
    <section class="inventory-summary-card">
       <div class="inventory-summary-head"><div><span class="tag">Synergie</span><h3>Zestawy i rezonans</h3></div><div class="inventory-rarity-chip">Aktywne: ${activeSets.length+accessorySets.filter(r=>r.active).length+(resonance.active||[]).length}</div></div>
@@ -3756,18 +3777,24 @@ function equipmentCatalogPanel(){
 }
 function equipmentPresetPanel(){
  const slots=equipmentPresets();
- return `<section class="panel section ashen-presets-panel"><h3>⚔ Zapisane zestawy ekwipunku</h3>
- <p class="small muted">Masz 10 zestawów przypisanych do tej postaci. Zapisujesz aktualnie założone przedmioty; po zmianie wyposażenia możesz przywrócić cały zestaw jednym kliknięciem. Przedmioty pozostają we wspólnym plecaku. Podczas wyprawy zmiana wyposażenia jest zablokowana.</p>
- <div class="ashen-presets-grid">${Array.from({length:EQUIPMENT_PRESET_COUNT},(_,i)=>{
+ return `<section class="panel section ashen-presets-panel ashen-258-presets"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy ekwipunku</h3><span class="small muted">Najedź lub dotknij numeru, żeby zobaczyć zawartość.</span></div>
+ <div class="ashen-presets-grid" role="group" aria-label="10 presetów wyposażenia">${Array.from({length:EQUIPMENT_PRESET_COUNT},(_,i)=>{
  const preset=slots[i],name=preset?.name||`Zestaw ${i+1}`;
- const ids=preset?.equip?Object.values(preset.equip).filter(Boolean):[];
- const missing=ids.filter(uid=>!instance(uid)).length;
- return `<div class="ashen-preset-entry"><div class="row wrap"><strong>${escape(name)}</strong><span class="tag">${preset?`${ids.length} przedmiotów`:'Pusty'}</span></div>
- ${missing?`<p class="small bad">Brakuje ${missing} zapisanych przedmiotów — wczytanie niedostępne.</p>`:''}
- <div class="actions"><button data-preset-save="${i}" ${state.mission?'disabled':''}>${preset?'Nadpisz':'Zapisz obecny'}</button>
- <button class="primary" data-preset-load="${i}" ${!preset||missing||state.mission||zone255EquipmentLocked()?'disabled':''}>Załóż</button>
- <button data-preset-clear="${i}" ${!preset?'disabled':''}>Usuń</button></div></div>`;
- }).join('')}</div></section>`;
+ const entries=preset?.equip?Object.entries(preset.equip).filter(([,uid])=>!!uid):[];
+ const missing=entries.filter(([,uid])=>!instance(uid)).length;
+ const preview=entries.map(([slot,uid])=>{const inst=instance(uid),o=inst?statsOf(inst):null;
+  return `<li><span>${escape(slotLabels[slot]||slot)}</span><strong class="${o?'':'bad'}">${escape(o?.name||'Brak przedmiotu')}</strong></li>`;}).join('');
+ return `<div class="ashen-preset-tile ${preset?'saved':'empty'} ${missing?'missing':''}">
+  <button type="button" class="ashen-preset-trigger" aria-label="Podgląd: ${escape(name)}" title="${escape(name)} · pokaż zawartość">${i+1}</button>
+  <div class="ashen-preset-popover"><strong>${escape(name)}</strong><small>${preset?`${entries.length} zapisanych przedmiotów`:'Pusty zestaw'}</small>
+   ${missing?`<p class="bad small">Brak ${missing} przedmiotów — nie można założyć zestawu.</p>`:''}
+   ${preview?`<ul class="ashen-preset-items">${preview}</ul>`:'<p class="small muted">Zapisz obecnie założony ekwipunek.</p>'}
+   <div class="actions"><button class="primary" data-preset-load="${i}" ${!preset||missing||state.mission||zone255EquipmentLocked()?'disabled':''}>Załóż</button>
+   <button data-preset-save="${i}" ${state.mission||zone255EquipmentLocked()?'disabled':''}>${preset?'Nadpisz':'Zapisz'}</button>
+   <button data-preset-clear="${i}" ${!preset||zone255EquipmentLocked()?'disabled':''}>Usuń</button></div>
+  </div>
+ </div>`;
+ }).join('')}</div><p class="small muted">Presety odnoszą się do konkretnych egzemplarzy we wspólnym plecaku. Podczas aktywności zmiany wyposażenia są zablokowane.</p></section>`;
 }
 function equipmentPresetSave(i){
  zone254RequireUnlocked();
