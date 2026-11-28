@@ -17,6 +17,6 @@ client.rpc=async()=>({data:null,error:{message:'Offline'}});await m.refresh();as
 uid='user-2';assert.equal(m.equipmentLock().locked,false);
 assert(g.includes('!!window.ASHEN_EXPEDITIONS?.equipmentLock?.().locked'));
 assert(g.includes('🔒 Ekwipunek zablokowany — ekspedycja klanowa'));
-assert(fs.readFileSync(base+'/index.html','utf8').includes('Build 259'));
+assert(fs.readFileSync(base+'/index.html','utf8').includes('Build 260'));
 console.log('PASS 256: accepted clan participant UI guard, status refresh, stale server, account isolation');
 })().catch(e=>{console.error(e);process.exit(1)});
