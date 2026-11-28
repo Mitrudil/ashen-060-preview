@@ -3076,6 +3076,7 @@ function itemComparePanel(inst){
 let item060ChosenArtifact=null;
 // Testowane lokalnie i zapisywane z przedmiotem, bez kosztów materiałowych.
 function changeSocketArtifact(uid,value,mode){
+ zone254RequireUnlocked();
  if(state.mission)throw Error('Podczas wyprawy nie można zmieniać artefaktów.');
  const inst=instance(uid),d=def(inst);
  if(!inst||!d||d.artifact||d.slot==='material')throw Error('Nie znaleziono przedmiotu do osadzenia artefaktu.');
@@ -3165,7 +3166,7 @@ function item060PreviewPanel(inst,targetSlot){
  const ownedCapacity=Number.isInteger(inst.socketCapacity)?inst.socketCapacity:null;
  const status=ownedCapacity===null?'Ten przedmiot pochodzi ze starego systemu. Liczba gniazd nie została wylosowana; nie nadajemy jej automatycznie.':ownedCapacity===0?'Brak gniazd artefaktów':`Gniazda artefaktów: ${ownedCapacity}/3 · osadzone artefakty: ${(inst.socketedArtifacts||[]).length}.`;
  if(ownedCapacity===0)return `<details class="ashen-060-in-item" style="margin-top:14px;padding:12px;border:1px solid var(--border,#566);border-radius:10px"><summary style="cursor:pointer;font-weight:700">◈ ASHEN 0.6 — gniazda artefaktów</summary><p class="small muted">Brak gniazd artefaktów</p><p class="small muted">Ten przedmiot nie ma gniazd. Nie można w nim osadzać artefaktów. Podgląd dostępnych efektów dotyczy tylko przedmiotów z gniazdami.</p></details>`;
- return `<details class="ashen-060-in-item" style="margin-top:14px;padding:12px;border:1px solid var(--border,#566);border-radius:10px"><summary style="cursor:pointer;font-weight:700">◈ ASHEN 0.6 — podgląd artefaktów w tym przedmiocie</summary><p class="small muted">${escape(status)}</p><p class="small muted">Wybierz artefakt, aby sprawdzić planowany efekt w kategorii <strong>${escape(engine.SLOT_CATEGORY[adapter.categoryOfGameSlot(slot)]||'wyposażenia')}</strong>. To tylko odczyt z nowego modułu — nie osadza artefaktu, nie zmienia statystyk ani zapisu.</p><div class="actions" style="flex-wrap:wrap">${choices.map(x=>`<button type="button" data-ashen060-artifact="${escape(x.name)}" class="${x.name===selected.name?'primary':''}">${escape(x.name)}</button>`).join('')}</div><p style="margin:12px 0 4px"><strong>${escape(selected.name)} · ${escape(selected.family)}</strong></p><p class="small">Efekt: <strong>${desc(selected)}</strong>${selected.condition?` · ${escape(selected.condition)}`:''}</p>${ownedCapacity>0?`<section class="ashen-socket-lab"><strong>Osadzanie z magazynu · Build 237</strong><p class="small muted">Możesz osadzać tylko posiadane i wolne egzemplarze zgodne z kategorią gniazda. Wybór powyżej to wyłącznie podgląd efektu.</p><div class="actions">${(state.artifactStock||[]).filter(x=>!x.socketItemUid&&choices.some(c=>c.name===artifactCatalogName(x.name))).map(x=>`<button type="button" data-socket-install="${escape(inst.uid)}" data-socket-name="${escape(x.uid)}" ${state.mission||((inst.socketedArtifacts||[]).length>=ownedCapacity)?'disabled':''}>Osadź: ${escape(x.name)}</button>`).join('')||'<span class="small muted">Brak zgodnych artefaktów w magazynie.</span>'}</div>${(inst.socketedArtifacts||[]).map((name,i)=>`<div class="ashen-socket-lab-row"><span>${escape(name)}</span><button type="button" data-socket-remove="${escape(inst.uid)}" data-socket-index="${i}" ${state.mission?'disabled':''}>Wyjmij</button></div>`).join('')}</section>`:''}<p class="small muted">Artefakty można zdobywać podczas przygód w Strefie Anomalii. Rezonans prefiksów i sufiksów dotyczy osadzonych, archiwalnych egzemplarzy z zachowanymi modyfikatorami. PvP bez zmian.</p></details>`;
+ return `<details class="ashen-060-in-item" style="margin-top:14px;padding:12px;border:1px solid var(--border,#566);border-radius:10px"><summary style="cursor:pointer;font-weight:700">◈ ASHEN 0.6 — podgląd artefaktów w tym przedmiocie</summary><p class="small muted">${escape(status)}</p><p class="small muted">Wybierz artefakt, aby sprawdzić planowany efekt w kategorii <strong>${escape(engine.SLOT_CATEGORY[adapter.categoryOfGameSlot(slot)]||'wyposażenia')}</strong>. To tylko odczyt z nowego modułu — nie osadza artefaktu, nie zmienia statystyk ani zapisu.</p><div class="actions" style="flex-wrap:wrap">${choices.map(x=>`<button type="button" data-ashen060-artifact="${escape(x.name)}" class="${x.name===selected.name?'primary':''}">${escape(x.name)}</button>`).join('')}</div><p style="margin:12px 0 4px"><strong>${escape(selected.name)} · ${escape(selected.family)}</strong></p><p class="small">Efekt: <strong>${desc(selected)}</strong>${selected.condition?` · ${escape(selected.condition)}`:''}</p>${ownedCapacity>0?`<section class="ashen-socket-lab"><strong>Osadzanie z magazynu · Build 237</strong><p class="small muted">Możesz osadzać tylko posiadane i wolne egzemplarze zgodne z kategorią gniazda. Wybór powyżej to wyłącznie podgląd efektu.</p><div class="actions">${(state.artifactStock||[]).filter(x=>!x.socketItemUid&&choices.some(c=>c.name===artifactCatalogName(x.name))).map(x=>`<button type="button" data-socket-install="${escape(inst.uid)}" data-socket-name="${escape(x.uid)}" ${state.mission||zone254EquipLocked()||((inst.socketedArtifacts||[]).length>=ownedCapacity)?'disabled':''}>Osadź: ${escape(x.name)}</button>`).join('')||'<span class="small muted">Brak zgodnych artefaktów w magazynie.</span>'}</div>${(inst.socketedArtifacts||[]).map((name,i)=>`<div class="ashen-socket-lab-row"><span>${escape(name)}</span><button type="button" data-socket-remove="${escape(inst.uid)}" data-socket-index="${i}" ${state.mission||zone254EquipLocked()?'disabled':''}>Wyjmij</button></div>`).join('')}</section>`:''}<p class="small muted">Artefakty można zdobywać podczas przygód w Strefie Anomalii. Rezonans prefiksów i sufiksów dotyczy osadzonych, archiwalnych egzemplarzy z zachowanymi modyfikatorami. PvP bez zmian.</p></details>`;
 }
 // Build 233: read-only icons for actual socket contents, never simulated artifact choices.
 function artifactSocketVisuals(inst,large=false){
@@ -3192,7 +3193,7 @@ function itemDetailContent(){if(!openItemDetail)return '';
  const o=owned?statsOf(owned):{...defn,rarity:'Zwykły',name:defn.name,bonus:defn.bonus||{}};
  const wornSlot=owned?Object.keys(state.equip).find(slot=>state.equip[slot]===owned.uid):null;
  const previewSlot=owned?(itemEquipSlots(owned).includes(itemCompareSlot)?itemCompareSlot:itemEquipDefaultSlot(owned)):null;
- const equipActions=!owned||defn.slot==='material'?'':wornSlot?`<button class="primary" data-unequip="${wornSlot}">Zdejmij</button>`:`<button class="primary" data-equip="${escape(owned.uid)}" ${defn.slot==='hand1'?`data-hand="${previewSlot}"`:''} ${defn.slot==='extra'?`data-extra-slot="${previewSlot}"`:''}>Załóż · ${escape(slotLabels[previewSlot]||'wybrany slot')}</button>`;
+ const equipActions=!owned||defn.slot==='material'?'':wornSlot?`<button class="primary" data-unequip="${wornSlot}" ${zone254EquipLocked()?'disabled':''}>Zdejmij</button>`:`<button class="primary" data-equip="${escape(owned.uid)}" ${zone254EquipLocked()?'disabled':''} ${defn.slot==='hand1'?`data-hand="${previewSlot}"`:''} ${defn.slot==='extra'?`data-extra-slot="${previewSlot}"`:''}>Załóż · ${escape(slotLabels[previewSlot]||'wybrany slot')}</button>`;
  return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${escape(o.name)}</h2><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${owned?artifactSocketVisuals(owned,true):''}${itemDetailImage(defn)}</div></div><div class="ashen-item-facts"><p class="small muted">${escape(defn.flavor||'Przedmiot zdobyty na Pustkowiach.')}</p><div class="detail-stat"><span>${weaponSlot(o.slot)?'Obrażenia':o.slot==='material'?'Rodzaj':'Pancerz'}</span><strong>${weaponSlot(o.slot)?`${Number(o.min)||0}–${Number(o.max)||0}`:o.slot==='material'?'Surowiec':String(Number(o.armor)||0)}</strong></div><div class="detail-stat"><span>Rzadkość</span><strong>${escape(o.rarity||'Zwykły')}</strong></div>${owned&&Number.isInteger(owned.socketCapacity)?`<div class="detail-stat"><span>Gniazda artefaktów</span><strong>${owned.socketCapacity===0?"Brak gniazd artefaktów":`${owned.socketCapacity} / 3`}</strong></div>`:""}${owned?`<div class="detail-stat"><span>Ulepszenie</span><strong>+${owned.upgrade||0}</strong></div>`:''}${weaponSlot(defn.slot)?`<div class="detail-stat"><span>Ręce</span><strong>${defn.slot==='hand1'?'Jedna':'Dwie'}</strong></div><div class="detail-stat"><span>Ataki bazowe PvE</span><strong>${Number(o.approvedPvEAttacks)||Number(o.baseAttacks)||1}</strong></div>${o.combatV2?`<div class="detail-stat"><span>Model walki</span><strong>ASHEN 0.5 · test bojowy</strong></div>`:''}`:''}<div class="detail-affix"><strong>${modifierGlyph('prefix',defn,owned?findModifier(prefixDefs,owned.prefix):null)} Prefiks</strong><span>${escape(o.prefixName||'Brak')}</span></div><div class="detail-affix"><strong>${modifierGlyph('suffix',defn,owned?findModifier(suffixDefs,owned.suffix):null)} Sufiks</strong><span>${escape(o.suffixName||'Brak')}</span></div>${owned?`<div class="small muted">${statDetails(o)}${itemBonusSourceHtml(owned)}</div>${itemSetPanel(owned)}${accessorySetItemPanel(owned)}${artifactDetailPanel(owned)}`:''}</div></div>${owned&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}${owned?item060PreviewPanel(owned,wornSlot||previewSlot):''}<div class="actions ashen-modal-equip-actions">${equipActions}${owned&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
 }
 function slotChip(slot,uid){
@@ -3202,7 +3203,7 @@ function slotChip(slot,uid){
  const name=empty?(blocked?'<span class="mini blocked-hand-note" title="Slot zajmuje broń dwuręczna">Zajęta (broń dwuręczna)</span>':'<span class="mini">Puste miejsce</span>'):`<button class="item-view-name mini equipped-item-trigger" data-item-open="${escape(inst.uid)}" title="${escape(o.name)}">${escape(o.name)}</button>${itemAffixBadges(o,def(inst),inst)}${artifactSocketVisuals(inst)}`;
  return `<div class="slot-anchor ${empty?'empty':''} ${blocked?'blocked-by-twohanded':''}" data-slot="${slot}"><div class="label">${label}</div>${icon}${name}</div>`
 }
-function equippedDetail(slot){const uid=state.equip[slot],inst=instance(uid),o=statsOf(inst),blocked=slot==='left'&&state.equip.right&&def(instance(state.equip.right))?.slot==='hand2'; return `<div class="eq-detail"><div>${o?itemIcon(inst):`<div class="iconbox">${svgIcon(slotPlaceholder(slot),'#64717a')}</div>`}</div><div class="grow"><div class="slotname">${slotLabels[slot]}</div>${o?`<button class="item-view-name" style="color:${rarity(inst).color}" data-item-open="${inst.uid}">${escape(o.name)}</button><div class="small muted">${statDetails(o)}${itemBonusSourceHtml(inst)}</div>${itemAffixBadges(o,def(inst),inst)}${affixDetails(o)}<div class="actions"><button data-unequip="${slot}">Zdejmij</button></div>`:`<div class="muted">${blocked?'Zajęta przez broń dwuręczną.':'Brak przedmiotu.'}</div>`}</div></div>`}
+function equippedDetail(slot){const uid=state.equip[slot],inst=instance(uid),o=statsOf(inst),blocked=slot==='left'&&state.equip.right&&def(instance(state.equip.right))?.slot==='hand2'; return `<div class="eq-detail"><div>${o?itemIcon(inst):`<div class="iconbox">${svgIcon(slotPlaceholder(slot),'#64717a')}</div>`}</div><div class="grow"><div class="slotname">${slotLabels[slot]}</div>${o?`<button class="item-view-name" style="color:${rarity(inst).color}" data-item-open="${inst.uid}">${escape(o.name)}</button><div class="small muted">${statDetails(o)}${itemBonusSourceHtml(inst)}</div>${itemAffixBadges(o,def(inst),inst)}${affixDetails(o)}<div class="actions"><button data-unequip="${slot}" ${zone254EquipLocked()?'disabled':''}>Zdejmij</button></div>`:`<div class="muted">${blocked?'Zajęta przez broń dwuręczną.':'Brak przedmiotu.'}</div>`}</div></div>`}
 function itemSummary(inst,o,showSlot=true){return `<div class="itemline"><button class="item-view-icon" data-item-open="${escape(inst.uid)}" aria-label="Otwórz opis: ${escape(o.name)}">${itemIcon(inst)}</button><div class="grow"><button class="item-view-name" data-item-open="${escape(inst.uid)}" style="color:${rarity(inst).color}">${escape(o.name)}</button>${itemAffixBadges(o,def(inst),inst)}</div></div>`}
 
 // Ekonomia v0.1.24: wartości testowe, łatwo zmienialne w jednym miejscu.
@@ -3224,6 +3225,7 @@ function salvageValue(inst){const d=def(inst);if(!d||d.slot==='material')return 
 function saleValue(inst){const o=statsOf(inst);if(!o||o.slot==='material')return 0;const b=ECONOMY.saleBase+(o.min||0)+(o.max||0)+3*(o.armor||0);const m=window.Ashen060QualityBridge.economyMultiplier(inst,'sale',window.Ashen060Quality,ECONOMY);const bonus=Math.min(15,setEngineEffects().effects.saleCreditsPct||0);return Math.max(1,Math.round(b*m*(inst.prefix?ECONOMY.prefixValue:1)*(inst.suffix?ECONOMY.suffixValue:1)*(1+bonus/100)))}
 function salvageLabel(yieldObj){return Object.entries(yieldObj).map(([k,v])=>`${v} × ${materialLabels[k]}`).join(' · ')}
 function disposeItem(uid,mode){
+ if(zone254EquipLocked()){message="Magazyn i operacje na sprzęcie są zablokowane podczas historii Strefy.";render();return}
  const inst=instance(uid),o=statsOf(inst);
  if(!inst||!o||o.slot==='material'){message='Nie można przetworzyć tego przedmiotu.';render();return}
  if(Object.values(state.equip).includes(uid)){message='Najpierw zdejmij ten przedmiot z postaci.';render();return}
@@ -3246,6 +3248,7 @@ function bulkEligibleVisible(filter){return state.inventory.filter(inst=>eligibl
 function bulkSelectedItems(){return state.inventory.filter(inst=>bulkSelected.has(inst.uid)&&eligibleForBulk(inst))}
 function bulkTotals(arr){const mats={};let credits=0;for(const inst of arr){credits+=saleValue(inst);for(const [k,v] of Object.entries(salvageValue(inst))){mats[k]=(mats[k]||0)+v}}return {credits,mats}}
 function disposeBulk(mode){
+ if(zone254EquipLocked()){message="Magazyn i operacje na sprzęcie są zablokowane podczas historii Strefy.";render();return}
  const arr=bulkSelectedItems();if(!arr.length){message='Nie wybrano dostępnych przedmiotów. Założone i zabezpieczone przedmioty są pomijane.';render();return}
  const totals=bulkTotals(arr);const text=mode==='sell'?`${totals.credits} kredytów`:salvageLabel(totals.mats);
  const verb=mode==='sell'?'SPRZEDAĆ':'ROZŁOŻYĆ NA CZĘŚCI';
@@ -3300,6 +3303,7 @@ function workshop(){
  <div class="work-layout"><div class="panel"><h3 style="color:var(--gold);margin-top:0">Przedmioty do ulepszenia (${available.length})</h3><div class="work-list">${available.map(inst=>{const o=statsOf(inst);return `<button class="work-item ${inst.uid===workshopUid?'selected':''}" data-workshop-select="${inst.uid}">${itemIcon(inst,'sm')}<span class="grow"><strong style="color:${rarity(inst).color}">${escape(o.name)}</strong><small>${escape(slotName(o.slot))} · ${escape(statDetails(o))}</small></span>${inst.uid===workshopUid?'◉':''}</button>`}).join('')||'<p class="muted">Brak przedmiotów do ulepszania.</p>'}</div></div><div class="panel"><h3 style="color:var(--gold);margin-top:0">Stanowisko ulepszeń</h3>${current&&cur?`<div class="work-selected">${itemIcon(current)}<div><strong style="color:${rarity(current).color}">${escape(cur.name)}</strong><div class="muted small">Poziom ulepszenia: +${cur.upgrade||0} / +5</div></div></div>${cost?`<div class="work-stats"><div><div class="small muted">Obecnie</div><strong>${weaponSlot(cur.slot)?cur.min+'–'+cur.max+' obrażeń':'Pancerz '+cur.armor}</strong></div><div class="work-arrow">→</div><div><div class="small muted">Po ulepszeniu +${cost.level}</div><strong class="good">${weaponSlot(next.slot)?next.min+'–'+next.max+' obrażeń':'Pancerz '+next.armor}</strong></div></div><div class="work-need"><h4>Koszt ulepszenia</h4>${requirements}</div><p class="small muted">${upgradeCanAfford(cost)?'Masz komplet wymaganych zasobów.': 'Brakuje części zasobów. Zdobądź je przez sprzedaż i rozkładanie niepotrzebnego wyposażenia.'}</p><button class="primary" data-workshop-upgrade="${current.uid}" ${upgradeCanAfford(cost)?'':'disabled'}>Ulepsz do +${cost.level} (100% sukcesu)</button>`:'<div class="notice">Osiągnięto maksymalny poziom +5.</div>'}`:'<p class="muted">Wybierz przedmiot po lewej stronie.</p>'}</div></div>`)
 }
 function applyUpgrade(uid){
+ if(zone254EquipLocked()){message="Nie można ulepszać przedmiotów podczas historii Strefy.";render();return}
  const inst=instance(uid),recipe=upgradeRecipe(inst);
  if(!inst||!recipe){message='Ten przedmiot nie może być dalej ulepszany.';render();return}
  if(!upgradeCanAfford(recipe)){message='Nie masz wystarczających zasobów na to ulepszenie.';render();return}
@@ -3740,7 +3744,7 @@ function equipmentPresetPanel(){
  return `<div class="ashen-preset-entry"><div class="row wrap"><strong>${escape(name)}</strong><span class="tag">${preset?`${ids.length} przedmiotów`:'Pusty'}</span></div>
  ${missing?`<p class="small bad">Brakuje ${missing} zapisanych przedmiotów — wczytanie niedostępne.</p>`:''}
  <div class="actions"><button data-preset-save="${i}" ${state.mission?'disabled':''}>${preset?'Nadpisz':'Zapisz obecny'}</button>
- <button class="primary" data-preset-load="${i}" ${!preset||missing||state.mission?'disabled':''}>Załóż</button>
+ <button class="primary" data-preset-load="${i}" ${!preset||missing||state.mission||zone254EquipLocked()?'disabled':''}>Załóż</button>
  <button data-preset-clear="${i}" ${!preset?'disabled':''}>Usuń</button></div></div>`;
  }).join('')}</div></section>`;
 }
@@ -3755,6 +3759,7 @@ function equipmentPresetSave(i){
  slots[i]={name:clean,equip};message=`Zapisano zestaw: ${clean}.`;save();render();
 }
 function equipmentPresetLoad(i){
+ zone254RequireUnlocked();
  if(state.mission)throw Error('Nie możesz zmieniać ekwipunku podczas wyprawy.');
  const preset=equipmentPresets()[i];if(!preset||!preset.equip)throw Error('Ten zestaw jest pusty.');
  const next=emptyEquipment(),used=new Set();
@@ -3791,7 +3796,7 @@ function inventory(){
  <div class="bulk-summary">Wartość zaznaczonych: <strong>${bulkSum.credits.toLocaleString('pl-PL')} kredytów</strong><br>Materiały z rozłożenia: <strong>${selectedForBulk.length?salvageLabel(bulkSum.mats):'—'}</strong></div>
  <div class="actions"><button class="primary" data-action="bulk-sell" ${selectedForBulk.length?'':'disabled'}>Sprzedaj zaznaczone (${selectedForBulk.length})</button><button data-action="bulk-salvage" ${selectedForBulk.length?'':'disabled'}>Rozłóż zaznaczone (${selectedForBulk.length})</button></div>
  <div class="bulk-hint">Założone i zabezpieczone przedmioty nie mogą zostać zaznaczone. Potwierdzenie pokaże łączną nagrodę. Zaznaczenie nie jest zapisywane między uruchomieniami gry.</div></div>`;
- return section('Ekwipunek',`${equipmentPresetPanel()}${equipmentCatalogPanel()}${artifactStockPanel()}${zLabPanel()}
+ return section('Ekwipunek',`${zone254EquipmentStatus()}${equipmentPresetPanel()}${equipmentCatalogPanel()}${artifactStockPanel()}${zLabPanel()}
  <div class="small muted" style="margin:8px 0 14px">Przedmioty z nowych Wypraw trafiają od razu do ekwipunku. Zakładasz je standardowym przyciskiem „Załóż”. ${Object.values(state.equip).some(uid=>instance(uid)?.qualitySchema==='ashen-v06')?'Serwerowe PvP wymaga jeszcze aktualizacji obsługi nowych statystyk; zapis postaci w chmurze pozostaje dostępny.':''}</div>
  <div class="inventory-premium-intro">
    <div class="inventory-premium-copyblock">
@@ -4236,10 +4241,12 @@ function zone253JournalAndTest(){
  if(page!=='zone'||!window.AshenZone239||!state.created)return;
  const host=document.querySelector('.ashen-zone-239');if(!host)return;
  const session=zone239Read();
+ if(session&&session.status!=='finished'&&!session.equipmentSnapshot)zone239Write(session);
  const completed=new Set(Array.isArray(state.zoneStoryFirstCompletionIds)?state.zoneStoryFirstCompletionIds:[]);
  const storyKey=story=>({'Martwy Las':'martwy-las','Złamany Wiadukt':'zlamany-wiadukt','Serce Anomalii':'serce-anomalii'})[story.region]+':'+story.id;
  const all=window.AshenZone239.fullStories;
  const cleared=all.filter(story=>completed.has(storyKey(story)));
+ if(session&&session.status!=='finished'){const status=document.createElement('div');status.innerHTML=zone254EquipmentStatus();host.insertBefore(status,host.firstChild.nextSibling)}
  const journal=document.createElement('details');journal.className='panel ashen-zone-253-journal';
  const heading=document.createElement('summary');heading.textContent='Dziennik odkryć · '+cleared.length+'/36 ukończonych historii';journal.appendChild(heading);
  const intro=document.createElement('p');intro.className='small muted';intro.textContent='Ukończenie oznacza prawdziwą wyprawę z rozliczonymi nagrodami. Testowe powtórki bez nagród nie zaliczają postępu.';journal.appendChild(intro);
@@ -4304,6 +4311,36 @@ const preview060RestoredDialog=document.querySelector('.ashen-item-modal');
 if(preview060RestoredDialog&&preview060Scroll)preview060RestoredDialog.scrollTop=preview060Scroll;
 let c=$('countdown');if(c)c.textContent=Math.max(0,Math.ceil((state.mission?.ends-Date.now())/1000))+' s'}
 // Testowa opowieść przechowywana osobno, wyłącznie lokalnie — bez synchronizacji chmury.
+// Build 254 — blokada wyposażenia i migawka sprzętu aktywnej historii.
+// Działa również dla powtórek BEZ nagród. Kończy się dopiero po ukończeniu 5. sceny.
+function zone254EquipLocked(){
+ const session=zone239Read();
+ return !!session&&(session.status==='playing'||session.status==='combat_pending');
+}
+function zone254Snapshot(){
+ const slots={};
+ for(const slot of Object.keys(slotLabels).sort()){
+  const uid=state.equip[slot]||null,inst=uid?instance(uid):null;
+  slots[slot]={uid,upgrade:inst?Number(inst.upgrade)||0:null,
+   sockets:inst?Array.isArray(inst.socketedArtifacts)?inst.socketedArtifacts.slice():[]:[]};
+ }
+ return {version:1,slots,dominantHand:state.dominantHand||'right'};
+}
+function zone254RequireUnlocked(){
+ if(zone254EquipLocked())throw Error('Wyposażenie i gniazda artefaktów są zablokowane podczas aktywnej historii Strefy Anomalii. Dokończ pięć scen, aby ponownie zmieniać ekwipunek.');
+}
+function zone254VerifySnapshot(session){
+ if(!session?.equipmentSnapshot)return;
+ if(JSON.stringify(zone254Snapshot())!==JSON.stringify(session.equipmentSnapshot))
+  throw Error('Wyposażenie różni się od zestawu zapisanego przy wejściu do Strefy. Przywróć zapisane przedmioty przed kontynuacją; gra nie naliczy walki na zmienionym zestawie.');
+}
+function zone254EquipmentStatus(){
+ const session=zone239Read();
+ if(!session||session.status==='finished')return '';
+ const snap=session.equipmentSnapshot;
+ const names=snap?Object.values(snap.slots).filter(x=>x.uid).length:0;
+ return `<section class="panel section ashen-zone-254-lock" role="status"><strong>🔒 Ekwipunek zablokowany — aktywna historia Strefy Anomalii</strong><p class="small muted">Zestaw zapamiętany przy wejściu: ${names} wyposażonych egzemplarzy. W trakcie przygody nie możesz zmieniać przedmiotów, presetów ani osadzonych artefaktów. Blokada znika automatycznie po zakończeniu opowieści.</p></section>`;
+}
 function zone239StorageKey(){return KEY+':zone239:'+devActiveId()}
 function zone239Read(){try{const x=localStorage.getItem(zone239StorageKey());return x?JSON.parse(x):null}catch{return null}}
 // Build 245: jednorazowe wejscie testowe Z NAGRODAMI po wprowadzeniu Build 244.
@@ -4369,7 +4406,7 @@ function zone251StartTest(){
  try{zone239Write(window.AshenZone239.initial({story:'dom-pod-korzeniami',luck:explorationStats().luck}));}
  catch(err){localStorage.removeItem(key);throw err;}
 }
-function zone239Write(x){const key=zone239StorageKey();const str=JSON.stringify(x);localStorage.setItem(key,str);if(localStorage.getItem(key)!==str)throw Error('Nie udało się potwierdzić zapisu sceny Strefy.')}
+function zone239Write(x){if(x&&(x.status==='playing'||x.status==='combat_pending')&&!x.equipmentSnapshot)x.equipmentSnapshot=zone254Snapshot();if(x&&x.equipmentSnapshot&&!x.startAttributes)x.startAttributes=attrs();const key=zone239StorageKey();const str=JSON.stringify(x);localStorage.setItem(key,str);if(localStorage.getItem(key)!==str)throw Error('Nie udało się potwierdzić zapisu sceny Strefy.')}
 // Build 244: rozliczenie tylko raz. Idempotencja w tym samym zapisie co magazyn i zlom.
 // Po awarii pomiedzy zapisem wyniku a nadaniem nagrody mozna bezpiecznie wznowic.
 function zone244Claim(session){
@@ -4442,16 +4479,16 @@ function updateZoneResonator(){
  const fill=bar?.querySelector('span');if(fill)fill.style.width=pct+'%';
 }
 
-function act(e){if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.RESONATOR_COOLDOWN_MS:null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:explorationStats().luck}));render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-start')){try{const current=zone239Read();if(!current||window.AshenZone239.resonator(current).ready)zone239Write(window.AshenZone239.initial({story:b.dataset.zoneStart,luck:explorationStats().luck}));else throw Error('Rezonator nadal się regeneruje lub przygoda trwa.');render()}catch(err){message=err.message;render()}return}
+function act(e){if(zone254EquipLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie i rozwój postaci są zablokowane do zakończenia aktywnej historii Strefy Anomalii.';render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.RESONATOR_COOLDOWN_MS:null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:explorationStats().luck}));render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-start')){try{if(state.mission)throw Error('Nie można wejść do Strefy w trakcie zwykłej wyprawy.');const current=zone239Read();if(!current||window.AshenZone239.resonator(current).ready)zone239Write(window.AshenZone239.initial({story:b.dataset.zoneStart,luck:explorationStats().luck}));else throw Error('Rezonator nadal się regeneruje lub przygoda trwa.');render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-reward-test')){try{zone245StartRewardTest();render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-reward-test-246')){try{zone246StartRewardTest();render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-test-252')){try{zone252StartTest(document.getElementById('zone-252-test-story')?.value);render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-test-251')){try{zone251StartTest();render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-choice')){try{if(state.mission)throw Error('Nie można testować Strefy podczas wyprawy.');const session=zone239Read();window.AshenZone239.pick(session,Number(b.dataset.zoneChoice),attrs());if(session.status==='finished'&&session.rewardSystemVersion===244&&!session.testMode){const catalog=window.Ashen060Catalog?.artifact_effects||[];const names=[...new Set(catalog.map(x=>x.artifact).filter(Boolean))];window.AshenZone244Rewards.roll(session,{names});window.AshenZone244Rewards.enrich(session);}zone239Write(session);if(session.reward)zone244Claim(session);render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-choice')){try{if(state.mission)throw Error('Nie można testować Strefy podczas wyprawy.');const session=zone239Read();zone254VerifySnapshot(session);window.AshenZone239.pick(session,Number(b.dataset.zoneChoice),session.startAttributes||attrs());if(session.status==='finished'&&session.rewardSystemVersion===244&&!session.testMode){const catalog=window.Ashen060Catalog?.artifact_effects||[];const names=[...new Set(catalog.map(x=>x.artifact).filter(Boolean))];window.AshenZone244Rewards.roll(session,{names});window.AshenZone244Rewards.enrich(session);}zone239Write(session);if(session.reward)zone244Claim(session);render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-fight')){try{
  if(state.mission)throw Error('Nie można walczyć w Strefie podczas wyprawy.');
- const session=zone239Read();if(session?.status!=='combat_pending')throw Error('Walka już została rozstrzygnięta.');
+ const session=zone239Read();if(session?.status!=='combat_pending')throw Error('Walka już została rozstrzygnięta.');zone254VerifySnapshot(session);
  const event=window.AshenZone239.encounter(session);
  const l=Math.max(1,Number(state.level)||1),bonus=Math.min(3,Math.floor(l/12));
  // Decyzje zmieniają trudność istniejącej walki, nie tworzymy nowego silnika.
@@ -4491,9 +4528,9 @@ if(b.hasAttribute('data-preset-save')||b.hasAttribute('data-preset-load')||b.has
   if(action==='save')equipmentPresetSave(i);else if(action==='load')equipmentPresetLoad(i);else equipmentPresetClear(i);
  }catch(err){message=err.message;render()}return;
 }
-if(b.dataset.invGroup){const groups={all:'all',sockets:'socketed',weapons:'weapons-all',clothing:'clothing-all',accessories:'accessories-all',artifacts:'artifacts-all'};if(Object.prototype.hasOwnProperty.call(groups,b.dataset.invGroup)){invGroup=b.dataset.invGroup;invFilter=groups[invGroup];render()}return}if(b.dataset.filter){invFilter=b.dataset.filter;render();return}if(b.dataset.inspect){selectedUid=b.dataset.inspect;render();return}if(b.dataset.action==='close-inspect'){selectedUid=null;render();return}if(b.dataset.unequip){if(state.mission){message='Nie możesz zmieniać ekwipunku podczas wyprawy.';render();return}let slot=b.dataset.unequip;if(slot in state.equip){state.equip[slot]=null;openItemDetail=null;message='Zdjęto przedmiot.';save();render()}return}
+if(b.dataset.invGroup){const groups={all:'all',sockets:'socketed',weapons:'weapons-all',clothing:'clothing-all',accessories:'accessories-all',artifacts:'artifacts-all'};if(Object.prototype.hasOwnProperty.call(groups,b.dataset.invGroup)){invGroup=b.dataset.invGroup;invFilter=groups[invGroup];render()}return}if(b.dataset.filter){invFilter=b.dataset.filter;render();return}if(b.dataset.inspect){selectedUid=b.dataset.inspect;render();return}if(b.dataset.action==='close-inspect'){selectedUid=null;render();return}if(b.dataset.unequip){if(state.mission||zone254EquipLocked()){message='Nie możesz zmieniać ekwipunku podczas wyprawy lub historii Strefy Anomalii.';render();return}let slot=b.dataset.unequip;if(slot in state.equip){state.equip[slot]=null;openItemDetail=null;message='Zdjęto przedmiot.';save();render()}return}
 if(b.dataset.equip!==undefined){
- if(state.mission){message='Nie możesz zmieniać ekwipunku podczas wyprawy.';render();return}
+ if(state.mission||zone254EquipLocked()){message='Nie możesz zmieniać ekwipunku podczas wyprawy lub historii Strefy Anomalii.';render();return}
  // W razie niezgodnego przedmiotu nie kończymy bez wyjaśnienia.
  const inst=instance(b.dataset.equip),obj=def(inst);
  if(!inst||!obj||obj.slot==='material'){

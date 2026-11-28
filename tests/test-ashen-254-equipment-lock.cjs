@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const base=__dirname+'/..',ctx={window:{},Date,Math};
+vm.runInNewContext(fs.readFileSync(base+'/js/ashen-zone-239.js','utf8'),ctx);
+const z=ctx.window.AshenZone239,game=fs.readFileSync(base+'/js/game.js','utf8');
+const expected=['function zone254EquipLocked()','function zone254Snapshot()','function zone254VerifySnapshot(session)','function zone254RequireUnlocked()','function zone254EquipmentStatus()',"if(x&&(x.status==='playing'||x.status==='combat_pending')&&!x.equipmentSnapshot)x.equipmentSnapshot=zone254Snapshot();",'zone254RequireUnlocked();',"const session=zone239Read();zone254VerifySnapshot(session);",'data-preset-load','data-socket-install','data-socket-remove','data-workshop-upgrade','zone254EquipLocked()','session.startAttributes||attrs()'];
+for(const x of expected)assert(game.includes(x),'Missing '+x);
+assert.equal(z.fullStories.length,36);
+const first=z.initial({story:'ostatni-sygnal'});assert.equal(first.status,'playing');
+for(let i=0;i<4;i++)z.pick(first,i%3,{},()=>0);assert.equal(first.status,'combat_pending');
+z.setCombat(first,{won:true});z.pick(first,1,{},()=>0);assert.equal(first.status,'finished');
+const test=z.initial({testMode:true,cooldownUntil:Date.now()+1000,story:'dom-pod-korzeniami'});assert.equal(test.testMode,true);
+assert(fs.readFileSync(base+'/index.html','utf8').includes('Build 254'));
+console.log('PASS 254: equipment+socket+workshop guards, snapshot persisted, 36 stories, test sessions, build');
