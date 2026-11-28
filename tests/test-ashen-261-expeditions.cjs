@@ -26,6 +26,6 @@ assert(game.includes('<h4>Zdobyte łupy</h4>${missionLootDetails(r)}'));
 assert(!game.includes('data-mission-detail="loot"'));
 assert(!game.includes('Pustkowia czekają'));
 assert(!game.includes('Każda wyprawa to nowa opowieść.'));
-assert(html.includes('Build 262')&&html.includes('game.js?v=262')&&html.includes('style.css?v=262-zone'));
+assert(html.includes('Build 263')&&html.includes('game.js?v=263')&&html.includes('style.css?v=263-zone'));
 assert(css.includes('ASHEN 261 — Wyprawy bez dekoracyjnego bocznego panelu'));
 console.log('ASHEN 261: polska odmiana, zintegrowany raport, usuniecie bannera, grafika i cache OK');
