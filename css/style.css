@@ -1591,3 +1591,29 @@ body.arena-report-modal-open{overflow:hidden}
 /* ASHEN 261 — Wyprawy bez dekoracyjnego bocznego panelu */
 .mission-screen .mission-board{display:block;max-width:none;}
 .mission-screen .mission-stage{width:100%;min-width:0;}
+
+/* ASHEN 262 — wizualna baza frakcji i test rozwoju 0–5 */
+.ashen-clan-page .faction-visual-board{border:1px solid rgba(201,164,101,.36);border-radius:13px;background:#171c1d;padding:12px;margin:12px 0 16px;box-shadow:0 12px 35px rgba(0,0,0,.2)}
+.ashen-clan-page .faction-visual-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.ashen-clan-page .faction-visual-title h3{margin:5px 0 0;color:#e5c694;font-size:1.26rem}
+.ashen-clan-page .faction-base-scene{position:relative;overflow:hidden;border:1px solid #49433a;border-radius:8px;aspect-ratio:1648 / 928;background:#272a29 url('../assets/faction/base/compound.webp') center / cover no-repeat}
+.ashen-clan-page .faction-base-overlay{position:absolute;inset:26% 5% 19%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:0 2%;align-items:center;justify-items:center}
+.ashen-clan-page .faction-scene-plot{position:relative;width:100%;height:100%;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;min-width:0}
+.ashen-clan-page .faction-scene-plot img{width:100%;height:90%;object-fit:contain;filter:drop-shadow(0 10px 6px rgba(0,0,0,.55));transition:filter .15s,transform .15s}
+.ashen-clan-page .faction-scene-plot:hover img,.ashen-clan-page .faction-scene-plot:focus-visible img,.ashen-clan-page .faction-scene-plot.selected img{filter:drop-shadow(0 6px 6px #000) drop-shadow(0 0 7px rgba(231,177,89,.85));transform:scale(1.05)}
+.ashen-clan-page .faction-plot-caption{position:absolute;bottom:-6px;color:#f5e4c6!important;font-weight:600;background:rgba(12,18,18,.84);border:1px solid rgba(214,171,93,.7);border-radius:5px;padding:2px 6px;font-size:clamp(8px,1.1vw,12px);white-space:nowrap;max-width:100%;text-overflow:ellipsis;overflow:hidden}
+.ashen-clan-page .faction-plot-caption b{color:#e9bb78}
+.ashen-clan-page .faction-building-inspector{display:flex;gap:14px;align-items:center;border:1px solid rgba(197,156,98,.24);border-radius:10px;margin-top:12px;padding:12px;background:rgba(0,0,0,.24)}
+.ashen-clan-page .faction-building-inspector>img{width:clamp(105px,26%,190px);flex-shrink:0;max-height:140px;object-fit:contain;background:radial-gradient(ellipse,rgba(161,136,102,.14),transparent 72%)}
+.ashen-clan-page .faction-inspector-content h4{margin:0 0 6px;color:#dfb879;font-size:1.09rem}
+.ashen-clan-page .faction-inspector-content p{margin:5px 0;line-height:1.4}
+.ashen-clan-page .faction-preview-warning{color:#f3c68a!important;border-left:3px solid #d5a35b;padding:6px 10px;background:rgba(125,84,29,.17);font-size:.87rem}
+.ashen-clan-page .faction-preview-panel{padding:10px;margin-top:10px;border:1px solid rgba(195,153,88,.31);border-radius:9px;background:rgba(89,71,41,.16)}
+.ashen-clan-page .faction-preview-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:9px}
+.ashen-clan-page .faction-preview-top .actions{display:flex;flex-wrap:wrap;gap:5px}
+.ashen-clan-page .faction-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.ashen-clan-page .faction-preview-mini{display:flex;align-items:center;justify-content:space-between;gap:5px;border-bottom:1px solid rgba(203,169,116,.15);padding:4px 0;font-size:.88rem}
+.ashen-clan-page .faction-preview-steps{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.ashen-clan-page .faction-preview-steps button{min-width:34px;padding:5px 9px}
+.ashen-clan-page .faction-preview-steps strong{min-width:30px;text-align:center}
+@media(max-width:680px){.ashen-clan-page .faction-base-overlay{inset:24% 4% 19%}.ashen-clan-page .faction-plot-caption{font-size:8px;padding:1px 3px}.ashen-clan-page .faction-preview-grid{grid-template-columns:1fr}.ashen-clan-page .faction-building-inspector{align-items:flex-start}.ashen-clan-page .faction-building-inspector>img{width:110px}}

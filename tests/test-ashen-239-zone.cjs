@@ -38,5 +38,5 @@ assert(game.includes("zone:()=>window.AshenZone239?.html(zone244Reconcile())"));
 assert(game.includes('const artifactFind=null;'));
 assert(!game.includes('rollExpeditionArtifact(loc)'));
 assert(html.includes('ashen-zone-239.js?v=260'));
-assert(html.indexOf('ashen-zone-239.js?v=260')<html.indexOf('game.js?v=261'));
+assert(html.indexOf('ashen-zone-239.js?v=260')<html.indexOf('game.js?v=262'));
 console.log('PASS ASHEN 239: 5 scen, 15 opcji, save/reload, jeden raport walki, bez duplikacji losowania, artefakty poza zwykłymi wyprawami');

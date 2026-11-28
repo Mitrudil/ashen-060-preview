@@ -12,7 +12,7 @@ const combat=slice('function combatPanel(){','const ATTRIBUTE_HELP=');
 const set=slice('function setSummaryCard(r){','// ASHEN 0.4.7.2');
 const acc=slice('function accessorySetPanel(){','function accessorySetItemPanel(');
 const art=slice('function characterArtifactsPanel(){','function attrs(){');
-assert(html.includes('Build 261'));
+assert(html.includes('Build 262'));
 assert.equal((character.match(/character-attr-grid/g)||[]).length,1);
 assert(character.indexOf('Statystyki postaci') < character.indexOf('AKTYWNY TOWARZYSZ'));
 assert(character.indexOf('Statystyki postaci') < character.indexOf('AKTUALNY TRANSPORT'));
