@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');const path=require('node:path');const vm=require('node:vm');
+const root=path.join(__dirname,'..');const w={};
+vm.runInNewContext(fs.readFileSync(path.join(root,'js/ashen-faction-visual.js'),'utf8'),{window:w});
+let clickHandler,renders=0;
+w.ASHEN_FORCE_RENDER=()=>renders++;
+const doc={addEventListener:(type,fn)=>{if(type==='click')clickHandler=fn}};
+vm.runInNewContext(fs.readFileSync(path.join(root,'js/clans.js'),'utf8'),{window:w,document:doc,console});
+function click(dataset,has='not-present'){
+ const btn={dataset,hasAttribute:k=>k===has,closest:k=>k==='button'?btn:null};
+ clickHandler({target:btn});return w.ASHEN_CLANS.html();
+}
+let html=w.ASHEN_CLANS.html();
+assert.ok(html.includes('🧪 Podgląd budynków 0–5 · bez kosztów'));
+assert.equal((html.match(/data-faction-preview-step=/g)||[]).length,6*2);
+assert.ok(!html.includes('TRYB TESTOWY'));
+html=click({factionPreviewStep:'command:1'});
+assert.ok(html.includes('TRYB TESTOWY'));
+assert.ok(html.includes('command-1.webp'));
+html=click({factionPreviewStep:'command:1'});
+assert.ok(html.includes('command-2.webp'));
+html=click({factionPreviewAll:'5'});
+assert.ok(html.includes('command-5.webp'));
+assert.ok(html.includes('warehouse-5.webp'));
+html=click({},'data-faction-preview-reset');
+assert.ok(!html.includes('TRYB TESTOWY'));
+assert.ok(html.includes('command-0.svg'));
+assert.ok(html.includes('data-faction-preview-step="command:1"'));
+html=click({factionPreviewAll:'5'});
+assert.ok(html.includes('command-5.webp'));
+assert.ok(renders>=5);
+assert.ok(!fs.readFileSync(path.join(root,'js/clans.js'),'utf8').includes('localStorage.setItem'));
+console.log('PASS 264: always-visible direct +/- controls, offline preview, reset, all 5, no SQL');
