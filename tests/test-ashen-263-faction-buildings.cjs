@@ -7,7 +7,7 @@ for(const id of v.ids){let hashes=new Set();for(let lvl=0;lvl<=5;lvl++){
  const buff=fs.readFileSync(file);assert.ok(buff.length>(lvl===0?200:25000),file+' incomplete');
  if(lvl)assert.equal(buff.toString('ascii',0,4),'RIFF');hashes.add(require('node:crypto').createHash('sha256').update(buff).digest('hex'));}
  assert.equal(hashes.size,6,id+' missing distinct graphic stages');}
-const clans=fs.readFileSync(path.join(base,'js/clans.js'),'utf8');assert.ok(clans.includes('visual.src(b.id,view[b.id])'));
+const clans=fs.readFileSync(path.join(base,'js/clans.js'),'utf8');assert.ok(clans.includes('visual.src(b.id,level)'));
 assert.ok(clans.includes('visual.src(selected.id,shown)'));
 for(const action of ['data-faction-preview-toggle','data-faction-preview-step','data-faction-preview-all','data-faction-preview-reset'])assert.ok(clans.includes(action));
 console.log('PASS 263: illustrated distinct faction buildings 1–5, zero level, controls & real data kept');
