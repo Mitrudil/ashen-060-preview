@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'..'),game=fs.readFileSync(path.join(root,'js/game.js'),'utf8'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert(html.includes('Build 264'));
+assert(html.includes('Build 266'));
 assert(game.includes("const SET_TIER_NAMES=Object.freeze({X:'Synergia',Y:'Wzmocnienie',Z:'Mistrzostwo'})"));
 assert(game.includes('Synergia aktywna:')&&game.includes('Wzmocnienie nieaktywne')&&game.includes('Mistrzostwo nieaktywne'));
 assert(game.includes('SET_TIER_NAMES[key]'));

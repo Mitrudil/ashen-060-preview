@@ -1,6 +1,6 @@
 const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');
 const dir=path.join(__dirname,'..');const game=fs.readFileSync(path.join(dir,'js/game.js'),'utf8'),css=fs.readFileSync(path.join(dir,'css/style.css'),'utf8'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
-assert(html.includes('Build 264'));
+assert(html.includes('Build 266'));
 const tiers=game.slice(game.indexOf('function setTierRequirements('),game.indexOf('// ASHEN v0.4.7.8'));
 assert(tiers.includes('Math.ceil((level===2?7:10)') && tiers.includes('function setTierDisplayHtml'));
 assert(tiers.includes('spec?.y')&&tiers.includes('spec?.z')&&tiers.includes('NIEAKTYWNE'));

@@ -20,8 +20,8 @@ assert.equal(v.clean({command:5,warehouse:-8}).command,5);
 assert.equal(v.clean({command:5,warehouse:-8}).warehouse,0);
 assert.equal(Object.keys(v.clean({a:'invalid'})).length,6);
 const js=fs.readFileSync(path.join(root,'js/clans.js'),'utf8');const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert.ok(html.includes('ashen-faction-visual.js?v=265'));assert.ok(html.includes('clans.js?v=265'));
-assert.ok(html.indexOf('ashen-faction-visual.js?v=265')<html.indexOf('clans.js?v=265'));
+assert.ok(html.includes('ashen-faction-visual.js?v=266'));assert.ok(html.includes('clans.js?v=266'));
+assert.ok(html.indexOf('ashen-faction-visual.js?v=266')<html.indexOf('clans.js?v=266'));
 assert.ok(js.includes('factionVisualScene(levels)')&&js.includes('factionVisualScene({},true)'));
 for(const action of ['data-faction-preview-toggle','data-faction-preview-step','data-faction-preview-all','data-faction-preview-reset','data-faction-plot'])assert.ok(js.includes(action),action);
 assert.ok(js.includes('ashen_faction_base_build'),'real server upgrade preserved');
@@ -45,6 +45,6 @@ page=click('not-used',{factionPreviewAll:'5'});assert.ok(page.includes('command-
 page=click('not-used',{factionPreviewStep:'command:-1'});assert.ok(page.includes('command-4.webp'));
 assert.ok(page.includes('warehouse-5.webp'));
 page=click('data-faction-preview-reset');assert.ok(page.includes('command-0.svg'));
-assert.ok(!page.includes('TRYB TESTOWY')); // Build 264: reset exits preview itself
+assert.ok(!page.includes('TRYB TESTOWY')); // Build 266: reset exits preview itself
 assert.ok(renders>=5);
 console.log('PASS 262: 36 distinct building assets, testing levels 0-5, offline preview, no production DB changes');

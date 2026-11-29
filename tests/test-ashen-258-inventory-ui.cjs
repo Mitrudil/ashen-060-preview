@@ -1,6 +1,6 @@
 const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');
 const root=path.join(__dirname,'..'),game=fs.readFileSync(path.join(root,'js/game.js'),'utf8'),css=fs.readFileSync(path.join(root,'css/style.css'),'utf8'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert(html.includes('Build 264')&&html.includes('style.css?v=264-zone')&&html.includes('game.js?v=264'));
+assert(html.includes('Build 266')&&html.includes('style.css?v=266-zone')&&html.includes('game.js?v=266'));
 const preset=game.slice(game.indexOf('function equipmentPresetPanel(){'),game.indexOf('function equipmentPresetSave(i)'));
 assert(preset.includes('ashen-preset-tile')&&preset.includes('ashen-preset-trigger'));
 assert(preset.includes('ashen-preset-popover')&&preset.includes('ashen-preset-items'));
