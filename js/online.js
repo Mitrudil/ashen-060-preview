@@ -4,7 +4,7 @@
  */
 (()=>{'use strict';
 let opponents=[],reports=[],mail=[],expeditionNotices=[],busy=false,error='',notice='',openedReport=null,openedReportSide='attack',reportContext='pvp',openedMail=null,mailFolder='inbox',loaded=false;
-let timer=null,lastSynced='',syncing=false,dirty=false,observed='',syncMessage='',syncPaused=0;
+let timer=null,lastSynced='',syncing=false,dirty=false,observed='',syncMessage='',syncPaused=0,revisionConflict=false;
 let mailSelected=new Set(),replyDraft='',replyBusy=false;
 let expeditionMailReport=null,expeditionMailLoading=false,expeditionMailError='';
 let openedBattleId=null,shareBusy=false,shareFeedback='',shareTokenCache=new Map(),reportMinimized=false;
@@ -49,7 +49,7 @@ async function refresh(){if(!auth()){opponents=[];reports=[];mail=[];expeditionN
  }catch(e){error='Nie można wczytać PvP online: '+msg(e)+'. Sprawdź, czy uruchomiono 003_online_pvp.sql w projekcie ASHEN.';}finally{busy=false;draw()}}
 function activeRaw(){const slot=cloud()?.currentSlot();if(!slot)return '';return localStorage.getItem(slot==='main'?'ashen-save-v010':'ashen-dev-slot-v021:'+slot)||''}
 async function publish(){
- if(!bound()||syncing||syncPaused)return;
+ if(!bound()||syncing||syncPaused||revisionConflict)return;
  const account=cloud().getSession().user.id,slot=cloud().currentSlot(),project=cloud().getProjectUrl(),current=activeRaw();
  if(!current||current===lastSynced)return;
  syncing=true;syncMessage='Zapisywanie w chmurze…';
@@ -66,8 +66,11 @@ async function publish(){
   // Check identity before sending. Never mix a snapshot from one slot with another account.
   if(!bound()||cloud().currentSlot()!==slot||cloud().getSession()?.user?.id!==account||cloud().getProjectUrl()!==project)return;
   const c=cloud().getClient();
-  const {error:e1}=await c.from('ashen_cloud_saves').upsert({user_id:account,save_data:save,character_name:String(save.name).slice(0,40),character_level:save.level},{onConflict:'user_id'});
-  if(e1)throw e1;
+  const expected=cloud().getRevision();
+  if(expected===null)throw Error('Brak bazowej rewizji. Pobierz postać z chmury lub wyślij ręcznie przed autosave.');
+  const next=await cloud().saveCas(save,expected);
+  if(!bound()||cloud().currentSlot()!==slot||cloud().getSession()?.user?.id!==account||cloud().getProjectUrl()!==project)return;
+  if(!cloud().acceptRevision(expected,next,slot,account,project))throw Error('Rewizja została zmieniona w innej karcie. Pobierz najnowszy zapis.');
   // A profile publication may finish after a new local change; we requeue the latest version.
   let legacyPvpSuspended=false;
   if(snapshot){
@@ -85,7 +88,12 @@ async function publish(){
    lastSynced=current;syncMessage=snapshot?'Zapis i profil PvP zsynchronizowane':legacyPvpSuspended?'Postać zapisana; stary profil PvP zawieszony':'Postać zapisana; stary profil PvP może być nieaktualny (brak SQL 046)';
    if(error.startsWith('Automatyczny zapis'))error='';
   }
- }catch(e){syncMessage='Błąd synchronizacji';error='Automatyczny zapis online: '+msg(e)}
+ }catch(e){
+  const conflict=/STALE_SAVE_REVISION|NIEPOTWIERDZONY_ZAPIS|Brak bazowej rewizji|Zapis w chmurze zmienił się|Rewizja została zmieniona/.test(String(e?.message||e));
+  if(conflict)revisionConflict=true;
+  syncMessage=conflict?'Konflikt zapisu — pobierz postać z chmury':'Błąd synchronizacji';
+  error='Automatyczny zapis online: '+msg(e);
+ }
  finally{
   syncing=false;
   const queued=dirty;dirty=false;
@@ -94,7 +102,7 @@ async function publish(){
  }
 }
 async function flushSync(){
- if(!bound()||syncPaused)return false;
+ if(!bound()||syncPaused||revisionConflict)return false;
  const who=cloud().getSession()?.user?.id,slot=cloud().currentSlot();
  for(let i=0;i<4;i++){
   for(let j=0;syncing&&j<200;j++)await new Promise(r=>setTimeout(r,50));
@@ -105,7 +113,7 @@ async function flushSync(){
  }
  return false;
 }
-function scheduleSync(delay=1800){if(timer)clearTimeout(timer);if(syncPaused)return;timer=setTimeout(()=>{timer=null;void publish()},delay)}
+function scheduleSync(delay=1800){if(timer)clearTimeout(timer);if(syncPaused||revisionConflict)return;timer=setTimeout(()=>{timer=null;void publish()},delay)}
 async function pauseSync(){
  syncPaused++;
  if(timer){clearTimeout(timer);timer=null}
@@ -114,8 +122,8 @@ async function pauseSync(){
 }
 function resumeSync(){syncPaused=Math.max(0,syncPaused-1);if(!syncPaused&&bound())scheduleSync(200)}
 function localChanged(){if(!bound())return;const raw=activeRaw();if(raw===observed)return;observed=raw;if(raw===lastSynced)return;dirty=true;scheduleSync()}
-function published(){lastSynced='';observed='';syncMessage='Oczekuje na synchronizację';if(bound())localChanged();void refresh()}
-function authChanged(){dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;void refresh()}
+function published(){revisionConflict=false;syncPaused=0;lastSynced='';observed='';syncMessage='Oczekuje na synchronizację';if(bound())localChanged();void refresh()}
+function authChanged(){revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;void refresh()}
 async function action(fn){if(busy)return;busy=true;error='';notice='';draw();try{await fn()}catch(e){error=msg(e)}finally{busy=false;draw()}}
 function intro(){if(!auth())return '<p class="muted">Zaloguj się przez ☁ Konto online, aby korzystać z PvP między kontami.</p>';
  if(!bound())return '<p class="muted">W panelu ☁ Konto online wybierz postać, którą chcesz udostępnić innym graczom, i kliknij „Wyślij aktualną postać”. To przypisze ten lokalny profil do konta online. Innych testerów nie synchronizujemy automatycznie.</p>';
