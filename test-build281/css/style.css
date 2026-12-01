@@ -2325,3 +2325,24 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-281-v16-extra b{color:#f0c992}
 .ashen-281-v16-set-details p.ashen-281-v16-footnote{font-size:.69rem;color:#b9a998}
 @media(max-width:620px){.ashen-281-v16-bonus-row{grid-template-columns:1fr}.ashen-281-v16-bonus-row>div{border-top:1px solid #70553b;padding-top:5px}.ashen-281-v16-set-details{padding:10px}}
+
+/* Build 281 V16.1: rozwijanie informacji nie rozciaga sasiednich kart setow.
+   Otwarta karta zajmuje pelny wiersz; kolejne karty wracaja do zwartej siatki. */
+.ashen-281-v5-set-grid{align-items:start;grid-auto-flow:row}
+.ashen-281-v5-set-grid > .ashen-281-v5-set-card{align-self:start;min-height:0}
+.ashen-281-v5-set-grid > .ashen-281-v5-set-card:has(.ashen-281-v16-set-info[open]){
+  grid-column:1 / -1;
+  background-size:cover;
+}
+.ashen-281-v5-set-grid > .ashen-281-v5-set-card:has(.ashen-281-v16-set-info[open]) .ashen-281-v16-set-details{
+  max-width:none;
+  margin-top:14px;
+}
+.ashen-281-v5-set-grid > .ashen-281-v5-set-card:has(.ashen-281-v16-set-info[open]) .ashen-281-v16-bonus-row{
+  grid-template-columns:58px repeat(3,minmax(0,1fr));
+  gap:clamp(8px,2vw,20px);
+  padding:12px 14px;
+}
+@media (max-width:620px){
+  .ashen-281-v5-set-grid > .ashen-281-v5-set-card:has(.ashen-281-v16-set-info[open]) .ashen-281-v16-bonus-row{grid-template-columns:1fr;padding:10px}
+}
