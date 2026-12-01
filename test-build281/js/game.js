@@ -1199,6 +1199,37 @@ function characterSetBadge(id,category){
  const img=`<img src="./assets/ui-281/icons/${icon}.webp" alt="" loading="lazy">`;
  return `<span class="ashen-281-v5-set-badge" aria-hidden="true">${img}</span>`;
 }
+// Build 281 V16: complete set information is generated from the same formulas as combat.
+// These numbers are illustrative: they are not active until equipment and quality thresholds are met.
+function characterSetQualitySample(n,threshold){
+ let points=Math.ceil((threshold*n)/3);
+ return Array.from({length:n},()=>{const q=Math.min(4,points);points-=q;return q});
+}
+function characterSetBonusInfo(r,category){
+ const clothing=category==='clothing',cfg=SET_V05_DESIGN[category]?.[r.id];
+ const family=EVOLUTION_V05_FAMILIES.find(x=>x.kind===(clothing?'Odzież':'Akcesoria')&&x.name===r.name);
+ if(!cfg)return '';
+ const max=clothing?6:3,counts=clothing?[3,4,5,6]:[3];
+ const tierHtml=(n,tier)=>{
+  const qualities=tier===1?Array(n).fill(0):characterSetQualitySample(n,tier===2?7:10);
+  const result=evolutionSetFromQuality(r.id,category,qualities);
+  if(!result)return '<span class="small muted">Brak danych</span>';
+  const effects=setEffectChips(result.effects);
+  const minimum=tier===1?'Zwykła jakość':`Suma jakości od ${Math.ceil((tier===2?7:10)*n/3)} pkt`;
+  return `<div class="ashen-281-v16-tier-sample"><small>${escape(minimum)}</small><div class="ashen-281-v16-info-effects">${effects}</div></div>`;
+ };
+ const rows=counts.map(n=>`<div class="ashen-281-v16-bonus-row"><strong>${n}/${max}</strong><div><span class="ashen-281-v16-row-label">Synergia</span>${tierHtml(n,1)}</div><div><span class="ashen-281-v16-row-label">Wzmocnienie</span>${tierHtml(n,2)}</div><div><span class="ashen-281-v16-row-label">Mistrzostwo</span>${tierHtml(n,3)}</div></div>`).join('');
+ const active=r.active?`Obecnie: ${r.count}/${max}, ${r.level===3?'Mistrzostwo':r.level===2?'Wzmocnienie':'Synergia'} aktywne.`:`Obecnie: ${r.count}/${max}; brak aktywnej premii.`;
+ return `<details class="ashen-281-v16-set-info" data-set-info="${escape(r.id)}">
+  <summary aria-label="Wszystkie premie zestawu ${escape(r.name)}" title="Wszystkie premie tego zestawu"><span aria-hidden="true">i</span></summary>
+  <div class="ashen-281-v16-set-details"><header>${characterSetBadge(r.id,category)}<div><strong>${escape(r.name)} — pełne premie</strong><small>${escape(cfg.description||'')} · ${clothing?'Odzież 3–6/6':'Akcesoria 3/3'}</small></div></header>
+  <p>${escape(active)} ${clothing?'Każda kolejna część zwiększa bazowy efekt.':'Efekty działają wyłącznie po założeniu wszystkich trzech akcesoriów.'}</p>
+  <p class="ashen-281-v16-quality-rule"><b>Progi jakości:</b> Synergia — co najmniej ${clothing?'3 elementy':'3/3'}; Wzmocnienie — średnio od 2⅓ pkt jakości; Mistrzostwo — średnio od 3⅓ pkt jakości (skala 0–4).</p>
+  <div class="ashen-281-v16-bonus-table">${rows}</div>
+  ${family?`<div class="ashen-281-v16-extra"><div><b>Efekt Wzmocnienia:</b> ${escape(family.y)}</div><div><b>Zdolność Mistrzostwa:</b> ${escape(family.z)}</div></div>`:''}
+  <p class="ashen-281-v16-footnote">Wartości dla minimalnej jakości osiągającej dany próg, obliczone przez silnik zestawów. Wyższa jakość może zwiększyć premie. To podgląd możliwych efektów, nie aktualne statystyki. Łączne bonusy mogą podlegać limitom; działanie Mistrzostwa zależy od trybu walki.</p>
+  </div></details>`;
+}
 function characterSetOverviewCard(r,category){
  const clothing=category==='clothing', max=clothing?6:3, required=clothing?3:3;
  const active=!!r.active, missing=Math.max(0,required-r.count);
@@ -1207,13 +1238,18 @@ function characterSetOverviewCard(r,category){
  const effect=active?setEffectChips(actual?.effects||r.effects):'';
  const slots=Array.from({length:max},(_,i)=>`<span class="${i<r.count?'is-owned':''}" aria-label="${i<r.count?'Założony element':'Brakujący element'}"></span>`).join('');
  return `<article class="ashen-281-v5-set-card ${active?'is-active':'is-inactive'}">
-   <div class="ashen-281-v5-set-title">${characterSetBadge(r.id,category)}<div><strong>${escape(r.name)}</strong><small>${clothing?'Zestaw odzieży':'Zestaw akcesoriów'}</small></div><b>${r.count}/${max}</b></div>
+   <div class="ashen-281-v5-set-title">${characterSetBadge(r.id,category)}<div><strong>${escape(r.name)}</strong><small>${clothing?'Zestaw odzieży':'Zestaw akcesoriów'}</small></div><b>${r.count}/${max}</b>${characterSetBonusInfo(r,category)}</div>
    <div class="ashen-281-v5-set-slots" aria-label="Założone części: ${r.count} z ${max}">${slots}</div>
    <p class="ashen-281-v5-set-status">${active?'✓':'◇'} ${escape(tier)}</p>
    ${active?`<div class="ashen-281-v5-effect-chips">${effect}</div><p class="ashen-281-v5-quality">${escape(setQualityProgress(r.qualityPoints,r.count))}</p>`:
      `<p class="ashen-281-v5-set-hint">${clothing?'Premia działa od 3 zgodnych części':'Premia działa wyłącznie przy 3/3'}. Brakujące części nie zwiększają aktualnych statystyk.</p>`}
   </article>`;
 }
+document.addEventListener('toggle',e=>{
+ const panel=e.target;
+ if(!panel?.matches?.('.ashen-281-v16-set-info')||!panel.open)return;
+ document.querySelectorAll('.ashen-281-v16-set-info[open]').forEach(other=>{if(other!==panel)other.open=false});
+},true);
 function characterBonusesOverviewPanel(){
  const clothes=setResults(), accessories=accessorySetResults();
  const current=setEngineEffects();const artifact=artifactSocketPassives();
