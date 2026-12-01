@@ -1986,3 +1986,33 @@ body:has(.creation-panel) .ashen-wide-shell,body:has(.creation-panel) .layout,bo
    Modal overlays themselves keep their normal scroll lock. */
 body.arena-report-modal-open:not(:has(.arena-report-overlay)){overflow-y:auto!important;overflow-x:hidden!important}
 html:not(:has(.arena-report-overlay)){overflow-y:auto}
+
+
+/* ASHEN Build 281 V11 — finishing the reference character screen.
+   Visual-only. Dynamic values, combat and offline/online storage unchanged. */
+.ashen-character-shell .ashen-281-v11-seal{position:relative;overflow:visible;isolation:isolate;border-radius:50%;filter:drop-shadow(0 1px 5px #bf833b55)}
+.ashen-character-shell .ashen-281-v11-seal .ashen-281-v11-seal-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.ashen-character-shell .ashen-281-v11-seal .ashen-281-v11-seal-symbol{position:relative;z-index:2;width:57%;height:57%;object-fit:cover;border-radius:50%;filter:brightness(1.17) contrast(1.12);box-shadow:0 0 15px #e6a14a55}
+.ashen-281-visual .ashen-281-node{min-height:119px;padding:12px 19px!important;overflow:visible}
+.ashen-281-visual .ashen-281-node-head{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:56px;padding-right:8px}
+.ashen-281-visual .ashen-281-node-icon{width:50px;height:50px;padding:2px;box-sizing:border-box;overflow:hidden;border-radius:50%;border:2px solid #ae7f40;background:radial-gradient(circle,#50351b,#0d0f11 72%);box-shadow:0 0 0 3px #20160da8,0 0 14px #c7843185,inset 0 0 7px #000}
+.ashen-281-visual .ashen-281-node-icon img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:contrast(1.12) saturate(.95) brightness(1.17)}
+.ashen-281-visual .ashen-281-node-label{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;column-gap:7px;row-gap:2px;min-width:0;font:900 clamp(14px,1.08vw,17px)/1.12 Georgia,serif!important;letter-spacing:.025em;color:#ffe4b2!important;text-shadow:0 2px 3px #000,0 0 11px #19120b}
+.ashen-281-visual .ashen-281-node-label>span{display:inline;white-space:normal;overflow-wrap:normal;word-break:normal;font-variant:small-caps}
+.ashen-281-visual .ashen-281-help-trigger{appearance:none;display:inline-grid;place-items:center;flex:0 0 19px;width:19px;min-width:19px;height:19px;margin:0;padding:0;border:1.5px solid #d5aa6f;border-radius:50%;box-sizing:border-box;background:#15191b;color:#f5d399;font:italic 800 13px/1 Georgia,serif;box-shadow:0 0 4px #000a}
+.ashen-281-visual .ashen-281-help-trigger:hover,.ashen-281-visual .ashen-281-help-trigger[aria-expanded=true]{background:#765021;color:#fff4d8;box-shadow:0 0 7px #c88d48aa}
+.ashen-281-visual .ashen-281-node-value{display:block;position:relative;align-self:center;justify-self:end;min-width:33px;padding:2px 4px 3px 1px;margin:0 3px 0 0;font:900 clamp(26px,2.1vw,33px)/1 Georgia,serif!important;color:#fff4d3;letter-spacing:-.025em;text-shadow:0 3px 5px #000,0 0 9px #24170c}
+.ashen-281-visual .ashen-281-node-sources{padding-inline:6px;min-height:27px}
+.ashen-281-visual .ashen-281-source{gap:6px}
+.ashen-281-visual .ashen-281-source>span{font:800 clamp(10px,.8vw,12px)/1.2 Georgia,serif;letter-spacing:.025em;color:#e5cda6}
+.ashen-281-visual .ashen-281-source>strong{font:900 clamp(13px,1vw,16px)/1 Georgia,serif}
+.ashen-281-visual .ashen-281-node-foot button{margin-right:5px}
+/* The counter should read as part of the central unit, not a floating label. */
+.ashen-281-visual .ashen-281-hub-points{bottom:-21px!important;box-shadow:0 0 0 3px #120f0a,0 0 0 5px #9f6b35,0 7px 12px #000d,inset 0 1px 4px #ffcf7e66,0 0 17px #e3963366!important}
+.ashen-281-visual .ashen-281-hub-points:before{content:'';position:absolute;left:calc(50% - 13px);top:-12px;width:26px;height:10px;border-inline:2px solid #aa7740;background:linear-gradient(90deg,#2c1b0e,#a0773b 48%,#36200b);z-index:-1}
+.ashen-character-shell .character-figure-panel .character-sidevisual{border:2px solid #8e6d42;border-radius:7px;box-shadow:inset 0 0 14px #000c,0 0 0 2px #181613,0 0 8px #9e6d2d42}
+.ashen-character-shell .character-figure-panel .character-sidecard{border-color:#a98354a0;background:linear-gradient(140deg,#2b2521f5,#11171bea)}
+@media(max-width:1300px){.ashen-281-visual .ashen-281-node-head{grid-template-columns:44px minmax(0,1fr) auto;gap:7px;padding-right:5px}.ashen-281-visual .ashen-281-node-icon{width:43px;height:43px}.ashen-281-visual .ashen-281-node-label{font-size:clamp(12px,1.05vw,15px)!important}.ashen-281-visual .ashen-281-node-value{font-size:clamp(24px,2vw,29px)!important}}
+@media(max-width:1050px){.ashen-281-visual .ashen-281-node{padding:10px 12px!important}.ashen-281-visual .ashen-281-node-head{grid-template-columns:40px minmax(0,1fr) auto;gap:5px}.ashen-281-visual .ashen-281-node-icon{width:39px;height:39px}.ashen-281-visual .ashen-281-node-label{font-size:13px!important}.ashen-281-visual .ashen-281-node-value{font-size:25px!important}.ashen-281-visual .ashen-281-node-sources{gap:4px;padding-inline:0}.ashen-281-visual .ashen-281-source>span{font-size:10px}.ashen-281-visual .ashen-281-source>strong{font-size:13px}}
+@media(max-width:760px){.ashen-281-visual .ashen-281-node-head{grid-template-columns:48px minmax(0,1fr) auto;gap:8px}.ashen-281-visual .ashen-281-node-icon{width:47px;height:47px}.ashen-281-visual .ashen-281-node-label{font-size:15px!important}.ashen-281-visual .ashen-281-node-value{font-size:29px!important}.ashen-281-visual .ashen-281-node{min-height:122px}}
+@media(max-width:430px){.ashen-281-visual .ashen-281-node{padding:13px 20px!important}.ashen-281-visual .ashen-281-node-head{grid-template-columns:50px minmax(0,1fr) auto}.ashen-281-visual .ashen-281-node-icon{width:49px;height:49px}.ashen-281-visual .ashen-281-node-label{font-size:17px!important}}
