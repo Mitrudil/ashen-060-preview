@@ -2346,3 +2346,21 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 @media (max-width:620px){
   .ashen-281-v5-set-grid > .ashen-281-v5-set-card:has(.ashen-281-v16-set-info[open]) .ashen-281-v16-bonus-row{grid-template-columns:1fr;padding:10px}
 }
+
+/* Build 281 V16.2 — compact cards on both columns; one full-width preview BELOW its entire group. */
+.ashen-281-v5-set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;grid-auto-flow:row}
+.ashen-281-v5-set-grid>.ashen-281-v5-set-card{grid-column:auto;align-self:start;min-height:0}
+.ashen-281-v16-2-info-button{position:absolute;top:2px;right:0;width:28px;height:28px;display:grid;place-items:center;cursor:pointer;border:1px solid #c99a5c;border-radius:50%;background:#151314;color:#ffdfa7;box-shadow:0 0 10px #ba722930;font:800 16px/1 Georgia,serif;z-index:2;padding:0}
+.ashen-281-v16-2-info-button[aria-expanded=true]{color:#17110c;background:#f3c881}
+.ashen-281-v16-2-info-button:focus-visible{outline:2px solid #ffe6af;outline-offset:3px}
+.ashen-281-v16-2-detail-host[hidden]{display:none!important}
+.ashen-281-v16-2-detail-host{min-width:0;margin:13px 0 21px;animation:ashen-v16-2-reveal .18s ease-out}
+.ashen-281-v16-2-detail-host>.ashen-281-v16-set-details{width:100%;margin:0;padding:20px;box-sizing:border-box}
+.ashen-281-v16-2-detail-host .ashen-281-v16-bonus-row{grid-template-columns:70px repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);padding:14px 16px}
+.ashen-281-v16-2-detail-host .ashen-281-v16-row-label{font-size:.84rem}
+.ashen-281-v16-2-detail-host .ashen-281-v16-tier-sample small{font-size:.76rem}
+.ashen-281-v16-2-detail-host .ashen-281-v16-info-effects .ashen-257-effect{font-size:.76rem;line-height:1.35}
+.ashen-281-v16-2-detail-host .ashen-281-v16-set-details>p{font-size:.85rem}
+@keyframes ashen-v16-2-reveal{from{opacity:.5;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.ashen-281-v5-set-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.ashen-281-v16-2-detail-host>.ashen-281-v16-set-details{padding:10px}.ashen-281-v16-2-detail-host .ashen-281-v16-bonus-row{grid-template-columns:1fr;padding:12px}.ashen-281-v16-2-detail-host .ashen-281-v16-bonus-row>div{border-top:1px solid #70553b;padding-top:6px}}

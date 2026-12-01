@@ -1220,15 +1220,14 @@ function characterSetBonusInfo(r,category){
  };
  const rows=counts.map(n=>`<div class="ashen-281-v16-bonus-row"><strong>${n}/${max}</strong><div><span class="ashen-281-v16-row-label">Synergia</span>${tierHtml(n,1)}</div><div><span class="ashen-281-v16-row-label">Wzmocnienie</span>${tierHtml(n,2)}</div><div><span class="ashen-281-v16-row-label">Mistrzostwo</span>${tierHtml(n,3)}</div></div>`).join('');
  const active=r.active?`Obecnie: ${r.count}/${max}, ${r.level===3?'Mistrzostwo':r.level===2?'Wzmocnienie':'Synergia'} aktywne.`:`Obecnie: ${r.count}/${max}; brak aktywnej premii.`;
- return `<details class="ashen-281-v16-set-info" data-set-info="${escape(r.id)}">
-  <summary aria-label="Wszystkie premie zestawu ${escape(r.name)}" title="Wszystkie premie tego zestawu"><span aria-hidden="true">i</span></summary>
-  <div class="ashen-281-v16-set-details"><header>${characterSetBadge(r.id,category)}<div><strong>${escape(r.name)} — pełne premie</strong><small>${escape(cfg.description||'')} · ${clothing?'Odzież 3–6/6':'Akcesoria 3/3'}</small></div></header>
+ return `<button type="button" class="ashen-281-v16-2-info-button" data-set-info-trigger="${escape(r.id)}" aria-label="Wszystkie premie zestawu ${escape(r.name)}" aria-expanded="false" title="Wszystkie premie tego zestawu"><span aria-hidden="true">i</span></button>
+ <template class="ashen-281-v16-2-info-template"><div class="ashen-281-v16-set-details"><header>${characterSetBadge(r.id,category)}<div><strong>${escape(r.name)} — pełne premie</strong><small>${escape(cfg.description||'')} · ${clothing?'Odzież 3–6/6':'Akcesoria 3/3'}</small></div></header>
   <p>${escape(active)} ${clothing?'Każda kolejna część zwiększa bazowy efekt.':'Efekty działają wyłącznie po założeniu wszystkich trzech akcesoriów.'}</p>
   <p class="ashen-281-v16-quality-rule"><b>Progi jakości:</b> Synergia — co najmniej ${clothing?'3 elementy':'3/3'}; Wzmocnienie — średnio od 2⅓ pkt jakości; Mistrzostwo — średnio od 3⅓ pkt jakości (skala 0–4).</p>
   <div class="ashen-281-v16-bonus-table">${rows}</div>
   ${family?`<div class="ashen-281-v16-extra"><div><b>Efekt Wzmocnienia:</b> ${escape(family.y)}</div><div><b>Zdolność Mistrzostwa:</b> ${escape(family.z)}</div></div>`:''}
   <p class="ashen-281-v16-footnote">Wartości dla minimalnej jakości osiągającej dany próg, obliczone przez silnik zestawów. Wyższa jakość może zwiększyć premie. To podgląd możliwych efektów, nie aktualne statystyki. Łączne bonusy mogą podlegać limitom; działanie Mistrzostwa zależy od trybu walki.</p>
-  </div></details>`;
+  </div></template>`;
 }
 function characterSetOverviewCard(r,category){
  const clothing=category==='clothing', max=clothing?6:3, required=clothing?3:3;
@@ -1245,11 +1244,26 @@ function characterSetOverviewCard(r,category){
      `<p class="ashen-281-v5-set-hint">${clothing?'Premia działa od 3 zgodnych części':'Premia działa wyłącznie przy 3/3'}. Brakujące części nie zwiększają aktualnych statystyk.</p>`}
   </article>`;
 }
-document.addEventListener('toggle',e=>{
- const panel=e.target;
- if(!panel?.matches?.('.ashen-281-v16-set-info')||!panel.open)return;
- document.querySelectorAll('.ashen-281-v16-set-info[open]').forEach(other=>{if(other!==panel)other.open=false});
-},true);
+// Build 281 V16.2: A single full-width detail host lives BELOW the two-column set grid.
+// Cards keep their compact height even when the preview of another set is shown.
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest?.('[data-set-info-trigger]');
+ if(!trigger)return;
+ const card=trigger.closest('.ashen-281-v5-set-card');
+ const grid=card?.closest('.ashen-281-v5-set-grid');
+ const host=grid?.nextElementSibling;
+ if(!card||!host?.classList.contains('ashen-281-v16-2-detail-host'))return;
+ const wasExpanded=trigger.getAttribute('aria-expanded')==='true';
+ document.querySelectorAll('[data-set-info-trigger][aria-expanded="true"]').forEach(button=>button.setAttribute('aria-expanded','false'));
+ document.querySelectorAll('.ashen-281-v16-2-detail-host').forEach(panel=>{panel.hidden=true;panel.replaceChildren()});
+ if(wasExpanded)return;
+ const template=card.querySelector('.ashen-281-v16-2-info-template');
+ if(!template)return;
+ host.appendChild(template.content.cloneNode(true));
+ host.hidden=false;
+ host.setAttribute('aria-label','Pełne premie zestawu '+card.querySelector('.ashen-281-v5-set-title strong')?.textContent);
+ trigger.setAttribute('aria-expanded','true');
+});
 function characterBonusesOverviewPanel(){
  const clothes=setResults(), accessories=accessorySetResults();
  const current=setEngineEffects();const artifact=artifactSocketPassives();
@@ -1263,8 +1277,10 @@ function characterBonusesOverviewPanel(){
   <div class="ashen-281-v5-bonuses-head"><span class="ashen-281-v5-eyebrow">WYPOSAŻENIE OCALAŁEGO</span><h3>Premie i rezonans</h3><p>W jednym miejscu zobaczysz, które bonusy faktycznie działają, a do których brakuje elementów.</p></div>
   <div class="ashen-281-v5-group-head"><h4>⬡ Zestawy odzieży</h4><small>Synergia od 3/6 · kolejne elementy rozwijają premie</small></div>
   <div class="ashen-281-v5-set-grid">${clothes.map(r=>characterSetOverviewCard(r,'clothing')).join('')||'<p class="ashen-281-v5-empty">Brak założonych elementów należących do zestawów odzieży.</p>'}</div>
+  <div class="ashen-281-v16-2-detail-host" role="region" aria-live="polite" hidden></div>
   <div class="ashen-281-v5-group-head"><h4>◈ Zestawy akcesoriów</h4><small>Pełen zestaw wymagany: 3/3</small></div>
   <div class="ashen-281-v5-set-grid">${accessories.map(r=>characterSetOverviewCard(r,'accessories')).join('')||'<p class="ashen-281-v5-empty">Brak założonych akcesoriów należących do zestawów.</p>'}</div>
+  <div class="ashen-281-v16-2-detail-host" role="region" aria-live="polite" hidden></div>
   <details class="ashen-281-v5-total"><summary>Łączne premie zestawów po limitach <span>Rozwiń</span></summary>
     <div class="ashen-281-v5-effect-chips">${effects.length?setEffectChips(current.effects):'<span class="small muted">Brak aktywnych premii.</span>'}</div>
     <p>To rzeczywisty wynik aktualnego wyposażenia. Bonusy z brakujących części nie są naliczane.</p></details>
