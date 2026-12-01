@@ -1875,15 +1875,79 @@ body.arena-report-modal-open{overflow:hidden}
 .ashen-281-v8-bunker-card .ashen-room-level-buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .ashen-281-v8-bunker-card .ashen-room-level-buttons button{min-width:36px;flex:1;max-width:52px}
 
-/* ASHEN 281 V8.1 — character creation: restore document vertical scrolling.
-   Scope is limited to the initial character wizard; report dialogs retain their own lock. */
-html:has(.creation-panel),
-body:has(.creation-panel){
-  height:auto!important; min-height:100%!important; max-height:none!important;
-  overflow-x:hidden!important; overflow-y:auto!important;
-  position:static!important; touch-action:pan-y!important;
-}
-body:has(.creation-panel) .ashen-wide-shell,
-body:has(.creation-panel) .layout,
-body:has(.creation-panel) main.main{height:auto!important;max-height:none!important;overflow:visible!important}
-body:has(.creation-panel) .creation-panel{height:auto!important;max-height:none!important;overflow:visible!important}
+
+/* ASHEN 281 V9 — polished character page, presentation only.
+   No changes to character state, combat formulas, item bonuses or cloud storage. */
+.ashen-character-shell .character-top-grid{gap:16px;grid-template-columns:minmax(245px,292px) minmax(0,1fr)}
+.ashen-character-shell .character-figure-panel{gap:9px;padding:10px;border-color:#96724780;background:linear-gradient(180deg,#1d1b19,#10151a 65%);box-shadow:inset 0 0 40px #0008}
+.ashen-character-shell .ashen-281-v9-portrait-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#c39b68;padding:5px 7px;border-bottom:1px solid #98703e65;font-size:.57rem;letter-spacing:.14em;font-weight:800}
+.ashen-character-shell .ashen-281-v9-portrait-caption span:last-child{font-size:.52rem;color:#958575}
+.ashen-character-shell .character-figure-frame{height:345px;padding:4px 6px;border-color:#6e573b99;background:radial-gradient(ellipse at 50% 34%,#394043 0%,#1d2224 56%,#0b0e11 100%);box-shadow:inset 0 0 30px #0009}
+.ashen-character-shell .character-figure-frame img{max-height:332px}
+.ashen-character-shell .character-figure-caption{font:800 .67rem Georgia,serif;letter-spacing:.18em;color:#d4ad74;text-align:center;padding:0 0 4px;margin:0}
+.ashen-character-shell .character-figure-panel .character-sidecards{gap:8px;margin:0}
+.ashen-character-shell .character-figure-panel .character-sidecard{border:1px solid #a87b4670;border-radius:6px;gap:10px;padding:9px;background:linear-gradient(135deg,#242220f4,#12181cee);box-shadow:inset 0 1px 0 #c4935033}
+.ashen-character-shell .character-figure-panel .character-sidevisual{width:67px;height:67px;min-height:67px;border:1px solid #8e6d4280;background:#0d1215}
+.ashen-character-shell .character-figure-panel .character-sidecard{grid-template-columns:67px minmax(0,1fr)}
+.ashen-character-shell .character-figure-panel .character-sidecontent .tag{font-size:.58rem;color:#c99c5f;letter-spacing:.11em}
+.ashen-character-shell .character-figure-panel .character-sidecontent h4{font:700 .93rem Georgia,serif;color:#f5ddb3;margin:3px 0 4px}
+.ashen-character-shell .character-figure-panel .character-sidecontent p{font-size:.69rem;line-height:1.38}
+.ashen-character-shell .character-figure-panel .character-sidecontent button{border:1px solid #a87c4699;border-radius:4px;background:linear-gradient(#3a3530,#232522);color:#e7cda5;font-weight:750;min-height:31px;white-space:normal}
+.ashen-character-shell .character-info-panel{min-width:0}
+.ashen-character-shell .ashen-281-v9-identity{position:relative;overflow:hidden;padding:clamp(13px,2vw,22px);margin-bottom:13px;border:1px solid #b68b4c93;border-radius:10px;background:linear-gradient(105deg,#0d1015f5,#201a15ed 65%,#0d1016ef),url('../assets/ui-281/ruiny-atrybuty.webp') center/cover no-repeat;box-shadow:inset 0 0 38px #0009,0 8px 22px #0005;color:#f8e4bf}
+.ashen-character-shell .ashen-281-v9-identity:before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#654b31,#d9a25d,#533920)}
+.ashen-character-shell .ashen-281-v9-identity-main{display:flex;align-items:center;gap:15px;min-width:0}
+.ashen-character-shell .ashen-281-v9-identity-seal{flex:0 0 73px;height:73px;border-radius:50%;background:#070c0f;display:grid;place-items:center;box-shadow:0 0 12px #b4824a3e}
+.ashen-character-shell .ashen-281-v9-identity-seal img{width:100%;height:100%;object-fit:contain}
+.ashen-character-shell .ashen-281-v9-identity-copy{min-width:0;flex:1}
+.ashen-character-shell .ashen-281-v9-kicker{display:block;color:#cfa46b;letter-spacing:.16em;font-size:.6rem;font-weight:800}
+.ashen-character-shell .ashen-281-v9-identity-name{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:3px 0 5px}
+.ashen-character-shell .ashen-281-v9-identity-name h3{margin:0;color:#ffe1a8;font:800 clamp(1.7rem,2.4vw,2.6rem)/1.12 Georgia,serif;text-shadow:0 2px 6px #000}
+.ashen-character-shell .ashen-281-v9-level{display:flex;align-items:center;gap:7px;border:1px solid #bd8a4c80;background:#0a0c0dc9;color:#bba88f;padding:6px 9px;border-radius:4px;font-size:.64rem;letter-spacing:.08em;font-weight:800}
+.ashen-character-shell .ashen-281-v9-level strong{font:800 1.14rem Georgia,serif;color:#fbd79c}
+.ashen-character-shell .ashen-281-v9-identity-copy p{font-size:.72rem;color:#bdb2a6;line-height:1.4;margin:0;max-width:520px}
+.ashen-character-shell .ashen-281-v9-rename{align-self:flex-start;flex:0 0 auto;border:1px solid #a47d4e;color:#f3d9b7;background:linear-gradient(#332d27,#1a1c1e);border-radius:4px;padding:8px 11px;font-size:.7rem;font-weight:800}
+.ashen-character-shell .ashen-281-v9-identity-lower{margin-top:15px;border-top:1px solid #99744758;padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:end}
+.ashen-character-shell .ashen-281-v9-xp-caption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:.66rem;color:#e5ccaa;font-weight:800}
+.ashen-character-shell .ashen-281-v9-xp-caption strong{letter-spacing:.11em}
+.ashen-character-shell .ashen-281-v9-xp-track{height:10px;border:1px solid #a27b4a75;border-radius:10px;background:#090c0e;overflow:hidden;box-shadow:inset 0 0 7px #000}
+.ashen-character-shell .ashen-281-v9-xp-track span{height:100%;display:block;min-width:0;background:linear-gradient(90deg,#73502c,#d8a75f,#f4c985);box-shadow:0 0 14px #c38947a6}
+.ashen-character-shell .ashen-281-v9-identity-meta{display:flex;align-items:center;gap:15px}
+.ashen-character-shell .ashen-281-v9-meta-item,.ashen-character-shell .ashen-281-v9-hand{display:flex;align-items:center;gap:9px}
+.ashen-character-shell .ashen-281-v9-meta-item{flex-direction:column;align-items:flex-start;gap:2px}
+.ashen-character-shell .ashen-281-v9-hand>div:first-child{display:flex;flex-direction:column;gap:2px}
+.ashen-character-shell .ashen-281-v9-meta-item small,.ashen-character-shell .ashen-281-v9-hand small{font-size:.52rem;color:#ad9c84;letter-spacing:.12em}
+.ashen-character-shell .ashen-281-v9-meta-item strong,.ashen-character-shell .ashen-281-v9-hand strong{font:700 .78rem Georgia,serif;color:#ecd1aa}
+.ashen-character-shell .ashen-281-v9-hand-actions{display:flex;gap:4px}
+.ashen-character-shell .ashen-281-v9-hand-actions button{border:1px solid #a0764290;background:#161819;color:#d4b992;border-radius:4px;padding:6px 8px;font-size:.64rem;font-weight:750}
+.ashen-character-shell .ashen-281-v9-hand-actions button[disabled]{color:#ffe0a6;border-color:#d6a158;background:#694a286e;opacity:1;cursor:default}
+.ashen-character-shell .ashen-281-visual{margin:0}
+.ashen-character-shell .ashen-281-combat{margin-top:14px}
+.ashen-character-shell .ashen-281-v5-bonuses{margin:15px 0 6px;padding:18px}
+.ashen-character-shell .ashen-281-v5-bonuses-head{padding:4px 8px 12px}
+.ashen-character-shell .ashen-281-v5-group-head{margin:15px 0 8px}
+.ashen-character-shell .ashen-281-v5-empty{margin:0;padding:10px 12px}
+.ashen-character-shell .ashen-281-v5-artifacts{padding:12px}
+.ashen-character-shell .ashen-281-v5-total,.ashen-character-shell .ashen-281-v5-resonance{margin-top:10px}
+.ashen-character-shell .ashen-281-v9-empty-bonuses{padding:13px 18px}
+.ashen-character-shell .ashen-281-v9-bonus-summary{display:flex;align-items:center;gap:13px}
+.ashen-character-shell .ashen-281-v9-bonus-emblem{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid #bc8e52;border-radius:50%;background:#0d1014;font-size:1.6rem;color:#c99e63}
+.ashen-character-shell .ashen-281-v9-bonus-summary>div{flex:1;min-width:0}
+.ashen-character-shell .ashen-281-v9-bonus-summary h3{color:#ffe2ae;font:800 1.26rem Georgia,serif;margin:3px 0 4px}
+.ashen-character-shell .ashen-281-v9-bonus-summary p{margin:0;color:#c4b5a2;font-size:.73rem;line-height:1.4}
+.ashen-character-shell .ashen-281-v9-bonus-count{white-space:nowrap;color:#cfa46b;border:1px solid #9670466b;background:#141719cb;border-radius:4px;padding:7px 9px;font-size:.59rem;letter-spacing:.08em;font-weight:800}
+.ashen-character-shell .ashen-281-v9-bonus-info{margin-top:12px;border-top:1px solid #906a3a6a}
+.ashen-character-shell .ashen-281-v9-bonus-info summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:10px 1px 0;color:#e5bd83;font-size:.72rem;font-weight:750}
+.ashen-character-shell .ashen-281-v9-bonus-info summary span{color:#afa092;font-size:.65rem}
+.ashen-character-shell .ashen-281-v9-bonus-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:12px}
+.ashen-character-shell .ashen-281-v9-bonus-rules>div{border:1px solid #755b3c70;border-radius:5px;background:#111417de;padding:11px}
+.ashen-character-shell .ashen-281-v9-bonus-rules strong{color:#eac18a;font-size:.76rem}
+.ashen-character-shell .ashen-281-v9-bonus-rules p{color:#c1b09c;font-size:.69rem;margin:5px 0 0;line-height:1.4}
+@media(max-width:1300px){.ashen-character-shell .ashen-281-v9-identity-lower{grid-template-columns:1fr}.ashen-character-shell .ashen-281-v9-identity-meta{justify-content:space-between}}
+@media(max-width:1150px){.ashen-character-shell .character-top-grid{grid-template-columns:minmax(230px,265px) minmax(0,1fr)}.ashen-character-shell .character-figure-frame{height:315px}.ashen-character-shell .character-figure-frame img{max-height:302px}}
+@media(max-width:900px){.ashen-character-shell .character-top-grid{grid-template-columns:minmax(0,1fr)}.ashen-character-shell .character-figure-panel{display:grid;grid-template-columns:minmax(0,195px) minmax(0,1fr);align-items:center}.ashen-character-shell .ashen-281-v9-portrait-caption{grid-column:1/-1}.ashen-character-shell .character-figure-frame{grid-column:1;grid-row:2;height:230px}.ashen-character-shell .character-figure-frame img{max-height:218px}.ashen-character-shell .character-figure-caption{grid-column:1;grid-row:3}.ashen-character-shell .character-figure-panel .character-sidecards{grid-column:2;grid-row:2/4}}
+@media(max-width:640px){.ashen-character-shell .ashen-281-v9-identity-main{gap:9px;flex-wrap:wrap}.ashen-character-shell .ashen-281-v9-identity-seal{flex-basis:50px;height:50px}.ashen-character-shell .ashen-281-v9-rename{margin-left:auto}.ashen-character-shell .ashen-281-v9-identity-meta{flex-wrap:wrap;gap:12px}.ashen-character-shell .ashen-281-v9-bonus-summary{flex-wrap:wrap}.ashen-character-shell .ashen-281-v9-bonus-count{margin-left:60px}.ashen-character-shell .ashen-281-v9-bonus-rules{grid-template-columns:1fr}.ashen-character-shell .character-figure-panel{display:flex;flex-direction:column;align-items:stretch}.ashen-character-shell .character-figure-frame{height:270px}.ashen-character-shell .character-figure-frame img{max-height:258px}.ashen-character-shell .character-figure-panel .character-sidecards{width:100%}.ashen-character-shell .ashen-281-v9-identity-name h3{font-size:1.75rem}}
+
+/* Keep V8.1 scroll hotfix: character creation must always scroll. */
+html:has(.creation-panel),body:has(.creation-panel){height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;position:static!important;touch-action:pan-y!important}
+body:has(.creation-panel) .ashen-wide-shell,body:has(.creation-panel) .layout,body:has(.creation-panel) main.main,body:has(.creation-panel) .creation-panel{height:auto!important;max-height:none!important;overflow:visible!important}
