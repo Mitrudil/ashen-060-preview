@@ -2175,3 +2175,79 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-character-shell .ashen-281-combat-secondary.ashen-281-v13-secondary{grid-template-columns:1fr}
  .ashen-character-shell .ashen-281-v13-combat-card{min-height:92px}
 }
+
+
+/* BUILD 281 V14 — ONE medallion chassis. No appended plate, connector,
+   overlapping badge or independent floating counter; points live INSIDE rim. */
+.ashen-281-visual .ashen-281-hub{
+ position:relative!important;display:flex!important;overflow:hidden!important;
+ flex-direction:column!important;align-items:center!important;
+ justify-content:flex-start!important;box-sizing:border-box!important;
+ width:172px!important;min-width:172px!important;height:172px!important;
+ aspect-ratio:1!important;max-width:none!important;
+ padding:32px 13px 15px!important;border-radius:50%!important;
+ border:5px ridge #a77c43!important;
+ background:radial-gradient(ellipse at 50% 27%,#4c3a2a 0%,#252320 32%,#0d1316 78%)!important;
+ box-shadow:inset 0 0 0 3px #201710,inset 0 0 0 5px #ad74366c,
+  inset 0 9px 22px #000b,inset 0 -12px 24px #000e,
+  0 0 0 4px #15110d,0 0 0 6px #79552f,0 6px 25px #000a,0 0 22px #d8923166!important;
+}
+.ashen-281-visual .ashen-281-hub:before{
+ content:'';position:absolute;inset:10px;border:1px solid #d59a4c88;
+ border-radius:50%;pointer-events:none;z-index:0;
+ box-shadow:inset 0 0 10px #0009;
+}
+.ashen-281-visual .ashen-281-hub:after{
+ content:'';position:absolute;top:104px;left:32px;right:32px;
+ height:1px;z-index:1;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#9d723c 25%,#ebbf78 50%,#9d723c 75%,transparent);
+ box-shadow:0 2px 3px #000;
+}
+.ashen-281-visual .ashen-281-hub-label{
+ position:relative;z-index:2;margin:0!important;
+ color:#e7c493!important;font:800 11px/1.1 Georgia,serif!important;letter-spacing:1.6px!important;
+ text-shadow:0 2px 2px #000;
+}
+.ashen-281-visual .ashen-281-hub-level{
+ position:relative;z-index:2;display:block;margin:0!important;
+ color:#ffebc4!important;font:900 53px/.98 Georgia,serif!important;
+ text-shadow:0 2px 3px #000,0 0 12px #c2894555;
+}
+.ashen-281-visual .ashen-281-hub-points.ashen-281-v14-counter{
+ position:relative!important;inset:auto!important;left:auto!important;bottom:auto!important;
+ top:auto!important;transform:none!important;display:flex!important;z-index:2!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ flex:0 0 auto;gap:3px!important;padding:9px 0 0!important;margin:5px 0 0!important;
+ border:0!important;border-radius:0!important;background:none!important;
+ box-shadow:none!important;text-align:center!important;
+}
+.ashen-281-visual .ashen-281-hub-points.ashen-281-v14-counter:before{
+ content:none!important;display:none!important;
+}
+.ashen-281-visual .ashen-281-v14-counter>span{
+ color:#eac18a!important;font:800 8px/1.1 'Trebuchet MS',system-ui,sans-serif!important;
+ letter-spacing:.075em!important;white-space:nowrap!important;
+}
+.ashen-281-visual .ashen-281-v14-counter>strong{
+ display:block!important;color:#fff4d4!important;
+ font:900 25px/1.08 Georgia,serif!important;
+ text-shadow:0 1px 5px #dd963d99;
+}
+@media (max-width:1120px) and (min-width:761px){
+ .ashen-281-visual .ashen-281-attribute-map{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)!important;}
+ .ashen-281-visual .ashen-281-hub{width:148px!important;min-width:148px!important;height:148px!important;padding:25px 10px 12px!important}
+ .ashen-281-visual .ashen-281-hub-level{font-size:44px!important}
+ .ashen-281-visual .ashen-281-hub:after{top:89px;left:27px;right:27px}
+ .ashen-281-visual .ashen-281-hub-points.ashen-281-v14-counter{padding-top:7px!important;margin-top:3px!important}
+ .ashen-281-visual .ashen-281-v14-counter>span{font-size:7px!important}
+ .ashen-281-visual .ashen-281-v14-counter>strong{font-size:22px!important}
+}
+@media(max-width:760px){
+ .ashen-281-visual .ashen-281-hub{width:150px!important;min-width:150px!important;height:150px!important;padding:26px 10px 12px!important}
+ .ashen-281-visual .ashen-281-hub-level{font-size:45px!important}
+ .ashen-281-visual .ashen-281-hub:after{top:91px;left:27px;right:27px}
+ .ashen-281-visual .ashen-281-hub-points.ashen-281-v14-counter{padding-top:7px!important;margin-top:3px!important}
+ .ashen-281-visual .ashen-281-v14-counter>span{font-size:7.5px!important}
+ .ashen-281-visual .ashen-281-v14-counter>strong{font-size:23px!important}
+}
