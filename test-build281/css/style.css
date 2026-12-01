@@ -2079,3 +2079,99 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-281-v12-help .ashen-281-v12-help-copy p{font-size:12px;line-height:1.45}
  .ashen-281-v12-help .ashen-281-v12-help-copy strong{font-size:17px!important}
 }
+
+
+/* ASHEN Build 281 V13 - combat micro-cards and left roster presentation.
+   Pure presentation. Existing damage, companion and vehicle calculations unchanged. */
+.ashen-character-shell .ashen-281-combat-secondary.ashen-281-v13-secondary{
+ grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:6px 0 17px;
+}
+.ashen-character-shell .ashen-281-v13-combat-card{
+ position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);align-items:start;gap:8px;
+ min-width:0;min-height:120px;padding:14px 11px 12px 12px;
+ border:1px solid #9770429c;border-radius:8px;
+ background:linear-gradient(115deg,rgba(13,15,17,.94),rgba(22,21,20,.75)),url('../assets/ui-281/panel-metal.webp') center / 100% 100% no-repeat;
+ box-shadow:inset 0 1px 0 #f0c07830,inset 0 -18px 22px #050607a6,0 6px 16px #0005;
+}
+.ashen-character-shell .ashen-281-v13-combat-card::after{
+ content:'';position:absolute;inset:5px;border:1px solid #c8934133;border-radius:3px;pointer-events:none;
+}
+.ashen-character-shell .ashen-281-v13-combat-medal{
+ position:relative;z-index:1;display:grid;place-items:center;width:43px;height:43px;
+ border:2px solid #997144;border-radius:50%;color:#eabb77;
+ background:radial-gradient(circle at 50% 35%,#4c3522,#161717 65%);
+ box-shadow:0 0 0 3px #151310,inset 0 2px 6px #000e,0 0 12px #ba76252e;
+}
+.ashen-character-shell .ashen-281-v13-icon{width:26px;height:26px;filter:drop-shadow(0 1px 2px #000)}
+.ashen-character-shell .ashen-281-v13-combat-copy{min-width:0;position:relative;z-index:1}
+.ashen-character-shell .ashen-281-v13-combat-copy>span{
+ display:block;color:#e3c18d;font:800 clamp(10px,.8vw,12px)/1.22 'Trebuchet MS',system-ui,sans-serif;
+ letter-spacing:.025em;min-height:25px;
+}
+.ashen-character-shell .ashen-281-v13-combat-copy>strong{
+ display:block;color:#fff0d4;font:900 clamp(18px,1.5vw,25px)/1.16 Georgia,serif;
+ margin:1px 0 8px;white-space:nowrap;letter-spacing:.015em;
+}
+.ashen-character-shell .ashen-281-v13-combat-copy>small{
+ display:block;color:#c9b9a2;font-size:clamp(10px,.74vw,11px);line-height:1.4;
+}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard{
+ position:relative;grid-template-columns:82px minmax(0,1fr);gap:12px;padding:11px;
+ border:1px solid #b68b4d9c;border-radius:8px;
+ background:linear-gradient(128deg,#29251ff5,#14191ded 78%),url('../assets/ui-281/panel-metal.webp') center/100% 100% no-repeat;
+ box-shadow:inset 0 1px 0 #eaba7644,inset 0 -15px 20px #0008,0 8px 18px #0006;
+}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard:before{
+ content:'';position:absolute;top:3px;left:13px;right:13px;height:2px;
+ background:linear-gradient(90deg,transparent,#c69850 40%,#5f4830 70%,transparent);
+ pointer-events:none;
+}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidevisual{
+ width:82px;height:86px;min-height:86px;display:grid;place-items:center;
+ border:2px solid #936c3f;border-radius:7px;
+ background:radial-gradient(ellipse at 45% 28%,#4a3622,#151a1d 67%)!important;
+ box-shadow:inset 0 0 18px #000c,0 0 0 3px #181613,0 0 12px #ae753434;
+}
+.ashen-character-shell .ashen-281-v13-empty-companion{width:49px;height:49px;color:#ce9b58;filter:drop-shadow(0 2px 4px #000)}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidevisual img{
+ width:100%;height:100%;object-fit:contain;filter:contrast(1.09) brightness(1.1);
+}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidecontent .tag{
+ font:800 9px/1.3 'Trebuchet MS',system-ui,sans-serif;letter-spacing:.1em;color:#d9aa6a;
+}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidecontent h4{
+ font:800 16px/1.2 Georgia,serif;color:#f8dfaf;margin:5px 0;
+}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidecontent p{
+ font-size:11px;line-height:1.46;color:#cabda9;margin:4px 0;overflow-wrap:anywhere;
+}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidecontent .good{color:#abd5a5}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidecontent button{
+ min-height:32px;margin-top:8px;padding:7px 10px;border:1px solid #bb8b4e;
+ border-radius:5px;background:linear-gradient(#3f3022,#211c18);
+ color:#ffe2b6;font:800 11px/1.2 'Trebuchet MS',sans-serif;
+ box-shadow:inset 0 1px 0 #ffce773d,0 2px 6px #0006;
+}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidecontent button:hover,
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidecontent button:focus-visible{
+ border-color:#f0bb70;background:linear-gradient(#5c4027,#322215);outline:2px solid #d5ab6999;outline-offset:2px;
+}
+@media(max-width:1250px){
+ .ashen-character-shell .ashen-281-combat-secondary.ashen-281-v13-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ashen-character-shell .ashen-281-v13-combat-card{min-height:106px;grid-template-columns:49px minmax(0,1fr)}
+ .ashen-character-shell .ashen-281-v13-combat-copy>span{font-size:12px}
+ .ashen-character-shell .ashen-281-v13-combat-copy>strong{font-size:24px}
+}
+@media(max-width:570px){
+ .ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard{grid-template-columns:76px minmax(0,1fr);padding:10px}
+ .ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidevisual{width:76px;height:78px;min-height:78px}
+ .ashen-character-shell .ashen-281-v13-combat-card{padding:10px 8px;grid-template-columns:34px minmax(0,1fr);gap:8px}
+ .ashen-character-shell .ashen-281-v13-combat-medal{width:32px;height:32px}
+ .ashen-character-shell .ashen-281-v13-icon{width:20px;height:20px}
+ .ashen-character-shell .ashen-281-v13-combat-copy>span{font-size:10px;min-height:27px}
+ .ashen-character-shell .ashen-281-v13-combat-copy>strong{font-size:18px}
+}
+@media(max-width:370px){
+ .ashen-character-shell .ashen-281-combat-secondary.ashen-281-v13-secondary{grid-template-columns:1fr}
+ .ashen-character-shell .ashen-281-v13-combat-card{min-height:92px}
+}
