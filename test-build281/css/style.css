@@ -1874,3 +1874,16 @@ body.arena-report-modal-open{overflow:hidden}
 .ashen-281-v8-bunker-card p{margin:6px 0;font-size:.88rem}
 .ashen-281-v8-bunker-card .ashen-room-level-buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .ashen-281-v8-bunker-card .ashen-room-level-buttons button{min-width:36px;flex:1;max-width:52px}
+
+/* ASHEN 281 V8.1 — character creation: restore document vertical scrolling.
+   Scope is limited to the initial character wizard; report dialogs retain their own lock. */
+html:has(.creation-panel),
+body:has(.creation-panel){
+  height:auto!important; min-height:100%!important; max-height:none!important;
+  overflow-x:hidden!important; overflow-y:auto!important;
+  position:static!important; touch-action:pan-y!important;
+}
+body:has(.creation-panel) .ashen-wide-shell,
+body:has(.creation-panel) .layout,
+body:has(.creation-panel) main.main{height:auto!important;max-height:none!important;overflow:visible!important}
+body:has(.creation-panel) .creation-panel{height:auto!important;max-height:none!important;overflow:visible!important}
