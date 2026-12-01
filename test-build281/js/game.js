@@ -1244,25 +1244,61 @@ function characterSetOverviewCard(r,category){
      `<p class="ashen-281-v5-set-hint">${clothing?'Premia działa od 3 zgodnych części':'Premia działa wyłącznie przy 3/3'}. Brakujące części nie zwiększają aktualnych statystyk.</p>`}
   </article>`;
 }
-// Build 281 V16.2: A single full-width detail host lives BELOW the two-column set grid.
-// Cards keep their compact height even when the preview of another set is shown.
-document.addEventListener('click',e=>{
- const trigger=e.target.closest?.('[data-set-info-trigger]');
- if(!trigger)return;
- const card=trigger.closest('.ashen-281-v5-set-card');
- const grid=card?.closest('.ashen-281-v5-set-grid');
- const host=grid?.nextElementSibling;
- if(!card||!host?.classList.contains('ashen-281-v16-2-detail-host'))return;
- const wasExpanded=trigger.getAttribute('aria-expanded')==='true';
- document.querySelectorAll('[data-set-info-trigger][aria-expanded="true"]').forEach(button=>button.setAttribute('aria-expanded','false'));
- document.querySelectorAll('.ashen-281-v16-2-detail-host').forEach(panel=>{panel.hidden=true;panel.replaceChildren()});
- if(wasExpanded)return;
+// Build 281 V16.3: set bonus descriptions use one accessible modal dialog.
+// This keeps the two-column cards entirely unchanged and avoids page reflow.
+function closeCharacterSetInfo(){
+ const dialog=document.getElementById('ashen-set-info-dialog');
+ if(dialog?.open)dialog.close();
+}
+function showCharacterSetInfo(card,trigger){
  const template=card.querySelector('.ashen-281-v16-2-info-template');
  if(!template)return;
- host.appendChild(template.content.cloneNode(true));
- host.hidden=false;
- host.setAttribute('aria-label','Pełne premie zestawu '+card.querySelector('.ashen-281-v5-set-title strong')?.textContent);
+ closeCharacterSetInfo();
+ document.getElementById('ashen-set-info-dialog')?.remove();
+ const dialog=document.createElement('dialog');
+ dialog.id='ashen-set-info-dialog';
+ dialog.className='ashen-281-v16-3-dialog';
+ dialog.setAttribute('aria-labelledby','ashen-set-info-dialog-title');
+ const frame=document.createElement('div');
+ frame.className='ashen-281-v16-3-dialog-content';
+ const heading=document.createElement('div');
+ heading.className='ashen-281-v16-3-dialog-heading';
+ const title=document.createElement('h2');
+ title.id='ashen-set-info-dialog-title';
+ title.textContent='Premie zestawu: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'');
+ const close=document.createElement('button');
+ close.type='button';
+ close.className='ashen-281-v16-3-close';
+ close.setAttribute('aria-label','Zamknij opis zestawu');
+ close.textContent='Zamknij ×';
+ close.addEventListener('click',()=>dialog.close());
+ heading.append(title,close);
+ frame.append(heading,template.content.cloneNode(true));
+ dialog.appendChild(frame);
+ dialog.addEventListener('close',()=>{
+  trigger.setAttribute('aria-expanded','false');
+  dialog.remove();
+  if(trigger.isConnected)trigger.focus({preventScroll:true});
+ },{once:true});
+ // Clicking the dark backdrop dismisses, but clicks inside the panel do not.
+ dialog.addEventListener('click',event=>{
+  if(event.target===dialog)dialog.close();
+ });
+ document.body.appendChild(dialog);
  trigger.setAttribute('aria-expanded','true');
+ dialog.showModal();
+ close.focus({preventScroll:true});
+}
+document.addEventListener('click',event=>{
+ const trigger=event.target.closest?.('[data-set-info-trigger]');
+ if(!trigger)return;
+ const card=trigger.closest('.ashen-281-v5-set-card');
+ if(!card)return;
+ if(trigger.getAttribute('aria-expanded')==='true'){
+  closeCharacterSetInfo();
+ }else{
+  showCharacterSetInfo(card,trigger);
+ }
 });
 function characterBonusesOverviewPanel(){
  const clothes=setResults(), accessories=accessorySetResults();
@@ -1277,10 +1313,10 @@ function characterBonusesOverviewPanel(){
   <div class="ashen-281-v5-bonuses-head"><span class="ashen-281-v5-eyebrow">WYPOSAŻENIE OCALAŁEGO</span><h3>Premie i rezonans</h3><p>W jednym miejscu zobaczysz, które bonusy faktycznie działają, a do których brakuje elementów.</p></div>
   <div class="ashen-281-v5-group-head"><h4>⬡ Zestawy odzieży</h4><small>Synergia od 3/6 · kolejne elementy rozwijają premie</small></div>
   <div class="ashen-281-v5-set-grid">${clothes.map(r=>characterSetOverviewCard(r,'clothing')).join('')||'<p class="ashen-281-v5-empty">Brak założonych elementów należących do zestawów odzieży.</p>'}</div>
-  <div class="ashen-281-v16-2-detail-host" role="region" aria-live="polite" hidden></div>
+
   <div class="ashen-281-v5-group-head"><h4>◈ Zestawy akcesoriów</h4><small>Pełen zestaw wymagany: 3/3</small></div>
   <div class="ashen-281-v5-set-grid">${accessories.map(r=>characterSetOverviewCard(r,'accessories')).join('')||'<p class="ashen-281-v5-empty">Brak założonych akcesoriów należących do zestawów.</p>'}</div>
-  <div class="ashen-281-v16-2-detail-host" role="region" aria-live="polite" hidden></div>
+
   <details class="ashen-281-v5-total"><summary>Łączne premie zestawów po limitach <span>Rozwiń</span></summary>
     <div class="ashen-281-v5-effect-chips">${effects.length?setEffectChips(current.effects):'<span class="small muted">Brak aktywnych premii.</span>'}</div>
     <p>To rzeczywisty wynik aktualnego wyposażenia. Bonusy z brakujących części nie są naliczane.</p></details>

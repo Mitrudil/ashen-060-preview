@@ -2364,3 +2364,31 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 @keyframes ashen-v16-2-reveal{from{opacity:.5;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){.ashen-281-v5-set-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.ashen-281-v16-2-detail-host>.ashen-281-v16-set-details{padding:10px}.ashen-281-v16-2-detail-host .ashen-281-v16-bonus-row{grid-template-columns:1fr;padding:12px}.ashen-281-v16-2-detail-host .ashen-281-v16-bonus-row>div{border-top:1px solid #70553b;padding-top:6px}}
+
+/* Build 281 V16.3 — modal descriptions, no empty grid gaps or page reflow. */
+.ashen-281-v16-3-dialog{
+ position:fixed;inset:0;box-sizing:border-box;
+ width:min(1040px,calc(100vw - 32px));max-width:1040px;
+ max-height:min(88dvh,920px);margin:auto;padding:0;
+ color:#ead3b3;background:#111417;
+ border:1px solid #c29459;border-radius:12px;
+ box-shadow:0 22px 85px #000e,inset 0 0 2px #f4c888;
+ overflow-y:auto;overscroll-behavior:contain;
+}
+.ashen-281-v16-3-dialog::backdrop{background:rgba(0,0,0,.79);backdrop-filter:blur(3px)}
+.ashen-281-v16-3-dialog-content{padding:clamp(12px,2.4vw,25px)}
+.ashen-281-v16-3-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px;border-bottom:1px solid #75542d;padding-bottom:13px}
+.ashen-281-v16-3-dialog-heading h2{margin:0;color:#ffddaa;font:800 clamp(1.05rem,2.2vw,1.48rem)/1.2 Georgia,serif}
+.ashen-281-v16-3-close{flex-shrink:0;padding:9px 13px;border:1px solid #bd8c51;border-radius:6px;color:#ffdda8;background:linear-gradient(#2c251d,#151616);font:700 .85rem/1.1 inherit;cursor:pointer}
+.ashen-281-v16-3-close:hover,.ashen-281-v16-3-close:focus-visible{background:#513820;outline:2px solid #f3cb8b;outline-offset:2px}
+.ashen-281-v16-3-dialog .ashen-281-v16-set-details{width:100%;margin:0;padding:clamp(12px,2vw,21px);box-sizing:border-box;position:relative;z-index:auto}
+.ashen-281-v16-3-dialog .ashen-281-v16-bonus-row{grid-template-columns:65px repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,19px);padding:13px 15px}
+.ashen-281-v16-3-dialog .ashen-281-v16-row-label{font-size:.87rem}
+.ashen-281-v16-3-dialog .ashen-281-v16-tier-sample small{font-size:.78rem}
+.ashen-281-v16-3-dialog .ashen-281-v16-set-details>p{font-size:.86rem}
+@media(max-width:680px){
+ .ashen-281-v16-3-dialog{width:calc(100vw - 16px);max-height:92dvh;border-radius:7px}
+ .ashen-281-v16-3-dialog-content{padding:9px}
+ .ashen-281-v16-3-dialog .ashen-281-v16-bonus-row{grid-template-columns:1fr;padding:12px}
+ .ashen-281-v16-3-dialog .ashen-281-v16-bonus-row>div{border-top:1px solid #70553b;padding-top:7px}
+}
