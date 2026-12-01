@@ -1981,3 +1981,8 @@ body:has(.creation-panel) .ashen-wide-shell,body:has(.creation-panel) .layout,bo
 @media(max-width:1120px){.ashen-281-visual .ashen-281-attribute-map{grid-template-columns:minmax(0,1fr) 126px minmax(0,1fr);gap:12px 12px}.ashen-281-visual .ashen-281-hub{width:135px;min-width:135px}.ashen-281-visual .ashen-281-hub-points{min-width:125px;padding:6px 10px!important}.ashen-281-visual .ashen-281-hub-points strong{font-size:23px}.ashen-281-visual .ashen-281-node{padding:11px 12px!important}.ashen-281-visual .ashen-281-node-sources{gap:6px;padding:4px 2px}}
 @media(max-width:760px){.ashen-281-visual .ashen-281-attribute-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}.ashen-281-visual .ashen-281-hub{width:155px;min-width:155px;margin-bottom:25px}.ashen-281-visual .ashen-281-node-sources{justify-content:center;gap:9px}.ashen-281-visual .ashen-281-source>span{font-size:10px}.ashen-281-visual .ashen-281-source>strong{font-size:14px}}
 @media(max-width:430px){.ashen-281-visual .ashen-281-attribute-map{grid-template-columns:minmax(0,1fr)}.ashen-281-visual .ashen-281-node-sources{justify-content:flex-start;padding-inline:12px}}
+
+/* ASHEN V10.1: fallback for old/stale modal-lock after initial page render.
+   Modal overlays themselves keep their normal scroll lock. */
+body.arena-report-modal-open:not(:has(.arena-report-overlay)){overflow-y:auto!important;overflow-x:hidden!important}
+html:not(:has(.arena-report-overlay)){overflow-y:auto}
