@@ -1951,3 +1951,33 @@ body.arena-report-modal-open{overflow:hidden}
 /* Keep V8.1 scroll hotfix: character creation must always scroll. */
 html:has(.creation-panel),body:has(.creation-panel){height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;position:static!important;touch-action:pan-y!important}
 body:has(.creation-panel) .ashen-wide-shell,body:has(.creation-panel) .layout,body:has(.creation-panel) main.main,body:has(.creation-panel) .creation-panel{height:auto!important;max-height:none!important;overflow:visible!important}
+
+/* ASHEN 281 V10 — forged mechanical connections and readable attribute gauges */
+.ashen-281-visual .ashen-281-attribute-map{gap:17px 40px;grid-template-columns:minmax(0,1fr) 165px minmax(0,1fr);padding-block:20px 24px}
+.ashen-281-visual .ashen-281-hub{width:172px;min-width:172px;overflow:visible;filter:drop-shadow(0 6px 12px #000b)}
+.ashen-281-visual .ashen-281-hub-label{font-family:Georgia,serif!important;font-size:12px;letter-spacing:2.5px}
+.ashen-281-visual .ashen-281-hub-level{font-size:clamp(43px,3.8vw,56px);line-height:1;text-shadow:0 3px 4px #000,0 0 13px #dca35b70}
+.ashen-281-visual .ashen-281-hub-points{position:absolute;left:50%;bottom:-19px;transform:translateX(-50%);z-index:5;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:7px;min-width:144px;width:max-content;max-width:180px;padding:7px 14px 6px!important;background:linear-gradient(180deg,#513012 0%,#221508 57%,#130e08 100%)!important;border:2px solid #e6ac58!important;border-radius:8px!important;box-shadow:0 5px 0 #090807,0 0 0 3px #24170c,0 0 20px #ec962e70,inset 0 1px 5px #ffdd8e50!important;color:#ffe9b8;font-family:Georgia,serif!important;line-height:1}
+.ashen-281-visual .ashen-281-hub-points strong{font-size:27px;font-weight:900;grid-row:1/3;color:#fff4d8;text-shadow:0 1px 10px #df8d3e}
+.ashen-281-visual .ashen-281-hub-points span{font-size:12px;font-weight:900;letter-spacing:1px;text-align:left}
+.ashen-281-visual .ashen-281-hub-points em{font-size:9px;font-style:normal;font-weight:800;letter-spacing:1px;color:#edbd78;text-align:left;white-space:nowrap}
+.ashen-281-visual .ashen-281-node{padding:10px 17px 12px!important}
+.ashen-281-visual .ashen-281-node-foot{margin:8px 0 0;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.ashen-281-visual .ashen-281-node-sources{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:clamp(6px,1vw,16px);padding:5px 7px;border-top:1px solid #8e6e4260;border-bottom:1px solid #8e6e423d;background:linear-gradient(90deg,transparent,#100d0b93,transparent)}
+.ashen-281-visual .ashen-281-source{display:flex;align-items:baseline;gap:5px;white-space:nowrap;font-family:Georgia,'Trebuchet MS',serif}
+.ashen-281-visual .ashen-281-source>span{font-size:clamp(9px,.73vw,11px);font-weight:800;letter-spacing:1px;color:#d9b786;text-shadow:0 2px 3px #000}
+.ashen-281-visual .ashen-281-source>strong{font-size:clamp(12px,1.05vw,16px);font-weight:900;color:#fbe6c4;text-shadow:0 2px 3px #000}
+.ashen-281-visual .ashen-281-source>strong.positive{color:#e8c67f}
+.ashen-281-visual .ashen-281-node-sources i{height:20px;width:1px;flex-shrink:0;background:linear-gradient(transparent,#b58a54,transparent)}
+.ashen-281-visual .ashen-281-node-foot button{flex-shrink:0}
+.ashen-281-branches{overflow:visible}
+.ashen-281-branch-shadow{fill:none;stroke:#040404;stroke-width:17;stroke-linejoin:round;stroke-linecap:round;opacity:.94}
+.ashen-281-branch-tube{fill:none;stroke:#59452b;stroke-width:12;stroke-linejoin:round;stroke-linecap:round}
+.ashen-281-branch-rail{fill:none;stroke:#caa168;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+.ashen-281-branch-halo{fill:none;stroke:#e69932;stroke-width:10;stroke-opacity:.46;filter:url(#ashen-281-line-glow)}
+.ashen-281-branch-core{fill:none;stroke:#fff2c4;stroke-width:2.1;stroke-opacity:.95;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:none}
+.ashen-281-branch-bolt{fill:#4d351d;stroke:#d9aa67;stroke-width:2.4;filter:drop-shadow(0 0 5px #c88b40)}
+.ashen-281-branch-rivet{fill:#fff0c4;stroke:#362315;stroke-width:.7}
+@media(max-width:1120px){.ashen-281-visual .ashen-281-attribute-map{grid-template-columns:minmax(0,1fr) 126px minmax(0,1fr);gap:12px 12px}.ashen-281-visual .ashen-281-hub{width:135px;min-width:135px}.ashen-281-visual .ashen-281-hub-points{min-width:125px;padding:6px 10px!important}.ashen-281-visual .ashen-281-hub-points strong{font-size:23px}.ashen-281-visual .ashen-281-node{padding:11px 12px!important}.ashen-281-visual .ashen-281-node-sources{gap:6px;padding:4px 2px}}
+@media(max-width:760px){.ashen-281-visual .ashen-281-attribute-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}.ashen-281-visual .ashen-281-hub{width:155px;min-width:155px;margin-bottom:25px}.ashen-281-visual .ashen-281-node-sources{justify-content:center;gap:9px}.ashen-281-visual .ashen-281-source>span{font-size:10px}.ashen-281-visual .ashen-281-source>strong{font-size:14px}}
+@media(max-width:430px){.ashen-281-visual .ashen-281-attribute-map{grid-template-columns:minmax(0,1fr)}.ashen-281-visual .ashen-281-node-sources{justify-content:flex-start;padding-inline:12px}}
