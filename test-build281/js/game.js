@@ -1244,20 +1244,29 @@ function characterSetOverviewCard(r,category){
      `<p class="ashen-281-v5-set-hint">${clothing?'Premia działa od 3 zgodnych części':'Premia działa wyłącznie przy 3/3'}. Brakujące części nie zwiększają aktualnych statystyk.</p>`}
   </article>`;
 }
-// Build 281 V16.3: set bonus descriptions use one accessible modal dialog.
-// This keeps the two-column cards entirely unchanged and avoids page reflow.
+// Build 281 V16.4: custom accessible overlay, WITHOUT native showModal() scroll locking.
+// A native <dialog> was able to leave the underlying page non-scrollable after close.
+// The overlay scrolls independently; the document never receives overflow:hidden.
+let ashenSetInfoReturnFocus=null;
 function closeCharacterSetInfo(){
- const dialog=document.getElementById('ashen-set-info-dialog');
- if(dialog?.open)dialog.close();
+ const overlay=document.getElementById('ashen-set-info-dialog');
+ if(!overlay)return;
+ overlay.remove();
+ document.querySelectorAll('[data-set-info-trigger][aria-expanded="true"]').forEach(el=>el.setAttribute('aria-expanded','false'));
+ if(ashenSetInfoReturnFocus?.isConnected)ashenSetInfoReturnFocus.focus({preventScroll:true});
+ ashenSetInfoReturnFocus=null;
 }
 function showCharacterSetInfo(card,trigger){
  const template=card.querySelector('.ashen-281-v16-2-info-template');
  if(!template)return;
  closeCharacterSetInfo();
- document.getElementById('ashen-set-info-dialog')?.remove();
- const dialog=document.createElement('dialog');
- dialog.id='ashen-set-info-dialog';
+ const overlay=document.createElement('div');
+ overlay.id='ashen-set-info-dialog';
+ overlay.className='ashen-281-v16-4-overlay';
+ const dialog=document.createElement('section');
  dialog.className='ashen-281-v16-3-dialog';
+ dialog.setAttribute('role','dialog');
+ dialog.setAttribute('aria-modal','true');
  dialog.setAttribute('aria-labelledby','ashen-set-info-dialog-title');
  const frame=document.createElement('div');
  frame.className='ashen-281-v16-3-dialog-content';
@@ -1271,24 +1280,30 @@ function showCharacterSetInfo(card,trigger){
  close.className='ashen-281-v16-3-close';
  close.setAttribute('aria-label','Zamknij opis zestawu');
  close.textContent='Zamknij ×';
- close.addEventListener('click',()=>dialog.close());
+ close.addEventListener('click',closeCharacterSetInfo);
  heading.append(title,close);
  frame.append(heading,template.content.cloneNode(true));
  dialog.appendChild(frame);
- dialog.addEventListener('close',()=>{
-  trigger.setAttribute('aria-expanded','false');
-  dialog.remove();
-  if(trigger.isConnected)trigger.focus({preventScroll:true});
- },{once:true});
- // Clicking the dark backdrop dismisses, but clicks inside the panel do not.
- dialog.addEventListener('click',event=>{
-  if(event.target===dialog)dialog.close();
- });
- document.body.appendChild(dialog);
+ overlay.appendChild(dialog);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)closeCharacterSetInfo()});
+ document.body.appendChild(overlay);
+ ashenSetInfoReturnFocus=trigger;
  trigger.setAttribute('aria-expanded','true');
- dialog.showModal();
  close.focus({preventScroll:true});
 }
+// Close on Escape, and contain focus within the description while it is visible.
+document.addEventListener('keydown',event=>{
+ const overlay=document.getElementById('ashen-set-info-dialog');
+ if(!overlay)return;
+ if(event.key==='Escape'){event.preventDefault();closeCharacterSetInfo();return;}
+ if(event.key==='Tab'){
+  const controls=[...overlay.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),[tabindex]:not([tabindex="-1"])')];
+  if(!controls.length)return;
+  const first=controls[0],last=controls[controls.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+ }
+});
 document.addEventListener('click',event=>{
  const trigger=event.target.closest?.('[data-set-info-trigger]');
  if(!trigger)return;

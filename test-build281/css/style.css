@@ -2392,3 +2392,8 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-281-v16-3-dialog .ashen-281-v16-bonus-row{grid-template-columns:1fr;padding:12px}
  .ashen-281-v16-3-dialog .ashen-281-v16-bonus-row>div{border-top:1px solid #70553b;padding-top:7px}
 }
+
+/* V16.4 — no native modal scroll lock; overlay is independent from document. */
+.ashen-281-v16-4-overlay{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:16px;box-sizing:border-box;background:rgba(0,0,0,.79);backdrop-filter:blur(3px);overflow-y:auto;overscroll-behavior:contain;}
+.ashen-281-v16-4-overlay .ashen-281-v16-3-dialog{position:relative;inset:auto;display:block;width:min(1040px,100%);max-width:1040px;max-height:calc(100dvh - 32px);margin:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
+@media(max-width:680px){.ashen-281-v16-4-overlay{padding:8px}.ashen-281-v16-4-overlay .ashen-281-v16-3-dialog{width:100%;max-height:calc(100dvh - 16px)}}
