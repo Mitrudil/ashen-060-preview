@@ -1206,15 +1206,15 @@ function ashenIllustratedEmblem(name){
 }
 function ashenEmblem(kind){return ashenIllustratedEmblem(kind)}
 function ashenSetEmblem(id,category){
- // Different set families receive distinct thematic miniatures; stable across renders.
- const key=String(id||'').toLowerCase();
- const clothing=['coat','scarf','mask','shield','pack'];
- const extras=['accessory','radio','pack','anomaly','scope'];
- const icons=category==='accessories'?extras:clothing;
- const specific=key.includes('warden')||key.includes('pancern')?'shield':key.includes('nomad')?'pack':key.includes('technical')||key.includes('technic')?'radio':key.includes('reflex')?'coil':key.includes('tracker')?'scope':key.includes('iron')?'mask':key.includes('versat')?'accessory':null;
- const hash=[...key].reduce((n,c)=>n+c.charCodeAt(0),0);
- const file=specific||icons[hash%icons.length];
- return `<img class="ashen-281-v25-emblem-image" src="./assets/emblems-v25/${file}.webp" alt="" decoding="async" loading="lazy">`;
+ // Build 281 V26: 15 distinct illustrations, one for each defined set family.
+ const files=new Set([
+  'armor_reinforced','armor_plated','armor_flexible','armor_agile','armor_light',
+  'armor_resistant','armor_tracker','armor_iron','armor_warden','armor_nomad',
+  'accessory_technical','accessory_observant','accessory_persuasive','accessory_reflexive','accessory_versatile'
+ ]);
+ const key=String(id||'');
+ if(!files.has(key))return ashenIllustratedEmblem(category==='accessories'?'accessories':'clothing');
+ return `<img class="ashen-281-v25-emblem-image" src="./assets/emblems-v26/${key}.webp" alt="" decoding="async" loading="lazy">`;
 }
 function characterSetBadge(id,category){
  const kind=category==='accessories'?'accessories':'clothing';

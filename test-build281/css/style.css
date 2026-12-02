@@ -2569,3 +2569,25 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-281-v22-family-mark.ashen-281-v24-badge{overflow:hidden;padding:0}
 .ashen-281-v22-family-mark .ashen-281-v25-emblem-image{width:100%;height:100%;object-fit:cover;border-radius:50%}
 @media (min-width:800px){.ashen-281-v22-family-card .ashen-281-v24-badge{width:48px;height:48px;flex:0 0 48px}}
+
+
+/* Build 281 V26 — restore existing accessories/artifacts colors; clothing is distinct steel-blue. */
+.ashen-281-v25-section.is-clothing{--v24-accent:#7895c1;--v24-low:rgba(41,58,97,.32)}
+.ashen-281-v25-section.is-accessories{--v24-accent:#81b9b0;--v24-low:rgba(47,113,104,.28)}
+.ashen-281-v25-section.is-artifacts{--v24-accent:#b994da;--v24-low:rgba(96,65,136,.27)}
+.ashen-281-v24-badge.is-clothing{border-color:#7698c8;box-shadow:0 0 0 1px #7698c8,0 0 10px #38548666!important}
+.ashen-281-v24-badge.is-accessories{border-color:#698f8a;box-shadow:0 0 0 1px #698f8a,0 0 10px #325b5266!important}
+.ashen-281-v24-badge.is-family{border-color:#8362a4;box-shadow:0 0 0 1px #8362a4,0 0 10px #63448a66!important}
+/* Make the illustrated set emblem prominent inside the info window, like character attributes. */
+.ashen-281-v16-3-dialog .ashen-281-v16-set-details>header{display:grid;grid-template-columns:clamp(104px,15vw,150px) minmax(0,1fr);align-items:center;gap:22px;min-height:145px}
+.ashen-281-v16-3-dialog .ashen-281-v16-set-details>header>.ashen-281-v25-badge{width:clamp(104px,15vw,150px)!important;height:clamp(104px,15vw,150px)!important;border-radius:15px!important;flex:none;box-shadow:0 0 0 2px #8d744f,0 12px 25px #000b!important}
+.ashen-281-v16-3-dialog .ashen-281-v16-set-details>header>.ashen-281-v25-badge img{border-radius:14px}
+.ashen-281-v16-3-dialog .ashen-281-v16-set-details>header>div{min-width:0}
+.ashen-281-v16-3-dialog .ashen-281-v16-set-details>header strong{font-size:clamp(1.05rem,2vw,1.35rem)}
+.ashen-281-v22-family-dialog>header .ashen-281-v22-family-mark{width:116px;height:116px;border-radius:16px;flex-shrink:0}
+.ashen-281-v22-family-dialog>header .ashen-281-v22-family-mark img{border-radius:15px}
+@media(max-width:680px){
+ .ashen-281-v16-3-dialog .ashen-281-v16-set-details>header{grid-template-columns:84px minmax(0,1fr);gap:12px;min-height:90px}
+ .ashen-281-v16-3-dialog .ashen-281-v16-set-details>header>.ashen-281-v25-badge{width:84px!important;height:84px!important}
+ .ashen-281-v22-family-dialog>header .ashen-281-v22-family-mark{width:88px;height:88px}
+}
