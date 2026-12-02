@@ -1252,12 +1252,12 @@ function closeCharacterSetInfo(){
  const overlay=document.getElementById('ashen-set-info-dialog');
  if(!overlay)return;
  overlay.remove();
- document.querySelectorAll('[data-set-info-trigger][aria-expanded="true"],[data-artifact-info-trigger][aria-expanded="true"]').forEach(el=>el.setAttribute('aria-expanded','false'));
+ document.querySelectorAll('[data-set-info-trigger][aria-expanded="true"]').forEach(el=>el.setAttribute('aria-expanded','false'));
  if(ashenSetInfoReturnFocus?.isConnected)ashenSetInfoReturnFocus.focus({preventScroll:true});
  ashenSetInfoReturnFocus=null;
 }
 function showCharacterSetInfo(card,trigger){
- const template=card.querySelector('.ashen-281-v16-2-info-template, .ashen-281-v17-artifact-template');
+ const template=card.querySelector('.ashen-281-v16-2-info-template');
  if(!template)return;
  closeCharacterSetInfo();
  const overlay=document.createElement('div');
@@ -1274,7 +1274,7 @@ function showCharacterSetInfo(card,trigger){
  heading.className='ashen-281-v16-3-dialog-heading';
  const title=document.createElement('h2');
  title.id='ashen-set-info-dialog-title';
- title.textContent=trigger.hasAttribute('data-artifact-info-trigger')?'Artefakty — premie i rezonans':'Premie zestawu: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'');
+ title.textContent='Premie zestawu: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'');
  const close=document.createElement('button');
  close.type='button';
  close.className='ashen-281-v16-3-close';
@@ -1305,9 +1305,9 @@ document.addEventListener('keydown',event=>{
  }
 });
 document.addEventListener('click',event=>{
- const trigger=event.target.closest?.('[data-set-info-trigger],[data-artifact-info-trigger]');
+ const trigger=event.target.closest?.('[data-set-info-trigger]');
  if(!trigger)return;
- const card=trigger.closest('.ashen-281-v5-set-card,.ashen-281-v5-artifacts');
+ const card=trigger.closest('.ashen-281-v5-set-card');
  if(!card)return;
  if(trigger.getAttribute('aria-expanded')==='true'){
   closeCharacterSetInfo();
@@ -1321,6 +1321,9 @@ function characterBonusesOverviewPanel(){
  const effects=Object.entries(current.effects).filter(([,v])=>Number.isFinite(v)&&v!==0);
  const artNames={armor:'Pancerz',hp:'PŻ',accuracy:'Celność',dodge:'Unik',end:'Wytrzymałość'};
  const artEffects=Object.entries(artifact.totals).filter(([,v])=>Number(v)!==0).map(([k,v])=>`<span class="ashen-257-effect is-earned">${escape(artNames[k]||k)} ${v>0?'+':''}${v}</span>`).join('');
+ if(!clothes.length&&!accessories.length&&!artifact.active.length&&!artifact.pending.length&&!effects.length&&!artEffects&&!artifact.warnings.length){
+  return `<section class="ashen-281-v5-bonuses ashen-281-v9-empty-bonuses" aria-label="Premie wyposażenia i artefaktów"><div class="ashen-281-v9-bonus-summary"><span class="ashen-281-v9-bonus-emblem" aria-hidden="true">✧</span><div><span class="ashen-281-v5-eyebrow">WYPOSAŻENIE OCALAŁEGO</span><h3>Premie i rezonans</h3><p>Brak aktywnych zestawów i osadzonych artefaktów. Premie pojawią się po skompletowaniu wyposażenia.</p></div><span class="ashen-281-v9-bonus-count">0 AKTYWNYCH PREMII</span></div><details class="ashen-281-v9-bonus-info"><summary>Jak odblokować premie? <span>Rozwiń</span></summary><div class="ashen-281-v9-bonus-rules"><div><strong>Odzież · 3/6</strong><p>Synergia od trzech zgodnych elementów; kolejne części rozwijają premie.</p></div><div><strong>Akcesoria · 3/3</strong><p>Premia działa po wyposażeniu pełnego zestawu.</p></div><div><strong>Artefakty · 3/6 i 6/6</strong><p>Osadzone artefakty mogą dawać premie i rezonans rodziny.</p></div></div></details></section>`;
+ }
  return `<section class="ashen-281-v5-bonuses" aria-label="Premie wyposażenia i artefaktów">
   <div class="ashen-281-v5-bonuses-head"><span class="ashen-281-v5-eyebrow">WYPOSAŻENIE OCALAŁEGO</span><h3>Premie i rezonans</h3><p>W jednym miejscu zobaczysz, które bonusy faktycznie działają, a do których brakuje elementów.</p></div>
   <div class="ashen-281-v5-group-head"><h4>⬡ Zestawy odzieży</h4><small>Synergia od 3/6 · kolejne elementy rozwijają premie</small></div>
@@ -1336,9 +1339,9 @@ function characterBonusesOverviewPanel(){
   <div class="ashen-281-v5-artifacts"><div class="ashen-281-v5-artifact-top"><span class="ashen-281-v5-artifact-glyph" aria-hidden="true">✧</span><div><strong>Premie osadzonych artefaktów</strong><p>Aktywne efekty: ${artifact.active.length} · warunkowe: ${artifact.pending.length}</p></div></div>
    <div class="ashen-281-v5-effect-chips">${artEffects||'<span class="small muted">Brak stałych premii z osadzonych artefaktów.</span>'}</div>
    ${artifact.warnings.map(x=>`<p class="small muted">${escape(x)}</p>`).join('')}
-   <button type="button" class="ashen-281-v16-2-info-button ashen-281-v17-artifact-info" data-artifact-info-trigger aria-label="Pełny opis artefaktów i rezonansów" aria-expanded="false" title="Wszystkie premie i rodziny artefaktów"><span aria-hidden="true">i</span></button>
-   <p class="ashen-281-v17-artifact-hint">Rezonans rodzin: 3/6 i 6/6 · <strong>kliknij i, aby poznać progi oraz efekty.</strong></p>
-   <template class="ashen-281-v17-artifact-template"><div class="ashen-281-v17-artifact-details"><h3>✧ Osadzone artefakty</h3><p>Premie stałe zależą od artefaktów osadzonych w aktualnie założonych przedmiotach. Efekty aktywne: ${artifact.active.length}; warunkowe: ${artifact.pending.length}.</p><div class="ashen-281-v5-effect-chips">${artEffects||'<span class="small muted">Brak aktywnych premii stałych.</span>'}</div><h3>◈ Rezonans rodzin — 3/6 i 6/6</h3><p>Każda rodzina zawiera sześć unikatowych artefaktów. Rezonans liczy różne rodzaje osadzone w założonym wyposażeniu: od trzech działa próg 3/6, od sześciu próg 6/6. Progi <strong>nie sumują się</strong>. Premie bojowe testowo działają tylko w lokalnym PvE 0.6 — nie dotyczą PvP.</p>${artifactFamilyProgressPanel(true)}${artifact.warnings.map(x=>`<p class="small muted">${escape(x)}</p>`).join('')}</div></template></div>
+   <details class="ashen-281-v5-resonance"><summary>Rezonans rodzin · progi 3/6 i 6/6 <span>Rozwiń</span></summary>
+   <p>Liczą się różne artefakty osadzone w aktualnie założonych przedmiotach. Progi nie sumują się; premie bojowe pozostają testowe w PvE 0.6.</p>
+   ${artifactFamilyProgressPanel()}</details></div>
   </section>`;
 }
 function itemSetPanel(inst){const id=setPrefixId(inst);if(!id)return '';
@@ -3416,7 +3419,7 @@ function changeSocketArtifact(uid,value,mode){
   message=mode==='install'?'Osadzono posiadany artefakt.':'Wyjęty artefakt wrócił do magazynu.';
  }catch(err){inst.socketedArtifacts=previousSockets;inst.socketArtifactUids=previousUids;if(token)token.socketItemUid=prevOwner;throw err;}
 }
-function artifactFamilyProgressPanel(expanded=false){
+function artifactFamilyProgressPanel(){
  const catalog=window.Ashen060Catalog?.artifact_effects||[];
  const families=[...new Set(catalog.map(x=>x.family))];
  const stock=state.artifactStock||[];
@@ -3444,7 +3447,7 @@ function artifactFamilyProgressPanel(expanded=false){
   const overview=plan?`<p class="small"><strong>Specjalizacja: ${escape(plan.specialization)}</strong> — ${escape(plan.description)}</p>${proposal}${current}`:'';
   return `<div class="ashen-socket-lab-row" style="display:block"><strong>${escape(family)}</strong> · kolekcja ${owned}/6 · osadzone w założonym ekwipunku: ${active}/6 · rezonans: ${tier}${overview}<p class="small muted">${labels}</p></div>`;
  }).join('');
- return `<details class="ashen-060-in-item" ${expanded?'open':''} style="margin:12px 0"><summary><strong>◈ Kolekcja artefaktów — 8 rodzin / 48 artefaktów</strong></summary><p class="small muted">Każdy z 48 artefaktów ma unikatową nazwę i rodzinę. Progi rezonansu: 3 i 6 różnych rodzajów tej samej rodziny osadzonych w aktualnie założonym wyposażeniu. Premie rezonansu są testowo aktywne tylko w lokalnych walkach PvE 0.6. PvP i łupy pozostają bez zmian, Nomadyczny nadal tylko w podglądzie.</p>${html}</details>`;
+ return `<details class="ashen-060-in-item" style="margin:12px 0"><summary><strong>◈ Kolekcja artefaktów — 8 rodzin / 48 artefaktów</strong></summary><p class="small muted">Każdy z 48 artefaktów ma unikatową nazwę i rodzinę. Progi rezonansu: 3 i 6 różnych rodzajów tej samej rodziny osadzonych w aktualnie założonym wyposażeniu. Premie rezonansu są testowo aktywne tylko w lokalnych walkach PvE 0.6. PvP i łupy pozostają bez zmian, Nomadyczny nadal tylko w podglądzie.</p>${html}</details>`;
 }
 function artifactStockPanel(){
  const stock=state.artifactStock||[],free=stock.filter(x=>!x.socketItemUid),used=stock.length-free.length;
