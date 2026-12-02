@@ -2500,3 +2500,23 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-281-v21-resonance-tiers .is-inactive{color:#b8b2a7}
 .ashen-281-v21-footnote{font-size:.86rem!important;color:#b9b8af;margin-top:13px}
 @media(max-width:650px){.ashen-281-v21-sources,.ashen-281-v21-dialog .ashen-281-v21-sources{grid-template-columns:1fr}}
+
+
+/* Build 281 V22 — artifact families use per-family info modals like set cards. */
+.ashen-281-v22-family-head{margin-top:14px;padding-top:12px;border-top:1px solid #5a4934}
+.ashen-281-v22-family-card .ashen-281-v16-2-info-button{position:absolute;top:14px;right:14px}
+.ashen-281-v22-family-owned{margin:10px 0 0;color:#cdbda2;font-size:.84rem;line-height:1.45}
+.ashen-281-v22-family-dialog{padding:10px 6px 18px;line-height:1.55;color:#eadfcd}
+.ashen-281-v22-family-dialog header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ashen-281-v22-family-mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #7b6544;color:#f0ca93;background:#1c1814;font-size:1.1rem}
+.ashen-281-v22-family-dialog header strong{display:block;color:#f5d29a;font-size:1.08rem}
+.ashen-281-v22-family-dialog header small{color:#cdbda2}
+.ashen-281-v22-family-copy{margin:0 0 14px;font-size:.96rem}
+.ashen-281-v22-family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.ashen-281-v22-family-box{padding:12px;border:1px solid #614d34;border-radius:8px;background:#171919}
+.ashen-281-v22-family-box.is-active{border-color:#5f916b;background:#18291f}
+.ashen-281-v22-family-box strong{display:block;margin-bottom:8px;color:#f0ca93}
+.ashen-281-v22-family-box.is-active strong{color:#a8e2b6}
+.ashen-281-v22-family-dialog h4{margin:16px 0 10px;color:#f0ca93;font:700 1rem/1.3 Georgia,serif}
+.ashen-281-v22-family-footnote{margin:14px 0 0;color:#cbbda6;font-size:.9rem}
+@media(max-width:740px){.ashen-281-v22-family-grid{grid-template-columns:1fr}}

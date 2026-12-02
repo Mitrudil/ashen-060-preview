@@ -1252,7 +1252,7 @@ function closeCharacterSetInfo(){
  const overlay=document.getElementById('ashen-set-info-dialog');
  if(!overlay)return;
  overlay.remove();
- document.querySelectorAll('[data-set-info-trigger][aria-expanded="true"],[data-artifact-info-trigger][aria-expanded="true"]').forEach(el=>el.setAttribute('aria-expanded','false'));
+ document.querySelectorAll('[data-set-info-trigger][aria-expanded="true"],[data-artifact-info-trigger][aria-expanded="true"],[data-artifact-family-info-trigger][aria-expanded="true"]').forEach(el=>el.setAttribute('aria-expanded','false'));
  if(ashenSetInfoReturnFocus?.isConnected)ashenSetInfoReturnFocus.focus({preventScroll:true});
  ashenSetInfoReturnFocus=null;
 }
@@ -1274,7 +1274,7 @@ function showCharacterSetInfo(card,trigger){
  heading.className='ashen-281-v16-3-dialog-heading';
  const title=document.createElement('h2');
  title.id='ashen-set-info-dialog-title';
- title.textContent=trigger.hasAttribute('data-artifact-info-trigger')?'Twoje artefakty — źródła premii':'Premie zestawu: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'');
+ title.textContent=trigger.hasAttribute('data-artifact-family-info-trigger')?('Rodzina artefaktów: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'')):trigger.hasAttribute('data-artifact-info-trigger')?'Twoje artefakty — źródła premii':'Premie zestawu: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'');
  const close=document.createElement('button');
  close.type='button';
  close.className='ashen-281-v16-3-close';
@@ -1305,9 +1305,9 @@ document.addEventListener('keydown',event=>{
  }
 });
 document.addEventListener('click',event=>{
- const trigger=event.target.closest?.('[data-set-info-trigger],[data-artifact-info-trigger]');
+ const trigger=event.target.closest?.('[data-set-info-trigger],[data-artifact-info-trigger],[data-artifact-family-info-trigger]');
  if(!trigger)return;
- const card=trigger.closest('.ashen-281-v5-set-card,.ashen-281-v5-artifacts');
+ const card=trigger.closest('.ashen-281-v5-set-card,.ashen-281-v5-artifacts,.ashen-281-v22-family-card');
  if(!card)return;
  if(trigger.getAttribute('aria-expanded')==='true'){
   closeCharacterSetInfo();
@@ -1373,6 +1373,24 @@ function artifactEquippedDialogHtml(sources,artifact){
  }).join('');
  return `<div class="ashen-281-v21-dialog"><h3>Osadzone w Twoim wyposażeniu</h3><p>To konkretne artefakty i przedmioty, z których wynikają premie postaci.</p>${artifactEquippedListHtml(sources,true)}<h3>Łączne premie stałe</h3><div class="ashen-281-v5-effect-chips">${chips||'<span class="small muted">Brak aktywnych premii stałych.</span>'}</div>${artifact.pending.length?`<p class="ashen-281-v21-footnote">Dodatkowo: ${artifact.pending.length} efektów warunkowych, naliczanych tylko po spełnieniu ich warunków.</p>`:''}<h3>Rezonans używanych rodzin</h3>${resonance||'<p class="ashen-281-v21-empty">Brak rodzin artefaktów w aktualnie założonym ekwipunku.</p>'}<p class="ashen-281-v21-footnote">Rezonans wymaga 3 lub 6 różnych artefaktów tej samej rodziny osadzonych w założonym wyposażeniu. Progi się nie sumują. Premie rezonansu są obecnie testowane tylko w lokalnym PvE 0.6, nie w PvP. Nie pokazujemy tutaj nieposiadanych rodzin ani całego katalogu 48 artefaktów.</p></div>`;
 }
+
+function artifactResonanceBonusChips(arr,state='active'){
+ if(!Array.isArray(arr)||!arr.length)return '<span class="small muted">Brak danych o premii.</span>';
+ return arr.map(v=>`<span class="ashen-257-effect ${state==='active'?'is-earned':'is-potential'}">${escape(v.stat)} +${v.value}${escape(v.unit)}</span>`).join('');
+}
+function artifactFamilyInfoCardsHtml(sources){
+ const groups=artifactResonanceOfEquipped(sources);
+ if(!groups.length)return '<p class="ashen-281-v5-empty">Brak używanych rodzin artefaktów w aktualnie założonym wyposażeniu.</p>';
+ return `<div class="ashen-281-v5-set-grid">${groups.map(g=>{
+   const missing=Math.max(0,3-g.count);
+   const status=g.active===6?'Rezonans 6/6 aktywny':g.active===3?'Rezonans 3/6 aktywny':`Brakuje ${missing} ${missing===1?'artefaktu':'artefaktów'} do aktywacji`;
+   const names=g.names.map(n=>`✧ ${escape(n)}`).join(' · ');
+   const activeBonuses=g.active===6?g.cfg?.at6:g.active===3?g.cfg?.at3:null;
+   const plan=window.Ashen248FamilyDesign?.[g.family];
+   const familySources=sources.filter(src=>src.family===g.family);
+   return `<article class="ashen-281-v5-set-card ashen-281-v22-family-card ${g.active?'is-active':'is-inactive'}"><div class="ashen-281-v5-set-title"><div><strong>${escape(g.family)}</strong><small>Rodzina artefaktów</small></div><b>${g.count}/6</b><button type="button" class="ashen-281-v16-2-info-button" data-artifact-family-info-trigger aria-label="Szczegóły rodziny artefaktów ${escape(g.family)}" aria-expanded="false" title="Szczegóły tej rodziny"><span aria-hidden="true">i</span></button></div><div class="ashen-281-v5-set-slots" aria-label="Osadzone różne artefakty: ${g.count} z 6">${Array.from({length:6},(_,i)=>`<span class="${i<g.count?'is-owned':''}" aria-hidden="true"></span>`).join('')}</div><p class="ashen-281-v5-set-status">${g.active?'✓':'◇'} ${escape(status)}</p>${activeBonuses?`<div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(activeBonuses,'active')}</div>`:'<p class="ashen-281-v5-set-hint">Rezonans działa od 3 różnych artefaktów tej samej rodziny.</p>'}<p class="ashen-281-v22-family-owned">${names}</p><template class="ashen-281-v16-2-info-template"><div class="ashen-281-v22-family-dialog"><header><div class="ashen-281-v22-family-mark">✧</div><div><strong>${escape(g.family)}</strong><small>Rodzina artefaktów · osadzone ${g.count}/6</small></div></header>${plan?`<p class="ashen-281-v22-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v22-family-grid"><div class="ashen-281-v22-family-box ${g.active===3?'is-active':''}"><strong>Rezonans 3/6 ${g.active===3?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at3,g.active===3?'active':'potential')}</div></div><div class="ashen-281-v22-family-box ${g.active===6?'is-active':''}"><strong>Rezonans 6/6 ${g.active===6?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at6,g.active===6?'active':'potential')}</div></div></div><h4>Osadzone artefakty tej rodziny</h4>${artifactEquippedListHtml(familySources,true)}<p class="ashen-281-v22-family-footnote">Rezonans liczy różne artefakty tej samej rodziny osadzone w aktualnie założonym wyposażeniu. Progi 3/6 i 6/6 nie sumują się. Premie rezonansu są obecnie testowane tylko w lokalnym PvE 0.6.</p></div></template></article>`;
+ }).join('')}</div>`;
+}
 function characterBonusesOverviewPanel(){
  const clothes=setResults(), accessories=accessorySetResults();
  const current=setEngineEffects();const artifact=artifactSocketPassives();const wornArtifacts=equippedArtifactSources();
@@ -1395,9 +1413,8 @@ function characterBonusesOverviewPanel(){
    ${artifactEquippedListHtml(wornArtifacts)}
    <div class="ashen-281-v21-total"><strong>Łączne premie stałe</strong><div class="ashen-281-v5-effect-chips">${artEffects||'<span class="small muted">Brak aktywnych premii stałych.</span>'}</div></div>
    ${artifact.warnings.map(x=>`<p class="small muted">${escape(x)}</p>`).join('')}
-   <button type="button" class="ashen-281-v16-2-info-button ashen-281-v18-artifact-info" data-artifact-info-trigger aria-label="Wyjaśnij premie osadzonych artefaktów" aria-expanded="false" title="Skąd pochodzą premie?" ><span aria-hidden="true">i</span></button>
-   <p class="ashen-281-v21-hint">Kliknij <b>i</b>, aby zobaczyć szczegóły bonusów i rezonans używanych rodzin.</p>
-   <template class="ashen-281-v18-artifact-template">${artifactEquippedDialogHtml(wornArtifacts,artifact)}</template></div>
+   <div class="ashen-281-v5-group-head ashen-281-v22-family-head"><h4>◈ Używane rodziny artefaktów</h4><small>Kliknij <b>i</b> przy rodzinie, aby zobaczyć jej progi rezonansu</small></div>
+   ${artifactFamilyInfoCardsHtml(wornArtifacts)}</div>
   </section>`;
 }
 function itemSetPanel(inst){const id=setPrefixId(inst);if(!id)return '';
