@@ -2472,3 +2472,31 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-281-v20-family-catalog li small{color:#a3aaa5;font-size:.76rem}
 .ashen-281-v20-family-note{margin:14px 0 0;color:#cbbda6;font-size:.9rem}
 @media(max-width:740px){.ashen-281-v20-family-summary{padding:11px}.ashen-281-v20-family-meta{grid-template-columns:1fr}}
+
+/* Build 281 V21 — explain bonuses from equipped artifact sources, no nested modals. */
+.ashen-281-v21-artifacts{padding-right:45px}
+.ashen-281-v21-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:10px;margin:12px 0}
+.ashen-281-v21-source{border:1px solid #62533c;border-radius:8px;padding:12px;min-width:0;background:#171c1d;display:flex;flex-direction:column;gap:6px}
+.ashen-281-v21-source-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+.ashen-281-v21-source-title strong{color:#f5d6a4;font-size:.98rem}
+.ashen-281-v21-source-title small{color:#b6a486;font-size:.82rem}
+.ashen-281-v21-source-place{font-size:.87rem;color:#c3c4c0;line-height:1.4}
+.ashen-281-v21-source-effect{align-self:flex-start;border-radius:5px;border:1px solid #598567;background:#183326;color:#a6e5bb;padding:5px 9px;font-size:.88rem;font-weight:700}
+.ashen-281-v21-source-effect.is-conditional{border-color:#9c794b;background:#332818;color:#f2d5a5}
+.ashen-281-v21-total{padding-top:12px;margin-top:10px;border-top:1px solid #5f513b}
+.ashen-281-v21-total>strong{display:block;color:#f0d7b0;margin-bottom:8px}
+.ashen-281-v21-hint{margin:10px 0 0;color:#d9bd96;font-size:.88rem}
+.ashen-281-v21-empty{color:#bbc1bd;font-size:.93rem;margin:10px 0}
+.ashen-281-v21-dialog{padding:4px 3px 15px;color:#e3ddcf}
+.ashen-281-v21-dialog h3{color:#f5d6a4;font:700 1.16rem Georgia,serif;margin:18px 0 9px}
+.ashen-281-v21-dialog>p{font-size:.94rem;line-height:1.55}
+.ashen-281-v21-dialog .ashen-281-v21-sources{grid-template-columns:repeat(auto-fit,minmax(285px,1fr))}
+.ashen-281-v21-resonance-card{border:1px solid #62533c;border-radius:8px;background:#1a1d1d;padding:12px;margin:8px 0}
+.ashen-281-v21-resonance-head{display:flex;justify-content:space-between;gap:10px;color:#f1d8ae}
+.ashen-281-v21-resonance-card p{color:#c7c7bd;margin:5px 0 8px}
+.ashen-281-v21-resonance-tiers{display:grid;gap:6px}
+.ashen-281-v21-resonance-tiers span{border:1px solid #504a3e;border-radius:5px;padding:9px;font-size:.9rem}
+.ashen-281-v21-resonance-tiers .is-active{color:#a7e7b6;border-color:#587c5e;background:#1a3224}
+.ashen-281-v21-resonance-tiers .is-inactive{color:#b8b2a7}
+.ashen-281-v21-footnote{font-size:.86rem!important;color:#b9b8af;margin-top:13px}
+@media(max-width:650px){.ashen-281-v21-sources,.ashen-281-v21-dialog .ashen-281-v21-sources{grid-template-columns:1fr}}
