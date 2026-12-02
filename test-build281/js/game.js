@@ -1252,12 +1252,12 @@ function closeCharacterSetInfo(){
  const overlay=document.getElementById('ashen-set-info-dialog');
  if(!overlay)return;
  overlay.remove();
- document.querySelectorAll('[data-set-info-trigger][aria-expanded="true"],[data-artifact-info-trigger][aria-expanded="true"]').forEach(el=>el.setAttribute('aria-expanded','false'));
+ document.querySelectorAll('[data-set-info-trigger][aria-expanded="true"],[data-artifact-info-trigger][aria-expanded="true"],[data-artifact-family-trigger][aria-expanded="true"]').forEach(el=>el.setAttribute('aria-expanded','false'));
  if(ashenSetInfoReturnFocus?.isConnected)ashenSetInfoReturnFocus.focus({preventScroll:true});
  ashenSetInfoReturnFocus=null;
 }
 function showCharacterSetInfo(card,trigger){
- const template=card.querySelector('.ashen-281-v16-2-info-template, .ashen-281-v18-artifact-template');
+ const template=card.querySelector('.ashen-281-v16-2-info-template, .ashen-281-v18-artifact-template, .ashen-281-v20-family-template');
  if(!template)return;
  closeCharacterSetInfo();
  const overlay=document.createElement('div');
@@ -1274,11 +1274,11 @@ function showCharacterSetInfo(card,trigger){
  heading.className='ashen-281-v16-3-dialog-heading';
  const title=document.createElement('h2');
  title.id='ashen-set-info-dialog-title';
- title.textContent=trigger.hasAttribute('data-artifact-info-trigger')?'Artefakty — premie i rezonans':'Premie zestawu: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'');
+ title.textContent=trigger.hasAttribute('data-artifact-family-trigger')?('Rodzina artefaktów: '+(trigger.getAttribute('data-artifact-family-title')||card.querySelector('.ashen-281-v19-family-title strong')?.textContent||'')):trigger.hasAttribute('data-artifact-info-trigger')?'Artefakty — premie i rezonans':'Premie zestawu: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'');
  const close=document.createElement('button');
  close.type='button';
  close.className='ashen-281-v16-3-close';
- close.setAttribute('aria-label','Zamknij opis zestawu');
+ close.setAttribute('aria-label','Zamknij okno informacji');
  close.textContent='Zamknij ×';
  close.addEventListener('click',closeCharacterSetInfo);
  heading.append(title,close);
@@ -1305,9 +1305,9 @@ document.addEventListener('keydown',event=>{
  }
 });
 document.addEventListener('click',event=>{
- const trigger=event.target.closest?.('[data-set-info-trigger],[data-artifact-info-trigger]');
+ const trigger=event.target.closest?.('[data-set-info-trigger],[data-artifact-info-trigger],[data-artifact-family-trigger]');
  if(!trigger)return;
- const card=trigger.closest('.ashen-281-v5-set-card,.ashen-281-v5-artifacts');
+ const card=trigger.closest('.ashen-281-v5-set-card,.ashen-281-v5-artifacts,.ashen-281-v20-family-card');
  if(!card)return;
  if(trigger.getAttribute('aria-expanded')==='true'){
   closeCharacterSetInfo();
@@ -3444,16 +3444,16 @@ function artifactFamilyProgressPanel(expanded=false,modal=false){
     const reached=count>=n;
     const active=(n===tier);
     const values=n===3?numeric?.at3:numeric?.at6;
-    return `<div class="ashen-281-v19-tier ${reached?'is-reached':'is-locked'} ${active?'is-current':''}"><span class="ashen-281-v19-tier-label">${reached?'✓':'◇'} Rezonans ${n}/6 ${active?'· aktualny':reached?'· osiągnięty':'· nieaktywny'}</span><span class="ashen-281-v19-tier-effect">${bonusText(values)}</span></div>`;
+    return `<div class="ashen-281-v19-tier ${reached?'is-reached':'is-locked'} ${active?'is-current':''}"><span class="ashen-281-v19-tier-label">${reached?'✓':'◇'} Rezonans ${n}/6 ${active?'· aktywny':reached?'· osiągnięty':'· nieaktywny'}</span><span class="ashen-281-v19-tier-effect">${bonusText(values)}</span></div>`;
    }).join('');
    const entries=names.map(name=>{
     const mounted=equipped.has(name),has=present.has(name);
-    return `<li class="${mounted?'is-socketed':has?'is-owned':'is-missing'}"><span aria-hidden="true">${mounted?'◆':has?'◇':'○'}</span> ${escape(name)}<small>${mounted?'Osadzony':has?'W magazynie':'Nieodkryty'}</small></li>`;
+    return `<li class="${mounted?'is-socketed':has?'is-owned':'is-missing'}"><span aria-hidden="true">${mounted?'◆':has?'◇':'○'}</span><span>${escape(name)}</span><small>${mounted?'Osadzony':has?'W magazynie':'Nieodkryty'}</small></li>`;
    }).join('');
    const ratio=Math.min(100,count/6*100);
-   return `<details class="ashen-281-v19-family ${tier?'is-resonating':''}"><summary><span class="ashen-281-v19-family-title"><strong>${escape(family)}</strong><small>${count>=6?'Rezonans 6/6 aktywny':count>=3?'Rezonans 3/6 aktywny':`Brakuje ${3-count} do rezonansu 3/6`}</small></span><span class="ashen-281-v19-family-quantity">${count}/6 <span>osadzonych</span></span><span class="ashen-281-v19-progress" role="meter" aria-label="Osadzone różne artefakty: ${count} z 6" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${count}"><span style="width:${ratio}%"></span><i class="threshold-3"></i></span><span class="ashen-281-v19-expand">Szczegóły <span aria-hidden="true">⌄</span></span></summary><div class="ashen-281-v19-family-content">${plan?`<p><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v19-tiers">${milestones}</div><details class="ashen-281-v19-inventory"><summary>Katalog rodziny · ${owned}/6 w kolekcji</summary><ul>${entries}</ul></details></div></details>`;
+   return `<article class="ashen-281-v20-family-card ${tier?'is-resonating':''}"><div class="ashen-281-v20-family-summary"><span class="ashen-281-v19-family-title"><strong>${escape(family)}</strong><small>${count>=6?'Rezonans 6/6 aktywny':count>=3?'Rezonans 3/6 aktywny':`Brakuje ${3-count} do rezonansu 3/6`}</small></span><span class="ashen-281-v19-family-quantity">${count}/6 <span>osadzonych</span></span><span class="ashen-281-v19-progress" role="meter" aria-label="Osadzone różne artefakty: ${count} z 6" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${count}"><span style="width:${ratio}%"></span><i class="threshold-3"></i></span><button type="button" class="ashen-281-v20-family-button" data-artifact-family-trigger="${escape(family)}" data-artifact-family-title="${escape(family)}" aria-label="Szczegóły rodziny ${escape(family)}" aria-expanded="false">Szczegóły <span aria-hidden="true">›</span></button></div><template class="ashen-281-v20-family-template"><div class="ashen-281-v20-family-details"><div class="ashen-281-v20-family-meta"><div><strong>Osadzone w ekwipunku:</strong> ${count}/6</div><div><strong>W kolekcji:</strong> ${owned}/6</div><div><strong>Status:</strong> ${count>=6?'Rezonans 6/6 aktywny':count>=3?'Rezonans 3/6 aktywny':'Brak aktywnego rezonansu'}</div></div>${plan?`<p class="ashen-281-v20-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v19-tiers">${milestones}</div><section class="ashen-281-v20-family-catalog"><h3>Katalog rodziny · ${owned}/6 w kolekcji</h3><ul>${entries}</ul></section><p class="ashen-281-v20-family-note">Progi 3/6 i 6/6 nie sumują się. Rezonans liczy różne artefakty tej samej rodziny osadzone w aktualnie założonym wyposażeniu.</p></div></template></article>`;
   }).join('');
-  return `<section class="ashen-281-v19-resonance"><div class="ashen-281-v19-legend"><strong>8 rodzin · 48 artefaktów</strong><p>Postęp liczy różne artefakty osadzone w aktualnie założonych przedmiotach. W magazynie mogą znajdować się dodatkowe egzemplarze, ale nie zwiększają rezonansu. Dla każdej rodziny rozwiń szczegóły, aby zobaczyć premie.</p><p><b>Progi 3/6 i 6/6 nie sumują się.</b> Premie bojowe są testowo aktywne tylko w lokalnym PvE 0.6, nie w PvP.</p></div><div class="ashen-281-v19-family-list">${rows}</div></section>`;
+  return `<section class="ashen-281-v19-resonance"><div class="ashen-281-v19-legend"><strong>8 rodzin · 48 artefaktów</strong><p>Postęp liczy różne artefakty osadzone w aktualnie założonych przedmiotach. Egzemplarze przechowywane tylko w magazynie nie zwiększają rezonansu.</p><p><b>Progi 3/6 i 6/6 nie sumują się.</b> Premie bojowe rezonansu są testowo aktywne tylko w lokalnym PvE 0.6. Kliknij „Szczegóły”, aby otworzyć osobne okno danej rodziny.</p></div><div class="ashen-281-v19-family-list">${rows}</div></section>`;
  }
  const html=families.map(family=>{
   const names=[...new Set(catalog.filter(x=>x.family===family).map(x=>x.artifact))];

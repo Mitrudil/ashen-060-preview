@@ -2450,3 +2450,25 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-281-v19-inventory li small{margin-left:auto;color:#a3aaa5;font-size:.76rem}
 .ashen-281-v19-artifact-details>p{font-size:1rem}
 @media(max-width:740px){.ashen-281-v19-family-list{grid-template-columns:1fr}.ashen-281-v19-family>summary{padding:11px}.ashen-281-v19-legend p{font-size:.91rem}}
+
+
+/* Build 281 V20 — artifact family details moved to separate modals like set windows. */
+.ashen-281-v20-family-card{min-width:0;border:1px solid #5d4c35;border-radius:8px;background:#1a1c1c;overflow:hidden}
+.ashen-281-v20-family-card.is-resonating{border-color:#64856c}
+.ashen-281-v20-family-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 9px;padding:13px;align-items:center}
+.ashen-281-v20-family-button{grid-column:1/-1;justify-self:end;border:1px solid #7a613d;background:#241f19;color:#f0ca93;border-radius:6px;padding:6px 10px;font:700 .84rem/1.2 inherit;cursor:pointer}
+.ashen-281-v20-family-button:hover,.ashen-281-v20-family-button:focus-visible{background:#2e271f;border-color:#d0a76b;outline:none}
+.ashen-281-v20-family-button span{display:inline-block;margin-left:4px}
+.ashen-281-v20-family-details{padding:8px 6px 18px;line-height:1.55;color:#eadfcd}
+.ashen-281-v20-family-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0 0 14px}
+.ashen-281-v20-family-meta>div{padding:10px 12px;border:1px solid #594731;border-radius:8px;background:#1a1b1a}
+.ashen-281-v20-family-copy{margin:0 0 14px;font-size:.97rem}
+.ashen-281-v20-family-catalog{margin-top:14px;padding-top:12px;border-top:1px solid #514638}
+.ashen-281-v20-family-catalog h3{margin:0 0 10px;color:#f0ca93;font:700 1rem/1.3 Georgia,serif}
+.ashen-281-v20-family-catalog ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.ashen-281-v20-family-catalog li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid #403d37;border-radius:6px;color:#adb0ae;font-size:.93rem;background:#151819}
+.ashen-281-v20-family-catalog li.is-socketed{border-color:#47765b;color:#b8e4c5}
+.ashen-281-v20-family-catalog li.is-owned{color:#edce9c}
+.ashen-281-v20-family-catalog li small{color:#a3aaa5;font-size:.76rem}
+.ashen-281-v20-family-note{margin:14px 0 0;color:#cbbda6;font-size:.9rem}
+@media(max-width:740px){.ashen-281-v20-family-summary{padding:11px}.ashen-281-v20-family-meta{grid-template-columns:1fr}}
