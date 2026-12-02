@@ -2553,3 +2553,19 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-281-v24-section small{margin-left:auto;max-width:48%;color:#c8bcb0;font-size:.77rem;line-height:1.5;text-align:right}
 .ashen-281-v22-family-head.ashen-281-v24-section{margin:21px 0 15px}
 @media(max-width:680px){.ashen-281-v24-section{padding:10px 12px;gap:7px}.ashen-281-v24-section small{max-width:100%;margin-left:48px;text-align:left}.ashen-281-v22-family-card .ashen-281-v5-set-title{gap:7px}}
+
+
+/* Build 281 V25 — detailed illustrated emblems, category hierarchy and cleaner character artifact section. */
+.ashen-281-v25-emblem-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit}
+.ashen-281-v25-badge{overflow:hidden;padding:0!important;border-radius:50%;background:#151515!important;box-shadow:0 0 0 1px #8f6e45,0 0 11px #241c14!important}
+.ashen-281-v24-section-icon{overflow:hidden;padding:0;border-radius:9px;box-shadow:0 0 12px #08070899}
+.ashen-281-v24-section-icon .ashen-281-v25-emblem-image{border-radius:8px}
+.ashen-281-v25-section.is-clothing{--v24-accent:#78b3bd;--v24-low:rgba(38,93,106,.31)}
+.ashen-281-v25-section.is-accessories{--v24-accent:#bba16a;--v24-low:rgba(110,84,38,.22)}
+.ashen-281-v25-section.is-artifacts{--v24-accent:#a788c9;--v24-low:rgba(83,49,115,.25)}
+.ashen-281-v25-artifacts{padding:10px 12px 14px}
+.ashen-281-v25-artifacts .ashen-281-v5-set-grid{margin-top:0}
+.ashen-281-v22-family-card .ashen-281-v24-badge{overflow:hidden;border-radius:50%;background:#151515}
+.ashen-281-v22-family-mark.ashen-281-v24-badge{overflow:hidden;padding:0}
+.ashen-281-v22-family-mark .ashen-281-v25-emblem-image{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@media (min-width:800px){.ashen-281-v22-family-card .ashen-281-v24-badge{width:48px;height:48px;flex:0 0 48px}}

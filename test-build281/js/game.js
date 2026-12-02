@@ -1194,17 +1194,34 @@ const ASHEN_CATEGORY_ICONS=Object.freeze({
  artifacts:`<path d="M12 2l6 7-2 11-4 2-4-2L6 9z"/><path d="M12 2v20M6 9h12M9 14l3-4 3 4"/>`,
  families:`<path d="M12 2l8 6v8l-8 6-8-6V8z"/><path d="M12 5v14M6 10l6 4 6-4"/>`
 });
-function ashenEmblem(kind,decor=''){
- const paths=ASHEN_CATEGORY_ICONS[kind]||ASHEN_CATEGORY_ICONS.artifacts;
- return `<svg class="ashen-281-v24-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}${decor}</svg>`;
+// Build 281 V25 — original illustrated icon family, cropped from the new ASHEN art sheet.
+const ASHEN_ART_ICONS=Object.freeze({
+ clothing:'coat',accessories:'accessory',artifacts:'crystal',families:'anomaly',
+ Osłonowy:'shield',Tropicielski:'scope',Refleksyjny:'coil',Niszczycielski:'fist',
+ Żelazny:'mask',Techniczny:'radio',Nomadyczny:'pack',Anomalny:'anomaly',Anomalii:'anomaly',Anomalny2:'anomaly'
+});
+function ashenIllustratedEmblem(name){
+ const safe=Object.prototype.hasOwnProperty.call(ASHEN_ART_ICONS,name)?ASHEN_ART_ICONS[name]:'crystal';
+ return `<img class="ashen-281-v25-emblem-image" src="./assets/emblems-v25/${safe}.webp" alt="" decoding="async" loading="lazy">`;
+}
+function ashenEmblem(kind){return ashenIllustratedEmblem(kind)}
+function ashenSetEmblem(id,category){
+ // Different set families receive distinct thematic miniatures; stable across renders.
+ const key=String(id||'').toLowerCase();
+ const clothing=['coat','scarf','mask','shield','pack'];
+ const extras=['accessory','radio','pack','anomaly','scope'];
+ const icons=category==='accessories'?extras:clothing;
+ const specific=key.includes('warden')||key.includes('pancern')?'shield':key.includes('nomad')?'pack':key.includes('technical')||key.includes('technic')?'radio':key.includes('reflex')?'coil':key.includes('tracker')?'scope':key.includes('iron')?'mask':key.includes('versat')?'accessory':null;
+ const hash=[...key].reduce((n,c)=>n+c.charCodeAt(0),0);
+ const file=specific||icons[hash%icons.length];
+ return `<img class="ashen-281-v25-emblem-image" src="./assets/emblems-v25/${file}.webp" alt="" decoding="async" loading="lazy">`;
 }
 function characterSetBadge(id,category){
- // Category-specific insignia: jacket/armor for clothing, techno-module for accessories.
  const kind=category==='accessories'?'accessories':'clothing';
- return `<span class="ashen-281-v5-set-badge ashen-281-v24-badge is-${kind}" aria-hidden="true">${ashenEmblem(kind)}</span>`;
+ return `<span class="ashen-281-v5-set-badge ashen-281-v24-badge ashen-281-v25-badge is-${kind}" aria-hidden="true">${ashenSetEmblem(id,category)}</span>`;
 }
 function ashenSectionHeading(kind,label,hint=''){
- return `<div class="ashen-281-v5-group-head ashen-281-v24-section is-${kind}"><div class="ashen-281-v24-section-label"><span class="ashen-281-v24-section-icon" aria-hidden="true">${ashenEmblem(kind)}</span><h4>${escape(label)}</h4></div>${hint?`<small>${hint}</small>`:''}</div>`;
+ return `<div class="ashen-281-v5-group-head ashen-281-v24-section ashen-281-v25-section is-${kind}"><div class="ashen-281-v24-section-label"><span class="ashen-281-v24-section-icon" aria-hidden="true">${ashenEmblem(kind)}</span><h4>${escape(label)}</h4></div>${hint?`<small>${hint}</small>`:''}</div>`;
 }
 // Build 281 V16: complete set information is generated from the same formulas as combat.
 // These numbers are illustrative: they are not active until equipment and quality thresholds are met.
@@ -1385,19 +1402,7 @@ function artifactResonanceBonusChips(arr,state='active'){
  if(!Array.isArray(arr)||!arr.length)return '<span class="small muted">Brak danych o premii.</span>';
  return arr.map(v=>`<span class="ashen-257-effect ${state==='active'?'is-earned':'is-potential'}">${escape(v.stat)} +${v.value}${escape(v.unit)}</span>`).join('');
 }
-function ashenFamilyBadge(family){
- const motifs={
- 'Osłonowy':`<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>`,
- 'Tropicielski':`<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3"/>`,
- 'Refleksyjny':`<path d="M14 2L5 13h7l-2 9 9-12h-7z"/>`,
- 'Niszczycielski':`<path d="M12 2c1 5-2 6-2 10-2-1-3-3-3-4-6 7-2 14 5 14 6 0 10-6 5-12-1 4-3 4-3 4 2-5-1-9-2-12z"/>`,
- 'Żelazny':`<path d="M5 5h14l2 7-9 10-9-10z"/><path d="M8 12h8M12 5v17"/>`,
- 'Techniczny':`<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM2 9h3M19 9h3M9 2v3M9 19v3"/>`,
- 'Nomadyczny':`<path d="M12 2l8 18-8-4-8 4z"/><path d="M12 2v14"/>`,
- 'Anomalny':`<path d="M12 2l7 5-2 10-5 5-5-5L5 7z"/><circle cx="12" cy="12" r="3"/>`
- };
- return `<svg class="ashen-281-v24-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${motifs[family]||ASHEN_CATEGORY_ICONS.families}</svg>`;
-}
+function ashenFamilyBadge(family){return ashenIllustratedEmblem(family)}
 function artifactFamilyInfoCardsHtml(sources){
  const groups=artifactResonanceOfEquipped(sources);
  if(!groups.length)return '<p class="ashen-281-v5-empty">Brak używanych rodzin artefaktów w aktualnie założonym wyposażeniu.</p>';
@@ -1427,13 +1432,11 @@ function characterBonusesOverviewPanel(){
   <details class="ashen-281-v5-total"><summary>Łączne premie zestawów po limitach <span>Rozwiń</span></summary>
     <div class="ashen-281-v5-effect-chips">${effects.length?setEffectChips(current.effects):'<span class="small muted">Brak aktywnych premii.</span>'}</div>
     <p>To rzeczywisty wynik aktualnego wyposażenia. Bonusy z brakujących części nie są naliczane.</p></details>
-  ${ashenSectionHeading('artifacts','OSADZONE ARTEFAKTY','Bonusy pochodzą z artefaktów w założonych przedmiotach')}
-  <div class="ashen-281-v5-artifacts ashen-281-v21-artifacts"><div class="ashen-281-v5-artifact-top"><span class="ashen-281-v5-artifact-glyph ashen-281-v24-badge is-artifacts" aria-hidden="true">${ashenEmblem('artifacts')}</span><div><strong>Twoje artefakty</strong><p>Osadzone w założonym wyposażeniu: ${wornArtifacts.length}</p></div></div>
-   ${artifactEquippedListHtml(wornArtifacts)}
-   <div class="ashen-281-v21-total"><strong>Łączne premie stałe</strong><div class="ashen-281-v5-effect-chips">${artEffects||'<span class="small muted">Brak aktywnych premii stałych.</span>'}</div></div>
+  ${ashenSectionHeading('artifacts','OSADZONE ARTEFAKTY','Premie i szczegóły osadzonych artefaktów znajdziesz przy rodzinach')}
+  <div class="ashen-281-v5-artifacts ashen-281-v25-artifacts">
+   ${artifactFamilyInfoCardsHtml(wornArtifacts)}
    ${artifact.warnings.map(x=>`<p class="small muted">${escape(x)}</p>`).join('')}
-   ${ashenSectionHeading('families','UŻYWANE RODZINY ARTEFAKTÓW','Kliknij <b>i</b> przy rodzinie, aby zobaczyć jej progi rezonansu')}
-   ${artifactFamilyInfoCardsHtml(wornArtifacts)}</div>
+  </div>
   </section>`;
 }
 function itemSetPanel(inst){const id=setPrefixId(inst);if(!id)return '';
