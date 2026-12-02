@@ -1338,7 +1338,7 @@ function characterBonusesOverviewPanel(){
    ${artifact.warnings.map(x=>`<p class="small muted">${escape(x)}</p>`).join('')}
    <button type="button" class="ashen-281-v16-2-info-button ashen-281-v18-artifact-info" data-artifact-info-trigger aria-label="Pełny opis artefaktów i rezonansów" aria-expanded="false" title="Wszystkie premie i rodziny artefaktów"><span aria-hidden="true">i</span></button>
    <p class="ashen-281-v18-artifact-hint">Rezonans rodzin: 3/6 i 6/6 · <strong>kliknij i, aby poznać progi oraz efekty.</strong></p>
-   <template class="ashen-281-v18-artifact-template"><div class="ashen-281-v18-artifact-details"><h3>✧ Osadzone artefakty</h3><p>Premie stałe zależą od artefaktów osadzonych w aktualnie założonych przedmiotach. Efekty aktywne: ${artifact.active.length}; warunkowe: ${artifact.pending.length}.</p><div class="ashen-281-v5-effect-chips">${artEffects||'<span class="small muted">Brak aktywnych premii stałych.</span>'}</div><h3>◈ Rezonans rodzin — 3/6 i 6/6</h3><p>Każda rodzina zawiera sześć unikatowych artefaktów. Rezonans liczy różne rodzaje osadzone w założonym wyposażeniu: od trzech działa próg 3/6, od sześciu próg 6/6. Progi <strong>nie sumują się</strong>. Premie bojowe testowo działają tylko w lokalnym PvE 0.6 — nie dotyczą PvP.</p>${artifactFamilyProgressPanel(true)}${artifact.warnings.map(x=>`<p class="small muted">${escape(x)}</p>`).join('')}</div></template></div>
+   <template class="ashen-281-v18-artifact-template"><div class="ashen-281-v18-artifact-details"><h3>✧ Osadzone artefakty</h3><p>Premie stałe zależą od artefaktów osadzonych w aktualnie założonych przedmiotach. Efekty aktywne: ${artifact.active.length}; warunkowe: ${artifact.pending.length}.</p><div class="ashen-281-v5-effect-chips">${artEffects||'<span class="small muted">Brak aktywnych premii stałych.</span>'}</div><h3>◈ Rezonans rodzin — 3/6 i 6/6</h3><p>Każda rodzina zawiera sześć unikatowych artefaktów. Rezonans liczy różne rodzaje osadzone w założonym wyposażeniu: od trzech działa próg 3/6, od sześciu próg 6/6. Progi <strong>nie sumują się</strong>. Premie bojowe testowo działają tylko w lokalnym PvE 0.6 — nie dotyczą PvP.</p>${artifactFamilyProgressPanel(false,true)}${artifact.warnings.map(x=>`<p class="small muted">${escape(x)}</p>`).join('')}</div></template></div>
   </section>`;
 }
 function itemSetPanel(inst){const id=setPrefixId(inst);if(!id)return '';
@@ -3416,7 +3416,7 @@ function changeSocketArtifact(uid,value,mode){
   message=mode==='install'?'Osadzono posiadany artefakt.':'Wyjęty artefakt wrócił do magazynu.';
  }catch(err){inst.socketedArtifacts=previousSockets;inst.socketArtifactUids=previousUids;if(token)token.socketItemUid=prevOwner;throw err;}
 }
-function artifactFamilyProgressPanel(expanded=false){
+function artifactFamilyProgressPanel(expanded=false,modal=false){
  const catalog=window.Ashen060Catalog?.artifact_effects||[];
  const families=[...new Set(catalog.map(x=>x.family))];
  const stock=state.artifactStock||[];
@@ -3429,6 +3429,31 @@ function artifactFamilyProgressPanel(expanded=false){
   const family=catalog.find(e=>e.artifact===name)?.family;if(!family)continue;
   if(!wornNames.has(family))wornNames.set(family,new Set());
   wornNames.get(family).add(name);
+ }
+ if(modal){
+  const rows=families.map(family=>{
+   const names=[...new Set(catalog.filter(x=>x.family===family).map(x=>x.artifact))];
+   const owned=names.filter(name=>present.has(name)).length;
+   const equipped=wornNames.get(family)||new Set();
+   const count=equipped.size;
+   const tier=count>=6?6:count>=3?3:0;
+   const plan=window.Ashen248FamilyDesign?.[family];
+   const numeric=window.Ashen249Resonance?.catalog?.[family];
+   const bonusText=arr=>Array.isArray(arr)?arr.map(v=>`${escape(v.stat)} +${v.value}${escape(v.unit)}`).join(' · '):'Brak danych o premii';
+   const milestones=[3,6].map(n=>{
+    const reached=count>=n;
+    const active=(n===tier);
+    const values=n===3?numeric?.at3:numeric?.at6;
+    return `<div class="ashen-281-v19-tier ${reached?'is-reached':'is-locked'} ${active?'is-current':''}"><span class="ashen-281-v19-tier-label">${reached?'✓':'◇'} Rezonans ${n}/6 ${active?'· aktualny':reached?'· osiągnięty':'· nieaktywny'}</span><span class="ashen-281-v19-tier-effect">${bonusText(values)}</span></div>`;
+   }).join('');
+   const entries=names.map(name=>{
+    const mounted=equipped.has(name),has=present.has(name);
+    return `<li class="${mounted?'is-socketed':has?'is-owned':'is-missing'}"><span aria-hidden="true">${mounted?'◆':has?'◇':'○'}</span> ${escape(name)}<small>${mounted?'Osadzony':has?'W magazynie':'Nieodkryty'}</small></li>`;
+   }).join('');
+   const ratio=Math.min(100,count/6*100);
+   return `<details class="ashen-281-v19-family ${tier?'is-resonating':''}"><summary><span class="ashen-281-v19-family-title"><strong>${escape(family)}</strong><small>${count>=6?'Rezonans 6/6 aktywny':count>=3?'Rezonans 3/6 aktywny':`Brakuje ${3-count} do rezonansu 3/6`}</small></span><span class="ashen-281-v19-family-quantity">${count}/6 <span>osadzonych</span></span><span class="ashen-281-v19-progress" role="meter" aria-label="Osadzone różne artefakty: ${count} z 6" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${count}"><span style="width:${ratio}%"></span><i class="threshold-3"></i></span><span class="ashen-281-v19-expand">Szczegóły <span aria-hidden="true">⌄</span></span></summary><div class="ashen-281-v19-family-content">${plan?`<p><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v19-tiers">${milestones}</div><details class="ashen-281-v19-inventory"><summary>Katalog rodziny · ${owned}/6 w kolekcji</summary><ul>${entries}</ul></details></div></details>`;
+  }).join('');
+  return `<section class="ashen-281-v19-resonance"><div class="ashen-281-v19-legend"><strong>8 rodzin · 48 artefaktów</strong><p>Postęp liczy różne artefakty osadzone w aktualnie założonych przedmiotach. W magazynie mogą znajdować się dodatkowe egzemplarze, ale nie zwiększają rezonansu. Dla każdej rodziny rozwiń szczegóły, aby zobaczyć premie.</p><p><b>Progi 3/6 i 6/6 nie sumują się.</b> Premie bojowe są testowo aktywne tylko w lokalnym PvE 0.6, nie w PvP.</p></div><div class="ashen-281-v19-family-list">${rows}</div></section>`;
  }
  const html=families.map(family=>{
   const names=[...new Set(catalog.filter(x=>x.family===family).map(x=>x.artifact))];
