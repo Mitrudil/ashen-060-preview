@@ -2528,3 +2528,28 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-281-v22-family-card .ashen-281-v16-2-info-button{position:static;top:auto;right:auto;flex:0 0 auto}
 .ashen-281-v22-family-dialog header small{font-size:.95rem;color:#d8c5a5}
 @media(max-width:540px){.ashen-281-v23-family-side{gap:8px}.ashen-281-v23-family-side b{font-size:1.08rem}}
+
+
+/* Build 281 V24: exact right-hand alignment of family counters/info, original vector insignia and differentiated uppercase section bars. */
+.ashen-281-v22-family-card .ashen-281-v5-set-title{padding-right:34px;align-items:center;gap:10px}
+.ashen-281-v22-family-card .ashen-281-v5-set-title>div{flex:1;min-width:0}
+.ashen-281-v22-family-card .ashen-281-v5-set-title>b{margin-left:auto;flex:0 0 auto;font:800 1.25rem/1.1 Georgia,serif}
+.ashen-281-v22-family-card .ashen-281-v16-2-info-button{position:absolute;top:2px;right:0;flex:0 0 28px}
+.ashen-281-v24-badge{color:#e4b46f;background:radial-gradient(circle at 50% 40%,#4b3822,#101316 65%);box-shadow:inset 0 0 12px #000b,0 0 14px #b8813326}
+.ashen-281-v24-badge.is-clothing{color:#d8aa74;border-color:#ad8555;background:radial-gradient(circle,#493524,#14191e 70%)}
+.ashen-281-v24-badge.is-accessories{color:#9fc3ba;border-color:#698f8a;background:radial-gradient(circle,#244341,#121a1d 70%)}
+.ashen-281-v24-badge.is-artifacts{color:#cfadf4;border-color:#8362a4;background:radial-gradient(circle,#3c254e,#17131e 70%)}
+.ashen-281-v24-badge.is-family{color:#d6b3f1;border-color:#8362a4;background:radial-gradient(circle,#352547,#15151d 70%)}
+.ashen-281-v24-svg{display:block;width:27px;height:27px;flex-shrink:0}
+.ashen-281-v24-section{--v24-accent:#d1a069;--v24-low:rgba(143,94,46,.23);position:relative;align-items:center;min-height:60px;margin:27px 0 13px;padding:12px 16px 12px 14px;border:1px solid color-mix(in srgb,var(--v24-accent) 46%,transparent);border-left:4px solid var(--v24-accent);border-radius:8px;background:linear-gradient(90deg,var(--v24-low),rgba(12,14,17,.92) 58%,rgba(12,14,17,.88));box-shadow:inset 0 0 22px #0005,0 7px 14px #0004}
+.ashen-281-v24-section.is-clothing{--v24-accent:#d1a069;--v24-low:rgba(148,95,45,.26)}
+.ashen-281-v24-section.is-accessories{--v24-accent:#81b9b0;--v24-low:rgba(47,113,104,.28)}
+.ashen-281-v24-section.is-artifacts{--v24-accent:#b994da;--v24-low:rgba(96,65,136,.27)}
+.ashen-281-v24-section.is-families{--v24-accent:#d0a6ed;--v24-low:rgba(94,57,125,.3)}
+.ashen-281-v24-section-label{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 270px}
+.ashen-281-v24-section-icon{width:37px;height:37px;display:grid;place-items:center;flex:0 0 37px;border:1px solid currentColor;border-radius:8px;color:var(--v24-accent);background:#12171add}
+.ashen-281-v24-section-icon .ashen-281-v24-svg{width:24px;height:24px}
+.ashen-281-v24-section h4{color:#f6e2c3;font:800 clamp(.94rem,1.3vw,1.12rem)/1.3 Georgia,serif;letter-spacing:.085em;text-transform:uppercase;text-shadow:0 2px 6px #000a}
+.ashen-281-v24-section small{margin-left:auto;max-width:48%;color:#c8bcb0;font-size:.77rem;line-height:1.5;text-align:right}
+.ashen-281-v22-family-head.ashen-281-v24-section{margin:21px 0 15px}
+@media(max-width:680px){.ashen-281-v24-section{padding:10px 12px;gap:7px}.ashen-281-v24-section small{max-width:100%;margin-left:48px;text-align:left}.ashen-281-v22-family-card .ashen-281-v5-set-title{gap:7px}}
