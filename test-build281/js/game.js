@@ -4152,6 +4152,8 @@ function zLabRestore(){
 // ASHEN 222 — dziesięć zestawów wyposażenia w obrębie jednej postaci.
 // Zapisywane UID oznacza konkretny egzemplarz, nie jego nazwę ani typ.
 const EQUIPMENT_PRESET_COUNT=10;
+// V28: opened preset preview is a UI-only state; no change to character save.
+let ashenPresetOpenIndex=null;
 function equipmentPresets(){
  if(!Array.isArray(state.equipmentPresets))state.equipmentPresets=[];
  return state.equipmentPresets;
@@ -4169,16 +4171,16 @@ function equipmentCatalogPanel(){
 }
 function equipmentPresetPanel(){
  const slots=equipmentPresets();
- return `<section class="panel section ashen-presets-panel ashen-258-presets"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy ekwipunku</h3><span class="small muted">Najedź lub dotknij numeru, żeby zobaczyć zawartość.</span></div>
+ return `<section class="panel section ashen-presets-panel ashen-258-presets"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy ekwipunku</h3><span class="small muted">Kliknij numer zestawu, aby zobaczyć wyposażenie i działania.</span></div>
  <div class="ashen-presets-grid" role="group" aria-label="10 presetów wyposażenia">${Array.from({length:EQUIPMENT_PRESET_COUNT},(_,i)=>{
  const preset=slots[i],name=preset?.name||`Zestaw ${i+1}`;
  const entries=preset?.equip?Object.entries(preset.equip).filter(([,uid])=>!!uid):[];
  const missing=entries.filter(([,uid])=>!instance(uid)).length;
  const preview=entries.map(([slot,uid])=>{const inst=instance(uid),o=inst?statsOf(inst):null;
   return `<li><span>${escape(slotLabels[slot]||slot)}</span><strong class="${o?'':'bad'}">${escape(o?.name||'Brak przedmiotu')}</strong></li>`;}).join('');
- return `<div class="ashen-preset-tile ${preset?'saved':'empty'} ${missing?'missing':''}">
-  <button type="button" class="ashen-preset-trigger" aria-label="Podgląd: ${escape(name)}" title="${escape(name)} · pokaż zawartość">${i+1}</button>
-  <div class="ashen-preset-popover"><strong>${escape(name)}</strong><small>${preset?`${entries.length} zapisanych przedmiotów`:'Pusty zestaw'}</small>
+ return `<div class="ashen-preset-tile ${preset?'saved':'empty'} ${missing?'missing':''} ${ashenPresetOpenIndex===i?'is-open':''}">
+  <button type="button" class="ashen-preset-trigger" data-preset-preview="${i}" aria-expanded="${ashenPresetOpenIndex===i}" aria-controls="ashen-preset-preview-${i}" aria-label="Podgląd: ${escape(name)}" title="${escape(name)} · pokaż zawartość">${i+1}</button>
+  <div class="ashen-preset-popover" id="ashen-preset-preview-${i}"><div class="ashen-v28-preview-head"><strong>${escape(name)}</strong><button type="button" class="ashen-v28-preview-close" data-preset-preview-close aria-label="Zamknij podgląd">×</button></div><small>${preset?`${entries.length} zapisanych przedmiotów`:'Pusty zestaw'}</small>
    ${missing?`<p class="bad small">Brak ${missing} przedmiotów — nie można założyć zestawu.</p>`:''}
    ${preview?`<ul class="ashen-preset-items">${preview}</ul>`:'<p class="small muted">Zapisz obecnie założony ekwipunek.</p>'}
    <div class="actions"><button class="primary" data-preset-load="${i}" ${!preset||missing||state.mission||zone255EquipmentLocked()?'disabled':''}>Załóż</button>
@@ -5040,6 +5042,28 @@ document.addEventListener('change',e=>{if(e.target.closest?.('.weapon-lab-config
 window.ASHEN_OPEN_PLAYER=id=>{if(!state.created)return;void window.ASHEN_PLAYERS?.open?.(id)};
 window.ASHEN_OPEN_EXPEDITION_REPORT=id=>{if(!state.created)return;setPage('expeditions');render();void window.ASHEN_EXPEDITIONS?.openReport?.(id)};
 document.addEventListener('click',e=>{const summary=e.target.closest?.('.weapon-lab > summary');if(summary){weaponLabOpen=!summary.parentElement.open;weaponLabSave()}},true);
+// V28: click-based preset previews, including touch and keyboard. Do not change equipment on preview.
+document.addEventListener('click',event=>{
+ const opener=event.target.closest?.('[data-preset-preview]');
+ const closer=event.target.closest?.('[data-preset-preview-close]');
+ const tile=event.target.closest?.('.ashen-preset-tile');
+ if(!opener&&!closer&&!tile&&ashenPresetOpenIndex===null)return;
+ if(opener){
+  const i=Number(opener.dataset.presetPreview);
+  ashenPresetOpenIndex=ashenPresetOpenIndex===i?null:i;
+ }else if(closer||!tile){ashenPresetOpenIndex=null;}
+ document.querySelectorAll('.ashen-preset-tile').forEach((el,i)=>{
+  const opened=ashenPresetOpenIndex===i;
+  el.classList.toggle('is-open',opened);
+  el.querySelector('.ashen-preset-trigger')?.setAttribute('aria-expanded',String(opened));
+ });
+},true);
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||ashenPresetOpenIndex===null)return;
+ const index=ashenPresetOpenIndex;ashenPresetOpenIndex=null;
+ document.querySelectorAll('.ashen-preset-tile').forEach(el=>{el.classList.remove('is-open');el.querySelector('.ashen-preset-trigger')?.setAttribute('aria-expanded','false')});
+ document.querySelectorAll('.ashen-preset-trigger')[index]?.focus({preventScroll:true});
+});
 document.addEventListener('click',act);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&arenaReportOpen!==null){arenaReportOpen=null;render()} });if(!state.created)setPage('character');render();setInterval(()=>{updateZoneResonator();let prev=state.mission?.id;sync();if(prev&&!state.mission){setPage('missions');render();}else{let c=$('countdown');if(c&&state.mission)c.textContent=Math.max(0,Math.ceil((state.mission.ends-Date.now())/1000))+' s';let f=$('mission-progress-fill');if(f&&state.mission){const loc=locations.find(l=>l.id===state.mission.id)||locations[0];const duration=state.mission.durationMs||travelSeconds(loc)*1000;f.style.width=Math.max(0,Math.min(100,100*(1-(state.mission.ends-Date.now())/duration)))+'%'}}},1000);
 function positionPremiumTooltip(target){
  const icon=target?.closest?.('.ashen-mod-icon');if(!icon)return;

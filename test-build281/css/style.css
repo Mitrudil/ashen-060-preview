@@ -2591,3 +2591,14 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-281-v16-3-dialog .ashen-281-v16-set-details>header>.ashen-281-v25-badge{width:84px!important;height:84px!important}
  .ashen-281-v22-family-dialog>header .ashen-281-v22-family-mark{width:88px;height:88px}
 }
+
+
+/* Build 281 V28: click-to-open saved equipment presets. */
+.ashen-258-presets .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover,
+.ashen-258-presets .ashen-preset-tile:focus-within:not(.is-open) .ashen-preset-popover{display:none}
+.ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-popover{display:block}
+.ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-trigger{background:linear-gradient(145deg,#594128,#28221e);border-color:#e4bb77;color:#fff4d8;box-shadow:0 0 0 2px #c89b5d44}
+.ashen-258-presets .ashen-v28-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ashen-258-presets .ashen-v28-preview-head>strong{font-size:1.04rem;color:#f5d9a8}
+.ashen-258-presets .ashen-v28-preview-close{font-size:21px;line-height:1;border:1px solid #866e49;border-radius:5px;width:30px;height:30px;min-width:30px;padding:0;cursor:pointer;background:#24201d;color:#ffe4b4}
+.ashen-258-presets .ashen-preset-popover{max-height:min(65dvh,480px)}
