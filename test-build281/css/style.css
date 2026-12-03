@@ -2778,3 +2778,31 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  }
  .ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-popover{width:min(920px,calc(100vw - 40px))}
 }
+
+
+/* Build 281 V33 — equipment preset sections: weapons, clothing and accessories.
+   Distinct groups, intact affix colors and original preset actions. */
+.ashen-258-presets .ashen-v33-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:10px 0 7px;align-items:start}
+.ashen-258-presets .ashen-v33-preset-group{min-width:0;border:1px solid #554b3c;border-radius:7px;padding:8px 11px;background:#131b20}
+.ashen-258-presets .ashen-v33-group-weapons{grid-column:1;grid-row:1;border-left:3px solid #bb8155}
+.ashen-258-presets .ashen-v33-group-accessories{grid-column:2;grid-row:1;border-left:3px solid #7a9d9a}
+.ashen-258-presets .ashen-v33-group-clothing{grid-column:1/-1;grid-row:2;border-left:3px solid #698caa}
+.ashen-258-presets .ashen-v33-group-label{display:flex;align-items:center;gap:7px;margin:0 0 5px;padding:0 0 5px;border-bottom:1px solid #66503a;color:#e4c69d;font-size:.73rem;letter-spacing:.11em;font-weight:800;line-height:1.3}
+.ashen-258-presets .ashen-v33-group-clothing .ashen-v33-group-label{color:#a8cee3;border-color:#416171}
+.ashen-258-presets .ashen-v33-group-accessories .ashen-v33-group-label{color:#abd2c8;border-color:#46615a}
+.ashen-258-presets .ashen-v33-group-label>span{display:inline-grid;place-items:center;min-width:16px}
+.ashen-258-presets .ashen-v33-preset-group .ashen-preset-items{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row;gap:0;margin:0;list-style:none;padding:0}
+.ashen-258-presets .ashen-v33-group-clothing .ashen-preset-items{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:17px}
+.ashen-258-presets .ashen-v33-preset-group .ashen-preset-items li.ashen-v29-item{display:grid;grid-template-columns:25px minmax(0,1fr);grid-template-rows:auto auto;gap:0 8px;align-items:start;padding:5px 0;min-width:0;line-height:1.25}
+.ashen-258-presets .ashen-v33-preset-group .ashen-preset-items li.ashen-v29-item>.ashen-v29-slot-icon{grid-column:1;grid-row:1/3}
+.ashen-258-presets .ashen-v33-preset-group .ashen-preset-items li.ashen-v29-item>.ashen-v29-slot-name{grid-column:2;grid-row:1;min-width:0}
+.ashen-258-presets .ashen-v33-preset-group .ashen-preset-items li.ashen-v29-item>.ashen-v29-item-name{grid-column:2;grid-row:2;min-width:0;overflow-wrap:anywhere}
+@media (min-width:800px){
+ .ashen-258-presets .ashen-preset-tile .ashen-preset-popover{width:min(920px,calc(100vw - 54px))}
+ .ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-popover{width:min(940px,calc(100vw - 52px))}
+}
+@media (max-width:799px){
+ .ashen-258-presets .ashen-v33-groups{grid-template-columns:1fr;gap:9px}
+ .ashen-258-presets .ashen-v33-group-weapons,.ashen-258-presets .ashen-v33-group-clothing,.ashen-258-presets .ashen-v33-group-accessories{grid-column:1;grid-row:auto}
+ .ashen-258-presets .ashen-v33-group-clothing .ashen-preset-items{grid-template-columns:1fr}
+}

@@ -4186,13 +4186,25 @@ function equipmentPresetPanel(){
  const preset=slots[i],name=preset?.name||`Zestaw ${i+1}`;
  const entries=preset?.equip?Object.entries(preset.equip).filter(([,uid])=>!!uid):[];
  const missing=entries.filter(([,uid])=>!instance(uid)).length;
- const preview=entries.map(([slot,uid])=>{const inst=instance(uid);
-  return `<li class="ashen-v29-item"><span class="ashen-v29-slot-icon" aria-hidden="true">${ASHEN_PRESET_SLOT_ICONS[slot]||'◇'}</span><span class="ashen-v29-slot-name">${escape(slotLabels[slot]||slot)}</span><strong class="ashen-v29-item-name">${inst?equipmentPresetItemName(inst):'<span class="bad">Brak przedmiotu</span>'}</strong></li>`;}).join('');
+ const presetGroups=[
+  {id:'weapons',title:'BROŃ',icon:'⚔',slots:['right','left']},
+  {id:'clothing',title:'ODZIEŻ',icon:'⛨',slots:['head','shirt','outer','hands','pants','boots']},
+  {id:'accessories',title:'AKCESORIA',icon:'◇',slots:['extra','extra2','extra3']}
+ ];
+ const presetRows=new Map(entries);
+ const preview=presetGroups.map(group=>{
+  const rows=group.slots.filter(slot=>presetRows.has(slot)).map(slot=>{
+   const inst=instance(presetRows.get(slot));
+   return `<li class="ashen-v29-item"><span class="ashen-v29-slot-icon" aria-hidden="true">${ASHEN_PRESET_SLOT_ICONS[slot]||'◇'}</span><span class="ashen-v29-slot-name">${escape(slotLabels[slot]||slot)}</span><strong class="ashen-v29-item-name">${inst?equipmentPresetItemName(inst):'<span class="bad">Brak przedmiotu</span>'}</strong></li>`;
+  }).join('');
+  if(!rows)return '';
+  return `<section class="ashen-v33-preset-group ashen-v33-group-${group.id}" aria-label="${group.title}"><h4 class="ashen-v33-group-label"><span aria-hidden="true">${group.icon}</span>${group.title}</h4><ul class="ashen-preset-items">${rows}</ul></section>`;
+ }).join('');
  return `<div class="ashen-preset-tile ${preset?'saved':'empty'} ${missing?'missing':''} ${ashenPresetOpenIndex===i?'is-open':''}">
   <button type="button" class="ashen-preset-trigger" data-preset-preview="${i}" aria-expanded="${ashenPresetOpenIndex===i}" aria-controls="ashen-preset-preview-${i}" aria-label="Podgląd: ${escape(name)}">${i+1}</button>
   <div class="ashen-preset-popover" id="ashen-preset-preview-${i}" aria-label="Zawartość zestawu ${escape(name)}"><div class="ashen-v28-preview-head"><strong>${escape(name)}</strong><button type="button" class="ashen-v28-preview-close" data-preset-preview-close aria-label="Zamknij podgląd">×</button></div><small>${preset?`${entries.length} zapisanych przedmiotów`:'Pusty zestaw'} · <span class="ashen-v29-guide">Kolory: <b>prefiks</b> / <em>sufiks</em></span></small>
    ${missing?`<p class="bad small">Brak ${missing} przedmiotów — nie można założyć zestawu.</p>`:''}
-   ${preview?`<ul class="ashen-preset-items">${preview}</ul>`:'<p class="small muted">Zapisz obecnie założony ekwipunek.</p>'}
+   ${preview?`<div class="ashen-v33-groups">${preview}</div>`:'<p class="small muted">Zapisz obecnie założony ekwipunek.</p>'}
    <div class="actions"><button class="primary" data-preset-load="${i}" ${!preset||missing||state.mission||zone255EquipmentLocked()?'disabled':''}>Załóż</button>
    <button data-preset-save="${i}" ${state.mission||zone255EquipmentLocked()?'disabled':''}>${preset?'Nadpisz':'Zapisz'}</button>
    <button data-preset-clear="${i}" ${!preset||zone255EquipmentLocked()?'disabled':''}>Usuń</button></div>
