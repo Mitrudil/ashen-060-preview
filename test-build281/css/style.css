@@ -2671,3 +2671,52 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-popover{width:calc(100vw - 24px);max-width:540px}
  .ashen-258-presets .ashen-preset-items li.ashen-v29-item{grid-template-columns:28px minmax(0,1fr)}
 }
+
+
+/* Build 281 V31 — stable preset-preview geometry.
+   Hover = quick compact peek anchored to the slot.
+   Click/touch = viewport-centered pinned preview with scrollable content,
+   sticky header/action bar. Never retain old scroll positions on re-open. */
+.ashen-258-presets .ashen-preset-tile .ashen-preset-popover{
+ max-height:min(56dvh,510px);
+ overflow-y:auto;overflow-x:hidden;
+ scrollbar-gutter:stable;
+}
+.ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-popover{
+ position:fixed;
+ top:50dvh;left:50vw!important;right:auto!important;
+ transform:translate(-50%,-50%);
+ width:min(580px,calc(100vw - 28px));
+ max-height:min(84dvh,720px);
+ z-index:2000;
+ padding:0 14px 0;
+ box-sizing:border-box;
+ overscroll-behavior:contain;
+ background:#1a2229;
+}
+.ashen-258-presets .ashen-preset-tile.is-open .ashen-v28-preview-head{
+ position:sticky;top:0;z-index:2;
+ padding:13px 0 8px;
+ background:#1a2229;
+ border-bottom:1px solid #6c593c;
+}
+.ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-popover .actions{
+ position:sticky;bottom:0;z-index:2;
+ background:#1a2229;
+ border-top:1px solid #6c593c;
+ padding:10px 0 12px;
+ margin-top:5px;
+}
+.ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-items{margin:12px 0}
+@media (hover:hover) and (pointer:fine){
+ .ashen-258-presets .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover{
+  max-height:min(56dvh,510px);
+ }
+}
+@media (max-width:620px){
+ .ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-popover{
+  position:fixed;top:50dvh;left:50vw!important;right:auto!important;
+  transform:translate(-50%,-50%);
+  width:calc(100vw - 16px);max-width:580px;max-height:88dvh;
+ }
+}

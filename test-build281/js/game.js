@@ -5066,7 +5066,15 @@ document.addEventListener('click',event=>{
   const opened=ashenPresetOpenIndex===i;
   el.classList.toggle('is-open',opened);
   el.querySelector('.ashen-preset-trigger')?.setAttribute('aria-expanded',String(opened));
+  if(opened&&opener){const panel=el.querySelector('.ashen-preset-popover');if(panel)panel.scrollTop=0;}
  });
+},true);
+// V31: each new hover starts at the FIRST slot, not the last scroll location.
+document.addEventListener('mouseover',event=>{
+ if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ const tile=event.target.closest?.('.ashen-preset-tile');
+ if(!tile||tile.classList.contains('is-open')||tile.contains(event.relatedTarget))return;
+ const panel=tile.querySelector('.ashen-preset-popover');if(panel)panel.scrollTop=0;
 },true);
 document.addEventListener('keydown',event=>{
  if(event.key!=='Escape'||ashenPresetOpenIndex===null)return;
