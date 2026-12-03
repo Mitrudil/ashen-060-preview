@@ -4169,18 +4169,28 @@ function equipmentCatalogPanel(){
   return api.render();
  }catch(err){console.warn('Katalog 0.6 — nie można odczytać danych:',err);return '<section class="panel section"><strong>⚠ Katalog 0.6 chwilowo niedostępny.</strong></section>'}
 }
+// V29: readable slot icons and affix segmentation derived from real item metadata.
+const ASHEN_PRESET_SLOT_ICONS=Object.freeze({right:'⚔',left:'⚔',head:'⛑',shirt:'▣',outer:'⛨',hands:'✊',pants:'▥',boots:'♧',extra:'◇',extra2:'◇',extra3:'◇'});
+function equipmentPresetItemName(inst){
+ const d=def(inst),o=d?statsOf(inst):null;
+ if(!d||!o)return '<span class="bad">Brak przedmiotu</span>';
+ const prefix=findModifier(prefixDefs,inst.prefix),suffix=findModifier(suffixDefs,inst.suffix);
+ const prefixText=prefixLabel(prefix,d),suffixText=suffix?.name;
+ const quality=rarityPrefix(inst,d),upgrade=Math.min(5,Math.max(0,Number(inst.upgrade)||0));
+ return `<span class="ashen-v29-name" aria-label="${escape(o.name)}">${quality?`<span class="ashen-v29-rarity">${escape(quality)}</span> `:''}${prefixText?`<span class="ashen-v29-prefix">${escape(prefixText)}</span> `:''}<span class="ashen-v29-base">${escape(d.name)}</span>${suffixText?` <span class="ashen-v29-suffix">${escape(suffixText)}</span>`:''}${upgrade?` <span class="ashen-v29-upgrade">(+${upgrade})</span>`:''}</span>`;
+}
 function equipmentPresetPanel(){
  const slots=equipmentPresets();
- return `<section class="panel section ashen-presets-panel ashen-258-presets"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy ekwipunku</h3><span class="small muted">Kliknij numer zestawu, aby zobaczyć wyposażenie i działania.</span></div>
+ return `<section class="panel section ashen-presets-panel ashen-258-presets"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy ekwipunku</h3><span class="small muted">Najedź, aby podejrzeć · kliknij, aby przypiąć i zarządzać. Na telefonie dotknij numeru.</span></div>
  <div class="ashen-presets-grid" role="group" aria-label="10 presetów wyposażenia">${Array.from({length:EQUIPMENT_PRESET_COUNT},(_,i)=>{
  const preset=slots[i],name=preset?.name||`Zestaw ${i+1}`;
  const entries=preset?.equip?Object.entries(preset.equip).filter(([,uid])=>!!uid):[];
  const missing=entries.filter(([,uid])=>!instance(uid)).length;
- const preview=entries.map(([slot,uid])=>{const inst=instance(uid),o=inst?statsOf(inst):null;
-  return `<li><span>${escape(slotLabels[slot]||slot)}</span><strong class="${o?'':'bad'}">${escape(o?.name||'Brak przedmiotu')}</strong></li>`;}).join('');
+ const preview=entries.map(([slot,uid])=>{const inst=instance(uid);
+  return `<li class="ashen-v29-item"><span class="ashen-v29-slot-icon" aria-hidden="true">${ASHEN_PRESET_SLOT_ICONS[slot]||'◇'}</span><span class="ashen-v29-slot-name">${escape(slotLabels[slot]||slot)}</span><strong class="ashen-v29-item-name">${inst?equipmentPresetItemName(inst):'<span class="bad">Brak przedmiotu</span>'}</strong></li>`;}).join('');
  return `<div class="ashen-preset-tile ${preset?'saved':'empty'} ${missing?'missing':''} ${ashenPresetOpenIndex===i?'is-open':''}">
   <button type="button" class="ashen-preset-trigger" data-preset-preview="${i}" aria-expanded="${ashenPresetOpenIndex===i}" aria-controls="ashen-preset-preview-${i}" aria-label="Podgląd: ${escape(name)}" title="${escape(name)} · pokaż zawartość">${i+1}</button>
-  <div class="ashen-preset-popover" id="ashen-preset-preview-${i}"><div class="ashen-v28-preview-head"><strong>${escape(name)}</strong><button type="button" class="ashen-v28-preview-close" data-preset-preview-close aria-label="Zamknij podgląd">×</button></div><small>${preset?`${entries.length} zapisanych przedmiotów`:'Pusty zestaw'}</small>
+  <div class="ashen-preset-popover" id="ashen-preset-preview-${i}" aria-label="Zawartość zestawu ${escape(name)}"><div class="ashen-v28-preview-head"><strong>${escape(name)}</strong><button type="button" class="ashen-v28-preview-close" data-preset-preview-close aria-label="Zamknij podgląd">×</button></div><small>${preset?`${entries.length} zapisanych przedmiotów`:'Pusty zestaw'} · <span class="ashen-v29-guide">Kolory: <b>prefiks</b> / <em>sufiks</em></span></small>
    ${missing?`<p class="bad small">Brak ${missing} przedmiotów — nie można założyć zestawu.</p>`:''}
    ${preview?`<ul class="ashen-preset-items">${preview}</ul>`:'<p class="small muted">Zapisz obecnie założony ekwipunek.</p>'}
    <div class="actions"><button class="primary" data-preset-load="${i}" ${!preset||missing||state.mission||zone255EquipmentLocked()?'disabled':''}>Załóż</button>

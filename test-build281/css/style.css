@@ -2602,3 +2602,32 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-258-presets .ashen-v28-preview-head>strong{font-size:1.04rem;color:#f5d9a8}
 .ashen-258-presets .ashen-v28-preview-close{font-size:21px;line-height:1;border:1px solid #866e49;border-radius:5px;width:30px;height:30px;min-width:30px;padding:0;cursor:pointer;background:#24201d;color:#ffe4b4}
 .ashen-258-presets .ashen-preset-popover{max-height:min(65dvh,480px)}
+
+
+/* Build 281 V29: desktop hover, click-to-pin, mobile touch + distinct affix colors. */
+.ashen-258-presets .ashen-preset-tile .ashen-preset-popover{width:min(475px,calc(100vw - 42px));max-height:min(72dvh,610px);overscroll-behavior:contain}
+.ashen-258-presets .ashen-preset-items{gap:0;margin:11px 0}
+.ashen-258-presets .ashen-preset-items li.ashen-v29-item{display:grid;grid-template-columns:23px minmax(75px,112px) minmax(0,1fr);align-items:start;gap:8px;padding:8px 3px;border-bottom:1px solid #ffffff17;font-size:.81rem;line-height:1.35}
+.ashen-258-presets .ashen-v29-slot-icon{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:24px;color:#e5b878;background:#302a22;border:1px solid #795f3f;border-radius:4px;font-size:15px}
+.ashen-258-presets .ashen-preset-items li .ashen-v29-slot-name{color:#c4c6bf;min-width:0;font-size:.76rem}
+.ashen-258-presets .ashen-preset-items li .ashen-v29-item-name{font-weight:550;min-width:0;overflow-wrap:anywhere}
+.ashen-258-presets .ashen-v29-prefix{color:#7ac4ee;font-weight:750}
+.ashen-258-presets .ashen-v29-suffix{color:#93d8ab;font-weight:750}
+.ashen-258-presets .ashen-v29-rarity{color:#e6c087}
+.ashen-258-presets .ashen-v29-base{color:#f2e7d4}
+.ashen-258-presets .ashen-v29-upgrade{color:#f6cb80;white-space:nowrap;font-weight:750}
+.ashen-258-presets .ashen-v29-guide b{color:#7ac4ee}.ashen-258-presets .ashen-v29-guide em{color:#93d8ab;font-style:normal;font-weight:700}
+/* Hover is only a quick peek; click pins the preview and allows actions. */
+@media (hover:hover) and (pointer:fine){
+ .ashen-258-presets .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover{display:block}
+ .ashen-258-presets .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover .actions{display:none}
+ .ashen-258-presets .ashen-preset-tile:hover:not(.is-open) .ashen-v28-preview-close{display:none}
+}
+.ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-popover{display:block}
+@media(max-width:620px){
+ .ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-popover{position:fixed;top:50%;left:50%!important;right:auto!important;transform:translate(-50%,-50%);width:calc(100vw - 24px);max-width:480px;max-height:min(80dvh,650px);z-index:300}
+ .ashen-258-presets .ashen-preset-items li.ashen-v29-item{grid-template-columns:23px minmax(0,1fr);gap:3px 8px}
+ .ashen-258-presets .ashen-v29-slot-name{grid-column:2;grid-row:1}
+ .ashen-258-presets .ashen-v29-item-name{grid-column:2;grid-row:2}
+ .ashen-258-presets .ashen-v29-slot-icon{grid-row:1 / 3}
+}
