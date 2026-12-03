@@ -4189,7 +4189,7 @@ function equipmentPresetPanel(){
  const preview=entries.map(([slot,uid])=>{const inst=instance(uid);
   return `<li class="ashen-v29-item"><span class="ashen-v29-slot-icon" aria-hidden="true">${ASHEN_PRESET_SLOT_ICONS[slot]||'◇'}</span><span class="ashen-v29-slot-name">${escape(slotLabels[slot]||slot)}</span><strong class="ashen-v29-item-name">${inst?equipmentPresetItemName(inst):'<span class="bad">Brak przedmiotu</span>'}</strong></li>`;}).join('');
  return `<div class="ashen-preset-tile ${preset?'saved':'empty'} ${missing?'missing':''} ${ashenPresetOpenIndex===i?'is-open':''}">
-  <button type="button" class="ashen-preset-trigger" data-preset-preview="${i}" aria-expanded="${ashenPresetOpenIndex===i}" aria-controls="ashen-preset-preview-${i}" aria-label="Podgląd: ${escape(name)}" title="${escape(name)} · pokaż zawartość">${i+1}</button>
+  <button type="button" class="ashen-preset-trigger" data-preset-preview="${i}" aria-expanded="${ashenPresetOpenIndex===i}" aria-controls="ashen-preset-preview-${i}" aria-label="Podgląd: ${escape(name)}">${i+1}</button>
   <div class="ashen-preset-popover" id="ashen-preset-preview-${i}" aria-label="Zawartość zestawu ${escape(name)}"><div class="ashen-v28-preview-head"><strong>${escape(name)}</strong><button type="button" class="ashen-v28-preview-close" data-preset-preview-close aria-label="Zamknij podgląd">×</button></div><small>${preset?`${entries.length} zapisanych przedmiotów`:'Pusty zestaw'} · <span class="ashen-v29-guide">Kolory: <b>prefiks</b> / <em>sufiks</em></span></small>
    ${missing?`<p class="bad small">Brak ${missing} przedmiotów — nie można założyć zestawu.</p>`:''}
    ${preview?`<ul class="ashen-preset-items">${preview}</ul>`:'<p class="small muted">Zapisz obecnie założony ekwipunek.</p>'}
