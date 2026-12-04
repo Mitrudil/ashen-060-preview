@@ -2875,3 +2875,24 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-v37-set-status button:hover,.ashen-v37-set-status button:focus-visible{border-color:#d8aa6a;color:#fff4db}
 @media (max-width:1180px){.ashen-premium-shell .figure-stage .inventory-figure{transform:scale(1.24)}}
 @media (max-width:620px){.ashen-premium-shell .figure-stage .inventory-figure{transform:scale(1.12)}}
+
+
+/* Build 281 V38 — proportions: equipment is the primary focus.
+   No new panels; desktop width reallocation only. */
+@media (min-width:1181px){
+ .ashen-premium-shell .inventory-premium-layout{
+  grid-template-columns:minmax(0,1.9fr) minmax(290px,.78fr);
+  gap:16px;
+ }
+ .ashen-premium-shell .inventory-premium-maincol,
+ .ashen-premium-shell .inventory-summary-stack{min-width:0}
+ .ashen-premium-shell .paperdoll{grid-template-columns:minmax(0,1fr) minmax(185px,240px) minmax(0,1fr);gap:12px;padding:12px}
+ .ashen-premium-shell .figure-stage .inventory-figure{transform:scale(1.30);transform-origin:center 47%}
+ .ashen-premium-shell .inventory-overview-card .inventory-summary-head{flex-wrap:wrap;gap:8px}
+ .ashen-premium-shell .inventory-overview-card .inventory-rarity-chip{max-width:100%;overflow-wrap:anywhere}
+}
+@media (min-width:1181px) and (max-width:1370px){
+ .ashen-premium-shell .inventory-premium-layout{grid-template-columns:minmax(0,1.7fr) minmax(290px,.8fr)}
+ .ashen-premium-shell .paperdoll{grid-template-columns:minmax(0,1fr) minmax(165px,210px) minmax(0,1fr);gap:9px}
+ .ashen-premium-shell .figure-stage .inventory-figure{transform:scale(1.22)}
+}
