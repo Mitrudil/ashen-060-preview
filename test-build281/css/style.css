@@ -2864,3 +2864,14 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 @media (max-width:620px){
  .ashen-premium-shell .figure-stage .inventory-figure{transform:scale(1.04)}
 }
+
+
+/* Build 281 V37 — uproszczona prawa kolumna i większa sylwetka bez powiększania ramki. */
+.ashen-premium-shell .figure-stage .inventory-figure{transform:scale(1.38);transform-origin:center 47%}
+.ashen-v37-summary .inventory-overview-card{align-self:start}
+.ashen-v37-set-status{margin-top:12px;padding-top:12px;border-top:1px solid #695338;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.81rem;color:#c5bbaa}
+.ashen-v37-set-status strong{color:#e5ca9c}
+.ashen-v37-set-status button{font-size:.77rem;padding:6px 9px;border:1px solid #68583d;border-radius:7px;background:#1a2226;color:#ead4ab;cursor:pointer}
+.ashen-v37-set-status button:hover,.ashen-v37-set-status button:focus-visible{border-color:#d8aa6a;color:#fff4db}
+@media (max-width:1180px){.ashen-premium-shell .figure-stage .inventory-figure{transform:scale(1.24)}}
+@media (max-width:620px){.ashen-premium-shell .figure-stage .inventory-figure{transform:scale(1.12)}}

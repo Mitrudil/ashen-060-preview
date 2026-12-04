@@ -3841,13 +3841,7 @@ function inventoryCombatSummary(){
 }
 function inventorySummaryPanels(){
  const combat=inventoryCombatSummary();
- const a=attrs();
- const sets=setResults();
- const activeSets=sets.filter(s=>s.active);
- const pendingSets=sets.filter(s=>!s.active&&s.count>0);
- const resonance=resonanceBonuses();
- const accessorySets=accessorySetResults();
- const actualSets=setEngineEffects();
+ const activeSetCount=setEngineEffects().active.length;
  const lines=[
   ['PŻ maks.',combat.hp],
   ['Pancerz',combat.armor],
@@ -3856,25 +3850,13 @@ function inventorySummaryPanels(){
   ['Krytyk',combat.crit+'%'],
   ['Ataki / runda',combat.attacks]
  ].map(([label,val])=>`<div class="inventory-metric"><span>${label}</span><strong>${val}</strong></div>`).join('');
- const attrBlock=Object.entries(attrNames).map(([id,label])=>`<div class="inventory-attr"><span>${label}</span><strong>${a[id]||0}</strong></div>`).join('');
- const support=`<div class="inventory-support-line"><span>Towarzysz</span><strong>${companionId()?COMPANIONS[companionId()].name+' · '+companionBonus():'Brak'}</strong></div><div class="inventory-support-line"><span>Transport</span><strong>${vehicleDef().name}${vehicleDef().id!=='foot'?' · etap '+(vehicleStage()+1):''}</strong></div>`;
- const setHtml=actualSets.active.filter(x=>x.category==='clothing').map(s=>`<div class="inventory-set-card active"><strong>${escape(s.name)}</strong>${setTierDisplayHtml(s)}<small>${s.count}/6 części · jakość ${s.qualityPoints} pkt · poziom ${s.level===3?'III':s.level===2?'II':'I'} · ${s.level>=2?'Synergia + Wzmocnienie':'Synergia'}${s.level>=3?' + Mistrzostwo':''}</small></div>`).join('') + pendingSets.map(s=>`<div class="inventory-set-card pending"><strong>${escape(s.config.name)}</strong><span class="ashen-259-pending">NIEAKTYWNY · ${s.count}/6 · potrzeba minimum 3 zgodnych elementów</span></div>`).join('');
- const accessorySetHtml=accessorySets.map(r=>{const active=actualSets.active.find(x=>x.category==='accessories'&&x.id===r.id);return `<div class="inventory-set-card ${active?'active':'pending'}"><strong>Akcesoria · ${escape(r.name)}</strong>${active?setTierDisplayHtml(active):`<span class="ashen-259-pending">NIEAKTYWNY · ${r.count}/3 · wymagane 3/3</span>`}</div>`}).join('');
- const resonanceHtml=(resonance.active||[]).map(r=>`<div class="inventory-set-card active"><strong>${r.kind==='prefix'?'Prefiks':'Sufiks'} · ${escape(r.config.name)}</strong><span>${escape(r.config.description)}</span><small>Bonus: ${Object.keys(r.config.bonus||{}).length?Object.entries(r.config.bonus).map(([k,v])=>`${attrNames[k]} +${v}`).join(' · '):'brak statystyk'}${r.config.luck?` · Szczęście +${r.config.luck}`:''}${r.config.explore?` · Eksploracja +${r.config.explore}%`:''}</small></div>`).join('');
- return `
- <aside class="inventory-summary-stack">
-   <section class="inventory-summary-card"><div class="inventory-summary-head"><div><span class="tag">PREMIE ZAŁOŻONEGO WYPOSAŻENIA</span><h3>Premie zestawowe</h3></div></div><div class="inventory-set-grid">${actualSets.active.map(r=>`<div class="inventory-set-card active"><strong>${escape(r.name)} · ${r.count}/${r.category==='clothing'?6:3}</strong><span>${escape(activeSetEffectText(r))}</span><small>Jakość ${r.qualityPoints} pkt · poziom ${r.level===3?'III':r.level===2?'II':'I'} · ${r.level>=2?'Synergia + Wzmocnienie':'Synergia'}${r.level===3?' + Mistrzostwo':''}</small></div>`).join('')||'<p class="small muted">Brak aktywnych setów. Ubiór: minimum 3; akcesoria: dokładnie 3.</p>'}</div><p class="small muted">Zebrane elementy zestawów aktywują premię Synergii, a wyższa jakość umożliwia Wzmocnienie i Mistrzostwo. Szczegóły progów i brakujących części znajdziesz w zakładce Postać.</p></section>
-   <section class="inventory-summary-card inventory-overview-card">
-      <div class="inventory-summary-head"><div><span class="tag">PODSUMOWANIE BOJOWE</span><h3>Stan ocalałego</h3></div><div class="inventory-rarity-chip">Broń główna: ${escape(combat.weapon?.name||'Nóż')}</div></div>
-      <div class="inventory-metric-grid">${lines}</div>
-      <div class="inventory-damage-highlight"><span>Łączne obrażenia na rundę · ${combat.attacks} ${combat.attacks===1?'atak':'ataki/ataków'}</span><strong>${combat.range.low}–${combat.range.high}</strong><small>Suma ${combat.attacks} ${combat.attacks===1?'ataku':'ataków'} przed redukcją pancerza, trafieniami i krytykami. Każdy atak uwzględnia swoją broń i mnożnik drugiej ręki.</small><details class="ashen-damage-breakdown"><summary>Rozpisz obrażenia poszczególnych ataków</summary>${combat.attackRanges.map((at,i)=>`<div><span>Atak ${i+1} · ${escape(at.weapon.name)} · ${Math.round(at.power*100)}%</span><strong>${at.low}–${at.high}</strong></div>`).join('')}</details></div>
-   </section>
-   <section class="inventory-summary-card">
-      <div class="inventory-summary-head"><div><span class="tag">Synergie</span><h3>Zestawy i rezonans</h3></div><div class="inventory-rarity-chip">Aktywne: ${activeSets.length+accessorySets.filter(r=>r.active).length+(resonance.active||[]).length}</div></div>
-      <div class="inventory-bonus-overview"><span>Zestawy pancerza / ubrań</span><strong>${activeSets.length?activeSets.length+' aktywnych':'Brak aktywnych'}</strong></div>
-      <div class="inventory-bonus-overview"><span>Rezonans artefaktów</span><strong>${(resonance.active||[]).length?`Szczęście +${resonance.luck}${resonance.explore?` · Eksploracja +${resonance.explore}%`:''}`:'Brak aktywnego'}</strong></div>
-      <div class="inventory-set-stack">${setHtml||'<div class="muted small">Załóż trzy zgodne elementy ubioru, aby aktywować pierwszy zestaw.</div>'}${accessorySetHtml}${resonanceHtml||'<div class="muted small">Artefakty z tym samym prefiksem lub sufiksem uruchomią rezonans 3/3.</div>'}</div>
-   </section>
+ return `<aside class="inventory-summary-stack ashen-v37-summary">
+  <section class="inventory-summary-card inventory-overview-card">
+   <div class="inventory-summary-head"><div><span class="tag">PODSUMOWANIE BOJOWE</span><h3>Stan ocalałego</h3></div><div class="inventory-rarity-chip">Broń główna: ${escape(combat.weapon?.name||'Nóż')}</div></div>
+   <div class="inventory-metric-grid">${lines}</div>
+   <div class="inventory-damage-highlight"><span>Łączne obrażenia na rundę · ${combat.attacks} ${combat.attacks===1?'atak':'ataków'}</span><strong>${combat.range.low}–${combat.range.high}</strong><small>Zakres przed redukcją pancerza, trafieniami i krytykami. Uwzględnia obie ręce oraz ich mnożniki.</small><details class="ashen-damage-breakdown"><summary>Rozpisz obrażenia poszczególnych ataków</summary>${combat.attackRanges.map((at,i)=>`<div><span>Atak ${i+1} · ${escape(at.weapon.name)} · ${Math.round(at.power*100)}%</span><strong>${at.low}–${at.high}</strong></div>`).join('')}</details></div>
+   <div class="ashen-v37-set-status"><span>Aktywne zestawy: <strong>${activeSetCount}</strong></span><button type="button" data-page="character">Szczegóły premii w Postaci</button></div>
+  </section>
  </aside>`;
 }
 function inventoryItemCard(inst,o){
@@ -4296,7 +4278,7 @@ function inventory(){
    </div>
    ${inventorySummaryPanels()}
  </div>
- <div class="small muted ashen-v35-inventory-note">Przedmioty z Wypraw trafiają do ekwipunku. Szczegóły zobaczysz, klikając nazwę lub ikonę przedmiotu. ${Object.values(state.equip).some(uid=>instance(uid)?.qualitySchema==='ashen-v06')?'Serwerowe PvP wymaga jeszcze aktualizacji obsługi nowych statystyk; zapis postaci w chmurze pozostaje dostępny.':''}</div>
+ <div class="small muted ashen-v35-inventory-note">Przedmioty z Wypraw trafiają do ekwipunku. Szczegóły zobaczysz, klikając nazwę lub ikonę przedmiotu.</div>
  <div class="inventory-controls-panel">
    <div class="inventory-group-nav">${categories.map(([id,label])=>`<button class="inventory-group-choice ${invGroup===id?'chosen':''}" data-inv-group="${id}">${label}</button>`).join('')}</div>${filters.length?`<div class="actions section inventory-filter-row">${filters.map(([id,n])=>`<button data-filter="${id}" class="${invFilter===id?'primary':''}">${n}</button>`).join('')}</div>`:''}
    <div class="ashen-inventory-sortbar inventory-sortbar-premium"><label for="ashen-inventory-sort">Sortowanie listy łupów</label><select id="ashen-inventory-sort" class="input" data-inventory-sort>${INVENTORY_SORTS.map(([id,label])=>`<option value="${id}" ${(state.inventorySort||'rarity-desc')===id?'selected':''}>${label}</option>`).join('')}</select><div class="small muted">Kolejność domyślna premiuje jakość, potem ulepszenia i moc bojową.</div></div>
