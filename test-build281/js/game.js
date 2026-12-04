@@ -2705,6 +2705,12 @@ function laboratory(){
   <div class="ashen-281-v6-lab-section"><div class="arena-test-controls ${arenaTestMode?'is-active':''}"><div><strong>${arenaTestMode?'Tryb testowy aktywny':'Tryb testowy wyłączony'}</strong><p>Wybór dowolnego etapu bez wcześniejszego zwycięstwa. Brak XP, łupów i odblokowywania kolejnych poziomów.</p></div><button type="button" data-arena-test-toggle="1" aria-pressed="${arenaTestMode}" class="${arenaTestMode?'primary':''}">${arenaTestMode?'✓ Wyłącz tryb testowy':'Włącz tryb testowy'}</button><button type="button" data-page="arena">Przejdź do Starć</button></div></div>
   <div class="ashen-281-v6-lab-head"><span>05 · PRÓBY KRYJÓWKI</span><h3>Sceny pomieszczeń · poziomy 1–5</h3><p>Zmiany testowe dotyczą prawdziwego zapisu i aktywnych bonusów. Nie używaj ich podczas normalnej gry.</p></div>
   <div class="ashen-281-v6-lab-section">${bunkerLabPanel()}</div>
+  <div class="ashen-281-v6-lab-head"><span>06 · KATALOG BAZOWY</span><h3>Katalog 100 przedmiotów</h3><p>Diagnostyka bazy przedmiotów — bez modyfikowania ekwipunku i łupów.</p></div>
+  <div class="ashen-281-v6-lab-section">${equipmentCatalogPanel()}</div>
+  <div class="ashen-281-v6-lab-head"><span>07 · TESTY ZESTAWÓW Z</span><h3>Laboratorium Setów Z</h3><p>Narzędzia testowania kompletów i zdolności Mistrzostwa.</p></div>
+  <div class="ashen-281-v6-lab-section">${zLabPanel()}</div>
+  <div class="ashen-281-v6-lab-head"><span>08 · TESTOWE ARTEFAKTY</span><h3>Przydział artefaktów do testów</h3><p>Jednorazowy przydział zmienia zapis aktualnej postaci. Stan kolekcji znajdziesz w Magazynie.</p></div>
+  <div class="ashen-281-v6-lab-section panel section"><button data-artifact-test-pack ${state.artifactTestPack237?'disabled':''}>Przydziel 3 artefakty testowe (jednorazowo)</button></div>
  </div>`);
 }
 function arena(){
@@ -3556,7 +3562,7 @@ function artifactFamilyProgressPanel(expanded=false,modal=false){
 function artifactStockPanel(){
  const stock=state.artifactStock||[],free=stock.filter(x=>!x.socketItemUid),used=stock.length-free.length;
  const entries=stock.map(x=>`<div class="ashen-socket-lab-row"><span>✧ ${escape(x.name)}${x.legacyItem?' · archiwalny egzemplarz':''}</span><span class="small muted">${x.socketItemUid?'Osadzony':artifactCatalogName(x.name)?'Gotowy do osadzenia':'Zachowany · oczekuje na zgodny efekt'}</span></div>`).join('');
- return `<section class="panel section" aria-label="Magazyn artefaktów"><h3>✧ Magazyn artefaktów</h3><p class="small muted">Posiadane: ${stock.length} · wolne: ${free.length} · osadzone: ${used}. Stare egzemplarze zachowują pełne dane, ale bez zgodnego efektu nie można ich automatycznie osadzić. Rezonans starych akcesoriów wymaga osobnego przeniesienia do gniazd.</p>${entries||'<p class="muted small">Magazyn jest pusty. Nowe artefakty będą znajdowane w Strefie Anomalii. Nadal dostępny jest jednorazowy pakiet testowy.</p>'}${artifactFamilyProgressPanel()}<div class="actions"><button data-artifact-test-pack ${state.artifactTestPack237?'disabled':''}>Przydziel 3 artefakty testowe (jednorazowo)</button></div></section>`;
+ return `<section class="panel section" aria-label="Magazyn artefaktów"><h3>✧ Magazyn artefaktów</h3><p class="small muted">Posiadane: ${stock.length} · wolne: ${free.length} · osadzone: ${used}. Stare egzemplarze zachowują pełne dane, ale bez zgodnego efektu nie można ich automatycznie osadzić. Rezonans starych akcesoriów wymaga osobnego przeniesienia do gniazd.</p>${entries||'<p class="muted small">Magazyn jest pusty. Nowe artefakty będą znajdowane w Strefie Anomalii.</p>'}${artifactFamilyProgressPanel()}</section>`;
 }
 function grantArtifactTestPack(){
  if(state.artifactTestPack237)throw Error('Próbny przydział został już wykorzystany.');
@@ -3654,25 +3660,6 @@ function slotChip(slot,uid){
  return `<div class="slot-anchor ${empty?'empty':''} ${blocked?'blocked-by-twohanded':''}" data-slot="${slot}"><div class="label">${label}</div>${icon}${name}</div>`
 }
 
-function equippedGroupEntry(slot){
- const uid=state.equip[slot],inst=instance(uid),o=statsOf(inst);
- const blocked=slot==='left'&&state.equip.right&&def(instance(state.equip.right))?.slot==='hand2';
- if(!o)return `<article class="ashen-v34-equip-entry ${blocked?'blocked':''}"><div class="ashen-v34-equip-entry-icon"><div class="iconbox slot slot-empty">${svgIcon(slotPlaceholder(slot),'#64717a')}</div></div><div class="ashen-v34-equip-entry-copy"><div class="ashen-v34-equip-slot">${escape(slotLabels[slot]||slot)}</div><div class="ashen-v34-equip-name muted">${blocked?'Zajęta przez broń dwuręczną':'Puste miejsce'}</div></div></article>`;
- return `<article class="ashen-v34-equip-entry"><button class="item-view-icon ashen-v34-equip-entry-icon" data-item-open="${escape(inst.uid)}" aria-label="Otwórz opis: ${escape(o.name)}">${itemIcon(inst,'sm')}</button><div class="ashen-v34-equip-entry-copy"><div class="ashen-v34-equip-slot">${escape(slotLabels[slot]||slot)}</div><button class="item-view-name ashen-v34-equip-name" data-item-open="${escape(inst.uid)}" style="color:${rarity(inst).color}" title="${escape(o.name)}">${escape(o.name)}</button>${itemAffixBadges(o,def(inst),inst)}<div class="small muted ashen-v34-equip-meta">${escape(statDetails(o))}</div>${artifactSocketVisuals(inst)}</div></article>`;
-}
-function equippedGroupsPanel(){
- const groups=[
-  {id:'weapons',title:'BROŃ',icon:'⚔',slots:['right','left']},
-  {id:'clothing',title:'ODZIEŻ',icon:'⛨',slots:['head','shirt','outer','hands','pants','boots']},
-  {id:'accessories',title:'AKCESORIA',icon:'◇',slots:['extra','extra2','extra3']}
- ];
- const html=groups.map(group=>{
-  const entries=group.slots.filter(slot=>state.equip[slot]||(slot==='left'&&state.equip.right&&def(instance(state.equip.right))?.slot==='hand2')).map(slot=>equippedGroupEntry(slot)).join('');
-  return `<section class="ashen-v34-equip-group ashen-v34-equip-${group.id}"><h4 class="ashen-v34-equip-label"><span aria-hidden="true">${group.icon}</span>${group.title}</h4><div class="ashen-v34-equip-items">${entries||'<p class="small muted">Brak aktywnego wyposażenia w tej grupie.</p>'}</div></section>`;
- }).join('');
- return `<section class="panel section ashen-v34-equipped-panel" aria-label="Aktualnie założone przedmioty"><div class="ashen-v34-equipped-head"><div><span class="tag">AKTUALNIE ZAŁOŻONE</span><h3>Widok bieżącego wyposażenia</h3></div><p class="small muted">Szybki przegląd aktywnych przedmiotów bez szukania ich na liście łupów. Kliknij ikonę albo nazwę, aby otworzyć pełny opis.</p></div><div class="ashen-v34-equipped-grid">${html}</div></section>`;
-}
-
 function equippedDetail(slot){const uid=state.equip[slot],inst=instance(uid),o=statsOf(inst),blocked=slot==='left'&&state.equip.right&&def(instance(state.equip.right))?.slot==='hand2'; return `<div class="eq-detail"><div>${o?itemIcon(inst):`<div class="iconbox">${svgIcon(slotPlaceholder(slot),'#64717a')}</div>`}</div><div class="grow"><div class="slotname">${slotLabels[slot]}</div>${o?`<button class="item-view-name" style="color:${rarity(inst).color}" data-item-open="${inst.uid}">${escape(o.name)}</button><div class="small muted">${statDetails(o)}${itemBonusSourceHtml(inst)}</div>${itemAffixBadges(o,def(inst),inst)}${affixDetails(o)}<div class="actions"><button data-unequip="${slot}" ${zone255EquipmentLocked()?'disabled':''}>Zdejmij</button></div>`:`<div class="muted">${blocked?'Zajęta przez broń dwuręczną.':'Brak przedmiotu.'}</div>`}</div></div>`}
 function itemSummary(inst,o,showSlot=true){return `<div class="itemline"><button class="item-view-icon" data-item-open="${escape(inst.uid)}" aria-label="Otwórz opis: ${escape(o.name)}">${itemIcon(inst)}</button><div class="grow"><button class="item-view-name" data-item-open="${escape(inst.uid)}" style="color:${rarity(inst).color}">${escape(o.name)}</button>${itemAffixBadges(o,def(inst),inst)}</div></div>`}
 
@@ -3733,7 +3720,7 @@ function disposeBulk(mode){
  save();render();
 }
 function wallet(){return `<div class="economy-wallet"><div>🪙 Kredyty: <strong>${state.credits.toLocaleString('pl-PL')}</strong></div><div>⚙ Złom: <strong>${state.scrap.toLocaleString('pl-PL')}</strong></div><button data-page="storage">Magazyn surowców →</button><button data-page="workshop">Warsztat →</button></div>`}
-function storage(){return section('Magazyn i gospodarka',`<div class="panel section"><h3 style="color:var(--gold);margin-top:0">Odzyskane surowce</h3><p class="muted">Materiały wykorzystasz już teraz w Warsztacie do ulepszania broni, pancerzy i akcesoriów. Wyższe poziomy wymagają również rdzeni technologicznych. Schematy przedwojenne zbierasz na przyszłe receptury. Żywność, wodę i zaopatrzenie medyczne możesz dobrowolnie przekazać frakcji; nie są zużywane automatycznie.</p><div class="material-grid"><div class="material-card"><div class="material-name">Rdzenie technologiczne</div><div class="value">${state.cores}</div></div><div class="material-card"><div class="material-name">Schematy przedwojenne</div><div class="value">${state.schematics}</div><div class="small muted">Do przyszłych receptur</div></div>${materialKeys.map(k=>`<div class="material-card"><div class="material-name">${materialLabels[k]}</div><div class="value">${getStock(k).toLocaleString('pl-PL')}</div></div>`).join('')}</div></div><div class="panel section"><span class="tag">TRYB TESTOWY · BAZA FRAKCJI</span><h3>📦 Duży pakiet materiałów</h3><p class="small muted">Jednorazowa paczka do testowania rozbudowy i wpłat: 50 000 złomu, 20 000 każdego pozostałego materiału (w tym żywności, wody i zaopatrzenia medycznego), 100 000 kredytów, 100 rdzeni i 100 schematów. Trafia do prywatnych zapasów aktywnej postaci — nic nie jest wpłacane automatycznie do frakcji.</p>${state.factionTestPackGranted?'<p class="good small">✓ Duży pakiet testowy został już odebrany na tej postaci.</p>':'<button class="primary" data-action="faction-test-pack">📦 Odbierz duży pakiet testowy</button>'}</div><div class="panel"><h3 style="color:var(--gold);margin-top:0">Zasady handlu</h3><p>Sprzedaż przedmiotów przynosi <strong>kredyty</strong>, a rozkładanie — materiały właściwe dla danej kategorii. Rzadkość zwiększa wartość sprzedaży i liczbę odzyskanych surowców.</p><p class="muted small">Wyposażone przedmioty trzeba najpierw zdjąć. Epickie i legendarne znaleziska są automatycznie zabezpieczane kłódką. Każdą operację sprzedaży lub rozłożenia potwierdzasz osobno.</p></div>`)}
+function storage(){return section('Magazyn i gospodarka',`<div class="panel section"><h3 style="color:var(--gold);margin-top:0">Odzyskane surowce</h3><p class="muted">Materiały wykorzystasz już teraz w Warsztacie do ulepszania broni, pancerzy i akcesoriów. Wyższe poziomy wymagają również rdzeni technologicznych. Schematy przedwojenne zbierasz na przyszłe receptury. Żywność, wodę i zaopatrzenie medyczne możesz dobrowolnie przekazać frakcji; nie są zużywane automatycznie.</p><div class="material-grid"><div class="material-card"><div class="material-name">Rdzenie technologiczne</div><div class="value">${state.cores}</div></div><div class="material-card"><div class="material-name">Schematy przedwojenne</div><div class="value">${state.schematics}</div><div class="small muted">Do przyszłych receptur</div></div>${materialKeys.map(k=>`<div class="material-card"><div class="material-name">${materialLabels[k]}</div><div class="value">${getStock(k).toLocaleString('pl-PL')}</div></div>`).join('')}</div></div>${artifactStockPanel()}<div class="panel section"><span class="tag">TRYB TESTOWY · BAZA FRAKCJI</span><h3>📦 Duży pakiet materiałów</h3><p class="small muted">Jednorazowa paczka do testowania rozbudowy i wpłat: 50 000 złomu, 20 000 każdego pozostałego materiału (w tym żywności, wody i zaopatrzenia medycznego), 100 000 kredytów, 100 rdzeni i 100 schematów. Trafia do prywatnych zapasów aktywnej postaci — nic nie jest wpłacane automatycznie do frakcji.</p>${state.factionTestPackGranted?'<p class="good small">✓ Duży pakiet testowy został już odebrany na tej postaci.</p>':'<button class="primary" data-action="faction-test-pack">📦 Odbierz duży pakiet testowy</button>'}</div><div class="panel"><h3 style="color:var(--gold);margin-top:0">Zasady handlu</h3><p>Sprzedaż przedmiotów przynosi <strong>kredyty</strong>, a rozkładanie — materiały właściwe dla danej kategorii. Rzadkość zwiększa wartość sprzedaży i liczbę odzyskanych surowców.</p><p class="muted small">Wyposażone przedmioty trzeba najpierw zdjąć. Epickie i legendarne znaleziska są automatycznie zabezpieczane kłódką. Każdą operację sprzedaży lub rozłożenia potwierdzasz osobno.</p></div>`)}
 
 // Wersja 0.1.13: warsztat bez ryzyka porażki, koszt każdej kolejnej operacji rośnie.
 const WORKSHOP_COST=[
@@ -4293,22 +4280,7 @@ function inventory(){
  <div class="bulk-summary">Wartość zaznaczonych: <strong>${bulkSum.credits.toLocaleString('pl-PL')} kredytów</strong><br>Materiały z rozłożenia: <strong>${selectedForBulk.length?salvageLabel(bulkSum.mats):'—'}</strong></div>
  <div class="actions"><button class="primary" data-action="bulk-sell" ${selectedForBulk.length?'':'disabled'}>Sprzedaj zaznaczone (${selectedForBulk.length})</button><button data-action="bulk-salvage" ${selectedForBulk.length?'':'disabled'}>Rozłóż zaznaczone (${selectedForBulk.length})</button></div>
  <div class="bulk-hint">Założone i zabezpieczone przedmioty nie mogą zostać zaznaczone. Potwierdzenie pokaże łączną nagrodę. Zaznaczenie nie jest zapisywane między uruchomieniami gry.</div></div>`;
- return section('Ekwipunek',`${zone254EquipmentStatus()}${equipmentPresetPanel()}${equipmentCatalogPanel()}${artifactStockPanel()}${zLabPanel()}
- <div class="small muted" style="margin:8px 0 14px">Przedmioty z nowych Wypraw trafiają od razu do ekwipunku. Zakładasz je standardowym przyciskiem „Załóż”. ${Object.values(state.equip).some(uid=>instance(uid)?.qualitySchema==='ashen-v06')?'Serwerowe PvP wymaga jeszcze aktualizacji obsługi nowych statystyk; zapis postaci w chmurze pozostaje dostępny.':''}</div>
- <div class="inventory-premium-intro">
-   <div class="inventory-premium-copyblock">
-      <span class="tag">SEKTOR OPERACYJNY</span>
-      <h3>Uzbrojenie, pancerz i synergie ekwipunku</h3>
-      <p class="muted">Przeglądaj założone wyposażenie, sprawdzaj premie zestawów i zarządzaj zdobytymi przedmiotami. Szczegóły przedmiotów otworzysz po kliknięciu ich nazwy lub ikony.</p>
-   </div>
-   <div class="inventory-premium-quickstrip">
-      <div class="inventory-quick-pill"><span>Przedmioty</span><strong>${state.inventory.length}</strong></div>
-      <div class="inventory-quick-pill"><span>Z gniazdami</span><strong>${state.inventory.filter(x=>Number.isInteger(x.socketCapacity)&&x.socketCapacity>0).length}</strong></div>
-      <div class="inventory-quick-pill"><span>Założone sloty</span><strong>${Object.values(state.equip).filter(Boolean).length}</strong></div>
-      <div class="inventory-quick-pill"><span>Artefakty</span><strong>${(state.artifactStock||[]).length}</strong></div>
-      <div class="inventory-quick-pill"><span>Dominująca ręka</span><strong>${state.dominantHand==='left'?'Lewa':'Prawa'}</strong></div>
-   </div>
- </div>
+ return section('Ekwipunek',`${zone254EquipmentStatus()}${equipmentPresetPanel()}
  <div class="inventory-premium-layout">
    <div class="inventory-premium-maincol">
      <div class="equip-stage section inventory-premium-stage">
@@ -4320,11 +4292,11 @@ function inventory(){
          </div>
        </div>
      </div>
-     ${equippedGroupsPanel()}
      ${resonancePanel()}
    </div>
    ${inventorySummaryPanels()}
  </div>
+ <div class="small muted ashen-v35-inventory-note">Przedmioty z Wypraw trafiają do ekwipunku. Szczegóły zobaczysz, klikając nazwę lub ikonę przedmiotu. ${Object.values(state.equip).some(uid=>instance(uid)?.qualitySchema==='ashen-v06')?'Serwerowe PvP wymaga jeszcze aktualizacji obsługi nowych statystyk; zapis postaci w chmurze pozostaje dostępny.':''}</div>
  <div class="inventory-controls-panel">
    <div class="inventory-group-nav">${categories.map(([id,label])=>`<button class="inventory-group-choice ${invGroup===id?'chosen':''}" data-inv-group="${id}">${label}</button>`).join('')}</div>${filters.length?`<div class="actions section inventory-filter-row">${filters.map(([id,n])=>`<button data-filter="${id}" class="${invFilter===id?'primary':''}">${n}</button>`).join('')}</div>`:''}
    <div class="ashen-inventory-sortbar inventory-sortbar-premium"><label for="ashen-inventory-sort">Sortowanie listy łupów</label><select id="ashen-inventory-sort" class="input" data-inventory-sort>${INVENTORY_SORTS.map(([id,label])=>`<option value="${id}" ${(state.inventorySort||'rarity-desc')===id?'selected':''}>${label}</option>`).join('')}</select><div class="small muted">Kolejność domyślna premiuje jakość, potem ulepszenia i moc bojową.</div></div>
