@@ -844,6 +844,7 @@ function pickLoot(loc,exploration=null,forcedCount=null){
 const PAGE_KEY='ashen-active-page';
 const PAGE_IDS=new Set(['character','companion','transport','missions','arena','pvp','messages','clans','expeditions','players','inventory','workshop','storage','reports','bunker','zone','laboratory']);
 let page='character',message='',invFilter='all',invGroup='all',selectedUid=null,workshopUid=null;
+let inventorySearchQuery='';
 try{const previousPage=localStorage.getItem(PAGE_KEY);if(PAGE_IDS.has(previousPage))page=previousPage}catch{}
 function setPage(next){page=PAGE_IDS.has(next)?next:'character';window.ASHEN_ONLINE?.onPageChanged?.(page);try{localStorage.setItem(PAGE_KEY,page)}catch{}}let bulkSelected=new Set();const $=id=>document.getElementById(id),item=id=>items.find(x=>x.id===id),rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){try{const data=JSON.stringify(state);localStorage.setItem(KEY,data);if(devActiveId()==='main')localStorage.setItem(devProfileSaveKey('main'),data);if(!state.labSetBackup)window.ASHEN_ONLINE?.localChanged()}catch{message='Nie można zapisać postępu w tej przeglądarce.'}}if(artifactMigrationPending){try{const backupKey=KEY+'-backup-before-237-artifacts';if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,artifactPreMigrationSnapshot)}catch{}save();}if(equipmentCleaned){
@@ -3799,6 +3800,7 @@ function compareMetrics(chosen,current){
 }
 const INVENTORY_SORTS=[
  ['rarity-desc','Rzadkość: najlepsze na górze'],
+ ['equipped-first','Założone przedmioty na górze'],
  ['rarity-asc','Rzadkość: zwykłe na górze'],
  ['power-desc','Siła / pancerz: malejąco'],
  ['power-asc','Siła / pancerz: rosnąco'],
@@ -3811,6 +3813,7 @@ function inventorySortEntries(rows){
  const mode=INVENTORY_SORTS.some(([key])=>key===state.inventorySort)?state.inventorySort:'rarity-desc';
  const power=row=>row.o.slot==='hand1'||row.o.slot==='hand2'?(row.o.max||0):(row.o.armor||0);
  return rows.map((row,index)=>({...row,originalIndex:index})).sort((a,b)=>{
+  if(mode==='equipped-first'){const worn=new Set(Object.values(state.equip).filter(Boolean));return Number(worn.has(b.inst.uid))-Number(worn.has(a.inst.uid))||window.Ashen060QualityBridge.ranking(b.inst,window.Ashen060Quality)-window.Ashen060QualityBridge.ranking(a.inst,window.Ashen060Quality)||a.originalIndex-b.originalIndex;}
   if(mode==='newest')return b.originalIndex-a.originalIndex;
   if(mode==='oldest')return a.originalIndex-b.originalIndex;
   if(mode==='name')return a.o.name.localeCompare(b.o.name,'pl')||a.originalIndex-b.originalIndex;
@@ -3864,8 +3867,10 @@ function inventoryItemCard(inst,o){
  const weapon=o.slot==='hand1';
  const rarityMeta=rarity(inst);
  const slotLabel=slotName(o.slot);
+ const locked=zone255EquipmentLocked();
+ const quickAction=o.slot==='material'?'':worn?`<button type="button" class="ashen-v39-quick-button" data-unequip="${escape(Object.keys(state.equip).find(k=>state.equip[k]===inst.uid)||'')}" ${locked?'disabled':''}>Zdejmij</button>`:o.slot==='hand1'||o.slot==='extra'?`<button type="button" class="ashen-v39-quick-button primary" data-item-open="${escape(inst.uid)}">Wybierz slot</button>`:`<button type="button" class="ashen-v39-quick-button primary" data-equip="${escape(inst.uid)}" ${locked?'disabled':''}>Załóż</button>`;
  const buttons=o.slot==='material'?'':worn?`<span class="inventory-action-tag equipped">Założony</span><button data-unequip="${Object.keys(state.equip).find(k=>state.equip[k]===inst.uid)||''}">Zdejmij</button>`:weapon?`<button class="primary" data-equip="${inst.uid}" data-hand="right">Prawa ręka</button><button data-equip="${inst.uid}" data-hand="left">Lewa ręka</button>`:(o.slot==='extra'?['extra','extra2','extra3'].map((s,i)=>`<button class="${state.equip[s]?'':'primary'}" data-equip="${inst.uid}" data-extra-slot="${s}" title="${state.equip[s]?'Zastąpi aktualne akcesorium w tym slocie':'Wolny slot akcesorium'}">Slot ${i+1}${state.equip[s]?' ↺':''}</button>`).join(''):`<button class="primary" data-equip="${inst.uid}">Załóż</button>`);
- return `<article class="item inventory-premium-item ashen-rarity-${Math.min(4,Math.max(0,Number(inst.rarity)||0))} ${bulkSelected.has(inst.uid)?'bulk-picked':''}">
+ return `<article class="item inventory-premium-item ashen-rarity-${Math.min(4,Math.max(0,Number(inst.rarity)||0))} ${bulkSelected.has(inst.uid)?'bulk-picked':''}" data-inventory-search-text="${escape(`${o.name} ${slotLabel} ${rarityMeta.name}`.toLocaleLowerCase('pl-PL'))}">
    <div class="inventory-premium-head">
       <label class="bulk-select inventory-bulk-marker" title="Zaznacz do operacji zbiorczej"><input type="checkbox" data-bulk-uid="${inst.uid}" ${bulkSelected.has(inst.uid)?'checked':''} ${eligibleForBulk(inst)?'':'disabled'}></label>
       <button class="item-view-icon inventory-premium-icon" data-item-open="${escape(inst.uid)}" aria-label="Otwórz opis: ${escape(o.name)}">${itemIcon(inst)}</button>
@@ -3875,6 +3880,7 @@ function inventoryItemCard(inst,o){
          ${itemAffixBadges(o,def(inst),inst)}
          ${artifactSocketVisuals(inst)}
       </div>
+      <div class="ashen-v39-quick-actions"><button type="button" data-item-open="${escape(inst.uid)}">Opis</button>${quickAction}</div>
    </div>
    <details class="inventory-item-expand"><summary>Rozwiń szczegóły i działania</summary><div class="inventory-item-expanded"><p class="small muted">${escape(statDetails(o))}</p>${setStatusText(inst)}${accessorySetItemPanel(inst)}<div class="inventory-premium-actions"><button data-item-open="${escape(inst.uid)}">Pełny opis</button><button data-workshop-select="${inst.uid}" data-page="workshop" title="Ulepsz w warsztacie">🔧 Warsztat</button>${buttons}<button data-lock="${inst.uid}" class="${inst.locked?'islocked':''}" title="${inst.locked?'Odblokuj':'Zabezpiecz'} przedmiot">${inst.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button>${o.slot==='material'?'':`<button data-sale="${inst.uid}" ${worn||inst.locked?'disabled':''}>Sprzedaj · ${saleValue(inst)} kr.</button><button data-salvage="${inst.uid}" ${worn||inst.locked?'disabled':''}>Rozłóż</button>`}</div></div></details>
  </article>`;
@@ -4247,6 +4253,18 @@ function equipmentPresetClear(i){
  slots[i]=null;message='Usunięto zapis zestawu.';save();render();
 }
 
+function inventoryApplySearch(){
+ const list=document.querySelector('.inventory-premium-list');if(!list)return;
+ const q=inventorySearchQuery.toLocaleLowerCase('pl-PL').trim();let count=0;
+ const cards=list.querySelectorAll('.inventory-premium-item');
+ cards.forEach(card=>{const show=!q||(card.dataset.inventorySearchText||'').includes(q);card.hidden=!show;if(show)count++});
+ const badge=document.getElementById('ashen-v39-count');if(badge)badge.textContent=`Widoczne: ${count} / ${cards.length}`;
+ const empty=document.getElementById('ashen-v39-empty-search');if(empty)empty.hidden=!q||count>0||cards.length===0;
+}
+document.addEventListener('input',event=>{
+ if(event.target?.id!=='ashen-v39-search')return;
+ inventorySearchQuery=event.target.value;inventoryApplySearch();
+});
 function inventory(){
  const categories=[['all','▣ Wszystko','all'],['sockets','◇ Z gniazdami','socketed'],['weapons','⚔ Broń','weapons-all'],['clothing','⬡ Odzież i pancerz','clothing-all'],['accessories','◈ Akcesoria','accessories-all'],['artifacts','✧ Artefakty','artifacts-all']];
  const filtersByGroup={all:[],sockets:[],weapons:[['weapons-all','Wszystkie bronie'],...Object.entries(WEAPON_CATEGORIES).map(([id,v])=>[id,v.name])],clothing:[['clothing-all','Cała odzież'],['shirt','Koszulki'],['pants','Spodnie'],['boots','Buty'],['outer','Kurtki / pancerze'],['head','Nakrycia głowy'],['hands','Rękawice / karwasze']],accessories:[['accessories-all','Wszystkie akcesoria']],artifacts:[['artifacts-all','Wszystkie artefakty']]};
@@ -4280,11 +4298,12 @@ function inventory(){
  </div>
  <div class="small muted ashen-v35-inventory-note">Przedmioty z Wypraw trafiają do ekwipunku. Szczegóły zobaczysz, klikając nazwę lub ikonę przedmiotu.</div>
  <div class="inventory-controls-panel">
+   <div class="ashen-v39-searchbar"><label for="ashen-v39-search">Szukaj w przedmiotach</label><input id="ashen-v39-search" type="search" placeholder="Nazwa, prefiks, sufiks, rodzaj…" value="${escape(inventorySearchQuery)}" autocomplete="off" spellcheck="false"><span id="ashen-v39-count" aria-live="polite">${visible.length} przedmiotów w kategorii</span></div>
    <div class="inventory-group-nav">${categories.map(([id,label])=>`<button class="inventory-group-choice ${invGroup===id?'chosen':''}" data-inv-group="${id}">${label}</button>`).join('')}</div>${filters.length?`<div class="actions section inventory-filter-row">${filters.map(([id,n])=>`<button data-filter="${id}" class="${invFilter===id?'primary':''}">${n}</button>`).join('')}</div>`:''}
    <div class="ashen-inventory-sortbar inventory-sortbar-premium"><label for="ashen-inventory-sort">Sortowanie listy łupów</label><select id="ashen-inventory-sort" class="input" data-inventory-sort>${INVENTORY_SORTS.map(([id,label])=>`<option value="${id}" ${(state.inventorySort||'rarity-desc')===id?'selected':''}>${label}</option>`).join('')}</select><div class="small muted">Kolejność domyślna premiuje jakość, potem ulepszenia i moc bojową.</div></div>
    ${bulkUi}
  </div>
- <div class="inventory-premium-list">${visible.map(({inst,o})=>inventoryItemCard(inst,o)).join('')||'<div class="panel muted">Brak przedmiotów w wybranej kategorii.</div>'}</div>`)}
+ <div class="inventory-premium-list">${visible.map(({inst,o})=>inventoryItemCard(inst,o)).join('')||'<div class="panel muted">Brak przedmiotów w wybranej kategorii.</div>'}<p class="panel muted" id="ashen-v39-empty-search" hidden>Brak przedmiotów pasujących do wpisanej frazy w tej kategorii.</p></div>`)}
 
 function specialLoot(r){const p=r?.special||{},s=r?.supplies||{};
  const rare=(p.cores||p.schematics)?`<div class="notice" style="margin-top:10px"><strong>Rzadkie znaleziska:</strong> ${[p.cores?`⚙ Rdzeń technologiczny × ${p.cores}`:'',p.schematics?`📜 Schemat przedwojenny × ${p.schematics}`:''].filter(Boolean).join(' · ')}</div>`:'';
@@ -4675,6 +4694,7 @@ const onlineReportPosition=onlineReportScroll?{inside:onlineReportScroll.scrollT
 const arenaReportScroll=(page==='arena'&&arenaReportOpen!==null)?document.querySelector('.arena-report-overlay .arena-report-dialog-scroll'):null;
 const arenaReportPosition=arenaReportScroll?{report:arenaReportOpen,inside:arenaReportScroll.scrollTop,page:window.scrollY,expanded:[...arenaReportScroll.querySelectorAll('.arena-round-card')].map(d=>d.open)}:null;
 sync();let views={character,companion,transport,missions,arena,laboratory,zone:()=>window.AshenZone239?.html(zone244Reconcile())||'<section class="section"><h2>Strefa Anomalii</h2><p>Moduł nie został wczytany.</p></section>',pvp:()=>window.ASHEN_ONLINE?.pvpHtml()||'<section class="section"><h2>PvP online</h2><p>Wczytywanie modułu PvP…</p></section>',messages:()=>window.ASHEN_ONLINE?.mailHtml()||'<p>Wczytywanie wiadomości…</p>',clans:()=>window.ASHEN_CLANS?.html()||'<p>Wczytywanie klanów…</p>',players:()=>window.ASHEN_PLAYERS?.html()||'<p>Wczytywanie graczy…</p>',expeditions:()=>window.ASHEN_EXPEDITIONS?.html()||'<p>Wczytywanie ekspedycji…</p>',inventory,workshop,storage,reports,bunker};$('app').innerHTML=`<div class="shell ashen-wide-shell ${page==='missions'?'ashen-missions-shell':''} ${page==='character'?'ashen-character-shell':''} ${page==='laboratory'?'ashen-laboratory-shell':''} ashen-premium-shell"><header class="header"><div><div class="brand">ASHEN</div><div class="sub">KRONIKI UPADKU <span class="ashen-build-tag">BUILD ${APP_BUILD_NUMBER}</span> <span class="ashen-engine-version">Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)}</span></div></div><div class="dev-profile-header"><small>TRYB LOKALNY + OPCJONALNY ZAPIS ONLINE</small><div class="ashen-cloud-header-actions">${window.ASHEN_ONLINE?.reportResumeButton?.()||''}<button type="button" data-cloud-open="1">☁ Konto online</button><button type="button" data-dev-panel="1">☷ Profil: ${escape(devCurrentLabel())}</button></div></div></header>${devPanelOpen?devPanel():''}<div class="layout"><aside class="sidebar"><strong>${escape(state.name)}</strong><p class="muted">Poziom ${state.level} · ${originTitle(state.origin,state.gender)}</p><p class="small good">Energia: ∞ (testy)</p><p class="small muted">🪙 ${state.credits.toLocaleString('pl-PL')} kredytów · ⚙ ${state.scrap} złomu</p><nav class="nav">${state.created?nav():''}</nav></aside><main class="main">${state.created?resourceBar():''}${message&&!(page==='arena'&&arenaReportOpen!==null)&&!(page==='expeditions'&&window.ASHEN_EXPEDITIONS?.isReportOpen?.())?`<div class="notice" style="margin-bottom:12px">${escape(message)}</div>`:''}${state.created?views[page]():creation()}${itemDetailContent()}<div class="footer">ASHEN · Build ${APP_BUILD_NUMBER} · Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)} · 5 profili lokalnych · Opcjonalna chmura</div><input id="ashen-import-file" type="file" accept=".json,application/json" hidden aria-label="Plik zapisu gry JSON"></main></div></div>${window.ASHEN_PLAYERS?.dialog?.()||''}${window.ASHEN_ONLINE?.reportDialog?.()||''}`;
+if(page==='inventory')inventoryApplySearch();
 // V10.1: modal scroll-lock is determined by the ACTUAL overlay in the DOM,
 // not by a stale report flag restored from session storage.
 // This must run after innerHTML is replaced on every render, including initial load.

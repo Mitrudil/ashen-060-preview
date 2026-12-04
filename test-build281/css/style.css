@@ -2896,3 +2896,20 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .paperdoll{grid-template-columns:minmax(0,1fr) minmax(165px,210px) minmax(0,1fr);gap:9px}
  .ashen-premium-shell .figure-stage .inventory-figure{transform:scale(1.22)}
 }
+
+
+/* Build 281 V39 — search, rarity, fast item actions and a minor figure alignment adjustment. */
+.ashen-v39-searchbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #665035;border-radius:12px;padding:12px 14px;background:linear-gradient(145deg,#22272a,#151b1f)}
+.ashen-v39-searchbar label{font-size:.87rem;font-weight:800;color:#edce9c}
+.ashen-v39-searchbar input{flex:1 1 270px;min-width:0;background:#111a1f;color:#f4e8d6;border:1px solid #7a6343;border-radius:8px;padding:11px 12px;font:inherit}
+.ashen-v39-searchbar input:focus{outline:2px solid #dcb06f;outline-offset:1px}
+.ashen-v39-searchbar span{font-size:.82rem;color:#bac5c7}
+.inventory-premium-item[hidden],#ashen-v39-empty-search[hidden]{display:none!important}
+.inventory-premium-head{grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center}
+.ashen-v39-quick-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.ashen-v39-quick-actions button{font-size:.79rem;min-height:36px;padding:7px 11px}
+.inventory-premium-item .inventory-rarity-chip{border-color:var(--rarity,#8a7658);color:var(--rarity,#dec49a);font-weight:800}
+.inventory-premium-item .inventory-premium-name{text-align:left;overflow-wrap:anywhere}
+.ashen-premium-shell .figure-stage .inventory-figure{object-position:center 45%;transform-origin:center 46%}
+@media (max-width:1000px){.inventory-premium-head{grid-template-columns:auto auto minmax(0,1fr)}.ashen-v39-quick-actions{grid-column:2/-1;justify-content:flex-start;padding-top:5px}}
+@media (max-width:620px){.inventory-premium-head{grid-template-columns:34px 56px minmax(0,1fr)}.ashen-v39-quick-actions{grid-column:2/-1;justify-content:flex-start}.ashen-v39-searchbar{align-items:stretch}.ashen-v39-searchbar input{flex-basis:100%}}
