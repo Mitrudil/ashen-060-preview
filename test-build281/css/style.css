@@ -2825,3 +2825,42 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-presets-panel{margin-bottom:14px}
 .inventory-premium-layout{margin-top:0}
 .ashen-v35-inventory-note{margin:12px 0 16px}
+
+
+/* Build 281 V36 — czytelne założone przedmioty bez zmiany układu V35. */
+/* Zamiast ucinania po drugim wierszu pokazujemy pełne nazwy. */
+.ashen-premium-shell .paperdoll .slot-anchor .item-view-name.equipped-item-trigger,
+.ashen-premium-shell .paperdoll .slot-anchor .mini.item-view-name{
+ display:block !important;
+ -webkit-line-clamp:unset !important;
+ line-clamp:unset !important;
+ overflow:visible !important;
+ white-space:normal;
+ word-break:normal;
+ overflow-wrap:anywhere;
+ line-height:1.35;
+ max-height:none !important;
+ text-overflow:clip;
+ text-align:left;
+}
+.ashen-premium-shell .paperdoll .slot-anchor,
+.ashen-premium-shell .paperdoll .slot-anchor[data-slot]{height:auto;min-height:84px;align-content:center}
+/* Nie zwiększamy całej ramy; powiększamy ilustrację wewnątrz sceny. */
+.ashen-premium-shell .figure-stage{overflow:hidden}
+.ashen-premium-shell .figure-stage .inventory-figure{
+ transform:scale(1.18);
+ transform-origin:center 47%;
+ max-width:100%;
+}
+.ashen-premium-shell .paperdoll{
+ grid-template-columns:minmax(0,1fr) minmax(155px,205px) minmax(0,1fr);
+}
+.ashen-premium-shell .paperdoll .slot-anchor .ashen-mod-icon:focus-visible{
+ outline:2px solid #e6bf83;outline-offset:3px;
+}
+@media (max-width:1180px){
+ .ashen-premium-shell .figure-stage .inventory-figure{transform:scale(1.08)}
+}
+@media (max-width:620px){
+ .ashen-premium-shell .figure-stage .inventory-figure{transform:scale(1.04)}
+}
