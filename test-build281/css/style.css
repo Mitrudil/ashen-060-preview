@@ -2913,3 +2913,43 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .figure-stage .inventory-figure{object-position:center 45%;transform-origin:center 46%}
 @media (max-width:1000px){.inventory-premium-head{grid-template-columns:auto auto minmax(0,1fr)}.ashen-v39-quick-actions{grid-column:2/-1;justify-content:flex-start;padding-top:5px}}
 @media (max-width:620px){.inventory-premium-head{grid-template-columns:34px 56px minmax(0,1fr)}.ashen-v39-quick-actions{grid-column:2/-1;justify-content:flex-start}.ashen-v39-searchbar{align-items:stretch}.ashen-v39-searchbar input{flex-basis:100%}}
+
+
+/* Build 281 V40 — compact inventory rows inspired by BW, retaining ASHEN colors. */
+.ashen-premium-shell .inventory-premium-list{gap:7px}
+.ashen-premium-shell .inventory-premium-item{padding:7px 10px;border-radius:10px;box-shadow:inset 0 1px #f2cd8a14,0 5px 12px #0005}
+.ashen-premium-shell .inventory-premium-head{display:grid;grid-template-columns:26px 46px minmax(0,1fr) auto;gap:8px;align-items:center}
+.ashen-premium-shell .inventory-bulk-marker{grid-column:1;align-self:center;justify-self:center;padding:0}
+.ashen-premium-shell .inventory-premium-icon{grid-column:2;min-width:0}
+.ashen-premium-shell .inventory-premium-icon .iconbox{width:44px;height:44px}
+.ashen-premium-shell .inventory-premium-copy{grid-column:3;min-width:0}
+.ashen-premium-shell .inventory-premium-badges{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 2px}
+.ashen-premium-shell .inventory-premium-badges>span{font-size:9px;padding:2px 6px;line-height:1.2}
+.ashen-premium-shell .inventory-premium-name{font-size:14px;line-height:1.25;margin:0;padding:0;white-space:normal}
+.ashen-premium-shell .inventory-premium-copy .ashen-mod-badges{margin:2px 0 0;gap:4px}
+.ashen-premium-shell .inventory-premium-copy .ashen-mod-icon{width:22px;height:22px;flex-basis:22px}
+.ashen-premium-shell .inventory-premium-copy .ashen-mod-icon svg{width:16px;height:16px}
+.ashen-premium-shell .inventory-premium-copy .ashen-socket-line{display:inline-flex;margin:1px 0 0;gap:3px}
+.ashen-premium-shell .ashen-v39-quick-actions{grid-column:4;display:flex;gap:5px;flex-wrap:nowrap;justify-content:flex-end}
+.ashen-premium-shell .ashen-v39-quick-actions button{min-height:31px;padding:5px 9px;font-size:12px;white-space:nowrap}
+.ashen-premium-shell .inventory-item-expand{margin:3px 0 0;padding:0;border-top:0}
+.ashen-premium-shell .inventory-item-expand>summary{width:max-content;margin-left:auto;padding:0 2px;font-size:10px;color:#bba88c;line-height:1.1}
+.ashen-premium-shell .inventory-item-expand[open]{margin-top:7px;border-top:1px solid #443a31;padding-top:5px}
+.ashen-premium-shell .ashen-v40-bulk{padding:0!important;overflow:hidden}
+.ashen-v40-bulk-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;cursor:pointer;list-style-position:inside;color:#e4c69d}
+.ashen-v40-bulk-summary span{color:#b6c0c3;font-size:12px}
+.ashen-v40-bulk-body{padding:0 15px 14px}
+.ashen-v40-bulk[open] .ashen-v40-bulk-summary{border-bottom:1px solid #66503a;margin-bottom:12px}
+@media(max-width:900px){
+ .ashen-premium-shell .inventory-premium-head{grid-template-columns:24px 44px minmax(0,1fr) auto}
+ .ashen-premium-shell .ashen-v39-quick-actions{grid-column:4;justify-content:flex-end;padding:0}
+}
+@media(max-width:680px){
+ .ashen-premium-shell .inventory-premium-head{grid-template-columns:24px 44px minmax(0,1fr)}
+ .ashen-premium-shell .inventory-bulk-marker{grid-column:1;grid-row:1}
+ .ashen-premium-shell .inventory-premium-icon{grid-column:2;grid-row:1}
+ .ashen-premium-shell .inventory-premium-copy{grid-column:3;grid-row:1}
+ .ashen-premium-shell .ashen-v39-quick-actions{grid-column:3;grid-row:2;justify-content:flex-start;padding:3px 0 0}
+ .ashen-premium-shell .inventory-premium-item{padding:9px}
+ .ashen-v40-bulk-summary{align-items:flex-start;flex-direction:column;gap:4px}
+}
