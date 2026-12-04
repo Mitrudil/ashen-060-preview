@@ -2953,3 +2953,11 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .inventory-premium-item{padding:9px}
  .ashen-v40-bulk-summary{align-items:flex-start;flex-direction:column;gap:4px}
 }
+
+/* Build 281 V41 — protected presets and selective bulk operations. */
+.ashen-v41-safe-selection{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;margin:6px 0 12px;border:1px solid #65543c;border-radius:9px;background:#1a2226}
+.ashen-v41-safe-selection>label{color:#e8c89a;font-weight:700;font-size:.88rem}
+.ashen-v41-safe-selection>select{min-width:190px;max-width:260px;flex:1}
+.ashen-v41-safe-selection>small{flex-basis:100%;color:#a7b5b7;line-height:1.45}
+.ashen-v41-preset-guard{color:#e4c49b!important;border-color:#866740!important}
+@media(max-width:600px){.ashen-v41-safe-selection>select{max-width:none;width:100%}.ashen-v41-safe-selection>button{width:100%}}
