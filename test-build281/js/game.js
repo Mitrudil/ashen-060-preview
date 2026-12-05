@@ -3324,6 +3324,10 @@ const ASHEN_V51_MOTIFS=Object.freeze({
 });
 // Build 281 V53: kolejne szesc emblematow z osobnymi obrazami w dwoch skalach.
 // Build 281 V54: trzecia partia autorskich emblematow bez zmian w mechanice.
+// Build 281 V55: czwarta seria emblematow ilustrowanych (6 kolejnych rodzin).
+const ASHEN_V55_ART=Object.freeze({
+ weapon_destructive:'weapon_destructive',weapon_quick:'weapon_quick',armor_reinforced:'armor_reinforced',armor_warden:'armor_warden',accessory_negotiator:'accessory_negotiator',accessory_explorer:'accessory_explorer'
+});
 const ASHEN_V54_ART=Object.freeze({
  weapon_lethal:'weapon_lethal',weapon_stable:'weapon_stable',armor_flexible:'armor_flexible',armor_tracker:'armor_tracker',accessory_persuasive:'accessory_persuasive',accessory_technician:'accessory_technician'
 });
@@ -3339,9 +3343,9 @@ const ASHEN_V52_ART=Object.freeze({
 });
 function ashenV52Glyph(mod,kind,size='small'){
  const id=String(mod?.id||'');
- const file=ASHEN_V54_ART[id]||ASHEN_V53_ART[id]||ASHEN_V52_ART[id];
+ const file=ASHEN_V55_ART[id]||ASHEN_V54_ART[id]||ASHEN_V53_ART[id]||ASHEN_V52_ART[id];
  if(!file)return ashenV51Glyph(mod,kind);
- const folder=ASHEN_V54_ART[id]?'v54':ASHEN_V53_ART[id]?'v53':'v52';
+ const folder=ASHEN_V55_ART[id]?'v55':ASHEN_V54_ART[id]?'v54':ASHEN_V53_ART[id]?'v53':'v52';
  const suffix=size==='large'?'large':'small';
  return `<img class="ashen-v52-icon-art" src="./assets/modifiers/${folder}/${file}-${suffix}.webp" alt="" decoding="async" loading="lazy">`;
 }
@@ -3390,7 +3394,7 @@ function modifierGlyph(kind,d,mod=null,setHint=''){
  const title=(kind==='prefix'?'Prefiks':'Sufiks')+(mod?': '+mod.name:'');
  const bonus=mod?modifierText(mod):'';
  const tip=(bonus?title+' — '+bonus:title)+(setHint?' | '+setHint:'');
- return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" role="img" aria-label="${escape(tip)}">${ashenV52Glyph(mod,kind)}<span class="ashen-mod-tooltip"><span class="ashen-v51-tooltip-art ${(ASHEN_V54_ART[String(mod?.id||'')]||ASHEN_V53_ART[String(mod?.id||'')]||ASHEN_V52_ART[String(mod?.id||'')])?'ashen-v52-art-frame':''}">${ashenV52Glyph(mod,kind,'large')}</span><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
+ return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" role="img" aria-label="${escape(tip)}">${ashenV52Glyph(mod,kind)}<span class="ashen-mod-tooltip"><span class="ashen-v51-tooltip-art ${(ASHEN_V55_ART[String(mod?.id||'')]||ASHEN_V54_ART[String(mod?.id||'')]||ASHEN_V53_ART[String(mod?.id||'')]||ASHEN_V52_ART[String(mod?.id||'')])?'ashen-v52-art-frame':''}">${ashenV52Glyph(mod,kind,'large')}</span><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
 }
 function itemAffixBadges(o,d,inst=null){
  if(!o?.prefixName&&!o?.suffixName)return '';
