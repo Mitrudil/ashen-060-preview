@@ -1,7 +1,7 @@
 /* Jedno zrodlo informacji o wersji gry i etapie przebudowy. */
 (function(root){
 'use strict';
-const info=Object.freeze({gameVersion:'0.5.4.1',targetVersion:'0.6.0',modernDropsEnabled:false,stage:77,build:281,release:'281-ART-LUCK-V77',label:'Artefakty Nomadyczne · Szczęście V77' });
+const info=Object.freeze({gameVersion:'0.5.4.1',targetVersion:'0.6.0',modernDropsEnabled:false,stage:78,build:281,release:'281-STARTUP-FIX-V78',label:'Naprawa uruchamiania V78' });
 root.ASHEN_BUILD=info;
 document.title=`ASHEN — Kroniki Upadku | Build ${info.build} · silnik v${info.gameVersion}`;
 })(window);

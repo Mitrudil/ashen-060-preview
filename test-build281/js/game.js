@@ -4478,7 +4478,7 @@ function equipmentPresetItemName(inst){
  const d=def(inst),o=d?statsOf(inst):null;
  if(!d||!o)return '<span class="bad">Brak przedmiotu</span>';
  const prefix=findModifier(prefixDefs,inst.prefix),suffix=findModifier(suffixDefs,inst.suffix);
- const prefixText=prefixLabel(prefix,d),suffixText=suffix?.name;
+ const prefixText=prefixLabel(prefix,d),nameParts=ashenV76JoinedNamePieces(d.name,suffix?.name),suffixText=nameParts.suffix;
  const quality=rarityPrefix(inst,d),upgrade=Math.min(5,Math.max(0,Number(inst.upgrade)||0));
  return `<span class="ashen-v29-name" aria-label="${escape(o.name)}">${quality?`<span class="ashen-v29-rarity">${escape(quality)}</span> `:''}${prefixText?`<span class="ashen-v29-prefix">${escape(quality?ashenV69LowerFirst(prefixText):prefixText)}</span> `:''}<span class="ashen-v29-base">${escape((quality||prefixText)?ashenV69LowerFirst(nameParts.base):nameParts.base)}</span>${suffixText?` <span class="ashen-v29-suffix">${escape(suffixText)}</span>`:''}${upgrade?` <span class="ashen-v29-upgrade">(+${upgrade})</span>`:''}</span>`;
 }
