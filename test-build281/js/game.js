@@ -480,13 +480,13 @@ function rarityPrefix(inst,d){const form=grammaticalForm(d);return window.Ashen0
 const newPrefixDefs=[
  // ASHEN 0.4.7.0: nowe bronie losuja strategiczne, porownywalne warianty.
  // Prefiks okresla sposob wykonania ataku; bonusy nie rosna wraz z liczba ciosow.
- {id:'weapon_precise',name:'Patrolowy',forms:{m:'Patrolowy',f:'Patrolowa',p:'Patrolowe'},bonus:{per:2},accuracy:3,on:'weapon'},
+ {id:'weapon_precise',name:'Precyzyjny',forms:{m:'Precyzyjny',f:'Precyzyjna',p:'Precyzyjne'},bonus:{per:2},accuracy:3,on:'weapon'},
  {id:'weapon_brutal',name:'Szturmowy',forms:{m:'Szturmowy',f:'Szturmowa',p:'Szturmowe'},bonus:{str:2},damagePct:4,on:'meleeWeapon'},
  {id:'weapon_destructive',name:'Rozrywający',forms:{m:'Rozrywający',f:'Rozrywająca',p:'Rozrywające'},damagePct:8,on:'weapon'},
  {id:'weapon_lethal',name:'Egzekucyjny',forms:{m:'Egzekucyjny',f:'Egzekucyjna',p:'Egzekucyjne'},critPp:4,on:'weapon'},
  // Bonusowy cios jest ograniczony do 12% sily sekwencji (por. heroAttacks).
  {id:'weapon_quick',name:'Błyskawiczny',forms:{m:'Błyskawiczny',f:'Błyskawiczna',p:'Błyskawiczne'},extraAttacks:1,on:'lightWeapon'},
- {id:'weapon_stable',name:'Celowniczy',forms:{m:'Celowniczy',f:'Celownicza',p:'Celownicze'},accuracy:5,critPp:2,on:'weapon'},
+ {id:'weapon_stable',name:'Stabilny',forms:{m:'Stabilny',f:'Stabilna',p:'Stabilne'},accuracy:5,critPp:2,on:'weapon'},
  {id:'weapon_piercing',name:'Przeciwpancerny',forms:{m:'Przeciwpancerny',f:'Przeciwpancerna',p:'Przeciwpancerne'},armorPen:4,on:'weapon'},
  // UBIÓR — ich własna pula pozostaje niezależna od broni.
  {id:'armor_reinforced',name:'Wzmocniony',forms:{m:'Wzmocniony',f:'Wzmocniona',p:'Wzmocnione'},bonus:{end:2},on:'clothing',setId:'armor_reinforced'},
@@ -510,7 +510,7 @@ const prefixDefs=[...newPrefixDefs,...artifactPrefixDefs];
 const newSuffixDefs=[
  // Sufiks okresla specjalizacje w walce — oddzielny wybor od prefiksu.
  {id:'weapon_hunter',name:'Szperacza',bonus:{per:2},accuracy:2,on:'weapon'},
- {id:'weapon_sniper',name:'Strzelca Wyborowego',bonus:{per:2},critPp:2,on:'ranged'},
+ {id:'weapon_sniper',name:'Snajpera',bonus:{per:2},critPp:2,on:'ranged'},
  {id:'weapon_berserker',name:'Berserkera',damagePct:8,accuracy:-4,on:'weapon'},
  {id:'weapon_executioner',name:'Egzekutora',critPp:4,on:'weapon'},
  {id:'weapon_warrior',name:'Wojownika',bonus:{str:2},damagePct:3,on:'meleeWeapon'},
@@ -522,7 +522,7 @@ const newSuffixDefs=[
  {id:'armor_wanderer',name:'Wędrowca',bonus:{end:1,per:1},on:'clothing'},
  {id:'armor_scout',name:'Zwiadowcy',bonus:{dex:2},on:'clothing'},
  {id:'armor_tough',name:'Twardziela',bonus:{str:2},on:'clothing'},
- {id:'armor_ironwill',name:'Żelaznej Woli',bonus:{end:1,int:1},on:'clothing'},
+ {id:'armor_ironwill',name:'Niezłomnego',bonus:{end:1,int:1},on:'clothing'},
  {id:'accessory_technician',name:'Technika',bonus:{int:3},on:'accessory'},
  {id:'accessory_negotiator',name:'Negocjatora',bonus:{cha:3},on:'accessory'},
  {id:'accessory_tracker',name:'Tropiciela',bonus:{per:3},on:'accessory'},
