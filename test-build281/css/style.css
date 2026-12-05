@@ -3046,3 +3046,8 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-mod-tooltip .ashen-v51-tooltip-art img.ashen-v52-icon-art{display:block;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:cover;aspect-ratio:1/1;border-radius:9px;}
 .ashen-mod-tooltip strong,.ashen-mod-tooltip>span:not(.ashen-v51-tooltip-art){overflow-wrap:anywhere;}
 @media(max-width:600px){.ashen-mod-tooltip{width:min(290px,calc(100vw - 18px));}.ashen-mod-tooltip .ashen-v51-tooltip-art{width:64px!important;height:64px!important;max-width:64px;max-height:64px;}}
+
+/* ASHEN Build 281 V60: tooltip pozycjonowany wzgledem okna, rowniez na telefonie. */
+.ashen-mod-tooltip{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;}
+@media (hover:none){.ashen-mod-icon:focus .ashen-mod-tooltip{opacity:1;visibility:visible}}
+@media (prefers-reduced-motion:reduce){.ashen-mod-tooltip{transition:none!important}}

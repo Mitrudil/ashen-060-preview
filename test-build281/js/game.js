@@ -5309,19 +5309,43 @@ document.addEventListener('keydown',event=>{
  document.querySelectorAll('.ashen-preset-trigger')[index]?.focus({preventScroll:true});
 });
 document.addEventListener('click',act);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&arenaReportOpen!==null){arenaReportOpen=null;render()} });if(!state.created)setPage('character');render();setInterval(()=>{updateZoneResonator();let prev=state.mission?.id;sync();if(prev&&!state.mission){setPage('missions');render();}else{let c=$('countdown');if(c&&state.mission)c.textContent=Math.max(0,Math.ceil((state.mission.ends-Date.now())/1000))+' s';let f=$('mission-progress-fill');if(f&&state.mission){const loc=locations.find(l=>l.id===state.mission.id)||locations[0];const duration=state.mission.durationMs||travelSeconds(loc)*1000;f.style.width=Math.max(0,Math.min(100,100*(1-(state.mission.ends-Date.now())/duration)))+'%'}}},1000);
+// Build 281 V60: actual tooltip dimensions, viewport-aware vertical placement,
+// and touch/focus parity. Only presentation changes; no state/save mutations.
 function positionPremiumTooltip(target){
  const icon=target?.closest?.('.ashen-mod-icon');if(!icon)return;
  const tip=icon.querySelector('.ashen-mod-tooltip');if(!tip)return;
- const rect=icon.getBoundingClientRect(),width=Math.min(300,Math.max(160,window.innerWidth-24));
- const x=Math.min(window.innerWidth-width/2-12,Math.max(width/2+12,rect.left+rect.width/2));
- const desiredTop=rect.top-10,above=desiredTop>150;
+ const rect=icon.getBoundingClientRect();
+ const box=tip.getBoundingClientRect();
+ const gap=10,edge=12;
+ const width=Math.min(box.width||320,Math.max(100,window.innerWidth-edge*2));
+ const height=Math.min(box.height||120,Math.max(100,window.innerHeight-edge*2));
+ const x=Math.max(edge+width/2,Math.min(window.innerWidth-edge-width/2,rect.left+rect.width/2));
+ const spaceAbove=rect.top-gap-edge,spaceBelow=window.innerHeight-rect.bottom-gap-edge;
+ const above=spaceAbove>=height||(spaceAbove>=spaceBelow&&spaceBelow<height);
+ const top=above?Math.max(edge+height,Math.min(window.innerHeight-edge,rect.top-gap)):Math.min(window.innerHeight-edge-height,Math.max(edge,rect.bottom+gap));
  tip.style.setProperty('--ashen-tip-x',`${Math.round(x)}px`);
- tip.style.setProperty('--ashen-tip-y',`${Math.round(above?rect.top-10:rect.bottom+10)}px`);
+ tip.style.setProperty('--ashen-tip-y',`${Math.round(top)}px`);
  tip.style.setProperty('--ashen-tip-side',above?'translate(-50%,-100%)':'translate(-50%,0)');
 }
 document.addEventListener('mouseover',e=>positionPremiumTooltip(e.target));
 document.addEventListener('focusin',e=>positionPremiumTooltip(e.target));
-document.addEventListener('touchstart',e=>positionPremiumTooltip(e.target),{passive:true});
+// A tap on a modifier shows its description; another tap outside dismisses it.
+document.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;
+ const icon=e.target.closest?.('.ashen-mod-icon');
+ if(icon){icon.focus({preventScroll:true});positionPremiumTooltip(icon)}
+ else if(document.activeElement?.matches?.('.ashen-mod-icon'))document.activeElement.blur();
+},true);
+// Keep visible tooltips anchored after scrolling/resizing (including inside modals).
+function repositionActiveModifierTooltip(){
+ const focused=document.activeElement?.matches?.('.ashen-mod-icon')?document.activeElement:null;
+ const hovered=window.matchMedia('(hover:hover) and (pointer:fine)').matches?document.querySelector('.ashen-mod-icon:hover'):null;
+ const active=focused||hovered;
+ if(active)positionPremiumTooltip(active);
+}
+document.addEventListener('scroll',repositionActiveModifierTooltip,true);
+window.addEventListener('resize',repositionActiveModifierTooltip);
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openItemDetail){openItemDetail=null;render()}});
 
 // 281 V2: One accessible description at a time; position in viewport, not under
