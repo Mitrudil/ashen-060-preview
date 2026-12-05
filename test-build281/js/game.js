@@ -4313,6 +4313,19 @@ function inventoryApplySearch(){
  cards.forEach(card=>{const show=!q||(card.dataset.inventorySearchText||'').includes(q);card.hidden=!show;if(show)count++});
  const badge=document.getElementById('ashen-v39-count');if(badge)badge.textContent=`Widoczne: ${count} / ${cards.length}`;
  const empty=document.getElementById('ashen-v39-empty-search');if(empty)empty.hidden=count>0;
+ // V43: the live search must update bulk counters and the visible-selection action too.
+ // Previously this only happened on a full render, so counters could refer to a different filter.
+ const selected=bulkSelectedItems();
+ const inView=bulkEligibleVisible(invFilter);
+ const inViewIds=new Set(inView.map(inst=>inst.uid));
+ const selectedInView=selected.filter(inst=>inViewIds.has(inst.uid)).length;
+ const allAvailable=state.inventory.filter(eligibleForBulk).length;
+ const counter=document.getElementById('ashen-v43-bulk-count');
+ if(counter)counter.textContent=`Zaznaczono łącznie: ${selected.length} · w widoku: ${selectedInView}/${inView.length} · dostępnych ogółem: ${allAvailable}`;
+ const visibleButton=document.querySelector('[data-action="bulk-visible"]');
+ if(visibleButton){const all=inView.length>0&&selectedInView===inView.length;visibleButton.textContent=`${all?'Odznacz widoczne':'Zaznacz widoczne'} (${inView.length})`;visibleButton.disabled=inView.length===0;}
+ const hint=document.getElementById('ashen-v43-selection-outside');
+ if(hint){const outside=selected.length-selectedInView;hint.textContent=outside>0?`${outside} zaznaczonych przedmiotów jest poza bieżącym widokiem. Operacja sprzedaży lub rozłożenia obejmie wszystkie ${selected.length} zaznaczone. Wybierz „Odznacz wszystkie”, aby wyczyścić wybór.`:'Operacja sprzedaży lub rozłożenia obejmuje wszystkie zaznaczone przedmioty.';}
 }
 document.addEventListener('input',event=>{
  if(event.target?.id!=='ashen-v39-search')return;
@@ -4328,9 +4341,14 @@ function inventory(){
  const bulkSum=bulkTotals(selectedForBulk);
  const eligibleShown=bulkEligibleVisible(invFilter);
  const allShown=eligibleShown.length>0&&eligibleShown.every(x=>bulkSelected.has(x.uid));
- const bulkUi=`<details class="bulk-panel inventory-bulk-panel ashen-v40-bulk" ${selectedForBulk.length?'open':''}><summary class="ashen-v40-bulk-summary"><strong>▤ Operacje zbiorcze</strong><span>Zaznaczono: ${selectedForBulk.length} / dostępnych ${state.inventory.filter(eligibleForBulk).length}</span></summary><div class="ashen-v40-bulk-body">
+ const eligibleShownIds=new Set(eligibleShown.map(inst=>inst.uid));
+ const selectedInView=selectedForBulk.filter(inst=>eligibleShownIds.has(inst.uid)).length;
+ const selectedOutsideView=selectedForBulk.length-selectedInView;
+ const availableAll=state.inventory.filter(eligibleForBulk).length;
+ const bulkUi=`<details class="bulk-panel inventory-bulk-panel ashen-v40-bulk" ${selectedForBulk.length?'open':''}><summary class="ashen-v40-bulk-summary"><strong>▤ Operacje zbiorcze</strong><span id="ashen-v43-bulk-count" aria-live="polite">Zaznaczono łącznie: ${selectedForBulk.length} · w widoku: ${selectedInView}/${eligibleShown.length} · dostępnych ogółem: ${availableAll}</span></summary><div class="ashen-v40-bulk-body">
  <div class="ashen-v41-safe-selection"><label for="ashen-v41-rarity">Zaznacz łupy według jakości</label><select id="ashen-v41-rarity" class="input"><option value="0">Tylko zwykłe</option><option value="1">Zwykłe i ulepszone</option><option value="2">Do rzadkich włącznie</option><option value="3">Do epickich włącznie</option><option value="4">Do legendarnych włącznie</option></select><button type="button" data-action="bulk-rarity-select">Zaznacz do przeglądu</button><small>Dotyczy aktualnej kategorii i wyszukiwarki. Nie zaznacza założonych, zabezpieczonych ani zapisanych w presetach. Nic nie usuwa automatycznie.</small></div>
- <div class="actions"><button data-action="bulk-visible">${allShown?'Odznacz widoczne':'Zaznacz widoczne'} (${eligibleShown.length})</button><button data-action="bulk-all">Zaznacz wszystkie dostępne</button><button data-action="bulk-clear">Odznacz wszystkie</button></div>
+ <div class="actions"><button data-action="bulk-visible" ${eligibleShown.length?'':'disabled'}>${allShown?'Odznacz widoczne':'Zaznacz widoczne'} (${eligibleShown.length})</button><button data-action="bulk-all">Zaznacz wszystkie dostępne w zbrojowni</button><button data-action="bulk-clear">Odznacz wszystkie</button></div>
+ <p class="small muted" id="ashen-v43-selection-outside" aria-live="polite">${selectedOutsideView>0?`${selectedOutsideView} zaznaczonych przedmiotów jest poza bieżącym widokiem. Operacja obejmie wszystkie ${selectedForBulk.length} zaznaczone. Użyj „Odznacz wszystkie”, aby wyczyścić wybór.`: 'Operacja obejmuje wszystkie zaznaczone przedmioty.'}</p>
  <div class="bulk-summary">Wartość zaznaczonych: <strong>${bulkSum.credits.toLocaleString('pl-PL')} kredytów</strong><br>Materiały z rozłożenia: <strong>${selectedForBulk.length?salvageLabel(bulkSum.mats):'—'}</strong></div>
  <div class="actions"><button class="primary" data-action="bulk-sell" ${selectedForBulk.length?'':'disabled'}>Sprzedaj zaznaczone (${selectedForBulk.length})</button><button data-action="bulk-salvage" ${selectedForBulk.length?'':'disabled'}>Rozłóż zaznaczone (${selectedForBulk.length})</button></div>
  <div class="bulk-hint">Założone, zabezpieczone i zapisane w presetach przedmioty nie mogą zostać zaznaczone. Potwierdzenie pokaże łączną nagrodę. Zaznaczenie nie jest zapisywane między uruchomieniami gry.</div></div></details>`;
