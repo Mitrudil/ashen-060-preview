@@ -447,14 +447,26 @@ const pluralItemIds=new Set(['jeans','cargo','scoutpants','kevlarpants','radiopa
 // Wersja 261: rodzaj gramatyczny wynika z nazwy i kategorii sprzętu.
 // Starsze wyjątki ID zachowujemy, ale nowo dodane bazy (base-XX-XX)
 // nie wymagają ręcznego dopisywania 26 pozycji do listy.
+// ASHEN V49: identyfikujemy RZECZOWNIK nazwy bazowej, a nie pierwsze slowo.
+// Dziala dla nazw z przymiotnikiem, np. „Prototypowa broń szynowa” oraz
+// „Bawełniany T-shirt”. Nie zmienia nazw ani identyfikatorow w zapisach.
+const GRAMMAR_HEAD_FORMS=Object.freeze({
+ f:['broń','strzelba','kusza','wyrzutnia','pałka','kosa','szabla','maczeta','rura','kurtka','kamizelka','koszulka','czapka','maska','kominiarka','bransoleta','bandana','igła','kula','rękawica','latarka','gwoździarka','płyta','skóra'],
+ p:['spodnie','buty','trzewiki','dżinsy','trampki','rękawice','rękawiczki','karwasze','gogle','okulary','części','oko']
+});
+const GRAMMAR_HEAD_INDEX=(()=>{
+ const index=new Map();
+ for(const [form,words] of Object.entries(GRAMMAR_HEAD_FORMS))for(const word of words)index.set(word,form);
+ return index;
+})();
 function grammaticalForm(d){
  if(!d)return 'm';
- const word=String(d.name||'').trim().toLocaleLowerCase('pl-PL').split(/\s+/)[0];
- const pluralHeads=new Set(['spodnie','buty','trzewiki','dżinsy','trampki','rękawice','rękawiczki','karwasze','gogle','okulary','części']);
- const feminineHeads=new Set(['koszulka','czapka','maska','kosa','kusza','strzelba','maczeta','szabla','rura','kurtka','kamizelka','bransoleta','bandana','igła','kula','rękawica','latarka','kominiarka','strzała']);
- if(pluralHeads.has(word))return 'p';
- if(feminineHeads.has(word))return 'f';
- // Dopiero po nazwie sprawdzamy wstępne słowniki starych przedmiotów.
+ const words=String(d.name||'').trim().toLocaleLowerCase('pl-PL').replace(/[^\p{L}\p{N}-]+/gu,' ').split(/\s+/).filter(Boolean);
+ // „T-shirt” to rodzaj meski, nawet jesli legacy ID jest w liscie koszulek.
+ if(words.includes('t-shirt'))return 'm';
+ // Rozpoznajemy glowny rzeczownik, nie jego przymiotnik ani nazwy w dopelniaczu.
+ for(const word of words){const form=GRAMMAR_HEAD_INDEX.get(word);if(form)return form;}
+ // Dawne identyfikatory sluza jedynie jako awaryjny fallback.
  if(pluralItemIds.has(d.id))return 'p';
  if(feminineItemIds.has(d.id))return 'f';
  return 'm';
