@@ -442,17 +442,12 @@ for(const inst of state.inventory){if(typeof inst.locked!=='boolean')inst.locked
 const rangedIds=new Set(['pistol','revolver','smg','deserteagle','rifle','shotgun','crossbow','carbine','sniper','flame','rail','lmg','harpoon']);
 const weaponSlot=s=>s==='hand1'||s==='hand2';
 // Naturalne odmiany nazw prefiksów dla żeńskich i mnogich nazw sprzętu.
-const feminineItemIds=new Set(['ash_needle','shotgun','crossbow','pipe','machete','jacket','vest','radio','bracelet','cap','scarf','bandana','mask','scope','saber','hatchet','sledge','rail','nightgoggles2','thermal','armorshirt','techshirt','scoutshirt','tshirt','deserteagle2','sneakers2','hood2']);
-const pluralItemIds=new Set(['jeans','cargo','scoutpants','kevlarpants','radiopants','sneakers','workboots','combatboots','silentboots','hazboots','goggles','gloves','dustglasses','nightgoggles','parts','fingerless','workgloves','tacticalgloves','leathergloves','steelbracers','scoutbracers','kevlarbracers','zerobracers']);
-// Wersja 261: rodzaj gramatyczny wynika z nazwy i kategorii sprzętu.
-// Starsze wyjątki ID zachowujemy, ale nowo dodane bazy (base-XX-XX)
-// nie wymagają ręcznego dopisywania 26 pozycji do listy.
-// ASHEN V49: identyfikujemy RZECZOWNIK nazwy bazowej, a nie pierwsze slowo.
-// Dziala dla nazw z przymiotnikiem, np. „Prototypowa broń szynowa” oraz
-// „Bawełniany T-shirt”. Nie zmienia nazw ani identyfikatorow w zapisach.
+// ASHEN V69: pierwszeństwo ma rzeczownik bazowy, NIE legacy ID ani końcówka nazwy.
+// Odmiana nie zależy od sufiksu, np. "Szal wędrowca" (m), "Gogle zwiadowcy" (mn).
 const GRAMMAR_HEAD_FORMS=Object.freeze({
  f:['broń','strzelba','kusza','wyrzutnia','pałka','kosa','szabla','maczeta','rura','kurtka','kamizelka','koszulka','czapka','maska','kominiarka','bransoleta','bandana','igła','kula','rękawica','latarka','gwoździarka','płyta','skóra'],
- p:['spodnie','buty','trzewiki','dżinsy','trampki','rękawice','rękawiczki','karwasze','gogle','okulary','części','oko']
+ p:['spodnie','buty','trzewiki','dżinsy','trampki','rękawice','rękawiczki','karwasze','gogle','okulary','części','oko'],
+ m:['pistolet','rewolwer','samopał','karabin','karabinek','nóż','tasak','kastet','toporek','kukri','młot','łom','topór','miotacz','shuriken','łuk','hełm','kaptur','pancerz','płaszcz','kombinezon','kevlar','egzoszkielet','t-shirt','podkoszulek','kompas','moduł','celownik','wzmacniacz','naszyjnik','szal','komin']
 });
 const GRAMMAR_HEAD_INDEX=(()=>{
  const index=new Map();
@@ -462,15 +457,16 @@ const GRAMMAR_HEAD_INDEX=(()=>{
 function grammaticalForm(d){
  if(!d)return 'm';
  const words=String(d.name||'').trim().toLocaleLowerCase('pl-PL').replace(/[^\p{L}\p{N}-]+/gu,' ').split(/\s+/).filter(Boolean);
- // „T-shirt” to rodzaj meski, nawet jesli legacy ID jest w liscie koszulek.
- if(words.includes('t-shirt'))return 'm';
- // Rozpoznajemy glowny rzeczownik, nie jego przymiotnik ani nazwy w dopelniaczu.
+ // Pierwszy rozpoznany rzeczownik ma pierwszeństwo, przed jego określeniami i dopełniaczem.
  for(const word of words){const form=GRAMMAR_HEAD_INDEX.get(word);if(form)return form;}
- // Dawne identyfikatory sluza jedynie jako awaryjny fallback.
- if(pluralItemIds.has(d.id))return 'p';
- if(feminineItemIds.has(d.id))return 'f';
+ // Starsze przedmioty spoza katalogu 100: bez błędnych wyjątków "scarf", "hatchet" itd.
+ const legacyF=new Set(['ash_needle','jacket','vest','bracelet','cap','bandana','mask','saber','machete','pipe','shotgun','crossbow']);
+ const legacyP=new Set(['jeans','cargo','scoutpants','kevlarpants','radiopants','sneakers','workboots','combatboots','silentboots','hazboots','goggles','gloves','dustglasses','nightgoggles','fingerless','workgloves','tacticalgloves','leathergloves','steelbracers','scoutbracers','kevlarbracers','zerobracers']);
+ if(legacyP.has(d.id))return 'p';
+ if(legacyF.has(d.id))return 'f';
  return 'm';
 }
+function ashenV69LowerFirst(text){const v=String(text||'');return v?v[0].toLocaleLowerCase('pl-PL')+v.slice(1):v;}
 const femininePrefix={precise:'Precyzyjna',brutal:'Brutalna',agile:'Zwinna',reinforced:'Wzmocniona',technical:'Techniczna',light:'Lekka',armored:'Pancerna',destructive:'Niszczycielska',lethal:'Zabójcza',scrap:'Złomowa'};
 const pluralPrefix={precise:'Precyzyjne',brutal:'Brutalne',agile:'Zwinne',reinforced:'Wzmocnione',technical:'Techniczne',light:'Lekkie',armored:'Pancerne',destructive:'Niszczycielskie',lethal:'Zabójcze',scrap:'Złomowe'};
 function prefixLabel(mod,base){
@@ -639,7 +635,9 @@ function statsOf(inst){
  const pct=(key)=>mods.reduce((sum,x)=>sum+(x[key]||0),0);
  const dmgPct=pct('damagePct'),armorPct=pct('armorPct'),critPp=pct('critPp'),accuracy=pct('accuracy'),extraAttacks=pct('extraAttacks'),armorPen=pct('armorPen');
  const pref=findModifier(prefixDefs,inst?.prefix),suf=findModifier(suffixDefs,inst?.suffix);
- const name=[rarityPrefix(inst,d),prefixLabel(pref,d),d.name,suf?.name].filter(Boolean).join(' ');
+ const rarityName=rarityPrefix(inst,d), affixName=prefixLabel(pref,d);
+ const name=[rarityName,affixName&&(rarityName?ashenV69LowerFirst(affixName):affixName),
+  (rarityName||affixName)?ashenV69LowerFirst(d.name):d.name,suf?.name].filter(Boolean).join(' ');
  const weapon=weaponSlot(d.slot),upgrade=Math.min(5,Math.max(0,Number(inst?.upgrade)||0));
  const combatModel=weapon?combatV2WeaponConfig(d.id):null;
  const upgradedName=upgrade?name+' (+'+upgrade+')':name;
@@ -4410,7 +4408,7 @@ function equipmentPresetItemName(inst){
  const prefix=findModifier(prefixDefs,inst.prefix),suffix=findModifier(suffixDefs,inst.suffix);
  const prefixText=prefixLabel(prefix,d),suffixText=suffix?.name;
  const quality=rarityPrefix(inst,d),upgrade=Math.min(5,Math.max(0,Number(inst.upgrade)||0));
- return `<span class="ashen-v29-name" aria-label="${escape(o.name)}">${quality?`<span class="ashen-v29-rarity">${escape(quality)}</span> `:''}${prefixText?`<span class="ashen-v29-prefix">${escape(prefixText)}</span> `:''}<span class="ashen-v29-base">${escape(d.name)}</span>${suffixText?` <span class="ashen-v29-suffix">${escape(suffixText)}</span>`:''}${upgrade?` <span class="ashen-v29-upgrade">(+${upgrade})</span>`:''}</span>`;
+ return `<span class="ashen-v29-name" aria-label="${escape(o.name)}">${quality?`<span class="ashen-v29-rarity">${escape(quality)}</span> `:''}${prefixText?`<span class="ashen-v29-prefix">${escape(quality?ashenV69LowerFirst(prefixText):prefixText)}</span> `:''}<span class="ashen-v29-base">${escape((quality||prefixText)?ashenV69LowerFirst(d.name):d.name)}</span>${suffixText?` <span class="ashen-v29-suffix">${escape(suffixText)}</span>`:''}${upgrade?` <span class="ashen-v29-upgrade">(+${upgrade})</span>`:''}</span>`;
 }
 function equipmentPresetPanel(){
  const slots=equipmentPresets();
