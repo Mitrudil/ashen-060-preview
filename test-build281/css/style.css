@@ -2976,3 +2976,17 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 
 /* V45: jawne podsumowanie faktycznie wybranych jakości. */
 .ashen-v45-selection-quality{font-size:.84rem;margin:10px 0 7px;color:#d9cebb;line-height:1.55}.ashen-v45-selection-quality strong{color:#eacb98}
+
+
+/* Build 281 V46: szybka decyzja przed tabelą, czytelne źródła modyfikatorów. */
+.ashen-v46-compare-details{margin-top:11px;border:1px solid rgba(174,185,197,.25);border-radius:8px;background:rgba(255,255,255,.025)}
+.ashen-v46-compare-details>summary{cursor:pointer;padding:11px 12px;color:#e5c798;font-weight:700;font-size:.88rem;list-style-position:inside}
+.ashen-v46-compare-details[open]>summary{border-bottom:1px solid rgba(174,185,197,.17)}
+.ashen-v46-compare-details .ashen-compare-table-wrap{padding:7px 10px 12px}
+.ashen-v46-affix-note{margin:0;color:#b9c3c4;font-size:.78rem;line-height:1.5}
+.ashen-v46-affix{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+.ashen-v46-affix>span{overflow-wrap:anywhere;text-align:right;font-weight:650}
+.ashen-v46-affix>small{font-size:.77rem;line-height:1.5;color:#c1cacd}
+.ashen-v46-prefix{border-left:3px solid #6caddc}
+.ashen-v46-suffix{border-left:3px solid #6abc91}
+@media(max-width:620px){.ashen-v46-affix{grid-template-columns:1fr}.ashen-v46-affix>span{text-align:left}.ashen-v46-affix>small{grid-column:1}}
