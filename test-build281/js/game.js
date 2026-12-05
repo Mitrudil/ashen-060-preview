@@ -743,6 +743,10 @@ function luckBreakdown(){
  for(const r of resonance.active)add('Rezonans: '+r.config.name,r.config.luck,'resonance','resonance');
  add('Zestawy wyposażenia',setEngineEffects()?.effects?.luck,'set','set');
  add('Osadzone artefakty 0.6',artifactSocketPassives()?.totals?.luck,'artifact','socket');
+ // V77: oddzielna premia poszukiwawcza nowych artefaktów Nomadycznych.
+ // Liczymy wyłącznie rozpoznane artefakty osadzone w faktycznie założonym wyposażeniu.
+ const artifactLuckV77=window.Ashen281ArtifactLuck?.compute(equippedArtifactSources());
+ for(const row of artifactLuckV77?.parts||[])add(row.name,row.value,'artifact',row.kind);
  const total=sources.reduce((sum,r)=>sum+r.value,0);
  return {total,sources,used:Math.max(0,Math.floor(total))};
 }
