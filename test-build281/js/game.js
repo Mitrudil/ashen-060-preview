@@ -540,7 +540,7 @@ const newSuffixDefs=[
  {id:'accessory_tracker',name:'Tropiciela',bonus:{per:3},on:'accessory'},
  {id:'accessory_leader',name:'Przywódcy',bonus:{cha:2,end:1},on:'accessory'},
  {id:'accessory_explorer',name:'Odkrywcy',bonus:{int:1,per:1},on:'accessory'},
- {id:'accessory_survivor',name:'Ocalałego',bonus:{end:2},on:'accessory'}
+ {id:'accessory_survivor',name:'Surwiwalisty',bonus:{end:2},on:'accessory'}
 ];
 const suffixDefs=[...newSuffixDefs,...artifactSuffixDefs];
 // Jednorazowa, bezstratna migracja artefaktów z 0.1.46–0.1.47:
@@ -3327,6 +3327,10 @@ const ASHEN_V51_MOTIFS=Object.freeze({
 // Build 281 V55: czwarta seria emblematow ilustrowanych (6 kolejnych rodzin).
 // Build 281 V56: szósta seria sześciu ilustrowanych emblematu modyfikatorów.
 // Build 281 V57: kolejna grupa sześciu ilustrowanych modyfikatorów.
+// Build 281 V58: wszystkie 42 podstawowe rodziny maja osobne ilustracje.
+const ASHEN_V58_ART=Object.freeze({
+ weapon_destroyer:'weapon_destroyer',weapon_piercer:'weapon_piercer',weapon_warrior:'weapon_warrior',armor_tough:'armor_tough',armor_wanderer:'armor_wanderer',armor_ironwill:'armor_ironwill'
+});
 const ASHEN_V57_ART=Object.freeze({
  weapon_berserker:'weapon_berserker',weapon_hunter:'weapon_hunter',armor_survivor:'armor_survivor',armor_scout:'armor_scout',armor_guard:'armor_guard',accessory_survivor:'accessory_survivor'
 });
@@ -3351,9 +3355,9 @@ const ASHEN_V52_ART=Object.freeze({
 });
 function ashenV52Glyph(mod,kind,size='small'){
  const id=String(mod?.id||'');
- const file=ASHEN_V57_ART[id]||ASHEN_V56_ART[id]||ASHEN_V55_ART[id]||ASHEN_V54_ART[id]||ASHEN_V53_ART[id]||ASHEN_V52_ART[id];
+ const file=ASHEN_V58_ART[id]||ASHEN_V57_ART[id]||ASHEN_V56_ART[id]||ASHEN_V55_ART[id]||ASHEN_V54_ART[id]||ASHEN_V53_ART[id]||ASHEN_V52_ART[id];
  if(!file)return ashenV51Glyph(mod,kind);
- const folder=ASHEN_V57_ART[id]?'v57':ASHEN_V56_ART[id]?'v56':ASHEN_V55_ART[id]?'v55':ASHEN_V54_ART[id]?'v54':ASHEN_V53_ART[id]?'v53':'v52';
+ const folder=ASHEN_V58_ART[id]?'v58':ASHEN_V57_ART[id]?'v57':ASHEN_V56_ART[id]?'v56':ASHEN_V55_ART[id]?'v55':ASHEN_V54_ART[id]?'v54':ASHEN_V53_ART[id]?'v53':'v52';
  const suffix=size==='large'?'large':'small';
  return `<img class="ashen-v52-icon-art" src="./assets/modifiers/${folder}/${file}-${suffix}.webp" alt="" decoding="async" loading="lazy">`;
 }
