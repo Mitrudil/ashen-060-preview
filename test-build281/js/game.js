@@ -2937,7 +2937,12 @@ const EXPEDITION_STORIES={
   "Na przystanku autobusowym leży mapa miasta, na której zaznaczono czerwonym tuszem kilka piwnic. Jedna z nich znajduje się tuż obok.",
   "W zalanej pralni odnajdujesz ślady małego ogniska. Ktoś ogrzewał się tutaj podczas ostatniej burzy, pozostawiając po sobie kilka drobiazgów.",
   "Z ciemnego mieszkania rozlega się stara audycja radiowa. Gdy docierasz do środka, odbiornik milknie, a na podłodze leży rozładowany akumulator.",
-  "Przy osiedlowym śmietniku zauważasz świeżo poruszone płyty chodnikowe. Pod jedną ukryto skrzynkę, lecz jej zawartość ktoś już próbował przejąć."
+  "Przy osiedlowym śmietniku zauważasz świeżo poruszone płyty chodnikowe. Pod jedną ukryto skrzynkę, lecz jej zawartość ktoś już próbował przejąć.",
+  "Na tablicy ogłoszeń ktoś codziennie dopisuje datę i liczbę mieszkańców. Dzisiejsza liczba jest większa niż wczorajsza, chociaż wszystkie bloki wydają się opuszczone.",
+  "W piwnicy pod dawną piekarnią odnajdujesz szczelnie zamknięty piec. Po drugiej stronie ściany rozlega się cichy sygnał krótkofalówki i szelest przesuwanych skrzynek.",
+  "Na dachu bloku stoi deszczomierz z prowizorycznym filtrem. Ktoś starannie zbiera tu wodę, ale na drzwiach schodów pozostawił ostrzeżenie przed nocnymi gośćmi.",
+  "Pomiędzy budynkami ciągnie się kabel zasilający. Prowadzi do mieszkania, gdzie na ścianie wyrysowano dziesiątki kresek oznaczających kolejne dni po Czarnym Świcie.",
+  "Przy furtce dawnego przedszkola odnajdujesz świeże odciski dziecięcych butów. W środku ktoś przygotował schronienie, a na stole zostawił mapę bezpiecznej drogi przez ruiny."
  ],
  "hospital": [
   "W rejestracji wciąż wiszą listy pacjentów sprzed katastrofy. Na odwrocie jednej karty ktoś narysował drogę do zamkniętego skrzydła.",
@@ -2954,7 +2959,12 @@ const EXPEDITION_STORIES={
   "Na bloku operacyjnym widzisz ślady stóp prowadzące po suficie technicznym. Podążasz za nimi, zanim odgłosy ucichną.",
   "W magazynie sprzętu medycznego działa awaryjny alarm. Jego monotonny sygnał zagłusza kroki zbliżającego się nieznajomego.",
   "W starej pracowni rentgenowskiej odkrywasz kasetę z czarno-białymi zdjęciami. Jedno przedstawia coś, co nie przypomina ludzkiego szkieletu.",
-  "Zamknięta winda nagle rusza o jedno piętro. Kiedy drzwi się otwierają, z kabiny wydobywa się zapach środka odkażającego i mokrej ziemi."
+  "Zamknięta winda nagle rusza o jedno piętro. Kiedy drzwi się otwierają, z kabiny wydobywa się zapach środka odkażającego i mokrej ziemi.",
+  "W archiwum oddziału zakaźnego natrafiasz na kartoteki opatrzone pieczęcią „Program Popiół”. Z ostatniej strony wyrwano wszystkie nazwiska lekarzy prowadzących.",
+  "Z sufitu sali obserwacyjnej kapie woda, choć na zewnątrz nie padało od tygodni. Kiedy odnajdujesz pękniętą rurę, dostrzegasz świeżo odkręcony zawór.",
+  "W punkcie pobrań działa mała chłodziarka podłączona do akumulatora. W środku leży jedna fiolka i kartka z ostrzeżeniem, by nie wynosić jej poza szpital.",
+  "Za drzwiami zamkniętej izby przyjęć znajdujesz korytarz pełen wózków. Każdy ustawiono dokładnie w stronę windy, która według planów nie powinna istnieć.",
+  "W gabinecie ordynatora znajduje się magnetofon z niedokończonym nagraniem. Głos wspomina o pacjencie, który wracał na oddział nawet po zamknięciu wejść."
  ],
  "outpost": [
   "Przy głównej bramie dostrzegasz nowe ślady opon. Ktoś używał tego posterunku na długo po upadku armii.",
@@ -2971,15 +2981,25 @@ const EXPEDITION_STORIES={
   "Przy stanowisku radarowym migocze zielona dioda. Panel pokazuje sygnał poruszający się wprost w twoim kierunku.",
   "Za zasiekami znajdujesz niewielki obóz szabrowników. Ogień już zgasł, ale popiół nadal jest ciepły.",
   "W podziemnej sali odpraw dostrzegasz ślady niedawnej walki. Pęknięta szyba zasłania mapę sektorów, których nie ma na żadnym cywilnym planie.",
-  "Z betonowego silosu słychać serię krótkich uderzeń. Kiedy otwierasz właz, odkrywasz coś, czego obsługa posterunku próbowała się pozbyć."
+  "Z betonowego silosu słychać serię krótkich uderzeń. Kiedy otwierasz właz, odkrywasz coś, czego obsługa posterunku próbowała się pozbyć.",
+  "Na bocznej bramie posterunku dostrzegasz świeży znak rozpoznawczy nieznanej frakcji. Pod farbą widać starszy numer jednostki, celowo zeszlifowany z metalu.",
+  "W schronie dowodzenia odnajdujesz listę transportów, które nigdy nie dotarły do celu. Jeden wpis oznaczono współrzędnymi prowadzącymi wprost pod zabudowania posterunku.",
+  "Na stanowisku obserwacyjnym działa ręczny dalmierz. Ktoś wycelował go w drogę do osady i zaznaczył w notatniku godziny przejazdu samotnych wędrowców.",
+  "Za magazynem paliwa napotykasz tunel ze śladami ciężkich butów. Na końcu czeka zamknięta skrzynia z rozkazem, którego podpis jest starszy niż sam posterunek.",
+  "W koszarach odkrywasz ścianę pokrytą nazwiskami dezerterów. Przy ostatnim widnieje dopisek: „Wrócił sam, ale nie był już jednym z nas”."
  ]
 };
 function storyForExpedition(id){
  const list=EXPEDITION_STORIES[id]||EXPEDITION_STORIES.ruins;
  if(!state.lastStoryIds||typeof state.lastStoryIds!=='object')state.lastStoryIds={};
- let picked=Math.floor(Math.random()*list.length);
- if(list.length>1&&picked===state.lastStoryIds[id])picked=(picked+1+Math.floor(Math.random()*(list.length-1)))%list.length;
- state.lastStoryIds[id]=picked;
+ // Unikaj powrotu do jednej z trzech ostatnich historii tej lokacji.
+ // Starsze zapisy przechowywały tylko pojedynczy indeks — zachowujemy zgodność.
+ const previous=state.lastStoryIds[id];
+ const recent=(Array.isArray(previous)?previous:[previous]).filter(x=>Number.isInteger(x)&&x>=0&&x<list.length).slice(-3);
+ const available=list.map((_,i)=>i).filter(i=>!recent.includes(i));
+ const candidates=available.length?available:list.map((_,i)=>i);
+ const picked=candidates[Math.floor(Math.random()*candidates.length)];
+ state.lastStoryIds[id]=[...recent,picked].slice(-3);
  return {text:list[picked],id:picked};
 }
 function reportLocId(r){return r.location?.includes('szpital')?'hospital':r.location?.includes('Posterunek')?'outpost':'ruins'}
