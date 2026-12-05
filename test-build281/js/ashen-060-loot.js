@@ -25,17 +25,18 @@ function modernWeights(poolName,qualityApi,luck=0){
  const w=[...src];const totalHigh=w.slice(1).reduce((a,b)=>a+b,0);
  const shift=Math.min(15,Math.max(0,Math.floor(Number(luck)||0)),w[0]);
  if(!totalHigh||!shift)return w;
- // V66: 1 punkt Szczęścia = 1 p.p. mniej zwykłych łupów.
- // Premia rozkłada się proporcjonalnie na jakości już dostępne w lokacji.
- // Liczymy w dziesiątych p.p., aby zachować dokładnie sumę 100%.
- const shiftTenths=Math.round(shift*10);
- const shares=w.map((value,i)=>i===0?0:Math.floor(shiftTenths*value/totalHigh));
- let remainder=shiftTenths-shares.reduce((a,b)=>a+b,0);
- const order=w.map((value,i)=>({i,frac:i===0||value<=0?-1:shiftTenths*value/totalHigh-shares[i]}))
+ // V67: kazdy punkt Szczescia przenosi 1 p.p. ze zwyklych na wyzsze
+ // jakosci, proporcjonalnie do bazowych wag. Setne p.p. zachowuja
+ // bardzo rzadka szanse mityczna (0,1% bez Szczescia).
+ const scale=100;
+ const shiftUnits=Math.round(shift*scale);
+ const shares=w.map((value,i)=>i===0?0:Math.floor(shiftUnits*value/totalHigh));
+ let remainder=shiftUnits-shares.reduce((a,b)=>a+b,0);
+ const order=w.map((value,i)=>({i,frac:i===0||value<=0?-1:shiftUnits*value/totalHigh-shares[i]}))
   .filter(x=>x.frac>=0).sort((a,b)=>b.frac-a.frac||a.i-b.i);
  for(let j=0;j<remainder;j++)shares[order[j%order.length].i]++;
  w[0]-=shift;
- for(let i=1;i<w.length;i++)w[i]=Math.round(w[i]*10+shares[i])/10;
+ for(let i=1;i<w.length;i++)w[i]=Math.round(w[i]*scale+shares[i])/scale;
  return w;
 }
 function rollWeightedQuality(weights,rng=Math.random){

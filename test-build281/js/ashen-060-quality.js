@@ -9,12 +9,12 @@ const LEGACY=Object.freeze(['Zwykły','Ulepszony','Rzadki','Epicki','Legendarny'
 const NEW=Object.freeze(['Zwykły','Rzadki','Epicki','Legendarny','Mityczny']);
 const NEW_KEYS=Object.freeze(['zwykly','rzadki','epicki','legendarny','mityczny']);
 const MULTIPLIERS=Object.freeze([1,1.12,1.26,1.42,1.60]);
-// Propozycja startowa 0.6 — bez zmiany obecnych pulek wypraw.
-// Mityczny wyłącznie w specjalnej puli późniejszej zawartości; każda pula sumuje się do 100.
+// V67: mityczny dostępny wyłącznie na dalekiej wyprawie (bazowo 0,1%).
+// Jego szansa pochodzi z puli zwykłych; bliskie i średnie bez zmian.
 const DROP_POOLS=Object.freeze({
  ruins:Object.freeze([94,6,0,0,0]),
  hospital:Object.freeze([72,24,4,0,0]),
- outpost:Object.freeze([48,34,15,3,0]),
+ outpost:Object.freeze([47.9,34,15,3,0.1]),
  late_game:Object.freeze([8,28,40,23.5,.5])
 });
 const isIndex=n=>Number.isInteger(n)&&n>=0&&n<=4;
