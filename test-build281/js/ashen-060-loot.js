@@ -22,12 +22,20 @@ function prepareModernLoot(base, poolName, qualityApi, engine, rngQuality=Math.r
 }
 function modernWeights(poolName,qualityApi,luck=0){
  const src=qualityApi?.DROP_POOLS?.[poolName];if(!src)throw Error('Nieznana pula 0.6: '+poolName);
- const w=[...src];const maximum=w.reduce((last,val,i)=>val>0?i:last,0);
- let shift=Math.min(12,Math.max(0,Math.floor(Number(luck)||0)),w[0]);
- if(maximum<1||!shift)return w;
+ const w=[...src];const totalHigh=w.slice(1).reduce((a,b)=>a+b,0);
+ const shift=Math.min(15,Math.max(0,Math.floor(Number(luck)||0)),w[0]);
+ if(!totalHigh||!shift)return w;
+ // V66: 1 punkt Szczęścia = 1 p.p. mniej zwykłych łupów.
+ // Premia rozkłada się proporcjonalnie na jakości już dostępne w lokacji.
+ // Liczymy w dziesiątych p.p., aby zachować dokładnie sumę 100%.
+ const shiftTenths=Math.round(shift*10);
+ const shares=w.map((value,i)=>i===0?0:Math.floor(shiftTenths*value/totalHigh));
+ let remainder=shiftTenths-shares.reduce((a,b)=>a+b,0);
+ const order=w.map((value,i)=>({i,frac:i===0||value<=0?-1:shiftTenths*value/totalHigh-shares[i]}))
+  .filter(x=>x.frac>=0).sort((a,b)=>b.frac-a.frac||a.i-b.i);
+ for(let j=0;j<remainder;j++)shares[order[j%order.length].i]++;
  w[0]-=shift;
- if(maximum===1)w[1]+=shift;
- else{const high=Math.ceil(shift*.65);w[maximum]+=high;w[Math.max(1,maximum-1)]+=shift-high;}
+ for(let i=1;i<w.length;i++)w[i]=Math.round(w[i]*10+shares[i])/10;
  return w;
 }
 function rollWeightedQuality(weights,rng=Math.random){
