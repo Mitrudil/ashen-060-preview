@@ -3406,7 +3406,7 @@ function modifierGlyph(kind,d,mod=null,setHint=''){
  const title=(kind==='prefix'?'Prefiks':'Sufiks')+(mod?': '+mod.name:'');
  const bonus=mod?modifierText(mod):'';
  const tip=(bonus?title+' — '+bonus:title)+(setHint?' | '+setHint:'');
- return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" role="img" aria-label="${escape(tip)}">${ashenV52Glyph(mod,kind)}<span class="ashen-mod-tooltip"><span class="ashen-v51-tooltip-art ${(ASHEN_V56_ART[String(mod?.id||'')]||ASHEN_V55_ART[String(mod?.id||'')]||ASHEN_V54_ART[String(mod?.id||'')]||ASHEN_V53_ART[String(mod?.id||'')]||ASHEN_V52_ART[String(mod?.id||'')])?'ashen-v52-art-frame':''}">${ashenV52Glyph(mod,kind,'large')}</span><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
+ return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" role="img" aria-label="${escape(tip)}">${ashenV52Glyph(mod,kind)}<span class="ashen-mod-tooltip"><span class="ashen-v51-tooltip-art ${(ASHEN_V58_ART[String(mod?.id||'')]||ASHEN_V57_ART[String(mod?.id||'')]||ASHEN_V56_ART[String(mod?.id||'')]||ASHEN_V55_ART[String(mod?.id||'')]||ASHEN_V54_ART[String(mod?.id||'')]||ASHEN_V53_ART[String(mod?.id||'')]||ASHEN_V52_ART[String(mod?.id||'')])?'ashen-v52-art-frame':''}">${ashenV52Glyph(mod,kind,'large')}</span><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
 }
 function itemAffixBadges(o,d,inst=null){
  if(!o?.prefixName&&!o?.suffixName)return '';
