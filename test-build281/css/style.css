@@ -2969,3 +2969,7 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-v42-statusbar small{font-size:.73rem;color:#bac5c7}
 .ashen-v42-reset{min-height:36px}
 @media(max-width:620px){.ashen-v42-statusbar{align-items:stretch}.ashen-v42-statusbar label,.ashen-v42-statusbar select{flex-basis:100%;max-width:none;min-width:0}}
+
+/* Build 281 V44 — zaznaczone przedmioty dostępne do przeglądu przed usunięciem */
+.ashen-v44-selection-toggle{border-color:#b38b51!important;color:#f4d6a5!important;font-weight:700}
+.ashen-v44-selection-toggle:disabled{opacity:.55}
