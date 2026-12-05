@@ -3326,6 +3326,10 @@ const ASHEN_V51_MOTIFS=Object.freeze({
 // Build 281 V54: trzecia partia autorskich emblematow bez zmian w mechanice.
 // Build 281 V55: czwarta seria emblematow ilustrowanych (6 kolejnych rodzin).
 // Build 281 V56: szósta seria sześciu ilustrowanych emblematu modyfikatorów.
+// Build 281 V57: kolejna grupa sześciu ilustrowanych modyfikatorów.
+const ASHEN_V57_ART=Object.freeze({
+ weapon_berserker:'weapon_berserker',weapon_hunter:'weapon_hunter',armor_survivor:'armor_survivor',armor_scout:'armor_scout',armor_guard:'armor_guard',accessory_survivor:'accessory_survivor'
+});
 const ASHEN_V56_ART=Object.freeze({
  weapon_executioner:'weapon_executioner',weapon_duelist:'weapon_duelist',armor_iron:'armor_iron',armor_nomad:'armor_nomad',accessory_tracker:'accessory_tracker',accessory_leader:'accessory_leader'
 });
@@ -3347,9 +3351,9 @@ const ASHEN_V52_ART=Object.freeze({
 });
 function ashenV52Glyph(mod,kind,size='small'){
  const id=String(mod?.id||'');
- const file=ASHEN_V56_ART[id]||ASHEN_V55_ART[id]||ASHEN_V54_ART[id]||ASHEN_V53_ART[id]||ASHEN_V52_ART[id];
+ const file=ASHEN_V57_ART[id]||ASHEN_V56_ART[id]||ASHEN_V55_ART[id]||ASHEN_V54_ART[id]||ASHEN_V53_ART[id]||ASHEN_V52_ART[id];
  if(!file)return ashenV51Glyph(mod,kind);
- const folder=ASHEN_V56_ART[id]?'v56':ASHEN_V55_ART[id]?'v55':ASHEN_V54_ART[id]?'v54':ASHEN_V53_ART[id]?'v53':'v52';
+ const folder=ASHEN_V57_ART[id]?'v57':ASHEN_V56_ART[id]?'v56':ASHEN_V55_ART[id]?'v55':ASHEN_V54_ART[id]?'v54':ASHEN_V53_ART[id]?'v53':'v52';
  const suffix=size==='large'?'large':'small';
  return `<img class="ashen-v52-icon-art" src="./assets/modifiers/${folder}/${file}-${suffix}.webp" alt="" decoding="async" loading="lazy">`;
 }
