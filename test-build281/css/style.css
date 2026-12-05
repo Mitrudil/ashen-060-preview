@@ -3016,3 +3016,18 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-v46-suffix .ashen-v47-mod-text b{color:#9fe0b8}
 .ashen-v47-mod-text small{color:#c3ccc9;font-size:.78rem;line-height:1.45;overflow-wrap:anywhere}
 @media(max-width:520px){.ashen-v47-swap{grid-template-columns:1fr}}
+
+/* ASHEN Build 281 V51: kompaktowe wycentrowane presety, stalowe plakietki modyfikatorow. */
+.ashen-258-presets .ashen-presets-grid{justify-content:center;align-items:center;margin-inline:auto;max-width:680px;gap:9px}
+.ashen-258-presets .ashen-preset-trigger{border-radius:8px;background:linear-gradient(145deg,#38352e,#1b2528 55%,#11171b);box-shadow:inset 0 1px 0 #f6d2a032,0 3px 8px #0007}
+.ashen-mod-icon.prefix.clothing{background:radial-gradient(circle at 30% 15%,#9b8e4a55,transparent 55%),linear-gradient(145deg,#42452f,#1c211b);border-color:#9c9b64;color:#e3ddac}
+.ashen-mod-icon.prefix.accessory{background:radial-gradient(circle at 25% 15%,#73bdc355,transparent 55%),linear-gradient(145deg,#29434d,#141e2e);border-color:#71b6c0;color:#beedf2}
+.ashen-mod-icon.prefix.weapon{background:radial-gradient(circle at 30% 15%,#c16e4455,transparent 55%),linear-gradient(145deg,#543327,#251b1b);border-color:#d58c59;color:#ffcc91}
+.ashen-mod-icon.suffix{background:radial-gradient(circle at 30% 15%,#a38cba44,transparent 55%),linear-gradient(145deg,#40334a,#1e1a2b);border-color:#9e7bb9;color:#e2c6fc}
+.ashen-mod-icon{box-shadow:inset 0 1px 0 #ffffff35,inset 0 -3px 6px #0008,0 2px 6px #0009;border-width:1.5px}
+.ashen-mod-icon svg{filter:drop-shadow(0 1px 1px #000b)}
+.ashen-v51-tooltip-art{display:grid;place-items:center;float:left;width:76px;height:76px;border:1px solid currentColor;border-radius:12px;margin:0 12px 8px 0;background:linear-gradient(145deg,#394348,#12191d);box-shadow:inset 0 1px #ffffff25,0 4px 10px #0008;color:inherit}
+.ashen-v51-tooltip-art svg{width:62px!important;height:62px!important;filter:drop-shadow(0 3px 3px #000c)}
+.ashen-mod-tooltip{min-width:290px;max-width:min(360px,92vw);min-height:100px;line-height:1.45}
+.ashen-mod-tooltip::after{content:'';display:block;clear:both}
+@media(max-width:600px){.ashen-258-presets .ashen-presets-grid{max-width:100%;gap:6px}.ashen-v51-tooltip-art{width:58px;height:58px}.ashen-v51-tooltip-art svg{width:48px!important;height:48px!important}}

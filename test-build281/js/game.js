@@ -3286,6 +3286,56 @@ const MOD_SYMBOLS=Object.freeze({
  speed:'<path d="M3 7h12M3 12h9M3 17h12m0-13 6 8-6 8"/>',
  focus:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>'
 });
+// Build 281 V51: rozpoznawalne znaki kazdej rodziny, bez ponownego uzycia ikon atrybutow.
+// Identyfikator modyfikatora jest zrodlem ikony; nie zmienia mechaniki ani zapisow.
+const ASHEN_V51_SIGNS=Object.freeze({
+ fabric:'<path d="M3 5q5-4 9 0t9 0v15q-5 3-9 0t-9 0Z"/><path d="M6 9q6 4 12 0M6 14q6-4 12 0"/>',
+ feather:'<path d="M4 20c1-8 9-16 16-16-1 7-8 15-16 16Z"/><path d="M5 19 17 7M7 15l4 1m1-7 3 2"/>',
+ hexarray:'<path d="m12 2 6 3.5v7L12 16l-6-3.5v-7Z"/><path d="m5 13 5 3v6l-5-3-3-5Zm14 0-5 3v6l5-3 3-5Z"/>',
+ optic:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>',
+ armorplate:'<path d="M12 2 21 6l-2 12-7 4-7-4L3 6Z"/><path d="M6 9h12m-9 4h6m-3-7v12"/>',
+ gait:'<path d="M5 20 9 5l5 4-3 11Zm12-7 3-8-6 2-1 5Z"/><path d="M3 22h9m3-2h6"/>',
+ irons:'<path d="M5 3h14v18H5zM8 3v18m8-18v18M5 9h14m-14 6h14"/>',
+ crosswire:'<path d="M3 4h18v16H3zM7 8h10v8H7zM2 12h5m10 0h5M12 2v6m0 8v6"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m9 15 6-6M3 21l5-5"/>',
+ burst:'<path d="m12 2 2 7 8 3-7 3-3 7-3-7-7-3 8-3Z"/><path d="M12 8v8m-4-4h8"/>',
+ drill:'<path d="m4 20 12-16 4 4L8 22Z"/><path d="M7 17h6m-4-4h6m-3-4h6"/>',
+ claw:'<path d="M3 20 8 6l3 5 2-7 3 7 4-5 1 14Z"/><path d="m5 16 4-2m4 1 4-2"/>',
+ med:'<path d="M7 3h10v18H7Z"/><path d="M12 6v12M8 12h8"/><path d="M7 5H4v14h3m10-14h3v14h-3"/>',
+ handshake:'<path d="m2 10 5-5 5 2 5-2 5 5-7 8-3-2-3 2Z"/><path d="m8 12 4 4 4-4"/>',
+ radio:'<rect x="5" y="7" width="14" height="15" rx="2"/><path d="M15 7 19 2M8 11h8m-8 4h5"/><circle cx="15" cy="18" r="1"/>',
+ trail:'<path d="M3 20q4-6 8-5t10-11"/><path d="m16 4 5 0 0 5"/><path d="M5 6h5v5H5Z"/>',
+ ring:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6 6l12 12M18 6 6 18"/>',
+ helm:'<path d="M4 15V11a8 8 0 0 1 16 0v4l-4 5H8Z"/><path d="M4 13h16M9 17h6"/>',
+ star:'<path d="m12 2 3 7 7 1-5 5 2 7-7-4-7 4 2-7-5-5 7-1Z"/>',
+ gasmask:'<path d="M6 5q6-5 12 0v10l-6 6-6-6Z"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/><path d="M10 15h4"/>',
+ flame:'<path d="M13 2q-9 7-5 12-1-6-4-5-5 12 8 13 12-2 8-13-2 4-5 4Q18 7 13 2Z"/>',
+ wrench:'<path d="M14 4q6-4 8 2l-5 5-4-1-8 11-3-3L12 8l-1-4Z"/>',
+ vision:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><path d="M12 8v8M8 12h8"/>',
+ signal:'<path d="M4 20h16M8 20v-6m4 6V9m4 11V4"/><path d="m4 10 5-5 3 2 6-5"/>',
+ });
+const ASHEN_V51_MOTIFS=Object.freeze({
+ weapon_precise:'optic',weapon_brutal:'claw',weapon_destructive:'burst',weapon_lethal:'target',weapon_quick:'flame',weapon_stable:'crosswire',weapon_piercing:'drill',
+ armor_reinforced:'irons',armor_plated:'armorplate',armor_agile:'gait',armor_flexible:'fabric',armor_light:'feather',armor_resistant:'helm',armor_tracker:'trail',armor_iron:'claw',armor_warden:'shield',armor_nomad:'gasmask',
+ accessory_technical:'radio',accessory_observant:'vision',accessory_persuasive:'handshake',accessory_reflexive:'burst',accessory_versatile:'hexarray',
+ weapon_hunter:'trail',weapon_sniper:'optic',weapon_berserker:'claw',weapon_executioner:'target',weapon_warrior:'helm',weapon_destroyer:'burst',weapon_piercer:'drill',weapon_duelist:'ring',
+ armor_survivor:'med',armor_guard:'armorplate',armor_wanderer:'gasmask',armor_scout:'vision',armor_tough:'irons',armor_ironwill:'star',
+ accessory_technician:'wrench',accessory_negotiator:'handshake',accessory_tracker:'trail',accessory_leader:'signal',accessory_explorer:'compass',accessory_survivor:'med'
+});
+function ashenV51Glyph(mod,kind){
+ const id=String(mod?.id||'');
+ const motif=ASHEN_V51_MOTIFS[id]||modifierMotif(mod,kind);
+ const sign=ASHEN_V51_SIGNS[motif]||MOD_SYMBOLS[motif]||MOD_SYMBOLS.shield;
+ // Wytrawiony znacznik w ramce rozroznia rowniez modyfikatory o podobnym przeznaczeniu.
+ const unique=Array.from(id).reduce((a,c)=>(a*33+c.charCodeAt(0))>>>0,5381);
+ const mark=unique%4;
+ const corner=[
+ '<path d="M2 8V2h6"/>','<path d="M16 2h6v6"/>',
+ '<path d="M22 16v6h-6"/>','<path d="M8 22H2v-6"/>'
+ ][mark];
+ const small=unique%3+1;
+ return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(2 2) scale(.83)">${sign}</g><g stroke-width="1.1" opacity=".8">${corner}<path d="M${4+small*3} 23h3"/></g></svg>`;
+}
 function modifierMotif(mod,kind){
  const id=mod?.id||'',b=mod?.bonus||{};
  // Najpierw konkretny typ rezonansu, później ogólne właściwości.
@@ -3313,11 +3363,11 @@ function setTooltipHtml(hint){
  }).join('')}</span>`;
 }
 function modifierGlyph(kind,d,mod=null,setHint=''){
- const cat=categoryOf(d||{}),motif=modifierMotif(mod,kind);
+ const cat=categoryOf(d||{});
  const title=(kind==='prefix'?'Prefiks':'Sufiks')+(mod?': '+mod.name:'');
  const bonus=mod?modifierText(mod):'';
  const tip=(bonus?title+' — '+bonus:title)+(setHint?' | '+setHint:'');
- return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" role="img" aria-label="${escape(tip)}"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MOD_SYMBOLS[motif]}</svg><span class="ashen-mod-tooltip"><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
+ return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" role="img" aria-label="${escape(tip)}">${ashenV51Glyph(mod,kind)}<span class="ashen-mod-tooltip"><span class="ashen-v51-tooltip-art">${ashenV51Glyph(mod,kind)}</span><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
 }
 function itemAffixBadges(o,d,inst=null){
  if(!o?.prefixName&&!o?.suffixName)return '';
