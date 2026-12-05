@@ -1,7 +1,7 @@
 /* Jedno zrodlo informacji o wersji gry i etapie przebudowy. */
 (function(root){
 'use strict';
-const info=Object.freeze({gameVersion:'0.5.4.1',targetVersion:'0.6.0',modernDropsEnabled:false,stage:51,build:281,release:'281-EKWIPUNEK-V51',label:'Ekwipunek · wycentrowane presety i unikalne emblematy V51' });
+const info=Object.freeze({gameVersion:'0.5.4.1',targetVersion:'0.6.0',modernDropsEnabled:false,stage:52,build:281,release:'281-EKWIPUNEK-V52',label:'Ekwipunek · ilustracyjne emblematy ASHEN V52' });
 root.ASHEN_BUILD=info;
 document.title=`ASHEN — Kroniki Upadku | Build ${info.build} · silnik v${info.gameVersion}`;
 })(window);

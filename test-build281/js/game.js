@@ -3322,6 +3322,20 @@ const ASHEN_V51_MOTIFS=Object.freeze({
  armor_survivor:'med',armor_guard:'armorplate',armor_wanderer:'gasmask',armor_scout:'vision',armor_tough:'irons',armor_ironwill:'star',
  accessory_technician:'wrench',accessory_negotiator:'handshake',accessory_tracker:'trail',accessory_leader:'signal',accessory_explorer:'compass',accessory_survivor:'med'
 });
+// Build 281 V52: szesc autorskich emblematow 2D w dwoch skalach.
+// Pozostale modyfikatory korzystaja z kompletnego katalogu znakow V51.
+const ASHEN_V52_ART=Object.freeze({
+ weapon_sniper:'weapon_sniper',weapon_brutal:'weapon_brutal',
+ armor_plated:'armor_plated',armor_light:'armor_light',
+ accessory_observant:'accessory_observant',accessory_versatile:'accessory_versatile'
+});
+function ashenV52Glyph(mod,kind,size='small'){
+ const id=String(mod?.id||'');
+ const file=ASHEN_V52_ART[id];
+ if(!file)return ashenV51Glyph(mod,kind);
+ const suffix=size==='large'?'large':'small';
+ return `<img class="ashen-v52-icon-art" src="./assets/modifiers/v52/${file}-${suffix}.webp" alt="" decoding="async" loading="lazy">`;
+}
 function ashenV51Glyph(mod,kind){
  const id=String(mod?.id||'');
  const motif=ASHEN_V51_MOTIFS[id]||modifierMotif(mod,kind);
@@ -3367,7 +3381,7 @@ function modifierGlyph(kind,d,mod=null,setHint=''){
  const title=(kind==='prefix'?'Prefiks':'Sufiks')+(mod?': '+mod.name:'');
  const bonus=mod?modifierText(mod):'';
  const tip=(bonus?title+' — '+bonus:title)+(setHint?' | '+setHint:'');
- return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" role="img" aria-label="${escape(tip)}">${ashenV51Glyph(mod,kind)}<span class="ashen-mod-tooltip"><span class="ashen-v51-tooltip-art">${ashenV51Glyph(mod,kind)}</span><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
+ return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" role="img" aria-label="${escape(tip)}">${ashenV52Glyph(mod,kind)}<span class="ashen-mod-tooltip"><span class="ashen-v51-tooltip-art ${ASHEN_V52_ART[String(mod?.id||'')]?'ashen-v52-art-frame':''}">${ashenV52Glyph(mod,kind,'large')}</span><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
 }
 function itemAffixBadges(o,d,inst=null){
  if(!o?.prefixName&&!o?.suffixName)return '';
