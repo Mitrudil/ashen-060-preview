@@ -480,14 +480,14 @@ function rarityPrefix(inst,d){const form=grammaticalForm(d);return window.Ashen0
 const newPrefixDefs=[
  // ASHEN 0.4.7.0: nowe bronie losuja strategiczne, porownywalne warianty.
  // Prefiks okresla sposob wykonania ataku; bonusy nie rosna wraz z liczba ciosow.
- {id:'weapon_precise',name:'Precyzyjny',forms:{m:'Precyzyjny',f:'Precyzyjna',p:'Precyzyjne'},bonus:{per:2},accuracy:3,on:'weapon'},
- {id:'weapon_brutal',name:'Brutalny',forms:{m:'Brutalny',f:'Brutalna',p:'Brutalne'},bonus:{str:2},damagePct:4,on:'meleeWeapon'},
- {id:'weapon_destructive',name:'Niszczycielski',forms:{m:'Niszczycielski',f:'Niszczycielska',p:'Niszczycielskie'},damagePct:8,on:'weapon'},
- {id:'weapon_lethal',name:'Zabójczy',forms:{m:'Zabójczy',f:'Zabójcza',p:'Zabójcze'},critPp:4,on:'weapon'},
+ {id:'weapon_precise',name:'Patrolowy',forms:{m:'Patrolowy',f:'Patrolowa',p:'Patrolowe'},bonus:{per:2},accuracy:3,on:'weapon'},
+ {id:'weapon_brutal',name:'Szturmowy',forms:{m:'Szturmowy',f:'Szturmowa',p:'Szturmowe'},bonus:{str:2},damagePct:4,on:'meleeWeapon'},
+ {id:'weapon_destructive',name:'Rozrywający',forms:{m:'Rozrywający',f:'Rozrywająca',p:'Rozrywające'},damagePct:8,on:'weapon'},
+ {id:'weapon_lethal',name:'Egzekucyjny',forms:{m:'Egzekucyjny',f:'Egzekucyjna',p:'Egzekucyjne'},critPp:4,on:'weapon'},
  // Bonusowy cios jest ograniczony do 12% sily sekwencji (por. heroAttacks).
- {id:'weapon_quick',name:'Szybki',forms:{m:'Szybki',f:'Szybka',p:'Szybkie'},extraAttacks:1,on:'lightWeapon'},
- {id:'weapon_stable',name:'Stabilny',forms:{m:'Stabilny',f:'Stabilna',p:'Stabilne'},accuracy:5,critPp:2,on:'weapon'},
- {id:'weapon_piercing',name:'Przebijający',forms:{m:'Przebijający',f:'Przebijająca',p:'Przebijające'},armorPen:4,on:'weapon'},
+ {id:'weapon_quick',name:'Błyskawiczny',forms:{m:'Błyskawiczny',f:'Błyskawiczna',p:'Błyskawiczne'},extraAttacks:1,on:'lightWeapon'},
+ {id:'weapon_stable',name:'Celowniczy',forms:{m:'Celowniczy',f:'Celownicza',p:'Celownicze'},accuracy:5,critPp:2,on:'weapon'},
+ {id:'weapon_piercing',name:'Przeciwpancerny',forms:{m:'Przeciwpancerny',f:'Przeciwpancerna',p:'Przeciwpancerne'},armorPen:4,on:'weapon'},
  // UBIÓR — ich własna pula pozostaje niezależna od broni.
  {id:'armor_reinforced',name:'Wzmocniony',forms:{m:'Wzmocniony',f:'Wzmocniona',p:'Wzmocnione'},bonus:{end:2},on:'clothing',setId:'armor_reinforced'},
  {id:'armor_plated',name:'Pancerny',forms:{m:'Pancerny',f:'Pancerna',p:'Pancerne'},armorPct:15,on:'clothingArmor',setId:'armor_plated'},
@@ -509,13 +509,13 @@ const newPrefixDefs=[
 const prefixDefs=[...newPrefixDefs,...artifactPrefixDefs];
 const newSuffixDefs=[
  // Sufiks okresla specjalizacje w walce — oddzielny wybor od prefiksu.
- {id:'weapon_hunter',name:'Łowcy',bonus:{per:2},accuracy:2,on:'weapon'},
- {id:'weapon_sniper',name:'Snajpera',bonus:{per:2},critPp:2,on:'ranged'},
+ {id:'weapon_hunter',name:'Szperacza',bonus:{per:2},accuracy:2,on:'weapon'},
+ {id:'weapon_sniper',name:'Strzelca Wyborowego',bonus:{per:2},critPp:2,on:'ranged'},
  {id:'weapon_berserker',name:'Berserkera',damagePct:8,accuracy:-4,on:'weapon'},
  {id:'weapon_executioner',name:'Egzekutora',critPp:4,on:'weapon'},
  {id:'weapon_warrior',name:'Wojownika',bonus:{str:2},damagePct:3,on:'meleeWeapon'},
- {id:'weapon_destroyer',name:'Niszczyciela',damagePct:5,armorPen:1,on:'weapon'},
- {id:'weapon_piercer',name:'Penetratora',armorPen:5,on:'weapon'},
+ {id:'weapon_destroyer',name:'Pogromcy',damagePct:5,armorPen:1,on:'weapon'},
+ {id:'weapon_piercer',name:'Przełamywacza',armorPen:5,on:'weapon'},
  {id:'weapon_duelist',name:'Fechmistrza',critPp:3,accuracy:3,on:'oneHandWeapon'},
  {id:'armor_survivor',name:'Ocalonego',bonus:{end:3},on:'clothing'},
  {id:'armor_guard',name:'Strażnika',armorPct:10,on:'clothingArmor'},
@@ -3433,17 +3433,17 @@ function itemCompareSets(a,b){
 }
 function itemCompareVerdict(before,after){
  const deltas=[
-  ['PŻ',before.defense.hp,after.defense.hp],['pancerz',before.defense.armor,after.defense.armor],
-  ['unik',before.defense.dodge,after.defense.dodge],['celność',before.defense.acc,after.defense.acc],
-  ['ataki na rundę',before.combat.attacks,after.combat.attacks],
-  ['minimalne obrażenia / rundę',before.combat.range.low,after.combat.range.low],
-  ['maksymalne obrażenia / rundę',before.combat.range.high,after.combat.range.high],
+  ['PŻ',before.defense.hp,after.defense.hp],['Pancerz',before.defense.armor,after.defense.armor],
+  ['Unik',before.defense.dodge,after.defense.dodge],['Celność',before.defense.acc,after.defense.acc],
+  ['Ataki / rundę',before.combat.attacks,after.combat.attacks],
+  ['Obrażenia min. / rundę',before.combat.range.low,after.combat.range.low],
+  ['Obrażenia maks. / rundę',before.combat.range.high,after.combat.range.high],
   ...Object.entries({str:'Siła',dex:'Zręczność',end:'Wytrzymałość',per:'Percepcja',int:'Inteligencja',cha:'Charyzma'}).map(([key,label])=>[label,before.attributes[key]||0,after.attributes[key]||0])
  ];
  const gains=deltas.filter(x=>x[2]>x[1]+0.00001),losses=deltas.filter(x=>x[2]<x[1]-0.00001);
- const fmt=list=>list.map(([name,a,b])=>`${name} ${b-a>0?'+':''}${itemCompareNum(Number((b-a).toFixed(2)))}`).join(' · ');
- const title=gains.length&&losses.length?'Zamiana ma zarówno korzyści, jak i straty.':gains.length?'Zamiana zwiększy wskazane statystyki.':losses.length?'Zamiana osłabi wskazane statystyki.':'Podstawowe statystyki postaci pozostaną bez zmian.';
- return `<div class="ashen-compare-verdict"><strong>Podsumowanie zamiany</strong><p>${title}</p>${gains.length?`<div class="ashen-compare-gain">▲ Zyskujesz: ${escape(fmt(gains))}</div>`:''}${losses.length?`<div class="ashen-compare-loss">▼ Tracisz: ${escape(fmt(losses))}</div>`:''}<p class="small muted">To bilans całej postaci po uwzględnieniu wyposażenia, zestawów i rezonansu. Warunkowe efekty walki i Szczęście są opisane osobno poniżej.</p></div>`;
+ const chips=(entries,positive)=>entries.map(([name,a,b])=>`<span class="ashen-v47-delta-chip ${positive?'is-gain':'is-loss'}">${escape(name)} <b>${b-a>0?'+':''}${itemCompareNum(Number((b-a).toFixed(2)))}</b></span>`).join('');
+ const heading=gains.length&&losses.length?'Zyski i straty':gains.length?'Zyskujesz':losses.length?'Tracisz':'Bez zmian statystyk';
+ return `<div class="ashen-compare-verdict ashen-v47-verdict"><strong>${heading}</strong>${gains.length?`<div class="ashen-v47-delta-group"><small>▲ Zyski</small><div class="ashen-v47-delta-row">${chips(gains,true)}</div></div>`:''}${losses.length?`<div class="ashen-v47-delta-group"><small>▼ Straty</small><div class="ashen-v47-delta-row">${chips(losses,false)}</div></div>`:''}${!gains.length&&!losses.length?'<p class="small muted">Brak zmian podstawowych parametrów.</p>':''}</div>`;
 }
 
 function itemComparePanel(inst){
@@ -3468,7 +3468,7 @@ function itemComparePanel(inst){
  const attrNames={str:'Siła',dex:'Zręczność',end:'Wytrzymałość',per:'Percepcja',int:'Inteligencja',cha:'Charyzma'};
  for(const [key,label] of Object.entries(attrNames))stats.push([label,Number(before.attributes[key]||0),Number(after.attributes[key]||0)]);
  const rows=stats.map(([label,a,b])=>`<tr><th scope="row">${label}</th><td>${itemCompareNum(a)}</td><td>${itemCompareNum(b)}</td><td>${itemCompareDelta(a,b)}</td></tr>`).join('');
- return `<section class="ashen-item-compare" aria-label="Porównanie wyposażenia przed założeniem"><h3>⚖ Porównanie przed założeniem</h3><p class="small muted">Symulacja bez zmiany ekwipunku i zapisu postaci. Wyniki wykorzystują ten sam kalkulator statystyk co zakładka Postać.</p>${slots.length>1?`<div class="ashen-compare-targets" role="group" aria-label="Wybierz slot do porównania">${slots.map(slot=>`<button type="button" data-item-compare-slot="${slot}" class="${slot===target?'primary':''}">${escape(slotLabels[slot])}</button>`).join('')}</div>`:''}<p class="small">Docelowy slot: <strong>${escape(slotLabels[target])}</strong>. ${replaced&&replaced.uid!==inst.uid?'Zamieniasz: <strong>'+escape(statsOf(replaced).name)+'</strong>.':'Pusty slot.'}</p>${removed.length?`<p class="ashen-compare-warning">⚠ Dodatkowo zdejmiesz: ${escape(removed.join('; '))}.</p>`:''}${itemCompareVerdict(before,after)}<details class="ashen-v46-compare-details"><summary>Pełna tabela statystyk (${stats.length} parametrów) — rozwiń</summary><div class="ashen-compare-table-wrap"><table class="ashen-compare-table"><thead><tr><th>Parametr</th><th>Teraz</th><th>Po zmianie</th><th>Różnica</th></tr></thead><tbody>${rows}</tbody></table></div></details>${itemCompareSets(before,after)}<p class="small muted">Obrażenia to orientacyjny zakres wszystkich ataków przed trafieniem i pancerzem przeciwnika. Bonusy reaktywne Z zależą od przebiegu walki.</p></section>`;
+ return `<section class="ashen-item-compare ashen-v47-compare" aria-label="Porównanie wyposażenia przed założeniem"><h3>⚖ Porównanie przed założeniem</h3>${slots.length>1?`<div class="ashen-compare-targets" role="group" aria-label="Wybierz slot do porównania">${slots.map(slot=>`<button type="button" data-item-compare-slot="${slot}" class="${slot===target?'primary':''}">${escape(slotLabels[slot])}</button>`).join('')}</div>`:''}<div class="ashen-v47-swap"><div><small>Slot</small><strong>${escape(slotLabels[target])}</strong></div><div><small>Zastąpi</small><strong>${replaced&&replaced.uid!==inst.uid?escape(statsOf(replaced).name):'Puste miejsce'}</strong></div></div>${removed.length?`<div class="ashen-compare-warning">⚠ Zdejmiesz także: ${escape(removed.join('; '))}</div>`:''}${itemCompareVerdict(before,after)}<details class="ashen-v46-compare-details"><summary>Pełna tabela statystyk (${stats.length})</summary><div class="ashen-compare-table-wrap"><table class="ashen-compare-table"><thead><tr><th>Parametr</th><th>Teraz</th><th>Po zmianie</th><th>Różnica</th></tr></thead><tbody>${rows}</tbody></table></div></details><details class="ashen-v46-compare-details ashen-v47-set-details"><summary>Wpływ na zestawy i rezonanse</summary>${itemCompareSets(before,after)}</details><details class="ashen-v46-compare-details"><summary>Jak liczone są wartości?</summary><p class="small muted ashen-v47-method">Podgląd nie zmienia wyposażenia. Bilans uwzględnia statystyki postaci, zestawy i rezonanse; obrażenia są szacunkiem przed trafieniem i pancerzem wroga. Efekty warunkowe mogą zależeć od przebiegu walki.</p></details></section>`;
 }
 // Podgląd wdrażanego systemu 0.6 bez przyznawania starym przedmiotom gniazd.
 let item060ChosenArtifact=null;
@@ -3654,9 +3654,10 @@ function itemDetailContent(){if(!openItemDetail)return '';
  ].filter(Boolean).map(([label,val])=>`<div class="detail-stat ashen-v34-stat-card"><span>${label}</span><strong>${val}</strong></div>`).join('');
  const prefixMod=owned?findModifier(prefixDefs,owned.prefix):null;
  const suffixMod=owned?findModifier(suffixDefs,owned.suffix):null;
- const affixRows=`<div class="detail-affix ashen-v46-affix ashen-v46-prefix"><strong>${modifierGlyph('prefix',defn,prefixMod,owned?equippedSetBonusHint(owned):'')} Prefiks</strong><span>${escape(o.prefixName||'Brak')}</span>${prefixMod?`<small>${escape(modifierText(prefixMod)||'Szczegóły zestawu i premii znajdziesz w zakładce Postać.')}</small>`:''}</div><div class="detail-affix ashen-v46-affix ashen-v46-suffix"><strong>${modifierGlyph('suffix',defn,suffixMod)} Sufiks</strong><span>${escape(o.suffixName||'Brak')}</span>${suffixMod?`<small>${escape(modifierText(suffixMod)||'Brak dodatkowych premii liczbowych.')}</small>`:''}</div>`;
- const extended=owned?`<section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Opis i premie</h3><div class="small muted ashen-v34-item-copy">${statDetails(o)}${itemBonusSourceHtml(owned)}</div>${itemSetPanel(owned)}${accessorySetItemPanel(owned)}${artifactDetailPanel(owned)}</section>`:'';
- return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${escape(o.name)}</h2><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${owned?artifactSocketVisuals(owned,true):''}${itemDetailImage(defn)}</div></div><div class="ashen-item-facts"><p class="small muted ashen-v34-item-flavor">${escape(defn.flavor||'Przedmiot zdobyty na Pustkowiach.')}</p><section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Najważniejsze parametry</h3><div class="ashen-v34-item-stats">${statRows}</div></section><section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Modyfikatory</h3><p class="ashen-v46-affix-note">Niebieski prefiks i zielony sufiks — poniżej ich efekty. Premie aktywnych zestawów uwzględnia porównywarka.</p><div class="ashen-v34-item-affixes">${affixRows}</div></section>${extended}</div></div><div class="actions ashen-modal-equip-actions ashen-258-equip-first">${equipActions}</div>${owned&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}${owned?item060PreviewPanel(owned,wornSlot||previewSlot):''}<div class="actions ashen-modal-equip-actions">${owned&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
+ const affixRows=`${prefixMod?`<div class="ashen-v47-mod-line ashen-v46-prefix"><span class="ashen-v47-mod-glyph">${modifierGlyph('prefix',defn,prefixMod,owned?equippedSetBonusHint(owned):'')}</span><span class="ashen-v47-mod-text"><b>${escape(o.prefixName)}</b><small>${escape(modifierText(prefixMod)||'Efekt zestawowy — szczegóły w Postaci.')}</small></span></div>`:''}${suffixMod?`<div class="ashen-v47-mod-line ashen-v46-suffix"><span class="ashen-v47-mod-glyph">${modifierGlyph('suffix',defn,suffixMod)}</span><span class="ashen-v47-mod-text"><b>${escape(o.suffixName)}</b><small>${escape(modifierText(suffixMod)||'Premia specjalna — szczegóły w Postaci.')}</small></span></div>`:''}`;
+
+ const extended=owned?`<section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Premie i wyposażenie</h3>${itemBonusSourceHtml(owned)}${itemSetPanel(owned)}${accessorySetItemPanel(owned)}${artifactDetailPanel(owned)}</section>`:'';
+ return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${escape(o.name)}</h2><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${owned?artifactSocketVisuals(owned,true):''}${itemDetailImage(defn)}</div></div><div class="ashen-item-facts"><p class="small muted ashen-v34-item-flavor">${escape(defn.flavor||'Przedmiot zdobyty na Pustkowiach.')}</p><section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Najważniejsze parametry</h3><div class="ashen-v34-item-stats">${statRows}</div></section>${affixRows?`<section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Modyfikatory</h3><div class="ashen-v34-item-affixes">${affixRows}</div></section>`:''}${extended}</div></div><div class="actions ashen-modal-equip-actions ashen-258-equip-first">${equipActions}</div>${owned&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}${owned?item060PreviewPanel(owned,wornSlot||previewSlot):''}<div class="actions ashen-modal-equip-actions">${owned&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
 }
 function slotChip(slot,uid){
  const inst=instance(uid),o=statsOf(inst),empty=!o,label=slotLabels[slot];

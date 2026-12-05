@@ -2990,3 +2990,29 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-v46-prefix{border-left:3px solid #6caddc}
 .ashen-v46-suffix{border-left:3px solid #6abc91}
 @media(max-width:620px){.ashen-v46-affix{grid-template-columns:1fr}.ashen-v46-affix>span{text-align:left}.ashen-v46-affix>small{grid-column:1}}
+
+/* ASHEN Build 281 V47: szybkie porównanie i modyfikatory, bez zmiany pełnych nazw. */
+.ashen-v47-compare{display:grid;gap:12px}
+.ashen-v47-compare h3{margin:0}
+.ashen-v47-swap{display:grid;grid-template-columns:minmax(110px,.5fr) minmax(0,1.5fr);gap:10px}
+.ashen-v47-swap>div{border:1px solid #5b5141;background:#181f25;border-radius:9px;padding:9px 11px;min-width:0;display:grid;gap:3px}
+.ashen-v47-swap small{color:#b4a9a0;font-size:.75rem}
+.ashen-v47-swap strong{color:#eee0c8;font-size:.87rem;overflow-wrap:anywhere}
+.ashen-v47-verdict{display:grid;gap:10px;margin:0}
+.ashen-v47-verdict>strong{font-size:.96rem}
+.ashen-v47-delta-group{display:grid;gap:5px}
+.ashen-v47-delta-group>small{font-size:.76rem;font-weight:700;color:#c5c6c2}
+.ashen-v47-delta-row{display:flex;flex-wrap:wrap;gap:6px}
+.ashen-v47-delta-chip{display:inline-flex;align-items:baseline;gap:7px;border-radius:6px;padding:6px 9px;border:1px solid #476755;background:#173226;color:#b1ebc3;font-size:.78rem}
+.ashen-v47-delta-chip.is-loss{border-color:#76504b;background:#342222;color:#ffb6ad}
+.ashen-v47-delta-chip b{font-size:.86rem}
+.ashen-v47-set-details>.ashen-compare-set-changes{border:0;box-shadow:none;margin:4px 8px 10px;padding:0;background:transparent}
+.ashen-v47-set-details>.ashen-compare-set-changes h4{display:none}
+.ashen-v47-method{margin:0;padding:10px 12px}
+.ashen-v47-mod-line{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start;gap:8px;padding:10px 12px;border:1px solid #415366;border-left:3px solid #6caddc;border-radius:9px;background:linear-gradient(100deg,#202a32,#171e24)}
+.ashen-v47-mod-line.ashen-v46-suffix{border-color:#416251;border-left-color:#6abc91;background:linear-gradient(100deg,#1e2b27,#171e24)}
+.ashen-v47-mod-text{display:grid;gap:3px;min-width:0}
+.ashen-v47-mod-text b{font-size:.92rem;color:#91cbf1}
+.ashen-v46-suffix .ashen-v47-mod-text b{color:#9fe0b8}
+.ashen-v47-mod-text small{color:#c3ccc9;font-size:.78rem;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:520px){.ashen-v47-swap{grid-template-columns:1fr}}
