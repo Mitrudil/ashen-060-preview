@@ -3061,3 +3061,14 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .mission-reward-summary span.empty{color:#d2af9e;border-color:#91584780;background:#33231c99}
 .mission-latest-copy .mission-reward-summary{margin-top:8px}
 @media(max-width:540px){.mission-reward-summary{font-size:11px}.ashen-v61-reward-rule{font-size:11px}}
+
+/* V74: kolor nazwy według funkcji członu, niezależnie od jakości całego wiersza. */
+.ashen-v74-name{display:inline;white-space:normal;overflow-wrap:anywhere;line-height:inherit}
+.ashen-v74-name .ashen-v74-quality,.ashen-v74-name .ashen-v74-base{color:var(--ashen-v74-quality,#eadac0)}
+.ashen-v74-name .ashen-v74-prefix{color:#7ac4ee;font-weight:750}
+.ashen-v74-name .ashen-v74-suffix{color:#93d8ab;font-weight:750}
+.ashen-v74-name .ashen-v74-upgrade{color:#f6cb80;font-weight:750;white-space:nowrap}
+.ashen-v74-luck-tag{display:inline-flex;align-items:center;width:max-content;max-width:100%;margin:4px 0 0;padding:2px 7px;border:1px solid #a68b508c;border-radius:6px;color:#eed594;background:rgba(118,87,38,.22);font-size:12px;font-weight:750;letter-spacing:.01em}
+.ashen-v34-item-stats .detail-stat:has(strong){min-width:0}
+.ashen-item-modal h2 .ashen-v74-name{font:inherit}
+.ashen-v74-prefix,.ashen-v74-suffix{white-space:normal}
