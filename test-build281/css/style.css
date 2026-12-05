@@ -2973,3 +2973,6 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 /* Build 281 V44 — zaznaczone przedmioty dostępne do przeglądu przed usunięciem */
 .ashen-v44-selection-toggle{border-color:#b38b51!important;color:#f4d6a5!important;font-weight:700}
 .ashen-v44-selection-toggle:disabled{opacity:.55}
+
+/* V45: jawne podsumowanie faktycznie wybranych jakości. */
+.ashen-v45-selection-quality{font-size:.84rem;margin:10px 0 7px;color:#d9cebb;line-height:1.55}.ashen-v45-selection-quality strong{color:#eacb98}
