@@ -731,7 +731,7 @@ function explorationReportPanel(r){
  const e=r?.exploration;
  if(!e)return '';
  const chances=(e.rarityWeights||[]).map((w,i)=>w?`${window.Ashen060Quality.NEW[i]} ${w}%`:null).filter(Boolean).join(' · ');
- return `<div class="ashen-exploration-report"><div class="ashen-explore-heading">⌖ WYNIK EKSPLORACJI</div><div class="ashen-explore-metrics"><span>Skuteczność <strong>${e.chance}%</strong></span><span>Szczęście <strong>+${e.luck}</strong></span><span>Test <strong class="${e.success?'good':'bad'}">${e.success?'Udany':'Nieudany'}</strong></span></div><p class="small ${e.success?'good':'muted'}">${e.success?'Odnaleziono dodatkowy przedmiot dzięki eksploracji.':'Nie znaleziono dodatkowego przedmiotu z testu eksploracji.'}</p><p class="small muted">Pula rzadkości podczas wyprawy: ${escape(chances)}</p></div>`;
+ return `<div class="ashen-exploration-report"><div class="ashen-explore-heading">⌖ WYNIK EKSPLORACJI</div><div class="ashen-explore-metrics"><span>Skuteczność <strong>${e.chance}%</strong></span><span>Szczęście <strong>+${e.luck}</strong></span><span>Test <strong class="${e.success?'good':'bad'}">${e.success?(e.capped?'Udany · limit 3':'Udany'):'Nieudany'}</strong></span></div><p class="small ${e.success?'good':'muted'}">${e.success?(e.capped?'Test eksploracji udany, ale wyprawa miała już 3 przedmioty — limit nagród nie pozwolił dodać czwartego.':'Odnaleziono dodatkowy przedmiot dzięki eksploracji.'):'Nie znaleziono dodatkowego przedmiotu z testu eksploracji.'}</p><p class="small muted">Pula rzadkości podczas wyprawy: ${escape(chances)}</p></div>`;
 }
 function rarityWeightsForExpedition(loc){
  const id=typeof loc==='string'?loc:loc?.id;
@@ -844,7 +844,14 @@ function pickLoot(loc,exploration=null,forcedCount=null){
  // V64: brak premii za typ przedmiotu — losujemy ze wspólnej puli 100 baz.
  const pool=all.filter(x=>item(x.id));
  const picks=[];
- const actualCount=Math.min(3,(forcedCount===null?count:forcedCount)+(exploration?.success?1:0));
+ const baseCount=Math.min(3,forcedCount===null?count:forcedCount);
+ const actualCount=Math.min(3,baseCount+(exploration?.success?1:0));
+ // Udany test nie zawsze oznacza nowy łup: limit całej wyprawy wynosi 3.
+ // Dotyczy tylko głównego losowania, nie dodatkowych prób anomalii i towarzyszy.
+ if(exploration&&forcedCount===null){
+  exploration.bonusItemAwarded=!!exploration.success&&actualCount>baseCount;
+  exploration.capped=!!exploration.success&&!exploration.bonusItemAwarded;
+ }
  for(let i=0;i<actualCount;i++){
   const total=pool.reduce((v,x)=>v+x.w,0);let r=Math.random()*total,chosen=pool[pool.length-1];
   for(const p of pool){r-=p.w;if(r<=0){chosen=p;break}}
