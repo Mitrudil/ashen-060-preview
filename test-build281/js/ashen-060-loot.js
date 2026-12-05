@@ -20,23 +20,29 @@ function prepareModernLoot(base, poolName, qualityApi, engine, rngQuality=Math.r
  if(!qualityApi||typeof qualityApi.createNewDrop!=='function')throw Error('Brak modulu jakosci 0.6');
  return qualityApi.createNewDrop(base,poolName,engine,rngQuality,rngSockets);
 }
+// V73: malejace korzysci bez sztywnego limitu statystyki.
+// Dodatkowe punkty procentowe przesuwane z jakosci zwyklej do pozostalych
+// proporcjonalnie do bazowych wag (w tym 0,1% mitycznej na dalekich).
+function luckQualityShift(luck){
+ const score=Math.max(0,Number(luck)||0);
+ if(!Number.isFinite(score))return 15;
+ return 15*(1-Math.exp(-score/80));
+}
 function modernWeights(poolName,qualityApi,luck=0){
  const src=qualityApi?.DROP_POOLS?.[poolName];if(!src)throw Error('Nieznana pula 0.6: '+poolName);
  const w=[...src];const totalHigh=w.slice(1).reduce((a,b)=>a+b,0);
- const shift=Math.min(15,Math.max(0,Math.floor(Number(luck)||0)),w[0]);
- if(!totalHigh||!shift)return w;
- // V67: kazdy punkt Szczescia przenosi 1 p.p. ze zwyklych na wyzsze
- // jakosci, proporcjonalnie do bazowych wag. Setne p.p. zachowuja
- // bardzo rzadka szanse mityczna (0,1% bez Szczescia).
- const scale=100;
- const shiftUnits=Math.round(shift*scale);
- const shares=w.map((value,i)=>i===0?0:Math.floor(shiftUnits*value/totalHigh));
- let remainder=shiftUnits-shares.reduce((a,b)=>a+b,0);
- const order=w.map((value,i)=>({i,frac:i===0||value<=0?-1:shiftUnits*value/totalHigh-shares[i]}))
+ if(!totalHigh)return w;
+ const shift=Math.min(w[0],luckQualityShift(luck));
+ if(shift<=0)return w;
+ // Calkowite jednostki = 0,0001 punktu procentowego; suma wynosi 100%.
+ const precision=10000,shiftUnits=Math.round(shift*precision);
+ const shareUnits=w.map((value,i)=>i===0?0:Math.floor(shiftUnits*value/totalHigh));
+ let remainder=shiftUnits-shareUnits.reduce((a,b)=>a+b,0);
+ const order=w.map((value,i)=>({i,frac:i===0||value<=0?-1:shiftUnits*value/totalHigh-shareUnits[i]}))
   .filter(x=>x.frac>=0).sort((a,b)=>b.frac-a.frac||a.i-b.i);
- for(let j=0;j<remainder;j++)shares[order[j%order.length].i]++;
- w[0]-=shift;
- for(let i=1;i<w.length;i++)w[i]=Math.round(w[i]*scale+shares[i])/scale;
+ for(let j=0;j<remainder;j++)shareUnits[order[j%order.length].i]++;
+ for(let i=1;i<w.length;i++)w[i]=Math.round(w[i]*precision+shareUnits[i])/precision;
+ w[0]=Math.round((100-w.slice(1).reduce((a,b)=>a+b,0))*precision)/precision;
  return w;
 }
 function rollWeightedQuality(weights,rng=Math.random){
@@ -45,5 +51,5 @@ function rollWeightedQuality(weights,rng=Math.random){
  let r=roll*100;for(let i=0;i<5;i++){r-=weights[i];if(r<0)return i;}
  return 4;
 }
-return Object.freeze({LEGACY_SOCKET_TIER,prepareNewLoot,prepareModernLoot,modernWeights,rollWeightedQuality});
+return Object.freeze({LEGACY_SOCKET_TIER,prepareNewLoot,prepareModernLoot,modernWeights,luckQualityShift,rollWeightedQuality});
 });
