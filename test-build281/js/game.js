@@ -4615,6 +4615,14 @@ function equipmentPresetItemName(inst){
  return ashenV74RichItemName(inst)||'<span class="bad">Brak przedmiotu</span>';
 }
 
+// Build 281 V138: zielone oznaczenie wyłącznie zestawu identycznego z aktualnie założonym ekwipunkiem.
+// Porównujemy konkretne UID w każdym slocie (również puste sloty), nie samą nazwę presetu.
+function equipmentPresetCurrentlyWorn(preset){
+ if(!preset?.equip||typeof preset.equip!=='object'||!state.equip)return false;
+ const keys=Object.keys(slotLabels);
+ if(!keys.some(key=>!!preset.equip[key]))return false;
+ return keys.every(key=>(preset.equip[key]||null)===(state.equip[key]||null));
+}
 function equipmentPresetPanel(){
  const slots=equipmentPresets();
  return `<section class="panel section ashen-presets-panel ashen-258-presets ashen-v95-preset-frame"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy ekwipunku</h3><span class="small muted">Najedź, aby podejrzeć · kliknij, aby przypiąć i zarządzać. Na telefonie dotknij numeru.</span></div>
@@ -4622,6 +4630,7 @@ function equipmentPresetPanel(){
  const preset=slots[i],name=preset?.name||`Zestaw ${i+1}`;
  const entries=preset?.equip?Object.entries(preset.equip).filter(([,uid])=>!!uid):[];
  const missing=entries.filter(([,uid])=>!instance(uid)).length;
+ const worn=!missing&&equipmentPresetCurrentlyWorn(preset);
  const presetGroups=[
   {id:'weapons',title:'BROŃ',icon:'⚔',slots:['right','left']},
   {id:'clothing',title:'ODZIEŻ',icon:'⛨',slots:['head','shirt','outer','hands','pants','boots']},
@@ -4636,8 +4645,8 @@ function equipmentPresetPanel(){
   if(!rows)return '';
   return `<section class="ashen-v33-preset-group ashen-v33-group-${group.id}" aria-label="${group.title}"><h4 class="ashen-v33-group-label"><span aria-hidden="true">${group.icon}</span>${group.title}</h4><ul class="ashen-preset-items">${rows}</ul></section>`;
  }).join('');
- return `<div class="ashen-preset-tile ${preset?'saved':'empty'} ${missing?'missing':''} ${ashenPresetOpenIndex===i?'is-open':''}">
-  <button type="button" class="ashen-preset-trigger" data-preset-preview="${i}" aria-expanded="${ashenPresetOpenIndex===i}" aria-controls="ashen-preset-preview-${i}" aria-label="Podgląd: ${escape(name)}">${i+1}</button>
+ return `<div class="ashen-preset-tile ${preset?'saved':'empty'} ${missing?'missing':''} ${worn?'is-worn':''} ${ashenPresetOpenIndex===i?'is-open':''}">
+  <button type="button" class="ashen-preset-trigger" data-preset-preview="${i}" aria-expanded="${ashenPresetOpenIndex===i}" aria-controls="ashen-preset-preview-${i}" aria-label="${worn?'Założony zestaw: ':'Podgląd: '}${escape(name)}" ${worn?'title="Aktualnie założony zestaw"':''}>${i+1}</button>
   <div class="ashen-preset-popover ashen-v90-presets" id="ashen-preset-preview-${i}" role="region" aria-label="Zawartość zestawu ${escape(name)}"><div class="ashen-v28-preview-head"><div class="ashen-v90-heading"><span class="ashen-v90-kicker">ASHEN / ARSENAŁ OCALAŁEGO · ZESTAW ${String(i+1).padStart(2,'0')}</span><strong>${escape(name)}</strong></div><button type="button" class="ashen-v28-preview-close" data-preset-preview-close aria-label="Zamknij podgląd">×</button></div>
    <div class="actions ashen-v89-preset-actions"><button type="button" class="primary ashen-v90-equip" data-preset-load="${i}" ${!preset||missing||state.mission||zone255EquipmentLocked()?'disabled':''}>Załóż</button>
    <button type="button" class="ashen-v90-overwrite" data-preset-save="${i}" ${state.mission||zone255EquipmentLocked()?'disabled':''}>${preset?'Nadpisz':'Zapisz'}</button>

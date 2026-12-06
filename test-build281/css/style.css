@@ -5576,3 +5576,18 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .arena-report-dialog .arena-round-card>summary{padding:9px 10px!important;}
  .ashen-premium-shell .arena-report-dialog .arena-round-events p{padding:7px 8px!important;}
 }
+
+
+/* ASHEN V138 — aktywny preset: zielony wariant istniejącego przycisku V121,
+   a nie nowa imitacja ramy. Stan wynika z porównania założonych UID. */
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile.is-worn>.ashen-preset-trigger{
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+ filter:hue-rotate(95deg) saturate(1.45) brightness(1.12)!important;
+ box-shadow:0 0 0 1px rgba(89,218,122,.35),0 0 15px rgba(57,194,88,.43)!important;
+ color:#f4ffec!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile.is-worn>.ashen-preset-trigger:hover,
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile.is-worn>.ashen-preset-trigger:focus-visible{
+ filter:hue-rotate(95deg) saturate(1.65) brightness(1.26)!important;
+ outline:2px solid #6be18b!important;outline-offset:2px!important;
+}
