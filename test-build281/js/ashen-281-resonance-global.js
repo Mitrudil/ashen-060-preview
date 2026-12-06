@@ -33,11 +33,23 @@
   }
   return out;
  }
- function fromStock(stock,equippedIds,catalog){
+ // The optional inventory enforces real socket ownership, rather than trusting
+ // the backlink on an artifact token alone. The older 3-argument interface is
+ // retained for diagnostic modules; game combat always passes inventory.
+ function fromStock(stock,equippedIds,catalog,inventory){
   const worn=new Set((equippedIds||[]).filter(Boolean));
-  return groups((stock||[]).filter(a=>a&&a.socketItemUid&&worn.has(a.socketItemUid)).map(a=>({
-    name:a.name,uid:a.uid,slot:a.socketItemUid,powerTier:a.powerTier
-  })),catalog);
+  const byItem=Array.isArray(inventory)?new Map(inventory.filter(x=>x&&x.uid).map(x=>[x.uid,x])):null;
+  const verified=(stock||[]).filter(a=>{
+   if(!a||!a.uid||!a.socketItemUid||!worn.has(a.socketItemUid))return false;
+   if(!byItem)return true;
+   const item=byItem.get(a.socketItemUid);
+   if(!item||!Array.isArray(item.socketArtifactUids)||!Array.isArray(item.socketedArtifacts))return false;
+   if(!Number.isInteger(item.socketCapacity)||item.socketCapacity<1||item.socketCapacity>3)return false;
+   if(item.socketArtifactUids.length!==item.socketedArtifacts.length||item.socketArtifactUids.length>item.socketCapacity)return false;
+   const index=item.socketArtifactUids.indexOf(a.uid);
+   return index>=0&&normalize(item.socketedArtifacts[index])===normalize(a.name);
+  });
+  return groups(verified.map(a=>({name:a.name,uid:a.uid,slot:a.socketItemUid,powerTier:a.powerTier})),catalog);
  }
  return Object.freeze({groups,fromStock,powerTier});
 });

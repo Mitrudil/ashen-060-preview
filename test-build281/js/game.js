@@ -1488,7 +1488,9 @@ function equippedArtifactSources(){
   const effects=category&&engine&&catalog?adapter.artifactChoices(catalog,slot,engine):[];
   const label=statsOf(item)?.name||def(item)?.name||item.id;
   for(const [artifactIndex,raw] of item.socketedArtifacts.entries()){
-   const token=state.artifactStock?.find(x=>x.uid===item.socketArtifactUids?.[artifactIndex]&&x.socketItemUid===uid);
+   const token=state.artifactStock?.find(x=>x.uid===item.socketArtifactUids?.[artifactIndex]&&x.socketItemUid===uid&&String(x.name||'').trim().toLowerCase()===String(raw||'').trim().toLowerCase());
+   // A stray or stale socket label cannot activate a resonance or increase power.
+   if(!token)continue;
    const name=artifactCatalogName(raw)||String(raw||'');
    const data=effects.find(x=>x.name===name);
    result.push({slot,itemName:label,name,uid:token?.uid||'',powerTier:window.Ashen281GlobalResonance?.powerTier(token?.powerTier)||1,family:data?.family||'Nieznana',effect:data||null});
@@ -1754,7 +1756,7 @@ function fight(enemy,options={}){
  // laboratorium, PvP oraz historyczne tryby nie są modyfikowane.
  const resonanceEngine=options.combat060===true&&!options.testSnapshot?window.Ashen250PveResonance:null;
  const resonanceSim=window.Ashen249Resonance;
- const pveResonance=resonanceEngine?.snapshot(state.artifactStock||[],Object.values(state.equip||{}),window.Ashen060Catalog?.artifact_effects||[],resonanceSim)||{};
+ const pveResonance=resonanceEngine?.snapshot(state.artifactStock||[],Object.values(state.equip||{}),window.Ashen060Catalog?.artifact_effects||[],resonanceSim,state.inventory||[])||{};
  const weaponType=w=>{
   const style=weaponStyle(w);
   return style==='firearm'?(w?.slot==='hand2'?'firearm2':'firearm1'):style;
@@ -3841,8 +3843,12 @@ function artifactFamilyProgressPanel(expanded=false,modal=false){
  const present=new Set(stock.filter(x=>x&&x.name).map(x=>artifactCatalogName(x.name)||x.name));
  const wornItemIds=new Set(Object.values(state.equip||{}).filter(Boolean));
  const wornNames=new Map();
+ const inventoryByUid=new Map((state.inventory||[]).filter(x=>x&&x.uid).map(x=>[x.uid,x]));
  for(const a of stock){
   if(!a?.socketItemUid||!wornItemIds.has(a.socketItemUid))continue;
+  const item=inventoryByUid.get(a.socketItemUid);
+  const socketIndex=item?.socketArtifactUids?.indexOf(a.uid)??-1;
+  if(socketIndex<0||item.socketedArtifacts?.[socketIndex]!==a.name)continue;
   const name=artifactCatalogName(a.name);if(!name)continue;
   const family=catalog.find(e=>e.artifact===name)?.family;if(!family)continue;
   if(!wornNames.has(family))wornNames.set(family,[]);

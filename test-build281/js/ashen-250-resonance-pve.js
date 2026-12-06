@@ -9,10 +9,10 @@
  'use strict';
  const empty=()=>({damagePct:0,accuracy:0,penetration:0,perception:0,endurance:0,dodge:0,armor:0,hp:0});
  const norm=s=>String(s||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- function snapshot(stock,equippedIds,catalog,simulator){
+ function snapshot(stock,equippedIds,catalog,simulator,inventory){
   const resolver=(typeof globalThis!=='undefined'?globalThis.Ashen281GlobalResonance:null);
   const result={},powers={};
-  for(const group of resolver?.fromStock(stock,equippedIds,catalog)||[]){
+  for(const group of resolver?.fromStock(stock,equippedIds,catalog,inventory)||[]){
    if(group.tier&&simulator?.catalog?.[group.family]){result[group.family]=group.tier;powers[group.family]=group.averagePower;}
   }
   Object.defineProperty(result,'__powers',{value:Object.freeze(powers),enumerable:false});
