@@ -4382,3 +4382,55 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-mail-page[data-online-mail-view="1"]::before {border-width:9px 10px;border-image-width:9px 10px}
  .ashen-premium-shell .ashen-mail-page button:not(.mail-row) {min-height:40px;padding:8px 11px;font-size:13px}
 }
+
+
+/* Build 281 V120: projekt FAZOWANYCH metalowych przyciskow w Wiadomosciach. */
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button {
+ --ab-border:#94704b;--ab-highlight:#d3974b;--ab-ink:#f2dfbd;
+ position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;isolation:isolate;
+ min-height:46px;padding:10px 20px;border:0!important;border-radius:0!important;
+ clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+ background:linear-gradient(180deg,rgba(241,187,115,.30),transparent 16%),linear-gradient(90deg,rgba(245,161,61,.19),transparent 30%,transparent 68%,rgba(245,161,61,.16)),linear-gradient(180deg,#1d2022 0%,#111519 50%,#090c0e 100%)!important;
+ color:var(--ab-ink)!important;box-shadow:none!important;font:700 13px/1.1 Georgia,serif;
+ letter-spacing:.045em;text-shadow:0 1px 2px #000;white-space:nowrap;
+ transition:filter .15s ease,transform .12s ease;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button::before {
+ content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;clip-path:inherit;
+ background:linear-gradient(120deg,#f9c174 0%,var(--ab-border) 11%,#473624 24%,#b07b43 49%,#3e2e21 68%,var(--ab-highlight) 91%,#f9c174 100%);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;padding:2px;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button::after {
+ content:'';position:absolute;inset:5px;pointer-events:none;z-index:-1;
+ border-top:1px solid rgba(241,184,99,.13);border-bottom:1px solid rgba(3,4,5,.9);
+ background:radial-gradient(circle at 8% 50%,rgba(227,151,63,.10),transparent 26%);
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button:hover:not(:disabled) {
+ filter:brightness(1.23) drop-shadow(0 0 7px rgba(245,144,31,.45));transform:translateY(-1px);
+ background:linear-gradient(180deg,#604022 0%,#38291c 44%,#1d1b19 100%)!important;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button:active:not(:disabled) {
+ filter:brightness(1.05);transform:translateY(1px);background:linear-gradient(180deg,#18120e,#4b2b13 65%,#21160e)!important;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button.primary,
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button[data-online-mail-folder].primary {
+ --ab-border:#e6a14c;--ab-highlight:#ffd08c;--ab-ink:#ffebc5;
+ background:linear-gradient(180deg,rgba(244,181,96,.45),transparent 18%),linear-gradient(90deg,#4c2b13,#281c15 60%,#442910)!important;
+ filter:drop-shadow(0 0 4px rgba(238,143,41,.19));
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button-danger {
+ --ab-border:#ad493e;--ab-highlight:#ed7751;--ab-ink:#ffdbca;
+ background:linear-gradient(180deg,rgba(205,92,66,.28),transparent 18%),linear-gradient(90deg,#351715,#1b1112 65%,#301714)!important;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button-danger::before {
+ background:linear-gradient(120deg,#ec7b55,#7e332c 24%,#3b2020 62%,#d9684c 90%,#ffb188);
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button-danger:hover:not(:disabled) {
+ filter:brightness(1.22) drop-shadow(0 0 8px rgba(222,60,37,.48));background:linear-gradient(180deg,#712a21,#411b17 60%,#240e10)!important;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button:disabled {
+ opacity:.42;filter:grayscale(.7)!important;cursor:not-allowed;transform:none!important;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button:focus-visible {outline:2px solid #ffc778;outline-offset:3px}
+@media (max-width:560px){.ashen-premium-shell .ashen-mail-page .ashen-mail-button {min-height:42px;padding:9px 13px;font-size:12px;white-space:normal;text-align:center}}
