@@ -95,13 +95,23 @@ function regionCards(context={}){
  const now=Date.now();
  const hasReady=regions.some((region,i)=>unlocked[i]&&!active&&(Number(cooldowns[region])||0)<=now);
  const commonStatus=active?'Jedna historia jest w toku — ukończ ją przed następną.':hasReady?'Możesz wybrać jeden z gotowych regionów.':'Wszystkie odblokowane regiony regenerują się niezależnie.';
- return `<div class="ashen-zone-v104-common"><strong>◉ ${esc(commonStatus)}</strong></div><div class="ashen-zone-v103-regions">${regions.map((region,i)=>{
+ return `<div class="ashen-zone-v104-common ashen-zone-v131-common"><strong><span aria-hidden="true">ⓘ</span> ${esc(commonStatus)}</strong></div><div class="ashen-zone-v103-regions ashen-zone-v131-regions">${regions.map((region,i)=>{
   const count=fullStories.filter(s=>s.region===region).length;
   const left=Math.max(0,(Number(cooldowns[region])||0)-now);
   const locked=!unlocked[i];
-  const reason=locked?`Wymaga: Starcie ${i*10} i ukończenie historii w poprzednim regionie.`:active?'Dokończ bieżącą historię.':left>0?'Regeneracja: '+cooldownLabel(left):'Region gotowy do eksploracji';
+  const reason=locked?`Starcie ${i*10} i ukończenie historii w poprzednim regionie.`:active?'Najpierw dokończ bieżącą historię.':left>0?cooldownLabel(left):'Region gotowy';
   const disabled=locked||left>0||active;
-  return `<div class="panel ashen-zone-v103-region ${locked?'is-locked':''}"><span class="tag">ROZDZIAŁ ${['I','II','III','IV','V'][i]} · ${REGION_HOURS[i]} h</span><h3>${esc(region)}</h3><p class="small muted">${count} ${count===4?'historie':'historii'} · Szansa bazowa na artefakt: ${REGION_BASE_CHANCES[i]}% · ${esc(reason)}</p><button type="button" data-zone-region="${i}" ${disabled?'disabled':''}>${locked?'🔒 Region zablokowany':active?'Historia trwa':left>0?'⌛ '+cooldownLabel(left):'◈ Szukaj sygnału'}</button></div>`;
+  const cardState=locked?'is-locked':active?'is-busy':left>0?'is-cooling':'is-ready';
+  return `<div class="panel ashen-zone-v103-region ashen-zone-v131-region ashen-zone-v131-region-${i+1} ${cardState}">
+   <span class="tag ashen-zone-v131-chapter">ROZDZIAŁ ${['I','II','III','IV','V'][i]} · ${REGION_HOURS[i]} h</span>
+   <h3>${esc(region)}</h3>
+   <div class="ashen-zone-v131-metrics" aria-label="Informacje o regionie">
+     <span class="ashen-zone-v131-metric"><b>${count}</b> ${count===4?'historie':'historii'}</span>
+     <span class="ashen-zone-v131-metric"><b>${REGION_BASE_CHANCES[i]}%</b> szansa bazowa na artefakt</span>
+     <span class="ashen-zone-v131-metric"><b>${locked?'Wymaga':active?'Historia trwa':left>0?'Regeneracja':'Gotowy'}</b><small>${esc(reason)}</small></span>
+   </div>
+   <button class="ashen-zone-v131-action" type="button" data-zone-region="${i}" ${disabled?'disabled':''}>${locked?'🔒 Region zablokowany':active?'Historia trwa':left>0?'⌛ '+cooldownLabel(left):'◈ Szukaj sygnału'}</button>
+  </div>`;
  }).join('')}</div>`;
 }
 function initial(options={}){const selected=storiesById[options.story]?options.story:'ostatni-sygnal';return {version:1,rewardSystemVersion:244,testMode:options.testMode===true,testCooldownUntil:options.testMode===true&&Number.isFinite(options.cooldownUntil)?options.cooldownUntil:null,startLuck:Math.max(0,Math.min(15,Number(options.luck)||0)),runId:Math.random().toString(36).slice(2),story:selected,region:regions.indexOf(regionOfStory(selected)),scene:0,status:'playing',history:[],combat:null,startedAt:Date.now(),finishedAt:null};}

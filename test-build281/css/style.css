@@ -5108,3 +5108,110 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  }
  .ashen-premium-shell .ashen-zone-v103-region{padding:18px 20px 21px!important}
 }
+
+
+/* Build 281 V131 — Strefa Anomalii: prawdziwe tła regionów + istniejące grafiki ramek i przycisków.
+   Bez malowania imitacji ramek w CSS. Panele, wartości i przyciski pozostają dynamiczne. */
+.ashen-premium-shell .ashen-zone-v131-common{
+ position:relative;isolation:isolate;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ padding:18px 24px!important;margin:13px 0 17px!important;color:#efd1a0!important;
+}
+.ashen-premium-shell .ashen-zone-v131-common::before{
+ content:'';pointer-events:none;position:absolute;inset:0;z-index:-1;
+ border:solid transparent;border-width:11px 15px;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:48 69 48 69 fill;border-image-width:11px 15px;
+ border-image-repeat:stretch;
+}
+.ashen-premium-shell .ashen-zone-v131-common strong{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(12px,1vw,15px);line-height:1.45}
+.ashen-premium-shell .ashen-zone-v131-common strong>span{font-size:23px;color:#edb968}
+.ashen-premium-shell .ashen-zone-v131-regions{gap:16px!important;margin-top:12px!important}
+.ashen-premium-shell .ashen-zone-v131-region{
+ position:relative;min-height:202px!important;display:flex;flex-direction:column;
+ align-items:stretch!important;gap:8px!important;isolation:isolate;
+ padding:23px 26px 23px!important;background-position:center!important;
+ background-size:cover!important;background-repeat:no-repeat!important;
+ background-color:#101113!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region-1{background-image:url('../assets/ui-281/anomaly-regions-v131/martwy-las.webp')!important}
+.ashen-premium-shell .ashen-zone-v131-region-2{background-image:url('../assets/ui-281/anomaly-regions-v131/zlamany-wiadukt.webp')!important}
+.ashen-premium-shell .ashen-zone-v131-region-3{background-image:url('../assets/ui-281/anomaly-regions-v131/kordon-skazenia.webp')!important}
+.ashen-premium-shell .ashen-zone-v131-region-4{background-image:url('../assets/ui-281/anomaly-regions-v131/pekniete-archiwum.webp')!important}
+.ashen-premium-shell .ashen-zone-v131-region-5{background-image:url('../assets/ui-281/anomaly-regions-v131/serce-anomalii.webp')!important}
+.ashen-premium-shell .ashen-zone-v131-region::before{
+ z-index:3!important;border-width:12px 15px!important;
+ border-image-slice:48 69 48 69!important; /* bez fill: odsłania ilustrację pod metalową ramą */
+ border-image-width:12px 15px!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region>*{z-index:4!important;position:relative}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-chapter{
+ display:block;width:max-content;background:none!important;border:0!important;padding:0!important;
+ color:#d5a969!important;font:700 12px/1.1 system-ui,sans-serif;letter-spacing:.065em!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region h3{
+ font:700 clamp(21px,1.9vw,29px)/1.16 Georgia,serif!important;
+ color:#f1ddbc!important;text-shadow:0 2px 6px #000!important;
+ margin:1px 0 3px!important;
+}
+.ashen-premium-shell .ashen-zone-v131-metrics{
+ display:grid;grid-template-columns:0.77fr 1.17fr 1.25fr;align-items:start;
+ gap:9px;margin:6px 0 13px!important;max-width:min(100%,520px)!important;
+}
+.ashen-premium-shell .ashen-zone-v131-metric{
+ position:relative;min-width:0;display:block;padding:0 9px 0 0;
+ color:#d7d2ca;font:12px/1.35 system-ui,sans-serif;
+ text-shadow:0 2px 3px #000;
+ overflow-wrap:anywhere;
+}
+.ashen-premium-shell .ashen-zone-v131-metric:not(:last-child){border-right:1px solid #aa85557c}
+.ashen-premium-shell .ashen-zone-v131-metric b{font-weight:800;color:#edc58b}
+.ashen-premium-shell .ashen-zone-v131-metric small{display:block;color:#dbd0c0;font:11px/1.3 system-ui,sans-serif}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-action{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ min-width:205px!important;width:fit-content!important;max-width:100%;
+ min-height:47px!important;margin:auto 0 0!important;
+ padding:5px 13px!important;color:#f5dbb6!important;
+ background:transparent!important;box-shadow:none!important;clip-path:none!important;
+ border:solid transparent!important;border-width:11px 15px!important;border-radius:0!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;
+ border-image-width:11px 15px!important;border-image-repeat:stretch!important;
+ font:700 13px/1.2 Georgia,serif!important;
+ text-shadow:0 2px 3px #000!important;
+ transition:transform .12s,filter .12s;
+}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-action::before,
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-action::after{display:none!important;content:none!important}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-action:hover:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;transform:translateY(-1px);
+}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-action:active:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;transform:translateY(1px);
+}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-action:disabled{
+ border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
+ color:#cbbfac!important;opacity:1!important;filter:none!important;cursor:not-allowed!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region.is-ready .ashen-zone-v131-action{
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region.is-ready .ashen-zone-v131-action:hover{
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region.is-locked h3{color:#d2c4b8!important}
+@media(max-width:1100px){
+ .ashen-premium-shell .ashen-zone-v131-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .ashen-premium-shell .ashen-zone-v131-metric:nth-child(2){border-right:0}
+}
+@media(max-width:900px){
+ .ashen-premium-shell .ashen-zone-v131-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ashen-premium-shell .ashen-zone-v131-metric:nth-child(2){border-right:1px solid #aa85557c}
+}
+@media(max-width:600px){
+ .ashen-premium-shell .ashen-zone-v131-region{min-height:250px!important;padding:18px 19px 19px!important}
+ .ashen-premium-shell .ashen-zone-v131-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ashen-premium-shell .ashen-zone-v131-metric:nth-child(2){border-right:0}
+ .ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-action{width:100%!important}
+ .ashen-premium-shell .ashen-zone-v131-common{padding:16px 19px!important}
+}
