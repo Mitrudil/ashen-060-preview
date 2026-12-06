@@ -5328,3 +5328,40 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v133-chance{font-size:12px!important}
  .ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v133-requirement small{font-size:12px!important}
 }
+
+
+/* Build 281 V134 — kronika odkryć: okno opowieści, oryginalny metal ASHEN. */
+.ashen-zone-253-journal-list{list-style:none;padding-left:9px!important;display:grid;gap:6px}
+.ashen-zone-v134-undiscovered{color:#8f918e;font:500 13px/1.5 system-ui,sans-serif;padding:8px 10px}
+.ashen-zone-v134-entry{display:block;width:100%;text-align:left;cursor:pointer;min-height:44px;
+ padding:9px 13px;color:#eed7ad;font:700 14px/1.4 Georgia,serif;
+ border:solid transparent;border-width:9px 13px;border-radius:0;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp');border-image-slice:60 105 60 105 fill;
+ border-image-width:9px 13px;border-image-repeat:stretch;background:transparent}
+.ashen-zone-v134-entry:hover{border-image-source:url('../assets/ui/buttons-v121/hover.webp');color:#fff3dc}
+.ashen-zone-v134-entry:focus-visible{outline:2px solid #f6ba65;outline-offset:2px}
+.ashen-zone-v134-overlay{position:fixed;inset:0;z-index:11000;background:rgba(2,5,8,.88);
+ display:grid;place-items:center;padding:clamp(8px,2vw,22px);overflow-y:auto}
+.ashen-zone-v134-dialog{width:min(900px,100%);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;
+ padding:clamp(20px,3vw,34px);position:relative;color:#e3d8c6;
+ background:linear-gradient(100deg,rgba(13,15,16,.96),rgba(17,19,21,.93)),url('../assets/ui-281/panel-metal.webp') center/100% 100%;
+ border:solid transparent;border-width:12px;border-image-source:url('../assets/ui-281/panel-metal.webp');border-image-slice:48 fill;border-image-width:12px;border-image-repeat:stretch;
+ box-shadow:0 25px 85px #000b}
+.ashen-zone-v134-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+ padding-bottom:16px;border-bottom:1px solid #9a6c3e80}
+.ashen-zone-v134-kicker{display:block;font:800 10px/1.6 system-ui,sans-serif;color:#c69e68;letter-spacing:.13em}
+.ashen-zone-v134-head h2{margin:4px 0 0;color:#ffdfaa;font:800 clamp(24px,3vw,36px)/1.15 Georgia,serif}
+.ashen-zone-v134-close{flex:none;padding:7px 10px!important;min-height:44px;
+ border:solid transparent;border-width:10px 12px;border-radius:0!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp');border-image-slice:60 105 60 105 fill;
+ border-image-width:10px 12px;border-image-repeat:stretch;background:transparent!important;color:#f5d6aa!important}
+.ashen-zone-v134-close:hover{border-image-source:url('../assets/ui/buttons-v121/hover.webp')}
+.ashen-zone-v134-note{font:13px/1.6 system-ui,sans-serif;color:#b9b0a2;margin:16px 0 24px}
+.ashen-zone-v134-scene{padding:18px 0 21px;border-top:1px solid rgba(195,142,78,.32)}
+.ashen-zone-v134-scene h3{margin:0 0 12px;color:#ecc38b;font:800 19px/1.35 Georgia,serif}
+.ashen-zone-v134-scene p{margin:9px 0;line-height:1.75;color:#e2d7c6}
+.ashen-zone-v134-options{margin-top:14px;padding:8px 12px;background:#0d1216aa;border:1px solid #7d613f6e}
+.ashen-zone-v134-options summary{cursor:pointer;color:#cca66f;font-weight:700}
+.ashen-zone-v134-options li{padding:3px 0;line-height:1.55}
+.ashen-zone-v134-footer{margin:18px 0 0;font:12px/1.5 system-ui,sans-serif;color:#a6a6a2}
+@media(max-width:600px){.ashen-zone-v134-dialog{max-height:96vh;padding:14px}.ashen-zone-v134-head{align-items:flex-start}.ashen-zone-v134-head h2{font-size:23px}.ashen-zone-v134-scene h3{font-size:17px}}
