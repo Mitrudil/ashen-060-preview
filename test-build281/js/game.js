@@ -3417,21 +3417,21 @@ function missions(){
   const diff=missionDifficultyMeta(l);
   const weights=modernRarityWeightsFor(l,stats.luck);
   const found=expeditionQualityDisplay(weights,quality);
-  return `<article class="ashen-v86-site mission-card ashen-v86-site-${l.id}">
+  return `<article class="ashen-v86-site mission-card ashen-frame-panel ashen-v86-site-${l.id}">
    <div class="ashen-v86-site-art"><img src="${missionImage(l.id)}" alt="${escape(l.name)}" loading="lazy"><div class="ashen-v86-site-vignette"></div><span class="ashen-v86-site-index">STREFA 0${i+1} / PUSTKOWIA</span><div class="ashen-v86-site-identity"><span class="ashen-v86-site-tag">CEL WYPRAWY</span><h3>${escape(l.name.replace(/^.*—\s*/,''))}</h3></div></div>
    <div class="ashen-v86-site-content"><p class="ashen-v86-flavor">${missionFlavor(l.id)}</p>
     <div class="ashen-v86-site-stats"><div><small>TRUDNOŚĆ</small><strong class="ashen-v86-difficulty ${diff.cls}">${diff.label}</strong></div><div><small>POZIOM</small><strong>${l.level}+</strong></div><div><small>CZAS</small><strong>${travelSeconds(l)} s</strong></div></div>
-    <div class="ashen-v86-site-odds"><div class="ashen-v86-odds-head">JAKOŚĆ ZNALEZISK <span>✧ +${stats.rawLuck}</span></div>${found}</div>
+    <div class="ashen-v86-site-odds ashen-frame-mini"><div class="ashen-v86-odds-head">JAKOŚĆ ZNALEZISK <span>✧ +${stats.rawLuck}</span></div>${found}</div>
     <div class="ashen-v86-site-footnote">⚔ Min. 1 przedmiot po zwycięstwie <span>◈ Zjawisko ${ANOMALY_FREQUENCY[l.id]}%</span></div>
-    <button type="button" class="ashen-v86-launch" data-mission="${l.id}" ${active?'disabled aria-disabled="true"':''} aria-label="${active?'Wyprawa już trwa':'Rozpocznij wyprawę: '+escape(l.name)}"><span class="ashen-v86-launch-symbol" aria-hidden="true">⌖</span><span>${active?'WYPRAWA W TOKU':'WYRUSZ NA WYPRAWĘ'}</span><span class="ashen-v86-launch-arrow" aria-hidden="true">➤</span></button>
+    <button type="button" class="ashen-v86-launch ashen-frame-action" data-mission="${l.id}" ${active?'disabled aria-disabled="true"':''} aria-label="${active?'Wyprawa już trwa':'Rozpocznij wyprawę: '+escape(l.name)}"><span class="ashen-v86-launch-symbol" aria-hidden="true">⌖</span><span>${active?'WYPRAWA W TOKU':'WYRUSZ NA WYPRAWĘ'}</span><span class="ashen-v86-launch-arrow" aria-hidden="true">➤</span></button>
     ${state.level<l.level?'<div class="mission-locked">Ryzykowna wyprawa dla Twojej postaci.</div>':''}
    </div>
   </article>`;
  }).join('');
  return `<section class="section mission-screen ashen-v86-screen">
   ${missionInstantResult()}
-  <div class="ashen-v86-intro"><span class="ashen-v86-eyebrow">ASHEN / REJON OPERACYJNY</span><h2>WYPRAWY NA PUSTKOWIA</h2><p>Trzy kierunki. Jeden cel: wrócić z tym, co ocalało.</p><div class="ashen-v86-intro-line"></div></div>
-  <div class="ashen-v86-readout"><span>⌖ EKSPLORACJA <strong>${stats.chance}%</strong></span><span>✧ SZCZĘŚCIE <strong>+${stats.rawLuck}</strong></span><span>▣ ŁUPY <strong>1–3 po zwycięstwie</strong></span></div>
+  <div class="ashen-v86-intro ashen-frame-major"><span class="ashen-v86-eyebrow">ASHEN / REJON OPERACYJNY</span><h2>WYPRAWY NA PUSTKOWIA</h2><p>Trzy kierunki. Jeden cel: wrócić z tym, co ocalało.</p><div class="ashen-v86-intro-line"></div></div>
+  <div class="ashen-v86-readout"><span class="ashen-frame-mini">⌖ EKSPLORACJA <strong>${stats.chance}%</strong></span><span class="ashen-frame-mini">✧ SZCZĘŚCIE <strong>+${stats.rawLuck}</strong></span><span class="ashen-frame-mini">▣ ŁUPY <strong>1–3 po zwycięstwie</strong></span></div>
   ${active?`<div class="mission-active-strip ashen-v86-active" role="status"><div class="mission-active-main"><div><span class="mission-active-label">⌛ TRWA WYPRAWA</span><strong>${escape(locations.find(l=>l.id===active.id)?.name||'Nieznana lokacja')}</strong></div><div class="mission-active-time">Pozostało <strong id="countdown">${Math.max(0,Math.ceil((active.ends-Date.now())/1000))} s</strong></div></div><div class="mission-active-track"><div id="mission-progress-fill" style="width:${Math.max(0,Math.min(100,100*(1-(active.ends-Date.now())/(active.durationMs||travelSeconds(locations.find(l=>l.id===active.id)||locations[0])*1000))))}%"></div></div></div>`:''}
   <div class="ashen-v86-sites">${cards}</div>
   <div class="ashen-v86-fineprint">Ekwipunek blokuje się na czas wyprawy. Szczęście zapisywane jest przy jej rozpoczęciu; łupy przyznawane są automatycznie po zwycięstwie.</div>
