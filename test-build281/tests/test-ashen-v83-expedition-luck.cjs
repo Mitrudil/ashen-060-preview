@@ -10,7 +10,7 @@ const frozen={chance:62,luck:11,rawLuck:11,sources:[{value:11}]};state.mission={
 for(let i=0;i<5;i++){assert.equal(ctx.expeditionDisplayStats(),frozen);assert.equal(ctx.expeditionDisplayStats().luck,11)}
 assert.equal(reads,1,'Podczas wyprawy nie wolno ponownie pobierać bieżącego Szczęścia');
 state.mission=null;assert.equal(ctx.expeditionDisplayStats().luck,200);
-const screen=section('function missions(){','function ');assert(screen.includes('expeditionDisplayStats().luck'));assert(!screen.includes('explorationStats()'),'Widok wypraw powinien czytać zamrożoną migawkę');
+const screen=section('function missions(){','function ');assert(screen.includes('const stats=expeditionDisplayStats()')&&screen.includes('stats.luck'));assert(!screen.includes('explorationStats()'),'Widok wypraw powinien czytać zamrożoną migawkę');
 const run=section('function finish(){','function sync(){');
 assert(run.includes('const snapshot=m.exploration||explorationStats()'),'Rozliczenie musi korzystać z migawki');
 assert(run.includes('snapshot.rawLuck??snapshot.luck'),'Wartość użyta do łupu musi pochodzić z migawki');

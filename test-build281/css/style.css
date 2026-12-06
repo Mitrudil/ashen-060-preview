@@ -3151,3 +3151,56 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .mission-screen .mission-card .ashen-expedition-deploy:disabled .ashen-expedition-deploy-mark{color:#8f908c;text-shadow:none}
 @media(max-width:800px){.mission-screen .mission-card .ashen-expedition-deploy-caption{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.mission-screen .mission-card .ashen-expedition-deploy{transition:none}}
+
+/* V86: odrębny projekt interfejsu wypraw, inspirowany panelami atrybutów Postaci. */
+.ashen-v86-screen{--v86-gold:#d9aa6b;--v86-edge:#80633e;display:grid;gap:18px;max-width:100%;overflow:visible}
+.ashen-v86-screen .ashen-v86-intro{position:relative;min-height:180px;padding:27px 32px 22px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border:1px solid #806342;border-radius:12px;background:linear-gradient(90deg,rgba(8,10,12,.94),rgba(12,13,16,.68) 65%,rgba(9,11,13,.44)),url('../assets/ui-281/ruiny-atrybuty.webp') center 44%/cover;box-shadow:inset 0 0 0 5px #090b0caa,inset 0 0 0 6px #b88d5736,0 12px 30px #0008}
+.ashen-v86-intro:after{content:'';position:absolute;inset:10px;pointer-events:none;border:1px solid #cf9a583b;border-radius:6px}
+.ashen-v86-eyebrow{position:relative;z-index:1;font-size:11px;letter-spacing:.22em;color:#e1af74;font-weight:800}
+.ashen-v86-intro h2{position:relative;z-index:1;margin:7px 0 5px!important;font:900 clamp(28px,3vw,42px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:.045em;color:#f5dcad;text-shadow:0 3px 4px #000,0 0 17px #e0964d55}
+.ashen-v86-intro p{position:relative;z-index:1;margin:6px 0 0;color:#e0d1bf;font:14px/1.5 system-ui,sans-serif}
+.ashen-v86-intro-line{position:absolute;left:32px;bottom:15px;width:180px;height:2px;background:linear-gradient(90deg,#ffcb81,transparent)}
+.ashen-v86-readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ashen-v86-readout>span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:14px 16px;border:1px solid #84623c;background:linear-gradient(#29231e,#0c1012);box-shadow:inset 0 2px #dca35a55,inset 0 0 0 4px #080a0c88;color:#c5b39b;font:800 11px/1.35 system-ui,sans-serif;letter-spacing:.1em}
+.ashen-v86-readout strong{font:800 17px/1.2 Georgia,serif;letter-spacing:0;color:#ffe1a3;text-align:right}
+.ashen-v86-sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.ashen-v86-screen .ashen-v86-site{position:relative;display:flex;flex-direction:column;overflow:hidden;min-width:0;border:1px solid #987248;border-radius:8px;background:#101315;box-shadow:0 14px 30px #000c,inset 0 0 0 4px #08090ac9,inset 0 0 0 5px #ae7f4b52;transition:border-color .18s,transform .18s,box-shadow .18s}
+.ashen-v86-screen .ashen-v86-site:hover{transform:translateY(-3px);border-color:#e4b46a;box-shadow:0 17px 35px #000e,inset 0 0 0 4px #08090ac9,inset 0 0 0 5px #daab6955}
+.ashen-v86-site-art{position:relative;min-height:245px;overflow:hidden;border-bottom:2px solid #a87b4b}
+.ashen-v86-screen .ashen-v86-site-art>img{display:block;width:100%;height:245px;object-fit:cover;filter:saturate(.76) contrast(1.09) brightness(.8);border:0;transition:transform .28s,filter .28s}
+.ashen-v86-site:hover .ashen-v86-site-art>img{transform:scale(1.035);filter:saturate(.9) contrast(1.12) brightness(.88)}
+.ashen-v86-site-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#07070799 0%,transparent 35%,#080b0c99 65%,#080b0cf5 100%)}
+.ashen-v86-site-index{position:absolute;top:15px;left:17px;color:#edc18b;text-shadow:0 2px 3px #000;font:800 10px system-ui;letter-spacing:.12em}
+.ashen-v86-site-identity{position:absolute;bottom:16px;left:16px;right:16px;text-align:left}
+.ashen-v86-site-tag{font:700 10px system-ui;letter-spacing:.19em;color:#dbb27e}
+.ashen-v86-screen .ashen-v86-site-identity h3{margin:5px 0 0;font:800 clamp(21px,1.9vw,29px)/1.08 Georgia,serif;letter-spacing:.01em;color:#fff0d3;text-shadow:0 2px 8px #000}
+.ashen-v86-site-content{display:flex;flex-direction:column;flex:1;gap:0;padding:17px 17px 18px;background:linear-gradient(145deg,#242220 0%,#111718 52%,#0b1114 100%)}
+.ashen-v86-flavor{min-height:62px;margin:0 0 15px;color:#c7beb2;font:13px/1.52 system-ui,sans-serif}
+.ashen-v86-site-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #a7804c75;border-bottom:1px solid #a7804c75;padding:12px 0;margin-bottom:14px}
+.ashen-v86-site-stats>div{display:grid;place-items:center;gap:5px;min-width:0;border-right:1px solid #7d5c385c}
+.ashen-v86-site-stats>div:last-child{border:0}
+.ashen-v86-site-stats small{font:800 10px system-ui;letter-spacing:.07em;color:#b8a185}
+.ashen-v86-site-stats strong{font:800 19px Georgia,serif;color:#f4dfb6}
+.ashen-v86-site-stats .high{color:#e39a84}.ashen-v86-site-stats .mid{color:#d8b27b}.ashen-v86-site-stats .low{color:#bbd3a5}
+.ashen-v86-site-odds{margin-bottom:13px;padding:11px 12px;min-height:89px;background:#0b0f11b0;border:1px solid #6d55377d;text-align:left}
+.ashen-v86-odds-head{display:flex;align-items:center;justify-content:space-between;gap:4px;color:#dbb681;font:800 10px system-ui;letter-spacing:.09em}
+.ashen-v86-odds-head span{white-space:nowrap;color:#f5d399;font-size:12px}
+.ashen-v86-odds-values{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;color:#d9cfc1;font:12px/1.3 system-ui}
+.ashen-v86-quality b{color:#efc689;font-weight:700}
+.ashen-v86-site-footnote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:16px;color:#a6a7a5;font:11px/1.5 system-ui}
+.ashen-v86-site-footnote span{color:#ceaa82}
+.ashen-v86-screen .ashen-v86-site .ashen-v86-launch{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 22px;align-items:center;gap:9px;min-height:68px;width:100%;margin:auto 0 0;padding:9px 14px;border:1px solid #dbaf6a;border-radius:5px;clip-path:none;appearance:none;cursor:pointer;background:linear-gradient(180deg,#453525,#171b1b 49%,#100e0b);color:#f9ddad;text-shadow:0 2px #000;box-shadow:inset 0 0 0 3px #0e0e0dd9,inset 0 0 0 4px #ce9c5f55,inset 0 2px 0 5px #f4bb7444,0 5px 13px #000a;font:800 clamp(12px,1.05vw,15px)/1.2 Georgia,serif;letter-spacing:.04em;transition:background .15s,filter .15s,transform .15s}
+.ashen-v86-launch:before,.ashen-v86-launch:after{content:'';position:absolute;pointer-events:none;width:9px;height:9px;border-radius:50%;background:#c59c5e;box-shadow:inset 0 1px 3px #fff5,0 1px 2px #000}
+.ashen-v86-launch:before{top:7px;left:7px}.ashen-v86-launch:after{right:7px;bottom:7px}
+.ashen-v86-launch-symbol{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;border:2px solid #ae7a42;box-shadow:inset 0 0 0 3px #120e0b,0 0 0 1px #322519;background:radial-gradient(circle,#794b26,#15130f 70%);font:800 27px/1 Georgia,serif;color:#ffe1ab}
+.ashen-v86-launch-arrow{font-size:21px;color:#f6cb8c}
+.ashen-v86-screen .ashen-v86-launch:hover:not(:disabled),.ashen-v86-screen .ashen-v86-launch:focus-visible:not(:disabled){filter:brightness(1.2);background:linear-gradient(#67462c,#33241b 51%,#130f0a);outline:2px solid #cfad75;outline-offset:3px}
+.ashen-v86-launch:active:not(:disabled){transform:translateY(2px)}
+.ashen-v86-launch:disabled{opacity:.64;cursor:not-allowed;filter:grayscale(.45)}
+.ashen-v86-fineprint{text-align:center;color:#9da2a0;font:12px/1.5 system-ui;padding:0 12px}
+.ashen-v86-screen .ashen-v86-latest{padding:21px;border-color:#967049;box-shadow:inset 0 0 0 4px #080a0bc9,0 9px 24px #0009;background:linear-gradient(#29231f,#0c1114)}
+.ashen-v86-latest>h3{font:800 21px Georgia,serif;color:#f3d9ac;letter-spacing:.05em}
+.ashen-v86-screen .ashen-v86-active{border:1px solid #aa8557;background:linear-gradient(140deg,#2c261e,#0e1214);padding:16px;box-shadow:inset 0 0 0 4px #0b0d0e,0 8px 18px #0008}
+@media(max-width:1050px){.ashen-v86-sites{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ashen-v86-sites{grid-template-columns:1fr}.ashen-v86-readout{grid-template-columns:1fr}.ashen-v86-screen .ashen-v86-intro{min-height:158px;padding:24px}.ashen-v86-site-art,.ashen-v86-screen .ashen-v86-site-art>img{height:235px;min-height:0}.ashen-v86-flavor{min-height:0}}
+@media(prefers-reduced-motion:reduce){.ashen-v86-site,.ashen-v86-launch,.ashen-v86-site-art>img{transition:none!important}}
