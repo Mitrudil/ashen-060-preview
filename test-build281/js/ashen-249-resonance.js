@@ -230,10 +230,10 @@
     "mode": "simulation-only"
   }
 });
- function evaluate(family,distinctNames){
+ function evaluate(family,artifactNames){
   const config=catalog[family];if(!config)throw Error('Nieznana rodzina artefaktów');
-  if(!Array.isArray(distinctNames))throw Error('Oczekiwano listy osadzonych artefaktów');
-  const count=new Set(distinctNames.filter(x=>typeof x==='string'&&x.trim())).size;
+  if(!Array.isArray(artifactNames))throw Error('Oczekiwano listy osadzonych artefaktów');
+  const count=Math.min(6,artifactNames.filter(x=>typeof x==='string'&&x.trim()).length);
   const tier=count>=6?6:count>=3?3:0;
   return {family,count,tier,category:config.category,bonuses:tier===6?config.at6:tier===3?config.at3:[],simulated:true};
  }

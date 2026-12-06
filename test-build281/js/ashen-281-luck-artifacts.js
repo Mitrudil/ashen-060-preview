@@ -11,12 +11,17 @@
  const LUCK_PER_ARTIFACT=1;
  const RESONANCE_LUCK=Object.freeze({3:1,6:3});
  function compute(sources){
-  const names=new Set();
-  for(const s of Array.isArray(sources)?sources:[]){
-   if(s?.family!==FAMILY||!s?.effect||typeof s?.name!=='string'||!s.name.trim())continue;
-   names.add(s.name.trim());
+  // Pojedynczy UID nie może naliczyć premii kilkukrotnie. Maksymalnie 6
+  // najmocniejszych egzemplarzy jednej rodziny bierze udział w rozliczeniu.
+  const qualified=(Array.isArray(sources)?sources:[]).filter(s=>
+   s?.family===FAMILY&&s?.effect&&typeof s?.name==='string'&&s.name.trim());
+  const seen=new Set(),unique=[];
+  for(const s of qualified){
+   const uid=String(s.uid||'').trim();if(uid&&seen.has(uid))continue;
+   if(uid)seen.add(uid);unique.push(s);
   }
-  const count=names.size,tier=count>=6?6:count>=3?3:0;
+  unique.sort((a,b)=>(Number(b.powerTier)||1)-(Number(a.powerTier)||1));
+  const count=Math.min(6,unique.length),tier=count>=6?6:count>=3?3:0;
   const artifactLuck=count*LUCK_PER_ARTIFACT;
   const resonanceLuck=RESONANCE_LUCK[tier]||0;
   const parts=[];

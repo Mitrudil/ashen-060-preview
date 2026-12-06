@@ -18,7 +18,7 @@
    after=before.filter((_,i)=>i!==idx);
   }else throw Error('Nieznana operacja.');
   const next={...item,socketedArtifacts:after};
-  // Silnik 0.6 sprawdza duplikaty, rodziny i zgodność z kategorią slotu.
+  // Silnik 0.6 dopuszcza powtarzające się egzemplarze i sprawdza kategorię slotu oraz liczbę gniazd.
   engine.compute({items:{[mapped]:{id:next.id,socketCapacity:next.socketCapacity,socketedArtifacts:after}}},catalog);
   return next;
  }

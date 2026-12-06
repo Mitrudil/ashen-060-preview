@@ -10,21 +10,12 @@
  const empty=()=>({damagePct:0,accuracy:0,penetration:0,perception:0,endurance:0,dodge:0,armor:0,hp:0});
  const norm=s=>String(s||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  function snapshot(stock,equippedIds,catalog,simulator){
-  const namesByFamily=new Map(),index=new Map();
-  for(const entry of (catalog||[]))if(entry?.artifact&&entry?.family)index.set(norm(entry.artifact),{name:entry.artifact,family:entry.family});
-  const worn=new Set((equippedIds||[]).filter(Boolean));
-  for(const token of (stock||[])){
-   if(!token?.socketItemUid||!worn.has(token.socketItemUid))continue;
-   const entry=index.get(norm(token.name));if(!entry)continue;
-   if(!namesByFamily.has(entry.family))namesByFamily.set(entry.family,new Set());
-   namesByFamily.get(entry.family).add(entry.name);
+  const resolver=(typeof globalThis!=='undefined'?globalThis.Ashen281GlobalResonance:null);
+  const result={};
+  for(const group of resolver?.fromStock(stock,equippedIds,catalog)||[]){
+   if(group.tier&&simulator?.catalog?.[group.family])result[group.family]=group.tier;
   }
-  const tiers={};
-  for(const [family,names] of namesByFamily){
-   const tier=names.size>=6?6:names.size>=3?3:0;
-   if(tier&&simulator?.catalog?.[family])tiers[family]=tier;
-  }
-  return Object.freeze({...tiers});
+  return Object.freeze(result);
  }
  function activeValue(tiers,simulator,family,stat){
   const tier=tiers?.[family];if(!tier)return 0;

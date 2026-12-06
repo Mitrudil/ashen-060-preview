@@ -1487,10 +1487,11 @@ function equippedArtifactSources(){
   const category=adapter?.categoryOfGameSlot(slot);
   const effects=category&&engine&&catalog?adapter.artifactChoices(catalog,slot,engine):[];
   const label=statsOf(item)?.name||def(item)?.name||item.id;
-  for(const raw of item.socketedArtifacts){
+  for(const [artifactIndex,raw] of item.socketedArtifacts.entries()){
+   const token=state.artifactStock?.find(x=>x.uid===item.socketArtifactUids?.[artifactIndex]&&x.socketItemUid===uid);
    const name=artifactCatalogName(raw)||String(raw||'');
    const data=effects.find(x=>x.name===name);
-   result.push({slot,itemName:label,name,family:data?.family||'Nieznana',effect:data||null});
+   result.push({slot,itemName:label,name,uid:token?.uid||'',powerTier:window.Ashen281GlobalResonance?.powerTier(token?.powerTier)||1,family:data?.family||'Nieznana',effect:data||null});
   }
  }
  return result;
@@ -1504,14 +1505,12 @@ function artifactEffectDescription(entry){
  return `${key} ${Number(value)>=0?'+':''}${value}${suffix}${condition?' · warunkowy':''}`;
 }
 function artifactResonanceOfEquipped(sources){
- const groups=new Map();
- for(const src of sources){if(src.family==='Nieznana')continue;if(!groups.has(src.family))groups.set(src.family,new Set());groups.get(src.family).add(src.name)}
- return [...groups].map(([family,names])=>{
-  const count=names.size;
-  const active=count>=6?6:count>=3?3:0;
-  const cfg=window.Ashen249Resonance?.catalog?.[family];
-  return {family,count,active,names:[...names],cfg};
- });
+ const catalog=window.Ashen060Catalog?.artifact_effects||[];
+ return (window.Ashen281GlobalResonance?.groups(sources,catalog)||[]).map(group=>({
+  family:group.family,count:group.count,total:group.total,active:group.tier,
+  names:group.selected.map(x=>x.name),averagePower:group.averagePower,
+  cfg:window.Ashen249Resonance?.catalog?.[group.family]
+ }));
 }
 function artifactEquippedListHtml(sources,detail=false){
  if(!sources.length)return '<p class="ashen-281-v21-empty">Nie masz osadzonych artefaktów w aktualnie założonym wyposażeniu.</p>';
@@ -1527,7 +1526,7 @@ function artifactEquippedDialogHtml(sources,artifact){
   const current=g.active?g.active+'/6 aktywny':`Brakuje ${3-g.count} do 3/6`;
   return `<div class="ashen-281-v21-resonance-card"><div class="ashen-281-v21-resonance-head"><strong>${escape(g.family)}</strong><b>${g.count}/6</b></div><p>${escape(current)}</p><div class="ashen-281-v21-resonance-tiers"><span class="${g.active===3?'is-active':'is-inactive'}">3/6: ${fmt(g.cfg?.at3)}${g.active===3?' · aktywny':''}</span><span class="${g.active===6?'is-active':'is-inactive'}">6/6: ${fmt(g.cfg?.at6)}${g.active===6?' · aktywny':''}</span></div></div>`;
  }).join('');
- return `<div class="ashen-281-v21-dialog"><h3>Osadzone w Twoim wyposażeniu</h3><p>To konkretne artefakty i przedmioty, z których wynikają premie postaci.</p>${artifactEquippedListHtml(sources,true)}<h3>Łączne premie stałe</h3><div class="ashen-281-v5-effect-chips">${chips||'<span class="small muted">Brak aktywnych premii stałych.</span>'}</div>${artifact.pending.length?`<p class="ashen-281-v21-footnote">Dodatkowo: ${artifact.pending.length} efektów warunkowych, naliczanych tylko po spełnieniu ich warunków.</p>`:''}<h3>Rezonans używanych rodzin</h3>${resonance||'<p class="ashen-281-v21-empty">Brak rodzin artefaktów w aktualnie założonym ekwipunku.</p>'}<p class="ashen-281-v21-footnote">Rezonans wymaga 3 lub 6 różnych artefaktów tej samej rodziny osadzonych w założonym wyposażeniu. Progi się nie sumują. Premie rezonansu są obecnie testowane tylko w lokalnym PvE 0.6, nie w PvP. Nie pokazujemy tutaj nieposiadanych rodzin ani całego katalogu 48 artefaktów.</p></div>`;
+ return `<div class="ashen-281-v21-dialog"><h3>Osadzone w Twoim wyposażeniu</h3><p>To konkretne artefakty i przedmioty, z których wynikają premie postaci.</p>${artifactEquippedListHtml(sources,true)}<h3>Łączne premie stałe</h3><div class="ashen-281-v5-effect-chips">${chips||'<span class="small muted">Brak aktywnych premii stałych.</span>'}</div>${artifact.pending.length?`<p class="ashen-281-v21-footnote">Dodatkowo: ${artifact.pending.length} efektów warunkowych, naliczanych tylko po spełnieniu ich warunków.</p>`:''}<h3>Rezonans używanych rodzin</h3>${resonance||'<p class="ashen-281-v21-empty">Brak rodzin artefaktów w aktualnie założonym ekwipunku.</p>'}<p class="ashen-281-v21-footnote">Rezonans wymaga 3 lub 6 egzemplarzy tej samej rodziny w założonym wyposażeniu. Powtórzone nazwy się liczą; przy nadmiarze uwzględnianych jest maksymalnie sześć najmocniejszych. Progi się nie sumują. Premie rezonansu są obecnie testowane tylko w lokalnym PvE 0.6, nie w PvP. Nie pokazujemy tutaj nieposiadanych rodzin ani całego katalogu 48 artefaktów.</p></div>`;
 }
 
 function artifactResonanceBonusChips(arr,state='active'){
@@ -1544,7 +1543,7 @@ function artifactFamilyInfoCardsHtml(sources){
    const activeBonuses=g.active===6?g.cfg?.at6:g.active===3?g.cfg?.at3:null;
    const plan=window.Ashen248FamilyDesign?.[g.family];
    const familySources=sources.filter(src=>src.family===g.family);
-   return `<article class="ashen-281-v5-set-card ashen-281-v22-family-card ${g.active?'is-active':'is-inactive'}"><div class="ashen-281-v5-set-title"><span class="ashen-281-v5-set-badge ashen-281-v24-badge is-family" aria-hidden="true">${ashenFamilyBadge(g.family)}</span><div><strong>${escape(g.family)}</strong><small>Rodzina artefaktów</small></div><b>${g.count}/6</b><button type="button" class="ashen-281-v16-2-info-button" data-artifact-family-info-trigger aria-label="Szczegóły rodziny artefaktów ${escape(g.family)}" aria-expanded="false" title="Szczegóły tej rodziny"><span aria-hidden="true">i</span></button></div><div class="ashen-281-v5-set-slots" aria-label="Osadzone różne artefakty: ${g.count} z 6">${Array.from({length:6},(_,i)=>`<span class="${i<g.count?'is-owned':''}" aria-hidden="true"></span>`).join('')}</div><p class="ashen-281-v5-set-status">${g.active?'✓':'◇'} ${escape(status)}</p>${activeBonuses?`<div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(activeBonuses,'active')}</div>`:'<p class="ashen-281-v5-set-hint">Rezonans działa od 3 różnych artefaktów tej samej rodziny.</p>'}<template class="ashen-281-v16-2-info-template"><div class="ashen-281-v22-family-dialog"><header><div class="ashen-281-v22-family-mark ashen-281-v24-badge is-family">${ashenFamilyBadge(g.family)}</div><div><small>Rodzina artefaktów · osadzone ${g.count}/6</small></div></header>${plan?`<p class="ashen-281-v22-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v22-family-grid"><div class="ashen-281-v22-family-box ${g.active===3?'is-active':''}"><strong>Rezonans 3/6 ${g.active===3?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at3,g.active===3?'active':'potential')}</div></div><div class="ashen-281-v22-family-box ${g.active===6?'is-active':''}"><strong>Rezonans 6/6 ${g.active===6?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at6,g.active===6?'active':'potential')}</div></div></div><h4>Osadzone artefakty tej rodziny</h4>${artifactEquippedListHtml(familySources,true)}<p class="ashen-281-v22-family-footnote">Rezonans liczy różne artefakty tej samej rodziny osadzone w aktualnie założonym wyposażeniu. Progi 3/6 i 6/6 nie sumują się. Premie rezonansu są obecnie testowane tylko w lokalnym PvE 0.6.</p></div></template></article>`;
+   return `<article class="ashen-281-v5-set-card ashen-281-v22-family-card ${g.active?'is-active':'is-inactive'}"><div class="ashen-281-v5-set-title"><span class="ashen-281-v5-set-badge ashen-281-v24-badge is-family" aria-hidden="true">${ashenFamilyBadge(g.family)}</span><div><strong>${escape(g.family)}</strong><small>Rodzina artefaktów</small></div><b>${g.count}/6</b><button type="button" class="ashen-281-v16-2-info-button" data-artifact-family-info-trigger aria-label="Szczegóły rodziny artefaktów ${escape(g.family)}" aria-expanded="false" title="Szczegóły tej rodziny"><span aria-hidden="true">i</span></button></div><div class="ashen-281-v5-set-slots" aria-label="Osadzone artefakty: ${g.count} z 6">${Array.from({length:6},(_,i)=>`<span class="${i<g.count?'is-owned':''}" aria-hidden="true"></span>`).join('')}</div><p class="ashen-281-v5-set-status">${g.active?'✓':'◇'} ${escape(status)}</p>${activeBonuses?`<div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(activeBonuses,'active')}</div>`:'<p class="ashen-281-v5-set-hint">Rezonans działa od 3 egzemplarzy tej samej rodziny — również identycznych.</p>'}<template class="ashen-281-v16-2-info-template"><div class="ashen-281-v22-family-dialog"><header><div class="ashen-281-v22-family-mark ashen-281-v24-badge is-family">${ashenFamilyBadge(g.family)}</div><div><small>Rodzina artefaktów · osadzone ${g.count}/6</small></div></header>${plan?`<p class="ashen-281-v22-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v22-family-grid"><div class="ashen-281-v22-family-box ${g.active===3?'is-active':''}"><strong>Rezonans 3/6 ${g.active===3?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at3,g.active===3?'active':'potential')}</div></div><div class="ashen-281-v22-family-box ${g.active===6?'is-active':''}"><strong>Rezonans 6/6 ${g.active===6?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at6,g.active===6?'active':'potential')}</div></div></div><h4>Osadzone artefakty tej rodziny</h4>${artifactEquippedListHtml(familySources,true)}<p class="ashen-281-v22-family-footnote">Rezonans liczy wszystkie egzemplarze tej samej rodziny w założonym wyposażeniu, także identyczne. Maksymalnie sześć najmocniejszych. Progi 3/6 i 6/6 nie sumują się. Premie rezonansu są obecnie testowane tylko w lokalnym PvE 0.6.</p></div></template></article>`;
  }).join('')}</div>`;
 }
 function characterBonusesOverviewPanel(){
@@ -3839,15 +3838,15 @@ function artifactFamilyProgressPanel(expanded=false,modal=false){
   if(!a?.socketItemUid||!wornItemIds.has(a.socketItemUid))continue;
   const name=artifactCatalogName(a.name);if(!name)continue;
   const family=catalog.find(e=>e.artifact===name)?.family;if(!family)continue;
-  if(!wornNames.has(family))wornNames.set(family,new Set());
-  wornNames.get(family).add(name);
+  if(!wornNames.has(family))wornNames.set(family,[]);
+  wornNames.get(family).push({name,uid:a.uid,powerTier:a.powerTier});
  }
  if(modal){
   const rows=families.map(family=>{
    const names=[...new Set(catalog.filter(x=>x.family===family).map(x=>x.artifact))];
    const owned=names.filter(name=>present.has(name)).length;
-   const equipped=wornNames.get(family)||new Set();
-   const count=equipped.size;
+   const equipped=wornNames.get(family)||[];
+   const count=Math.min(6,equipped.length);
    const tier=count>=6?6:count>=3?3:0;
    const plan=window.Ashen248FamilyDesign?.[family];
    const numeric=window.Ashen249Resonance?.catalog?.[family];
@@ -3859,29 +3858,29 @@ function artifactFamilyProgressPanel(expanded=false,modal=false){
     return `<div class="ashen-281-v19-tier ${reached?'is-reached':'is-locked'} ${active?'is-current':''}"><span class="ashen-281-v19-tier-label">${reached?'✓':'◇'} Rezonans ${n}/6 ${active?'· aktywny':reached?'· osiągnięty':'· nieaktywny'}</span><span class="ashen-281-v19-tier-effect">${bonusText(values)}</span></div>`;
    }).join('');
    const entries=names.map(name=>{
-    const mounted=equipped.has(name),has=present.has(name);
+    const mounted=equipped.some(x=>x.name===name),has=present.has(name);
     return `<li class="${mounted?'is-socketed':has?'is-owned':'is-missing'}"><span aria-hidden="true">${mounted?'◆':has?'◇':'○'}</span><span>${escape(name)}</span><small>${mounted?'Osadzony':has?'W magazynie':'Nieodkryty'}</small></li>`;
    }).join('');
    const ratio=Math.min(100,count/6*100);
-   return `<article class="ashen-281-v20-family-card ${tier?'is-resonating':''}"><div class="ashen-281-v20-family-summary"><span class="ashen-281-v19-family-title"><strong>${escape(family)}</strong><small>${count>=6?'Rezonans 6/6 aktywny':count>=3?'Rezonans 3/6 aktywny':`Brakuje ${3-count} do rezonansu 3/6`}</small></span><span class="ashen-281-v19-family-quantity">${count}/6 <span>osadzonych</span></span><span class="ashen-281-v19-progress" role="meter" aria-label="Osadzone różne artefakty: ${count} z 6" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${count}"><span style="width:${ratio}%"></span><i class="threshold-3"></i></span><button type="button" class="ashen-281-v20-family-button" data-artifact-family-trigger="${escape(family)}" data-artifact-family-title="${escape(family)}" aria-label="Szczegóły rodziny ${escape(family)}" aria-expanded="false">Szczegóły <span aria-hidden="true">›</span></button></div><template class="ashen-281-v20-family-template"><div class="ashen-281-v20-family-details"><div class="ashen-281-v20-family-meta"><div><strong>Osadzone w ekwipunku:</strong> ${count}/6</div><div><strong>W kolekcji:</strong> ${owned}/6</div><div><strong>Status:</strong> ${count>=6?'Rezonans 6/6 aktywny':count>=3?'Rezonans 3/6 aktywny':'Brak aktywnego rezonansu'}</div></div>${plan?`<p class="ashen-281-v20-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v19-tiers">${milestones}</div><section class="ashen-281-v20-family-catalog"><h3>Katalog rodziny · ${owned}/6 w kolekcji</h3><ul>${entries}</ul></section><p class="ashen-281-v20-family-note">Progi 3/6 i 6/6 nie sumują się. Rezonans liczy różne artefakty tej samej rodziny osadzone w aktualnie założonym wyposażeniu.</p></div></template></article>`;
+   return `<article class="ashen-281-v20-family-card ${tier?'is-resonating':''}"><div class="ashen-281-v20-family-summary"><span class="ashen-281-v19-family-title"><strong>${escape(family)}</strong><small>${count>=6?'Rezonans 6/6 aktywny':count>=3?'Rezonans 3/6 aktywny':`Brakuje ${3-count} do rezonansu 3/6`}</small></span><span class="ashen-281-v19-family-quantity">${count}/6 <span>osadzonych</span></span><span class="ashen-281-v19-progress" role="meter" aria-label="Osadzone artefakty: ${count} z 6" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${count}"><span style="width:${ratio}%"></span><i class="threshold-3"></i></span><button type="button" class="ashen-281-v20-family-button" data-artifact-family-trigger="${escape(family)}" data-artifact-family-title="${escape(family)}" aria-label="Szczegóły rodziny ${escape(family)}" aria-expanded="false">Szczegóły <span aria-hidden="true">›</span></button></div><template class="ashen-281-v20-family-template"><div class="ashen-281-v20-family-details"><div class="ashen-281-v20-family-meta"><div><strong>Osadzone w ekwipunku:</strong> ${count}/6</div><div><strong>W kolekcji:</strong> ${owned}/6</div><div><strong>Status:</strong> ${count>=6?'Rezonans 6/6 aktywny':count>=3?'Rezonans 3/6 aktywny':'Brak aktywnego rezonansu'}</div></div>${plan?`<p class="ashen-281-v20-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v19-tiers">${milestones}</div><section class="ashen-281-v20-family-catalog"><h3>Katalog rodziny · ${owned}/6 w kolekcji</h3><ul>${entries}</ul></section><p class="ashen-281-v20-family-note">Progi 3/6 i 6/6 nie sumują się. Rezonans liczy wszystkie egzemplarze tej samej rodziny w założonym wyposażeniu, także identyczne. Maksymalnie sześć najmocniejszych.</p></div></template></article>`;
   }).join('');
-  return `<section class="ashen-281-v19-resonance"><div class="ashen-281-v19-legend"><strong>8 rodzin · 48 artefaktów</strong><p>Postęp liczy różne artefakty osadzone w aktualnie założonych przedmiotach. Egzemplarze przechowywane tylko w magazynie nie zwiększają rezonansu.</p><p><b>Progi 3/6 i 6/6 nie sumują się.</b> Premie bojowe rezonansu są testowo aktywne tylko w lokalnym PvE 0.6. Kliknij „Szczegóły”, aby otworzyć osobne okno danej rodziny.</p></div><div class="ashen-281-v19-family-list">${rows}</div></section>`;
+  return `<section class="ashen-281-v19-resonance"><div class="ashen-281-v19-legend"><strong>8 rodzin · 48 artefaktów</strong><p>Postęp liczy wszystkie osadzone egzemplarze w założonych przedmiotach, także identyczne; uwzględnia maksymalnie sześć najmocniejszych. Egzemplarze przechowywane tylko w magazynie nie zwiększają rezonansu.</p><p><b>Progi 3/6 i 6/6 nie sumują się.</b> Premie bojowe rezonansu są testowo aktywne tylko w lokalnym PvE 0.6. Kliknij „Szczegóły”, aby otworzyć osobne okno danej rodziny.</p></div><div class="ashen-281-v19-family-list">${rows}</div></section>`;
  }
  const html=families.map(family=>{
   const names=[...new Set(catalog.filter(x=>x.family===family).map(x=>x.artifact))];
-  const owned=names.filter(name=>present.has(name)).length,active=wornNames.get(family)?.size||0;
+  const owned=names.filter(name=>present.has(name)).length,active=Math.min(6,wornNames.get(family)?.length||0);
   const tier=active>=6?'3/6 i 6/6':active>=3?'3/6':'brak';
   const labels=names.map(name=>`<span class="${present.has(name)?'good':'muted'}">${present.has(name)?'◆':'◇'} ${escape(name)}</span>`).join(' · ');
   const plan=window.Ashen248FamilyDesign?.[family];
   const simulator=window.Ashen249Resonance;
   const numeric=simulator?.catalog?.[family];
   const proposal=numeric?`<p class="small muted"><strong>Proponowane wartości (testowo aktywne tylko w PvE 0.6):</strong> 3/6 — ${numeric.at3.map(v=>`${escape(v.stat)} +${v.value}${escape(v.unit)}`).join(' · ')}; 6/6 — ${numeric.at6.map(v=>`${escape(v.stat)} +${v.value}${escape(v.unit)}`).join(' · ')}. Progi są łączne, NIE sumują się.</p>`:'';
-  const calculated=simulator?simulator.evaluate(family,[...(wornNames.get(family)||[])]) : null;
+  const calculated=simulator?simulator.evaluate(family,(wornNames.get(family)||[]).map(x=>x.name)) : null;
   const current=calculated?.tier?`<p class="small"><strong>Symulacja aktualnego wyposażenia:</strong> próg ${calculated.tier}/6 → ${calculated.bonuses.map(v=>`${escape(v.stat)} +${v.value}${escape(v.unit)}`).join(' · ')}. W PvE 0.6 premie bojowe zależą od typu broni, w innych trybach to podgląd.</p>`:'';
   const overview=plan?`<p class="small"><strong>Specjalizacja: ${escape(plan.specialization)}</strong> — ${escape(plan.description)}</p>${proposal}${current}`:'';
   return `<div class="ashen-socket-lab-row" style="display:block"><strong>${escape(family)}</strong> · kolekcja ${owned}/6 · osadzone w założonym ekwipunku: ${active}/6 · rezonans: ${tier}${overview}<p class="small muted">${labels}</p></div>`;
  }).join('');
- return `<details class="ashen-060-in-item" ${expanded?'open':''} style="margin:12px 0"><summary><strong>◈ Kolekcja artefaktów — 8 rodzin / 48 artefaktów</strong></summary><p class="small muted">Każdy z 48 artefaktów ma unikatową nazwę i rodzinę. Progi rezonansu: 3 i 6 różnych rodzajów tej samej rodziny osadzonych w aktualnie założonym wyposażeniu. Premie rezonansu są testowo aktywne tylko w lokalnych walkach PvE 0.6. PvP i łupy pozostają bez zmian, Nomadyczny nadal tylko w podglądzie.</p>${html}</details>`;
+ return `<details class="ashen-060-in-item" ${expanded?'open':''} style="margin:12px 0"><summary><strong>◈ Kolekcja artefaktów — 8 rodzin / 48 artefaktów</strong></summary><p class="small muted">Każdy z 48 artefaktów ma unikatową nazwę i rodzinę. Progi rezonansu: 3 i 6 egzemplarzy tej samej rodziny (także identycznych) osadzonych w aktualnie założonym wyposażeniu. Premie rezonansu są testowo aktywne tylko w lokalnych walkach PvE 0.6. PvP i łupy pozostają bez zmian, Nomadyczny nadal tylko w podglądzie.</p>${html}</details>`;
 }
 function artifactStockPanel(){
  const stock=state.artifactStock||[],free=stock.filter(x=>!x.socketItemUid),used=stock.length-free.length;

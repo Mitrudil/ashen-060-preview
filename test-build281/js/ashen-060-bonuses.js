@@ -32,7 +32,7 @@ function normalizeQuality(q){const aliases={'zwykły':'zwykly','mityczny':'mityc
 function rollSockets(quality,rng=Math.random){const w=SOCKET_WEIGHTS[QUALITY.indexOf(normalizeQuality(quality))];const f=Number(rng());requireCondition(Number.isFinite(f)&&f>=0&&f<1,'Losowanie musi być w [0,1)');let c=0;for(let i=0;i<w.length;i++){c+=w[i]/100;if(f<c)return i}return 3}
 function createLootItem(base,quality,rng=Math.random){requireCondition(base&&typeof base==='object'&&!('sockets' in base)&&!('socketCapacity' in base),'Gniazda można ustalić tylko podczas nowego dropu');const q=normalizeQuality(quality);return {...base,quality:q,socketCapacity:rollSockets(q,rng),socketedArtifacts:[]}}
 function validateItem(item,catalog){requireCondition(item&&typeof item==='object','Brak przedmiotu');const cap=item.socketCapacity;requireCondition(Number.isInteger(cap)&&cap>=0&&cap<=3,'Nieprawidłowa liczba gniazd');const equipped=item.socketedArtifacts||[];requireCondition(Array.isArray(equipped)&&equipped.length<=cap,'Za dużo osadzonych artefaktów');
-const families=new Set(), names=new Set();for(const name of equipped){const effects=catalog.artifact_effects.filter(e=>e.artifact===name);requireCondition(effects.length>0,'Nieznany artefakt: '+name);const fam=effects[0].family;requireCondition(!families.has(fam),'Dwa artefakty tej samej rodziny w jednym przedmiocie');requireCondition(!names.has(name),'Artefakt zdublowany w jednym przedmiocie');families.add(fam);names.add(name)}return true}
+for(const name of equipped){requireCondition(catalog.artifact_effects.some(e=>e.artifact===name),'Nieznany artefakt: '+name)}return true}
 function mod(source,key,value,meta={}){const d=STAT_KEYS[key];requireCondition(d,'Nieobsługiwany klucz premii: '+key);const num=Number(value);requireCondition(Number.isFinite(num),'Nieprawidłowa wartość premii: '+value);return {source,stat_key:d[0],operation:d[1],value:num,activation_condition:'',source_item_id:null,slot_id:null,order:0,...meta}}
 function findSet(catalog,family,kind){return catalog.sets.find(s=>s.name===family&&s.kind===kind)}
 // Projekt zasad 0.6 — tylko w wyraźnym trybie diagnostycznym `setPolicy: auto-v20`.
@@ -82,13 +82,13 @@ for(const [slot,item] of Object.entries(items)){
   const effect=catalog.artifact_effects.find(e=>e.artifact===name&&e.slot_category===cat);
   requireCondition(effect,'Brak efektu '+name+' dla '+cat);
   mods.push(mod('artifact',effect.key,effect.value,{source_item_id:item.id||null,slot_id:slot,activation_condition:effect.condition||'',order:40}));
-  (counts[effect.family] ||= new Set()).add(name);
+  (counts[effect.family] ||= []).push(name);
  }
 }
-// Zatwierdzony kierunek: rezonanse za 3 i 6 ROZNYCH artefaktow jednej rodziny.
+// Rezonans globalny: kazdy osadzony egzemplarz liczy sie, takze identyczny.
 // Sygnaly tylko do podgladu; dokladne premie bojowe pozostaja do balansu.
 for(const [family,names] of Object.entries(counts)){
- const count=names.size;
+ const count=Math.min(6,names.length);
  if(count>=3)signals.push({type:'resonance',family,count,tier:3,active:true,bonuses_pending_balance:true});
  if(count>=6)signals.push({type:'resonance',family,count,tier:6,active:true,bonuses_pending_balance:true});
 }
