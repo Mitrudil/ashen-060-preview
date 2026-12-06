@@ -3458,3 +3458,67 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content{padding:15px 22px 24px}
  .ashen-v86-screen .ashen-v86-site-odds.ashen-frame-mini{padding:20px 23px}
 }
+
+/* ASHEN Build 281 V93 — text safe zones inside ornamental V92 frames.
+   The graphic border is painted ON TOP of content: reserve a genuine 30px
+   gutter, especially on the three-column expedition cards. */
+.ashen-v86-screen .ashen-v86-intro.ashen-frame-major{
+ padding:34px 49px 35px;
+}
+.ashen-v86-screen .ashen-v86-intro.ashen-frame-major:after{
+ inset:22px 38px;
+}
+.ashen-v86-screen .ashen-v86-readout>span.ashen-frame-mini{
+ padding:17px 33px;
+ gap:10px;
+}
+.ashen-v86-screen .ashen-v86-readout>span.ashen-frame-mini>*,
+.ashen-v86-screen .ashen-v86-readout>span.ashen-frame-mini strong{min-width:0;position:relative;z-index:4}
+.ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-art{
+ margin:19px 25px 0;
+ min-height:221px;
+}
+.ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-art>img{height:221px}
+.ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-index{
+ top:11px;left:12px;
+}
+.ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-identity{
+ left:13px;right:13px;bottom:15px;
+}
+.ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content{
+ padding:20px 34px 35px;
+}
+.ashen-v86-screen .ashen-v86-site-odds.ashen-frame-mini{
+ padding:23px 29px;
+}
+.ashen-v86-screen .ashen-v86-site-odds.ashen-frame-mini .ashen-v86-odds-head,
+.ashen-v86-screen .ashen-v86-site-odds.ashen-frame-mini .ashen-v86-odds-values,
+.ashen-v86-screen .ashen-v86-site-odds.ashen-frame-mini .ashen-v88-quality-bar{
+ position:relative;z-index:4;
+}
+.ashen-v86-screen .ashen-v86-site-footnote{
+ padding:12px 0 0;
+ margin:0 0 17px;
+ gap:8px 12px;
+}
+.ashen-v86-screen .ashen-v86-launch.ashen-frame-action{
+ min-height:76px;padding:13px 31px;
+ grid-template-columns:37px minmax(0,1fr) 18px;
+ gap:8px;
+}
+.ashen-v86-screen .ashen-v86-launch.ashen-frame-action .ashen-v86-launch-symbol{
+ width:34px;height:34px;font-size:23px;
+}
+@media (min-width:701px) and (max-width:1250px){
+ .ashen-v86-screen .ashen-v86-readout>span.ashen-frame-mini{padding:16px 27px}
+ .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content{padding:18px 30px 33px}
+ .ashen-v86-screen .ashen-v86-site-odds.ashen-frame-mini{padding:21px 26px}
+ .ashen-v86-screen .ashen-v86-launch.ashen-frame-action{padding:12px 27px;gap:6px;font-size:12px}
+}
+@media (max-width:700px){
+ .ashen-v86-screen .ashen-v86-intro.ashen-frame-major{padding:33px 39px}
+ .ashen-v86-screen .ashen-v86-readout>span.ashen-frame-mini{padding:16px 31px}
+ .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content{padding:19px 32px 32px}
+ .ashen-v86-screen .ashen-v86-site-odds.ashen-frame-mini{padding:22px 28px}
+ .ashen-v86-screen .ashen-v86-launch.ashen-frame-action{padding:12px 28px}
+}
