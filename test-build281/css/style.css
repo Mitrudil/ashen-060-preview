@@ -4191,3 +4191,8 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-global-resources.is-compact .mission-resource .lab{font-size:8px}
  .ashen-premium-shell .ashen-global-resources.is-compact .mission-resource .num{font-size:13px}
 }
+
+
+/* Build 281 V116 — oryginalne ikony menu i surowców. */
+.ashen-nav-icon img{filter:drop-shadow(0 2px 4px rgba(0,0,0,.52)) saturate(.98) brightness(1)}
+.ashen-premium-shell .ashen-global-resources.is-compact .mission-resource .ico img{filter:drop-shadow(0 2px 5px rgba(0,0,0,.5)) saturate(1) brightness(1)}

@@ -3219,30 +3219,30 @@ function bar(label,val,max,color=''){return `<div class="small muted">${label}: 
 function card(title,body){return `<div class="tile"><h3>${title}</h3>${body}</div>`}
 function section(title,body){return `<section class="section"><h2>${title}</h2>${body}</section>`}
 const NAV_MENU_ITEMS=[
- ['character','Postać','mask','survivor'],
- ['messages','Wiadomości','radio','comms'],
- ['inventory','Ekwipunek','pack','gear'],
- ['missions','Wyprawy','scarf','expedition'],
- ['zone','Strefa Anomalii','anomaly','anomaly'],
- ['arena','Starcia','fist','combat'],
- ['pvp','PvP','scope','combat'],
- ['clans','Frakcje','shield','faction'],
- ['expeditions','Ekspedycje','crystal','expedition'],
- ['bunker','Kryjówka','coat','base'],
- ['workshop','Warsztat','coil','craft'],
- ['storage','Magazyn','accessory','gear'],
- ['companion','Towarzysze','mask','companion'],
- ['transport','Transport','pack','transport'],
- ['players','Gracze','scope','survivor'],
- ['reports','Raporty','radio','comms'],
- ['laboratory','Laboratorium · TEST','crystal','lab']
+ ['character','Postać','character','survivor'],
+ ['messages','Wiadomości','messages','comms'],
+ ['inventory','Ekwipunek','inventory','gear'],
+ ['missions','Wyprawy','missions','expedition'],
+ ['zone','Strefa Anomalii','zone','anomaly'],
+ ['arena','Starcia','arena','combat'],
+ ['pvp','PvP','pvp','combat'],
+ ['clans','Frakcje','clans','faction'],
+ ['expeditions','Ekspedycje','expeditions','expedition'],
+ ['bunker','Kryjówka','bunker','base'],
+ ['workshop','Warsztat','workshop','craft'],
+ ['storage','Magazyn','storage','gear'],
+ ['companion','Towarzysze','companion','companion'],
+ ['transport','Transport','transport','transport'],
+ ['players','Gracze','players','survivor'],
+ ['reports','Raporty','reports','comms'],
+ ['laboratory','Laboratorium · TEST','laboratory','lab']
 ];
 function nav(){
  const unread=window.ASHEN_ONLINE?.unreadCount?.()||0;
  return NAV_MENU_ITEMS.map(([k,label,icon,theme])=>{
   const badge=k==='messages'&&unread?`<span class="ashen-nav-badge" aria-label="${unread} nieprzeczytanych wiadomości">${unread}</span>`:'';
   const itemLabel=k==='messages'&&unread?`${label} (${unread})`:label;
-  return `<button data-page="${k}" data-nav="${theme}" class="ashen-nav-button ${page===k?'active':''}" aria-current="${page===k?'page':'false'}"><span class="ashen-nav-icon" aria-hidden="true"><img src="./assets/emblems-v25/${icon}.webp" alt="" decoding="async"></span><span class="ashen-nav-text">${escape(itemLabel)}</span>${badge}</button>`;
+  return `<button data-page="${k}" data-nav="${theme}" class="ashen-nav-button ${page===k?'active':''}" aria-current="${page===k?'page':'false'}"><span class="ashen-nav-icon" aria-hidden="true"><img src="./assets/emblems-v26/${icon}.webp" alt="" decoding="async"></span><span class="ashen-nav-text">${escape(itemLabel)}</span>${badge}</button>`;
  }).join('')
 }
 function home(){return `<div class="hero"><div class="sub">SEKTOR 17 · ROK 2197</div><h1>Witaj na Pustkowiach, ${escape(state.name)}</h1><p class="muted">Świat po Czarnym Świcie nie wybacza błędów. Przeszukuj ruiny, walcz o przetrwanie i zbieraj wyposażenie.</p><button class="primary" data-page="missions">Wyrusz na wyprawę →</button></div><div class="grid">${card('Postać',`<div class="value">Poziom ${state.level}</div>${bar('Doświadczenie',state.xp,xpNeed(),'gold')}`)}${card('Zasoby',`<div class="value">${state.scrap} złomu</div><p>Energia: bez limitu (testy)</p>`)}${card('Przetrwanie',`<div class="value">${state.wins}/${state.battles}</div><p>Wygrane walki / wszystkie walki</p>`)}</div><div class="divider"></div>${card('Sygnał z radiostacji',`<p>Na północ od schronu wykryto aktywność. Pierwsza wyprawa do ruin osiedla jest dostępna już teraz.</p><button data-page="missions">Sprawdź lokacje</button>`)}`}

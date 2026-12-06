@@ -1,7 +1,7 @@
 /* Jedno zrodlo informacji o wersji gry i etapie przebudowy. */
 (function(root){
 'use strict';
-const info=Object.freeze({gameVersion:'0.5.4.1',targetVersion:'0.6.0',modernDropsEnabled:false,stage:115,build:281,release:'281-ASHEN-RESOURCE-BAR-ICONS-V115',label:'Surowce i smuklejszy pasek zasobów V115' });
+const info=Object.freeze({gameVersion:'0.5.4.1',targetVersion:'0.6.0',modernDropsEnabled:false,stage:116,build:281,release:'281-ASHEN-ORIGINAL-ICONS-V116',label:'Oryginalne ikony zasobów i menu V116' });
 root.ASHEN_BUILD=info;
 document.title=`ASHEN — Kroniki Upadku | Build ${info.build} · silnik v${info.gameVersion}`;
 })(window);
