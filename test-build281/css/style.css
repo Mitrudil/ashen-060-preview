@@ -4832,3 +4832,71 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  opacity:1!important;
  cursor:not-allowed!important;
 }
+
+
+/* Build 281 V126 — Wyprawy: smukłe, prawdziwe ramy metalowe ASHEN.
+   Wyłącznie ramki i ich bezpieczne marginesy — bez zmian mechaniki i grafiki lokacji.
+   Zachowane border-image z panel-metal.webp; brak rysowania metalu w CSS. */
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-major::before,
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-panel::before,
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-latest.ashen-frame-major::before{
+ border-width:12px 15px!important;
+ border-image-width:12px 15px!important;
+ border-image-source:url('../assets/ui-281/panel-metal.webp')!important;
+ border-image-slice:48 69 48 69 fill!important;
+ border-image-repeat:stretch!important;
+}
+/* Nagłówek korzysta z ilustracji ruin, dlatego nie wypełniamy środka metalem. */
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-intro.ashen-frame-major::before{
+ border-image-slice:48 69 48 69!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-mini::before,
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-action::before{
+ border-width:10px 12px!important;
+ border-image-width:10px 12px!important;
+ border-image-source:url('../assets/ui-281/panel-metal.webp')!important;
+ border-image-slice:48 69 48 69 fill!important;
+}
+/* Odchudzenie dużych kart i ostrożne zachowanie stref tekstu. */
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-intro.ashen-frame-major{
+ padding:25px 31px 27px!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel{
+ padding:20px 21px 22px!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-art{
+ margin:5px 5px 0!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content{
+ padding:17px 6px 6px!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-latest.ashen-frame-major{
+ padding:23px 27px 25px!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-readout>span.ashen-frame-mini{
+ padding:12px 20px!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site-odds.ashen-frame-mini{
+ padding:14px 16px!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-launch.ashen-frame-action{
+ padding:11px 20px!important;
+}
+@media(max-width:700px){
+ .ashen-premium-shell .ashen-v86-screen .ashen-frame-major::before,
+ .ashen-premium-shell .ashen-v86-screen .ashen-frame-panel::before,
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-latest.ashen-frame-major::before{
+  border-width:10px 12px!important;border-image-width:10px 12px!important;
+ }
+ .ashen-premium-shell .ashen-v86-screen .ashen-frame-mini::before,
+ .ashen-premium-shell .ashen-v86-screen .ashen-frame-action::before{
+  border-width:8px 10px!important;border-image-width:8px 10px!important;
+ }
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-intro.ashen-frame-major{padding:21px 24px!important}
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel{padding:16px 16px 18px!important}
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content{padding:14px 5px 5px!important}
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-latest.ashen-frame-major{padding:19px 21px 21px!important}
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-readout>span.ashen-frame-mini{padding:10px 15px!important}
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-site-odds.ashen-frame-mini{padding:12px 13px!important}
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-launch.ashen-frame-action{padding:10px 15px!important}
+}
