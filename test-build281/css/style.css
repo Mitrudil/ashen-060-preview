@@ -4783,3 +4783,52 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 @container (max-width:680px){
  .ashen-premium-shell .paperdoll .slot-anchor{grid-template-columns:54px minmax(0,1fr)!important}
 }
+
+/* Build 281 V125 — trzy WŁAŚCIWE grafiki akcji w otwartym presecie.
+   Wcześniejsze reguły V90/V122 miały większą specyficzność i nadpisywały
+   pliki selected/danger. Nie imitujemy metalu w CSS. */
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets .ashen-v89-preset-actions button {
+ background:transparent!important;
+ border-style:solid!important;
+ border-color:transparent!important;
+ border-width:11px 15px!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;
+ border-image-width:11px 15px!important;
+ border-image-repeat:stretch!important;
+ box-shadow:none!important;
+ border-radius:0!important;
+ clip-path:none!important;
+ text-shadow:0 2px 3px #000!important;
+ color:#f3dcaf!important;
+ filter:none!important;
+ opacity:1!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets .ashen-v89-preset-actions button[data-preset-load]:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+ color:#fff1cf!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets .ashen-v89-preset-actions button[data-preset-clear]:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/danger.webp')!important;
+ color:#ffe0d5!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets .ashen-v89-preset-actions button[data-preset-save]:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ color:#ebddc4!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets .ashen-v89-preset-actions button:not(:disabled):hover{
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
+ filter:brightness(1.06)!important;
+ transform:translateY(-1px);
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets .ashen-v89-preset-actions button[data-preset-clear]:not(:disabled):hover{
+ border-image-source:url('../assets/ui/buttons-v121/danger.webp')!important;
+ filter:brightness(1.23)!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets .ashen-v89-preset-actions button:disabled{
+ border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
+ color:#9f9b94!important;
+ filter:none!important;
+ opacity:1!important;
+ cursor:not-allowed!important;
+}
