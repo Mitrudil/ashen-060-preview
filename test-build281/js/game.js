@@ -2823,6 +2823,20 @@ function bunkerLabPanel(){
 }
 // ASHEN Build 281 V6 — wydzielone narzędzia testowe, bez zmian algorytmów.
 // Wyniki symulacji oraz planer pozostają lokalne; ustawienia Starć wpływają na tryb testowy.
+// Build 281 V99 — narzedzia Strefy Anomalii sa dostepne tylko w Laboratorium.
+function zoneLaboratoryPanel(){
+ if(!window.AshenZone239)return '<p class="muted">Moduł Strefy jest niedostępny.</p>';
+ const session=zone239Read();
+ const active=!!session&&session.status!=='finished';
+ const options=window.AshenZone239.fullStories.map(story=>`<option value="${escape(story.id)}" ${story.id===session?.story?'selected':''}>${escape(story.region)} · ${escape(story.title)}</option>`).join('');
+ const noReward=`<div class="panel"><h4>Powtórki bez nagród</h4><p>Dowolna historia, bez PD, surowców i artefaktów. Rezonator zachowuje termin regeneracji.</p><label for="zone-253-story">Historia testowa</label><select id="zone-253-story" aria-label="Historia do testowania">${options}</select><button type="button" data-zone-test-253="1" ${active?'disabled':''}>Uruchom próbę bez nagród</button>${active?'<p class="small muted">Zakończ obecną historię, aby rozpocząć następną próbę.</p>':''}</div>`;
+ const tests=[];
+ if(zone245CanRewardTest())tests.push('<button type="button" data-zone-reward-test="1">Jednorazowy test nagród Build 245</button>');
+ if(zone246CanRewardTest())tests.push('<button type="button" data-zone-reward-test-246="1">Jednorazowy test nagród Build 246</button>');
+ if(zone251CanTest())tests.push('<button type="button" data-zone-test-251="1">Jednorazowy test historii Build 251</button>');
+ if(zone252CanTest())tests.push(`<label for="zone-252-test-story">Historia do próby z nagrodami</label><select id="zone-252-test-story">${options}</select><button type="button" data-zone-test-252="1">Jednorazowy test Build 252 z nagrodami</button>`);
+ return `<div class="ashen-zone-lab-controls">${noReward}<details class="panel"><summary>Zaawansowane testy nagród — mogą zmienić zapis postaci</summary><p class="small muted">Próby uruchamiają rzeczywiste rozliczenia i mogą rozpocząć kolejne 72 godziny regeneracji. Korzystaj z kont testowych.</p>${tests.join('')||'<p class="small muted">Brak obecnie dostępnych jednorazowych testów.</p>'}</details><button type="button" data-page="zone">Przejdź do Strefy Anomalii</button></div>`;
+}
 function laboratory(){
  return section('Laboratorium',`<div class="ashen-281-v6-laboratory">
   <div class="ashen-281-v6-lab-hero"><span>WYDZIELONA STREFA TESTERA · BUILD 281 V6</span><h3>Laboratorium Pustkowi</h3>
@@ -2844,6 +2858,8 @@ function laboratory(){
   <div class="ashen-281-v6-lab-section">${zLabPanel()}</div>
   <div class="ashen-281-v6-lab-head"><span>08 · TESTOWE ARTEFAKTY</span><h3>Przydział artefaktów do testów</h3><p>Jednorazowy przydział zmienia zapis aktualnej postaci. Stan kolekcji znajdziesz w Magazynie.</p></div>
   <div class="ashen-281-v6-lab-section panel section"><button data-artifact-test-pack ${state.artifactTestPack237?'disabled':''}>Przydziel 3 artefakty testowe (jednorazowo)</button></div>
+  <div class="ashen-281-v6-lab-head"><span>09 · TESTY STREFY ANOMALII</span><h3>Historie i próby nagród</h3><p>Próby oraz narzędzia diagnostyczne przeniesione ze Strefy. Zwykła rozgrywka nie pokazuje tych opcji.</p></div>
+  <div class="ashen-281-v6-lab-section">${zoneLaboratoryPanel()}</div>
  </div>`);
 }
 function arena(){
@@ -5145,52 +5161,10 @@ function zone253JournalAndTest(){
   group.appendChild(list);journal.appendChild(group);
  }
  host.insertBefore(journal,host.firstChild.nextSibling);
- if(session&&session.status!=='finished')return; // zachowujemy jedną aktywną historię
- const testing=document.createElement('section');testing.className='panel ashen-zone-253-testing';
- const title=document.createElement('h3');title.textContent='Tryb testowy · 36 historii bez limitu';testing.appendChild(title);
- const info=document.createElement('p');info.className='small muted';info.textContent='Możesz wielokrotnie przetestować dowolną historię — również w trakcie 72-godzinnej regeneracji. Powtórki nie dają PD, surowców ani artefaktów i nie przesuwają terminu Rezonatora.';testing.appendChild(info);
- const picker=document.createElement('select');picker.id='zone-253-story';picker.setAttribute('aria-label','Historia do testowania');
- for(const story of all){const option=document.createElement('option');option.value=story.id;option.textContent=story.region+' · '+story.title;if(story.id===session?.story)option.selected=true;picker.appendChild(option)}
- testing.appendChild(picker);
- const btn=document.createElement('button');btn.type='button';btn.className='primary';btn.dataset.zoneTest253='1';btn.textContent='Rozpocznij test wybranej historii · bez nagród';testing.appendChild(btn);
- host.insertBefore(testing,journal.nextSibling);
+
 }
 
 zone253JournalAndTest();
-// Build 245: opcja widoczna tylko dla ukonczonej historii w czasie cooldownu.
-if(page==='zone'&&zone245CanRewardTest()){
- const doneSection=document.querySelector('.ashen-zone-239');
- const testDetails=doneSection?.querySelector('.ashen-zone-resonator');
- if(testDetails){
-  const p=document.createElement('p');p.className='small muted';
-  p.textContent='Jednorazowe wejscie do sprawdzenia nagrod Build 244/245. To normalna przygoda z prawdziwym losowaniem, niezalezna od przycisku powtorki bez nagrod. Po zakonczeniu ruszy 72-godzinny licznik.';
-  const b=document.createElement('button');b.type='button';b.setAttribute('data-zone-reward-test','1');
-  b.textContent='Testuj nagrody teraz (jednorazowo)';
-  testDetails.insertAdjacentElement('afterend',p);p.insertAdjacentElement('afterend',b);
- }
-}
-if(page==='zone'&&zone252CanTest()){
- const panel=document.querySelector('.ashen-zone-239 .ashen-zone-resonator');
- if(panel){const sel=document.createElement('select');sel.id='zone-252-test-story';sel.setAttribute('aria-label','Wybierz historię do testu Build 252');
- window.AshenZone239.fullStories.forEach(t=>{const option=document.createElement('option');option.value=t.id;option.textContent=t.region+' · '+t.title;sel.appendChild(option)});
- const b=document.createElement('button');b.type='button';b.setAttribute('data-zone-test-252','1');b.textContent='Testuj wybraną historię 252 (jednorazowo, z nagrodami)';
- const info=document.createElement('p');info.className='small muted';info.textContent='Jednorazowy test Build 252 podczas regeneracji; pełne nagrody i prawdziwe zakończenie.';panel.appendChild(info);panel.appendChild(sel);panel.appendChild(b);}
-}
-if(page==='zone'&&zone251CanTest()){
- const panel=document.querySelector('.ashen-zone-239 .ashen-zone-resonator');
- if(panel){const b=document.createElement('button');b.type='button';b.setAttribute('data-zone-test-251','1');b.textContent='Testuj: Dom pod korzeniami (jednorazowo, z nagrodami)';
- const info=document.createElement('p');info.className='small muted';info.textContent='Jednorazowe wejście testowe Build 251 z pełną historią i losowaniem łupów, bez oczekiwania 72 godzin.';panel.appendChild(info);panel.appendChild(b);}
-}
-if(page==='zone'&&zone246CanRewardTest()){
- const panel=document.querySelector('.ashen-zone-239');
- const testDetails=panel?.querySelector('details:last-of-type');
- if(testDetails){
-  const p=document.createElement('p');p.className='small muted';
-  p.textContent='Jednorazowe wejscie Build 246 z prawdziwymi nagrodami etapowymi. Nie resetuje postaci. Po zakonczeniu ruszy normalne 72-godzinne odliczanie.';
-  const b=document.createElement('button');b.type='button';b.setAttribute('data-zone-reward-test-246','1');
-  b.textContent='Testuj nowe nagrody 246 (jednorazowo)';testDetails.appendChild(p);testDetails.appendChild(b);
- }
-}
 const preview060Restored=document.querySelector('.ashen-060-in-item');
 if(preview060WasOpen&&preview060Restored)preview060Restored.open=true;
 const preview060RestoredDialog=document.querySelector('.ashen-item-modal');
@@ -5372,12 +5346,12 @@ function updateZoneResonator(){
  const fill=bar?.querySelector('span');if(fill)fill.style.width=pct+'%';
 }
 
-function act(e){if(zone255EquipmentLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-preset-save],[data-preset-clear],[data-lock],[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie jest zablokowane podczas aktywnej wyprawy, historii Strefy lub po potwierdzonym przyjęciu do ekspedycji klanowej.';render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.RESONATOR_COOLDOWN_MS:null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:Math.min(15,explorationStats().luck)}));render()}catch(err){message=err.message;render()}return}
+function act(e){if(zone255EquipmentLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-preset-save],[data-preset-clear],[data-lock],[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie jest zablokowane podczas aktywnej wyprawy, historii Strefy lub po potwierdzonym przyjęciu do ekspedycji klanowej.';render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.RESONATOR_COOLDOWN_MS:null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:Math.min(15,explorationStats().luck)}));page='zone';render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-start')){try{if(state.mission)throw Error('Nie można wejść do Strefy w trakcie zwykłej wyprawy.');const current=zone239Read();if(!current||window.AshenZone239.resonator(current).ready)zone239Write(window.AshenZone239.initial({story:b.dataset.zoneStart,luck:Math.min(15,explorationStats().luck)}));else throw Error('Rezonator nadal się regeneruje lub przygoda trwa.');render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-reward-test')){try{zone245StartRewardTest();render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-reward-test-246')){try{zone246StartRewardTest();render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-test-252')){try{zone252StartTest(document.getElementById('zone-252-test-story')?.value);render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-test-251')){try{zone251StartTest();render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-reward-test')){try{zone245StartRewardTest();page='zone';render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-reward-test-246')){try{zone246StartRewardTest();page='zone';render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-test-252')){try{zone252StartTest(document.getElementById('zone-252-test-story')?.value);page='zone';render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-test-251')){try{zone251StartTest();page='zone';render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-choice')){try{if(state.mission)throw Error('Nie można testować Strefy podczas wyprawy.');const session=zone239Read();zone254VerifySnapshot(session);window.AshenZone239.pick(session,Number(b.dataset.zoneChoice),session.startAttributes||attrs());if(session.status==='finished'&&session.rewardSystemVersion===244&&!session.testMode){const catalog=window.Ashen060Catalog?.artifact_effects||[];const names=[...new Set(catalog.map(x=>x.artifact).filter(Boolean))];window.AshenZone244Rewards.roll(session,{names});window.AshenZone244Rewards.enrich(session);}zone239Write(session);if(session.reward)zone244Claim(session);render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-fight')){try{
  if(state.mission)throw Error('Nie można walczyć w Strefie podczas wyprawy.');
@@ -5390,7 +5364,7 @@ if(b.hasAttribute('data-zone-fight')){try{
  const report=fight(enemy,{combat060:true,recordRounds:true});
  window.AshenZone239.setCombat(session,{...report,enemy:enemy.name,advantage:event.advantage});zone239Write(session);render();
  }catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-reset')){try{const current=zone239Read();if(current?.reward&&!current.rewardClaimed)zone244Claim(current);zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil:current?.testMode&&Number.isFinite(current.testCooldownUntil)?current.testCooldownUntil:current?.finishedAt?current.finishedAt+window.AshenZone239.RESONATOR_COOLDOWN_MS:null,story:document.getElementById('ashen-zone-test-story')?.value||current?.story,luck:Math.min(15,explorationStats().luck)}));render()}catch(err){message=err.message;render()}return}
+
 if(b.dataset.mailFolder){mailFolder=b.dataset.mailFolder;mailOpenedId=null;mailComposeTo=null;render();return}if(b.dataset.mailCompose){mailComposeTo='';mailOpenedId=null;render();return}if(b.dataset.mailCancel){mailComposeTo=null;render();return}if(b.dataset.mailOpen){mailOpen(b.dataset.mailOpen);return}if(b.dataset.mailBack){mailOpenedId=null;render();return}if(b.dataset.mailReply){mailComposeTo=b.dataset.mailReply;mailOpenedId=null;render();return}if(b.dataset.mailSend){try{mailSend($('mail-target')?.value,$('mail-body')?.value)}catch(err){message=err.message;render()}return}if(b.dataset.mailReport){setPage('pvp');message='Historyczne raporty offline nie są już obsługiwane. Nowe raporty znajdziesz w PvP online.';render();return}if(b.dataset.devPanel){devPanelOpen=!devPanelOpen;if(!devPanelOpen)devPendingResetId=null;render();return}if(b.dataset.devCreate){try{devCreateProfile()}catch(err){message=err.message;render()}return}if(b.dataset.devSwitch){try{devSwitch(b.dataset.devSwitch)}catch(err){message=err.message;render()}return}if(b.dataset.devDelete){try{devDeleteProfile(b.dataset.devDelete)}catch(err){message=err.message;render()}return}if(b.dataset.devResetCancel){devPendingResetId=null;render();return}if(b.dataset.devResetConfirm){try{devResetTestProfile(b.dataset.devResetConfirm)}catch(err){message=err.message;render()}return}if(b.dataset.devReset){try{devAskResetTestProfile(b.dataset.devReset)}catch(err){message=err.message;render()}return}if(b.hasAttribute('data-artifact-test-pack')){try{grantArtifactTestPack()}catch(err){message=err.message}render();return}if(b.hasAttribute('data-socket-install')||b.hasAttribute('data-socket-remove')){
  try{
   const installing=b.hasAttribute('data-socket-install');
