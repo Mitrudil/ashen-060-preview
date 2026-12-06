@@ -4434,3 +4434,62 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 }
 .ashen-premium-shell .ashen-mail-page .ashen-mail-button:focus-visible {outline:2px solid #ffc778;outline-offset:3px}
 @media (max-width:560px){.ashen-premium-shell .ashen-mail-page .ashen-mail-button {min-height:42px;padding:9px 13px;font-size:12px;white-space:normal;text-align:center}}
+
+/* Build 281 V121 — rzeczywiste graficzne przyciski ASHEN.
+   9-slice zachowuje metalowe narożniki, CSS wyłącznie rozciąga tło i rozmieszcza napisy. */
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button {
+ position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ box-sizing:border-box;min-height:53px;max-width:100%;padding:8px 14px!important;
+ margin:0;border-style:solid!important;border-color:transparent!important;
+ border-width:12px 16px!important;border-radius:0!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;
+ border-image-width:12px 16px!important;
+ border-image-outset:0!important;border-image-repeat:stretch!important;
+ background:transparent!important;clip-path:none!important;box-shadow:none!important;
+ filter:none;color:#f5ddaf!important;
+ font:700 13px/1.1 Georgia,serif;letter-spacing:.015em;text-shadow:0 2px 3px #000!important;
+ white-space:nowrap;cursor:pointer;transition:transform .12s ease,filter .12s ease;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button::before,
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button::after{content:none!important;display:none!important;background:none!important}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button:hover:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
+ background:transparent!important;filter:none!important;transform:translateY(-1px);
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button:active:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;
+ background:transparent!important;filter:none!important;transform:translateY(1px);
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button.primary:not(:disabled),
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button[data-online-mail-folder].primary:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+ background:transparent!important;filter:none!important;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button.primary:hover:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button-danger:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/danger.webp')!important;
+ background:transparent!important;color:#ffddce!important;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button-danger:hover:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/danger.webp')!important;
+ filter:brightness(1.25)!important;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button-danger:active:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/danger.webp')!important;
+ filter:brightness(.92)!important;transform:translateY(1px);
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button:disabled{
+ border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
+ background:transparent!important;opacity:1!important;filter:none!important;
+ color:#9c978f!important;cursor:not-allowed!important;transform:none!important;
+ text-shadow:0 1px 2px #000!important;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button:focus-visible{outline:2px solid #ffc778;outline-offset:3px}
+@media(max-width:560px){
+ .ashen-premium-shell .ashen-mail-page .ashen-mail-button{
+  min-height:51px;padding:8px 11px!important;font-size:12px;white-space:normal;text-align:center;
+ }
+}
