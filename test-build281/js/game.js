@@ -5219,31 +5219,37 @@ function zone103RegionUnlocked(i){
  const previous=window.AshenZone239.regions[i-1];
  return arenaData().highest>=i*10&&window.AshenZone239.fullStories.some(s=>s.region===previous&&zone103StoryCompleted(s));
 }
-// V104 — jeden wspólny Rezonator dla wszystkich pięciu regionów.
-// Migracja V103: do czasu wspólnego przyjmujemy najpóźniejszy już zapisany termin.
-// Raz zmigrowany zapis nie pobiera ponownie starych liczników.
-function zone104SharedUntil(){
- if(!state.zone104Migrated){
-  const old=state.zoneRegionCooldowns&&typeof state.zoneRegionCooldowns==='object'?Object.values(state.zoneRegionCooldowns):[];
-  const legacy=old.reduce((max,v)=>Math.max(max,Number(v)||0),0);
-  state.zoneSharedCooldownUntil=Math.max(Number(state.zoneSharedCooldownUntil)||0,legacy);
-  state.zone104Migrated=true;save();
+// V105: jedna aktywna historia, lecz osobne czasy regeneracji dla każdego regionu.
+// Migracja V104: nie rozlewamy dawnego wspólnego terminu na pozostałe regiony.
+// Termin ostatniej zwykłej historii przypisujemy tylko jej regionowi;
+// wcześniejsze terminy V103 pozostają zachowane.
+function zone105Cooldowns(){
+ if(!state.zoneRegionCooldowns||typeof state.zoneRegionCooldowns!=='object')state.zoneRegionCooldowns={};
+ const cooldowns=state.zoneRegionCooldowns;
+ if(!state.zone105Migrated){
+  const session=zone239Read();
+  if(session?.status==='finished'&&!session.testMode&&Number.isFinite(session.finishedAt)){
+   const region=window.AshenZone239.regionOfStory(session.story);
+   const until=session.finishedAt+window.AshenZone239.regionCooldownMs(region);
+   cooldowns[region]=Math.max(Number(cooldowns[region])||0,until);
+   if(!session.zone103Recorded){session.zone103Recorded=true;localStorage.setItem(zone239StorageKey(),JSON.stringify(session));}
+  }
+  state.zone105Migrated=true;
+  save();
  }
- return Math.max(0,Number(state.zoneSharedCooldownUntil)||0);
+ return cooldowns;
 }
 function zone103Context(){
  const session=zone239Read();
- let sharedUntil=zone104SharedUntil();
- // Zabezpieczenie migracji starszego ukończonego biegu, również z V102.
+ const cooldowns=zone105Cooldowns();
  if(session?.status==='finished'&&!session.testMode&&Number.isFinite(session.finishedAt)&&!session.zone103Recorded){
   const region=window.AshenZone239.regionOfStory(session.story);
-  sharedUntil=Math.max(sharedUntil,session.finishedAt+window.AshenZone239.regionCooldownMs(region));
-  state.zoneSharedCooldownUntil=sharedUntil;
-  session.zone103Recorded=true;zone239Write(session);save();
+  cooldowns[region]=Math.max(Number(cooldowns[region])||0,session.finishedAt+window.AshenZone239.regionCooldownMs(region));
+  session.zone103Recorded=true;localStorage.setItem(zone239StorageKey(),JSON.stringify(session));save();
  }
- return {showRegions:true,active:!!session&&session.status!=='finished',unlocked:window.AshenZone239.regions.map((_,i)=>zone103RegionUnlocked(i)),sharedUntil};
+ return {showRegions:true,active:!!session&&session.status!=='finished',unlocked:window.AshenZone239.regions.map((_,i)=>zone103RegionUnlocked(i)),cooldowns};
 }
-function zone103Cooldowns(){if(!state.zoneRegionCooldowns||typeof state.zoneRegionCooldowns!=='object')state.zoneRegionCooldowns={};return state.zoneRegionCooldowns;}
+function zone103Cooldowns(){return zone105Cooldowns();}
 function zone239StorageKey(){return KEY+':zone239:'+devActiveId()}
 function zone239Read(){try{const x=localStorage.getItem(zone239StorageKey());return x?JSON.parse(x):null}catch{return null}}
 // Build 245: jednorazowe wejscie testowe Z NAGRODAMI po wprowadzeniu Build 244.
@@ -5309,7 +5315,7 @@ function zone251StartTest(){
  try{zone239Write(window.AshenZone239.initial({story:'dom-pod-korzeniami',luck:Math.min(15,explorationStats().luck)}));}
  catch(err){localStorage.removeItem(key);throw err;}
 }
-function zone239Write(x){if(x&&x.status==='finished'&&!x.testMode&&Number.isFinite(x.finishedAt)){const region=window.AshenZone239.regionOfStory(x.story);if(!x.zone103Recorded){state.zoneSharedCooldownUntil=Math.max(zone104SharedUntil(),x.finishedAt+window.AshenZone239.regionCooldownMs(region));x.zone103Recorded=true;save();}}if(x&&(x.status==='playing'||x.status==='combat_pending')&&!x.equipmentSnapshot)x.equipmentSnapshot=zone254Snapshot();if(x&&x.equipmentSnapshot&&!x.startAttributes)x.startAttributes=attrs();const key=zone239StorageKey();const str=JSON.stringify(x);localStorage.setItem(key,str);if(localStorage.getItem(key)!==str)throw Error('Nie udało się potwierdzić zapisu sceny Strefy.')}
+function zone239Write(x){if(x&&x.status==='finished'&&!x.testMode&&Number.isFinite(x.finishedAt)){const region=window.AshenZone239.regionOfStory(x.story);if(!x.zone103Recorded){const cooldowns=zone105Cooldowns();cooldowns[region]=Math.max(Number(cooldowns[region])||0,x.finishedAt+window.AshenZone239.regionCooldownMs(region));x.zone103Recorded=true;save();}}if(x&&(x.status==='playing'||x.status==='combat_pending')&&!x.equipmentSnapshot)x.equipmentSnapshot=zone254Snapshot();if(x&&x.equipmentSnapshot&&!x.startAttributes)x.startAttributes=attrs();const key=zone239StorageKey();const str=JSON.stringify(x);localStorage.setItem(key,str);if(localStorage.getItem(key)!==str)throw Error('Nie udało się potwierdzić zapisu sceny Strefy.')}
 // Build 244: rozliczenie tylko raz. Idempotencja w tym samym zapisie co magazyn i zlom.
 // Po awarii pomiedzy zapisem wyniku a nadaniem nagrody mozna bezpiecznie wznowic.
 function zone244Claim(session){
@@ -5388,7 +5394,7 @@ if(b.hasAttribute('data-zone-region')){try{
  if(!Number.isInteger(i)||i<0||i>=regions.length||!zone103RegionUnlocked(i))throw Error('Ten region jest zablokowany.');
  if(state.mission)throw Error('Nie można wejść do Strefy podczas wyprawy.');
  const current=zone239Read();if(current&&current.status!=='finished')throw Error('Dokończ rozpoczętą historię.');
- const region=regions[i];if(zone104SharedUntil()>Date.now())throw Error('Wspólny Rezonator nadal się regeneruje. W tym czasie nie można wejść do żadnego regionu.');
+ const region=regions[i];if((Number(zone105Cooldowns()[region])||0)>Date.now())throw Error('Wybrany region nadal się regeneruje. Możesz wybrać inny gotowy region.');
  if(current?.reward&&!current.rewardClaimed)zone244Claim(current);
  const story=window.AshenZone239.randomStory(region);
  zone239Write(window.AshenZone239.initial({story,luck:Math.min(15,explorationStats().luck)}));render();

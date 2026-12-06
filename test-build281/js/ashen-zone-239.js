@@ -61,7 +61,7 @@ const legacyStories=[{id:'ostatni-sygnal',title:'Ostatni sygnał',region:'Martwy
 const regions=['Martwy Las','Złamany Wiadukt','Kordon Skażenia','Pęknięte Archiwum','Serce Anomalii'];
 const REGION_HOURS=[12,24,36,48,72];
 const REGION_BASE_CHANCES=[27,47,64,78,87]; // % na dowolny artefakt, przed modyfikatorami
-const RESONATOR_COOLDOWN_MS=72*60*60*1000; // zachowane dla historycznych testów; V104 używa wspólnego terminu
+const RESONATOR_COOLDOWN_MS=72*60*60*1000; // historyczna stała; V105 używa osobnych liczników regionów
 const advancedStories=legacyStories.filter(x=>x.region==='Serce Anomalii');
 // Zachowujemy wszystkie 36 historii, rozdzielając dawne Serce pomiędzy trzy dalsze regiony.
 const advancedRegionById=Object.fromEntries(advancedStories.map((x,i)=>[x.id,regions[2+Math.floor(i/4)]]));
@@ -84,23 +84,24 @@ function resonator(session,now=Date.now()){
 function resonatorPanel(session,now=Date.now()){
  const r=resonator(session,now);
  if(r.active)return `<div class="panel ashen-zone-resonator"><h3>◉ REZONATOR · AKTYWNA HISTORIA</h3><p class="small muted">Dokończ pięć scen, aby móc ponownie wejść do Strefy.</p></div>`;
- if(r.ready)return `<div class="panel ashen-zone-resonator"><h3>◉ REZONATOR · GOTOWY</h3><p class="small muted">Wybierz region. Po zakończeniu opowieści cały Rezonator będzie regenerował się przez czas przypisany do wybranego obszaru.</p></div>`;
+ if(r.ready)return `<div class="panel ashen-zone-resonator"><h3>◉ REZONATOR · GOTOWY</h3><p class="small muted">Wybierz region. Każdy region regeneruje się niezależnie. Jednocześnie możesz prowadzić tylko jedną historię.</p></div>`;
  const pct=Math.max(0,Math.min(100,Math.floor((1-r.remaining/r.duration)*100)));
  return `<div class="panel ashen-zone-resonator" data-resonator-regenerating="1"><h3>◉ REZONATOR · REGENERACJA</h3><div class="ashen-zone-recharge" role="progressbar" aria-label="Postęp regeneracji" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div><p><strong class="ashen-zone-remaining">Pozostało: ${cooldownLabel(r.remaining)}</strong></p></div>`;
 }
 function regionCards(context={}){
  const unlocked=Array.isArray(context.unlocked)?context.unlocked:[true,false,false,false,false];
- const sharedUntil=Number(context.sharedUntil)||0;
+ const cooldowns=context.cooldowns&&typeof context.cooldowns==='object'?context.cooldowns:{};
  const active=context.active===true;
- const sharedRemaining=Math.max(0,sharedUntil-Date.now());
- const commonStatus=active?'Historia trwa — Rezonator jest zajęty.':sharedRemaining>0?'Wspólny Rezonator regeneruje się: '+cooldownLabel(sharedRemaining):'Wspólny Rezonator gotowy — wybierz region.';
+ const now=Date.now();
+ const hasReady=regions.some((region,i)=>unlocked[i]&&!active&&(Number(cooldowns[region])||0)<=now);
+ const commonStatus=active?'Jedna historia jest w toku — ukończ ją przed następną.':hasReady?'Możesz wybrać jeden z gotowych regionów.':'Wszystkie odblokowane regiony regenerują się niezależnie.';
  return `<div class="ashen-zone-v104-common"><strong>◉ ${esc(commonStatus)}</strong></div><div class="ashen-zone-v103-regions">${regions.map((region,i)=>{
   const count=fullStories.filter(s=>s.region===region).length;
-  const left=Math.max(0,sharedUntil-Date.now());
+  const left=Math.max(0,(Number(cooldowns[region])||0)-now);
   const locked=!unlocked[i];
-  const reason=locked?`Wymaga: Starcie ${i*10} i ukończenie historii w poprzednim regionie.`:left>0?'Wspólny Rezonator zajęty':active?'Dokończ bieżącą historię.':'Rezonator gotowy';
+  const reason=locked?`Wymaga: Starcie ${i*10} i ukończenie historii w poprzednim regionie.`:active?'Dokończ bieżącą historię.':left>0?'Regeneracja: '+cooldownLabel(left):'Region gotowy do eksploracji';
   const disabled=locked||left>0||active;
-  return `<div class="panel ashen-zone-v103-region ${locked?'is-locked':''}"><span class="tag">ROZDZIAŁ ${['I','II','III','IV','V'][i]} · ${REGION_HOURS[i]} h</span><h3>${esc(region)}</h3><p class="small muted">${count} ${count===4?'historie':'historii'} · Szansa bazowa na artefakt: ${REGION_BASE_CHANCES[i]}% · ${esc(reason)}</p><button type="button" data-zone-region="${i}" ${disabled?'disabled':''}>${locked?'🔒 Region zablokowany':left>0?'⌛ Oczekiwanie':active?'Historia trwa':'◈ Szukaj sygnału'}</button></div>`;
+  return `<div class="panel ashen-zone-v103-region ${locked?'is-locked':''}"><span class="tag">ROZDZIAŁ ${['I','II','III','IV','V'][i]} · ${REGION_HOURS[i]} h</span><h3>${esc(region)}</h3><p class="small muted">${count} ${count===4?'historie':'historii'} · Szansa bazowa na artefakt: ${REGION_BASE_CHANCES[i]}% · ${esc(reason)}</p><button type="button" data-zone-region="${i}" ${disabled?'disabled':''}>${locked?'🔒 Region zablokowany':active?'Historia trwa':left>0?'⌛ '+cooldownLabel(left):'◈ Szukaj sygnału'}</button></div>`;
  }).join('')}</div>`;
 }
 function initial(options={}){const selected=storiesById[options.story]?options.story:'ostatni-sygnal';return {version:1,rewardSystemVersion:244,testMode:options.testMode===true,testCooldownUntil:options.testMode===true&&Number.isFinite(options.cooldownUntil)?options.cooldownUntil:null,startLuck:Math.max(0,Math.min(15,Number(options.luck)||0)),runId:Math.random().toString(36).slice(2),story:selected,region:regions.indexOf(regionOfStory(selected)),scene:0,status:'playing',history:[],combat:null,startedAt:Date.now(),finishedAt:null};}
@@ -179,7 +180,7 @@ function html(session,context={}){
  if(!session||session.status==='finished'&&context.showRegions){
   const done=session?.status==='finished';
   const completed=done?`<details class="panel"><summary>Ostatnia historia: ${esc(storyData(session).title)}</summary><p>${esc(ending(session).text)}</p>${root.AshenZone244Rewards?.receipt(session)||''}</details>`:'';
-  return `<section class="section ashen-zone-239"><div class="tag">STREFA ANOMALII · PIĘĆ ROZDZIAŁÓW</div><h2>◈ Rezonator</h2><p class="muted">Jeden Rezonator dla wszystkich regionów: wybierz, czy wolisz częstsze próby w bliskich rejonach, czy dłuższe oczekiwanie na szansę cenniejszego znaleziska. Po zakończeniu przygody cały Rezonator regeneruje się 12 / 24 / 36 / 48 / 72 h zależnie od wybranego regionu. Odblokowanie regionów wymaga postępu fabularnego.</p>${regionCards(context)}${completed}</section>`;
+  return `<section class="section ashen-zone-239"><div class="tag">STREFA ANOMALII · PIĘĆ ROZDZIAŁÓW</div><h2>◈ Rezonator</h2><p class="muted">Każdy region ma własny czas regeneracji (12 / 24 / 36 / 48 / 72 h). Możesz prowadzić tylko jedną historię naraz. Po jej zakończeniu możesz wybrać dowolny inny odblokowany i gotowy region. Dostęp do dalszych regionów wymaga postępu fabularnego.</p>${regionCards(context)}${completed}</section>`;
  }
  const selectedStory=storyData(session),storyScenes=selectedStory.scenes;
  const n=session.status==='combat_pending'?3:Math.min(4,session.scene),scene=storyScenes[n],done=session.status==='finished';
