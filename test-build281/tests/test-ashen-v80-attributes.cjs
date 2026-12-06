@@ -4,9 +4,10 @@ const declaration=src.match(/const attrNames=({[^;]+});/);assert(declaration,'br
 const core=[...declaration[1].matchAll(/(str|dex|end|per|int|cha|luck):/g)].map(m=>m[1]);
 assert.deepStrictEqual(core,['str','dex','end','per','int','cha'],'Szczęście nie jest siódmym atrybutem');
 assert(src.includes('Object.entries(attrNames).map'),'sześć węzłów z mapy atrybutów');
-assert(src.includes('${ashenV80CharacterLuck()}${combatPanel()}'),'kompaktowe Szczęście pod Postacią');
+assert(src.includes('${ashenV81LuckCard()}'),'odznaka Szczęścia wewnątrz mapy atrybutów');
+assert(!src.includes('${ashenV80CharacterLuck()}${combatPanel()}'),'usunięcie dopisku pod mapą');
 assert(!src.includes('ashenV79LuckOverview()'),'panel V79 nie może być renderowany');
 assert(src.includes('${zone254EquipmentStatus()}${equipmentPresetPanel()}'),'Ekwipunek bez panelu Szczęścia');
 assert(src.includes("k==='luck'?'Szczęście'"),'etykieta luck pozostaje w opisach bonusów');
 assert(src.includes('function luckBreakdown(){'),'wspólny kalkulator Szczęścia pozostaje');
-console.log('PASS V80: 6 atrybutów, brak panelu Ekwipunku, kompaktowe Szczęście Postaci, bonusy bez zmian');
+console.log('PASS V80: 6 atrybutów, brak panelu Ekwipunku, karta Szczęścia wewnątrz mapy Postaci, bonusy bez zmian');
