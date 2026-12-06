@@ -5819,3 +5819,21 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .arena-report-dialog-toolbar [data-expedition-close-report]{border:solid transparent;border-width:9px 13px;border-image:url('../assets/ui/buttons-v121/normal.webp') 60 105 60 105 fill / 9px 13px stretch;background:transparent;color:#efd3a7;font:700 13px Georgia,serif;padding:3px 12px;min-height:38px}
 .ashen-premium-shell .arena-report-dialog-toolbar [data-expedition-close-report]:hover{border-image-source:url('../assets/ui/buttons-v121/hover.webp')}
 @media(max-width:680px){.ashen-premium-shell .ashen-v147-expeditions .expedition-header,.ashen-premium-shell .ashen-v147-expeditions>.expedition-panel{padding:10px 12px}.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-grid{grid-template-columns:1fr}.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-art{height:250px}}
+
+/* ASHEN Build 281 V148 — poprawki Ekspedycji zgodnie z testami */
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-art{
+ height:auto!important;aspect-ratio:auto!important;min-height:0!important;overflow:hidden;
+ border-radius:4px;margin:9px 0 12px;
+}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-art img{
+ display:block;width:100%;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important;
+}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-section-head h3{margin:0}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-reports-collapsible{display:block}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-reports-toggle{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;cursor:pointer;color:#ecd1a3;font-family:Georgia,serif;padding:3px 0}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-reports-toggle::-webkit-details-marker{display:none}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-reports-toggle::before{content:'▸';color:#ceaa71;margin-right:2px}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-reports-collapsible[open] .expedition-reports-toggle::before{content:'▾'}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-reports-body{padding-top:14px}
+.ashen-premium-shell .ashen-v147-expeditions .ashen-boss-badges-panel{margin-bottom:16px}
