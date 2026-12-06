@@ -3827,3 +3827,119 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .ashen-v86-screen .ashen-v86-intro.ashen-frame-major {
  background:linear-gradient(90deg,rgba(8,10,12,.94),rgba(12,13,16,.68) 65%,rgba(9,11,13,.44)),url('../assets/ui-281/ruiny-atrybuty.webp') center 44%/cover;
 }
+
+
+/* ASHEN 281 V101 — kalibracja po uwagach z testów.
+   Cel: wycentrować treść wewnątrz już zaakceptowanych ramek.
+   - Wyprawy: obraz, tytuły i opisy nie mogą wchodzić w rant panelu.
+   - Ekwipunek / podsumowanie bojowe: środek optyczny ma być zachowany,
+     a treść nie może "uciekać" w lewo pod dekoracyjny rant. */
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel{
+ padding:32px 34px 31px;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-art{
+ margin:10px 14px 0;
+ min-height:206px;
+ border-radius:3px;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-art>img{
+ width:100%;
+ height:206px;
+ object-fit:cover;
+ object-position:center center;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-index{
+ top:16px;
+ left:18px;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-identity{
+ left:20px;
+ right:20px;
+ bottom:18px;
+ text-align:left;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site-identity h3{
+ font-size:clamp(18px,1.65vw,24px);
+ line-height:1.08;
+ overflow-wrap:anywhere;
+ hyphens:auto;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content{
+ padding:20px 12px 10px;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site-content > *{
+ max-width:100%;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-flavor{
+ text-wrap:pretty;
+ overflow-wrap:anywhere;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site-stats{
+ margin-left:auto;
+ margin-right:auto;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site-odds.ashen-v95-plain-odds{
+ margin:8px 0 14px;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site-footnote{
+ margin:0 2px 16px;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-launch.ashen-frame-action{
+ width:100%;
+ justify-self:center;
+}
+
+.ashen-premium-shell .ashen-v94-combat-frame{
+ padding:34px 42px 36px;
+}
+.ashen-premium-shell .ashen-v94-combat-frame > *{
+ max-width:100%;
+ margin-left:auto;
+ margin-right:auto;
+}
+.ashen-premium-shell .inventory-overview-card .inventory-summary-head{
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ gap:10px;
+}
+.ashen-premium-shell .inventory-overview-card .inventory-summary-head > div{
+ text-align:center;
+}
+.ashen-premium-shell .inventory-overview-card .inventory-rarity-chip{
+ margin-left:auto;
+ margin-right:auto;
+ justify-content:center;
+ text-align:center;
+}
+.ashen-premium-shell .inventory-overview-card .inventory-metric-grid,
+.ashen-premium-shell .inventory-overview-card .inventory-damage-highlight,
+.ashen-premium-shell .inventory-overview-card .ashen-v37-set-status{
+ width:100%;
+}
+@media (max-width:700px){
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel{
+  padding:28px 26px 27px;
+ }
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-art{
+  margin:9px 10px 0;
+  min-height:195px;
+ }
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-art>img{
+  height:195px;
+ }
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-identity{
+  left:16px;
+  right:16px;
+ }
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content{
+  padding:18px 8px 8px;
+ }
+ .ashen-premium-shell .ashen-v94-combat-frame{
+  padding:31px 31px 33px;
+ }
+}
