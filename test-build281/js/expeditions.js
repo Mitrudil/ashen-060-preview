@@ -58,16 +58,16 @@ const FALLBACK_BOSS_ART={
  'Brat Strzelec':'boss-03-strzelec.webp'
 };
 const GROUP_BOSS_ART={
- '3':'boss-03-bracia-pion.webp',
- 'Trzej Bracia Rdzy':'boss-03-bracia-pion.webp'
+ '3':'boss-03-bracia-v151.webp',
+ 'Trzej Bracia Rdzy':'boss-03-bracia-v151.webp'
 };
 const DEFAULT_BOSSES=[
  {id:1,name:'Rzeźnik ze Złomowiska',location:'Złomowisko Alfa',difficulty:'Łatwy',kind:'Humanoidalny boss',summary:'Samotny watażka szabrowników. Możesz zmierzyć się z nim nawet sam.',min_players:1,max_players:5,portrait:'boss-01-rzeznik.webp'},
  {id:2,name:'Kanałowy Pożeracz',location:'Kanały pod Strefą 9',difficulty:'Średni',kind:'Pojedynczy mutant',summary:'Wielki zmutowany drapieżnik o wysokim PŻ i ciężkich obrażeniach.',min_players:1,max_players:5,portrait:'boss-02-pozeracz.webp'},
  {id:3,name:'Trzej Bracia Rdzy',location:'Opuszczona Fabryka',difficulty:'Średni+',kind:'Grupa elit',summary:'Trzech przeciwników o różnych rolach. To jeszcze nie endgame, ale już trzeba dobrze dobrać drużynę.',min_players:1,max_players:5,portrait:'boss-03-tarczownik.webp'},
  {id:4,name:'Pies Theta',location:'Ruiny osiedla',difficulty:'Średni+',kind:'Zmutowana bestia',summary:'Uciekł z placówki badawczej. Łańcuchy na uprzęży zdradzają, że wcześniej ktoś próbował go kontrolować.',min_players:1,max_players:5,portrait:'boss-04-pies-theta.webp'},
- {id:5,name:'Doktor Zarazy',location:'Stary szpital',difficulty:'Trudny',kind:'Dawny lekarz i eksperymentator',summary:'Przeprowadzał eksperymenty jeszcze przed Upadkiem. Jego zapiski prowadzą do bunkra oznaczonego B-9.',min_players:1,max_players:5,portrait:'boss-05-doktor-zarazy.webp'},
- {id:6,name:'Strażnik Bunkra',location:'Posterunek B-9',difficulty:'Trudny+',kind:'Opancerzony strażnik',summary:'Ostatni obrońca bunkra przechowującego dokumentację o skażeniu. Finał Aktu I: Prawo Popiołu.',min_players:1,max_players:5,portrait:'boss-06-straznik-bunkra.webp'}
+ {id:5,name:'Doktor Zarazy',location:'Stary szpital',difficulty:'Trudny',kind:'Dawny lekarz i eksperymentator',summary:'Przeprowadzał eksperymenty jeszcze przed Upadkiem. Jego zapiski prowadzą do bunkra oznaczonego B-9.',min_players:1,max_players:5,portrait:'boss-05-doktor-zarazy-v151.webp'},
+ {id:6,name:'Strażnik Bunkra',location:'Posterunek B-9',difficulty:'Trudny+',kind:'Opancerzony strażnik',summary:'Ostatni obrońca bunkra przechowującego dokumentację o skażeniu. Finał Aktu I: Prawo Popiołu.',min_players:1,max_players:5,portrait:'boss-06-straznik-bunkra-v151.webp'}
 ];
 async function rpc(name,args={}){if(!active())throw Error('Zaloguj się w panelu ☁ Konto online.');const {data,error}=await client().rpc(name,args);if(error)throw error;return data}
 async function refresh(){const id=identity(),n=++requests;if(equipmentLockCache.identity!==id)equipmentLockCache={identity:id,ids:[],checkedAt:0,stale:false};lastIdentity=id;state=null;error='';loading=true;redraw();try{if(!active())return;const [freshState,freshRewards,freshBadges,factionBase]=await Promise.all([rpc('ashen_expedition_state'),rpc('ashen_expedition_my_rewards'),rpc('ashen_player_boss_badges',{p_user_id:user()}),rpc('ashen_faction_base_state').catch(()=>null)]);if(n===requests&&id===identity()){state=freshState;rememberEquipmentLock(freshState);baseState=factionBase;rewards=Array.isArray(freshRewards)?freshRewards:[];badges=Array.isArray(freshBadges)?freshBadges:[]}}catch(e){if(n===requests){equipmentLockCache.stale=true;setError(e)}}finally{if(n===requests){loading=false;redraw();void autoGrantRewards()}}}
