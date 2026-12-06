@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const src=fs.readFileSync(path.join(__dirname,'../js/game.js'),'utf8');
+const a=src.indexOf('function explorationReportPanel(r){'),b=src.indexOf('\nfunction rarityWeightsForExpedition(',a);
+assert(a>=0&&b>a);const ctx={window:{Ashen060Quality:{NEW:['Zwykły','Rzadki','Epicki','Legendarny','Mityczny']}},escape:x=>String(x)};
+vm.createContext(ctx);vm.runInContext(src.slice(a,b),ctx);
+const base={startLuck:11,luck:11,startChance:62,chance:62,success:true,rarityWeights:[94,6,0,0,0]};
+let html=ctx.explorationReportPanel({exploration:base});assert(html.includes('Szczęście <strong>+11</strong>'));assert(!html.includes('start +11'));
+html=ctx.explorationReportPanel({exploration:{...base,luck:14,anomalyLuck:3,chance:67,anomalyExplore:5}});
+assert(html.includes('start +11, zjawisko +3'));assert(html.includes('Szczęście <strong>+14'));assert(html.includes('start 62%'));
+html=ctx.explorationReportPanel({exploration:{...base,luck:8,anomalyLuck:-3}});assert(html.includes('zjawisko -3'));
+html=ctx.explorationReportPanel({exploration:{luck:11,chance:62,success:false,rarityWeights:[94,6,0,0,0]}});assert(html.includes('Szczęście <strong>+11</strong>'));assert(!html.includes('start +'));
+assert.equal(ctx.explorationReportPanel({}), '');
+const finish=src.slice(src.indexOf('function finish(){'),src.indexOf('\nfunction sync(){'));assert(finish.includes('startLuck:')&&finish.includes('startChance:'));
+assert(finish.includes('const snapshot=m.exploration||explorationStats()'));assert(finish.includes('pickLoot(loc,exploration)'));
+console.log('PASS V84: start vs anomaly, zero change, negative anomaly, legacy reports, snapshot and loot intact');

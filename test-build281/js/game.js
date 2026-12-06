@@ -827,7 +827,15 @@ function explorationReportPanel(r){
  const e=r?.exploration;
  if(!e)return '';
  const chances=(e.rarityWeights||[]).map((w,i)=>w?`${window.Ashen060Quality.NEW[i]} ${w}%`:null).filter(Boolean).join(' · ');
- return `<div class="ashen-exploration-report"><div class="ashen-explore-heading">⌖ WYNIK EKSPLORACJI</div><div class="ashen-explore-metrics"><span>Skuteczność <strong>${e.chance}%</strong></span><span>Szczęście <strong>+${e.luck}</strong></span><span>Test <strong class="${e.success?'good':'bad'}">${e.success?(e.capped?'Udany · limit 3':'Udany'):'Nieudany'}</strong></span></div><p class="small ${e.success?'good':'muted'}">${e.success?(e.capped?'Test eksploracji udany, ale wyprawa miała już 3 przedmioty — limit nagród nie pozwolił dodać czwartego.':'Odnaleziono dodatkowy przedmiot dzięki eksploracji.'):'Nie znaleziono dodatkowego przedmiotu z testu eksploracji.'}</p><p class="small muted">Pula rzadkości podczas wyprawy: ${escape(chances)}</p></div>`;
+ // Starsze raporty nie zawieraja pol V84; nadal pokazuja historyczne wartosci.
+ const baseLuck=Number.isFinite(Number(e.startLuck))&&e.startLuck!==undefined?Number(e.startLuck):Number(e.luck)||0;
+ const finalLuck=Number(e.luck)||0;
+ const luckChange=finalLuck-baseLuck;
+ const luckLabel=luckChange?`+${finalLuck} <small>(start +${baseLuck}, zjawisko ${luckChange>0?'+':''}${luckChange})</small>`:`+${finalLuck}`;
+ const baseChance=Number.isFinite(Number(e.startChance))&&e.startChance!==undefined?Number(e.startChance):Number(e.chance)||0;
+ const chanceChange=(Number(e.chance)||0)-baseChance;
+ const chanceLabel=chanceChange?`${e.chance}% <small>(start ${baseChance}%)</small>`:`${e.chance}%`;
+ return `<div class="ashen-exploration-report"><div class="ashen-explore-heading">⌖ WYNIK EKSPLORACJI</div><div class="ashen-explore-metrics"><span>Skuteczność <strong>${chanceLabel}</strong></span><span>Szczęście <strong>${luckLabel}</strong></span><span>Test <strong class="${e.success?'good':'bad'}">${e.success?(e.capped?'Udany · limit 3':'Udany'):'Nieudany'}</strong></span></div><p class="small ${e.success?'good':'muted'}">${e.success?(e.capped?'Test eksploracji udany, ale wyprawa miała już 3 przedmioty — limit nagród nie pozwolił dodać czwartego.':'Odnaleziono dodatkowy przedmiot dzięki eksploracji.'):'Nie znaleziono dodatkowego przedmiotu z testu eksploracji.'}</p><p class="small muted">Pula rzadkości podczas wyprawy: ${escape(chances)}</p></div>`;
 }
 function rarityWeightsForExpedition(loc){
  const id=typeof loc==='string'?loc:loc?.id;
@@ -3127,7 +3135,11 @@ function finish(){
   const anomaly=result.won?rollAnomaly(loc,snapshot):null;
   const chance=clamp(snapshot.chance+(anomaly?.explore||0),0,95);
   const luck=Math.max(0,Math.floor((Number(snapshot.rawLuck??snapshot.luck)||0)+(anomaly?.luck||0)));
-  const exploration={...snapshot,chance,luck,success:result.won&&Math.random()*100<chance,rarityWeights:modernRarityWeightsFor(loc,luck)};
+  // V84: zachowaj startowe wartosci oddzielnie od ewentualnej zmiany przez zjawisko.
+  // Jest to tylko metryka raportu; zasady losowania pozostaja takie same.
+  const exploration={...snapshot,startLuck:Math.max(0,Number(snapshot.luck)||0),startChance:Number(snapshot.chance)||0,
+   anomalyLuck:Number(anomaly?.luck)||0,anomalyExplore:Number(anomaly?.explore)||0,
+   chance,luck,success:result.won&&Math.random()*100<chance,rarityWeights:modernRarityWeightsFor(loc,luck)};
   const rolledLoot=result.won?pickLoot(loc,exploration):[];
   if(result.won&&anomaly?.bonusLoot){for(let i=0;i<anomaly.bonusLoot&&rolledLoot.length<3;i++){
    const extra=pickLoot(loc,{...exploration,success:false},1)[0];if(extra)rolledLoot.push(extra);
