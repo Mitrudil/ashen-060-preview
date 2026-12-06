@@ -4002,3 +4002,55 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-nav-icon{width:40px;height:40px}
  .ashen-nav-icon img{width:23px;height:23px}
 }
+
+/* Build 281 V112 — korekta proporcji lewego menu po teście V111.
+   Bez szerokiej ramki border-image: więcej miejsca na podpisy, mniej dekoracji. */
+@media (min-width:851px){
+ .ashen-wide-shell .layout{grid-template-columns:246px minmax(0,1fr)}
+}
+.ashen-wide-shell .sidebar.ashen-main-sidebar{
+ padding:18px 14px 18px;
+ border:1px solid #6f563b;
+ border-radius:11px;
+ background:linear-gradient(145deg,rgba(26,29,30,.97),rgba(12,15,18,.97) 53%,rgba(20,21,21,.98));
+ box-shadow:inset 0 0 0 1px #0a0c0d,inset 0 0 0 3px rgba(139,104,58,.15),0 10px 24px rgba(0,0,0,.4);
+}
+.ashen-wide-shell .sidebar.ashen-main-sidebar::before{
+ inset:5px;
+ border:1px solid rgba(188,143,80,.25);
+ border-image:none;
+ border-radius:7px;
+ background:none;
+ opacity:1;
+}
+.ashen-sidebar-profile{padding:1px 5px 0;margin-bottom:12px;gap:6px}
+.ashen-sidebar-kicker{font-size:10px;letter-spacing:.14em}
+.ashen-sidebar-name{font-size:21px}
+.ashen-sidebar-nav-head{margin:11px 5px 10px}
+.ashen-wide-shell .sidebar .nav{gap:5px!important}
+.ashen-wide-shell .sidebar .nav .ashen-nav-button{
+ grid-template-columns:34px minmax(0,1fr) auto;
+ gap:10px;
+ min-height:46px;
+ padding:6px 9px!important;
+ border-radius:7px!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+.ashen-nav-icon{width:34px;height:34px;border-radius:7px}
+.ashen-nav-icon img{width:23px;height:23px}
+.ashen-nav-text{
+ font-size:13px;
+ line-height:1.2;
+ font-weight:700;
+ white-space:nowrap;
+ overflow-wrap:normal;
+ word-break:normal;
+ letter-spacing:0;
+}
+.ashen-sidebar-strip{gap:5px}
+.ashen-sidebar-pill{padding:5px 8px;min-height:26px;font-size:11px}
+@media(max-width:850px){
+ .ashen-wide-shell .sidebar.ashen-main-sidebar{padding:15px 13px}
+ .ashen-wide-shell .sidebar.ashen-main-sidebar::before{inset:4px;border-image:none;border-width:1px}
+ .ashen-wide-shell .sidebar .nav .ashen-nav-button{flex:0 0 auto!important;min-width:max-content!important;max-width:none!important;width:auto!important;grid-template-columns:34px auto auto;gap:9px;min-height:46px}
+}
