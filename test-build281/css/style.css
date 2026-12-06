@@ -5591,3 +5591,62 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  filter:hue-rotate(95deg) saturate(1.65) brightness(1.26)!important;
  outline:2px solid #6be18b!important;outline-offset:2px!important;
 }
+
+
+/* Build 281 V139 — PvP: istniejące metalowe grafiki ASHEN, bez zmian silnika online. */
+.ashen-premium-shell .ashen-pvp139-screen{display:grid;gap:18px;min-width:0}
+.ashen-premium-shell .ashen-pvp139-metal{
+  border:solid transparent!important;border-width:12px 14px!important;
+  border-image-source:url('../assets/ui-281/panel-metal.webp')!important;
+  border-image-slice:48 69 48 69!important;border-image-width:12px 14px!important;
+  border-image-repeat:stretch!important;border-radius:0!important;
+  background-color:#10171b!important;box-shadow:0 12px 25px #0008!important;
+  min-width:0;
+}
+.ashen-premium-shell .ashen-pvp139-hero{
+  padding:22px 24px!important;
+  background-image:linear-gradient(95deg,rgba(8,12,16,.95),rgba(8,12,16,.83)),url('../assets/ui-281/ruiny-atrybuty.webp')!important;
+  background-size:cover!important;background-position:center 55%!important
+}
+.ashen-premium-shell .ashen-pvp139-hero h2{color:#f5dcad;margin:7px 0 10px;font:800 clamp(24px,2.4vw,36px)/1.16 Georgia,serif}
+.ashen-premium-shell .ashen-pvp139-hero p{margin:0;color:#d0c4b2;line-height:1.55;max-width:740px;font-size:14px}
+.ashen-premium-shell .ashen-pvp139-info{padding:0 4px;display:grid;gap:10px;line-height:1.5}
+.ashen-premium-shell .ashen-pvp139-info p{margin:0}
+.ashen-premium-shell .ashen-pvp139-diagnostics{display:grid;gap:8px;min-width:0}
+.ashen-premium-shell .ashen-pvp139-section{padding:17px 19px!important;display:grid;gap:14px}
+.ashen-premium-shell .ashen-pvp139-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #7a5a3860;padding:0 0 14px}
+.ashen-premium-shell .ashen-pvp139-section-head h3{margin:4px 0 0;color:#ecd1a3;font:800 clamp(20px,1.8vw,25px)/1.2 Georgia,serif}
+.ashen-premium-shell .ashen-pvp139-section-head h3 small{font:600 14px system-ui,sans-serif;color:#c5ab87}
+.ashen-premium-shell .ashen-pvp139-screen .pvp-choices{margin:0;gap:14px}
+.ashen-premium-shell .ashen-pvp139-screen .pvp-choice{min-height:245px;border:1px solid #816441;border-radius:8px;background:linear-gradient(120deg,#1d2629,#131719);box-shadow:inset 0 0 0 2px #080c0ed1,0 6px 12px #0006;overflow:hidden}
+.ashen-premium-shell .ashen-pvp139-screen .pvp-choice>img{max-width:100%;height:245px;object-fit:contain;object-position:center bottom}
+.ashen-premium-shell .ashen-pvp139-screen .pvp-choice>div{padding:14px 16px;min-width:0}
+.ashen-premium-shell .ashen-pvp139-screen .pvp-choice h4{margin:0 0 8px}
+.ashen-premium-shell .ashen-pvp139-screen .pvp-choice p{font-size:12px;line-height:1.45}
+.ashen-premium-shell .ashen-pvp139-opp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ashen-premium-shell .ashen-pvp139-screen .ashen-pvp139-btn,
+.ashen-premium-shell .ashen-pvp139-screen .pvp-choice .ashen-pvp139-btn{
+  position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;max-width:100%;
+  box-sizing:border-box;border:solid transparent!important;border-width:10px 13px!important;
+  border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+  border-image-slice:60 105 60 105 fill!important;border-image-width:10px 13px!important;
+  border-image-repeat:stretch!important;border-radius:0!important;
+  padding:6px 12px!important;min-height:45px!important;margin:0!important;
+  background:transparent!important;box-shadow:none!important;color:#ead3aa!important;
+  text-shadow:0 2px 3px #000!important;font:750 13px/1.2 Georgia,serif!important;
+  transition:transform .15s,filter .15s!important
+}
+.ashen-premium-shell .ashen-pvp139-screen .ashen-pvp139-btn:hover:not(:disabled){border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;transform:translateY(-1px)!important}
+.ashen-premium-shell .ashen-pvp139-screen .ashen-pvp139-btn:active:not(:disabled){border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;transform:translateY(1px)!important}
+.ashen-premium-shell .ashen-pvp139-screen .ashen-pvp139-btn.primary:not(:disabled){border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;color:#ffebbe!important}
+.ashen-premium-shell .ashen-pvp139-screen .ashen-pvp139-btn:disabled{border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;color:#aaa49b!important;opacity:1!important;cursor:not-allowed!important}
+.ashen-premium-shell .ashen-pvp139-screen .ashen-pvp139-btn:focus-visible,
+.ashen-premium-shell .ashen-pvp139-screen .ashen-pvp139-report-row:focus-visible{outline:2px solid #ffc778!important;outline-offset:3px!important}
+.ashen-premium-shell .ashen-pvp139-reports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.ashen-premium-shell .ashen-pvp139-reports .ashen-pvp139-report-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;margin:0!important;padding:12px 14px!important;border:1px solid #6c5941!important;border-radius:8px!important;background:linear-gradient(180deg,#1b2428,#11181b)!important;box-shadow:inset 0 1px #ffffff0b!important;text-align:left!important;color:#dfc7a6!important;cursor:pointer}
+.ashen-premium-shell .ashen-pvp139-report-row strong{min-width:0;overflow-wrap:anywhere;font-size:12px}
+.ashen-premium-shell .ashen-pvp139-report-row small{color:#b4ac9f;flex-shrink:0;font-size:10px}
+.ashen-premium-shell .ashen-pvp139-report-row:hover{border-color:#bb8d53!important;background:linear-gradient(180deg,#293034,#151a1e)!important}
+@media(max-width:980px){.ashen-premium-shell .ashen-pvp139-reports{grid-template-columns:1fr}}
+@media(max-width:720px){.ashen-premium-shell .ashen-pvp139-metal{border-width:10px 12px!important;border-image-width:10px 12px!important}.ashen-premium-shell .ashen-pvp139-hero,.ashen-premium-shell .ashen-pvp139-section{padding:14px!important}.ashen-premium-shell .ashen-pvp139-screen .pvp-choices{grid-template-columns:1fr}.ashen-premium-shell .ashen-pvp139-screen .pvp-choice{grid-template-columns:38% 1fr}.ashen-premium-shell .ashen-pvp139-section-head{align-items:flex-start}}
+@media(max-width:490px){.ashen-premium-shell .ashen-pvp139-screen .pvp-choice{grid-template-columns:1fr}.ashen-premium-shell .ashen-pvp139-screen .pvp-choice>img{height:170px;width:100%}.ashen-premium-shell .ashen-pvp139-opp-actions .ashen-pvp139-btn{flex:1 1 130px}}
