@@ -4900,3 +4900,27 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-v86-screen .ashen-v86-site-odds.ashen-frame-mini{padding:12px 13px!important}
  .ashen-premium-shell .ashen-v86-screen .ashen-v86-launch.ashen-frame-action{padding:10px 15px!important}
 }
+
+
+/* Build 281 V127 — dopracowanie zakładki Wyprawy. */
+.ashen-v86-intro-line{display:none!important}
+.ashen-v127-readout{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ashen-v127-readout .ashen-v127-readout-box{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px;row-gap:4px;min-height:92px;padding:14px 18px;border:1px solid #9d7647;background:linear-gradient(180deg,#2b241e 0%,#14181b 54%,#0d1114 100%);box-shadow:inset 0 0 0 3px #090b0dc9,inset 0 0 0 4px #ca9b5a3d,0 10px 22px #0008;color:#cdbba0}
+.ashen-v127-readout .ashen-v127-readout-box i{grid-row:1 / span 2;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #b58954;background:radial-gradient(circle at 35% 35%,#84572e,#181410 70%);box-shadow:inset 0 0 0 2px #0f0d0b,0 2px 5px #0008;font-style:normal;font-size:20px;color:#f5d49b}
+.ashen-v127-readout .ashen-v127-readout-box b{display:block;align-self:end;color:#bb9c73;font:800 10px/1.15 system-ui,sans-serif;letter-spacing:.14em}
+.ashen-v127-readout .ashen-v127-readout-box strong{display:block;align-self:start;font:800 clamp(18px,1.6vw,24px)/1.15 Georgia,serif;color:#f4e0b9;text-align:right;letter-spacing:0;text-shadow:0 2px 4px #000}
+@media(max-width:860px){.ashen-v127-readout{grid-template-columns:1fr}.ashen-v127-readout .ashen-v127-readout-box strong{text-align:left}}
+
+.ashen-v127-site-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;margin:2px 0 14px;border:0}
+.ashen-v127-site-stats>.ashen-v127-site-stat{position:relative;display:grid;place-items:center;gap:5px;min-height:72px;padding:10px 8px;border:1px solid #8d6c45;background:linear-gradient(180deg,#2a231d 0%,#12171a 52%,#0c1012 100%);box-shadow:inset 0 0 0 3px #090b0dc7,inset 0 0 0 4px #c3925340;overflow:hidden}
+.ashen-v127-site-stats>.ashen-v127-site-stat::before{content:'';position:absolute;inset:8px;border:1px solid #d3a46422;pointer-events:none}
+.ashen-v127-site-stats>.ashen-v127-site-stat small{position:relative;font:800 10px/1.1 system-ui,sans-serif;letter-spacing:.12em;color:#bfa27b;text-align:center}
+.ashen-v127-site-stats>.ashen-v127-site-stat strong{position:relative;font:800 clamp(18px,1.45vw,28px)/1.05 Georgia,serif;color:#f4dfb6;text-align:center;text-shadow:0 2px 4px #000}
+.ashen-v127-site-stats>.ashen-v127-site-stat .low{color:#bad4a8}.ashen-v127-site-stats>.ashen-v127-site-stat .mid{color:#e0bd87}.ashen-v127-site-stats>.ashen-v127-site-stat .high{color:#e5a08e}
+@media(max-width:700px){.ashen-v127-site-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ashen-v127-site-stats>.ashen-v127-site-stat{min-height:64px;padding:8px 6px}}
+
+.ashen-premium-shell .mission-latest-actions .ashen-mission-report-button{display:inline-flex!important;min-width:190px;justify-content:center;align-items:center;gap:8px;align-self:start;width:auto!important;max-width:100%;padding:6px 13px!important;font-size:13px!important;letter-spacing:.02em!important}
+.ashen-premium-shell .mission-latest-actions .ashen-mission-report-button span{display:inline-flex;align-items:center;justify-content:center}
+.ashen-premium-shell .mission-latest-actions .ashen-mission-report-button[aria-expanded="true"]{border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important}
+.ashen-premium-shell .mission-latest-actions{justify-items:end}
+@media(max-width:800px){.ashen-premium-shell .mission-latest-actions{justify-items:start}.ashen-premium-shell .mission-latest-actions .ashen-mission-report-button{width:100%!important;min-width:0}}
