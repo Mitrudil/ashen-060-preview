@@ -5769,3 +5769,53 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .ashen-clan-page .faction-preview-panel{margin-top:14px}
 @media(max-width:680px){.ashen-premium-shell .ashen-clan-page .clan-header{padding:10px 12px}.ashen-premium-shell .ashen-clan-page .clan-panel{padding:10px}.ashen-premium-shell .ashen-clan-page .faction-building-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.ashen-premium-shell .ashen-clan-page .faction-building-grid{grid-template-columns:1fr}}
+
+
+/* ASHEN Build 281 V147 — Ekspedycje: spójne ramki i grafiki przycisków */
+.ashen-premium-shell .ashen-v147-expeditions{max-width:none;line-height:1.48;min-width:0}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-header,
+.ashen-premium-shell .ashen-v147-expeditions>.expedition-panel,
+.ashen-premium-shell .ashen-v147-expeditions>.active-expedition{
+ box-sizing:border-box;min-width:0;border:solid transparent!important;border-width:13px 15px!important;
+ border-image-source:url('../assets/ui-281/panel-metal.webp')!important;
+ border-image-slice:48 69 48 69!important;border-image-width:13px 15px!important;
+ border-image-repeat:stretch!important;border-radius:0!important;background:#11181c;
+ box-shadow:0 12px 25px #0007;padding:15px 19px;margin:0 0 16px;
+}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-header{
+ background:linear-gradient(90deg,rgba(13,19,23,.94),rgba(17,24,28,.76)),url('../assets/ui-281/ruiny-atrybuty.webp') center/cover,#10171b;
+ min-height:115px;align-items:center;
+}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-header .tag{font-size:11px;letter-spacing:.08em;color:#c69b62;background:none;border:0;padding:0}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-header h2{color:#f1d09f;font:750 clamp(25px,3vw,34px) Georgia,serif;margin:6px 0}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-panel h3{color:#f0d2a3;font-family:Georgia,serif}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-clan-strip{align-items:center}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-progress-pill,
+.ashen-premium-shell .ashen-v147-expeditions .expedition-active-pill{border-radius:5px;background:#1a2225;border:1px solid #6f5939;color:#ecd1a3;padding:7px 12px}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:15px}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-card{border:1px solid #816441;border-radius:5px;background:linear-gradient(#1b2225,#101619);padding:14px;box-shadow:0 8px 18px #0006;min-width:0}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-card.is-locked{opacity:.68}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-art{height:clamp(195px,25vw,285px);border-radius:4px;margin:9px 0 12px}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-card h3{font-size:1.23rem;margin-bottom:6px}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-card .expedition-boss-meta{border-top:1px solid #76624652;padding-top:10px}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-admission,
+.ashen-premium-shell .ashen-v147-expeditions .expedition-tactics{border-radius:5px;background:#151e22;border:1px solid #6a543c75}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-tactic-btn{border-radius:4px}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-tactic-btn.is-active{border-color:#c49a58;background:#302719}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-history-head{align-items:center}
+.ashen-premium-shell .ashen-v147-expeditions .mail-row{border-left:3px solid #806342;background:#151c20;border-radius:4px;margin-bottom:6px}
+.ashen-premium-shell .ashen-v147-expeditions button:not(.mail-row):not(.expedition-tactic-btn){
+ box-sizing:border-box;border:solid transparent!important;border-width:9px 13px!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;border-image-width:9px 13px!important;
+ border-image-repeat:stretch!important;border-radius:0!important;background:transparent!important;
+ color:#efd3a7!important;min-height:38px;padding:3px 12px!important;font:700 13px Georgia,serif!important;cursor:pointer;
+}
+.ashen-premium-shell .ashen-v147-expeditions button:not(.mail-row):not(.expedition-tactic-btn):hover:not(:disabled){border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important}
+.ashen-premium-shell .ashen-v147-expeditions button:not(.mail-row):not(.expedition-tactic-btn).primary:not(:disabled){border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important}
+.ashen-premium-shell .ashen-v147-expeditions button:not(.mail-row):not(.expedition-tactic-btn):disabled{border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;cursor:not-allowed!important;opacity:1!important}
+.ashen-premium-shell .expedition-report .arena-round-card-body .arena-round-events{max-height:none;overflow:visible}
+.ashen-premium-shell .expedition-report .arena-round-card>summary{border-radius:3px}
+.ashen-premium-shell .arena-report-dialog-toolbar [data-expedition-close-report]{border:solid transparent;border-width:9px 13px;border-image:url('../assets/ui/buttons-v121/normal.webp') 60 105 60 105 fill / 9px 13px stretch;background:transparent;color:#efd3a7;font:700 13px Georgia,serif;padding:3px 12px;min-height:38px}
+.ashen-premium-shell .arena-report-dialog-toolbar [data-expedition-close-report]:hover{border-image-source:url('../assets/ui/buttons-v121/hover.webp')}
+@media(max-width:680px){.ashen-premium-shell .ashen-v147-expeditions .expedition-header,.ashen-premium-shell .ashen-v147-expeditions>.expedition-panel{padding:10px 12px}.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-grid{grid-template-columns:1fr}.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-art{height:250px}}
