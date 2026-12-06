@@ -1502,7 +1502,8 @@ function artifactEffectDescription(entry){
  const stats={armor:'Pancerz',hp:'Maks. PŻ',accuracy:'Celność',dodge:'Unik',end:'Wytrzymałość'};
  const key=stats[stat_key]||stat_key;
  const suffix=operation==='percent'?'%':operation==='percentage_points'?' pp':'';
- return `${key} ${Number(value)>=0?'+':''}${value}${suffix}${condition?' · warunkowy':''}`;
+ const actual=window.Ashen235ArtifactPassives?.scaled(value,entry.powerTier)||value;
+ return `${key} ${Number(actual)>=0?'+':''}${actual}${suffix}${condition?' · warunkowy':''}`;
 }
 function artifactResonanceOfEquipped(sources){
  const catalog=window.Ashen060Catalog?.artifact_effects||[];
@@ -1614,14 +1615,14 @@ function accessorySetItemPanel(inst){const id=accessorySetPrefixId(inst);if(!id)
 }
 function artifactSocketPassives(){
  return window.Ashen235ArtifactPassives?.calculate(state.equip,state.inventory,
-  window.Ashen060Catalog,window.Ashen060Bonuses,window.Ashen060EquipmentPreview)
+  window.Ashen060Catalog,window.Ashen060Bonuses,window.Ashen060EquipmentPreview,state.artifactStock)
   ||{totals:{armor:0,hp:0,accuracy:0,dodge:0,end:0},active:[],pending:[],warnings:[]};
 }
 function characterArtifactsPanel(){
  const p=artifactSocketPassives();
  const names={armor:'Pancerz',hp:'PŻ',accuracy:'Celność',dodge:'Unik',end:'Wytrzymałość'};
  const rows=Object.entries(p.totals).filter(([,v])=>Number(v)!==0).map(([k,v])=>`<span class="ashen-257-effect is-earned">${escape(names[k]||k)} ${v>0?'+':''}${v}</span>`).join('');
- return `<section class="ashen-sets-section ashen-257-artifact-summary"><h3>◈ Artefakty — premie i rezonans</h3><h4>Premie z osadzonych artefaktów</h4><div class="ashen-257-effect-list">${rows||'<span class="small muted">Brak aktywnych premii bezwarunkowych.</span>'}</div><p class="small muted">Naliczane efekty bezwarunkowe: ${p.active.length}. Pozostałe warunkowe efekty: ${p.pending.length} (ich obsługa zależy od mechaniki walki lub wyprawy).</p>${p.warnings.map(x=>`<p class="small muted">${escape(x)}</p>`).join('')}<h4>Rezonans rodzin (3/6 i 6/6)</h4><p class="small muted">Liczony z różnych artefaktów osadzonych w aktualnie założonych przedmiotach. Progi nie sumują się. Premie bojowe testowo działają tylko w PvE 0.6.</p>${artifactFamilyProgressPanel()}</section>`;
+ return `<section class="ashen-sets-section ashen-257-artifact-summary"><h3>◈ Artefakty — premie i rezonans</h3><h4>Premie z osadzonych artefaktów</h4><div class="ashen-257-effect-list">${rows||'<span class="small muted">Brak aktywnych premii bezwarunkowych.</span>'}</div><p class="small muted">Naliczane efekty bezwarunkowe: ${p.active.length}. Pozostałe warunkowe efekty: ${p.pending.length} (ich obsługa zależy od mechaniki walki lub wyprawy).</p>${p.warnings.map(x=>`<p class="small muted">${escape(x)}</p>`).join('')}<h4>Rezonans rodzin (3/6 i 6/6)</h4><p class="small muted">Liczony ze wszystkich osadzonych egzemplarzy tej samej rodziny (także identycznych), w aktualnie założonych przedmiotach. Progi nie sumują się. Premie bojowe testowo działają tylko w PvE 0.6.</p>${artifactFamilyProgressPanel()}</section>`;
 }
 function attrs(){const a={...state.attrs};Object.values(state.equip).filter(Boolean).forEach(uid=>{for(const [k,v] of Object.entries(statsOf(instance(uid))?.bonus||{}))if(SET_ATTRIBUTE_KEYS.has(k))a[k]+=v});for(const [k,v] of Object.entries(setEngineEffects().effects))if(SET_ATTRIBUTE_KEYS.has(k))a[k]=(a[k]||0)+v;for(const [k,v] of Object.entries(resonanceBonuses().bonus))a[k]=(a[k]||0)+v;a.end+=(artifactSocketPassives().totals.end||0);return a}function maxHp(){return Math.round((60+attrs().end*10)*(1+0.025*(roomLevel('infirmary')-1))*(1+(setEngineEffects().effects.hpPct||0)/100)+(setEngineEffects().effects.hpFlat||0)+(artifactSocketPassives().totals.hp||0))}function xpNeed(){return Math.floor(80*Math.pow(state.level,1.35))}function regen(){let now=Date.now(),ticks=Math.floor((now-state.lastRegen)/45000);if(ticks>0){state.energy=Math.min(100,state.energy+ticks);state.lastRegen+=ticks*45000}}function levelUp(){let n=0;while(state.xp>=xpNeed()){state.xp-=xpNeed();state.level++;state.points+=3;n++}return n}// Jedna klasyfikacja dla obrażeń, celności i opisu w zakładce Postać.
 // Typ broni wynika z niezmiennego identyfikatora — nie z jej nazwy ani prefiksu.
