@@ -5682,3 +5682,37 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .ashen-pvp141-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid #66513a70;padding-top:12px}
 .ashen-premium-shell .ashen-pvp141-pagination span{color:#d8bf98;font-size:12px;white-space:nowrap}
 @media(max-width:720px){.ashen-premium-shell .ashen-pvp141-row{align-items:flex-start;flex-wrap:wrap}.ashen-premium-shell .ashen-pvp141-row-actions{width:100%;justify-content:flex-end}.ashen-premium-shell .ashen-pvp141-results-label{align-items:flex-start;flex-direction:column}}
+
+/* ASHEN Build 281 V142 — Gracze: ranking, publiczne profile, oryginalne grafiki. */
+.ashen-premium-shell .ashen-v142-screen{display:grid;gap:15px;max-width:100%;min-width:0}
+.ashen-premium-shell .ashen-v142-metal{border:solid transparent!important;border-width:13px 15px!important;border-image-source:url('../assets/ui-281/panel-metal.webp')!important;border-image-slice:48 69 48 69!important;border-image-width:13px 15px!important;border-image-repeat:stretch!important;border-radius:0!important;background-color:#10171b;box-shadow:0 12px 25px #0008;min-width:0}
+.ashen-premium-shell .ashen-v142-intro{padding:21px 24px!important;background-image:linear-gradient(90deg,rgba(8,12,16,.96),rgba(8,12,16,.78)),url('../assets/ui-281/ruiny-atrybuty.webp');background-size:cover;background-position:center}
+.ashen-premium-shell .ashen-v142-intro h2{color:#f5dcad;margin:7px 0 8px;font:800 clamp(25px,2.4vw,36px)/1.16 Georgia,serif}
+.ashen-premium-shell .ashen-v142-intro p{margin:0;color:#d4c3a9;font-size:14px}
+.ashen-premium-shell .ashen-v142-content{padding:18px 22px 22px!important}
+.ashen-premium-shell .ashen-v142-title{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;border-bottom:1px solid #86603d66;padding-bottom:14px;margin-bottom:16px}
+.ashen-premium-shell .ashen-v142-title h3{margin:6px 0 6px;font:800 24px Georgia,serif;color:#f0d7a9}
+.ashen-premium-shell .ashen-v142-title p{margin:0;max-width:650px}
+.ashen-premium-shell .ashen-v142-toolbar{display:flex;gap:7px;flex-wrap:wrap}
+.ashen-premium-shell .ashen-v142-search{display:grid;gap:7px;margin-bottom:17px}
+.ashen-premium-shell .ashen-v142-search label{font-size:12px;color:#c7a77e;font-weight:650}
+.ashen-premium-shell .ashen-v142-search>div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ashen-premium-shell .ashen-v142-search .input{flex:1;min-width:170px;margin:0;background:#111a1e;border:1px solid #6b6357}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-btn,
+.ashen-premium-shell .ashen-player-modal-v7 button:not(.ashen-player-row){box-sizing:border-box;border:solid transparent!important;border-width:9px 13px!important;border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;border-image-slice:60 105 60 105 fill!important;border-image-width:9px 13px!important;border-image-repeat:stretch!important;border-radius:0!important;background:transparent!important;min-height:39px;padding:3px 11px!important;color:#f0d8af!important;font:750 13px Georgia,serif!important;cursor:pointer}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-btn:hover:not(:disabled),
+.ashen-premium-shell .ashen-player-modal-v7 button:hover:not(:disabled){border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-btn:disabled{border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;cursor:not-allowed!important}
+.ashen-premium-shell .ashen-v142-list-title{display:flex;justify-content:space-between;gap:10px;font-size:10px;letter-spacing:.1em;color:#bf9d6c;padding:0 14px 8px;border-bottom:1px solid #84664277}
+.ashen-premium-shell .ashen-v142-screen .ashen-players-list{gap:0}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row{min-height:70px;padding:8px 13px;border:0;border-bottom:1px solid #6e634b55;border-radius:0;background:linear-gradient(95deg,#1b2528d9,#151b1dc7);gap:14px}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row:nth-child(even){background:linear-gradient(95deg,#182024b5,#121a1dd9)}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row:hover{background:#28332f;border-bottom-color:#b58a4e}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row>img{width:46px;height:53px;object-fit:contain;object-position:center;background:#101719;border:1px solid #756044;border-radius:4px}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-rank{min-width:41px;text-align:center;color:#e3ba75;font:750 18px Georgia,serif}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-data strong{color:#ecd3a8;font-size:15px}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-action{color:#cdb07f;white-space:nowrap;font:700 12px Georgia,serif}
+.ashen-premium-shell .ashen-v142-foot{margin:15px 0 0!important;font-size:11px}
+.ashen-premium-shell .ashen-v142-empty{padding:16px}
+.ashen-player-modal-v7{border:solid transparent!important;border-width:13px 15px!important;border-image-source:url('../assets/ui-281/panel-metal.webp')!important;border-image-slice:48 69 48 69!important;border-image-width:13px 15px!important;border-image-repeat:stretch!important;border-radius:0!important;background:#11191e!important}
+@media(max-width:600px){.ashen-premium-shell .ashen-v142-content{padding:12px!important}.ashen-premium-shell .ashen-v142-intro{padding:14px!important}.ashen-premium-shell .ashen-v142-screen .ashen-v142-row{gap:7px;padding:8px 5px}.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-rank{min-width:30px;font-size:14px}.ashen-premium-shell .ashen-v142-screen .ashen-v142-row>img{width:38px;height:46px}.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-action{font-size:10px}}
