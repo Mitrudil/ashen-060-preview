@@ -4526,10 +4526,10 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
    Nie zmienia przycisków nawigacji, sylwetki, slotów ani samej listy przedmiotów. */
 .ashen-premium-shell :is(
  .ashen-presets-panel,
- .inventory-premium-layout,
+ 
  .inventory-controls-panel,
  .inventory-premium-list
-) button:not(.inventory-slot-chip):not(.inventory-item-icon-button){
+) button:not(.inventory-slot-chip):not(.inventory-item-icon-button):not(.item-view-icon):not(.item-view-name):not(.equipped-item-trigger){
  position:relative;
  display:inline-flex;
  align-items:center;
@@ -4557,25 +4557,25 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  cursor:pointer;
  transition:transform .12s ease,filter .12s ease;
 }
-.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:not(.inventory-slot-chip):not(.inventory-item-icon-button)::before,
-.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:not(.inventory-slot-chip):not(.inventory-item-icon-button)::after{
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-controls-panel,.inventory-premium-list) button:not(.inventory-slot-chip):not(.inventory-item-icon-button):not(.item-view-icon):not(.item-view-name):not(.equipped-item-trigger)::before,
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-controls-panel,.inventory-premium-list) button:not(.inventory-slot-chip):not(.inventory-item-icon-button):not(.item-view-icon):not(.item-view-name):not(.equipped-item-trigger)::after{
  content:none!important;display:none!important;
 }
-.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:not(:disabled):hover{
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-controls-panel,.inventory-premium-list) button:not(:disabled):hover{
  border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
  background:transparent!important;
  transform:translateY(-1px);
 }
-.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:not(:disabled):active{
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-controls-panel,.inventory-premium-list) button:not(:disabled):active{
  border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;
  background:transparent!important;
  transform:translateY(1px);
 }
-.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:is(.primary,.chosen):not(:disabled){
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-controls-panel,.inventory-premium-list) button:is(.primary,.chosen):not(:disabled){
  border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
  background:transparent!important;
 }
-.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:is(.primary,.chosen):hover:not(:disabled){
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-controls-panel,.inventory-premium-list) button:is(.primary,.chosen):hover:not(:disabled){
  border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
 }
 /* Destrukcyjne akcje — czerwone fizyczne grafiki. */
@@ -4587,7 +4587,7 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  border-image-source:url('../assets/ui/buttons-v121/danger.webp')!important;
  filter:brightness(1.2);
 }
-.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:disabled{
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-controls-panel,.inventory-premium-list) button:disabled{
  border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
  background:transparent!important;
  color:#a29b91!important;
@@ -4596,13 +4596,13 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  cursor:not-allowed!important;
  transform:none!important;
 }
-.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:focus-visible{
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-controls-panel,.inventory-premium-list) button:focus-visible{
  outline:2px solid #ffc778;
  outline-offset:3px;
 }
 .ashen-premium-shell .inventory-group-nav button.inventory-group-choice{min-height:49px;white-space:normal;text-align:center}
 @media(max-width:620px){
- .ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:not(.inventory-slot-chip):not(.inventory-item-icon-button){
+ .ashen-premium-shell :is(.ashen-presets-panel,.inventory-controls-panel,.inventory-premium-list) button:not(.inventory-slot-chip):not(.inventory-item-icon-button):not(.item-view-icon):not(.item-view-name):not(.equipped-item-trigger){
   min-height:43px;
   padding:6px 8px!important;
   font-size:12px;
@@ -4677,133 +4677,109 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 }
 
 
-/* Build 281 V123 — Ekwipunek: większa numeracja presetów i podgląd BEZ zasłaniania przycisków.
-   Używamy istniejącej grafiki, ale zmieniamy układ: 10 większych przycisków w jednym rzędzie,
-   a cały podgląd rozwija się pod siatką presetów zamiast jako modal na środku ekranu. */
-.ashen-premium-shell .ashen-258-presets .ashen-258-preset-heading{
- display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
-}
+/* Build 281 V124 — prezenty wyposażenia / render all details in normal document flow.
+   No overlay, internal scrollbars or hover-blocking controls. */
 .ashen-premium-shell .ashen-258-presets .ashen-presets-grid{
- position:relative!important;
- display:grid!important;
- grid-template-columns:repeat(10,minmax(64px,1fr))!important;
- gap:10px!important;
- justify-content:stretch!important;
- align-items:start!important;
- max-width:none!important;
- margin:14px 0 0!important;
- padding:0!important;
+ display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;
+ gap:9px!important;align-items:start!important;max-width:none!important;
+ margin:12px 0 0!important;position:relative!important;
 }
 .ashen-premium-shell .ashen-258-presets .ashen-preset-tile{
- position:static!important;
- flex:none!important;
- min-width:0!important;
- height:auto!important;
+ display:contents!important;position:static!important;height:auto!important;
 }
 .ashen-premium-shell .ashen-258-presets .ashen-preset-trigger{
- width:100%!important;
- min-width:0!important;
- min-height:68px!important;
- height:68px!important;
- padding:6px 4px!important;
- font:800 28px/1 Georgia,serif!important;
- letter-spacing:.01em!important;
+ grid-row:1!important;min-width:0!important;width:100%!important;
+ min-height:66px!important;height:66px!important;padding:5px!important;
+ font:800 27px/1 Georgia,serif!important;letter-spacing:0!important;
 }
-.ashen-premium-shell .ashen-258-presets .ashen-preset-tile.empty .ashen-preset-trigger{opacity:.7!important}
-.ashen-premium-shell .ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-trigger{
- border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
- transform:none!important;
-}
+/* Grid placement forces each number into the first row; the preview occupies the entire second row. */
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(1)>.ashen-preset-trigger{grid-column:1!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(2)>.ashen-preset-trigger{grid-column:2!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(3)>.ashen-preset-trigger{grid-column:3!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(4)>.ashen-preset-trigger{grid-column:4!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(5)>.ashen-preset-trigger{grid-column:5!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(6)>.ashen-preset-trigger{grid-column:6!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(7)>.ashen-preset-trigger{grid-column:7!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(8)>.ashen-preset-trigger{grid-column:8!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(9)>.ashen-preset-trigger{grid-column:9!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(10)>.ashen-preset-trigger{grid-column:10!important}
 .ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets,
 .ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile.is-open .ashen-preset-popover.ashen-v90-presets,
 .ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover.ashen-v90-presets{
- position:absolute!important;
- top:calc(100% + 18px)!important;
- left:0!important;
- right:0!important;
- transform:none!important;
- width:100%!important;
- max-width:none!important;
- max-height:410px!important;
- z-index:40!important;
- margin:0!important;
- pointer-events:auto;
-}
-@media (hover:hover) and (pointer:fine){
- .ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover.ashen-v90-presets{
-  pointer-events:none!important;
- }
+ position:relative!important;grid-column:1/-1!important;grid-row:2!important;
+ top:auto!important;left:auto!important;right:auto!important;
+ width:100%!important;max-width:none!important;max-height:none!important;
+ transform:none!important;margin:10px 0 0!important;
+ box-sizing:border-box!important;overflow:visible!important;
+ scrollbar-gutter:auto!important;z-index:10!important;
+ padding:14px 18px 17px!important;
 }
 .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:hover),
 .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:focus-within),
 .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile.is-open){
- z-index:10000;
- padding-bottom:462px!important;
+ padding-bottom:19px!important;z-index:6!important;
 }
-.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v28-preview-head{
- padding-bottom:12px!important;
- margin-bottom:12px!important;
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v90-heading>strong{font-size:28px!important;line-height:1.05!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v28-preview-head{padding-bottom:8px!important;margin-bottom:8px!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v89-preset-actions{padding-bottom:8px!important;margin-bottom:8px!important;gap:8px!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v89-preset-actions button{min-height:44px!important;padding:4px 9px!important;font-size:12px!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v90-counter{padding:0!important;margin:0!important;font-size:12px!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v90-legend{font-size:12px!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v33-groups{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:10px!important;align-items:stretch!important;margin:9px 0 0!important;
 }
-.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v90-heading{
- display:flex;flex-direction:column;gap:4px;min-width:0;
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v33-preset-group{
+ grid-column:auto!important;grid-row:auto!important;height:auto!important;
+ min-height:0!important;padding:10px 12px!important;
 }
-.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v90-heading>strong{
- font-size:40px!important;line-height:1.05!important;
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v33-preset-group .ashen-preset-items li.ashen-v29-item{padding:3px 0!important}
+/* When a preset is pinned, ignore hovering another tile until the player chooses it. */
+.ashen-premium-shell .ashen-presets-grid:has(.ashen-preset-tile.is-open) .ashen-preset-tile:not(.is-open)>.ashen-preset-popover{display:none!important}
+@media (hover:hover) and (pointer:fine){
+ .ashen-premium-shell .ashen-258-presets .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover.ashen-v90-presets{pointer-events:none!important}
 }
-.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v90-kicker{
- font-size:12px!important;letter-spacing:.14em!important;text-transform:uppercase!important;
-}
-.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v89-preset-actions{
- gap:12px!important;
-}
-.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v89-preset-actions button{
- min-height:50px!important;
- padding:8px 12px!important;
- font-size:13px!important;
-}
-.ashen-premium-shell .ashen-258-presets .ashen-v90-counter{
- display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
- padding:6px 0 2px;font-size:15px;color:#d9c5a4;
-}
-.ashen-premium-shell .ashen-258-presets .ashen-v90-counter .ashen-v90-legend{font-size:14px;color:#c7b08c}
-.ashen-premium-shell .ashen-258-presets .ashen-v33-groups{
- margin-top:12px!important;
-}
-.ashen-premium-shell .ashen-258-presets .ashen-v33-preset-group{
- min-height:100%!important;
-}
-@media (max-width:1100px){
- .ashen-premium-shell .ashen-258-presets .ashen-presets-grid{
-  grid-template-columns:repeat(5,minmax(64px,1fr))!important;
- }
- .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:hover),
- .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:focus-within),
- .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile.is-open){
-  padding-bottom:495px!important;
- }
-}
-@media (max-width:700px){
- .ashen-premium-shell .ashen-258-presets .ashen-258-preset-heading{align-items:flex-start}
- .ashen-premium-shell .ashen-258-presets .ashen-presets-grid{
-  grid-template-columns:repeat(5,minmax(54px,1fr))!important;
-  gap:8px!important;
- }
- .ashen-premium-shell .ashen-258-presets .ashen-preset-trigger{
-  min-height:56px!important;height:56px!important;font-size:24px!important;
- }
+@media(max-width:1120px){
+ .ashen-premium-shell .ashen-258-presets .ashen-presets-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(-n+5)>.ashen-preset-trigger{grid-row:1!important;grid-column: auto!important}
+ .ashen-premium-shell .ashen-258-presets .ashen-preset-tile:nth-child(n+6)>.ashen-preset-trigger{grid-row:2!important;grid-column: auto!important}
  .ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets,
  .ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile.is-open .ashen-preset-popover.ashen-v90-presets,
- .ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover.ashen-v90-presets{
-  top:calc(100% + 14px)!important;
-  max-height:480px!important;
- }
- .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:hover),
- .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:focus-within),
- .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile.is-open){
-  padding-bottom:565px!important;
- }
- .ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v90-heading>strong{font-size:28px!important}
- .ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v89-preset-actions{gap:8px!important}
- .ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v89-preset-actions button{min-height:44px!important;font-size:12px!important}
- .ashen-premium-shell .ashen-258-presets .ashen-v90-counter{font-size:13px}
+ .ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover.ashen-v90-presets{grid-row:3!important}
+ .ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v33-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:680px){
+ .ashen-premium-shell .ashen-258-presets .ashen-preset-trigger{height:55px!important;min-height:55px!important;font-size:22px!important}
+ .ashen-premium-shell .ashen-258-presets .ashen-presets-grid{gap:7px!important}
+ .ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v33-groups{grid-template-columns:1fr!important}
+ .ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets{padding:12px!important}
+}
+/* Restore actual item hit areas and icon sizes. V122 had targeted them as generic action buttons. */
+.ashen-premium-shell .paperdoll .slot-anchor .item-view-icon.equipped-item-trigger{
+ display:grid!important;place-items:center!important;
+ width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
+ padding:0!important;margin:0!important;border:0!important;
+ background:transparent!important;box-shadow:none!important;border-image:none!important;
+ grid-column:1!important;grid-row:1 / span 3!important;justify-self:start!important;
+}
+.ashen-premium-shell .paperdoll .slot-anchor .item-view-icon.equipped-item-trigger .iconbox{
+ box-sizing:border-box!important;width:50px!important;height:50px!important;min-width:50px!important;min-height:50px!important;
+ flex:0 0 50px!important;overflow:hidden!important;
+}
+.ashen-premium-shell .paperdoll .slot-anchor .item-view-icon.equipped-item-trigger img,
+.ashen-premium-shell .paperdoll .slot-anchor .item-view-icon.equipped-item-trigger svg{
+ display:block!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+}
+.ashen-premium-shell .paperdoll .slot-anchor .item-view-name.equipped-item-trigger{
+ display:block!important;padding:0!important;margin:0!important;
+ min-height:0!important;width:auto!important;max-width:100%!important;
+ border:0!important;border-image:none!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;color:inherit;
+ text-align:left!important;font:inherit!important;letter-spacing:normal!important;
+ grid-column:2!important;grid-row:2!important;
+}
+.ashen-premium-shell .paperdoll .slot-anchor{grid-template-columns:54px minmax(0,1fr)!important;gap:4px 9px!important;min-width:0!important}
+.ashen-premium-shell .paperdoll .slot-anchor .iconbox{width:50px!important;height:50px!important}
+@container (max-width:680px){
+ .ashen-premium-shell .paperdoll .slot-anchor{grid-template-columns:54px minmax(0,1fr)!important}
 }
