@@ -1,7 +1,7 @@
 /* Jedno zrodlo informacji o wersji gry i etapie przebudowy. */
 (function(root){
 'use strict';
-const info=Object.freeze({gameVersion:'0.5.4.1',targetVersion:'0.6.0',modernDropsEnabled:false,stage:89,build:281,release:'281-PRESETS-V89',label:'Przyciski presetów V89' });
+const info=Object.freeze({gameVersion:'0.5.4.1',targetVersion:'0.6.0',modernDropsEnabled:false,stage:90,build:281,release:'281-PRESETS-V90',label:'Nowy wyglad presetow V90' });
 root.ASHEN_BUILD=info;
 document.title=`ASHEN — Kroniki Upadku | Build ${info.build} · silnik v${info.gameVersion}`;
 })(window);
