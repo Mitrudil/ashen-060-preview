@@ -5747,3 +5747,25 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-player-modal-v7 .ashen-v143-badge:nth-child(3n) .ashen-v143-badge-tooltip{left:-128px}
  .ashen-player-modal-v7 .ashen-v143-badge-tooltip{max-width:min(218px,calc(100vw - 55px))}
 }
+
+/* ASHEN Build 281 V145 — Frakcje: zunifikowane metalowe ramki i przyciski */
+.ashen-premium-shell .ashen-clan-page{max-width:none;line-height:1.48}
+.ashen-premium-shell .ashen-clan-page .clan-header{border:solid transparent!important;border-width:13px 15px!important;border-image-source:url('../assets/ui-281/panel-metal.webp')!important;border-image-slice:48 69 48 69!important;border-image-width:13px 15px!important;border-image-repeat:stretch!important;background:#111719;padding:14px 18px;margin:0 0 16px;min-height:110px;box-sizing:border-box}
+.ashen-premium-shell .ashen-clan-page .clan-header h2{color:#f1d09f;font:750 clamp(26px,3vw,34px) Georgia,serif;margin:6px 0}
+.ashen-premium-shell .ashen-clan-page .ashen-v145-eyebrow{font-size:11px;letter-spacing:.08em;color:#c69b62}
+.ashen-premium-shell .ashen-clan-page .clan-panel{border:solid transparent!important;border-width:12px 14px!important;border-image-source:url('../assets/ui-281/panel-metal.webp')!important;border-image-slice:48 69 48 69!important;border-image-width:12px 14px!important;border-image-repeat:stretch!important;background:#12181b;padding:12px 15px;margin:12px 0;box-sizing:border-box}
+.ashen-premium-shell .ashen-clan-page .clan-panel h3{color:#f0d2a3;font-family:Georgia,serif;font-size:1.22rem}
+.ashen-premium-shell .ashen-clan-page .faction-summary h3{font-size:1.55rem}
+.ashen-premium-shell .ashen-clan-page .faction-visual-board{border:1px solid #9a7649;background:#131a1c;border-radius:4px}
+.ashen-premium-shell .ashen-clan-page .clan-member{border-bottom:1px solid #71624755;padding:11px 6px}
+.ashen-premium-shell .ashen-clan-page .clan-member:last-child{border-bottom:0}
+.ashen-premium-shell .ashen-clan-page .faction-building{background:#151e20;border:1px solid #7d6745;border-radius:4px}
+.ashen-premium-shell .ashen-clan-page button:not(.faction-scene-plot):not(.ashen-v145-plain){border:solid transparent!important;border-width:9px 13px!important;border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;border-image-slice:60 105 60 105 fill!important;border-image-width:9px 13px!important;border-image-repeat:stretch!important;border-radius:0!important;background:transparent!important;color:#efd3a7!important;min-height:38px;padding:3px 12px!important;font:700 13px Georgia,serif!important;cursor:pointer}
+.ashen-premium-shell .ashen-clan-page button:not(.faction-scene-plot):hover:not(:disabled){border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important}
+.ashen-premium-shell .ashen-clan-page button:not(.faction-scene-plot):disabled{border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;cursor:not-allowed!important}
+.ashen-premium-shell .ashen-clan-page .faction-v145-lab{margin:14px 0 0;padding:12px;border:1px solid #756045;border-radius:4px;background:#141a1d}
+.ashen-premium-shell .ashen-clan-page .faction-v145-lab>summary{cursor:pointer;color:#c9ae85;font-weight:650;font-size:12px}
+.ashen-premium-shell .ashen-clan-page .faction-v145-lab[open]>summary{margin-bottom:13px}
+.ashen-premium-shell .ashen-clan-page .faction-preview-panel{margin-top:14px}
+@media(max-width:680px){.ashen-premium-shell .ashen-clan-page .clan-header{padding:10px 12px}.ashen-premium-shell .ashen-clan-page .clan-panel{padding:10px}.ashen-premium-shell .ashen-clan-page .faction-building-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.ashen-premium-shell .ashen-clan-page .faction-building-grid{grid-template-columns:1fr}}
