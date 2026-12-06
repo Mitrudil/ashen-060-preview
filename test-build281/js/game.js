@@ -1478,19 +1478,20 @@ function equippedArtifactSources(){
  const catalog=window.Ashen060Catalog;
  const engine=window.Ashen060Bonuses;
  const adapter=window.Ashen060EquipmentPreview;
- const seen=new Set();
+ const seen=new Set(),seenTokens=new Set();
  for(const [slot,uid] of Object.entries(state.equip||{})){
   if(!uid||seen.has(uid))continue;
   seen.add(uid);
   const item=instance(uid);
-  if(!item||!Array.isArray(item.socketedArtifacts)||!item.socketedArtifacts.length)continue;
+  if(!item||!Array.isArray(item.socketedArtifacts)||!Array.isArray(item.socketArtifactUids)||!Number.isInteger(item.socketCapacity)||item.socketCapacity<1||item.socketCapacity>3||item.socketArtifactUids.length!==item.socketedArtifacts.length||item.socketedArtifacts.length>item.socketCapacity)continue;
   const category=adapter?.categoryOfGameSlot(slot);
   const effects=category&&engine&&catalog?adapter.artifactChoices(catalog,slot,engine):[];
   const label=statsOf(item)?.name||def(item)?.name||item.id;
   for(const [artifactIndex,raw] of item.socketedArtifacts.entries()){
    const token=state.artifactStock?.find(x=>x.uid===item.socketArtifactUids?.[artifactIndex]&&x.socketItemUid===uid&&String(x.name||'').trim().toLowerCase()===String(raw||'').trim().toLowerCase());
    // A stray or stale socket label cannot activate a resonance or increase power.
-   if(!token)continue;
+   if(!token||seenTokens.has(token.uid))continue;
+   seenTokens.add(token.uid);
    const name=artifactCatalogName(raw)||String(raw||'');
    const data=effects.find(x=>x.name===name);
    result.push({slot,itemName:label,name,uid:token?.uid||'',powerTier:window.Ashen281GlobalResonance?.powerTier(token?.powerTier)||1,family:data?.family||'Nieznana',effect:data||null});

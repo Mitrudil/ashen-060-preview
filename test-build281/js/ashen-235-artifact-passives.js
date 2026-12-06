@@ -20,22 +20,27 @@
   const items={};const seen=new Set(),instancePowers={};
   const tokens=new Map((artifactStock||[]).filter(x=>x&&x.uid).map(x=>[x.uid,x]));
   const assignedUids=new Set();
+  const norm=s=>String(s||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   for(const [slot,uid] of Object.entries(equip||{})){
    if(!uid||seen.has(uid))continue;
-   const item=byId.get(uid),category=adapter.categoryOfGameSlot(slot);
-   if(!item||!category||!Number.isInteger(item.socketCapacity)||item.socketCapacity<1)continue;
-   const assigned=item.socketedArtifacts;
-   if(!Array.isArray(assigned)||!assigned.length)continue;
    seen.add(uid);
-   items[category]={id:item.id,socketCapacity:item.socketCapacity,socketedArtifacts:[...assigned]};
-   instancePowers[category]=assigned.map((_,i)=>{
-    const artifactUid=item.socketArtifactUids?.[i];
-    const token=tokens.get(artifactUid);
-    // Same physical token cannot improve two effects, even with a corrupted save.
-    if(!artifactUid||assignedUids.has(artifactUid)||!token||token.socketItemUid!==item.uid||String(token.name||'').trim().toLowerCase()!==String(assigned[i]||'').trim().toLowerCase())return 1;
+   const item=byId.get(uid),category=adapter.categoryOfGameSlot(slot);
+   if(!item||!category||!Number.isInteger(item.socketCapacity)||item.socketCapacity<1||item.socketCapacity>3)continue;
+   const names=item.socketedArtifacts,ids=item.socketArtifactUids;
+   if(!Array.isArray(names)||!Array.isArray(ids)||names.length!==ids.length||names.length>item.socketCapacity)continue;
+   // Fail closed: invalid/stale sockets contribute neither tier-I passives nor resonance.
+   const validNames=[],validPowers=[];
+   for(let i=0;i<names.length;i++){
+    const artifactUid=ids[i],token=tokens.get(artifactUid);
+    if(!artifactUid||assignedUids.has(artifactUid)||!token||token.socketItemUid!==item.uid||norm(token.name)!==norm(names[i])){
+     warnings.push('Pominięto nieprawidłowe osadzenie artefaktu.');continue;
+    }
     assignedUids.add(artifactUid);
-    return powerTier(token.powerTier);
-   });
+    validNames.push(names[i]);validPowers.push(powerTier(token.powerTier));
+   }
+   if(!validNames.length)continue;
+   items[category]={id:item.id,socketCapacity:item.socketCapacity,socketedArtifacts:validNames};
+   instancePowers[category]=validPowers;
   }
   if(!Object.keys(items).length)return {totals,active,pending,warnings};
   let result;
