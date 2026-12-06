@@ -4088,3 +4088,44 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
   border-image-slice:48 69 48 69;
  }
 }
+
+/* Build 281 V114 — smuklejsze, ale nadal metalowe ramy Ekwipunku.
+   Zakres wyłącznie trzech dużych paneli: presety, założone wyposażenie,
+   podsumowanie bojowe. Zachowujemy ilustrację stali i wszystkie interakcje. */
+.ashen-premium-shell .ashen-v94-equip-frame,
+.ashen-premium-shell .ashen-v94-combat-frame,
+.ashen-premium-shell .ashen-v95-preset-frame {
+  border:1px solid rgba(118,84,48,.58);
+  border-radius:9px;
+  box-shadow:inset 0 0 0 1px rgba(8,10,12,.92),0 10px 24px rgba(0,0,0,.42);
+}
+.ashen-premium-shell .ashen-v94-equip-frame::before,
+.ashen-premium-shell .ashen-v94-combat-frame::before,
+.ashen-premium-shell .ashen-v95-preset-frame::before {
+  /* Ten sam metal co w V113, ale bez masywnej obwódki 35/48 px. */
+  inset:0;
+  border-width:15px 19px;
+  border-image-source:url('../assets/ui-281/panel-metal.webp');
+  border-image-slice:48 69 48 69 fill;
+  border-image-width:15px 19px;
+  border-image-repeat:stretch;
+  opacity:1;
+}
+.ashen-premium-shell .ashen-v95-preset-frame {padding:23px 24px 24px}
+.ashen-premium-shell .ashen-v94-equip-frame {padding:23px 22px 24px}
+.ashen-premium-shell .ashen-v94-combat-frame {padding:23px 24px 24px}
+/* Wewnętrzne treści pozostają ponad metalową ilustracją. */
+.ashen-premium-shell .ashen-v94-equip-frame > *,
+.ashen-premium-shell .ashen-v94-combat-frame > *,
+.ashen-premium-shell .ashen-v95-preset-frame > * {position:relative;z-index:4}
+@media(max-width:700px){
+ .ashen-premium-shell .ashen-v94-equip-frame::before,
+ .ashen-premium-shell .ashen-v94-combat-frame::before,
+ .ashen-premium-shell .ashen-v95-preset-frame::before {
+   border-width:11px 13px;
+   border-image-width:11px 13px;
+ }
+ .ashen-premium-shell .ashen-v95-preset-frame {padding:18px 16px 19px}
+ .ashen-premium-shell .ashen-v94-equip-frame {padding:18px 14px 19px}
+ .ashen-premium-shell .ashen-v94-combat-frame {padding:18px 16px 19px}
+}
