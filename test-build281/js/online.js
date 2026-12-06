@@ -4,6 +4,8 @@
  */
 (()=>{'use strict';
 let opponents=[],reports=[],mail=[],expeditionNotices=[],busy=false,error='',notice='',openedReport=null,openedReportSide='attack',reportContext='pvp',openedMail=null,mailFolder='inbox',loaded=false;
+let pvpSearch='',pvpFilter='all',pvpPage=0,pvpTotal=0,pvpPagedServer=false,pvpLocalResults=[];
+const PVP_PAGE_SIZE=20;
 let timer=null,lastSynced='',syncing=false,dirty=false,observed='',syncMessage='',syncPaused=0,revisionConflict=false;
 let mailSelected=new Set(),replyDraft='',replyBusy=false;
 let expeditionMailReport=null,expeditionMailLoading=false,expeditionMailError='';
@@ -17,6 +19,34 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=v=>new Date(v).toLocaleString('pl-PL',{timeZone:'Europe/Warsaw'});
 const msg=e=>String(e?.message||e||'Błąd połączenia').slice(0,250);
 function draw(){window.ASHEN_FORCE_RENDER?.()}
+function myPvpLevel(){try{return Math.max(1,Number(JSON.parse(activeRaw()||'{}').level)||1)}catch(_){return 1}}
+function filteredLocalOpponents(){
+ const query=pvpSearch.trim().toLocaleLowerCase('pl');
+ const level=myPvpLevel();
+ const recent=new Set(reports.filter(x=>x.side==='attack').map(x=>String(x.report?.defender?.user_id||x.defender_id||'')));
+ const recentNames=new Set(reports.filter(x=>x.side==='attack').map(x=>String(x.report?.defender?.name||'').toLocaleLowerCase('pl')));
+ return opponents.filter(p=>(!query||String(p.name||'').toLocaleLowerCase('pl').includes(query))&&(pvpFilter!=='similar'||Math.abs((Number(p.level)||1)-level)<=5)&&(pvpFilter!=='recent'||(recent.has(String(p.user_id))||recentNames.has(String(p.name||'').toLocaleLowerCase('pl'))))).sort((a,b)=>pvpFilter==='recent'?new Date(b.updated_at)-new Date(a.updated_at):(Number(b.level)||0)-(Number(a.level)||0));
+}
+async function loadPvpOpponents(){
+ if(!auth()){pvpPagedServer=false;pvpTotal=0;pvpLocalResults=[];return}
+ try{
+  const data=await rpc('ashen_online_search',{p_query:pvpSearch.trim(),p_filter:pvpFilter,p_level:myPvpLevel(),p_limit:PVP_PAGE_SIZE,p_offset:pvpPage*PVP_PAGE_SIZE});
+  if(!Array.isArray(data))throw Error('Nieprawidłowa odpowiedź wyszukiwania');
+  pvpPagedServer=true;pvpLocalResults=data;
+  pvpTotal=data.length?Number(data[0].total_count)||0:0;
+ }catch(e){
+  const missing=e?.code==='PGRST202'||e?.code==='42883'||/ashen_online_search|Could not find the function/i.test(msg(e));
+  if(!missing)throw e;
+  pvpPagedServer=false;
+  const all=filteredLocalOpponents();pvpTotal=all.length;pvpLocalResults=all.slice(pvpPage*PVP_PAGE_SIZE,(pvpPage+1)*PVP_PAGE_SIZE);
+ }
+}
+async function updatePvpList(){
+ if(busy||!auth())return;
+ busy=true;error='';draw();
+ try{await loadPvpOpponents()}catch(e){error='Wyszukiwanie PvP: '+msg(e)}finally{busy=false;draw()}
+}
+
 // Session-scoped restoration protects an open report when browser tabs are suspended/reloaded.
 const REPORT_SESSION_KEY='ashen-online-open-report-v04927';
 function rememberOpenReport(){
@@ -40,10 +70,11 @@ function onlinePageChanged(next){if(openedReport)rememberOpenReport()}
 function reportResumeButton(){return openedReport?`<button type="button" data-online-resume-report="1" class="ashen-report-resume">📄 ${reportMinimized?'Wróć do raportu':'Schowaj raport'}</button>`:''}
 
 async function rpc(name,args={}){const c=cloud()?.getClient();if(!c||!auth())throw Error('Najpierw zaloguj się do Konta online.');const {data,error}=await c.rpc(name,args);if(error)throw error;return data}
-async function refresh(){if(!auth()){opponents=[];reports=[];mail=[];expeditionNotices=[];loaded=false;onlineTestZ=null;draw();return}
+async function refresh(){if(!auth()){opponents=[];reports=[];mail=[];expeditionNotices=[];loaded=false;onlineTestZ=null;pvpLocalResults=[];pvpTotal=0;draw();return}
  if(busy)return;busy=true;error='';draw();try{
   const [a,b,c,d]=await Promise.all([rpc('ashen_online_list'),rpc('ashen_online_reports'),rpc('ashen_online_messages'),rpc('ashen_expedition_inbox')]);
   opponents=a||[];reports=b||[];mail=c||[];expeditionNotices=d||[];loaded=true;restoreOpenReport();
+  await loadPvpOpponents();
   try{onlineTestZ=await rpc('ashen_pvp_test_z_status')}catch(_){onlineTestZ=null}
   void window.ASHEN_EXPEDITIONS?.autoGrantRewards?.();
  }catch(e){error='Nie można wczytać PvP online: '+msg(e)+'. Sprawdź, czy uruchomiono 003_online_pvp.sql w projekcie ASHEN.';}finally{busy=false;draw()}}
@@ -123,7 +154,7 @@ async function pauseSync(){
 function resumeSync(){syncPaused=Math.max(0,syncPaused-1);if(!syncPaused&&bound())scheduleSync(200)}
 function localChanged(){if(!bound())return;const raw=activeRaw();if(raw===observed)return;observed=raw;if(raw===lastSynced)return;dirty=true;scheduleSync()}
 function published(){revisionConflict=false;syncPaused=0;lastSynced='';observed='';syncMessage='Oczekuje na synchronizację';if(bound())localChanged();void refresh()}
-function authChanged(){revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;void refresh()}
+function authChanged(){revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;pvpPage=0;pvpSearch='';pvpFilter='all';pvpLocalResults=[];pvpTotal=0;void refresh()}
 async function action(fn){if(busy)return;busy=true;error='';notice='';draw();try{await fn()}catch(e){error=msg(e)}finally{busy=false;draw()}}
 function intro(){if(!auth())return '<p class="muted">Zaloguj się przez ☁ Konto online, aby korzystać z PvP między kontami.</p>';
  if(!bound())return '<p class="muted">W zakładce Konto online wybierz postać i opublikuj ją, aby korzystać z PvP.</p>';
@@ -421,14 +452,22 @@ function pvpLaboratoryHtml(){
  return `<div class="ashen-pvp140-lab"><p class="small muted">Diagnostyka serwera PvP i lokalnych reguł. Wyniki audytów pochodzą z pobranych raportów; same testy lokalne nie wykonują ataków online.</p>${onlineTestZPanel()}${pvpZLabHtml()}${serverZAuditHtml()}${onlineSetDiagnostic()}</div>`;
 }
 function pvpHtml(){
- const entries=opponents.map(p=>`<article class="pvp-choice ashen-pvp139-opponent"><img src="${p.origin==='tech'?'./assets/characters/tech-'+(p.gender==='female'?'f':'m')+'.webp':p.origin==='fighter'?'./assets/characters/fighter-'+(p.gender==='female'?'f':'m')+'.webp':'./assets/characters/scout-'+(p.gender==='female'?'f':'m')+'.webp'}" onerror="this.style.display='none'" alt=""><div><h4>${esc(p.name)}</h4><p class="small muted">Poziom ${p.level} · ostatnio widziany ${fmt(p.updated_at)}</p><div class="ashen-pvp139-opp-actions"><button type="button" class="ashen-pvp139-btn" data-online-profile="${esc(p.user_id)}">Profil</button><button type="button" class="ashen-pvp139-btn primary" data-online-attack="${esc(p.user_id)}" ${!bound()||busy?'disabled':''}>⚔ Zaatakuj online</button></div></div></article>`).join('');
+ const entries=pvpLocalResults.map(p=>`<article class="ashen-pvp141-row"><div class="ashen-pvp141-person"><img src="./assets/characters/${['tech','fighter'].includes(p.origin)?p.origin:'scout'}-${p.gender==='female'?'f':'m'}.webp" alt="" loading="lazy" onerror="this.style.display='none'"><div><strong>${esc(p.name)}</strong><small>Poziom ${Number(p.level)||1} · ${fmt(p.updated_at)}</small></div></div><div class="ashen-pvp141-row-actions"><button type="button" class="ashen-pvp139-btn" data-online-profile="${esc(p.user_id)}">Profil</button><button type="button" class="ashen-pvp139-btn primary" data-online-attack="${esc(p.user_id)}" ${!bound()||busy?'disabled':''}>⚔ Atakuj</button></div></article>`).join('');
  const onlineReports=reports.length?reports.slice(0,40).map(x=>{const own=x.side==='attack'?'Atak':'Obrona',r=x.report||{};return `<button type="button" class="mail-row ashen-pvp139-report-row" data-online-report="${x.id}"><strong>${own}: ${esc(r.attacker?.name)} vs ${esc(r.defender?.name)}</strong><small>${fmt(x.created_at)}</small></button>`}).join(''):'<p class="muted">Nie stoczono jeszcze walk online.</p>';
- return `<section class="section ashen-pvp139-screen"><header class="ashen-pvp139-hero ashen-pvp139-metal"><span class="tag">ASHEN / POJEDYNKI OCALAŁYCH</span><h2>⚔ PvP online</h2><p>Zmierz się z ocalałymi na Pustkowiach. Pojedynki są rozstrzygane na serwerze, a raporty trafiają do obu stron.</p></header>
- <div class="ashen-pvp139-info"><p class="ashen-pvp140-rule">Pojedynki są rozliczane na serwerze. Wynik i raport trafiają do obu walczących. Walki nie powodują trwałej utraty PŻ ani wyposażenia. <strong>Limit ataków jest obecnie wyłączony na czas testów.</strong></p>${intro()}</div>
+ const start=pvpPage*PVP_PAGE_SIZE;
+ const countLabel=pvpTotal===0?'Brak wyników':`${start+1}–${Math.min(start+pvpLocalResults.length,pvpTotal)} z ${pvpTotal}`;
+ return `<section class="section ashen-pvp139-screen ashen-pvp141-screen"><header class="ashen-pvp139-hero ashen-pvp139-metal"><span class="tag">ASHEN / POJEDYNKI OCALAŁYCH</span><h2>⚔ PvP online</h2></header>
+ ${!auth()?'<p class="notice">Zaloguj się przez Konto online, aby wybrać przeciwnika.</p>':!bound()?'<p class="notice">Przypisz i opublikuj postać w Koncie online, aby walczyć.</p>':''}
  ${error?`<div class="notice">${esc(error)}</div>`:''}${notice?`<div class="notice">${esc(notice)}</div>`:''}
- <section class="ashen-pvp139-section ashen-pvp139-metal"><div class="ashen-pvp139-section-head"><div><span class="tag">ARENA GRACZY</span><h3>Przeciwnicy <small>(${opponents.length})</small></h3></div><button type="button" class="ashen-pvp139-btn" data-online-refresh="1" ${busy?'disabled':''}>↻ Odśwież graczy i raporty</button></div><div class="pvp-choices">${!auth()?'<p>Połącz konto ASHEN.</p>':!loaded?'<p class="muted">Odśwież listę, aby zobaczyć graczy.</p>':entries||'<p class="muted">Brak innych opublikowanych kont. Do testu potrzebne jest drugie konto e-mail z własną postacią.</p>'}</div></section>
+ <section class="ashen-pvp139-section ashen-pvp139-metal"><div class="ashen-pvp139-section-head"><div><span class="tag">ARENA GRACZY</span><h3>Znajdź przeciwnika</h3></div><button type="button" class="ashen-pvp139-btn" data-online-refresh="1" ${busy?'disabled':''}>↻ Odśwież</button></div>
+ <form class="ashen-pvp141-search" data-pvp-search-form="1"><label for="ashen-pvp141-query">Nazwa gracza</label><div class="ashen-pvp141-search-inline"><input id="ashen-pvp141-query" class="input" type="search" maxlength="60" value="${esc(pvpSearch)}" placeholder="Wpisz nick gracza..." autocomplete="off"><button type="submit" class="ashen-pvp139-btn" ${busy?'disabled':''}>Szukaj</button></div></form>
+ <div class="ashen-pvp141-filters" aria-label="Filtr przeciwników"><button type="button" class="ashen-pvp139-btn ${pvpFilter==='all'?'primary':''}" data-pvp-filter="all" aria-pressed="${pvpFilter==='all'}">Wszyscy</button><button type="button" class="ashen-pvp139-btn ${pvpFilter==='similar'?'primary':''}" data-pvp-filter="similar" aria-pressed="${pvpFilter==='similar'}">Podobny poziom</button><button type="button" class="ashen-pvp139-btn ${pvpFilter==='recent'?'primary':''}" data-pvp-filter="recent" aria-pressed="${pvpFilter==='recent'}">Ostatnio atakowani</button></div>
+ <div class="ashen-pvp141-results-label"><span>${loaded?countLabel:'Lista niezaładowana'}</span>${!pvpPagedServer&&loaded?'<small>Tryb testowy · wyniki z pierwszych 100 profili</small>':''}</div>
+ <div class="ashen-pvp141-list">${!auth()?'<p class="muted">Zaloguj się, aby zobaczyć listę.</p>':!loaded?'<p class="muted">Odśwież listę przeciwników.</p>':entries||'<p class="muted">Nie znaleziono przeciwników dla wybranych kryteriów.</p>'}</div>
+ <div class="ashen-pvp141-pagination"><button type="button" class="ashen-pvp139-btn" data-pvp-page="prev" ${busy||pvpPage===0?'disabled':''}>← Poprzednia</button><span>Strona ${pvpPage+1}${pvpTotal?` / ${Math.ceil(pvpTotal/PVP_PAGE_SIZE)}`:''}</span><button type="button" class="ashen-pvp139-btn" data-pvp-page="next" ${busy||(pvpPage+1)*PVP_PAGE_SIZE>=pvpTotal?'disabled':''}>Następna →</button></div></section>
  <section class="ashen-pvp139-section ashen-pvp139-metal"><div class="ashen-pvp139-section-head"><div><span class="tag">KRONIKA POJEDYNKÓW</span><h3>Raporty walk online <small>(${reports.length})</small></h3></div></div><div class="ashen-pvp139-reports">${onlineReports}</div></section></section>`;
 }
+
 function mailItemsForFolder(){
  const uid=cloud()?.getSession()?.user?.id;
  const mailItems=mail.filter(x=>mailFolder==='inbox'?(x.kind==='battle'&&(x.sender_id===uid||x.recipient_id===uid))||(x.kind!=='battle'&&x.recipient_id===uid):(x.kind!=='battle'&&x.sender_id===uid)).map(x=>({...x,refType:'mail',key:'mail:'+x.id}));
@@ -469,6 +508,9 @@ document.addEventListener('change',e=>{
  if(e.target.hasAttribute?.('data-online-mail-select-all')){for(const item of mailItemsForFolder()){if(e.target.checked)mailSelected.add(item.key);else mailSelected.delete(item.key)}for(const el of document.querySelectorAll('[data-online-mail-select]'))el.checked=e.target.checked;updateMailSelectionUi()}
 });
 document.addEventListener('submit',async e=>{
+ if(e.target.matches?.('[data-pvp-search-form]')){
+  e.preventDefault();pvpSearch=e.target.querySelector('input[type="search"]')?.value.trim().slice(0,60)||'';pvpPage=0;await updatePvpList();return;
+ }
  if(e.target.id!=='ashen-mail-reply-form')return;e.preventDefault();if(replyBusy)return;
  const uid=cloud()?.getSession()?.user?.id;
  const m=mailItemsForFolder().find(x=>x.key===openedMail);
@@ -490,6 +532,8 @@ document.addEventListener('click',async e=>{
  if(b.hasAttribute('data-pvp-zlab-run')){pvpZLabOpen=true;pvpZLabReport=pvpZLabRun(pvpZLabFamily);draw();return}
  if(b.hasAttribute('data-pvp-zlab-clear')){pvpZLabOpen=true;pvpZLabReport=null;draw();return}
  if(b.hasAttribute('data-online-copy-audit')){e.preventDefault();const t=serverZAuditText(serverZAuditRows(reports));if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(t);notice='Podsumowanie audytu skopiowane.';draw()}catch{window.prompt('Skopiuj audyt:',t)}}else window.prompt('Skopiuj audyt:',t);return}
+ if(b.hasAttribute('data-pvp-filter')){e.preventDefault();pvpFilter=b.dataset.pvpFilter;pvpPage=0;await updatePvpList();return}
+ if(b.hasAttribute('data-pvp-page')){e.preventDefault();pvpPage=Math.max(0,pvpPage+(b.dataset.pvpPage==='next'?1:-1));await updatePvpList();return}
  if(b.hasAttribute('data-online-refresh')){e.preventDefault();await refresh();return}
  if(b.hasAttribute('data-online-share-report')){e.preventDefault();await shareCurrentReport(false);return}
  if(b.hasAttribute('data-online-native-share')){e.preventDefault();await shareCurrentReport(true);return}
@@ -497,7 +541,7 @@ document.addEventListener('click',async e=>{
  if(b.hasAttribute('data-online-minimize-report')){reportMinimized=true;rememberOpenReport();draw();return}
  if(b.hasAttribute('data-online-resume-report')){reportMinimized=!reportMinimized;rememberOpenReport();draw();return}
  if(b.dataset.onlineReport){const item=reports.find(x=>String(x.id)===b.dataset.onlineReport);if(item){openedReport=item.report;openedBattleId=Number(item.id)||null;shareFeedback='';openedReportSide=item.side==='defense'?'defense':'attack';reportContext=b.closest('[data-online-mail-view]')?'mail':'pvp';reportMinimized=false;rememberOpenReport();error='';draw();return}error='Nie znaleziono raportu walki na liście pobranych raportów. Kliknij Odśwież i spróbuj ponownie.';draw();return}
- if(b.dataset.onlineAttack){const id=b.dataset.onlineAttack,p=opponents.find(x=>x.user_id===id);if(!p||!bound())return;
+ if(b.dataset.onlineAttack){const id=b.dataset.onlineAttack,p=pvpLocalResults.find(x=>x.user_id===id)||opponents.find(x=>x.user_id===id);if(!p||!bound())return;
   // A server fight uses the published combat snapshot, never the current UI
   // state. With 0.6 gear equipped it would be stale; with unsynced legacy gear
   // it may also be stale. Verify the current profile before allowing an attack.

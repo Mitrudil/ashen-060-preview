@@ -5656,3 +5656,29 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .ashen-pvp140-rule{padding:11px 15px;margin:0!important;border-left:3px solid #aa7a45;background:rgba(15,21,24,.7);font-size:13px;line-height:1.55;color:#d4cbbe;}
 .ashen-premium-shell .ashen-pvp140-lab{display:grid;gap:14px;min-width:0;}
 .ashen-premium-shell .ashen-pvp140-lab>p{margin:0 0 4px;}
+
+
+/* Build 281 V141 — kompaktowa arena PvP, istniejące grafiki ramek i przycisków V121. */
+.ashen-premium-shell .ashen-pvp141-screen .ashen-pvp139-hero{padding-block:22px!important}
+.ashen-premium-shell .ashen-pvp141-screen .ashen-pvp139-hero h2{margin-bottom:0}
+.ashen-premium-shell .ashen-pvp141-search{display:grid;gap:7px;min-width:0}
+.ashen-premium-shell .ashen-pvp141-search label{font-size:12px;color:#c5ab87;font-weight:700}
+.ashen-premium-shell .ashen-pvp141-search-inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ashen-premium-shell .ashen-pvp141-search-inline .input{flex:1 1 270px;min-width:0;min-height:44px;background:#111a1e;border:1px solid #6d5943;border-radius:6px;color:#f5e1c0;padding:10px 13px}
+.ashen-premium-shell .ashen-pvp141-filters{display:flex;flex-wrap:wrap;gap:8px}
+.ashen-premium-shell .ashen-pvp141-filters .ashen-pvp139-btn{min-height:38px!important;padding:3px 8px!important;font-size:12px!important}
+.ashen-premium-shell .ashen-pvp141-results-label{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 12px system-ui,sans-serif;color:#d9bd92}
+.ashen-premium-shell .ashen-pvp141-results-label small{color:#aaafa9;font-weight:400;text-align:right}
+.ashen-premium-shell .ashen-pvp141-list{display:grid;gap:7px;min-width:0}
+.ashen-premium-shell .ashen-pvp141-row{border:1px solid #5a5044;border-left:3px solid #866341;background:linear-gradient(100deg,#1d282b,#11191c);border-radius:6px;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;box-shadow:inset 0 1px #ffffff08}
+.ashen-premium-shell .ashen-pvp141-row:hover{border-color:#ad8754;background:linear-gradient(100deg,#273034,#141c20)}
+.ashen-premium-shell .ashen-pvp141-person{display:flex;align-items:center;gap:11px;min-width:0}
+.ashen-premium-shell .ashen-pvp141-person img{width:44px;height:53px;object-fit:contain;object-position:bottom;flex-shrink:0}
+.ashen-premium-shell .ashen-pvp141-person>div{display:grid;gap:3px;min-width:0}
+.ashen-premium-shell .ashen-pvp141-person strong{font:800 17px Georgia,serif;color:#f0d7ab;overflow-wrap:anywhere}
+.ashen-premium-shell .ashen-pvp141-person small{font-size:11px;color:#a6b0b1}
+.ashen-premium-shell .ashen-pvp141-row-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;flex-shrink:0}
+.ashen-premium-shell .ashen-pvp141-row-actions .ashen-pvp139-btn{min-height:39px!important;padding:2px 8px!important;font-size:12px!important}
+.ashen-premium-shell .ashen-pvp141-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid #66513a70;padding-top:12px}
+.ashen-premium-shell .ashen-pvp141-pagination span{color:#d8bf98;font-size:12px;white-space:nowrap}
+@media(max-width:720px){.ashen-premium-shell .ashen-pvp141-row{align-items:flex-start;flex-wrap:wrap}.ashen-premium-shell .ashen-pvp141-row-actions{width:100%;justify-content:flex-end}.ashen-premium-shell .ashen-pvp141-results-label{align-items:flex-start;flex-direction:column}}
