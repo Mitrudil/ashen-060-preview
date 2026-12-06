@@ -23,8 +23,9 @@ function roll(session,options={},random=Math.random){
  const chance=clamp(baseChances[regionIndex]+clues*.015-hazards*.008+(won?.04:-.035)+luck*.004+[.010,.005,0][route],.08,.96);
  const found=names.length>0&&random()<chance;
  const artifactName=found?names[Math.floor(random()*names.length)]:null;
+ const powerTier=found?(root.AshenZone106Power?.draw(regionIndex,random)||1):null;
  const scrap=Math.max(0,Math.round((won?12:5)+clues*2-hazards+Math.floor(random()*7)));
- const reward={id:'zone244:'+String(session.startedAt)+':'+String(session.runId||''),scrap,artifactName,chance,won,region,source:(root.AshenZone239?.regionOfStory(session.story)||'Martwy Las')+' · '+(root.AshenZone239?.storyData(session)?.title||'Ostatni sygnał')};
+ const reward={id:'zone244:'+String(session.startedAt)+':'+String(session.runId||''),scrap,artifactName,powerTier,chance,won,region,source:(root.AshenZone239?.regionOfStory(session.story)||'Martwy Las')+' · '+(root.AshenZone239?.storyData(session)?.title||'Ostatni sygnał')};
  session.reward=reward; // nagroda zapisana razem z rozstrzygnieciem
  return reward;
 }
@@ -58,7 +59,7 @@ function receipt(session){
  const r=session.reward;
  const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const stage=r.lootVersion===246&&Array.isArray(r.sceneFinds)?`<h4>Znaleziska podczas pięciu etapów</h4><ol>${r.sceneFinds.map(x=>`<li>Scena ${x.scene}: ${x.scrap} złomu${x.amount?', '+x.amount+' '+escape(({'czesci':'części mechanicznych','elektronika':'elektroniki','medical':'zaopatrzenia medycznego'})[x.material]||x.material):' — bez dodatkowych materiałów'}</li>`).join('')}</ol><p>Za walkę: <strong>+${r.battleXp} PD</strong> · za ukończenie: <strong>+${r.completionXp} PD</strong></p><p><strong>Złom ze scen: +${r.stageScrap}</strong></p>${r.firstCompletion===true?'<p class="good"><strong>Pierwsze ukończenie tej historii:</strong> +15 złomu, +6 części mechanicznych, +80 PD (jednorazowo).</p>':''}`:'';
- return `<div class="panel ashen-zone-reward"><h3>✧ Znaleziska Strefy</h3>${stage}<p><strong>Złom: +${Number(r.scrap)||0}</strong></p><p>${r.artifactName?'Artefakt: <strong>'+escape(r.artifactName)+'</strong>':'Nie znaleziono artefaktu. Złom został zabezpieczony.'}</p><p class="small muted">${session.rewardClaimed?'Nagrody automatycznie zapisane w magazynie.':'Zapisywanie nagród…'} Kolejne otwarcie raportu nie losuje nagrody ponownie.</p></div>`;
+ return `<div class="panel ashen-zone-reward"><h3>✧ Znaleziska Strefy</h3>${stage}<p><strong>Złom: +${Number(r.scrap)||0}</strong></p><p>${r.artifactName?'Artefakt: <strong>'+escape(r.artifactName)+'</strong> · moc '+(root.AshenZone106Power?.tier(r.powerTier)||1)+'/6':'Nie znaleziono artefaktu. Złom został zabezpieczony.'}</p><p class="small muted">${session.rewardClaimed?'Nagrody automatycznie zapisane w magazynie.':'Zapisywanie nagród…'} Kolejne otwarcie raportu nie losuje nagrody ponownie.</p></div>`;
 }
 root.AshenZone244Rewards=Object.freeze({roll,enrich,receipt});
 })(window);

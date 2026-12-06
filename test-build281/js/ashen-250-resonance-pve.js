@@ -11,17 +11,21 @@
  const norm=s=>String(s||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  function snapshot(stock,equippedIds,catalog,simulator){
   const resolver=(typeof globalThis!=='undefined'?globalThis.Ashen281GlobalResonance:null);
-  const result={};
+  const result={},powers={};
   for(const group of resolver?.fromStock(stock,equippedIds,catalog)||[]){
-   if(group.tier&&simulator?.catalog?.[group.family])result[group.family]=group.tier;
+   if(group.tier&&simulator?.catalog?.[group.family]){result[group.family]=group.tier;powers[group.family]=group.averagePower;}
   }
+  Object.defineProperty(result,'__powers',{value:Object.freeze(powers),enumerable:false});
   return Object.freeze(result);
  }
  function activeValue(tiers,simulator,family,stat){
   const tier=tiers?.[family];if(!tier)return 0;
   const config=simulator?.catalog?.[family];if(!config)return 0;
   const list=tier===6?config.at6:config.at3;
-  const entry=list.find(e=>e.stat===stat);return Number(entry?.value)||0;
+  const entry=list.find(e=>e.stat===stat);
+  const base=Number(entry?.value)||0;
+  const average=Number(tiers?.__powers?.[family])||1;
+  return Math.round(base*(1+.12*Math.max(0,Math.min(5,average-1))));
  }
  function defense(tiers,simulator,weaponTypes=[]){
   const b=empty();
