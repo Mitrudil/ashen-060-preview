@@ -4272,3 +4272,113 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 @media (max-width:760px){
   .ashen-character-shell .ashen-281-visual .ashen-281-node-3 .ashen-281-node-label{font-size:13px!important}
 }
+
+
+/* Build 281 V119 — Wiadomosci: jedna smukla rama ASHEN, bez zmian kart wiadomosci. */
+.ashen-premium-shell .ashen-mail-page[data-online-mail-view="1"] {
+  position:relative;
+  isolation:isolate;
+  min-width:0;
+  margin:0 0 18px;
+  padding:clamp(20px,2vw,27px);
+  border:1px solid rgba(136,96,55,.72);
+  border-radius:11px;
+  background:linear-gradient(145deg,rgba(23,26,29,.97),rgba(12,16,19,.98) 63%,rgba(24,22,20,.96));
+  box-shadow:inset 0 0 0 1px rgba(8,10,12,.90),0 10px 24px rgba(0,0,0,.4);
+}
+.ashen-premium-shell .ashen-mail-page[data-online-mail-view="1"]::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  border:solid transparent;
+  border-width:12px 14px;
+  border-image-source:url('../assets/ui-281/panel-metal.webp');
+  border-image-slice:48 69 48 69;
+  border-image-width:12px 14px;
+  border-image-repeat:stretch;
+  opacity:.97;
+}
+.ashen-premium-shell .ashen-mail-page[data-online-mail-view="1"]>h2 {
+  position:relative;
+  z-index:1;
+  margin:0 0 15px;
+  padding-bottom:12px;
+  color:#efd3a7;
+  font:700 clamp(21px,1.8vw,27px)/1.2 Georgia,serif;
+  border-bottom:1px solid rgba(181,131,72,.28);
+}
+/* Nowy typ przyciskow tylko w skrzynce. Same .mail-row pozostaja bez zmian. */
+.ashen-premium-shell .ashen-mail-page button:not(.mail-row) {
+  position:relative;
+  min-height:38px;
+  padding:8px 14px;
+  border:1px solid rgba(178,132,74,.62);
+  border-radius:5px;
+  background:linear-gradient(180deg,#302b26 0%,#181b1e 49%,#111519 100%);
+  box-shadow:inset 0 1px 0 rgba(248,191,112,.13),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 5px rgba(0,0,0,.28);
+  color:#e8d4af;
+  font-weight:700;
+  letter-spacing:.015em;
+  line-height:1.2;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+  transition:background .16s ease, box-shadow .16s ease,border-color .16s ease,color .16s ease,transform .12s ease;
+}
+.ashen-premium-shell .ashen-mail-page button:not(.mail-row):hover:not(:disabled) {
+  border-color:#efa84d;
+  color:#fff0ce;
+  background:linear-gradient(180deg,#52402c,#28231e 55%,#191a1b);
+  box-shadow:inset 0 1px 0 rgba(255,215,146,.24),0 0 11px rgba(231,136,35,.29),0 3px 8px rgba(0,0,0,.35);
+}
+.ashen-premium-shell .ashen-mail-page button:not(.mail-row):active:not(:disabled) {
+  transform:translateY(1px);
+  background:linear-gradient(180deg,#241a14,#442912 70%,#2c2018);
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.7),0 0 5px rgba(220,133,44,.22);
+}
+/* Aktywna zakladka oraz wyslanie odpowiedzi — priorytet akcji. */
+.ashen-premium-shell .ashen-mail-page button.primary:not(.mail-row),
+.ashen-premium-shell .ashen-mail-page button[data-online-mail-folder="inbox"].primary,
+.ashen-premium-shell .ashen-mail-page button[data-online-mail-folder="sent"].primary {
+  border-color:#c6914d;
+  color:#ffe5b7;
+  background:linear-gradient(180deg,#4b3724,#302820 54%,#221e1c);
+  box-shadow:inset 0 1px 0 rgba(255,218,162,.15),0 0 0 1px rgba(120,76,32,.19),0 3px 9px rgba(0,0,0,.29);
+}
+/* Destrukcyjne — kontrastowa czerwona kolorystyka. */
+.ashen-premium-shell .ashen-mail-page button[data-online-mail-delete-selected] {
+  border-color:#a44c40;
+  color:#ffd0c0;
+  background:linear-gradient(180deg,#39221f,#281918 58%,#171417);
+}
+.ashen-premium-shell .ashen-mail-page button[data-online-mail-delete-selected]:hover:not(:disabled) {
+  border-color:#ef7056;
+  color:#ffe5dd;
+  background:linear-gradient(180deg,#643025,#421b17 60%,#281a1a);
+  box-shadow:inset 0 1px 0 rgba(255,174,149,.17),0 0 12px rgba(231,65,41,.3);
+}
+.ashen-premium-shell .ashen-mail-page button:not(.mail-row):disabled {
+  opacity:.45;
+  cursor:not-allowed;
+  filter:grayscale(.55);
+  box-shadow:none;
+}
+.ashen-premium-shell .ashen-mail-page button:not(.mail-row):focus-visible {
+  outline:2px solid #f0c47e;
+  outline-offset:3px;
+}
+.ashen-premium-shell .ashen-mail-page>.actions {
+  position:relative;z-index:1;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-tools {
+  border-radius:7px;
+  border-color:rgba(195,149,84,.27);
+  background:rgba(18,20,22,.55);
+}
+@media (max-width:700px) {
+ .ashen-premium-shell .ashen-mail-page[data-online-mail-view="1"] {padding:19px 14px 18px}
+ .ashen-premium-shell .ashen-mail-page[data-online-mail-view="1"]::before {border-width:9px 10px;border-image-width:9px 10px}
+ .ashen-premium-shell .ashen-mail-page button:not(.mail-row) {min-height:40px;padding:8px 11px;font-size:13px}
+}
