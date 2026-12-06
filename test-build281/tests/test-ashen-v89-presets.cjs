@@ -1,0 +1,13 @@
+const fs=require('fs'),assert=require('assert');
+const s=fs.readFileSync(require('path').join(__dirname,'../js/game.js'),'utf8');
+const css=fs.readFileSync(require('path').join(__dirname,'../css/style.css'),'utf8');
+const start=s.indexOf('function equipmentPresetPanel()'),end=s.indexOf('function inventoryShowSelected()');
+const panel=s.slice(start,end);
+assert(panel.indexOf('ashen-v89-preset-actions')>0);
+assert(panel.indexOf('ashen-v89-preset-actions')<panel.indexOf('ashen-v33-groups'));
+assert(panel.includes('slots[i]={name:clean,equip};message=`Zapisano zestaw: ${clean}.`;save();ashenPresetOpenIndex=null;render();'));
+assert(panel.includes('message=`Założono zestaw: ${preset.name}.`;ashenPresetOpenIndex=null;render()'));
+assert(panel.indexOf('if(name===null)return;')<panel.indexOf('ashenPresetOpenIndex=null;render();'));
+assert(css.includes('.ashen-v89-preset-actions button'));
+assert(css.includes('min-height:43px'));
+console.log('PASS V89 preset layout and close-on-success');

@@ -4582,12 +4582,13 @@ function equipmentPresetPanel(){
  }).join('');
  return `<div class="ashen-preset-tile ${preset?'saved':'empty'} ${missing?'missing':''} ${ashenPresetOpenIndex===i?'is-open':''}">
   <button type="button" class="ashen-preset-trigger" data-preset-preview="${i}" aria-expanded="${ashenPresetOpenIndex===i}" aria-controls="ashen-preset-preview-${i}" aria-label="Podgląd: ${escape(name)}">${i+1}</button>
-  <div class="ashen-preset-popover" id="ashen-preset-preview-${i}" aria-label="Zawartość zestawu ${escape(name)}"><div class="ashen-v28-preview-head"><strong>${escape(name)}</strong><button type="button" class="ashen-v28-preview-close" data-preset-preview-close aria-label="Zamknij podgląd">×</button></div><small>${preset?`${entries.length} zapisanych przedmiotów`:'Pusty zestaw'} · <span class="ashen-v29-guide">Kolory: <b>prefiks</b> / <em>sufiks</em></span></small>
+  <div class="ashen-preset-popover" id="ashen-preset-preview-${i}" aria-label="Zawartość zestawu ${escape(name)}"><div class="ashen-v28-preview-head"><strong>${escape(name)}</strong><button type="button" class="ashen-v28-preview-close" data-preset-preview-close aria-label="Zamknij podgląd">×</button></div>
+   <div class="actions ashen-v89-preset-actions"><button type="button" class="primary" data-preset-load="${i}" ${!preset||missing||state.mission||zone255EquipmentLocked()?'disabled':''}>Załóż</button>
+   <button type="button" data-preset-save="${i}" ${state.mission||zone255EquipmentLocked()?'disabled':''}>${preset?'Nadpisz':'Zapisz'}</button>
+   <button type="button" data-preset-clear="${i}" ${!preset||zone255EquipmentLocked()?'disabled':''}>Usuń</button></div>
+   <small>${preset?`${entries.length} zapisanych przedmiotów`:'Pusty zestaw'} · <span class="ashen-v29-guide">Kolory: <b>prefiks</b> / <em>sufiks</em></span></small>
    ${missing?`<p class="bad small">Brak ${missing} przedmiotów — nie można założyć zestawu.</p>`:''}
    ${preview?`<div class="ashen-v33-groups">${preview}</div>`:'<p class="small muted">Zapisz obecnie założony ekwipunek.</p>'}
-   <div class="actions"><button class="primary" data-preset-load="${i}" ${!preset||missing||state.mission||zone255EquipmentLocked()?'disabled':''}>Załóż</button>
-   <button data-preset-save="${i}" ${state.mission||zone255EquipmentLocked()?'disabled':''}>${preset?'Nadpisz':'Zapisz'}</button>
-   <button data-preset-clear="${i}" ${!preset||zone255EquipmentLocked()?'disabled':''}>Usuń</button></div>
   </div>
  </div>`;
  }).join('')}</div><p class="small muted">Presety odnoszą się do konkretnych egzemplarzy we wspólnym plecaku. Podczas aktywności zmiany wyposażenia są zablokowane.</p></section>`;
@@ -4601,7 +4602,7 @@ function equipmentPresetSave(i){
  const clean=name.trim();if(!clean||clean.length>32)throw Error('Nazwa zestawu musi mieć od 1 do 32 znaków.');
  if(old&&!confirm(`Nadpisać zapisany zestaw „${old.name}”?`))return;
  const equip={};for(const slot of Object.keys(slotLabels))equip[slot]=state.equip[slot]||null;
- slots[i]={name:clean,equip};message=`Zapisano zestaw: ${clean}.`;save();render();
+ slots[i]={name:clean,equip};message=`Zapisano zestaw: ${clean}.`;save();ashenPresetOpenIndex=null;render();
 }
 function equipmentPresetLoad(i){
  zone254RequireUnlocked();
@@ -4617,7 +4618,7 @@ function equipmentPresetLoad(i){
  }
  if(next.left&&next.right&&def(instance(next.right))?.slot==='hand2')throw Error('Nieprawidłowy zestaw: broń dwuręczna blokuje lewą rękę.');
  const previous=state.equip;
- try{state.equip=next;attrs();heroDefense();inventoryCombatSummary();save();message=`Założono zestaw: ${preset.name}.`;render()}
+ try{state.equip=next;attrs();heroDefense();inventoryCombatSummary();save();message=`Założono zestaw: ${preset.name}.`;ashenPresetOpenIndex=null;render()}
  catch(err){state.equip=previous;throw err;}
 }
 function equipmentPresetClear(i){
