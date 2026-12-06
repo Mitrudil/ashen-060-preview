@@ -107,8 +107,8 @@ function regionCards(context={}){
    <h3>${esc(region)}</h3>
    <div class="ashen-zone-v131-metrics" aria-label="Informacje o regionie">
      <span class="ashen-zone-v131-metric"><b>${count}</b> ${count===4?'historie':'historii'}</span>
-     <span class="ashen-zone-v131-metric"><b>${REGION_BASE_CHANCES[i]}%</b> szansa bazowa na artefakt</span>
-     <span class="ashen-zone-v131-metric"><b>${locked?'Wymaga':active?'Historia trwa':left>0?'Regeneracja':'Gotowy'}</b><small>${esc(reason)}</small></span>
+     <span class="ashen-zone-v131-metric ashen-zone-v133-chance">Szansa na artefakt: <b>${REGION_BASE_CHANCES[i]}%</b></span>
+     ${locked?`<span class="ashen-zone-v131-metric ashen-zone-v133-requirement"><b>Wymagania:</b> <small>${esc(reason)}</small></span>`:active?`<span class="ashen-zone-v131-metric ashen-zone-v133-requirement"><b>Historia trwa</b> <small>${esc(reason)}</small></span>`:''}
    </div>
    <button class="ashen-zone-v131-action" type="button" data-zone-region="${i}" ${disabled?'disabled':''}>${locked?'🔒 Region zablokowany':active?'Historia trwa':left>0?'⌛ '+cooldownLabel(left):'◈ Szukaj sygnału'}</button>
   </div>`;
