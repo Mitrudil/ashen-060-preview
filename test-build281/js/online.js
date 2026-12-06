@@ -4,6 +4,7 @@
  */
 (()=>{'use strict';
 let opponents=[],reports=[],mail=[],expeditionNotices=[],busy=false,error='',notice='',openedReport=null,openedReportSide='attack',reportContext='pvp',openedMail=null,mailFolder='inbox',loaded=false;
+let factionMateIds=new Set(),factionMembershipChecked=false;
 let pvpSearch='',pvpFilter='all',pvpPage=0,pvpTotal=0,pvpPagedServer=false,pvpLocalResults=[];
 const PVP_PAGE_SIZE=20;
 let timer=null,lastSynced='',syncing=false,dirty=false,observed='',syncMessage='',syncPaused=0,revisionConflict=false;
@@ -70,10 +71,11 @@ function onlinePageChanged(next){if(openedReport)rememberOpenReport()}
 function reportResumeButton(){return openedReport?`<button type="button" data-online-resume-report="1" class="ashen-report-resume">📄 ${reportMinimized?'Wróć do raportu':'Schowaj raport'}</button>`:''}
 
 async function rpc(name,args={}){const c=cloud()?.getClient();if(!c||!auth())throw Error('Najpierw zaloguj się do Konta online.');const {data,error}=await c.rpc(name,args);if(error)throw error;return data}
-async function refresh(){if(!auth()){opponents=[];reports=[];mail=[];expeditionNotices=[];loaded=false;onlineTestZ=null;pvpLocalResults=[];pvpTotal=0;draw();return}
+async function refresh(){if(!auth()){factionMateIds.clear();factionMembershipChecked=false;opponents=[];reports=[];mail=[];expeditionNotices=[];loaded=false;onlineTestZ=null;pvpLocalResults=[];pvpTotal=0;draw();return}
  if(busy)return;busy=true;error='';draw();try{
   const [a,b,c,d]=await Promise.all([rpc('ashen_online_list'),rpc('ashen_online_reports'),rpc('ashen_online_messages'),rpc('ashen_expedition_inbox')]);
   opponents=a||[];reports=b||[];mail=c||[];expeditionNotices=d||[];loaded=true;restoreOpenReport();
+  try { const ownFaction=await rpc('ashen_clan_state');factionMateIds=new Set(ownFaction?.clan?(ownFaction.members||[]).map(m=>String(m.user_id)):[]);factionMembershipChecked=true; } catch (_) { factionMateIds.clear();factionMembershipChecked=false; }
   await loadPvpOpponents();
   try{onlineTestZ=await rpc('ashen_pvp_test_z_status')}catch(_){onlineTestZ=null}
   void window.ASHEN_EXPEDITIONS?.autoGrantRewards?.();
@@ -452,7 +454,7 @@ function pvpLaboratoryHtml(){
  return `<div class="ashen-pvp140-lab"><p class="small muted">Diagnostyka serwera PvP i lokalnych reguł. Wyniki audytów pochodzą z pobranych raportów; same testy lokalne nie wykonują ataków online.</p>${onlineTestZPanel()}${pvpZLabHtml()}${serverZAuditHtml()}${onlineSetDiagnostic()}</div>`;
 }
 function pvpHtml(){
- const entries=pvpLocalResults.map(p=>`<article class="ashen-pvp141-row"><div class="ashen-pvp141-person"><img src="./assets/characters/${['tech','fighter'].includes(p.origin)?p.origin:'scout'}-${p.gender==='female'?'f':'m'}.webp" alt="" loading="lazy" onerror="this.style.display='none'"><div><strong>${esc(p.name)}</strong><small>Poziom ${Number(p.level)||1} · ${fmt(p.updated_at)}</small></div></div><div class="ashen-pvp141-row-actions"><button type="button" class="ashen-pvp139-btn" data-online-profile="${esc(p.user_id)}">Profil</button><button type="button" class="ashen-pvp139-btn primary" data-online-attack="${esc(p.user_id)}" ${!bound()||busy?'disabled':''}>⚔ Atakuj</button></div></article>`).join('');
+ const entries=pvpLocalResults.map(p=>{const ally=factionMateIds.has(String(p.user_id));return `<article class="ashen-pvp141-row"><div class="ashen-pvp141-person"><img src="./assets/characters/${['tech','fighter'].includes(p.origin)?p.origin:'scout'}-${p.gender==='female'?'f':'m'}.webp" alt="" loading="lazy" onerror="this.style.display='none'"><div><strong>${esc(p.name)}</strong><small>Poziom ${Number(p.level)||1} · ${fmt(p.updated_at)}</small></div></div><div class="ashen-pvp141-row-actions"><button type="button" class="ashen-pvp139-btn" data-online-profile="${esc(p.user_id)}">Profil</button><button type="button" class="ashen-pvp139-btn primary" data-online-attack="${esc(p.user_id)}" ${!bound()||busy||ally?'disabled':''} ${ally?'title="Nie można atakować członków własnej frakcji"':''}>${ally?'Sojusznik':'⚔ Atakuj'}</button></div></article>`}).join('');
  const onlineReports=reports.length?reports.slice(0,40).map(x=>{const own=x.side==='attack'?'Atak':'Obrona',r=x.report||{};return `<button type="button" class="mail-row ashen-pvp139-report-row" data-online-report="${x.id}"><strong>${own}: ${esc(r.attacker?.name)} vs ${esc(r.defender?.name)}</strong><small>${fmt(x.created_at)}</small></button>`}).join(''):'<p class="muted">Nie stoczono jeszcze walk online.</p>';
  const start=pvpPage*PVP_PAGE_SIZE;
  const countLabel=pvpTotal===0?'Brak wyników':`${start+1}–${Math.min(start+pvpLocalResults.length,pvpTotal)} z ${pvpTotal}`;
@@ -542,6 +544,7 @@ document.addEventListener('click',async e=>{
  if(b.hasAttribute('data-online-resume-report')){reportMinimized=!reportMinimized;rememberOpenReport();draw();return}
  if(b.dataset.onlineReport){const item=reports.find(x=>String(x.id)===b.dataset.onlineReport);if(item){openedReport=item.report;openedBattleId=Number(item.id)||null;shareFeedback='';openedReportSide=item.side==='defense'?'defense':'attack';reportContext=b.closest('[data-online-mail-view]')?'mail':'pvp';reportMinimized=false;rememberOpenReport();error='';draw();return}error='Nie znaleziono raportu walki na liście pobranych raportów. Kliknij Odśwież i spróbuj ponownie.';draw();return}
  if(b.dataset.onlineAttack){const id=b.dataset.onlineAttack,p=pvpLocalResults.find(x=>x.user_id===id)||opponents.find(x=>x.user_id===id);if(!p||!bound())return;
+  if(factionMateIds.has(String(id))){error='Nie można atakować członków własnej frakcji. Zwiad pozostaje dozwolony.';draw();return;}
   // A server fight uses the published combat snapshot, never the current UI
   // state. With 0.6 gear equipped it would be stale; with unsynced legacy gear
   // it may also be stale. Verify the current profile before allowing an attack.
