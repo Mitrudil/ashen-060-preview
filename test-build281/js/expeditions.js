@@ -57,9 +57,14 @@ const FALLBACK_BOSS_ART={
  'Brat Mechanik':'boss-03-mechanik.webp',
  'Brat Strzelec':'boss-03-strzelec.webp'
 };
+// Zatwierdzone osobne ilustracje Aktu I: nie nadpisuj nazwami z metadanych Supabase.
 const GROUP_BOSS_ART={
  '3':'boss-03-bracia-v151.webp',
- 'Trzej Bracia Rdzy':'boss-03-bracia-v151.webp'
+ '5':'boss-05-doktor-zarazy-v151.webp',
+ '6':'boss-06-straznik-bunkra-v151.webp',
+ 'Trzej Bracia Rdzy':'boss-03-bracia-v151.webp',
+ 'Doktor Zarazy':'boss-05-doktor-zarazy-v151.webp',
+ 'Strażnik Bunkra':'boss-06-straznik-bunkra-v151.webp'
 };
 const DEFAULT_BOSSES=[
  {id:1,name:'Rzeźnik ze Złomowiska',location:'Złomowisko Alfa',difficulty:'Łatwy',kind:'Humanoidalny boss',summary:'Samotny watażka szabrowników. Możesz zmierzyć się z nim nawet sam.',min_players:1,max_players:5,portrait:'boss-01-rzeznik.webp'},
@@ -77,8 +82,8 @@ function hp(v,m){const value=Math.max(0,Number(v)||0),max=Math.max(1,Number(m)||
 function hpEnemy(v,m){const value=Math.max(0,Number(v)||0),max=Math.max(1,Number(m)||1);return `<div class="arena-health-track" role="progressbar" aria-valuemin="0" aria-valuemax="${Math.round(max)}" aria-valuenow="${Math.round(Math.min(value,max))}"><span class="is-enemy" style="width:${Math.max(0,Math.min(100,value/max*100))}%"></span></div>`}
 function hpLabel(v,m){return `${Math.max(0,Math.round(Number(v)||0))} / ${Math.max(1,Math.round(Number(m)||1))}`}
 function portrait(profile){const origin=['scout','fighter','tech'].includes(profile?.origin)?profile.origin:'scout';const gender=profile?.gender==='female'?'f':'m';return `<img src="./assets/characters/${origin}-${gender}-full.png" alt="${esc(profile?.name||'Postać')}" loading="lazy">`}
-function bossPortraitFile(entity,bossId){return entity?.portrait||FALLBACK_BOSS_ART[String(entity?.name||'')]||FALLBACK_BOSS_ART[String(entity?.id||bossId||'')]||''}
-function bossCardPortraitFile(entity,bossId){return entity?.portraitGroup||GROUP_BOSS_ART[String(entity?.name||'')]||GROUP_BOSS_ART[String(entity?.id||bossId||'')]||bossPortraitFile(entity,bossId)}
+function bossPortraitFile(entity,bossId){const id=String(entity?.id||bossId||'');if((id==='5'||id==='6')&&GROUP_BOSS_ART[id])return GROUP_BOSS_ART[id];return entity?.portrait||FALLBACK_BOSS_ART[String(entity?.name||'')]||FALLBACK_BOSS_ART[id]||''}
+function bossCardPortraitFile(entity,bossId){return GROUP_BOSS_ART[String(entity?.id||bossId||'')]||GROUP_BOSS_ART[String(entity?.name||'')]||entity?.portraitGroup||bossPortraitFile(entity,bossId)}
 function bossImage(file,alt,cls=''){return file?`<div class="${cls||'expedition-boss-art'}"><img src="./assets/bosses/${esc(file)}" alt="${esc(alt||'Boss')}" loading="lazy"></div>`:''}
 function enemyPortrait(enemy,index,bossId){const file=bossPortraitFile(enemy,bossId);return file?`<div class="expedition-enemy-portrait"><img src="./assets/bosses/${esc(file)}" alt="${esc(enemy?.name||'Wróg')}" loading="lazy"></div>`:`<div class="expedition-enemy-avatar">☠<span>${index+1}</span></div>`}
 function totalsRows(totals=[]){return totals.map((t,i)=>`<tr><td>${i+1}</td><td>${Number(t.attempts)||0}</td><td>${Number(t.hits)||0}</td><td>${Number(t.misses)||0}</td><td>${Number(t.critical)||0}</td><td>${Number(t.damage)||0}</td></tr>`).join('')}
