@@ -3395,6 +3395,20 @@ function resourceBar(){
  ];
  return `<div class="mission-topbar ashen-global-resources is-compact" aria-label="Wszystkie zasoby postaci">${all.map(r=>`<div class="mission-resource" title="${escape(r.label)}: ${Number(r.value||0).toLocaleString('pl-PL')}"><div class="ico">${r.icon?`<img src="./assets/ui/resources/${r.icon}.webp" alt="">`:`<span aria-hidden="true">${r.emoji}</span>`}</div><div class="resource-copy"><div class="lab">${r.label}</div><div class="num">${Number(r.value||0).toLocaleString('pl-PL')}</div></div></div>`).join('')}</div>`;
 }
+// V88: tylko zaokraglenie wyswietlania; silnik korzysta z niezmienionych wag.
+function expeditionPercentLabel(value){
+ const n=Number(value)||0;
+ if(n<=0)return '0%';
+ const digits=n<.01?4:n<1?3:2;
+ return n.toLocaleString('pl-PL',{minimumFractionDigits:digits,maximumFractionDigits:digits})+'%';
+}
+function expeditionQualityDisplay(weights,quality){
+ const cols=['ordinary','rare','epic','legendary','mythic'];
+ const items=weights.map((w,j)=>({w:Number(w)||0,j})).filter(x=>x.w>0);
+ const labels=items.map(({w,j})=>`<span class="ashen-v88-quality ashen-v88-${cols[j]}"><b>${escape(quality[j])}</b> <strong>${expeditionPercentLabel(w)}</strong></span>`).join('');
+ const bar=items.map(({w,j})=>`<span class="ashen-v88-bar-part ashen-v88-${cols[j]}" style="width:${Math.max(0,Math.min(100,w))}%" title="${escape(quality[j])}: ${expeditionPercentLabel(w)}"></span>`).join('');
+ return `<div class="ashen-v88-quality-bar" role="img" aria-label="Szanse jakości znalezisk: ${items.map(({w,j})=>escape(quality[j])+': '+expeditionPercentLabel(w)).join(', ')}">${bar}</div><div class="ashen-v86-odds-values ashen-v88-odds-values">${labels}</div>`;
+}
 function missions(){
  const stats=expeditionDisplayStats();
  const active=state.mission;
@@ -3402,12 +3416,12 @@ function missions(){
  const cards=locations.map((l,i)=>{
   const diff=missionDifficultyMeta(l);
   const weights=modernRarityWeightsFor(l,stats.luck);
-  const found=weights.map((w,j)=>w?`<span class="ashen-v86-quality"><b>${escape(quality[j])}</b> ${w}%</span>`:null).filter(Boolean).join('');
+  const found=expeditionQualityDisplay(weights,quality);
   return `<article class="ashen-v86-site mission-card ashen-v86-site-${l.id}">
    <div class="ashen-v86-site-art"><img src="${missionImage(l.id)}" alt="${escape(l.name)}" loading="lazy"><div class="ashen-v86-site-vignette"></div><span class="ashen-v86-site-index">STREFA 0${i+1} / PUSTKOWIA</span><div class="ashen-v86-site-identity"><span class="ashen-v86-site-tag">CEL WYPRAWY</span><h3>${escape(l.name.replace(/^.*—\s*/,''))}</h3></div></div>
    <div class="ashen-v86-site-content"><p class="ashen-v86-flavor">${missionFlavor(l.id)}</p>
     <div class="ashen-v86-site-stats"><div><small>TRUDNOŚĆ</small><strong class="ashen-v86-difficulty ${diff.cls}">${diff.label}</strong></div><div><small>POZIOM</small><strong>${l.level}+</strong></div><div><small>CZAS</small><strong>${travelSeconds(l)} s</strong></div></div>
-    <div class="ashen-v86-site-odds"><div class="ashen-v86-odds-head">JAKOŚĆ ZNALEZISK <span>✧ +${stats.rawLuck}</span></div><div class="ashen-v86-odds-values">${found}</div></div>
+    <div class="ashen-v86-site-odds"><div class="ashen-v86-odds-head">JAKOŚĆ ZNALEZISK <span>✧ +${stats.rawLuck}</span></div>${found}</div>
     <div class="ashen-v86-site-footnote">⚔ Min. 1 przedmiot po zwycięstwie <span>◈ Zjawisko ${ANOMALY_FREQUENCY[l.id]}%</span></div>
     <button type="button" class="ashen-v86-launch" data-mission="${l.id}" ${active?'disabled aria-disabled="true"':''} aria-label="${active?'Wyprawa już trwa':'Rozpocznij wyprawę: '+escape(l.name)}"><span class="ashen-v86-launch-symbol" aria-hidden="true">⌖</span><span>${active?'WYPRAWA W TOKU':'WYRUSZ NA WYPRAWĘ'}</span><span class="ashen-v86-launch-arrow" aria-hidden="true">➤</span></button>
     ${state.level<l.level?'<div class="mission-locked">Ryzykowna wyprawa dla Twojej postaci.</div>':''}

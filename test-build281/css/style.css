@@ -3204,3 +3204,22 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 @media(max-width:1050px){.ashen-v86-sites{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.ashen-v86-sites{grid-template-columns:1fr}.ashen-v86-readout{grid-template-columns:1fr}.ashen-v86-screen .ashen-v86-intro{min-height:158px;padding:24px}.ashen-v86-site-art,.ashen-v86-screen .ashen-v86-site-art>img{height:235px;min-height:0}.ashen-v86-flavor{min-height:0}}
 @media(prefers-reduced-motion:reduce){.ashen-v86-site,.ashen-v86-launch,.ashen-v86-site-art>img{transition:none!important}}
+
+/* ASHEN V88 — czytelna skala prawdopodobienstwa na kartach wypraw. */
+.ashen-v86-site-odds{min-height:105px}
+.ashen-v88-quality-bar{display:flex;overflow:hidden;height:7px;margin:10px 0 7px;border-radius:2px;background:#0b0c0d;border:1px solid #6c573d;box-shadow:inset 0 1px 3px #000b}
+.ashen-v88-bar-part{display:block;flex:0 0 auto;min-width:0;height:100%}
+.ashen-v88-bar-part.ashen-v88-ordinary{background:#a5aaa9}
+.ashen-v88-bar-part.ashen-v88-rare{background:#589ccb}
+.ashen-v88-bar-part.ashen-v88-epic{background:#b26ed3}
+.ashen-v88-bar-part.ashen-v88-legendary{background:#dca450}
+.ashen-v88-bar-part.ashen-v88-mythic{background:#d66b55}
+.ashen-v88-odds-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin-top:8px}
+.ashen-v88-quality{display:flex;justify-content:space-between;align-items:baseline;gap:6px;min-width:0;font:11px/1.35 system-ui;color:#d9cfc1}
+.ashen-v88-quality b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;color:#c5c6c1}
+.ashen-v88-quality strong{flex:none;font-weight:750;font-variant-numeric:tabular-nums;color:#e5dfd4}
+.ashen-v88-quality.ashen-v88-rare b{color:#8ac8f4}
+.ashen-v88-quality.ashen-v88-epic b{color:#d39ded}
+.ashen-v88-quality.ashen-v88-legendary b{color:#edc37c}
+.ashen-v88-quality.ashen-v88-mythic b{color:#f3a18d}
+@media (max-width:390px){.ashen-v88-odds-values{grid-template-columns:1fr}}

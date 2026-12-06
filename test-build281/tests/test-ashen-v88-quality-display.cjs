@@ -1,0 +1,11 @@
+const fs=require('fs'),path=require('path'),assert=require('assert'),vm=require('vm');
+const base=path.join(__dirname,'..');const js=fs.readFileSync(path.join(base,'js/game.js'),'utf8');const css=fs.readFileSync(path.join(base,'css/style.css'),'utf8');
+assert(js.includes('const found=expeditionQualityDisplay(weights,quality)'),'mission cards use V88 rendering');
+assert(css.includes('.ashen-v88-quality-bar'),'new chart styling exists');
+const f=js.match(/function expeditionPercentLabel\(value\)\{[\s\S]*?\n\}/);assert(f);
+const format=vm.runInNewContext('('+f[0]+')');
+assert.strictEqual(format(91.5919),'91,59%');assert.strictEqual(format(8.4081),'8,41%');assert.strictEqual(format(.1046),'0,105%');
+assert.strictEqual(format(.0002),'0,0002%');assert.strictEqual(format(0),'0%');
+assert(js.includes('const weights=modernRarityWeightsFor(l,stats.luck)'),'underlying odds unchanged');
+const labels=fs.readFileSync(path.join(base,'js/ashen-060-quality.js'),'utf8');assert(labels.includes('Mityczn'));
+console.log('PASS V88: short Polish percentages, tiny mythical chances, rarity bars, engine untouched');
