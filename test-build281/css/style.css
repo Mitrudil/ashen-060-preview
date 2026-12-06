@@ -3335,3 +3335,57 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-258-presets .ashen-v90-presets .ashen-v33-preset-group{padding:11px 10px!important}
  .ashen-258-presets .ashen-v90-presets .ashen-v90-heading>strong{font-size:23px!important}
 }
+
+
+/* Build 281 V91 — preview and pinned preset use ONE visual design.
+   Hover is non-interactive; click pins the same artwork with actions visible. */
+.ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets{
+ color:#f2dfbd!important;
+ padding:18px 22px 19px!important;
+ border:2px solid #aa8046!important;border-radius:12px!important;
+ outline:1px solid #38291a;outline-offset:-8px;
+ background:linear-gradient(115deg,rgba(8,10,12,.95),rgba(12,13,16,.91)),url('../assets/ui-281/ruiny-atrybuty.webp') center/cover no-repeat!important;
+ box-shadow:0 24px 85px #000e,0 0 0 1px #e6b16a3b,inset 0 0 0 5px #090a0d,inset 0 0 35px #000c!important;
+ box-sizing:border-box;overflow-y:auto!important;scrollbar-gutter:stable;
+ width:min(940px,calc(100vw - 52px))!important;
+ max-height:91dvh!important;
+}
+.ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v28-preview-head{
+ padding:0 1px 14px!important;margin-bottom:12px!important;
+ display:flex;align-items:flex-start;
+ border-bottom:1px solid #a4774d!important;background:transparent!important;position:relative!important;
+}
+.ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v89-preset-actions{
+ position:relative!important;top:auto!important;bottom:auto!important;z-index:2;
+ display:flex;gap:10px;padding:0 0 13px!important;margin:0 0 10px!important;
+ border:0!important;border-bottom:1px solid #7d613d!important;background:transparent!important;
+}
+.ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v33-preset-group{
+ min-width:0;padding:15px 16px 13px!important;height:100%;border:1px solid #936d3f!important;
+ border-radius:8px!important;border-left:1px solid #936d3f!important;
+ background:linear-gradient(112deg,rgba(12,12,15,.9),rgba(24,22,20,.78)),url('../assets/ui-281/panel-metal.webp') center/100% 100% no-repeat!important;
+ box-shadow:inset 0 0 20px #0009,inset 0 1px 0 #f6c37c45,0 6px 16px #0009!important;
+}
+/* V91 uses the authoritative quality/prefix/suffix renderer, matching inventory. */
+.ashen-258-presets .ashen-v90-presets .ashen-v29-item-name .ashen-v74-name{display:inline!important;color:inherit!important;font-size:inherit!important;line-height:inherit!important}
+.ashen-258-presets .ashen-v90-presets .ashen-v29-item-name .ashen-v74-quality,
+.ashen-258-presets .ashen-v90-presets .ashen-v29-item-name .ashen-v74-base{color:var(--ashen-v74-quality,#eadac0)!important}
+.ashen-258-presets .ashen-v90-presets .ashen-v29-item-name .ashen-v74-prefix{color:#7ac4ee!important;font-weight:750!important}
+.ashen-258-presets .ashen-v90-presets .ashen-v29-item-name .ashen-v74-suffix{color:#93d8ab!important;font-weight:750!important}
+.ashen-258-presets .ashen-v90-presets .ashen-v29-item-name .ashen-v74-upgrade{color:#f6cb80!important}
+@media (hover:hover) and (pointer:fine){
+ .ashen-258-presets .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover.ashen-v90-presets{
+  display:block;position:fixed;top:50dvh!important;left:50vw!important;right:auto!important;
+  transform:translate(-50%,-50%)!important;z-index:1900;
+  max-height:88dvh!important;pointer-events:none;
+ }
+ /* Quick peek shows identical decorative frame and sections, without action controls. */
+ .ashen-258-presets .ashen-preset-tile:hover:not(.is-open) .ashen-v90-presets .ashen-v89-preset-actions,
+ .ashen-258-presets .ashen-preset-tile:hover:not(.is-open) .ashen-v90-presets .ashen-v28-preview-close{display:none!important}
+}
+@media (max-width:620px){
+ .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets{
+  width:calc(100vw - 18px)!important;padding:12px 13px 15px!important;max-height:88dvh!important;
+ }
+ .ashen-258-presets .ashen-v90-presets .ashen-v33-preset-group{padding:11px 10px!important}
+}

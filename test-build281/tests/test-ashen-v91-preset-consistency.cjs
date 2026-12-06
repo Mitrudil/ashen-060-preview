@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('assert');
+const g=fs.readFileSync('js/game.js','utf8'),c=fs.readFileSync('css/style.css','utf8');
+const n=g.match(/function equipmentPresetItemName\(inst\)\{([\s\S]*?)\n\}/);
+assert(n && n[1].includes('ashenV74RichItemName(inst)'),'Shared name renderer missing');
+assert(g.includes('ashen-preset-popover ashen-v90-presets'));
+assert(c.includes('.ashen-preset-tile .ashen-preset-popover.ashen-v90-presets'),'Common hover/pinned appearance missing');
+assert(c.includes('.ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover.ashen-v90-presets'));
+for(const x of ['ashen-v74-quality','ashen-v74-base','ashen-v74-prefix','ashen-v74-suffix'])assert(c.includes('.ashen-v29-item-name .'+x),'Name colour missing: '+x);
+assert(g.includes('ashenPresetOpenIndex=null;render()'));
+console.log('PASS V91: shared preset visuals, rarity and affix names, retained actions');
