@@ -5851,3 +5851,9 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  width:100%!important;height:100%!important;max-height:100%!important;
  object-fit:contain!important;object-position:center center!important;display:block;
 }
+
+/* ASHEN V150: sześć bossów Aktu I — identyczne pionowe obrazy 3:4. */
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-art{aspect-ratio:3/4!important;height:auto!important;background:#15191a!important}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-art img{object-fit:cover!important;object-position:center center!important}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-grid{align-items:stretch}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-section-head>.tag{white-space:nowrap}

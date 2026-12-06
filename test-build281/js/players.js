@@ -6,7 +6,7 @@ const logged=()=>Boolean(cloud()?.getClient()&&uid());
 const ident=()=>[cloud()?.getProjectUrl(),uid()].join('|');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const redraw=()=>window.ASHEN_FORCE_RENDER?.();
-const badgeNames={1:'Pogromca Złomowiska',2:'Łowca Kanałowego Pożeracza',3:'Zwycięzca Trzech Braci Rdzy'};
+const badgeNames={1:'Pogromca Złomowiska',2:'Łowca Kanałowego Pożeracza',3:'Zwycięzca Trzech Braci Rdzy',4:'Pogromca Bestii Theta',5:'Łowca Doktora Zarazy',6:'Strażnik Tajemnic B-9'};
 const badgeImages={1:'boss-01-scrapyard.webp',2:'boss-02-sewer.webp',3:'boss-03-rust-brothers.webp'};
 const originName=(origin,gender)=>({scout:gender==='female'?'Zwiadowczyni':'Zwiadowca',fighter:gender==='female'?'Wojowniczka':'Wojownik',tech:gender==='female'?'Techniczka':'Technik'})[origin]||'Ocalały';
 const portrait=p=>`./assets/characters/${['scout','fighter','tech'].includes(p?.origin)?p.origin:'scout'}-${p?.gender==='female'?'f':'m'}-full.png`;
