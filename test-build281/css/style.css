@@ -3522,3 +3522,43 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-v86-screen .ashen-v86-site-odds.ashen-frame-mini{padding:22px 28px}
  .ashen-v86-screen .ashen-v86-launch.ashen-frame-action{padding:12px 28px}
 }
+
+/* ASHEN Build 281 V94 — same illustrated steel language, no nested frames.
+   Only three large surfaces change: last expedition, worn gear, combat summary. */
+.ashen-v86-screen .ashen-v86-latest.ashen-frame-major,
+.ashen-premium-shell .ashen-v94-equip-frame,
+.ashen-premium-shell .ashen-v94-combat-frame{
+ --ashen-v94-border:url('../assets/ui-281/panel-metal.webp');
+ isolation:isolate;position:relative;overflow:visible;
+ border:0;border-radius:4px;
+ background:linear-gradient(145deg,#27231f,#131a1c 58%,#0b0e11);
+ box-shadow:inset 0 0 0 3px #20160f,0 13px 29px #000b;
+}
+.ashen-v86-screen .ashen-v86-latest.ashen-frame-major::before,
+.ashen-premium-shell .ashen-v94-equip-frame::before,
+.ashen-premium-shell .ashen-v94-combat-frame::before{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:3;
+ border:solid transparent;border-width:26px 31px;
+ border-image-source:var(--ashen-v94-border);
+ border-image-slice:39 57 39 57;
+ border-image-repeat:stretch;
+}
+/* The illustration must not cover the text, controls or image. */
+.ashen-v86-screen .ashen-v86-latest.ashen-frame-major{padding:33px 41px 36px;margin-top:12px}
+.ashen-v86-screen .ashen-v86-latest.ashen-frame-major>h3,
+.ashen-v86-screen .ashen-v86-latest.ashen-frame-major>.mission-latest-card,
+.ashen-v86-screen .ashen-v86-latest.ashen-frame-major>.mission-inline-section{position:relative;z-index:4}
+.ashen-v86-screen .ashen-v86-latest.ashen-frame-major .mission-latest-actions button{position:relative;z-index:4}
+.ashen-premium-shell .ashen-v94-equip-frame{padding:33px 34px 35px}
+.ashen-premium-shell .ashen-v94-combat-frame{padding:30px 32px 32px}
+.ashen-premium-shell .ashen-v94-equip-frame>.paperdoll-wrap,
+.ashen-premium-shell .ashen-v94-combat-frame>.inventory-summary-head,
+.ashen-premium-shell .ashen-v94-combat-frame>.inventory-metric-grid,
+.ashen-premium-shell .ashen-v94-combat-frame>.inventory-damage-highlight,
+.ashen-premium-shell .ashen-v94-combat-frame>.ashen-v37-set-status{position:relative;z-index:4}
+/* No frames around each slot, item, filter or sub-statistic. */
+@media(max-width:700px){
+ .ashen-v86-screen .ashen-v86-latest.ashen-frame-major{padding:31px 33px 34px}
+ .ashen-premium-shell .ashen-v94-equip-frame{padding:30px 28px 32px}
+ .ashen-premium-shell .ashen-v94-combat-frame{padding:28px 27px 31px}
+}

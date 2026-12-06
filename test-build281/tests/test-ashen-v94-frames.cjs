@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('assert');
+const js=fs.readFileSync('js/game.js','utf8'),css=fs.readFileSync('css/style.css','utf8');
+assert(js.includes('mission-latest ashen-v86-latest ashen-frame-major'));
+assert(js.includes('inventory-premium-stage ashen-v94-equip-frame'));
+assert(js.includes('inventory-overview-card ashen-v94-combat-frame'));
+assert(css.includes("../assets/ui-281/panel-metal.webp"));
+assert(css.includes('.ashen-v94-equip-frame::before'));
+assert(css.includes('.ashen-v94-combat-frame::before'));
+assert(css.includes('.ashen-v86-latest.ashen-frame-major::before'));
+console.log('PASS V94 graphic frames / scope');
