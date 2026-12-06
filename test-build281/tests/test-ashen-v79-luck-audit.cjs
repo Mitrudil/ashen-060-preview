@@ -1,0 +1,12 @@
+const fs=require('fs');const vm=require('vm');const assert=require('assert');const path=require('path');
+const src=fs.readFileSync(path.join(__dirname,'../js/game.js'),'utf8');
+const a=src.indexOf('function luckBreakdown(){'),b=src.indexOf('function explorationStats(){',a);
+assert(a>0&&b>a);const snippet=src.slice(a,b);
+const equipment={right:'u1',extra:'u2',extra2:'u2',head:'u3'};
+const instances={u1:{uid:'u1',id:'rifle'},u2:{uid:'u2',id:'scarf'},u3:{uid:'u3',id:'hood'}};
+const context={state:{equip:equipment},instance:uid=>instances[uid],def:()=>({name:'Przedmiot',bonus:{luck:0}}),statsOf:inst=>({name:inst.id}),LUCK_ITEMS:{scarf:1},ashenV71BaseLuck:inst=>inst.id==='rifle'?2:0,modifiersOf:()=>[],ashenV71SuffixLuck:()=>0,resonanceBonuses:()=>({active:[]}),setEngineEffects:()=>({effects:{luck:6}}),artifactSocketPassives:()=>({totals:{luck:0}}),equippedArtifactSources:()=>[{family:'Nomadyczny',name:'A',effect:{id:1}},{family:'Nomadyczny',name:'B',effect:{id:2}},{family:'Nomadyczny',name:'C',effect:{id:3}}],window:{Ashen281ArtifactLuck:require('../js/ashen-281-luck-artifacts.js')},escape:x=>String(x)};
+vm.createContext(context);vm.runInContext(snippet,context);
+const v=context.luckBreakdown();assert.strictEqual(v.total,13,'2 baza + 1 akcesorium + 6 komplet + 3 artefakty + 1 rezonans = 13');assert.strictEqual(v.used,13);assert.strictEqual(v.sources.reduce((a,x)=>a+x.value,0),v.total);assert.strictEqual(v.sources.filter(x=>x.kind==='legacy').length,1,'wyposażony egzemplarz musi być liczony raz');
+const html=context.ashenV79LuckOverview();assert(html.includes('Szczęście postaci'));assert(html.includes('+13'));assert(html.includes('Zestawy'));assert(html.includes('Rezonanse'));
+assert(src.includes('${ashenV79LuckOverview()}${combatPanel()}'));assert(src.includes("${zone254EquipmentStatus()}${ashenV79LuckOverview()}"));
+console.log('PASS V79: suma 13, unikalne UID, set 3/3, rezonans 3/6, widok Postać i Ekwipunek');

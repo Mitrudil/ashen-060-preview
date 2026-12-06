@@ -3072,3 +3072,17 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-v34-item-stats .detail-stat:has(strong){min-width:0}
 .ashen-item-modal h2 .ashen-v74-name{font:inherit}
 .ashen-v74-prefix,.ashen-v74-suffix{white-space:normal}
+
+/* ASHEN 281 V79 — widoczne źródła Szczęścia w Postaci i Ekwipunku */
+.ashen-v79-luck{margin:14px 0;padding:16px;border:1px solid rgba(194,161,96,.4);border-radius:12px;background:linear-gradient(120deg,rgba(122,89,37,.14),rgba(14,24,30,.55));color:var(--text,#e6e3d9)}
+.ashen-v79-luck-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ashen-v79-luck-head h3{margin:4px 0;color:#e3c88a}
+.ashen-v79-luck-head small{letter-spacing:.08em;color:#d9bd7a}
+.ashen-v79-luck-number{font-size:clamp(23px,3vw,34px);color:#e8c67b;font-variant-numeric:tabular-nums}
+.ashen-v79-luck-groups{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.ashen-v79-luck-part{border:1px solid rgba(201,169,108,.3);border-radius:6px;padding:5px 8px;font-size:12px;background:rgba(13,20,23,.4)}
+.ashen-v79-luck-part strong{color:#e8c67b;white-space:nowrap}
+.ashen-v79-luck details{margin-top:8px}.ashen-v79-luck summary{cursor:pointer;color:#d4bd87}
+.ashen-v79-luck-sources{margin-top:8px;max-height:240px;overflow:auto}
+.ashen-v79-source{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.09);padding:5px 0;font-size:12px}
+.ashen-v79-source strong{color:#e8c67b;white-space:nowrap}
