@@ -4675,3 +4675,135 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 @media(max-width:600px){
  .ashen-premium-shell button.ashen-graphic-inventory-button{min-height:42px;padding:5px 8px!important;font-size:11px!important;border-width:9px 11px!important;border-image-width:9px 11px!important}
 }
+
+
+/* Build 281 V123 — Ekwipunek: większa numeracja presetów i podgląd BEZ zasłaniania przycisków.
+   Używamy istniejącej grafiki, ale zmieniamy układ: 10 większych przycisków w jednym rzędzie,
+   a cały podgląd rozwija się pod siatką presetów zamiast jako modal na środku ekranu. */
+.ashen-premium-shell .ashen-258-presets .ashen-258-preset-heading{
+ display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-presets-grid{
+ position:relative!important;
+ display:grid!important;
+ grid-template-columns:repeat(10,minmax(64px,1fr))!important;
+ gap:10px!important;
+ justify-content:stretch!important;
+ align-items:start!important;
+ max-width:none!important;
+ margin:14px 0 0!important;
+ padding:0!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile{
+ position:static!important;
+ flex:none!important;
+ min-width:0!important;
+ height:auto!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-trigger{
+ width:100%!important;
+ min-width:0!important;
+ min-height:68px!important;
+ height:68px!important;
+ padding:6px 4px!important;
+ font:800 28px/1 Georgia,serif!important;
+ letter-spacing:.01em!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile.empty .ashen-preset-trigger{opacity:.7!important}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile.is-open .ashen-preset-trigger{
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+ transform:none!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets,
+.ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile.is-open .ashen-preset-popover.ashen-v90-presets,
+.ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover.ashen-v90-presets{
+ position:absolute!important;
+ top:calc(100% + 18px)!important;
+ left:0!important;
+ right:0!important;
+ transform:none!important;
+ width:100%!important;
+ max-width:none!important;
+ max-height:410px!important;
+ z-index:40!important;
+ margin:0!important;
+ pointer-events:auto;
+}
+@media (hover:hover) and (pointer:fine){
+ .ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover.ashen-v90-presets{
+  pointer-events:none!important;
+ }
+}
+.ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:hover),
+.ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:focus-within),
+.ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile.is-open){
+ z-index:10000;
+ padding-bottom:462px!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v28-preview-head{
+ padding-bottom:12px!important;
+ margin-bottom:12px!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v90-heading{
+ display:flex;flex-direction:column;gap:4px;min-width:0;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v90-heading>strong{
+ font-size:40px!important;line-height:1.05!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v90-kicker{
+ font-size:12px!important;letter-spacing:.14em!important;text-transform:uppercase!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v89-preset-actions{
+ gap:12px!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v89-preset-actions button{
+ min-height:50px!important;
+ padding:8px 12px!important;
+ font-size:13px!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-v90-counter{
+ display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ padding:6px 0 2px;font-size:15px;color:#d9c5a4;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-v90-counter .ashen-v90-legend{font-size:14px;color:#c7b08c}
+.ashen-premium-shell .ashen-258-presets .ashen-v33-groups{
+ margin-top:12px!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-v33-preset-group{
+ min-height:100%!important;
+}
+@media (max-width:1100px){
+ .ashen-premium-shell .ashen-258-presets .ashen-presets-grid{
+  grid-template-columns:repeat(5,minmax(64px,1fr))!important;
+ }
+ .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:hover),
+ .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:focus-within),
+ .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile.is-open){
+  padding-bottom:495px!important;
+ }
+}
+@media (max-width:700px){
+ .ashen-premium-shell .ashen-258-presets .ashen-258-preset-heading{align-items:flex-start}
+ .ashen-premium-shell .ashen-258-presets .ashen-presets-grid{
+  grid-template-columns:repeat(5,minmax(54px,1fr))!important;
+  gap:8px!important;
+ }
+ .ashen-premium-shell .ashen-258-presets .ashen-preset-trigger{
+  min-height:56px!important;height:56px!important;font-size:24px!important;
+ }
+ .ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-preset-popover.ashen-v90-presets,
+ .ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile.is-open .ashen-preset-popover.ashen-v90-presets,
+ .ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover.ashen-v90-presets{
+  top:calc(100% + 14px)!important;
+  max-height:480px!important;
+ }
+ .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:hover),
+ .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:focus-within),
+ .ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile.is-open){
+  padding-bottom:565px!important;
+ }
+ .ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v90-heading>strong{font-size:28px!important}
+ .ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v89-preset-actions{gap:8px!important}
+ .ashen-premium-shell .ashen-258-presets .ashen-v90-presets .ashen-v89-preset-actions button{min-height:44px!important;font-size:12px!important}
+ .ashen-premium-shell .ashen-258-presets .ashen-v90-counter{font-size:13px}
+}

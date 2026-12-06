@@ -4647,7 +4647,7 @@ function equipmentPresetPanel(){
    ${preview?`<div class="ashen-v33-groups">${preview}</div>`:'<p class="small muted">Zapisz obecnie założony ekwipunek.</p>'}
   </div>
  </div>`;
- }).join('')}</div><p class="small muted">Presety odnoszą się do konkretnych egzemplarzy we wspólnym plecaku. Podczas aktywności zmiany wyposażenia są zablokowane.</p></section>`;
+ }).join('')}</div></section>`;
 }
 function equipmentPresetSave(i){
  zone254RequireUnlocked();
