@@ -5735,3 +5735,15 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 
 /* Nadpisanie globalnego stylu graficznych przyciskow w oknie profilu dla ikon medali. */
 .ashen-premium-shell .ashen-player-modal-v7 button.ashen-v143-badge{border:0!important;border-image-source:none!important;border-image-width:0!important;border-image-slice:0!important;border-width:0!important;min-height:0!important;padding:0!important;background:#10171c!important}
+
+/* V144 — opisy odznak zawsze wewnatrz okna profilu, bez ucinania przy lewej krawedzi.
+   Każdy rząd ikon wyrównuje tooltip do początku rzędu; nie używamy wyśrodkowania względem ikony. */
+.ashen-player-modal-v7 .ashen-v143-badges{position:relative;overflow:visible}
+.ashen-player-modal-v7 .ashen-v143-badge-tooltip{left:0;transform:none;width:max-content;max-width:min(230px,calc(100vw - 90px));box-sizing:border-box;z-index:20}
+.ashen-player-modal-v7 .ashen-v143-badge:nth-child(3n + 2) .ashen-v143-badge-tooltip{left:-70px}
+.ashen-player-modal-v7 .ashen-v143-badge:nth-child(3n) .ashen-v143-badge-tooltip{left:-140px}
+@media(max-width:600px){
+ .ashen-player-modal-v7 .ashen-v143-badge:nth-child(3n + 2) .ashen-v143-badge-tooltip{left:-64px}
+ .ashen-player-modal-v7 .ashen-v143-badge:nth-child(3n) .ashen-v143-badge-tooltip{left:-128px}
+ .ashen-player-modal-v7 .ashen-v143-badge-tooltip{max-width:min(218px,calc(100vw - 55px))}
+}
