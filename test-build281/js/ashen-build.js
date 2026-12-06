@@ -1,7 +1,7 @@
 /* Jedno zrodlo informacji o wersji gry i etapie przebudowy. */
 (function(root){
 'use strict';
-const info=Object.freeze({gameVersion:'0.5.4.1',targetVersion:'0.6.0',modernDropsEnabled:false,stage:131,build:281,release:'281-ANOMALY-GRAPHIC-REGIONS-V131',label:'Graficzne regiony i przyciski Anomalii V131' });
+const info=Object.freeze({gameVersion:'0.5.4.1',targetVersion:'0.6.0',modernDropsEnabled:false,stage:132,build:281,release:'281-ANOMALY-REGION-READABILITY-V132',label:'Czytelniejsze karty i większe przyciski Anomalii V132' });
 root.ASHEN_BUILD=info;
 document.title=`ASHEN — Kroniki Upadku | Build ${info.build} · silnik v${info.gameVersion}`;
 })(window);

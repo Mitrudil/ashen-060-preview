@@ -5215,3 +5215,78 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-action{width:100%!important}
  .ashen-premium-shell .ashen-zone-v131-common{padding:16px 19px!important}
 }
+
+
+/* ASHEN Build 281 V132 — większa czytelność kart przy zachowaniu oryginalnych grafik V131.
+   Informacje są w ograniczonej lewej strefie, a prawa pozostaje dla ilustracji. */
+.ashen-premium-shell .ashen-zone-v131-region{
+ min-height:270px!important;
+ padding:23px 26px 23px!important;
+ gap:9px!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-chapter{
+ font-size:12px!important;line-height:1.35!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region h3{
+ max-width:76%!important;
+ margin:1px 0 2px!important;
+ font-size:clamp(23px,2vw,30px)!important;
+ line-height:1.14!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-metrics{
+ display:grid!important;grid-template-columns: minmax(75px,.7fr) minmax(0,1.3fr)!important;
+ gap:9px 13px!important;align-content:start!important;align-items:start!important;
+ width:72%!important;max-width:72%!important;min-width:0!important;
+ margin:7px 0 12px!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-metric{
+ display:block!important;box-sizing:border-box!important;
+ min-width:0!important;padding:0!important;border:0!important;
+ font:500 13px/1.35 system-ui,sans-serif!important;
+ color:#e7ded2!important;overflow-wrap:normal!important;word-break:normal!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-metric:nth-child(2){
+ border-left:1px solid #aa85557c!important;padding-left:12px!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-metric:nth-child(3){
+ grid-column:1 / -1!important;
+ border-top:1px solid #b78d5755!important;padding-top:7px!important;
+ display:flex!important;flex-wrap:wrap!important;gap:4px 8px!important;align-items:baseline!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-metric b{
+ font-weight:800!important;font-size:14px!important;color:#f0c98e!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-metric small{
+ display:inline!important;font:500 12px/1.4 system-ui,sans-serif!important;color:#ded6c9!important;
+}
+.ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-action{
+ min-width:250px!important;min-height:58px!important;
+ padding:8px 17px!important;margin:auto 0 0!important;
+ font:700 15px/1.2 Georgia,serif!important;
+ border-width:13px 17px!important;border-image-width:13px 17px!important;
+ white-space:normal!important;
+}
+@media (min-width:901px) and (max-width:1230px){
+ .ashen-premium-shell .ashen-zone-v131-region{min-height:302px!important}
+ .ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-metrics{width:78%!important;max-width:78%!important}
+ .ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-action{min-width:220px!important}
+}
+@media(max-width:900px){
+ .ashen-premium-shell .ashen-zone-v131-region{min-height:270px!important}
+ .ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-metrics{
+  grid-template-columns:minmax(80px,.7fr) minmax(0,1.3fr)!important;
+  width:70%!important;max-width:70%!important;
+ }
+ .ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-metric:nth-child(2){border-left:1px solid #aa85557c!important}
+}
+@media(max-width:600px){
+ .ashen-premium-shell .ashen-zone-v131-region{min-height:292px!important;padding:19px 20px 21px!important}
+ .ashen-premium-shell .ashen-zone-v131-region h3{max-width:100%!important;font-size:24px!important}
+ .ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-metrics{
+  width:100%!important;max-width:100%!important;
+  grid-template-columns:minmax(75px,.7fr) minmax(0,1.3fr)!important;
+ }
+ .ashen-premium-shell .ashen-zone-v131-region .ashen-zone-v131-action{
+  min-width:0!important;width:100%!important;min-height:54px!important;
+ }
+}
