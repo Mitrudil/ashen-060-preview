@@ -5061,3 +5061,50 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
    font-size:9px!important;
  }
 }
+
+
+/* Build 281 V130 — Strefa Anomalii. Smuklejsze ramy z istniejącej grafiki.
+   Bez zmian treści, przycisków, wyborów i mechaniki. */
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-resonator::before,
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-narrative::before,
+.ashen-premium-shell .ashen-zone-239 > .panel:not(.ashen-zone-resonator):not(.ashen-zone-narrative)::before,
+.ashen-premium-shell .ashen-zone-239 > details.panel::before{
+ border-width:12px 15px!important;
+ border-image-width:12px 15px!important;
+ border-image-source:url('../assets/ui-281/panel-metal.webp')!important;
+ border-image-slice:48 69 48 69 fill!important;
+ border-image-repeat:stretch!important;
+}
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-resonator,
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-narrative,
+.ashen-premium-shell .ashen-zone-239 > .panel:not(.ashen-zone-resonator):not(.ashen-zone-narrative),
+.ashen-premium-shell .ashen-zone-239 > details.panel{
+ padding:22px 26px 24px!important;
+}
+.ashen-premium-shell .ashen-zone-v103-region{
+ padding:21px 25px 24px!important;
+}
+.ashen-premium-shell .ashen-zone-v103-region::before{
+ border-width:12px 15px!important;
+ border-image-width:12px 15px!important;
+ border-image-source:url('../assets/ui-281/panel-metal.webp')!important;
+ border-image-slice:48 69 48 69 fill!important;
+ border-image-repeat:stretch!important;
+}
+@media (max-width:700px){
+ .ashen-premium-shell .ashen-zone-239 > .ashen-zone-resonator::before,
+ .ashen-premium-shell .ashen-zone-239 > .ashen-zone-narrative::before,
+ .ashen-premium-shell .ashen-zone-239 > .panel:not(.ashen-zone-resonator):not(.ashen-zone-narrative)::before,
+ .ashen-premium-shell .ashen-zone-239 > details.panel::before,
+ .ashen-premium-shell .ashen-zone-v103-region::before{
+  border-width:10px 12px!important;
+  border-image-width:10px 12px!important;
+ }
+ .ashen-premium-shell .ashen-zone-239 > .ashen-zone-resonator,
+ .ashen-premium-shell .ashen-zone-239 > .ashen-zone-narrative,
+ .ashen-premium-shell .ashen-zone-239 > .panel:not(.ashen-zone-resonator):not(.ashen-zone-narrative),
+ .ashen-premium-shell .ashen-zone-239 > details.panel{
+  padding:18px 20px 21px!important;
+ }
+ .ashen-premium-shell .ashen-zone-v103-region{padding:18px 20px 21px!important}
+}
