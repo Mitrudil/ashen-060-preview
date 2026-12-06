@@ -3943,3 +3943,15 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
   padding:31px 31px 33px;
  }
 }
+
+/* Build 281 V103: five story regions, same integral ASHEN steel panels. */
+.ashen-premium-shell .ashen-zone-v103-regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:17px 0 20px;align-items:stretch}
+.ashen-premium-shell .ashen-zone-v103-region{position:relative;isolation:isolate;min-width:0;margin:0;padding:37px 48px 39px;border:0;border-radius:4px;background:transparent;box-shadow:0 12px 24px #0009;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ashen-premium-shell .ashen-zone-v103-region::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;border:solid transparent;border-width:35px 48px;border-image-source:url('../assets/ui-281/panel-metal.webp');border-image-slice:48 69 48 69 fill;border-image-width:35px 48px;border-image-repeat:stretch}
+.ashen-premium-shell .ashen-zone-v103-region>*{position:relative;z-index:2;max-width:100%}
+.ashen-premium-shell .ashen-zone-v103-region h3{margin:0;color:#edd5ae;font:700 clamp(17px,1.55vw,24px)/1.2 Georgia,serif}
+.ashen-premium-shell .ashen-zone-v103-region p{margin:0 0 9px;min-height:34px;overflow-wrap:anywhere;line-height:1.55}
+.ashen-premium-shell .ashen-zone-v103-region button{margin-top:auto;max-width:100%;min-height:40px}
+.ashen-premium-shell .ashen-zone-v103-region.is-locked h3{color:#9e9a94}
+@media(max-width:900px){.ashen-premium-shell .ashen-zone-v103-regions{grid-template-columns:1fr}}
+@media(max-width:700px){.ashen-premium-shell .ashen-zone-v103-region{padding:30px 32px}.ashen-premium-shell .ashen-zone-v103-region::before{border-width:28px 30px;border-image-width:28px 30px}}

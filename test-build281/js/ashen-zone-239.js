@@ -57,33 +57,50 @@ function buildBatchStory(raw){
  return {id:raw.id,title:raw.title,region:raw.region,enemy:raw.enemy,scenes};
 }
 const batchStories=batchStoryOutlines.map(buildBatchStory);
-const fullStories=[{id:'ostatni-sygnal',title:'Ostatni sygnał',region:'Martwy Las',enemy:'Nasłuchujący',scenes},{...otherStory,region:'Martwy Las',enemy:'Ogrodnik bez twarzy'},...batchStories];
+const legacyStories=[{id:'ostatni-sygnal',title:'Ostatni sygnał',region:'Martwy Las',enemy:'Nasłuchujący',scenes},{...otherStory,region:'Martwy Las',enemy:'Ogrodnik bez twarzy'},...batchStories];
+const regions=['Martwy Las','Złamany Wiadukt','Kordon Skażenia','Pęknięte Archiwum','Serce Anomalii'];
+const REGION_HOURS=[12,24,36,48,72];
+const RESONATOR_COOLDOWN_MS=72*60*60*1000; // zgodność z dawnymi testami; normalne wejścia mają cooldown per region
+const advancedStories=legacyStories.filter(x=>x.region==='Serce Anomalii');
+// Zachowujemy wszystkie 36 historii, rozdzielając dawne Serce pomiędzy trzy dalsze regiony.
+const advancedRegionById=Object.fromEntries(advancedStories.map((x,i)=>[x.id,regions[2+Math.floor(i/4)]]));
+const fullStories=legacyStories.map(x=>({...x,legacyRegion:x.region,region:advancedRegionById[x.id]||x.region}));
 const storiesById=Object.fromEntries(fullStories.map(x=>[x.id,x]));
-function regionOfStory(storyId){return storiesById[storyId]?.region||'Martwy Las';}
+function regionOfStory(storyId){return storiesById[storyId]?.region||regions[0];}
 function storyData(session){return storiesById[session?.story]||fullStories[0];}
-function storyChoiceButtons(action){return ['Martwy Las','Złamany Wiadukt','Serce Anomalii'].map(region=>`<details class="panel" ${region==='Martwy Las'?'open':''}><summary><strong>${esc(region)} · 12 historii</strong></summary><div class="ashen-zone-choices">${fullStories.filter(x=>x.region===region).map(x=>`<button ${action}="${esc(x.id)}">${esc(x.title)}</button>`).join('')}</div></details>`).join('');}
-const regions=['Martwy Las','Złamany Wiadukt','Serce Anomalii'];
-const RESONATOR_COOLDOWN_MS=72*60*60*1000;
-// Wersja lokalna do testow. Docelowy serwer powinien narzucac cooldown i rozliczac nagrody.
+function regionCooldownMs(region){return (REGION_HOURS[regions.indexOf(region)]||12)*3600000;}
+function randomStory(region,random=Math.random){const pool=fullStories.filter(x=>x.region===region);if(!pool.length)throw Error('Brak historii w regionie.');return pool[Math.min(pool.length-1,Math.floor(Math.max(0,random())*pool.length))].id;}
+function cooldownLabel(ms){const seconds=Math.ceil(Math.max(0,ms)/1000),d=Math.floor(seconds/86400),h=Math.floor(seconds%86400/3600),m=Math.floor(seconds%3600/60);return `${d} d ${h} godz. ${m} min`;}
+// Stare wywołania w Laboratorium zachowują funkcję resonator(), ale czas dla
+// nowych historii wynika już z ich regionu.
 function resonator(session,now=Date.now()){
  const completed=session?.status==='finished'&&Number.isFinite(session?.finishedAt);
- const nextAt=completed?(session.testMode&&Number.isFinite(session.testCooldownUntil)?session.testCooldownUntil:session.finishedAt+RESONATOR_COOLDOWN_MS):null;
+ const duration=regionCooldownMs(regionOfStory(session?.story));
+ const nextAt=completed?(session.testMode&&Number.isFinite(session.testCooldownUntil)?session.testCooldownUntil:session.finishedAt+duration):null;
  const remaining=completed?Math.max(0,nextAt-now):0;
- return {ready:!session||(completed&&remaining===0),active:!!session&&!completed,nextAt,remaining};
-}
-function cooldownLabel(ms){
- const seconds=Math.ceil(Math.max(0,ms)/1000);
- const d=Math.floor(seconds/86400),h=Math.floor(seconds%86400/3600),m=Math.floor(seconds%3600/60);
- return `${d} d ${h} godz. ${m} min`;
+ return {ready:!session||(completed&&remaining===0),active:!!session&&!completed,nextAt,remaining,duration};
 }
 function resonatorPanel(session,now=Date.now()){
  const r=resonator(session,now);
- if(r.active)return `<div class="panel ashen-zone-resonator"><h3>◉ REZONATOR · AKTYWNA EKSPEDYCJA</h3><p class="small muted">Sygnał został ustalony. Rezonator pozostaje zajęty do zakończenia pięciu scen.</p></div>`;
- if(r.ready)return `<div class="panel ashen-zone-resonator"><h3>◉ REZONATOR · GOTOWY</h3><p class="small muted">Wykryto okno aktywności anomalnej. Możesz rozpocząć następną przygodę.</p></div>`;
- const pct=Math.max(0,Math.min(100,Math.floor((1-r.remaining/RESONATOR_COOLDOWN_MS)*100)));
- return `<div class="panel ashen-zone-resonator" data-resonator-regenerating="1"><h3>◉ REZONATOR · REGENERACJA</h3><p>Wracasz wyczerpany ze Strefy. Odpoczywasz, odzyskujesz siły, a Rezonator ponownie skanuje obszar w poszukiwaniu stabilnego sygnału.</p><div class="ashen-zone-recharge" role="progressbar" aria-label="Postęp regeneracji" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div><p><strong class="ashen-zone-remaining">Pozostało: ${cooldownLabel(r.remaining)}</strong></p><p class="small muted">Nowe wejście będzie dostępne po zakończeniu regeneracji.</p></div>`;
+ if(r.active)return `<div class="panel ashen-zone-resonator"><h3>◉ REZONATOR · AKTYWNA HISTORIA</h3><p class="small muted">Dokończ pięć scen, aby móc ponownie wejść do Strefy.</p></div>`;
+ if(r.ready)return `<div class="panel ashen-zone-resonator"><h3>◉ REZONATOR · GOTOWY</h3><p class="small muted">Wybierz dostępny region. Każdy ma niezależny czas regeneracji.</p></div>`;
+ const pct=Math.max(0,Math.min(100,Math.floor((1-r.remaining/r.duration)*100)));
+ return `<div class="panel ashen-zone-resonator" data-resonator-regenerating="1"><h3>◉ REZONATOR · REGENERACJA</h3><div class="ashen-zone-recharge" role="progressbar" aria-label="Postęp regeneracji" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div><p><strong class="ashen-zone-remaining">Pozostało: ${cooldownLabel(r.remaining)}</strong></p></div>`;
 }
-function initial(options={}){const selected=storiesById[options.story]?options.story:'ostatni-sygnal';return {version:1,rewardSystemVersion:244,testMode:options.testMode===true,testCooldownUntil:options.testMode===true&&Number.isFinite(options.cooldownUntil)?options.cooldownUntil:null,startLuck:Math.max(0,Math.min(15,Number(options.luck)||0)),runId:Math.random().toString(36).slice(2),story:selected,region:['Martwy Las','Złamany Wiadukt','Serce Anomalii'].indexOf(regionOfStory(selected)),scene:0,status:'playing',history:[],combat:null,startedAt:Date.now(),finishedAt:null};}
+function regionCards(context={}){
+ const unlocked=Array.isArray(context.unlocked)?context.unlocked:[true,false,false,false,false];
+ const timers=context.cooldowns||{};
+ const active=context.active===true;
+ return `<div class="ashen-zone-v103-regions">${regions.map((region,i)=>{
+  const count=fullStories.filter(s=>s.region===region).length;
+  const left=Math.max(0,(Number(timers[region])||0)-Date.now());
+  const locked=!unlocked[i];
+  const reason=locked?`Wymaga: Starcie ${i*10} i ukończenie historii w poprzednim regionie.`:left>0?'Regeneracja: '+cooldownLabel(left):active?'Dokończ bieżącą historię.':'Rezonator gotowy';
+  const disabled=locked||left>0||active;
+  return `<div class="panel ashen-zone-v103-region ${locked?'is-locked':''}"><span class="tag">ROZDZIAŁ ${['I','II','III','IV','V'][i]} · ${REGION_HOURS[i]} h</span><h3>${esc(region)}</h3><p class="small muted">${count} ${count===4?'historie':'historii'} · ${esc(reason)}</p><button type="button" data-zone-region="${i}" ${disabled?'disabled':''}>${locked?'🔒 Region zablokowany':left>0?'⌛ Oczekiwanie':active?'Historia trwa':'◈ Szukaj sygnału'}</button></div>`;
+ }).join('')}</div>`;
+}
+function initial(options={}){const selected=storiesById[options.story]?options.story:'ostatni-sygnal';return {version:1,rewardSystemVersion:244,testMode:options.testMode===true,testCooldownUntil:options.testMode===true&&Number.isFinite(options.cooldownUntil)?options.cooldownUntil:null,startLuck:Math.max(0,Math.min(15,Number(options.luck)||0)),runId:Math.random().toString(36).slice(2),story:selected,region:regions.indexOf(regionOfStory(selected)),scene:0,status:'playing',history:[],combat:null,startedAt:Date.now(),finishedAt:null};}
 function pick(session,option,stats,random=Math.random){
  if(!session||session.status!=='playing'||session.history.length!==session.scene||!Number.isInteger(option)||option<0||option>2||session.scene>=5)throw Error('Nieprawidłowy etap lub wybór.');
  const scene=storyData(session).scenes[session.scene],c=scene.choices[option],stat=c[3]==='wiedza'?'per':c[3]==='pomiar'?'int':c[3]==='ostroznosc'?'dex':'end';
@@ -155,8 +172,12 @@ function setCombat(session,result){
  // Porażka krytyczna nie jest jeszcze zdefiniowana; etap 5 pozostaje możliwy po każdej porażce.
  return session;
 }
-function html(session){
- if(!session)return `<section class="section ashen-zone-239"><div class="tag">STREFA ANOMALII · TRZY REGIONY</div><h2>◈ Rezonator</h2>${resonatorPanel(null)}<p class="muted">Wybierz historię w jednym z trzech regionów. Każda wyprawa składa się z pięciu scen i co najmniej jednego starcia. Rezonator odnawia się przez 72 godziny po powrocie.</p>${storyChoiceButtons('data-zone-start')}</section>`;
+function html(session,context={}){
+ if(!session||session.status==='finished'&&context.showRegions){
+  const done=session?.status==='finished';
+  const completed=done?`<details class="panel"><summary>Ostatnia historia: ${esc(storyData(session).title)}</summary><p>${esc(ending(session).text)}</p>${root.AshenZone244Rewards?.receipt(session)||''}</details>`:'';
+  return `<section class="section ashen-zone-239"><div class="tag">STREFA ANOMALII · PIĘĆ ROZDZIAŁÓW</div><h2>◈ Rezonator</h2><p class="muted">Wybierz region. Rezonator sam odnajdzie jedną z jego historii. Dalsze obszary wymagają postępu w Starciach i odkrycia poprzednich regionów.</p>${regionCards(context)}${completed}</section>`;
+ }
  const selectedStory=storyData(session),storyScenes=selectedStory.scenes;
  const n=session.status==='combat_pending'?3:Math.min(4,session.scene),scene=storyScenes[n],done=session.status==='finished';
  const records=session.history.map((h,i)=>`<details><summary>${i+1}. ${esc(storyScenes[i].name)} — ${String.fromCharCode(65+h.option)}</summary><p>${esc(storyScenes[i].choices[h.option][0])}</p><p class="muted">${esc(h.text)}</p></details>`).join('');
@@ -167,5 +188,5 @@ function html(session){
  if(done){const epilogue=ending(session),r=resonator(session),receipt=root.AshenZone244Rewards?.receipt(session)||'';return `<section class="section ashen-zone-239"><div class="tag">${esc(selectedStory.region)} · HISTORIA ZAKOŃCZONA</div><h2>${esc(selectedStory.title)}</h2>${resonatorPanel(session)}<div class="ashen-zone-steps">${progress}</div><div class="panel"><h3>${esc(epilogue.title)}</h3><p>${esc(epilogue.text)}</p><p>${esc(session.history[4]?.text||'')}</p><p>${session.story===otherStory.id?'Za tobą dom znika między korzeniami. Z wnętrza raz jeszcze dobiega głuche uderzenie zegara, po czym Rezonator milknie.':session.story==='ostatni-sygnal'?'Gdy zbliżasz się do granicy lasu, radio odzywa się po raz ostatni: „Wracaj”. Rezonator na chwilę milknie.':'Opuściłeś rejon eksploracji. W Rezonatorze pozostaje zapis drogi, decyzji i walki.'}</p><strong>${session.testMode?'Próba testowa — bez nagród.':session.reward?'Wynik wyprawy zapisany.':'Historia archiwalna — bez dodatkowych nagród.'}</strong></div>${receipt}${trail}${combat}<h3>Podjęte decyzje</h3>${records}${r.ready?`<div class="panel"><h3>Wybierz następną historię</h3>${storyChoiceButtons('data-zone-start')}</div>`:''}</section>`;}
  return `<section class="section ashen-zone-239"><div class="tag">STREFA ANOMALII · ${esc(selectedStory.region)} ${session.testMode?'· PRÓBA TESTOWA':''}</div><h2>${esc(selectedStory.title)}</h2><div class="ashen-zone-steps">${progress}</div><div class="small muted">Scena ${n+1}/5</div><div class="panel ashen-zone-narrative"><h3>${esc(scene.name)}</h3>${scene.text.map(x=>`<p>${esc(x)}</p>`).join('')}${session.history.length?`<p class="small muted">Wcześniejszy ślad: ${esc(session.history[session.history.length-1].text)}</p>`:''}</div>${session.status==='combat_pending'?`<div class="panel"><h3>⚔ Obowiązkowe starcie</h3><p>Twoje decyzje doprowadziły cię do starcia. Przygotuj się do walki.</p><p class="small muted">${esc(battle.advantage)} — przeciwnik: ${esc(battle.name)}</p><button class="primary" data-zone-fight="1">Rozpocznij walkę</button></div>`: `<div class="panel"><h3>Co robisz?</h3><div class="ashen-zone-choices">${scene.choices.map((c,i)=>`<button data-zone-choice="${i}"><strong>${String.fromCharCode(65+i)}.</strong> ${esc(c[0])}</button>`).join('')}</div></div>`}${trail}${combat}${session.history.length?`<details><summary>Historia wcześniejszych wyborów (${session.history.length})</summary>${records}</details>`:''}</section>`;
 }
-root.AshenZone239=Object.freeze({initial,pick,setCombat,html,scenes,consequences,encounter,ending,resonator,cooldownLabel,RESONATOR_COOLDOWN_MS,otherStory,storyData,fullStories,regions,regionOfStory});
+root.AshenZone239=Object.freeze({initial,pick,setCombat,html,scenes,consequences,encounter,ending,resonator,cooldownLabel,RESONATOR_COOLDOWN_MS,regionCooldownMs,randomStory,regionCards,otherStory,storyData,fullStories,regions,regionOfStory});
 })(window);

@@ -2834,7 +2834,7 @@ function zoneLaboratoryPanel(){
  if(zone246CanRewardTest())tests.push('<button type="button" data-zone-reward-test-246="1">Jednorazowy test nagród Build 246</button>');
  if(zone251CanTest())tests.push('<button type="button" data-zone-test-251="1">Jednorazowy test historii Build 251</button>');
  if(zone252CanTest())tests.push(`<label for="zone-252-test-story">Historia do próby z nagrodami</label><select id="zone-252-test-story">${options}</select><button type="button" data-zone-test-252="1">Jednorazowy test Build 252 z nagrodami</button>`);
- return `<div class="ashen-zone-lab-controls">${noReward}<details class="panel"><summary>Zaawansowane testy nagród — mogą zmienić zapis postaci</summary><p class="small muted">Próby uruchamiają rzeczywiste rozliczenia i mogą rozpocząć kolejne 72 godziny regeneracji. Korzystaj z kont testowych.</p>${tests.join('')||'<p class="small muted">Brak obecnie dostępnych jednorazowych testów.</p>'}</details><button type="button" data-page="zone">Przejdź do Strefy Anomalii</button></div>`;
+ return `<div class="ashen-zone-lab-controls">${noReward}<details class="panel"><summary>Zaawansowane testy nagród — mogą zmienić zapis postaci</summary><p class="small muted">Próby uruchamiają rzeczywiste rozliczenia i mogą uruchomić regenerację odpowiednią dla regionu. Korzystaj z kont testowych.</p>${tests.join('')||'<p class="small muted">Brak obecnie dostępnych jednorazowych testów.</p>'}</details><button type="button" data-page="zone">Przejdź do Strefy Anomalii</button></div>`;
 }
 function laboratory(){
  return section('Laboratorium',`<div class="ashen-281-v6-laboratory">
@@ -5117,7 +5117,7 @@ const onlineReportPosition=onlineReportScroll?{inside:onlineReportScroll.scrollT
 // Zachowujemy tez pozycje i otwarte rundy raportu Starc PvE przy przebudowie ekranu.
 const arenaReportScroll=(page==='arena'&&arenaReportOpen!==null)?document.querySelector('.arena-report-overlay .arena-report-dialog-scroll'):null;
 const arenaReportPosition=arenaReportScroll?{report:arenaReportOpen,inside:arenaReportScroll.scrollTop,page:window.scrollY,expanded:[...arenaReportScroll.querySelectorAll('.arena-round-card')].map(d=>d.open)}:null;
-sync();let views={character,companion,transport,missions,arena,laboratory,zone:()=>window.AshenZone239?.html(zone244Reconcile())||'<section class="section"><h2>Strefa Anomalii</h2><p>Moduł nie został wczytany.</p></section>',pvp:()=>window.ASHEN_ONLINE?.pvpHtml()||'<section class="section"><h2>PvP online</h2><p>Wczytywanie modułu PvP…</p></section>',messages:()=>window.ASHEN_ONLINE?.mailHtml()||'<p>Wczytywanie wiadomości…</p>',clans:()=>window.ASHEN_CLANS?.html()||'<p>Wczytywanie klanów…</p>',players:()=>window.ASHEN_PLAYERS?.html()||'<p>Wczytywanie graczy…</p>',expeditions:()=>window.ASHEN_EXPEDITIONS?.html()||'<p>Wczytywanie ekspedycji…</p>',inventory,workshop,storage,reports,bunker};$('app').innerHTML=`<div class="shell ashen-wide-shell ${page==='missions'?'ashen-missions-shell':''} ${page==='character'?'ashen-character-shell':''} ${page==='laboratory'?'ashen-laboratory-shell':''} ashen-premium-shell"><header class="header"><div><div class="brand">ASHEN</div><div class="sub">KRONIKI UPADKU <span class="ashen-build-tag">BUILD ${APP_BUILD_NUMBER}</span> <span class="ashen-engine-version">Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)}</span></div></div><div class="dev-profile-header"><small>TRYB LOKALNY + OPCJONALNY ZAPIS ONLINE</small><div class="ashen-cloud-header-actions">${window.ASHEN_ONLINE?.reportResumeButton?.()||''}<button type="button" data-cloud-open="1">☁ Konto online</button><button type="button" data-dev-panel="1">☷ Profil: ${escape(devCurrentLabel())}</button></div></div></header>${devPanelOpen?devPanel():''}<div class="layout"><aside class="sidebar"><strong>${escape(state.name)}</strong><p class="muted">Poziom ${state.level} · ${originTitle(state.origin,state.gender)}</p><p class="small good">Energia: ∞ (testy)</p><p class="small muted">🪙 ${state.credits.toLocaleString('pl-PL')} kredytów · ⚙ ${state.scrap} złomu</p><nav class="nav">${state.created?nav():''}</nav></aside><main class="main">${state.created?resourceBar():''}${message&&!(page==='arena'&&arenaReportOpen!==null)&&!(page==='expeditions'&&window.ASHEN_EXPEDITIONS?.isReportOpen?.())?`<div class="notice" style="margin-bottom:12px">${escape(message)}</div>`:''}${state.created?views[page]():creation()}${itemDetailContent()}<div class="footer">ASHEN · Build ${APP_BUILD_NUMBER} · Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)} · 5 profili lokalnych · Opcjonalna chmura</div><input id="ashen-import-file" type="file" accept=".json,application/json" hidden aria-label="Plik zapisu gry JSON"></main></div></div>${window.ASHEN_PLAYERS?.dialog?.()||''}${window.ASHEN_ONLINE?.reportDialog?.()||''}`;
+sync();let views={character,companion,transport,missions,arena,laboratory,zone:()=>window.AshenZone239?.html(zone244Reconcile(),zone103Context())||'<section class="section"><h2>Strefa Anomalii</h2><p>Moduł nie został wczytany.</p></section>',pvp:()=>window.ASHEN_ONLINE?.pvpHtml()||'<section class="section"><h2>PvP online</h2><p>Wczytywanie modułu PvP…</p></section>',messages:()=>window.ASHEN_ONLINE?.mailHtml()||'<p>Wczytywanie wiadomości…</p>',clans:()=>window.ASHEN_CLANS?.html()||'<p>Wczytywanie klanów…</p>',players:()=>window.ASHEN_PLAYERS?.html()||'<p>Wczytywanie graczy…</p>',expeditions:()=>window.ASHEN_EXPEDITIONS?.html()||'<p>Wczytywanie ekspedycji…</p>',inventory,workshop,storage,reports,bunker};$('app').innerHTML=`<div class="shell ashen-wide-shell ${page==='missions'?'ashen-missions-shell':''} ${page==='character'?'ashen-character-shell':''} ${page==='laboratory'?'ashen-laboratory-shell':''} ashen-premium-shell"><header class="header"><div><div class="brand">ASHEN</div><div class="sub">KRONIKI UPADKU <span class="ashen-build-tag">BUILD ${APP_BUILD_NUMBER}</span> <span class="ashen-engine-version">Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)}</span></div></div><div class="dev-profile-header"><small>TRYB LOKALNY + OPCJONALNY ZAPIS ONLINE</small><div class="ashen-cloud-header-actions">${window.ASHEN_ONLINE?.reportResumeButton?.()||''}<button type="button" data-cloud-open="1">☁ Konto online</button><button type="button" data-dev-panel="1">☷ Profil: ${escape(devCurrentLabel())}</button></div></div></header>${devPanelOpen?devPanel():''}<div class="layout"><aside class="sidebar"><strong>${escape(state.name)}</strong><p class="muted">Poziom ${state.level} · ${originTitle(state.origin,state.gender)}</p><p class="small good">Energia: ∞ (testy)</p><p class="small muted">🪙 ${state.credits.toLocaleString('pl-PL')} kredytów · ⚙ ${state.scrap} złomu</p><nav class="nav">${state.created?nav():''}</nav></aside><main class="main">${state.created?resourceBar():''}${message&&!(page==='arena'&&arenaReportOpen!==null)&&!(page==='expeditions'&&window.ASHEN_EXPEDITIONS?.isReportOpen?.())?`<div class="notice" style="margin-bottom:12px">${escape(message)}</div>`:''}${state.created?views[page]():creation()}${itemDetailContent()}<div class="footer">ASHEN · Build ${APP_BUILD_NUMBER} · Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)} · 5 profili lokalnych · Opcjonalna chmura</div><input id="ashen-import-file" type="file" accept=".json,application/json" hidden aria-label="Plik zapisu gry JSON"></main></div></div>${window.ASHEN_PLAYERS?.dialog?.()||''}${window.ASHEN_ONLINE?.reportDialog?.()||''}`;
 if(page==='inventory')inventoryApplySearch();
 // V10.1: modal scroll-lock is determined by the ACTUAL overlay in the DOM,
 // not by a stale report flag restored from session storage.
@@ -5144,22 +5144,22 @@ function zone253JournalAndTest(){
  const session=zone239Read();
  if(session&&session.status!=='finished'&&!session.equipmentSnapshot)zone239Write(session);
  const completed=new Set(Array.isArray(state.zoneStoryFirstCompletionIds)?state.zoneStoryFirstCompletionIds:[]);
- const storyKey=story=>({'Martwy Las':'martwy-las','Złamany Wiadukt':'zlamany-wiadukt','Serce Anomalii':'serce-anomalii'})[story.region]+':'+story.id;
+ const storyKey=story=>zone103StoryCompleted(story);
  const all=window.AshenZone239.fullStories;
- const cleared=all.filter(story=>completed.has(storyKey(story)));
+ const cleared=all.filter(story=>storyKey(story));
  if(session&&session.status!=='finished'){const status=document.createElement('div');status.innerHTML=zone254EquipmentStatus();host.insertBefore(status,host.firstChild.nextSibling)}
  const journal=document.createElement('details');journal.className='panel ashen-zone-253-journal';
  const heading=document.createElement('summary');heading.textContent='Dziennik odkryć · '+cleared.length+'/36 ukończonych historii';journal.appendChild(heading);
  const intro=document.createElement('p');intro.className='small muted';intro.textContent='Ukończenie oznacza prawdziwą wyprawę z rozliczonymi nagrodami. Testowe powtórki bez nagród nie zaliczają postępu.';journal.appendChild(intro);
  for(const region of window.AshenZone239.regions){
-  const entries=all.filter(story=>story.region===region),count=entries.filter(story=>completed.has(storyKey(story))).length;
+  const entries=all.filter(story=>story.region===region),count=entries.filter(story=>storyKey(story)).length;
   const group=document.createElement('details');group.open=false;
-  const groupTitle=document.createElement('summary');groupTitle.textContent=region+' · '+count+'/12';group.appendChild(groupTitle);
+  const groupTitle=document.createElement('summary');groupTitle.textContent=region+' · '+count+'/'+entries.length;group.appendChild(groupTitle);
   const list=document.createElement('ul');list.className='ashen-zone-253-journal-list';
-  for(const story of entries){const li=document.createElement('li');const done=completed.has(storyKey(story));li.textContent=(done?'✓ ':'◇ ')+story.title+(done?' — ukończono':' — nieodkryta');list.appendChild(li)}
+  for(const story of entries){const li=document.createElement('li');const done=storyKey(story);li.textContent=done?'✓ '+story.title+' — ukończono':'◇ Nieodkryta historia';list.appendChild(li)}
   group.appendChild(list);journal.appendChild(group);
  }
- host.insertBefore(journal,host.firstChild.nextSibling);
+ host.appendChild(journal);
 
 }
 
@@ -5207,6 +5207,30 @@ function zone254EquipmentStatus(){
  const names=snap?Object.values(snap.slots).filter(x=>x.uid).length:0;
  return `<section class="panel section ashen-zone-254-lock" role="status"><strong>🔒 Ekwipunek zablokowany — aktywna historia Strefy Anomalii</strong><p class="small muted">Zestaw zapamiętany przy wejściu: ${names} wyposażonych egzemplarzy. W trakcie przygody nie możesz zmieniać przedmiotów, presetów ani osadzonych artefaktów. Blokada znika automatycznie po zakończeniu opowieści.</p></section>`;
 }
+// Build 281 V103: rozdziały Strefy + odrębne liczniki, bez zmian ekonomii.
+function zone103StoryCompleted(story){
+ const ids=new Set(Array.isArray(state.zoneStoryFirstCompletionIds)?state.zoneStoryFirstCompletionIds:[]);
+ const oldKey=story.legacyRegion==='Serce Anomalii'?'serce-anomalii':story.region==='Martwy Las'?'martwy-las':'zlamany-wiadukt';
+ const newKey=({'Martwy Las':'martwy-las','Złamany Wiadukt':'zlamany-wiadukt','Kordon Skażenia':'kordon-skazenia','Pęknięte Archiwum':'pekniete-archiwum','Serce Anomalii':'serce-anomalii'})[story.region];
+ return ids.has(oldKey+':'+story.id)||ids.has(newKey+':'+story.id);
+}
+function zone103RegionUnlocked(i){
+ if(i===0)return true;
+ const previous=window.AshenZone239.regions[i-1];
+ return arenaData().highest>=i*10&&window.AshenZone239.fullStories.some(s=>s.region===previous&&zone103StoryCompleted(s));
+}
+function zone103Context(){
+ const session=zone239Read(),timers=zone103Cooldowns();
+ // Jednorazowe przeniesienie starego ukończonego biegu V102. Nie wydłużamy
+ // ponownie czasu po aktualizacji, liczymy według nowego czasu regionu.
+ if(session?.status==='finished'&&!session.testMode&&!session.zone103Recorded&&Number.isFinite(session.finishedAt)){
+  const region=window.AshenZone239.regionOfStory(session.story);
+  timers[region]=Math.max(Number(timers[region])||0,session.finishedAt+window.AshenZone239.regionCooldownMs(region));
+  session.zone103Recorded=true;zone239Write(session);save();
+ }
+ return {showRegions:true,active:!!session&&session.status!=='finished',unlocked:window.AshenZone239.regions.map((_,i)=>zone103RegionUnlocked(i)),cooldowns:timers};
+}
+function zone103Cooldowns(){if(!state.zoneRegionCooldowns||typeof state.zoneRegionCooldowns!=='object')state.zoneRegionCooldowns={};return state.zoneRegionCooldowns;}
 function zone239StorageKey(){return KEY+':zone239:'+devActiveId()}
 function zone239Read(){try{const x=localStorage.getItem(zone239StorageKey());return x?JSON.parse(x):null}catch{return null}}
 // Build 245: jednorazowe wejscie testowe Z NAGRODAMI po wprowadzeniu Build 244.
@@ -5272,7 +5296,7 @@ function zone251StartTest(){
  try{zone239Write(window.AshenZone239.initial({story:'dom-pod-korzeniami',luck:Math.min(15,explorationStats().luck)}));}
  catch(err){localStorage.removeItem(key);throw err;}
 }
-function zone239Write(x){if(x&&(x.status==='playing'||x.status==='combat_pending')&&!x.equipmentSnapshot)x.equipmentSnapshot=zone254Snapshot();if(x&&x.equipmentSnapshot&&!x.startAttributes)x.startAttributes=attrs();const key=zone239StorageKey();const str=JSON.stringify(x);localStorage.setItem(key,str);if(localStorage.getItem(key)!==str)throw Error('Nie udało się potwierdzić zapisu sceny Strefy.')}
+function zone239Write(x){if(x&&x.status==='finished'&&!x.testMode&&Number.isFinite(x.finishedAt)){const region=window.AshenZone239.regionOfStory(x.story),cooldowns=zone103Cooldowns();const until=x.finishedAt+window.AshenZone239.regionCooldownMs(region);if(!x.zone103Recorded){cooldowns[region]=Math.max(Number(cooldowns[region])||0,until);x.zone103Recorded=true;save();}}if(x&&(x.status==='playing'||x.status==='combat_pending')&&!x.equipmentSnapshot)x.equipmentSnapshot=zone254Snapshot();if(x&&x.equipmentSnapshot&&!x.startAttributes)x.startAttributes=attrs();const key=zone239StorageKey();const str=JSON.stringify(x);localStorage.setItem(key,str);if(localStorage.getItem(key)!==str)throw Error('Nie udało się potwierdzić zapisu sceny Strefy.')}
 // Build 244: rozliczenie tylko raz. Idempotencja w tym samym zapisie co magazyn i zlom.
 // Po awarii pomiedzy zapisem wyniku a nadaniem nagrody mozna bezpiecznie wznowic.
 function zone244Claim(session){
@@ -5302,7 +5326,7 @@ function zone244Claim(session){
    const stageScrap=reward.stageScrap,xp=reward.xp;
    if(!Number.isSafeInteger(stageScrap)||stageScrap<0||stageScrap>100||!Number.isSafeInteger(xp)||xp<0||xp>500)throw Error('Nieprawidłowy rozmiar nagrody Strefy.');
    state.scrap+=stageScrap;state.xp=Math.max(0,Number(state.xp)||0)+xp;
-   const regionKey=({'Martwy Las':'martwy-las','Złamany Wiadukt':'zlamany-wiadukt','Serce Anomalii':'serce-anomalii'})[window.AshenZone239.regionOfStory(session.story)]||'martwy-las';
+   const regionKey=({'Martwy Las':'martwy-las','Złamany Wiadukt':'zlamany-wiadukt','Kordon Skażenia':'kordon-skazenia','Pęknięte Archiwum':'pekniete-archiwum','Serce Anomalii':'serce-anomalii'})[window.AshenZone239.regionOfStory(session.story)]||'martwy-las';
    const storyId=regionKey+':'+session.story;
    const first=Array.isArray(state.zoneStoryFirstCompletionIds)?state.zoneStoryFirstCompletionIds:[];
    if(!first.includes(storyId)){
@@ -5333,7 +5357,7 @@ function zone244Reconcile(){
 function updateZoneResonator(){
  if(page!=='zone'||!window.AshenZone239)return;
  const panel=document.querySelector('[data-resonator-regenerating="1"]');
- if(!panel)return;
+ if(!panel){if(document.querySelector('.ashen-zone-v103-regions')&&Date.now()%60000<1000)render();return;}
  const session=zone239Read(),r=window.AshenZone239.resonator(session);
  if(r.ready){render();return}
  if(r.active)return;
@@ -5345,10 +5369,18 @@ function updateZoneResonator(){
  const fill=bar?.querySelector('span');if(fill)fill.style.width=pct+'%';
 }
 
-function act(e){if(zone255EquipmentLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-preset-save],[data-preset-clear],[data-lock],[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie jest zablokowane podczas aktywnej wyprawy, historii Strefy lub po potwierdzonym przyjęciu do ekspedycji klanowej.';render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.RESONATOR_COOLDOWN_MS:null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:Math.min(15,explorationStats().luck)}));page='zone';render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-start')){try{if(state.mission)throw Error('Nie można wejść do Strefy w trakcie zwykłej wyprawy.');const current=zone239Read();if(!current||window.AshenZone239.resonator(current).ready)zone239Write(window.AshenZone239.initial({story:b.dataset.zoneStart,luck:Math.min(15,explorationStats().luck)}));else throw Error('Rezonator nadal się regeneruje lub przygoda trwa.');render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-reward-test')){try{zone245StartRewardTest();page='zone';render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-reward-test-246')){try{zone246StartRewardTest();page='zone';render()}catch(err){message=err.message;render()}return}
+function act(e){if(zone255EquipmentLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-preset-save],[data-preset-clear],[data-lock],[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie jest zablokowane podczas aktywnej wyprawy, historii Strefy lub po potwierdzonym przyjęciu do ekspedycji klanowej.';render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.regionCooldownMs(window.AshenZone239.regionOfStory(previous.story)):null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:Math.min(15,explorationStats().luck)}));page='zone';render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-region')){try{
+ const i=Number(b.dataset.zoneRegion),regions=window.AshenZone239.regions;
+ if(!Number.isInteger(i)||i<0||i>=regions.length||!zone103RegionUnlocked(i))throw Error('Ten region jest zablokowany.');
+ if(state.mission)throw Error('Nie można wejść do Strefy podczas wyprawy.');
+ const current=zone239Read();if(current&&current.status!=='finished')throw Error('Dokończ rozpoczętą historię.');
+ const region=regions[i];if((Number(zone103Cooldowns()[region])||0)>Date.now())throw Error('Rezonator tego regionu nadal się regeneruje.');
+ if(current?.reward&&!current.rewardClaimed)zone244Claim(current);
+ const story=window.AshenZone239.randomStory(region);
+ zone239Write(window.AshenZone239.initial({story,luck:Math.min(15,explorationStats().luck)}));render();
+ }catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-start')){message='W Strefie wybierz region, a Rezonator wylosuje historię. Ręczny wybór historii jest w Laboratorium.';render();return}
 if(b.hasAttribute('data-zone-test-252')){try{zone252StartTest(document.getElementById('zone-252-test-story')?.value);page='zone';render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-test-251')){try{zone251StartTest();page='zone';render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-choice')){try{if(state.mission)throw Error('Nie można testować Strefy podczas wyprawy.');const session=zone239Read();zone254VerifySnapshot(session);window.AshenZone239.pick(session,Number(b.dataset.zoneChoice),session.startAttributes||attrs());if(session.status==='finished'&&session.rewardSystemVersion===244&&!session.testMode){const catalog=window.Ashen060Catalog?.artifact_effects||[];const names=[...new Set(catalog.map(x=>x.artifact).filter(Boolean))];window.AshenZone244Rewards.roll(session,{names});window.AshenZone244Rewards.enrich(session);}zone239Write(session);if(session.reward)zone244Claim(session);render()}catch(err){message=err.message;render()}return}
