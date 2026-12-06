@@ -4493,3 +4493,185 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
   min-height:51px;padding:8px 11px!important;font-size:12px;white-space:normal;text-align:center;
  }
 }
+
+/* Build 281 V122 — Ekwipunek: smuklejsze oryginalne ramy graficzne.
+   Nie przerysowujemy metalu w CSS; ponownie używamy panel-metal.webp.
+   Karty przedmiotów, sloty i ich układ pozostają bez zmian. */
+.ashen-premium-shell .ashen-v94-equip-frame::before,
+.ashen-premium-shell .ashen-v94-combat-frame::before,
+.ashen-premium-shell .ashen-v95-preset-frame::before{
+ border-width:11px 13px;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:48 69 48 69 fill;
+ border-image-width:11px 13px;
+ border-image-repeat:stretch;
+}
+.ashen-premium-shell .ashen-v95-preset-frame{padding:20px 21px 21px}
+.ashen-premium-shell .ashen-v94-equip-frame{padding:20px 20px 21px}
+.ashen-premium-shell .ashen-v94-combat-frame{padding:21px 22px 22px}
+@media(max-width:700px){
+ .ashen-premium-shell .ashen-v94-equip-frame::before,
+ .ashen-premium-shell .ashen-v94-combat-frame::before,
+ .ashen-premium-shell .ashen-v95-preset-frame::before{
+  border-width:9px 11px;
+  border-image-width:9px 11px;
+ }
+ .ashen-premium-shell .ashen-v95-preset-frame{padding:17px 15px 18px}
+ .ashen-premium-shell .ashen-v94-equip-frame{padding:17px 13px 18px}
+ .ashen-premium-shell .ashen-v94-combat-frame{padding:17px 15px 18px}
+}
+
+/* Build 281 V122 — zatwierdzone GRAFIKI przycisków V121, teraz w Ekwipunku.
+   border-image 9-slice: realne tekstury / nity / krawędzie, tekst nadal dostępny.
+   Nie zmienia przycisków nawigacji, sylwetki, slotów ani samej listy przedmiotów. */
+.ashen-premium-shell :is(
+ .ashen-presets-panel,
+ .inventory-premium-layout,
+ .inventory-controls-panel,
+ .inventory-premium-list
+) button:not(.inventory-slot-chip):not(.inventory-item-icon-button){
+ position:relative;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ box-sizing:border-box;
+ min-height:43px;
+ max-width:100%;
+ padding:6px 12px!important;
+ margin:0;
+ border:solid transparent!important;
+ border-width:10px 13px!important;
+ border-radius:0!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;
+ border-image-width:10px 13px!important;
+ border-image-repeat:stretch!important;
+ background:transparent!important;
+ clip-path:none!important;
+ box-shadow:none!important;
+ filter:none;
+ color:#f5ddaf!important;
+ text-shadow:0 2px 3px #000!important;
+ font-weight:700;
+ line-height:1.15;
+ cursor:pointer;
+ transition:transform .12s ease,filter .12s ease;
+}
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:not(.inventory-slot-chip):not(.inventory-item-icon-button)::before,
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:not(.inventory-slot-chip):not(.inventory-item-icon-button)::after{
+ content:none!important;display:none!important;
+}
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:not(:disabled):hover{
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
+ background:transparent!important;
+ transform:translateY(-1px);
+}
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:not(:disabled):active{
+ border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;
+ background:transparent!important;
+ transform:translateY(1px);
+}
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:is(.primary,.chosen):not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+ background:transparent!important;
+}
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:is(.primary,.chosen):hover:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
+}
+/* Destrukcyjne akcje — czerwone fizyczne grafiki. */
+.ashen-premium-shell :is(.inventory-controls-panel,.inventory-premium-list) button:is([data-action="bulk-sell"],[data-action="bulk-salvage"],[data-sale],[data-salvage]):not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/danger.webp')!important;
+ color:#ffddce!important;
+}
+.ashen-premium-shell :is(.inventory-controls-panel,.inventory-premium-list) button:is([data-action="bulk-sell"],[data-action="bulk-salvage"],[data-sale],[data-salvage]):hover:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/danger.webp')!important;
+ filter:brightness(1.2);
+}
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:disabled{
+ border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
+ background:transparent!important;
+ color:#a29b91!important;
+ opacity:1!important;
+ filter:none!important;
+ cursor:not-allowed!important;
+ transform:none!important;
+}
+.ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:focus-visible{
+ outline:2px solid #ffc778;
+ outline-offset:3px;
+}
+.ashen-premium-shell .inventory-group-nav button.inventory-group-choice{min-height:49px;white-space:normal;text-align:center}
+@media(max-width:620px){
+ .ashen-premium-shell :is(.ashen-presets-panel,.inventory-premium-layout,.inventory-controls-panel,.inventory-premium-list) button:not(.inventory-slot-chip):not(.inventory-item-icon-button){
+  min-height:43px;
+  padding:6px 8px!important;
+  font-size:12px;
+  white-space:normal;
+  text-align:center;
+ }
+}
+
+
+/* Build 281 V122 — Ekwipunek: odchudzenie istniejących ramek graficznych V114.
+   Oryginalny metal panel-metal.webp pozostaje; nie tworzymy go z CSS. */
+.ashen-premium-shell .ashen-v94-equip-frame::before,
+.ashen-premium-shell .ashen-v94-combat-frame::before,
+.ashen-premium-shell .ashen-v95-preset-frame::before{
+ border-width:10px 12px!important;
+ border-image-width:10px 12px!important;
+}
+.ashen-premium-shell .ashen-v95-preset-frame{padding:18px 18px 19px!important}
+.ashen-premium-shell .ashen-v94-equip-frame{padding:18px 17px 19px!important}
+.ashen-premium-shell .ashen-v94-combat-frame{padding:18px 18px 19px!important}
+@media(max-width:700px){
+ .ashen-premium-shell .ashen-v94-equip-frame::before,
+ .ashen-premium-shell .ashen-v94-combat-frame::before,
+ .ashen-premium-shell .ashen-v95-preset-frame::before{
+   border-width:9px 10px!important;
+   border-image-width:9px 10px!important;
+ }
+ .ashen-premium-shell .ashen-v95-preset-frame,
+ .ashen-premium-shell .ashen-v94-combat-frame{padding:16px 13px 17px!important}
+ .ashen-premium-shell .ashen-v94-equip-frame{padding:16px 12px 17px!important}
+}
+/* V122 — prawdziwe grafiki przycisków V121, skala kompaktowa do Ekwipunku. */
+.ashen-premium-shell button.ashen-graphic-inventory-button{
+ position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+ box-sizing:border-box;min-height:44px;max-width:100%;margin:0;
+ padding:6px 11px!important;
+ border:solid transparent!important;border-width:11px 15px!important;border-radius:0!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;
+ border-image-width:11px 15px!important;border-image-repeat:stretch!important;
+ background:transparent!important;box-shadow:none!important;clip-path:none!important;
+ color:#f4dfb9!important;font:700 12px/1.2 Georgia,serif!important;
+ letter-spacing:.01em;text-shadow:0 2px 3px #000!important;
+ white-space:normal;text-align:center;transition:transform .12s ease,filter .12s ease;
+}
+.ashen-premium-shell button.ashen-graphic-inventory-button::before,
+.ashen-premium-shell button.ashen-graphic-inventory-button::after{content:none!important;display:none!important}
+.ashen-premium-shell button.ashen-graphic-inventory-button.ashen-graphic-inventory-selected:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+}
+.ashen-premium-shell button.ashen-graphic-inventory-button.ashen-graphic-inventory-danger:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/danger.webp')!important;color:#ffddce!important;
+}
+.ashen-premium-shell button.ashen-graphic-inventory-button:hover:not(:disabled):not(.ashen-graphic-inventory-danger){
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;transform:translateY(-1px);
+}
+.ashen-premium-shell button.ashen-graphic-inventory-button.ashen-graphic-inventory-danger:hover:not(:disabled){
+ filter:brightness(1.22)!important;transform:translateY(-1px);
+}
+.ashen-premium-shell button.ashen-graphic-inventory-button:active:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;transform:translateY(1px);
+}
+.ashen-premium-shell button.ashen-graphic-inventory-button:disabled{
+ border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
+ color:#9c978f!important;opacity:1!important;cursor:not-allowed!important;
+}
+.ashen-premium-shell button.ashen-graphic-inventory-button:focus-visible{outline:2px solid #ffc778;outline-offset:3px}
+/* Dużo filtrów musi nadal mieścić się w jednym wierszu / siatce. */
+.ashen-premium-shell .inventory-group-choice.ashen-graphic-inventory-button{min-width:0!important;font-size:11px!important;padding:4px 5px!important;border-width:9px 10px!important;border-image-width:9px 10px!important}
+@media(max-width:600px){
+ .ashen-premium-shell button.ashen-graphic-inventory-button{min-height:42px;padding:5px 8px!important;font-size:11px!important;border-width:9px 11px!important;border-image-width:9px 11px!important}
+}
