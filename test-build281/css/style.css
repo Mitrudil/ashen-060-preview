@@ -5837,3 +5837,17 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .ashen-v147-expeditions .expedition-reports-collapsible[open] .expedition-reports-toggle::before{content:'▾'}
 .ashen-premium-shell .ashen-v147-expeditions .expedition-reports-body{padding-top:14px}
 .ashen-premium-shell .ashen-v147-expeditions .ashen-boss-badges-panel{margin-bottom:16px}
+
+/* ASHEN Build 281 V149 — identyczny format kart bossów bez kadrowania.
+   Oryginały pionowe i poziome wyświetlamy w całości. */
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-art{
+ height:auto!important; aspect-ratio:3 / 4!important; min-height:0!important;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden; background:radial-gradient(ellipse at center,#252c2b 0%,#13191c 74%);
+ border:1px solid rgba(212,170,71,.25);border-radius:4px;
+ margin:9px 0 12px;
+}
+.ashen-premium-shell .ashen-v147-expeditions .expedition-boss-art img{
+ width:100%!important;height:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center center!important;display:block;
+}
