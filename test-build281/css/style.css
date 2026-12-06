@@ -4255,3 +4255,20 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-character-shell .character-screen-modern .ashen-281-attributes.ashen-281-visual{padding:23px 13px 25px!important}
  .ashen-character-shell .ashen-281-v5-bonuses{padding:16px}
 }
+
+
+/* ASHEN Build 281 V118 — wyłącznie czytelność długich nazw atrybutów.
+   Bez zmian ramek V117, ikon, wymiarów kart i mechaniki punktów. */
+.ashen-character-shell .ashen-281-visual .ashen-281-node-3 .ashen-281-node-label {
+  font-size:clamp(11px,0.82vw,12.5px)!important;
+  letter-spacing:0!important;
+  line-height:1.12!important;
+  min-width:0!important;
+}
+.ashen-character-shell .ashen-281-visual .ashen-281-node-3 .ashen-281-node-label > span {
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+@media (max-width:760px){
+  .ashen-character-shell .ashen-281-visual .ashen-281-node-3 .ashen-281-node-label{font-size:13px!important}
+}
