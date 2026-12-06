@@ -3679,3 +3679,151 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-zone-239 > .panel:not(.ashen-zone-resonator):not(.ashen-zone-narrative)::before,
  .ashen-premium-shell .ashen-zone-239 > details.panel::before{border-width:22px 25px}
 }
+
+/* ASHEN 281 V100 — prawdziwe panele ze spójnej metalowej płyty.
+   Oryginał panel-metal.webp zawiera zarówno stalową ramę, jak i ciemną
+   fakturę wnętrza. Dotychczasowy border-image bez 'fill' rysował tylko
+   rant, pozostawiając niepasującą gładką plamę CSS w środku.
+   9-slice z fill utrzymuje narożniki w jednym układzie z fakturą stali. */
+.ashen-premium-shell {
+ --ashen-v100-steel:url('../assets/ui-281/panel-metal.webp');
+}
+/* Duże panele: Wyprawy, Ekwipunek, Strefa Anomalii. */
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-major::before,
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-panel::before,
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-latest.ashen-frame-major::before,
+.ashen-premium-shell .ashen-v94-equip-frame::before,
+.ashen-premium-shell .ashen-v94-combat-frame::before,
+.ashen-premium-shell .ashen-v95-preset-frame::before,
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-resonator::before,
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-narrative::before,
+.ashen-premium-shell .ashen-zone-239 > .panel:not(.ashen-zone-resonator):not(.ashen-zone-narrative)::before,
+.ashen-premium-shell .ashen-zone-239 > details.panel::before {
+ content:'';
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
+ border-style:solid;
+ border-color:transparent;
+ border-width:35px 48px;
+ border-image-source:var(--ashen-v100-steel);
+ border-image-slice:48 69 48 69 fill;
+ border-image-width:35px 48px;
+ border-image-repeat:stretch;
+ background:transparent;
+ border-radius:0;
+ box-shadow:none;
+}
+/* Mniejsze elementy Wypraw: zachowują proporcjonalnie mniejsze narożniki. */
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-mini::before,
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-action::before {
+ content:'';
+ position:absolute;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ border-style:solid;
+ border-color:transparent;
+ border-width:18px 26px;
+ border-image-source:var(--ashen-v100-steel);
+ border-image-slice:48 69 48 69 fill;
+ border-image-width:18px 26px;
+ border-image-repeat:stretch;
+ background:transparent;
+ box-shadow:none;
+}
+/* Dodatkowe granice i płaskie tła przestają konkurować z fakturą. */
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-major,
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-panel,
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-mini,
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-action,
+.ashen-premium-shell .ashen-v94-equip-frame,
+.ashen-premium-shell .ashen-v94-combat-frame,
+.ashen-premium-shell .ashen-v95-preset-frame,
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-resonator,
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-narrative,
+.ashen-premium-shell .ashen-zone-239 > .panel:not(.ashen-zone-resonator):not(.ashen-zone-narrative),
+.ashen-premium-shell .ashen-zone-239 > details.panel {
+ isolation:isolate;
+ background-color:#101112;
+ box-shadow:0 14px 30px #0009;
+}
+/* Zawartość zawsze leży na płycie, nie pod nią. */
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-major > *,
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-panel > *,
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-mini > *,
+.ashen-premium-shell .ashen-v86-screen .ashen-frame-action > *,
+.ashen-premium-shell .ashen-v94-equip-frame > *,
+.ashen-premium-shell .ashen-v94-combat-frame > *,
+.ashen-premium-shell .ashen-v95-preset-frame > *,
+.ashen-premium-shell .ashen-zone-239 > .panel > *,
+.ashen-premium-shell .ashen-zone-239 > details.panel > * {
+ position:relative;
+ z-index:4;
+}
+/* Strefa Anomalii: niebieska plama z poprzednich wersji nie pokrywa faktury.
+   Narracja i przyciski pozostają niezależnymi, czytelnymi polami. */
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-resonator,
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-narrative,
+.ashen-premium-shell .ashen-zone-239 > .panel:not(.ashen-zone-resonator):not(.ashen-zone-narrative),
+.ashen-premium-shell .ashen-zone-239 > details.panel {
+ background:transparent;
+ border:0;
+ padding:39px 49px 40px;
+}
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-narrative {border-left:0}
+.ashen-premium-shell .ashen-zone-239 > details.panel > summary {color:#edd4a7;text-shadow:0 2px 3px #000}
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-narrative p,
+.ashen-premium-shell .ashen-zone-239 > .ashen-zone-resonator p {color:#dfd3bf;text-shadow:0 1px 2px #000}
+/* Ekwipunek: wnętrze ramy ma prawdziwą metalową fakturę; zachowujemy
+   działające okna szczegółów i ich reguły warstwowe z V96. */
+.ashen-premium-shell .ashen-v94-equip-frame,
+.ashen-premium-shell .ashen-v94-combat-frame,
+.ashen-premium-shell .ashen-v95-preset-frame {background:transparent}
+/* Wyprawy: gotowe karty nie mogą zakryć dolnych/narożnych elementów płyty. */
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel {
+ background:transparent;
+ padding:28px 28px 27px;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-art {
+ margin:5px 5px 0;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content {
+ padding:18px 6px 6px;
+ background:transparent;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-intro.ashen-frame-major,
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-readout > span.ashen-frame-mini,
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-launch.ashen-frame-action,
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-latest.ashen-frame-major {background:transparent}
+/* Kontrast dla tekstów i stanów klikalnych na teksturowanym materiale. */
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-launch.ashen-frame-action {color:#f4d3a0}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-launch.ashen-frame-action:hover:not(:disabled) {background:#4430225c}
+@media (max-width:700px){
+ .ashen-premium-shell .ashen-zone-239 > .ashen-zone-resonator,
+ .ashen-premium-shell .ashen-zone-239 > .ashen-zone-narrative,
+ .ashen-premium-shell .ashen-zone-239 > .panel:not(.ashen-zone-resonator):not(.ashen-zone-narrative),
+ .ashen-premium-shell .ashen-zone-239 > details.panel {padding:33px 31px 35px}
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel {padding:25px 22px 24px}
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content {padding:15px 3px 4px}
+ .ashen-premium-shell .ashen-v86-screen .ashen-frame-major::before,
+ .ashen-premium-shell .ashen-v86-screen .ashen-frame-panel::before,
+ .ashen-premium-shell .ashen-v94-equip-frame::before,
+ .ashen-premium-shell .ashen-v94-combat-frame::before,
+ .ashen-premium-shell .ashen-v95-preset-frame::before,
+ .ashen-premium-shell .ashen-zone-239 > .ashen-zone-resonator::before,
+ .ashen-premium-shell .ashen-zone-239 > .ashen-zone-narrative::before,
+ .ashen-premium-shell .ashen-zone-239 > .panel:not(.ashen-zone-resonator):not(.ashen-zone-narrative)::before,
+ .ashen-premium-shell .ashen-zone-239 > details.panel::before {
+  border-width:28px 30px;
+  border-image-width:28px 30px;
+ }
+}
+/* Ilustrowany nagłówek Wypraw zachowuje grafikę ruin, jak karta Postaci. */
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-intro.ashen-frame-major::before {
+ border-image-slice:48 69 48 69; /* obramowanie bez wypełnienia: tło to lokacja */
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-intro.ashen-frame-major {
+ background:linear-gradient(90deg,rgba(8,10,12,.94),rgba(12,13,16,.68) 65%,rgba(9,11,13,.44)),url('../assets/ui-281/ruiny-atrybuty.webp') center 44%/cover;
+}
