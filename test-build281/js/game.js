@@ -3421,7 +3421,7 @@ function missions(){
    <div class="ashen-v86-site-art"><img src="${missionImage(l.id)}" alt="${escape(l.name)}" loading="lazy"><div class="ashen-v86-site-vignette"></div><span class="ashen-v86-site-index">STREFA 0${i+1} / PUSTKOWIA</span><div class="ashen-v86-site-identity"><span class="ashen-v86-site-tag">CEL WYPRAWY</span><h3>${escape(l.name.replace(/^.*—\s*/,''))}</h3></div></div>
    <div class="ashen-v86-site-content"><p class="ashen-v86-flavor">${missionFlavor(l.id)}</p>
     <div class="ashen-v86-site-stats"><div><small>TRUDNOŚĆ</small><strong class="ashen-v86-difficulty ${diff.cls}">${diff.label}</strong></div><div><small>POZIOM</small><strong>${l.level}+</strong></div><div><small>CZAS</small><strong>${travelSeconds(l)} s</strong></div></div>
-    <div class="ashen-v86-site-odds ashen-frame-mini"><div class="ashen-v86-odds-head">JAKOŚĆ ZNALEZISK <span>✧ +${stats.rawLuck}</span></div>${found}</div>
+    <div class="ashen-v86-site-odds ashen-v95-plain-odds"><div class="ashen-v86-odds-head">JAKOŚĆ ZNALEZISK <span>✧ +${stats.rawLuck}</span></div>${found}</div>
     <div class="ashen-v86-site-footnote">⚔ Min. 1 przedmiot po zwycięstwie <span>◈ Zjawisko ${ANOMALY_FREQUENCY[l.id]}%</span></div>
     <button type="button" class="ashen-v86-launch ashen-frame-action" data-mission="${l.id}" ${active?'disabled aria-disabled="true"':''} aria-label="${active?'Wyprawa już trwa':'Rozpocznij wyprawę: '+escape(l.name)}"><span class="ashen-v86-launch-symbol" aria-hidden="true">⌖</span><span>${active?'WYPRAWA W TOKU':'WYRUSZ NA WYPRAWĘ'}</span><span class="ashen-v86-launch-arrow" aria-hidden="true">➤</span></button>
     ${state.level<l.level?'<div class="mission-locked">Ryzykowna wyprawa dla Twojej postaci.</div>':''}
@@ -4558,7 +4558,7 @@ function equipmentPresetItemName(inst){
 
 function equipmentPresetPanel(){
  const slots=equipmentPresets();
- return `<section class="panel section ashen-presets-panel ashen-258-presets"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy ekwipunku</h3><span class="small muted">Najedź, aby podejrzeć · kliknij, aby przypiąć i zarządzać. Na telefonie dotknij numeru.</span></div>
+ return `<section class="panel section ashen-presets-panel ashen-258-presets ashen-v95-preset-frame"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy ekwipunku</h3><span class="small muted">Najedź, aby podejrzeć · kliknij, aby przypiąć i zarządzać. Na telefonie dotknij numeru.</span></div>
  <div class="ashen-presets-grid" role="group" aria-label="10 presetów wyposażenia">${Array.from({length:EQUIPMENT_PRESET_COUNT},(_,i)=>{
  const preset=slots[i],name=preset?.name||`Zestaw ${i+1}`;
  const entries=preset?.equip?Object.entries(preset.equip).filter(([,uid])=>!!uid):[];

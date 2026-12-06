@@ -3562,3 +3562,35 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-v94-equip-frame{padding:30px 28px 32px}
  .ashen-premium-shell .ashen-v94-combat-frame{padding:28px 27px 31px}
 }
+
+
+/* Build 281 V95: ONE illustrated frame around presets; no frame inside loot odds. */
+.ashen-premium-shell .ashen-v95-preset-frame{
+ --ashen-v95-border:url('../assets/ui-281/panel-metal.webp');
+ isolation:isolate;position:relative;overflow:visible;
+ border:0;border-radius:4px;
+ padding:32px 38px 35px;
+ background:linear-gradient(145deg,#28221c,#13191b 55%,#0b0e11);
+ box-shadow:inset 0 0 0 3px #20160f,0 13px 29px #000b;
+}
+.ashen-premium-shell .ashen-v95-preset-frame::before{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
+ border:solid transparent;border-width:26px 31px;
+ border-image-source:var(--ashen-v95-border);border-image-slice:39 57 39 57;
+ border-image-repeat:stretch;
+}
+.ashen-premium-shell .ashen-v95-preset-frame>.ashen-258-preset-heading,
+.ashen-premium-shell .ashen-v95-preset-frame>.ashen-presets-grid,
+.ashen-premium-shell .ashen-v95-preset-frame>.ashen-258-preset-note{position:relative;z-index:4}
+/* Quality odds are a single quiet section inside the already ornate expedition card. */
+.ashen-v86-screen .ashen-v86-site-odds.ashen-v95-plain-odds{
+ isolation:auto;min-height:0;margin:5px 0 12px;padding:12px 0 13px;
+ background:transparent;border:0;border-radius:0;
+ box-shadow:none;border-top:1px solid #97704177;border-bottom:1px solid #97704177;
+}
+.ashen-v86-screen .ashen-v86-site-odds.ashen-v95-plain-odds::before,
+.ashen-v86-screen .ashen-v86-site-odds.ashen-v95-plain-odds::after{content:none!important;display:none!important}
+.ashen-v86-screen .ashen-v86-site-odds.ashen-v95-plain-odds .ashen-v88-quality-bar{margin:8px 0 7px}
+@media(max-width:700px){
+ .ashen-premium-shell .ashen-v95-preset-frame{padding:30px 28px 32px}
+}

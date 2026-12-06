@@ -1,0 +1,10 @@
+const fs=require('fs');const assert=require('assert');
+const js=fs.readFileSync('js/game.js','utf8');const css=fs.readFileSync('css/style.css','utf8');const build=fs.readFileSync('js/ashen-build.js','utf8');
+assert(js.includes('ashen-presets-panel ashen-258-presets ashen-v95-preset-frame'));
+assert(js.includes('ashen-v86-site-odds ashen-v95-plain-odds'));
+assert(!js.includes('ashen-v86-site-odds ashen-frame-mini'));
+assert(css.includes('.ashen-v95-preset-frame::before'));
+assert(css.includes('.ashen-v95-plain-odds::before'));
+assert(css.includes('content:none!important'));
+assert(build.includes('stage:95'));
+console.log('PASS V95 frames and layout separation');
