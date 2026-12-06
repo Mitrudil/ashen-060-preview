@@ -5716,3 +5716,22 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .ashen-v142-empty{padding:16px}
 .ashen-player-modal-v7{border:solid transparent!important;border-width:13px 15px!important;border-image-source:url('../assets/ui-281/panel-metal.webp')!important;border-image-slice:48 69 48 69!important;border-image-width:13px 15px!important;border-image-repeat:stretch!important;border-radius:0!important;background:#11191e!important}
 @media(max-width:600px){.ashen-premium-shell .ashen-v142-content{padding:12px!important}.ashen-premium-shell .ashen-v142-intro{padding:14px!important}.ashen-premium-shell .ashen-v142-screen .ashen-v142-row{gap:7px;padding:8px 5px}.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-rank{min-width:30px;font-size:14px}.ashen-premium-shell .ashen-v142-screen .ashen-v142-row>img{width:38px;height:46px}.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-action{font-size:10px}}
+
+/* V143 — kompaktowe odznaki, szczegóły na hover/focus/tap oraz lewa kolumna rankingu */
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-data{flex:1;align-items:flex-start;text-align:left;justify-content:center;min-width:0}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-data strong,
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-data small{text-align:left}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-action{margin-left:auto}
+.ashen-player-modal-v7 .ashen-v143-badges{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px;overflow:visible}
+.ashen-player-modal-v7 .ashen-v143-badge{position:relative;display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;min-height:0!important;padding:0!important;margin:0;border:0!important;border-image:none!important;border-radius:50%!important;background:#10171c!important;cursor:pointer;overflow:visible;isolation:isolate}
+.ashen-player-modal-v7 .ashen-v143-badge .ashen-boss-badge-icon{width:56px;height:56px;flex:none;border:1px solid #ac8353;box-shadow:0 2px 8px #000b;transition:box-shadow .15s,transform .15s}
+.ashen-player-modal-v7 .ashen-v143-badge:hover .ashen-boss-badge-icon,.ashen-player-modal-v7 .ashen-v143-badge:focus-visible .ashen-boss-badge-icon,.ashen-player-modal-v7 .ashen-v143-badge.is-open .ashen-boss-badge-icon{transform:translateY(-2px);box-shadow:0 0 0 2px #dbab65,0 0 18px #bb7e3e55}
+.ashen-player-modal-v7 .ashen-v143-badge-tooltip{display:none;position:absolute;z-index:5;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);pointer-events:none;width:max-content;max-width:min(230px,70vw);padding:10px 13px;border:1px solid #a87b49;background:#121b1fed;box-shadow:0 8px 26px #000b;color:#f2d8ab;text-align:center;white-space:normal;line-height:1.35}
+.ashen-player-modal-v7 .ashen-v143-badge-tooltip strong{display:block;font:700 13px Georgia,serif;color:#f2d8ab}
+.ashen-player-modal-v7 .ashen-v143-badge-tooltip small{display:block;margin-top:3px;color:#c5b49b;font:400 11px sans-serif}
+.ashen-player-modal-v7 .ashen-v143-badge:hover .ashen-v143-badge-tooltip,.ashen-player-modal-v7 .ashen-v143-badge:focus-visible .ashen-v143-badge-tooltip,.ashen-player-modal-v7 .ashen-v143-badge.is-open .ashen-v143-badge-tooltip{display:block}
+.ashen-player-modal-v7 .ashen-v143-close{border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;background:transparent!important;color:#eed1a1!important}
+@media (max-width:600px){.ashen-player-modal-v7 .ashen-v143-badge{width:52px;height:52px;flex-basis:52px}.ashen-player-modal-v7 .ashen-v143-badge .ashen-boss-badge-icon{width:50px;height:50px}}
+
+/* Nadpisanie globalnego stylu graficznych przyciskow w oknie profilu dla ikon medali. */
+.ashen-premium-shell .ashen-player-modal-v7 button.ashen-v143-badge{border:0!important;border-image-source:none!important;border-image-width:0!important;border-image-slice:0!important;border-width:0!important;min-height:0!important;padding:0!important;background:#10171c!important}
