@@ -3594,3 +3594,30 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 @media(max-width:700px){
  .ashen-premium-shell .ashen-v95-preset-frame{padding:30px 28px 32px}
 }
+
+
+/* Build 281 V96 — fix preset preview stacking after introducing the V95 frame.
+   The V95 panel is an isolated stacking context; its fixed modal was painted
+   BELOW the later equipment/combat panels. Raise the WHOLE context only when
+   the preview is hovered, focused or pinned, not just its child popover. */
+.ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:hover),
+.ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile:focus-within),
+.ashen-premium-shell .ashen-v95-preset-frame:has(.ashen-preset-tile.is-open){
+ z-index:10000;
+}
+/* The popup remains viewport-centred and scrollable at reduced screen heights.
+   Both pinned and hover previews share this positioning. */
+.ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile.is-open .ashen-preset-popover.ashen-v90-presets{
+ position:fixed!important;
+ top:50dvh!important;left:50vw!important;right:auto!important;
+ transform:translate(-50%,-50%)!important;
+ max-height:calc(100dvh - 24px)!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain;
+ z-index:10001!important;
+}
+@media (hover:hover) and (pointer:fine){
+ .ashen-premium-shell .ashen-v95-preset-frame .ashen-preset-tile:hover:not(.is-open) .ashen-preset-popover.ashen-v90-presets{
+  max-height:calc(100dvh - 24px)!important;
+ }
+}
