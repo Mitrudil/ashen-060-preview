@@ -14,12 +14,17 @@ function roll(session,options={},random=Math.random){
  const won=session.combat.won===true;
  const route=history[4]?.option;
  if(!Number.isInteger(route)||route<0||route>2)throw Error('Nieznany finał Strefy.');
- // Roboczy balans: wszystkie 3 wybory pozwalaja znalezc artefakt.
- const chance=clamp(.24 + clues*.025 - hazards*.012 + (won?.06:-.04) + luck*.006 + [.015,.010,.005][route],.06,.48);
+ // V104: pierwsza krzywa balansu WSPÓLNEGO rezonatora; szansa na KAŻDY artefakt,
+ // a nie na najwyższy wariant. Wyższe regiony mają znacznie lepszą szansę
+ // na jedno znalezisko, ale nigdy 100%. Wariant mocy to osobne losowanie w kolejnych etapach.
+ const region=root.AshenZone239?.regionOfStory(session.story)||'Martwy Las';
+ const regionIndex=Math.max(0,(root.AshenZone239?.regions||['Martwy Las']).indexOf(region));
+ const baseChances=[.27,.47,.64,.78,.87];
+ const chance=clamp(baseChances[regionIndex]+clues*.015-hazards*.008+(won?.04:-.035)+luck*.004+[.010,.005,0][route],.08,.96);
  const found=names.length>0&&random()<chance;
  const artifactName=found?names[Math.floor(random()*names.length)]:null;
  const scrap=Math.max(0,Math.round((won?12:5)+clues*2-hazards+Math.floor(random()*7)));
- const reward={id:'zone244:'+String(session.startedAt)+':'+String(session.runId||''),scrap,artifactName,chance,won,source:(root.AshenZone239?.regionOfStory(session.story)||'Martwy Las')+' · '+(root.AshenZone239?.storyData(session)?.title||'Ostatni sygnał')};
+ const reward={id:'zone244:'+String(session.startedAt)+':'+String(session.runId||''),scrap,artifactName,chance,won,region,source:(root.AshenZone239?.regionOfStory(session.story)||'Martwy Las')+' · '+(root.AshenZone239?.storyData(session)?.title||'Ostatni sygnał')};
  session.reward=reward; // nagroda zapisana razem z rozstrzygnieciem
  return reward;
 }

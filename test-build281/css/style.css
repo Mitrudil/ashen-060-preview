@@ -3955,3 +3955,6 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .ashen-zone-v103-region.is-locked h3{color:#9e9a94}
 @media(max-width:900px){.ashen-premium-shell .ashen-zone-v103-regions{grid-template-columns:1fr}}
 @media(max-width:700px){.ashen-premium-shell .ashen-zone-v103-region{padding:30px 32px}.ashen-premium-shell .ashen-zone-v103-region::before{border-width:28px 30px;border-image-width:28px 30px}}
+
+/* V104: jeden status dla wspólnego Rezonatora, bez pięciu powtarzanych liczników. */
+.ashen-zone-v104-common{margin:12px 0 16px;padding:13px 20px;text-align:center;color:#e3c697;border:1px solid #896537;background:linear-gradient(95deg,#221b15,#11181b,#221b15);box-shadow:inset 0 0 15px #0008}
