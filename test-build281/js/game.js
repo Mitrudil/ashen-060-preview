@@ -2869,6 +2869,8 @@ function laboratory(){
   <div class="ashen-281-v6-lab-section panel section"><button data-artifact-test-pack ${state.artifactTestPack237?'disabled':''}>Przydziel 3 artefakty testowe (jednorazowo)</button></div>
   <div class="ashen-281-v6-lab-head"><span>09 · TESTY STREFY ANOMALII</span><h3>Historie i próby nagród</h3><p>Próby oraz narzędzia diagnostyczne przeniesione ze Strefy. Zwykła rozgrywka nie pokazuje tych opcji.</p></div>
   <div class="ashen-281-v6-lab-section">${zoneLaboratoryPanel()}</div>
+  <div class="ashen-281-v6-lab-head"><span>10 · DIAGNOSTYKA PVP</span><h3>Testy i audyt PvP online</h3><p>Kontrola raportów, aktywacji Mistrzostw Z i synchronizacji zestawów. Wyłącznie dla testera.</p></div>
+  <div class="ashen-281-v6-lab-section">${window.ASHEN_ONLINE?.pvpLaboratoryHtml?.()||'<p class="muted">Moduł PvP nie jest jeszcze dostępny.</p>'}</div>
  </div>`);
 }
 function arena(){

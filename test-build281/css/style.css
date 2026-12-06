@@ -5650,3 +5650,9 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 @media(max-width:980px){.ashen-premium-shell .ashen-pvp139-reports{grid-template-columns:1fr}}
 @media(max-width:720px){.ashen-premium-shell .ashen-pvp139-metal{border-width:10px 12px!important;border-image-width:10px 12px!important}.ashen-premium-shell .ashen-pvp139-hero,.ashen-premium-shell .ashen-pvp139-section{padding:14px!important}.ashen-premium-shell .ashen-pvp139-screen .pvp-choices{grid-template-columns:1fr}.ashen-premium-shell .ashen-pvp139-screen .pvp-choice{grid-template-columns:38% 1fr}.ashen-premium-shell .ashen-pvp139-section-head{align-items:flex-start}}
 @media(max-width:490px){.ashen-premium-shell .ashen-pvp139-screen .pvp-choice{grid-template-columns:1fr}.ashen-premium-shell .ashen-pvp139-screen .pvp-choice>img{height:170px;width:100%}.ashen-premium-shell .ashen-pvp139-opp-actions .ashen-pvp139-btn{flex:1 1 130px}}
+
+/* Build 281 V140 · PvP pozostaje ekranem gracza; diagnostyka w Laboratorium. */
+.ashen-premium-shell .ashen-pvp139-info{padding:0 4px!important;display:block!important;}
+.ashen-premium-shell .ashen-pvp140-rule{padding:11px 15px;margin:0!important;border-left:3px solid #aa7a45;background:rgba(15,21,24,.7);font-size:13px;line-height:1.55;color:#d4cbbe;}
+.ashen-premium-shell .ashen-pvp140-lab{display:grid;gap:14px;min-width:0;}
+.ashen-premium-shell .ashen-pvp140-lab>p{margin:0 0 4px;}
