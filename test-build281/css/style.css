@@ -5365,3 +5365,149 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-zone-v134-options li{padding:3px 0;line-height:1.55}
 .ashen-zone-v134-footer{margin:18px 0 0;font:12px/1.5 system-ui,sans-serif;color:#a6a6a2}
 @media(max-width:600px){.ashen-zone-v134-dialog{max-height:96vh;padding:14px}.ashen-zone-v134-head{align-items:flex-start}.ashen-zone-v134-head h2{font-size:23px}.ashen-zone-v134-scene h3{font-size:17px}}
+
+
+/* Build 281 V135 · STARCIA — oryginalne grafiki panel-metal.webp,
+   stat-metal-v128.webp i przyciski buttons-v121. Bez imitowania metalu CSS. */
+.ashen-premium-shell .arena-screen{gap:17px!important;}
+/* Duże sekcje mają jednolitą smukłą ramę z istniejącego atlasu ASHEN. */
+.ashen-premium-shell .arena-screen .arena-hero,
+.ashen-premium-shell .arena-screen .arena-enemy-card,
+.ashen-premium-shell .arena-screen .arena-note,
+.ashen-premium-shell .arena-screen .arena-reports-area{
+ border:solid transparent!important;
+ border-width:12px 14px!important;
+ border-image-source:url('../assets/ui-281/panel-metal.webp')!important;
+ border-image-slice:48 69 48 69!important;
+ border-image-width:12px 14px!important;
+ border-image-repeat:stretch!important;
+ border-radius:0!important;
+ background-color:#101417!important;
+ box-shadow:0 12px 25px #0008!important;
+ min-width:0!important;
+}
+.ashen-premium-shell .arena-screen .arena-hero{
+ padding:19px 22px!important;
+ background-image:linear-gradient(90deg,rgba(8,12,15,.93),rgba(8,11,14,.77)),url('../assets/ui-281/ruiny-atrybuty.webp')!important;
+ background-size:cover!important;background-position:center 55%!important;
+}
+.ashen-premium-shell .arena-screen .arena-enemy-card{padding:14px!important;background-image:linear-gradient(160deg,#212426,#101619)!important;}
+.ashen-premium-shell .arena-screen .arena-note{padding:17px 19px!important;background-image:linear-gradient(155deg,#1d2224,#0d1418)!important;}
+.ashen-premium-shell .arena-screen .arena-reports-area{padding:17px 19px!important;background-image:linear-gradient(155deg,#1d2224,#0d1418)!important;}
+.ashen-premium-shell .arena-screen .arena-progress{
+ border:solid transparent!important;border-width:9px 11px!important;
+ border-image-source:url('../assets/ui-281/stat-metal-v128.webp')!important;
+ border-image-slice:55 65 55 65 fill!important;border-image-width:9px 11px!important;
+ border-image-repeat:stretch!important;border-radius:0!important;
+ padding:12px 14px!important;background:transparent!important;box-shadow:none!important;
+}
+/* Klawisze rozdziałów – istniejące niewielkie metalowe panele zamiast płaskich prostokątów. */
+.ashen-premium-shell .arena-screen .arena-chapter-tabs{gap:11px!important;}
+.ashen-premium-shell .arena-screen .arena-chapter-tab{
+ box-sizing:border-box;min-width:0;min-height:92px;
+ padding:12px 15px!important;border:solid transparent!important;border-width:10px 12px!important;
+ border-image-source:url('../assets/ui-281/stat-metal-v128.webp')!important;
+ border-image-slice:55 65 55 65 fill!important;border-image-width:10px 12px!important;
+ border-image-repeat:stretch!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ transition:filter .15s,transform .15s!important;
+}
+.ashen-premium-shell .arena-screen .arena-chapter-tab:hover{filter:brightness(1.24)!important;transform:translateY(-1px)!important;}
+.ashen-premium-shell .arena-screen .arena-chapter-tab.selected{filter:brightness(1.28)!important;}
+.ashen-premium-shell .arena-screen .arena-chapter-tab.selected strong{color:#ffe0a2!important;}
+.ashen-premium-shell .arena-screen .arena-chapter-tab span{color:#d9af72!important;}
+.ashen-premium-shell .arena-screen .arena-chapter-tab strong{font:800 clamp(14px,1.3vw,17px)/1.2 Georgia,serif!important;}
+.ashen-premium-shell .arena-screen .arena-chapter-tab small{color:#b4b1a7!important;line-height:1.28!important;}
+/* Wszystkie akcje gracza — te same graficzne ramki, które zaakceptowano w Wiadomościach. */
+.ashen-premium-shell .arena-screen .arena-level-btn,
+.ashen-premium-shell .arena-screen .arena-enemy-actions button,
+.ashen-premium-shell .arena-screen .arena-note button,
+.ashen-premium-shell .arena-screen .arena-history-button,
+.ashen-premium-shell .arena-report-dialog-toolbar button,
+.ashen-premium-shell .arena-screen .ashen-lab-arena-flag button{
+ position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+ box-sizing:border-box;border:solid transparent!important;border-width:10px 13px!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;border-image-width:10px 13px!important;
+ border-image-repeat:stretch!important;
+ border-radius:0!important;clip-path:none!important;
+ padding:7px 10px!important;min-height:47px!important;
+ background:transparent!important;box-shadow:none!important;
+ color:#ead3aa!important;text-shadow:0 2px 3px #000!important;
+ font-family:Georgia,serif!important;font-weight:750!important;
+ transition:filter .14s,transform .14s!important;max-width:100%;
+}
+.ashen-premium-shell .arena-screen .arena-level-btn::before,
+.ashen-premium-shell .arena-screen .arena-level-btn::after,
+.ashen-premium-shell .arena-screen .arena-history-button::before,
+.ashen-premium-shell .arena-screen .arena-history-button::after{content:none!important;display:none!important;}
+.ashen-premium-shell .arena-screen .arena-level-btn:hover,
+.ashen-premium-shell .arena-screen .arena-enemy-actions button:hover:not(:disabled),
+.ashen-premium-shell .arena-screen .arena-note button:hover:not(:disabled),
+.ashen-premium-shell .arena-screen .arena-history-button:hover,
+.ashen-premium-shell .arena-report-dialog-toolbar button:hover,
+.ashen-premium-shell .arena-screen .ashen-lab-arena-flag button:hover{
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
+ transform:translateY(-1px)!important;filter:none!important;
+}
+.ashen-premium-shell .arena-screen .arena-level-btn:active,
+.ashen-premium-shell .arena-screen .arena-enemy-actions button:active:not(:disabled),
+.ashen-premium-shell .arena-screen .arena-note button:active:not(:disabled),
+.ashen-premium-shell .arena-screen .arena-history-button:active{
+ border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;
+ transform:translateY(1px)!important;
+}
+.ashen-premium-shell .arena-screen .arena-level-btn.selected,
+.ashen-premium-shell .arena-screen .arena-enemy-actions button.primary:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+ color:#ffe7b6!important;filter:none!important;
+}
+.ashen-premium-shell .arena-screen .arena-level-btn.completed:not(.selected){color:#a7ddb8!important;}
+.ashen-premium-shell .arena-screen .arena-level-btn.boss{color:#f2b87d!important;}
+.ashen-premium-shell .arena-screen .arena-level-btn.boss.selected{color:#ffe2ae!important;}
+.ashen-premium-shell .arena-screen .arena-level-btn.locked:not(.selected){
+ border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
+ color:#9c978f!important;opacity:1!important;filter:none!important;
+}
+.ashen-premium-shell .arena-screen .arena-enemy-actions button:disabled{
+ border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
+ color:#a59f94!important;opacity:1!important;background:transparent!important;filter:none!important;
+}
+.ashen-premium-shell .arena-screen .arena-enemy-actions button{
+ min-height:54px!important;line-height:1.2!important;padding:8px 13px!important;
+ font-size:clamp(12px,1.1vw,15px)!important;
+}
+.ashen-premium-shell .arena-screen .arena-history-button{
+ text-align:left!important;justify-content:space-between!important;gap:9px;
+ min-height:57px!important;padding:8px 10px!important;font:700 12px/1.35 system-ui,sans-serif!important;
+}
+.ashen-premium-shell .arena-screen .arena-history-button span:last-child{font-size:10px;color:#b1a99e!important;}
+.ashen-premium-shell .arena-report-dialog-toolbar button{
+ min-height:44px!important;font-size:12px!important;
+}
+.ashen-premium-shell .arena-screen button:focus-visible,
+.ashen-premium-shell .arena-report-dialog-toolbar button:focus-visible{
+ outline:2px solid #ffc778!important;outline-offset:3px!important;
+}
+/* Raport również osadzamy w istniejącej metalowej ramce. */
+.ashen-premium-shell .arena-report-dialog{
+ border:solid transparent!important;border-width:13px 15px!important;
+ border-image-source:url('../assets/ui-281/panel-metal.webp')!important;
+ border-image-slice:48 69 48 69!important;border-image-width:13px 15px!important;
+ border-image-repeat:stretch!important;border-radius:0!important;
+ background:#131a1e!important;
+}
+@media(max-width:720px){
+ .ashen-premium-shell .arena-screen .arena-hero,
+ .ashen-premium-shell .arena-screen .arena-enemy-card,
+ .ashen-premium-shell .arena-screen .arena-note,
+ .ashen-premium-shell .arena-screen .arena-reports-area{
+  border-width:10px 12px!important;border-image-width:10px 12px!important;
+ }
+ .ashen-premium-shell .arena-screen .arena-hero{padding:14px 15px!important;}
+ .ashen-premium-shell .arena-screen .arena-enemy-card{padding:10px!important;}
+ .ashen-premium-shell .arena-screen .arena-note,
+ .ashen-premium-shell .arena-screen .arena-reports-area{padding:12px!important;}
+ .ashen-premium-shell .arena-screen .arena-chapter-tab{min-height:82px;padding:8px 11px!important;}
+ .ashen-premium-shell .arena-screen .arena-history-button{justify-content:space-between!important;}
+}
