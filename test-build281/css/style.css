@@ -5024,3 +5024,40 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-v86-screen .ashen-v127-site-stats>.ashen-v127-site-stat strong{font-size:14px!important}
  .ashen-premium-shell .ashen-v86-screen .ashen-v127-site-stats>.ashen-v127-site-stat small{font-size:8px!important}
 }
+
+/* V129: istniejące metalowe tekstury V128, proste etykiety, bez ikon w małych kafelkach. */
+.ashen-premium-shell .ashen-v86-screen .ashen-v127-readout .ashen-v128-readout-copy{
+  gap:0!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v127-readout .ashen-v128-readout-copy b{
+  font-size:12px!important;
+  letter-spacing:.045em!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v127-site-stats>.ashen-v127-site-stat{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  justify-items:center!important;
+  text-align:center!important;
+  align-content:center!important;
+  row-gap:5px!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v127-site-stats>.ashen-v127-site-stat small{
+  grid-row:1!important;grid-column:1!important;
+  text-align:center!important;
+  justify-self:center!important;
+  font-size:10px!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v127-site-stats>.ashen-v127-site-stat strong{
+  grid-row:2!important;grid-column:1!important;
+  text-align:center!important;
+  justify-self:center!important;
+  font-size:clamp(16px,1.3vw,20px)!important;
+}
+@media(max-width:700px){
+ .ashen-premium-shell .ashen-v86-screen .ashen-v127-site-stats>.ashen-v127-site-stat{
+   grid-template-columns:minmax(0,1fr)!important;
+ }
+ .ashen-premium-shell .ashen-v86-screen .ashen-v127-site-stats>.ashen-v127-site-stat small{
+   font-size:9px!important;
+ }
+}
