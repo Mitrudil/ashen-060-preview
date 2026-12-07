@@ -168,6 +168,40 @@ async function upload(){
 }
 // Recovery of the SAME character only, after independently preserving BOTH snapshots.
 // This does not bypass CAS; the server must still confirm the observed revision.
+// V158.4: read-only field level diff. Never show full item/character JSON in comparison UI.
+function describeSaveDifferences(a,b){
+ const changes=[];
+ function add(path){changes.push(path||'(korzeń zapisu)')}
+ function walk(x,y,path,depth){
+  if(changes.length>=120)return;
+  if(canonicalSave(x)===canonicalSave(y))return;
+  if(depth>7){add(path+' [różni się zawartość]');return}
+  if(x===null||y===null||typeof x!=='object'||typeof y!=='object'||Array.isArray(x)!==Array.isArray(y)){add(path);return}
+  if(Array.isArray(x)){
+   if(x.length!==y.length)add(path+' [liczba: '+x.length+' / '+y.length+']');
+   // Inventory items are tracked by UID rather than unstable display order.
+   if(path==='inventory'&&x.every(q=>q&&typeof q==='object'&&q.uid)&&y.every(q=>q&&typeof q==='object'&&q.uid)){
+    const left=new Map(x.map(t=>[String(t.uid),t])),right=new Map(y.map(t=>[String(t.uid),t]));
+    for(const uid of new Set([...left.keys(),...right.keys()])){
+     if(changes.length>=120)break;
+     const l=left.get(uid),r=right.get(uid);
+     if(!l||!r)add('inventory [UID różne: '+(l?.id||r?.id||'przedmiot')+']');
+     else walk(l,r,'inventory.'+String(l.id||r.id||'przedmiot')+'('+uid.slice(-6)+')',depth+1);
+    }
+   }else{
+    for(let i=0;i<Math.max(x.length,y.length)&&changes.length<120;i++)walk(x[i],y[i],path+'['+i+']',depth+1);
+   }
+   return;
+  }
+  for(const key of new Set([...Object.keys(x),...Object.keys(y)])){
+   if(changes.length>=120)break;
+   walk(x[key],y[key],path?path+'.'+key:key,depth+1);
+  }
+ }
+ walk(a,b,'',0);
+ const total=changes.length,more=total>=120;
+ return changes.length?'SZCZEGÓŁOWE RÓŻNICE (LOKALNIE / CHMURA):\n'+changes.map((p,i)=>(i+1)+'. '+p).join('\n')+(more?'\n(Pokazano maksymalnie 120 pozycji.)':''):'Brak różnic pól.';
+}
 async function reconnectNewerLocal(){
  if(!client||!session)throw Error('Najpierw zaloguj się do konta online.');
  const s=getSaveForUpload(),user=session.user.id,project=config?.url,slot=localId();
@@ -190,7 +224,7 @@ async function reconnectNewerLocal(){
    return;
   }
   const equippedCount=save=>Object.values(save.equip||{}).filter(Boolean).length;
-  const preview=`LOKALNIE: ${s.name}, poziom ${newLevel}, XP ${Number(s.xp)||0}, przedmioty ${Array.isArray(s.inventory)?s.inventory.length:0}, założone ${equippedCount(s)}\nCHMURA: ${before.character_name}, poziom ${oldLevel}, XP ${Number(old.xp)||0}, przedmioty ${Array.isArray(old.inventory)?old.inventory.length:0}, założone ${equippedCount(old)}\nChmura: ${new Date(before.updated_at).toLocaleString('pl-PL')}, rewizja ${revision}\n\nZapisy różnią się. Żadnego nie nadpisano.`;
+  const preview=`LOKALNIE: ${s.name}, poziom ${newLevel}, XP ${Number(s.xp)||0}, przedmioty ${Array.isArray(s.inventory)?s.inventory.length:0}, założone ${equippedCount(s)}\nCHMURA: ${before.character_name}, poziom ${oldLevel}, XP ${Number(old.xp)||0}, przedmioty ${Array.isArray(old.inventory)?old.inventory.length:0}, założone ${equippedCount(old)}\nChmura: ${new Date(before.updated_at).toLocaleString('pl-PL')}, rewizja ${revision}\n\n${describeSaveDifferences(s,old)}\n\nZapisy różnią się. Żadnego nie nadpisano.`;
   comparisonState={user,project,slot,revision,local:s,cloud:old,cloudUpdated:before.updated_at,preview,backupRequested:false};
   show('Porównano zapisy bez zmian w pamięci gry i na serwerze. Wynik poniżej.');
  }finally{working=false;paint()}
