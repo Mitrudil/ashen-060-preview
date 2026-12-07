@@ -77,7 +77,12 @@ async function saveCas(save,expected){
  if(saveInFlight)throw Error('SAVE_IN_PROGRESS: inny zapis jest w toku. Spróbuj ponownie po jego zakończeniu.');
  saveInFlight=true;
  try{
- const {data,error}=await client.rpc('ashen_cloud_save_cas_v280',{p_save:save,p_expected_revision:expected});
+ // V158.2: Save + combat snapshot are atomic. If either fails, neither is committed.
+ const combatSnapshot=window.ASHEN_GET_EXPEDITION_SNAPSHOT?.();
+ if(!combatSnapshot||String(combatSnapshot.name)!==String(save.name)||Number(combatSnapshot.level)!==Number(save.level))
+  throw Error('Nie można bezpiecznie przygotować profilu bojowego. Nie zapisano żadnych zmian.');
+ window.Ashen060PvpContract?.assertSnapshot?.(combatSnapshot);
+ const {data,error}=await client.rpc('ashen_cloud_save_with_expedition_profile',{p_save:save,p_expected_revision:expected,p_snapshot:combatSnapshot});
  if(error){
   const known=cloudCasFailure(error);
   if(known!==error)throw known;
