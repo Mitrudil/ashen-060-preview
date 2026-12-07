@@ -5,19 +5,24 @@
 (()=>{'use strict';
 let state=null,loading=false,busy=false,error='',info='',lastIdentity='',requests=0;
 let openedReportId=null,openedReport=null,reportLoading=false,rewards=[],badges=[],baseState=null;
-// Build 256: informacja z ostatnio ODCZYTANEGO stanu serwera. Nie jest to blokada autorytatywna.
-// Akceptowani uczestnicy aktywnych wypraw, nie oczekujący kandydaci ani zaproszeni.
-let equipmentLockCache={identity:'',ids:[],checkedAt:0,stale:false};
+// V157: blokada ekwipunku dopiero na ostatnie piec minut przed rozstrzygnieciem.
+// Po planowanym starcie pozostaje az serwer usunie wyprawe z aktywnych.
+let equipmentLockCache={identity:'',expeditions:[],checkedAt:0,stale:false};
 function rememberEquipmentLock(fresh){
  const id=identity(),uid=user();
- const ids=(Array.isArray(fresh?.active_expeditions)?fresh.active_expeditions:[])
+ const expeditions=(Array.isArray(fresh?.active_expeditions)?fresh.active_expeditions:[])
   .filter(ex=>Array.isArray(ex.participants)&&ex.participants.some(p=>String(p.user_id)===String(uid)))
-  .map(ex=>Number(ex.id)).filter(Number.isFinite);
- equipmentLockCache={identity:id,ids,checkedAt:Date.now(),stale:false};
+  .map(ex=>({id:Number(ex.id),startsAt:Date.parse(ex.starts_at),organizer:String(ex.created_by)===String(uid)}))
+  .filter(ex=>Number.isSafeInteger(ex.id)&&ex.id>0&&Number.isFinite(ex.startsAt));
+ equipmentLockCache={identity:id,expeditions,checkedAt:Date.now(),stale:false};
 }
 function equipmentLock(){
- if(!active()||equipmentLockCache.identity!==identity())return {locked:false,ids:[],checkedAt:null,stale:false};
- return {locked:equipmentLockCache.ids.length>0,ids:equipmentLockCache.ids.slice(),
+ if(!active()||equipmentLockCache.identity!==identity())return {locked:false,ids:[],pending:[],checkedAt:null,stale:false};
+ const now=Date.now(),pending=equipmentLockCache.expeditions,
+  locked=pending.filter(ex=>now>=ex.startsAt-5*60*1000),
+  next=pending.filter(ex=>now<ex.startsAt-5*60*1000).sort((a,b)=>a.startsAt-b.startsAt)[0];
+ return {locked:locked.length>0,ids:locked.map(ex=>ex.id),pending,
+  nextLockAt:next?next.startsAt-5*60*1000:null,
   checkedAt:equipmentLockCache.checkedAt,stale:equipmentLockCache.stale};
 }
 
@@ -75,9 +80,9 @@ const DEFAULT_BOSSES=[
  {id:6,name:'Strażnik Bunkra',location:'Posterunek B-9',difficulty:'Trudny+',kind:'Opancerzony strażnik',summary:'Ostatni obrońca bunkra przechowującego dokumentację o skażeniu. Finał Aktu I: Prawo Popiołu.',min_players:1,max_players:5,portrait:'boss-06-straznik-bunkra-v151.webp'}
 ];
 async function rpc(name,args={}){if(!active())throw Error('Zaloguj się w panelu ☁ Konto online.');const {data,error}=await client().rpc(name,args);if(error)throw error;return data}
-async function refresh(){const id=identity(),n=++requests;if(equipmentLockCache.identity!==id)equipmentLockCache={identity:id,ids:[],checkedAt:0,stale:false};lastIdentity=id;state=null;error='';loading=true;redraw();try{if(!active())return;const [freshState,freshRewards,freshBadges,factionBase]=await Promise.all([rpc('ashen_expedition_state'),rpc('ashen_expedition_my_rewards'),rpc('ashen_player_boss_badges',{p_user_id:user()}),rpc('ashen_faction_base_state').catch(()=>null)]);if(n===requests&&id===identity()){state=freshState;rememberEquipmentLock(freshState);baseState=factionBase;rewards=Array.isArray(freshRewards)?freshRewards:[];badges=Array.isArray(freshBadges)?freshBadges:[]}}catch(e){if(n===requests){equipmentLockCache.stale=true;setError(e)}}finally{if(n===requests){loading=false;redraw();void autoGrantRewards()}}}
+async function refresh(){const id=identity(),n=++requests;if(equipmentLockCache.identity!==id)equipmentLockCache={identity:id,expeditions:[],checkedAt:0,stale:false};lastIdentity=id;state=null;error='';loading=true;redraw();try{if(!active())return;const [freshState,freshRewards,freshBadges,factionBase]=await Promise.all([rpc('ashen_expedition_state'),rpc('ashen_expedition_my_rewards'),rpc('ashen_player_boss_badges',{p_user_id:user()}),rpc('ashen_faction_base_state').catch(()=>null)]);if(n===requests&&id===identity()){state=freshState;rememberEquipmentLock(freshState);baseState=factionBase;rewards=Array.isArray(freshRewards)?freshRewards:[];badges=Array.isArray(freshBadges)?freshBadges:[]}}catch(e){if(n===requests){equipmentLockCache.stale=true;setError(e)}}finally{if(n===requests){loading=false;redraw();void autoGrantRewards()}}}
 async function loadReport(id){if(!id)return;reportLoading=true;openedReportId=id;openedReport=null;error='';redraw();try{openedReport=await rpc('ashen_expedition_report',{p_id:id})}catch(e){setError(e);openedReportId=null;openedReport=null}finally{reportLoading=false;redraw()}}
-function ensure(){const id=identity();if(id!==lastIdentity){equipmentLockCache={identity:id,ids:[],checkedAt:0,stale:false};lastIdentity=id;state=null;baseState=null;rewards=[];badges=[];info='';error='';openedReportId=null;openedReport=null;void refresh()}}
+function ensure(){const id=identity();if(id!==lastIdentity){equipmentLockCache={identity:id,expeditions:[],checkedAt:0,stale:false};lastIdentity=id;state=null;baseState=null;rewards=[];badges=[];info='';error='';openedReportId=null;openedReport=null;void refresh()}}
 function hp(v,m){const value=Math.max(0,Number(v)||0),max=Math.max(1,Number(m)||1);return `<div class="arena-health-track" role="progressbar" aria-valuemin="0" aria-valuemax="${Math.round(max)}" aria-valuenow="${Math.round(Math.min(value,max))}"><span style="width:${Math.max(0,Math.min(100,value/max*100))}%"></span></div>`}
 function hpEnemy(v,m){const value=Math.max(0,Number(v)||0),max=Math.max(1,Number(m)||1);return `<div class="arena-health-track" role="progressbar" aria-valuemin="0" aria-valuemax="${Math.round(max)}" aria-valuenow="${Math.round(Math.min(value,max))}"><span class="is-enemy" style="width:${Math.max(0,Math.min(100,value/max*100))}%"></span></div>`}
 function hpLabel(v,m){return `${Math.max(0,Math.round(Number(v)||0))} / ${Math.max(1,Math.round(Number(m)||1))}`}
@@ -184,7 +189,12 @@ function html(){ensure();if(!active())return `<section class="section"><h2>☠ E
  const hasOrganized=activeExps.some(ex=>ex.created_by===user());
  const isParticipating=activeExps.some(ex=>(ex.participants||[]).some(p=>p.user_id===user()));
  const activeHtml=openCount?activeExps.map(ex=>expeditionBlock(ex,role,members)).join(''):'<div class="panel expedition-panel"><h3>Brak aktywnych wypraw</h3><p class="small muted">Każdy członek frakcji może zorganizować ekspedycję.</p></div>';
- const lock=equipmentLock(),lockHtml=lock.locked?`<div class="notice" role="status">🔒 Zaakceptowano Cię do ekspedycji #${lock.ids.map(esc).join(', #')}. Ekwipunek jest zablokowany lokalnie do czasu zaktualizowania statusu z serwera.${lock.stale?' Ostatnie odświeżenie nie powiodło się — sprawdź połączenie.':''} </div>`:'';
+ const lock=equipmentLock();
+ const lockHtml=lock.locked
+  ?`<div class="notice" role="status">🔒 Okres blokady wyposażenia ekspedycji #${lock.ids.map(esc).join(', #')}. Ekwipunek jest zablokowany do czasu potwierdzenia zakończenia ekspedycji przez serwer. Ostatni odczyt serwera: ${fmt(lock.checkedAt)}.${lock.stale?' Uwaga: nie udało się odświeżyć statusu.':''}</div>`
+  :lock.pending.length
+   ?`<div class="notice" role="status">⏳ Bierzesz udział w ekspedycji ${lock.pending.map(ex=>`#${ex.id} (${ex.organizer?'organizator':'uczestnik'})`).join(', ')}. Możesz swobodnie zmieniać ekwipunek do ostatnich 5 minut przed rozstrzygnięciem.${lock.nextLockAt?' Blokada od: '+fmt(lock.nextLockAt)+'.':''}</div>`
+   :'';
  const supportChoices=(bossId)=>`<div class="expedition-personal-support"><div class="small muted"><strong>Przygotowanie przez organizatora</strong> (opcjonalnie):</div>${SUPPORT_OPTIONS.map(o=>{const lvl=Number(baseState?.levels?.[o.building]||0);return `<label class="expedition-support-choice"><input type="checkbox" data-expedition-support="${bossId}" value="${o.id}" ${lvl<1?'disabled':''}><span><strong>${o.name}</strong><small>${o.text} · ${costList(o.cost)}${lvl<1?' · wymaga budynku poz. 1':''}</small></span></label>`}).join('')}</div>`;
  const bossCards=`<div class="expedition-boss-grid">${bosses.map(b=>{const unlocked=Number(b.id)<=Number(progress.highest_unlocked||3);const defeated=Array.isArray(progress.boss_wins)&&progress.boss_wins.map(Number).includes(Number(b.id));const cost={1:2,2:3,3:4}[b.id]||0,waitTime={1:'1 godz.',2:'1 godz. 30 min',3:'2 godz.',4:'2 godz. 30 min',5:'3 godz.',6:'4 godz.'}[b.id]||'do 8 godz.',levelCap={1:20,2:35,3:50,4:65,5:80,6:100}[b.id]||0;const serverReady=Array.isArray(state?.bosses)&&state.bosses.some(x=>Number(x.id)===Number(b.id));const canCreate=Boolean(c)&&serverReady&&unlocked&&!busy&&openCount<2&&!hasOrganized&&!isParticipating;
  return `<article class="expedition-boss-card ${unlocked?'':'is-locked'}"><div class="expedition-boss-top"><span class="tag">BOSS ${String(b.id).padStart(2,'0')}</span><span class="expedition-difficulty">${esc(b.difficulty||'—')}</span></div>${bossImage(bossCardPortraitFile(b,b.id),b.name)}<h3>${esc(b.name)}</h3><p class="small muted">${esc(b.kind||'Boss')} · ${esc(b.location||'')}</p><p>${esc(b.summary||'')}</p><div class="expedition-boss-meta"><span>${Number(b.min_players||1)}–${Number(b.max_players||5)} graczy · maks. suma poziomów ${levelCap}</span><span>${defeated?'✓ Pokonany':'• Niepokonany'}</span></div><p class="small muted"><strong>Utworzenie bez kosztu · wsparcie opcjonalne, prywatne</strong> · Czas zbiórki: <strong>${waitTime}</strong></p>${supportChoices(b.id)}${!serverReady?'<p class="small muted">Boss dostępny po aktywacji katalogu V150 w Supabase.</p>':''}<div class="actions"><button class="primary" data-expedition-create="${b.id}" ${canCreate?'':'disabled'}>Utwórz wyprawę</button></div></article>`}).join('')}</div>`;
