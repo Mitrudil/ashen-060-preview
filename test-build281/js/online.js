@@ -107,9 +107,8 @@ async function publish(){
   const next=await cloud().saveCas(save,expected);
   if(!bound()||cloud().currentSlot()!==slot||cloud().getSession()?.user?.id!==account||cloud().getProjectUrl()!==project)return;
   if(!cloud().acceptRevision(expected,next,slot,account,project))throw Error('Rewizja została zmieniona w innej karcie. Pobierz najnowszy zapis.');
-  // Pary: zatwierdzony zapis w chmurze + migawka z dokładnie tej rewizji.
-  // Serwer porównuje ekwipunek z zawartością własnego zapisu chmurowego.
-  await rpc('ashen_expedition_publish_profile',{p_snapshot:expeditionSnapshot,p_revision:next});
+  // V158.2: saveCas atomowo zapisał też profil bojowy dla tej rewizji.
+  // Nie wysyłaj drugiego niezależnego zapisu, który mógłby utworzyć konflikt.
   // A profile publication may finish after a new local change; we requeue the latest version.
   let legacyPvpSuspended=false;
   if(snapshot){
@@ -182,7 +181,7 @@ async function pauseSync(){
 function resumeSync(){syncPaused=Math.max(0,syncPaused-1);if(!syncPaused&&bound())scheduleSync(200)}
 function localChanged(){if(!bound())return;const raw=activeRaw();if(raw===observed)return;observed=raw;if(raw===lastSynced)return;dirty=true;scheduleSync()}
 function bindingRestored(){revisionConflict=false;syncPaused=0;lastSynced=activeRaw();observed=lastSynced;syncMessage='Potwierdzono zapis w chmurze';draw()}
-function published(){revisionConflict=false;syncPaused=0;lastSynced='';observed='';syncMessage='Oczekuje na synchronizację';if(bound())localChanged();void refresh()}
+function published(){revisionConflict=false;syncPaused=0;lastSynced=activeRaw();observed=lastSynced;syncMessage='Zapis postaci i profil bojowy zatwierdzone razem';dirty=false;void refresh()}
 function authChanged(){revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;pvpPage=0;pvpSearch='';pvpFilter='all';pvpLocalResults=[];pvpTotal=0;void refresh()}
 async function action(fn){if(busy)return;busy=true;error='';notice='';draw();try{await fn()}catch(e){error=msg(e)}finally{busy=false;draw()}}
 function intro(){if(!auth())return '<p class="muted">Zaloguj się przez ☁ Konto online, aby korzystać z PvP między kontami.</p>';
