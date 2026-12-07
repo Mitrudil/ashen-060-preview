@@ -33,6 +33,34 @@ function bindCurrent(revision){
  localStorage.setItem(BOUND_KEY,value);
  sessionStorage.setItem(TAB_REV_KEY,value);
 }
+// V155: Restore lost *tab-local* authorization only after exact save comparison.
+// This NEVER writes to the cloud and NEVER overwrites the local character.
+function canonicalSave(value){
+ if(Array.isArray(value))return '['+value.map(canonicalSave).join(',')+']';
+ if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonicalSave(value[k])).join(',')+'}';
+ return JSON.stringify(value);
+}
+async function restoreIdenticalBinding(){
+ if(tabBinding())return true;
+ if(!client||!session||!config)throw Error('Zaloguj się do Konta online.');
+ const user=session.user.id,project=config.url,slot=localId();
+ const raw=localStorage.getItem(localKey());
+ if(!raw)throw Error('Nie ma aktywnego lokalnego zapisu postaci.');
+ let local;
+ try{local=JSON.parse(raw)}catch{throw Error('Lokalny zapis postaci jest uszkodzony.');}
+ const {data,error}=await client.from('ashen_cloud_saves').select('save_data,revision').eq('user_id',user).maybeSingle();
+ if(error)throw error;
+ if(!data)throw Error('Na koncie nie ma jeszcze zapisu postaci w chmurze.');
+ if(session?.user?.id!==user||config?.url!==project||localId()!==slot)throw Error('Konto lub profil zmienił się w czasie weryfikacji.');
+ if(canonicalSave(local)!==canonicalSave(data.save_data))
+  throw Error('Lokalna postać różni się od chmury. Nie nadpisano żadnego zapisu. Otwórz Konto online i porównaj zapisy przed dalszą synchronizacją.');
+ const revision=Number(data.revision);
+ if(!Number.isSafeInteger(revision)||revision<0)throw Error('Chmura nie zwróciła poprawnej rewizji zapisu.');
+ bindCurrent(revision);
+ window.ASHEN_ONLINE?.bindingRestored?.();
+ if(open)show('Potwierdzono identyczny zapis lokalny i chmurowy. Powiązanie tej karty przywrócone.');
+ return true;
+}
 function getRevision(){return tabBinding()?.revision??null}
 function acceptRevision(expected,next,slot,account,project){
  const b=tabBinding();
@@ -176,5 +204,5 @@ async function action(a){try{if(a==='close'){closePanel();return}if(a==='configu
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cloud-action]');if(b){e.preventDefault();void action(b.dataset.cloudAction)}else if(e.target.closest('[data-cloud-open]')){e.preventDefault();openPanel()}else if(e.target.id==='ashen-cloud-dialog'){closePanel()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)closePanel()});
 config=loadConfig();if(config){createClient();void authInit()}
-window.ASHEN_CLOUD={openPanel, getClient:()=>client, getSession:()=>session, getBoundSlot:()=>tabBinding()?.slot||null, getProjectUrl:()=>config?.url||null, currentSlot:localId,getRevision,acceptRevision,saveCas};
+window.ASHEN_CLOUD={openPanel, getClient:()=>client, getSession:()=>session, getBoundSlot:()=>tabBinding()?.slot||null, getProjectUrl:()=>config?.url||null, currentSlot:localId,getRevision,acceptRevision,saveCas,restoreIdenticalBinding};
 })();

@@ -226,7 +226,8 @@ document.addEventListener('click',e=>{if(e.target?.matches?.('[data-expedition-o
   const bossId=Number(b.dataset.expeditionCreate),boss=(state?.bosses||DEFAULT_BOSSES).find(x=>Number(x.id)===bossId);
   const ids=[...document.querySelectorAll(`[data-expedition-support="${bossId}"]:checked`)].map(x=>x.value);
   const cost=supportCost(ids),account=identity();
-  if(cloud()?.getBoundSlot()!==cloud()?.currentSlot()){setError('Powiąż bieżącą postać z kontem online przed założeniem ekspedycji.');redraw();return;}
+  // V155: synchronizacja i kontrola tożsamości następują w ensureExpeditionProfile.
+  // Nie odrzucaj poprawnej postaci wyłącznie dlatego, że karta utraciła sessionStorage.
   if(!hasFunds(cost)){setError('Za mało prywatnych surowców na wybrane wsparcie. Zmniejsz zakres przygotowania albo zsynchronizuj zapis.');redraw();return;}
   if(!confirm(`Utworzyć ekspedycję: ${boss?.name||'Boss'}? ${ids.length?`Prywatny koszt organizatora: ${costList(cost)}.`:'Bez dodatkowego wsparcia i bez kosztu.'} Po utworzeniu ekspedycji nie można jej anulować ani odzyskać kosztu wsparcia.`))return;
   void mutate(async()=>{

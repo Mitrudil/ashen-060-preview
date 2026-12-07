@@ -155,7 +155,10 @@ async function flushSync(){
 // V154: publikacja osobnych parametrów Ekspedycji, także bez zmian w zapisie.
 // Nigdy nie dopuszczaj do walki na starym profilu PvP.
 async function ensureExpeditionProfile(){
- if(!bound()||syncPaused||revisionConflict)throw Error('Powiąż aktywną postać z kontem online i zakończ synchronizację.');
+ if(!bound())await cloud()?.restoreIdenticalBinding?.();
+ if(syncPaused)throw Error('Synchronizacja jest chwilowo wstrzymana przez inną operację. Spróbuj ponownie po jej zakończeniu.');
+ if(revisionConflict)throw Error('Wykryto konflikt rewizji zapisu. Otwórz Konto online i porównaj zapisy — niczego nie nadpisuj.');
+ if(!bound())throw Error('Nie udało się potwierdzić powiązania postaci z kontem online.');
  const account=cloud().getSession()?.user?.id,slot=cloud().currentSlot(),project=cloud().getProjectUrl();
  const ok=await flushSync();
  if(!ok||!bound()||account!==cloud().getSession()?.user?.id||slot!==cloud().currentSlot()||project!==cloud().getProjectUrl())
@@ -178,6 +181,7 @@ async function pauseSync(){
 }
 function resumeSync(){syncPaused=Math.max(0,syncPaused-1);if(!syncPaused&&bound())scheduleSync(200)}
 function localChanged(){if(!bound())return;const raw=activeRaw();if(raw===observed)return;observed=raw;if(raw===lastSynced)return;dirty=true;scheduleSync()}
+function bindingRestored(){revisionConflict=false;syncPaused=0;lastSynced=activeRaw();observed=lastSynced;syncMessage='Potwierdzono zapis w chmurze';draw()}
 function published(){revisionConflict=false;syncPaused=0;lastSynced='';observed='';syncMessage='Oczekuje na synchronizację';if(bound())localChanged();void refresh()}
 function authChanged(){revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;pvpPage=0;pvpSearch='';pvpFilter='all';pvpLocalResults=[];pvpTotal=0;void refresh()}
 async function action(fn){if(busy)return;busy=true;error='';notice='';draw();try{await fn()}catch(e){error=msg(e)}finally{busy=false;draw()}}
@@ -599,7 +603,7 @@ document.addEventListener('click',async e=>{
 });
 window.addEventListener('pagehide',rememberOpenReport);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openedReport&&!reportMinimized){reportMinimized=true;rememberOpenReport();draw()}});
-window.ASHEN_ONLINE={reportDialog,reportResumeButton,isReportOpen:()=>!!openedReport&&!reportMinimized,onPageChanged:onlinePageChanged,renderPublicReport:(r)=>renderReport(r,'attack',true),pvpHtml,pvpLaboratoryHtml,mailHtml,localChanged,published,authChanged,refresh,unreadCount,pauseSync,resumeSync,flushSync,ensureExpeditionProfile};
+window.ASHEN_ONLINE={reportDialog,reportResumeButton,isReportOpen:()=>!!openedReport&&!reportMinimized,onPageChanged:onlinePageChanged,renderPublicReport:(r)=>renderReport(r,'attack',true),pvpHtml,pvpLaboratoryHtml,mailHtml,localChanged,published,authChanged,refresh,unreadCount,pauseSync,resumeSync,flushSync,ensureExpeditionProfile,bindingRestored};
 window.addEventListener('online',()=>{if(bound())scheduleSync(500);void refresh()});
 if(auth())void refresh();
 })();
