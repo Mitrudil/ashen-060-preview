@@ -5337,7 +5337,7 @@ function zone254Snapshot(){
  return {version:1,slots,dominantHand:state.dominantHand||'right'};
 }
 function zone254RequireUnlocked(){
- if(zone255EquipmentLocked())throw Error('Wyposażenie jest zablokowane w czasie aktywnej wyprawy, historii Strefy lub potwierdzonej ekspedycji klanowej.');
+ if(zone255EquipmentLocked())throw Error('Wyposażenie jest zablokowane w czasie aktywnej wyprawy, historii Strefy lub ostatnich 5 minut przed rozstrzygnięciem ekspedycji klanowej.');
 }
 function zone254VerifySnapshot(session){
  if(!session?.equipmentSnapshot)return;
@@ -5348,7 +5348,8 @@ function zone254EquipmentStatus(){
  if(state.mission){const count=Object.values(state.mission.equipmentSnapshot?.slots||{}).filter(x=>x.uid).length;
  return `<section class="panel section ashen-zone-254-lock" role="status"><strong>🔒 Ekwipunek zablokowany — trwa zwykła wyprawa</strong><p class="small muted">Zapisano ${count} założonych egzemplarzy oraz ich artefakty. Zmiany wyposażenia są dostępne po automatycznym zakończeniu wyprawy.</p></section>`;}
  const clanLock=window.ASHEN_EXPEDITIONS?.equipmentLock?.();
- if(clanLock?.locked)return `<section class="panel section ashen-zone-254-lock" role="status"><strong>🔒 Ekwipunek zablokowany — ekspedycja klanowa</strong><p class="small muted">Aktywna ekspedycja #${clanLock.ids.map(escape).join(', #')} według ostatniego stanu serwera.${clanLock.stale?' Nie udało się potwierdzić najnowszego statusu — użyj Odśwież w Ekspedycjach.':''} Blokada w Build 256 działa w interfejsie; serwerowa migawka sprzętu nie została jeszcze wdrożona.</p></section>`;
+ if(clanLock?.locked)return `<section class="panel section ashen-zone-254-lock" role="status"><strong>🔒 Ekwipunek zablokowany — ostatnie 5 minut przed ekspedycją</strong><p class="small muted">Ekspedycja #${clanLock.ids.map(escape).join(', #')}. Blokada dotyczy ostatnich 5 minut przed rozstrzygnięciem zgodnie z czasem podanym przez serwer.${clanLock.stale?' Nie udało się odświeżyć stanu — sprawdź Ekspedycje.':''} Serwerowe utrwalenie migawki wyposażenia wymaga osobnego potwierdzenia.</p></section>`;
+ if(clanLock?.nextLockAt)return `<section class="panel section ashen-zone-254-lock" role="status"><strong>⏳ Ekspedycja klanowa — ekwipunek dostępny</strong><p class="small muted">Możesz zmieniać przedmioty, presety i artefakty do ${escape(new Date(clanLock.nextLockAt).toLocaleString('pl-PL'))}. Blokada nastąpi na 5 minut przed rozstrzygnięciem.</p></section>`;
  const session=zone239Read();
  if(!session||session.status==='finished')return '';
  const snap=session.equipmentSnapshot;
