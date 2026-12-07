@@ -174,12 +174,21 @@ function expeditionBlock(ex,role,members){
  const passiveLevels=baseState?.levels||{};
  const passiveInfo=`Stałe premie bazy: +${2*Number(passiveLevels.kitchen||0)}% PŻ · +${Number(passiveLevels.clinic||0)} pancerza · +${Number(passiveLevels.workshop||0)}% obrażeń`;
  const deadline=ex.starts_at?Date.parse(ex.starts_at):0;const remain=Math.max(0,Math.ceil((deadline-Date.now())/60000));const countdown=deadline?`${Math.floor(remain/60)} godz. ${remain%60} min`:'—';
+ const timeToFreeze=deadline-5*60*1000;
+ const freezeStatus=ex.freeze_status||null;
+ const freezeInfo=freezeStatus==='ready'
+  ?`<div class="notice" role="status">🔒 Serwer utrwalił skład i wyposażenie ${fmt(ex.freeze_at)}. Walka użyje tej migawki, nawet jeśli postacie są później offline.</div>`
+  :freezeStatus==='blocked'
+   ?`<div class="notice" role="alert">⚠ Migawka serwera nie jest gotowa: ${esc(ex.freeze_error||'Brak aktualnych profili bojowych')}. Bez poprawnej migawki walka nie zostanie rozstrzygnięta. Przed godziną startu zsynchronizuj postać online i odśwież ekspedycje.</div>`
+   :Date.now()>=timeToFreeze
+    ?'<div class="notice" role="status">⏳ Ostatnie 5 minut. Ekwipunek jest zablokowany; serwer przygotowuje migawkę bojową. Odśwież stan ekspedycji.</div>'
+    :`<p class="small muted">🔓 Do ${fmt(timeToFreeze)} można zmieniać ekwipunek. Przed tym terminem sprawdź synchronizację w Koncie online — serwer utrwali sprzęt i statystyki na ostatnie 5 minut.</p>`;
  return `<div class="panel expedition-panel active-expedition"><div class="expedition-active-layout">${pic}<div class="expedition-active-main"><div class="expedition-active-top"><div><span class="tag">AKTYWNA EKSPEDYCJA #${ex.id}</span><h3>${esc(boss?.name||'Boss')}</h3><p class="small muted">${esc(boss?.location||'')} · Organizator: ${esc(ex.created_by_name||'—')} · ${fmt(ex.created_at)}</p></div><div class="expedition-active-pill">${count} / ${Number(boss?.max_players)||5}</div></div>
- <div class="expedition-timer"><strong>Automatyczny start:</strong> ${fmt(ex.starts_at)} · Pozostało około ${countdown}. ${ex.early_ready?'Zbiórka skrócona — oczekiwanie na uruchomienie przez serwer.':'Nie musisz być zalogowany w chwili rozpoczęcia.'}</div>
+ <div class="expedition-timer"><strong>Automatyczny start:</strong> ${fmt(ex.starts_at)} · Pozostało około ${countdown}. ${ex.early_ready?'Organizator potwierdził gotowość. Rozstrzygnięcie nastąpi o zaplanowanej pełnej godzinie.':'Nie musisz być zalogowany w chwili rozpoczęcia, jeśli serwer ma aktualną migawkę bojową.'}</div>${freezeInfo}
  <p class="small good">${esc(passiveInfo)}</p>${preparedText?`<p class="small good">Wsparcie opłacone przez organizatora: ${esc(preparedText)}</p>`:''}
  <p class="small muted"><strong>Limit sumy poziomów:</strong> ${Number(ex.level_sum)||0} / ${Number(ex.max_levels)||20}. Możliwa wyprawa solo.</p>
  <div class="expedition-members">${(ex.participants||[]).map(p=>`<div class="clan-member"><div><strong>${esc(p.name)}</strong><p class="small muted">Poziom ${Number(p.level)||1} ${p.user_id===user()?'· Ty':''} ${p.user_id===ex.created_by?'· Organizator':''}</p></div><span class="tag">Przyjęty</span></div>`).join('')}</div>
- ${eventActions(ex,role,members)}${(boss?.enemies?.length||0)>1?tacticsHtml(ex,isOrganizer):'<p class="small muted">Pojedynczy przeciwnik — taktyka wyboru celu nie jest potrzebna.</p>'}<div class="actions">${isOrganizer?`<button class="primary" data-expedition-finish="${ex.id}" ${busy||count<1||ex.early_ready?'disabled':''}>⚔ Zakończ zbiórkę wcześniej</button>`:''}</div></div></div></div>`;
+ ${eventActions(ex,role,members)}${(boss?.enemies?.length||0)>1?tacticsHtml(ex,isOrganizer):'<p class="small muted">Pojedynczy przeciwnik — taktyka wyboru celu nie jest potrzebna.</p>'}<div class="actions">${isOrganizer?`<button class="primary" data-expedition-finish="${ex.id}" ${busy||count<1||ex.early_ready?'disabled':''}>⚔ Potwierdź gotowość drużyny</button>`:''}</div></div></div></div>`;
 }
 function html(){ensure();if(!active())return `<section class="section"><h2>☠ Ekspedycje</h2><div class="notice">Zaloguj się w ☁ Konto online, aby brać udział w ekspedycjach.</div></section>`;
  const c=state?.clan,role=state?.my_role,members=state?.members||[],bosses=DEFAULT_BOSSES.map(b=>({...b,...(state?.bosses||[]).find(x=>Number(x.id)===Number(b.id))})),activeExps=state?.active_expeditions||[],reports=state?.reports||[],progress=state?.progress||{highest_unlocked:3,boss_wins:[]},supplies=state?.supplies||{balance:0,max:12};
