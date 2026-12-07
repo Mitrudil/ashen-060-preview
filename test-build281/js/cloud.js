@@ -133,7 +133,7 @@ function paint(){
  ${!connected?`<div class="ashen-cloud-section"><h3>1. Połącz prywatny projekt Supabase</h3><p class="small muted">Użyj adresu projektu i klucza <b>publishable</b> albo starszego <b>anon</b>. Nigdy nie wklejaj klucza secret/service_role.</p><label for="cloud-url">Project URL</label><input class="input" id="cloud-url" type="url" placeholder="https://twoj-projekt.supabase.co" autocomplete="off"><label for="cloud-key">Publishable / anon key</label><input class="input" id="cloud-key" type="text" placeholder="sb_publishable_..." autocomplete="off"><div class="actions"><button class="primary" data-cloud-action="configure">Zapisz połączenie w tej przeglądarce</button></div></div>`:
  !session?`<div class="ashen-cloud-section"><h3>Zaloguj się do ASHEN</h3><p class="small muted">Po utworzeniu konta może być wymagane potwierdzenie adresu e-mail.</p><label for="cloud-email">Adres e-mail</label><input class="input" id="cloud-email" type="email" maxlength="254" autocomplete="email" placeholder="twoj@email.pl"><label for="cloud-password">Hasło</label><input class="input" id="cloud-password" type="password" minlength="8" autocomplete="current-password" placeholder="Minimum 8 znaków"><div class="actions"><button class="primary" data-cloud-action="login" ${working?'disabled':''}>Zaloguj</button><button data-cloud-action="signup" ${working?'disabled':''}>Utwórz konto</button><button data-cloud-action="disconnect">Zmień projekt</button></div></div>`:
  `<div class="ashen-cloud-section"><h3>Zalogowano: ${html(session.user.email||'konto')}</h3><p class="small muted">Aktywny profil lokalny: <b>${html(localMeta())}</b> (${html(localId())}).</p><div class="ashen-cloud-save"><div><span class="tag">ZAPIS W CHMURZE</span><p>${cloudInfo?`${html(cloudInfo.character_name)} · poziom ${html(cloudInfo.character_level)}<br><small>Aktualizacja: ${html(new Date(cloudInfo.updated_at).toLocaleString('pl-PL'))}</small>`:'Brak zapisu na tym koncie'}</p></div></div><p class="small muted">${tabBinding()?.slot===localId()?'✓ Aktywny profil jest przypisany do tego konta. Zmiany synchronizują się automatycznie.':'Ten profil nie jest przypisany do zalogowanego konta. Aby włączyć synchronizację, wyślij go ręcznie do chmury.'}</p><p class="small muted">Wysyłanie zastępuje poprzednią kopię w chmurze. Pobieranie zastępuje tylko aktywny profil lokalny, po potwierdzeniu i wykonaniu kopii bezpieczeństwa.</p><div class="actions"><button class="primary" data-cloud-action="upload" ${working?'disabled':''}>↑ Wyślij aktualną postać</button><button data-cloud-action="download" ${!cloudInfo||working?'disabled':''}>↓ Pobierz z chmury</button>${cloudInfo?`<button data-cloud-action="reconnect" ${working?'disabled':''}>⛨ Porównaj zapisy i odzyskaj powiązanie</button>`:''}<button data-cloud-action="refresh" ${working?'disabled':''}>Odśwież dane</button></div><div class="actions" style="margin-top:12px"><button data-cloud-action="logout" ${working?'disabled':''}>Wyloguj</button><button data-cloud-action="disconnect" ${working?'disabled':''}>Zmień projekt</button></div></div>`}
- ${comparisonState?`<div class="ashen-cloud-section" role="region" aria-label="Porównanie zapisów"><h3>Porównanie postaci — bez nadpisywania</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;padding:12px;border:1px solid #676767;border-radius:6px">${html(comparisonState.preview)}</pre><div class="actions"><button type="button" data-cloud-action="compare-copy" ${working?'disabled':''}>Kopiuj porównanie</button><button type="button" data-cloud-action="compare-backup" ${working?'disabled':''}>Pobierz kopie OBU postaci (.json)</button><button type="button" data-cloud-action="compare-commit" ${working||!comparisonState.backupRequested?'disabled':''}>Zachowaj lokalną i nadpisz chmurę</button></div><p class="small muted">Porównanie pozostanie na ekranie. Nadpisanie wymaga pobrania kopii i dwóch osobnych potwierdzeń.</p></div>`:''}
+ ${comparisonState?`<div class="ashen-cloud-section" role="region" aria-label="Porównanie zapisów"><h3>Porównanie postaci — bez nadpisywania</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;padding:12px;border:1px solid #676767;border-radius:6px">${html(comparisonState.preview)}</pre><div class="actions">${comparisonState.onlyRegen?`<button type="button" data-cloud-action="compare-regen" ${working?'disabled':''}>Przywróć powiązanie bez nadpisywania (tylko lastRegen)</button>`:''}<button type="button" data-cloud-action="compare-copy" ${working?'disabled':''}>Kopiuj porównanie</button><button type="button" data-cloud-action="compare-backup" ${working?'disabled':''}>Pobierz kopie OBU postaci (.json)</button><button type="button" data-cloud-action="compare-commit" ${working||!comparisonState.backupRequested?'disabled':''}>Zachowaj lokalną i nadpisz chmurę</button></div><p class="small muted">Porównanie pozostanie na ekranie. Nadpisanie wymaga pobrania kopii i dwóch osobnych potwierdzeń.</p></div>`:''}
  <p class="small muted">Po ręcznym wysłaniu aktywnej postaci jej postępy synchronizują się automatycznie, jeśli profil jest przypisany do tego konta. Nie udostępniaj plików JSON z zapisami ani haseł. Dane postaci nie są jeszcze odporne na manipulowanie przez nieuczciwego klienta.</p></div>`;
 }
 async function refreshInfo(){if(!client||!session)return;try{await readInfo();paint()}catch(e){show('Nie udało się odczytać zapisu. Czy uruchomiono plik SQL 002_cloud_saves.sql? '+formatError(e),true)}}
@@ -202,6 +202,15 @@ function describeSaveDifferences(a,b){
  const total=changes.length,more=total>=120;
  return changes.length?'SZCZEGÓŁOWE RÓŻNICE (LOKALNIE / CHMURA):\n'+changes.map((p,i)=>(i+1)+'. '+p).join('\n')+(more?'\n(Pokazano maksymalnie 120 pozycji.)':''):'Brak różnic pól.';
 }
+// Wąski wyjątek odzyskiwania: wyłącznie znacznik czasu regeneracji.
+// NIGDY nie ignoruj zmian w punktach życia, wyposażeniu, zasobach ani postępie.
+function differsOnlyByLastRegen(local,remote){
+ if(!local||!remote||typeof local!=='object'||typeof remote!=='object')return false;
+ if(canonicalSave(local)===canonicalSave(remote))return false;
+ const a={...local},b={...remote};
+ delete a.lastRegen;delete b.lastRegen;
+ return canonicalSave(a)===canonicalSave(b);
+}
 async function reconnectNewerLocal(){
  if(!client||!session)throw Error('Najpierw zaloguj się do konta online.');
  const s=getSaveForUpload(),user=session.user.id,project=config?.url,slot=localId();
@@ -225,7 +234,7 @@ async function reconnectNewerLocal(){
   }
   const equippedCount=save=>Object.values(save.equip||{}).filter(Boolean).length;
   const preview=`LOKALNIE: ${s.name}, poziom ${newLevel}, XP ${Number(s.xp)||0}, przedmioty ${Array.isArray(s.inventory)?s.inventory.length:0}, założone ${equippedCount(s)}\nCHMURA: ${before.character_name}, poziom ${oldLevel}, XP ${Number(old.xp)||0}, przedmioty ${Array.isArray(old.inventory)?old.inventory.length:0}, założone ${equippedCount(old)}\nChmura: ${new Date(before.updated_at).toLocaleString('pl-PL')}, rewizja ${revision}\n\n${describeSaveDifferences(s,old)}\n\nZapisy różnią się. Żadnego nie nadpisano.`;
-  comparisonState={user,project,slot,revision,local:s,cloud:old,cloudUpdated:before.updated_at,preview,backupRequested:false};
+  comparisonState={user,project,slot,revision,local:s,cloud:old,cloudUpdated:before.updated_at,preview,backupRequested:false,onlyRegen:differsOnlyByLastRegen(s,old)};
   show('Porównano zapisy bez zmian w pamięci gry i na serwerze. Wynik poniżej.');
  }finally{working=false;paint()}
 }
@@ -240,6 +249,31 @@ function assertComparison(){
 }
 async function comparisonAction(action){
  const c=assertComparison();
+ if(action==='compare-regen'){
+  if(!c.onlyRegen)throw Error('To nie jest różnica wyłącznie w lastRegen. Nie przywrócono powiązania.');
+  if(!confirm('Jedyną różnicą jest czas ostatniej regeneracji (lastRegen). Przywrócić powiązanie z istniejącą rewizją chmury BEZ nadpisywania żadnego zapisu, a następnie odświeżyć wyłącznie profil bojowy?'))return;
+  working=true;paint();
+  try{
+   assertComparison();
+   const {data:latest,error}=await client.from('ashen_cloud_saves').select('save_data,revision').eq('user_id',c.user).single();
+   if(error)throw error;
+   if(Number(latest.revision)!==c.revision||!differsOnlyByLastRegen(getSaveForUpload(),latest.save_data))
+    throw Error('Stan zapisu zmienił się albo wykryto inną różnicę niż lastRegen. Nie wprowadzono zmian. Porównaj ponownie.');
+   if(session?.user?.id!==c.user||config?.url!==c.project||localId()!==c.slot)
+    throw Error('Konto lub profil zmieniło się podczas weryfikacji.');
+   bindCurrent(c.revision);
+   window.ASHEN_ONLINE?.bindingRestored?.();
+   comparisonState=null;
+   try{
+    if(!window.ASHEN_ONLINE?.ensureExpeditionProfile)throw Error('Moduł profilu bojowego jest niedostępny.');
+    await window.ASHEN_ONLINE.ensureExpeditionProfile();
+    show('Powiązanie odzyskane. Zsynchronizowano profil bojowy z aktualną rewizją chmury bez nadpisywania postaci.');
+   }catch(syncError){
+    show('Powiązanie przywrócono BEZ nadpisywania postaci. Profil bojowy wymaga jeszcze odświeżenia: '+formatError(syncError),true);
+   }
+  }finally{working=false;paint()}
+  return;
+ }
  if(action==='compare-copy'){
   const promptText=c.preview;
   if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(promptText);show('Skopiowano porównanie. Żadne zapisy nie zostały zmienione.');}
