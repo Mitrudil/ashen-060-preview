@@ -15,6 +15,7 @@ const BOUND_KEY='ashen-online-binding-v027';
 // authorize a stale browser tab: another tab may have already advanced it.
 const TAB_REV_KEY='ashen-cloud-tab-revision-v280';
 let client=null,session=null,config=null,open=false,working=false,status='',statusError=false,cloudInfo=null,loading=false,saveInFlight=false;
+let comparisonState=null; // Only in memory; no duplicate full character saves in localStorage.
 const $=id=>document.getElementById(id);
 const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Online binding includes project + account, never only a local tester slot.
@@ -132,6 +133,7 @@ function paint(){
  ${!connected?`<div class="ashen-cloud-section"><h3>1. Połącz prywatny projekt Supabase</h3><p class="small muted">Użyj adresu projektu i klucza <b>publishable</b> albo starszego <b>anon</b>. Nigdy nie wklejaj klucza secret/service_role.</p><label for="cloud-url">Project URL</label><input class="input" id="cloud-url" type="url" placeholder="https://twoj-projekt.supabase.co" autocomplete="off"><label for="cloud-key">Publishable / anon key</label><input class="input" id="cloud-key" type="text" placeholder="sb_publishable_..." autocomplete="off"><div class="actions"><button class="primary" data-cloud-action="configure">Zapisz połączenie w tej przeglądarce</button></div></div>`:
  !session?`<div class="ashen-cloud-section"><h3>Zaloguj się do ASHEN</h3><p class="small muted">Po utworzeniu konta może być wymagane potwierdzenie adresu e-mail.</p><label for="cloud-email">Adres e-mail</label><input class="input" id="cloud-email" type="email" maxlength="254" autocomplete="email" placeholder="twoj@email.pl"><label for="cloud-password">Hasło</label><input class="input" id="cloud-password" type="password" minlength="8" autocomplete="current-password" placeholder="Minimum 8 znaków"><div class="actions"><button class="primary" data-cloud-action="login" ${working?'disabled':''}>Zaloguj</button><button data-cloud-action="signup" ${working?'disabled':''}>Utwórz konto</button><button data-cloud-action="disconnect">Zmień projekt</button></div></div>`:
  `<div class="ashen-cloud-section"><h3>Zalogowano: ${html(session.user.email||'konto')}</h3><p class="small muted">Aktywny profil lokalny: <b>${html(localMeta())}</b> (${html(localId())}).</p><div class="ashen-cloud-save"><div><span class="tag">ZAPIS W CHMURZE</span><p>${cloudInfo?`${html(cloudInfo.character_name)} · poziom ${html(cloudInfo.character_level)}<br><small>Aktualizacja: ${html(new Date(cloudInfo.updated_at).toLocaleString('pl-PL'))}</small>`:'Brak zapisu na tym koncie'}</p></div></div><p class="small muted">${tabBinding()?.slot===localId()?'✓ Aktywny profil jest przypisany do tego konta. Zmiany synchronizują się automatycznie.':'Ten profil nie jest przypisany do zalogowanego konta. Aby włączyć synchronizację, wyślij go ręcznie do chmury.'}</p><p class="small muted">Wysyłanie zastępuje poprzednią kopię w chmurze. Pobieranie zastępuje tylko aktywny profil lokalny, po potwierdzeniu i wykonaniu kopii bezpieczeństwa.</p><div class="actions"><button class="primary" data-cloud-action="upload" ${working?'disabled':''}>↑ Wyślij aktualną postać</button><button data-cloud-action="download" ${!cloudInfo||working?'disabled':''}>↓ Pobierz z chmury</button>${cloudInfo?`<button data-cloud-action="reconnect" ${working?'disabled':''}>⛨ Porównaj zapisy i odzyskaj powiązanie</button>`:''}<button data-cloud-action="refresh" ${working?'disabled':''}>Odśwież dane</button></div><div class="actions" style="margin-top:12px"><button data-cloud-action="logout" ${working?'disabled':''}>Wyloguj</button><button data-cloud-action="disconnect" ${working?'disabled':''}>Zmień projekt</button></div></div>`}
+ ${comparisonState?`<div class="ashen-cloud-section" role="region" aria-label="Porównanie zapisów"><h3>Porównanie postaci — bez nadpisywania</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;padding:12px;border:1px solid #676767;border-radius:6px">${html(comparisonState.preview)}</pre><div class="actions"><button type="button" data-cloud-action="compare-copy" ${working?'disabled':''}>Kopiuj porównanie</button><button type="button" data-cloud-action="compare-backup" ${working?'disabled':''}>Pobierz kopie OBU postaci (.json)</button><button type="button" data-cloud-action="compare-commit" ${working||!comparisonState.backupRequested?'disabled':''}>Zachowaj lokalną i nadpisz chmurę</button></div><p class="small muted">Porównanie pozostanie na ekranie. Nadpisanie wymaga pobrania kopii i dwóch osobnych potwierdzeń.</p></div>`:''}
  <p class="small muted">Po ręcznym wysłaniu aktywnej postaci jej postępy synchronizują się automatycznie, jeśli profil jest przypisany do tego konta. Nie udostępniaj plików JSON z zapisami ani haseł. Dane postaci nie są jeszcze odporne na manipulowanie przez nieuczciwego klienta.</p></div>`;
 }
 async function refreshInfo(){if(!client||!session)return;try{await readInfo();paint()}catch(e){show('Nie udało się odczytać zapisu. Czy uruchomiono plik SQL 002_cloud_saves.sql? '+formatError(e),true)}}
@@ -168,9 +170,8 @@ async function upload(){
 // This does not bypass CAS; the server must still confirm the observed revision.
 async function reconnectNewerLocal(){
  if(!client||!session)throw Error('Najpierw zaloguj się do konta online.');
- // Porównanie dostępne także wtedy, gdy karta pamięta nieaktualną rewizję.
  const s=getSaveForUpload(),user=session.user.id,project=config?.url,slot=localId();
- working=true;paint();
+ working=true;comparisonState=null;paint();
  try{
   const {data:before,error}=await client.from('ashen_cloud_saves').select('save_data,character_name,character_level,revision,updated_at').eq('user_id',user).single();
   if(error)throw error;
@@ -181,47 +182,70 @@ async function reconnectNewerLocal(){
    throw Error('Postacie mają różne nazwy — odrzucono łączenie.');
   if(!Number.isFinite(newLevel)||!Number.isFinite(oldLevel)||newLevel<oldLevel)
    throw Error('Lokalna postać ma niższy poziom niż chmurowa. Nie wolno zastępować nowszego postępu bez osobnej procedury odzyskiwania.');
-  // Ten sam poziom nie oznacza identycznego stanu gry. Jeśli zapisy są równe,
-  // przywróć powiązanie bez tworzenia kolejnej rewizji ani zapisywania chmury.
+  if(session?.user?.id!==user||config?.url!==project||localId()!==slot)
+   throw Error('Konto lub profil zmieniło się podczas porównywania.');
   if(canonicalSave(s)===canonicalSave(old)){
-   if(session?.user?.id!==user||config?.url!==project||localId()!==slot)
-    throw Error('Konto lub profil zmienił się podczas weryfikacji.');
-   bindCurrent(revision);
-   window.ASHEN_ONLINE?.bindingRestored?.();
-   show('Zapisy są identyczne. Przywrócono powiązanie bez nadpisywania danych.');
+   bindCurrent(revision);window.ASHEN_ONLINE?.bindingRestored?.();
+   show('Zapisy identyczne. Przywrócono powiązanie bez nadpisywania.');
    return;
   }
-  if(session?.user?.id!==user||config?.url!==project||localId()!==slot)
-   throw Error('Konto lub profil zmienił się podczas weryfikacji.');
-  const backup={format:'ASHEN-V152-BEFORE-RECONNECT',created_at:new Date().toISOString(),slot,account_id:user,cloud_revision:revision,local_save:s,cloud_save:old,cloud_updated_at:before.updated_at};
-  const backupText=JSON.stringify(backup);
-  // Synchronous persistence: failure aborts recovery before any write to server.
-  const backupKey='ashen-cloud-reconnect-v152:'+user+':'+Date.now();
-  localStorage.setItem(backupKey,backupText);
-  if(localStorage.getItem(backupKey)!==backupText)throw Error('Nie udało się potwierdzić lokalnej kopii bezpieczeństwa.');
-  const blob=new Blob([backupText],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='ASHEN_Mitrudil_kopie_przed_powiazaniem_'+Date.now()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
-  const localItems=Array.isArray(s.inventory)?s.inventory.length:0;
-  const cloudItems=Array.isArray(old.inventory)?old.inventory.length:0;
   const equippedCount=save=>Object.values(save.equip||{}).filter(Boolean).length;
-  const preview=`LOKALNIE: ${s.name}, poziom ${newLevel}, XP ${Number(s.xp)||0}, przedmioty ${localItems}, założone ${equippedCount(s)}\n`+
-   `CHMURA: ${before.character_name}, poziom ${oldLevel}, XP ${Number(old.xp)||0}, przedmioty ${cloudItems}, założone ${equippedCount(old)}\n`+
-   `Aktualizacja chmury: ${new Date(before.updated_at).toLocaleString('pl-PL')}, rewizja ${revision}`;
-  if(!confirm(`Utworzono kopię OBU zapisów w przeglądarce i rozpoczęto pobieranie JSON.\n\n${preview}\n\nZapisy NIE są identyczne. Na tym samym poziomie nie można automatycznie rozstrzygnąć, który jest nowszy.\n\nCzy chcesz świadomie zachować LOKALNĄ postać i zastąpić nią chmurę?\n\nNajpierw zachowaj pobrany plik kopii.`))return;
-  if(!confirm('OSTATNIE POTWIERDZENIE: zastąpić stan postaci w CHMURZE aktualnym stanem LOKALNYM?\n\nTa operacja jest nieodwracalna bez pobranego pliku kopii.'))return;
-  if(session?.user?.id!==user||config?.url!==project||localId()!==slot)throw Error('Konto lub profil zmienił się podczas potwierdzenia.');
-  // saveCas enforces server-side revision check, even if another tab wrote between read and confirm.
-  const next=await saveCas(s,revision);
-  if(session?.user?.id!==user||config?.url!==project||localId()!==slot)
-   throw Error('Konto lub profil zmienił się po zapisie. Odśwież stan bez ponownego wysyłania.');
-  bindCurrent(next);await readInfo();window.ASHEN_ONLINE?.published();
-  show('Zatwierdzono wybór lokalnego zapisu na poziomie '+newLevel+' i powiązano konto. Kopie obu wersji zachowano przed zmianą.');
+  const preview=`LOKALNIE: ${s.name}, poziom ${newLevel}, XP ${Number(s.xp)||0}, przedmioty ${Array.isArray(s.inventory)?s.inventory.length:0}, założone ${equippedCount(s)}\nCHMURA: ${before.character_name}, poziom ${oldLevel}, XP ${Number(old.xp)||0}, przedmioty ${Array.isArray(old.inventory)?old.inventory.length:0}, założone ${equippedCount(old)}\nChmura: ${new Date(before.updated_at).toLocaleString('pl-PL')}, rewizja ${revision}\n\nZapisy różnią się. Żadnego nie nadpisano.`;
+  comparisonState={user,project,slot,revision,local:s,cloud:old,cloudUpdated:before.updated_at,preview,backupRequested:false};
+  show('Porównano zapisy bez zmian w pamięci gry i na serwerze. Wynik poniżej.');
  }finally{working=false;paint()}
+}
+function assertComparison(){
+ const c=comparisonState;
+ if(!c||!session||c.user!==session.user.id||c.project!==config?.url||c.slot!==localId())
+  throw Error('Porównanie wygasło. Wykonaj je ponownie.');
+ const current=getSaveForUpload();
+ if(canonicalSave(current)!==canonicalSave(c.local))
+  throw Error('Lokalna postać zmieniła się od porównania. Wykonaj nowe porównanie.');
+ return c;
+}
+async function comparisonAction(action){
+ const c=assertComparison();
+ if(action==='compare-copy'){
+  const promptText=c.preview;
+  if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(promptText);show('Skopiowano porównanie. Żadne zapisy nie zostały zmienione.');}
+  else window.prompt('Skopiuj porównanie (Ctrl+C):',promptText);
+  return;
+ }
+ if(action==='compare-backup'){
+  const backup={format:'ASHEN-V158-SAVE-COMPARISON',created_at:new Date().toISOString(),slot:c.slot,account_id:c.user,cloud_revision:c.revision,local_save:c.local,cloud_save:c.cloud,cloud_updated_at:c.cloudUpdated};
+  const blob=new Blob([JSON.stringify(backup)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='ASHEN_kopie_przed_powiazaniem_'+Date.now()+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  c.backupRequested=true;
+  show('Rozpoczęto pobieranie pliku z OBIEMA postaciami. Sprawdź folder Pobrane i zachowaj JSON przed ewentualnym nadpisaniem.');
+  return;
+ }
+ if(action==='compare-commit'){
+  if(!c.backupRequested)throw Error('Najpierw pobierz kopię OBU zapisów.');
+  if(!confirm(`Czy plik JSON z OBIEMA postaciami jest już zapisany na dysku i chcesz wybrać LOKALNĄ postać?\n\n${c.preview}`))return;
+  if(!confirm('OSTATNIE POTWIERDZENIE: zastąpić chmurę lokalną postacią? Jeśli nie masz pobranego JSON, wybierz Anuluj.'))return;
+  working=true;paint();
+  try{
+   assertComparison();
+   const {data,error}=await client.from('ashen_cloud_saves').select('revision').eq('user_id',c.user).single();
+   if(error)throw error;
+   if(Number(data.revision)!==c.revision)throw Error('Zapis chmurowy zmienił się po porównaniu. Niczego nie nadpisano. Porównaj ponownie.');
+   const next=await saveCas(c.local,c.revision);
+   if(session?.user?.id!==c.user||config?.url!==c.project||localId()!==c.slot)
+    throw Error('Zmieniło się konto lub profil. Odśwież stan bez ponownego wysyłania.');
+   bindCurrent(next);comparisonState=null;
+   await readInfo();window.ASHEN_ONLINE?.bindingRestored?.();
+   show('Zachowano lokalną postać, zapis bojowy opublikowano transakcyjnie. Zachowaj pobrane kopie obu wersji.');
+  }finally{working=false;paint()}
+ }
 }
 async function download(){if(!client||!session)throw Error('Najpierw się zaloguj.');const user=session.user.id,project=config?.url,slot=localId();working=true;paint();try{const {data,error}=await client.from('ashen_cloud_saves').select('save_data,revision').eq('user_id',user).single();if(error)throw error;if(session?.user?.id!==user||config?.url!==project||localId()!==slot)throw Error('Konto lub profil zmienił się podczas pobierania. Spróbuj ponownie.');const s=data?.save_data;if(!s||s.version!==1||!s.created||!Array.isArray(s.inventory)||!s.attrs||!s.equip)throw Error('Chmurowy zapis ma nieprawidłowy format.');const key=localKey(),existing=localData();if(!confirm(`Pobrać „${s.name}” (poziom ${s.level}) do aktywnego profilu?\n\nZastąpi to lokalną postać „${existing?.name||'Wędrowiec'}”. Przed zmianą powstanie kopia starego zapisu w tej przeglądarce.`))return;if(session?.user?.id!==user||config?.url!==project||localId()!==slot)throw Error('Konto lub profil zmienił się podczas potwierdzania.');const apply=window.ASHEN_APPLY_CLOUD_SAVE;if(typeof apply!=='function')throw Error('Moduł gry nie jest gotowy do wczytania postaci. Odśwież stronę i spróbuj ponownie.');const result=apply(s);bindCurrent(Number(data.revision));window.ASHEN_ONLINE?.published();status=`Pobrano i wczytano: ${result.name}, poziom ${result.level}, złom: ${result.scrap}.`;statusError=false;paint()}finally{working=false;paint()}}
 async function logout(){if(!client)return;const {error}=await client.auth.signOut();if(error)throw error;session=null;cloudInfo=null;show('Wylogowano. Wszystkie lokalne postacie pozostały bez zmian.')}
 async function disconnect(){if(!confirm('Rozłączyć projekt Supabase w tej przeglądarce? Zapisy lokalne pozostaną bez zmian.'))return;try{if(client)await client.auth.signOut()}catch{}localStorage.removeItem(CONFIG_KEY);config=null;client=null;session=null;cloudInfo=null;show('Usunięto połączenie z projektem.')}
-async function action(a){try{if(a==='close'){closePanel();return}if(a==='configure')return await configure();if(a==='login'||a==='signup')return await signIn(a);if(a==='upload')return await upload();if(a==='reconnect')return await reconnectNewerLocal();if(a==='download')return await download();if(a==='refresh')return await refreshInfo();if(a==='logout')return await logout();if(a==='disconnect')return await disconnect()}catch(e){working=false;show(formatError(e),true)}}
+async function action(a){try{if(a==='close'){closePanel();return}if(a==='configure')return await configure();if(a==='login'||a==='signup')return await signIn(a);if(a==='upload')return await upload();if(a==='reconnect')return await reconnectNewerLocal();if(a.startsWith('compare-'))return await comparisonAction(a);if(a==='download')return await download();if(a==='refresh')return await refreshInfo();if(a==='logout')return await logout();if(a==='disconnect')return await disconnect()}catch(e){working=false;show(formatError(e),true)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cloud-action]');if(b){e.preventDefault();void action(b.dataset.cloudAction)}else if(e.target.closest('[data-cloud-open]')){e.preventDefault();openPanel()}else if(e.target.id==='ashen-cloud-dialog'){closePanel()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)closePanel()});
 config=loadConfig();if(config){createClient();void authInit()}
