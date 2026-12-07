@@ -5,8 +5,9 @@
 (()=>{'use strict';
 let state=null,loading=false,busy=false,error='',info='',lastIdentity='',requests=0;
 let openedReportId=null,openedReport=null,reportLoading=false,rewards=[],badges=[],baseState=null;
-// V157: blokada ekwipunku dopiero na ostatnie piec minut przed rozstrzygnieciem.
-// Po planowanym starcie pozostaje az serwer usunie wyprawe z aktywnych.
+// V157: rozstrzygniecie wyprawy o pelnej godzinie; blokada ekwipunku
+// tylko przez ostatnie 5 minut. Zegar liczony na nowo przy kazdym odczycie,
+// bez zamrazania wyposazenia na etapie zaproszenia czy organizowania.
 let equipmentLockCache={identity:'',expeditions:[],checkedAt:0,stale:false};
 function rememberEquipmentLock(fresh){
  const id=identity(),uid=user();
