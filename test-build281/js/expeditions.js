@@ -230,13 +230,14 @@ document.addEventListener('click',e=>{if(e.target?.matches?.('[data-expedition-o
   if(!hasFunds(cost)){setError('Za mało prywatnych surowców na wybrane wsparcie. Zmniejsz zakres przygotowania albo zsynchronizuj zapis.');redraw();return;}
   if(!confirm(`Utworzyć ekspedycję: ${boss?.name||'Boss'}? ${ids.length?`Prywatny koszt organizatora: ${costList(cost)}.`:'Bez dodatkowego wsparcia i bez kosztu.'} Po utworzeniu ekspedycji nie można jej anulować ani odzyskać kosztu wsparcia.`))return;
   void mutate(async()=>{
+   await window.ASHEN_ONLINE?.ensureExpeditionProfile?.();
    const result=await rpc('ashen_expedition_create_prepared',{p_boss:bossId,p_supports:ids});
    if(account!==identity()||cloud()?.getBoundSlot()!==cloud()?.currentSlot())throw Error('Ekspedycja powstała, ale zmieniło się aktywne konto. Pobierz zapis z chmury przed dalszą grą.');
    if(ids.length)window.ASHEN_FACTION_SETTLE_EXPEDITION?.(result.cost,-1);
    return `Utworzono ekspedycję #${result.expedition_id}. ${ids.length?'Wsparcie opłacone z prywatnych zasobów.':'Bez dodatkowego wsparcia.'}`;
   });return;
  }
- if(b.hasAttribute('data-expedition-apply')){void mutate(async()=>{await rpc('ashen_expedition_apply',{p_expedition:Number(b.dataset.expeditionApply)});return 'Kandydatura wysłana do organizatora.'});return}
+ if(b.hasAttribute('data-expedition-apply')){void mutate(async()=>{await window.ASHEN_ONLINE?.ensureExpeditionProfile?.();await rpc('ashen_expedition_apply',{p_expedition:Number(b.dataset.expeditionApply)});return 'Kandydatura wysłana do organizatora.'});return}
  if(b.hasAttribute('data-expedition-invite-many')){const exp=Number(b.dataset.expeditionInviteMany);const ids=[...document.querySelectorAll(`[data-expedition-invite-check="${exp}"]:checked`)].map(x=>x.value);if(!ids.length){alert('Zaznacz co najmniej jednego gracza.');return}void mutate(async()=>{const count=await rpc('ashen_expedition_invite_many',{p_expedition:exp,p_users:ids});return `Wysłano ${count} zaproszeń.`});return}
  if(b.hasAttribute('data-expedition-decide')){const exp=Number(b.dataset.expeditionDecide),target=b.dataset.user,action=b.dataset.action;void mutate(async()=>{await rpc('ashen_expedition_decide',{p_expedition:exp,p_user:target,p_action:action});return ({accept:'Przyjęto do składu.',reject:'Odrzucono.',withdraw:'Wycofano zgłoszenie.'})[action]||'Zmieniono status.'});return}
  if(b.hasAttribute('data-expedition-withdraw')){if(!confirm('Opuścić skład tej ekspedycji?'))return;void mutate(async()=>{await rpc('ashen_expedition_withdraw',{p_expedition:Number(b.dataset.expeditionWithdraw)});return 'Opuszczono skład.'});return}

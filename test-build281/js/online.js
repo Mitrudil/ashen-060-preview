@@ -92,6 +92,9 @@ async function publish(){
   // The modern gear contract is fail-closed for PvP until the server is upgraded.
   const audit=window.Ashen060PvpContract.auditSave(save,window.Ashen060Quality);
   const snapshot=audit.equippedModern?null:window.ASHEN_GET_ONLINE_SNAPSHOT?.();
+  const expeditionSnapshot=window.ASHEN_GET_EXPEDITION_SNAPSHOT?.();
+  if(!expeditionSnapshot)throw Error('Nie można przygotować migawki ekspedycji.');
+  window.Ashen060PvpContract.assertSnapshot(expeditionSnapshot);
   if(!audit.equippedModern){
    if(!snapshot)throw Error('Nie udało się przygotować statystyk postaci.');
    window.Ashen060PvpContract.assertReady(save,snapshot,window.Ashen060Quality,window.ASHEN_BUILD);
@@ -104,6 +107,9 @@ async function publish(){
   const next=await cloud().saveCas(save,expected);
   if(!bound()||cloud().currentSlot()!==slot||cloud().getSession()?.user?.id!==account||cloud().getProjectUrl()!==project)return;
   if(!cloud().acceptRevision(expected,next,slot,account,project))throw Error('Rewizja została zmieniona w innej karcie. Pobierz najnowszy zapis.');
+  // Pary: zatwierdzony zapis w chmurze + migawka z dokładnie tej rewizji.
+  // Serwer porównuje ekwipunek z zawartością własnego zapisu chmurowego.
+  await rpc('ashen_expedition_publish_profile',{p_snapshot:expeditionSnapshot,p_revision:next});
   // A profile publication may finish after a new local change; we requeue the latest version.
   let legacyPvpSuspended=false;
   if(snapshot){
@@ -145,6 +151,23 @@ async function flushSync(){
   if(activeRaw()===lastSynced&&bound())return true;
  }
  return false;
+}
+// V154: publikacja osobnych parametrów Ekspedycji, także bez zmian w zapisie.
+// Nigdy nie dopuszczaj do walki na starym profilu PvP.
+async function ensureExpeditionProfile(){
+ if(!bound()||syncPaused||revisionConflict)throw Error('Powiąż aktywną postać z kontem online i zakończ synchronizację.');
+ const account=cloud().getSession()?.user?.id,slot=cloud().currentSlot(),project=cloud().getProjectUrl();
+ const ok=await flushSync();
+ if(!ok||!bound()||account!==cloud().getSession()?.user?.id||slot!==cloud().currentSlot()||project!==cloud().getProjectUrl())
+  throw Error('Nie udało się potwierdzić zapisu postaci przed ekspedycją.');
+ const revision=cloud().getRevision();
+ if(!Number.isSafeInteger(Number(revision))||revision===null)throw Error('Brak potwierdzonej rewizji zapisu.');
+ const raw=activeRaw();if(!raw)throw Error('Brak lokalnej postaci.');
+ const save=JSON.parse(raw),snapshot=window.ASHEN_GET_EXPEDITION_SNAPSHOT?.();
+ if(!snapshot||save.name!==snapshot.name||Number(save.level)!==Number(snapshot.level))throw Error('Migawka ekspedycji jest niezgodna z bieżącą postacią.');
+ window.Ashen060PvpContract.assertSnapshot(snapshot);
+ await rpc('ashen_expedition_publish_profile',{p_snapshot:snapshot,p_revision:revision});
+ return true;
 }
 function scheduleSync(delay=1800){if(timer)clearTimeout(timer);if(syncPaused||revisionConflict)return;timer=setTimeout(()=>{timer=null;void publish()},delay)}
 async function pauseSync(){
@@ -576,7 +599,7 @@ document.addEventListener('click',async e=>{
 });
 window.addEventListener('pagehide',rememberOpenReport);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openedReport&&!reportMinimized){reportMinimized=true;rememberOpenReport();draw()}});
-window.ASHEN_ONLINE={reportDialog,reportResumeButton,isReportOpen:()=>!!openedReport&&!reportMinimized,onPageChanged:onlinePageChanged,renderPublicReport:(r)=>renderReport(r,'attack',true),pvpHtml,pvpLaboratoryHtml,mailHtml,localChanged,published,authChanged,refresh,unreadCount,pauseSync,resumeSync,flushSync};
+window.ASHEN_ONLINE={reportDialog,reportResumeButton,isReportOpen:()=>!!openedReport&&!reportMinimized,onPageChanged:onlinePageChanged,renderPublicReport:(r)=>renderReport(r,'attack',true),pvpHtml,pvpLaboratoryHtml,mailHtml,localChanged,published,authChanged,refresh,unreadCount,pauseSync,resumeSync,flushSync,ensureExpeditionProfile};
 window.addEventListener('online',()=>{if(bound())scheduleSync(500);void refresh()});
 if(auth())void refresh();
 })();
