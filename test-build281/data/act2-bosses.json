@@ -1,22 +1,22 @@
 {
   "act": 2,
-  "title": "Echo Rezonatora",
-  "status": "wartości bojowe robocze — balans później",
+  "title": "Żelazne Prawo",
+  "status": "zgodny z Rozdziałem II Starć — Ziemie Bezprawia; balans później",
   "bosses": [
     {
       "id": 7,
-      "name": "Szeptacz Przekaźnika",
-      "location": "Przekaźnik B-9",
+      "name": "Komendant Północnej Bramy",
+      "location": "Posterunek Północny",
       "difficulty": "Trudny+",
-      "kind": "Operator sieci skażenia",
-      "summary": "Sygnał z bunkra B-9 nie ustaje. Jego operator zna drogę do źródła emisji.",
+      "kind": "Poborca szlaków",
+      "summary": "Dowodzi posterunkiem pobierającym haracz od karawan. Jego upadek otwiera drogę na Ziemie Bezprawia.",
       "min_players": 1,
       "max_players": 5,
       "act": 2,
       "enemies": [
         {
-          "name": "Szeptacz Przekaźnika",
-          "role": "Operator nadajnika",
+          "name": "Komendant Północnej Bramy",
+          "role": "Dowódca posterunku",
           "hp": 1100,
           "armor": 31,
           "dodge": 15,
@@ -36,18 +36,18 @@
     },
     {
       "id": 8,
-      "name": "Łowcy Martwej Ciszy",
-      "location": "Wieże nasłuchowe",
+      "name": "Wilki Czarnej Linii",
+      "location": "Opuszczony Węzeł Kolejowy",
       "difficulty": "Trudny+",
-      "kind": "Drużyna tropicieli",
-      "summary": "Dwie wieże strzegą korytarza radiowego. Para łowców broni przejścia ku stacji.",
+      "kind": "Elitarni najemnicy",
+      "summary": "Dwoje elitarnych zabójców gangu Czarnej Linii, znanego ze Starć. Kontrolują szlaki handlowe i usuwają świadków.",
       "min_players": 1,
       "max_players": 5,
       "act": 2,
       "enemies": [
         {
-          "name": "Łowca Igła",
-          "role": "Strzelec wyborowy",
+          "name": "Wilk — Snajper",
+          "role": "Egzekutor szlaków",
           "hp": 800,
           "armor": 22,
           "dodge": 24,
@@ -64,8 +64,8 @@
           ]
         },
         {
-          "name": "Łowca Kieł",
-          "role": "Nacierający tropiciel",
+          "name": "Wilk — Ostrze",
+          "role": "Egzekutor szlaków",
           "hp": 950,
           "armor": 36,
           "dodge": 13,
@@ -85,18 +85,18 @@
     },
     {
       "id": 9,
-      "name": "Matka Zarodników",
-      "location": "Zielnik Skażonych",
+      "name": "Chemik Czarnych Pieców",
+      "location": "Rafineria Czarnych Pieców",
       "difficulty": "Bardzo trudny",
-      "kind": "Mutacja biologiczna",
-      "summary": "W podziemnym ogrodzie rośnie kolonia zasilana energią anomalii.",
+      "kind": "Chemik nielegalnej rafinerii",
+      "summary": "Wytwarza paliwo oraz ładunki wybuchowe dla band Egzekutora. Jego rafineria napędza wojnę o szlaki.",
       "min_players": 1,
       "max_players": 5,
       "act": 2,
       "enemies": [
         {
-          "name": "Matka Zarodników",
-          "role": "Organizm kolonijny",
+          "name": "Chemik Czarnych Pieców",
+          "role": "Chemik rafinerii",
           "hp": 1900,
           "armor": 38,
           "dodge": 5,
@@ -116,18 +116,18 @@
     },
     {
       "id": 10,
-      "name": "Konduktor Otchłani",
-      "location": "Podziemna linia K-4",
+      "name": "Strażnicy Żelaznego Konwoju",
+      "location": "Droga Żelaznych Wraków",
       "difficulty": "Bardzo trudny",
-      "kind": "Dawny zarządca transportu",
-      "summary": "Opancerzony pociąg przewozi rdzenie anomalii ku zamkniętej śluzie.",
+      "kind": "Ochrona konwoju",
+      "summary": "Dwaj dowódcy osłaniają transporty broni, paliwa i zagrabionych zapasów dla Egzekutora.",
       "min_players": 1,
       "max_players": 5,
       "act": 2,
       "enemies": [
         {
-          "name": "Konduktor Otchłani",
-          "role": "Dowódca transportu",
+          "name": "Strażnik Pancerny",
+          "role": "Strażnik konwoju",
           "hp": 1450,
           "armor": 44,
           "dodge": 11,
@@ -144,8 +144,8 @@
           ]
         },
         {
-          "name": "Automat K-4",
-          "role": "Osłona transportu",
+          "name": "Strażnik Strzelec",
+          "role": "Strażnik konwoju",
           "hp": 1100,
           "armor": 59,
           "dodge": 4,
@@ -165,18 +165,18 @@
     },
     {
       "id": 11,
-      "name": "Oddział NUL",
-      "location": "Śluza Protokół NUL",
+      "name": "Sąd Czerwonego Placu",
+      "location": "Czerwony Plac",
       "difficulty": "Ekstremalny",
-      "kind": "Trójka strażników kwarantanny",
-      "summary": "Trzy jednostki zabezpieczają przejście do rdzenia: obrona, kontrola i eliminacja.",
+      "kind": "Trybunał Egzekutora",
+      "summary": "Trzej wykonawcy prawa Egzekutora: Sędzia, Kat i Łowca. Odpowiadają za sądy nad ludźmi z wolnych osad.",
       "min_players": 1,
       "max_players": 5,
       "act": 2,
       "enemies": [
         {
-          "name": "NUL-1 Bastion",
-          "role": "Ciężki obrońca",
+          "name": "Sędzia Czerwonego Placu",
+          "role": "Wykonawca prawa",
           "hp": 1250,
           "armor": 67,
           "dodge": 3,
@@ -193,8 +193,8 @@
           ]
         },
         {
-          "name": "NUL-2 Łowca",
-          "role": "Kontroler pola",
+          "name": "Kat Żelaznego Sądu",
+          "role": "Wykonawca prawa",
           "hp": 970,
           "armor": 33,
           "dodge": 18,
@@ -211,8 +211,8 @@
           ]
         },
         {
-          "name": "NUL-3 Egzekutor",
-          "role": "Eliminator",
+          "name": "Łowca Skazańców",
+          "role": "Wykonawca prawa",
           "hp": 1050,
           "armor": 29,
           "dodge": 19,
@@ -232,18 +232,18 @@
     },
     {
       "id": 12,
-      "name": "Serce Rezonatora",
-      "location": "Komora Echa",
+      "name": "Marszałek Bezprawia",
+      "location": "Żelazna Cytadela",
       "difficulty": "Ekstremalny+",
-      "kind": "Anomalny rdzeń",
-      "summary": "Finał Aktu II. Rdzeń reaguje na ludzi, a skażenie okazuje się częścią celowego procesu.",
+      "kind": "Naczelny dowódca Egzekutora",
+      "summary": "Finał Aktu II. Dowodzi wojskami Egzekutora i trzyma w ryzach szlaki, konwoje oraz osady. Jego klęska osłabia władzę Egzekutora.",
       "min_players": 1,
       "max_players": 5,
       "act": 2,
       "enemies": [
         {
-          "name": "Serce Rezonatora",
-          "role": "Żywy rdzeń anomalii",
+          "name": "Marszałek Bezprawia",
+          "role": "Dowódca armii",
           "hp": 3700,
           "armor": 55,
           "dodge": 8,
@@ -261,5 +261,12 @@
         }
       ]
     }
-  ]
+  ],
+  "storyContinuity": {
+    "starciaChapter": "II — Ziemie Bezprawia",
+    "starciaAntagonist": "Egzekutor",
+    "expeditionFocus": "Jego posterunki, gang Czarnej Linii, rafineria, konwoje, trybunał i naczelny dowódca",
+    "act3Reserved": "Skażona Strefa, zarodniki, kwarantanna, anomalie i Matka Skażenia",
+    "canonicalSource": "test-build281/js/game.js — ROZDZIAŁ II oraz ROZDZIAŁ III"
+  }
 }
