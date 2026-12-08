@@ -1,0 +1,265 @@
+{
+  "act": 2,
+  "title": "Echo Rezonatora",
+  "status": "wartości bojowe robocze — balans później",
+  "bosses": [
+    {
+      "id": 7,
+      "name": "Szeptacz Przekaźnika",
+      "location": "Przekaźnik B-9",
+      "difficulty": "Trudny+",
+      "kind": "Operator sieci skażenia",
+      "summary": "Sygnał z bunkra B-9 nie ustaje. Jego operator zna drogę do źródła emisji.",
+      "min_players": 1,
+      "max_players": 5,
+      "act": 2,
+      "enemies": [
+        {
+          "name": "Szeptacz Przekaźnika",
+          "role": "Operator nadajnika",
+          "hp": 1100,
+          "armor": 31,
+          "dodge": 15,
+          "acc": 24,
+          "attacks": [
+            {
+              "name": "Impuls zakłócający",
+              "min": 24,
+              "max": 38,
+              "power": 1,
+              "accuracy": 10,
+              "critPp": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Łowcy Martwej Ciszy",
+      "location": "Wieże nasłuchowe",
+      "difficulty": "Trudny+",
+      "kind": "Drużyna tropicieli",
+      "summary": "Dwie wieże strzegą korytarza radiowego. Para łowców broni przejścia ku stacji.",
+      "min_players": 1,
+      "max_players": 5,
+      "act": 2,
+      "enemies": [
+        {
+          "name": "Łowca Igła",
+          "role": "Strzelec wyborowy",
+          "hp": 800,
+          "armor": 22,
+          "dodge": 24,
+          "acc": 27,
+          "attacks": [
+            {
+              "name": "Precyzyjny strzał",
+              "min": 27,
+              "max": 43,
+              "power": 1,
+              "accuracy": 13,
+              "critPp": 9
+            }
+          ]
+        },
+        {
+          "name": "Łowca Kieł",
+          "role": "Nacierający tropiciel",
+          "hp": 950,
+          "armor": 36,
+          "dodge": 13,
+          "acc": 19,
+          "attacks": [
+            {
+              "name": "Salwa śrutowa",
+              "min": 23,
+              "max": 36,
+              "power": 1,
+              "accuracy": 6,
+              "critPp": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Matka Zarodników",
+      "location": "Zielnik Skażonych",
+      "difficulty": "Bardzo trudny",
+      "kind": "Mutacja biologiczna",
+      "summary": "W podziemnym ogrodzie rośnie kolonia zasilana energią anomalii.",
+      "min_players": 1,
+      "max_players": 5,
+      "act": 2,
+      "enemies": [
+        {
+          "name": "Matka Zarodników",
+          "role": "Organizm kolonijny",
+          "hp": 1900,
+          "armor": 38,
+          "dodge": 5,
+          "acc": 23,
+          "attacks": [
+            {
+              "name": "Chmura żrących zarodników",
+              "min": 31,
+              "max": 48,
+              "power": 1,
+              "accuracy": 9,
+              "critPp": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Konduktor Otchłani",
+      "location": "Podziemna linia K-4",
+      "difficulty": "Bardzo trudny",
+      "kind": "Dawny zarządca transportu",
+      "summary": "Opancerzony pociąg przewozi rdzenie anomalii ku zamkniętej śluzie.",
+      "min_players": 1,
+      "max_players": 5,
+      "act": 2,
+      "enemies": [
+        {
+          "name": "Konduktor Otchłani",
+          "role": "Dowódca transportu",
+          "hp": 1450,
+          "armor": 44,
+          "dodge": 11,
+          "acc": 28,
+          "attacks": [
+            {
+              "name": "Karabin szynowy",
+              "min": 34,
+              "max": 54,
+              "power": 1,
+              "accuracy": 10,
+              "critPp": 8
+            }
+          ]
+        },
+        {
+          "name": "Automat K-4",
+          "role": "Osłona transportu",
+          "hp": 1100,
+          "armor": 59,
+          "dodge": 4,
+          "acc": 20,
+          "attacks": [
+            {
+              "name": "Uderzenie siłownika",
+              "min": 27,
+              "max": 42,
+              "power": 1,
+              "accuracy": 4,
+              "critPp": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Oddział NUL",
+      "location": "Śluza Protokół NUL",
+      "difficulty": "Ekstremalny",
+      "kind": "Trójka strażników kwarantanny",
+      "summary": "Trzy jednostki zabezpieczają przejście do rdzenia: obrona, kontrola i eliminacja.",
+      "min_players": 1,
+      "max_players": 5,
+      "act": 2,
+      "enemies": [
+        {
+          "name": "NUL-1 Bastion",
+          "role": "Ciężki obrońca",
+          "hp": 1250,
+          "armor": 67,
+          "dodge": 3,
+          "acc": 18,
+          "attacks": [
+            {
+              "name": "Młot kwarantanny",
+              "min": 29,
+              "max": 46,
+              "power": 1,
+              "accuracy": 5,
+              "critPp": 3
+            }
+          ]
+        },
+        {
+          "name": "NUL-2 Łowca",
+          "role": "Kontroler pola",
+          "hp": 970,
+          "armor": 33,
+          "dodge": 18,
+          "acc": 31,
+          "attacks": [
+            {
+              "name": "Impuls gaśniczy",
+              "min": 26,
+              "max": 42,
+              "power": 1,
+              "accuracy": 12,
+              "critPp": 7
+            }
+          ]
+        },
+        {
+          "name": "NUL-3 Egzekutor",
+          "role": "Eliminator",
+          "hp": 1050,
+          "armor": 29,
+          "dodge": 19,
+          "acc": 35,
+          "attacks": [
+            {
+              "name": "Seria egzekucyjna",
+              "min": 36,
+              "max": 55,
+              "power": 1,
+              "accuracy": 12,
+              "critPp": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Serce Rezonatora",
+      "location": "Komora Echa",
+      "difficulty": "Ekstremalny+",
+      "kind": "Anomalny rdzeń",
+      "summary": "Finał Aktu II. Rdzeń reaguje na ludzi, a skażenie okazuje się częścią celowego procesu.",
+      "min_players": 1,
+      "max_players": 5,
+      "act": 2,
+      "enemies": [
+        {
+          "name": "Serce Rezonatora",
+          "role": "Żywy rdzeń anomalii",
+          "hp": 3700,
+          "armor": 55,
+          "dodge": 8,
+          "acc": 34,
+          "attacks": [
+            {
+              "name": "Fala rezonansowa",
+              "min": 40,
+              "max": 64,
+              "power": 1,
+              "accuracy": 11,
+              "critPp": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
