@@ -65,6 +65,21 @@ const FALLBACK_BOSS_ART={
 };
 // Zatwierdzone osobne ilustracje Aktu I: nie nadpisuj nazwami z metadanych Supabase.
 const GROUP_BOSS_ART={
+ // AKT II — zatwierdzone osobne ilustracje ekspedycyjne 07–12.
+ // Pliki WebP znajdują się w assets/bosses; integracja nie modyfikuje składów ani rozstrzygania walk.
+ '7':'boss-07-komendant-polnocnej-bramy.webp',
+ '8':'boss-08-wilki-czarnej-linii.webp',
+ '9':'boss-09-zelazny-piec.webp',
+ '10':'boss-10-straznicy-zelaznego-konwoju.webp',
+ '11':'boss-11-sad-czerwonego-placu.webp',
+ '12':'boss-12-marszalek-bezprawia.webp',
+ 'Komendant Północnej Bramy':'boss-07-komendant-polnocnej-bramy.webp',
+ 'Wilki Czarnej Linii':'boss-08-wilki-czarnej-linii.webp',
+ 'Chemik Czarnych Pieców':'boss-09-zelazny-piec.webp',
+ 'Chemik Czarnych Pieców — Żelazny Piec':'boss-09-zelazny-piec.webp',
+ 'Strażnicy Żelaznego Konwoju':'boss-10-straznicy-zelaznego-konwoju.webp',
+ 'Sąd Czerwonego Placu':'boss-11-sad-czerwonego-placu.webp',
+ 'Marszałek Bezprawia':'boss-12-marszalek-bezprawia.webp',
  '3':'boss-03-bracia-v151.webp',
  '5':'boss-05-doktor-zarazy-v151.webp',
  '6':'boss-06-straznik-bunkra-v151.webp',
