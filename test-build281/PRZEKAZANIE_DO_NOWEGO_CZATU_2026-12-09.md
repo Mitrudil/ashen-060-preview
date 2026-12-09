@@ -1,0 +1,150 @@
+# ASHEN – KRONIKI UPADKU
+## Pełne przekazanie projektu do nowego czatu
+**Stan na: 9 grudnia 2026.** Dokument jest aktualizowanym punktem odniesienia; zawsze porównuj go z bieżącym stanem repozytorium i Supabase. Nie przedstawiaj elementów planowanych jako wdrożonych.
+
+### 0. INSTRUKCJA DLA NOWEGO CZATU — PRZECZYTAJ NAJPIERW
+Jesteś kontynuatorem projektu polskiej przeglądarkowej gry **ASHEN — Kroniki Upadku**. Użytkownik jest jedynym testerem; jego krótkie „ok”, „pasuje”, „świetnie” oznacza **zgodę i polecenie dalszego działania**, a nie zatrzymanie prac ani kolejne pytanie o zgodę. Działaj samodzielnie w repozytorium i w bezpiecznych testach, pokazuj konkretne wyniki. Nie obiecuj pracy w tle.
+
+**Najważniejsza decyzja użytkownika z 9.12.2026:** **BALANS NA SAMYM KOŃCU.** Priorytet: jak najwięcej gotowych grafik, kompletne akty i lokacje, bogatsze UI, brakujące systemy rozgrywki, zawartość przed matematycznym strojeniem statystyk, szans i nagród. Aktualne statystyki Aktu III są **robocze**, nie optymalizuj ich teraz.
+
+**Drugie najważniejsze wymaganie:** regularnie dostarczaj **całą grę** oraz **szczegółowe ustalenia do nowego czatu**. Nie wysyłaj tylko różnic ani urywka opisu. Zawsze dołącz odnośnik do pełnego archiwum aktualnego commitu GitHub, dokument przekazania oraz rozróżnij: repozytorium ≠ kopia danych Supabase. Jeśli archiwum nie zostało realnie utworzone lokalnie, nie nazywaj samego dokumentu „pełną grą”.
+
+### 1. ŹRÓDŁA I LINKI
+- Repozytorium aktualnej gry: https://github.com/Mitrudil/ashen-060-preview
+- Główna gałąź: `main`
+- Gra: https://mitrudil.github.io/ashen-060-preview/test-build281/
+- Główny katalog kodu gry w repo: `test-build281/` (nie pomylić z poprzednim repo `Mitrudil/ashen-game` dla starszych wydań).
+- Potwierdzony commit po testach Aktu III: `d09694844d9215ef527b13e7ca6dbe7b2702247d`. Przy następnym przekazaniu sprawdź nowszy HEAD.
+- Pełny ZIP gry na konkretnym commicie: https://github.com/Mitrudil/ashen-060-preview/archive/d09694844d9215ef527b13e7ca6dbe7b2702247d.zip
+- Alternatywnie HEAD main: https://github.com/Mitrudil/ashen-060-preview/archive/refs/heads/main.zip
+- Folder źródeł głównych: `test-build281/js/game.js`, `expeditions.js`, `clans.js`, `cloud.js`, CSS, grafiki `assets/`, skrypty SQL `multiplayer/supabase/`.
+- **Supabase:** połączony projekt o nazwie **ASHEN**, nie myl go z projektem **alladyn-kalkulator**. W Supabase są logowanie, profile, frakcje, ekspedycje, raporty i zapisy. **Pobrany ZIP GitHub nie zawiera aktualnych rekordów bazy danych, użytkowników ani treści zapisów chmurowych.**
+- Starsze wersje i skrypty instalatorów pozostają pomocnicze. Priorytet ma `main` oraz realny stan bazy.
+
+### 2. SPOSÓB PRACY I PUBLIKACJE
+- Użytkownik oczekuje samodzielnego wdrażania kodu tekstowego przez połączone narzędzia GitHub i bezpiecznej obsługi Supabase. Grafiki binarne historycznie publikowano przez lokalne skrypty `.bat`, gdy GitHub connector nie umożliwiał bezpośredniego przesyłania obrazów. Nie twierdź, że możesz publikować binaria, jeśli tego nie przetestowano.
+- Windows: sprawdzone działające lokalne repo w `C:\Users\Komputer\Downloads\ASHEN\ASHEN_222_PUBLIKACJA_POPRAWIONY_SKRYPT\repo-ashen-060-preview`. Użytkownik wykonał `git pull origin main` i wdrożył grafiki Aktu III przez `WDROZ_AKT_III.bat`. Commit instalatora: `810578d`.
+- Instalator odmawia pracy, jeśli są nieśledzone pliki; dawny `test-build281/js/expeditions.js.BACKUP_PRZED_AKT_II` został bezpiecznie przeniesiony poza repo. Rozbieżność lokalnej gałęzi rozwiązywano `git pull origin main`.
+- Publikuj poprawki w małych, testowalnych krokach. Nie resetuj danych bez przyczyny. Wszystkie postacie i konta są testowe, ale nie jest to pozwolenie na bezrefleksyjne usuwanie.
+- Użytkownik chce **dwie paczki aktualizacji**, kiedy sensowne: pełna wersja oraz paczka podmiany, bez zbędnych plików. Przy przekazaniu do nowego czatu zawsze też wersjonowany pełny ZIP repozytorium.
+- Użytkownik chce **wyłącznie darmową grę**, bez Premium i mikropłatności.
+- Nowe funkcje zastępują stare: usuwaj przestarzałe przedmioty, bonusy i ścieżki zamiast utrzymywać martwą kompatybilność.
+- Użytkownik testuje m.in. w incognito; pamiętaj, że storage może być współdzielony z wersją produkcyjną.
+
+### 3. FABUŁA — PIĘĆ AKTÓW, RÓŻNE WĄTKI W TRYBACH
+**Obowiązuje:** `test-build281/data/ASHEN_KANON_FABULY.md`. Gra ma pięć aktów wspólnej historii:
+1. **Akt I — Prawo Popiołu**: ruiny i złomowisko, pierwsi szabrownicy, tropy Upadku.
+2. **Akt II — Żelazne Prawo / Ziemie Bezprawia**: gangi, Egzekutor, konwoje, haracze, najemnicy; bez biologicznych mutantów.
+3. **Akt III — Skażona Strefa**: kwarantanna, eksperymenty, zarodniki, mutanci, izolatoria.
+4. **Akt IV — Martwy Sektor**: według rozdziałów Starć 31–40, nie przejmuj automatycznie niezatwierdzonych pomysłów.
+5. **Akt V — Rdzeń Otchłani**: wątek najgłębszych instalacji i rdzenia, finał świata.
+
+Starcia mają **własnych** bossów: Akt II Egzekutor, Akt III Matka Skażenia, Akt IV Strażnik Zero, Akt V Serce Otchłani. **Nie powtarzaj tych samych postaci jako bossów ekspedycji.** Zwykłe Wyprawy, Starcia, Anomalie i Ekspedycje mają różne lokacje i wątki tego samego aktu. Gracz ma Dziennik odkryć do ponownego czytania fabuły.
+
+### 4. EKSPEDYCJE FRAKCYJNE — BOSOWIE 1–18
+**Akt I**: 1 Rzeźnik ze Złomowiska, 2 Kanałowy Pożeracz, 3 Trzej Bracia Rdzy, 4 Pies Theta, 5 Doktor Zarazy, 6 Strażnik Bunkra (finał B-9).
+
+**Akt II**: 7 Komendant Północnej Bramy, 8 Wilki Czarnej Linii, 9 Chemik Czarnych Pieców, 10 Strażnicy Żelaznego Konwoju, 11 Sąd Czerwonego Placu, 12 Marszałek Bezprawia (finał — Żelazna Cytadela). Grafiki 07–12 wdrożone w commit `3dbb7c0`.
+
+**Akt III — GRAFIKI I KONFIGURACJA SERWERA WDROŻONE:**
+13. **Nadzorca Czarnego Kordonu** — brama kwarantanny; dowódca + dron.
+14. **Siostry Izolatorium** — dwie zakażone sanitariuszki, różne bronie; izolatorium.
+15. **Pożeracz Zbiorników** — jedna olbrzymia bestia, zalany Zbiornik C-4.
+16. **Straż Laboratorium H-13** — trójka różnych ludzi: masywny łysy tarczownik, strzelec, starszy technik z cybernetyczną ręką; w laboratorium.
+17. **Nosiciel Pierwszego Wzoru** — pojedynczy szybki mutant **P-417** z olbrzymią zmutowaną ręką w zielonej zrujnowanej szklarni. Wybrany **konkretny** wariant, różny od ciemnych industrialnych scen.
+18. **Architekt Izolacji** — starszy naukowiec w egzoszkielecie podtrzymującym życie; podziemna centrala; finał ekspedycji Aktu III. **Nie jest Matką Skażenia**, ta należy do Starć.
+
+Wszystkie sześć wybranych obrazów 13–18 w `test-build281/assets/bosses/`, nazwanych `boss-13-...` aż `boss-18-...`, opublikowano przez użytkownika w commicie `810578d`. Osobne mapowanie w `js/expeditions.js`. Użytkownik potwierdził: „ok, działa”.
+
+W Supabase funkcja `ashen_expedition_boss` zna 1–18, `ashen_expedition_state` wyświetla 1–18, `ashen_expedition_create` akceptuje 1–18, `ashen_expedition_limits` ma robocze limity Aktu III. Migracja odzwierciedlająca wdrożony stan: `multiplayer/supabase/017_act3_bosses_13_18.sql`. **Zapis na GitHub i wdrożenie bazy to dwa oddzielne zdarzenia.** Robocze wartości nie są zatwierdzonym balansem.
+
+**Testy wykonane 9.12.2026:** Wszystkich 6 bossów przeprowadzono w bazie przez zamrożenie i rozstrzygnięcie, a następnie przez sztuczne zwycięstwo z nagrodą i odznaką organizatora. Testy były w transakcjach `BEGIN ... ROLLBACK`; **bez trwałych zmian w postaciach, nagrodach i postępie**. Serwerowy `pg_cron` `ashen-expeditions-v032` działa co minutę, ostatnie odczytane uruchomienia: sukcesy. **Nie wykonano** jeszcze normalnej walki grupowej w przeglądarce ani realistycznego balansu; nie twierdź inaczej. Stan po testach: 0 ekspedycji, nagród i odznak Aktu III; próg frakcji `highest_unlocked=12`.
+
+Pliki: `tests/ashen-act3-cycle-rollback.sql`, `tests/ashen-act3-supabase-audit.sql`, `data/AKT_III_RAPORT_KONTROLI_SERWERA.md`.
+
+**Akty IV i V:** grafiki bossów i serwerowa zawartość ekspedycji **jeszcze nie są wykonane**. Następny priorytet to ich koncepcje wizualne i grafiki, bez balansu. Najpierw porównaj z kanonem w `js/game.js`.
+
+### 5. ZASADY GRAFIK I UI (NIE NEGOCJOWAĆ BEZ POWODU)
+- Oprawa mroczna, realistyczna, postapokaliptyczna, różnorodność sylwetek i scenerii, czytelne materiały.
+- **Każdy boss osobno**, obraz 3:4, docelowo **1086 × 1448**, WebP; pełne ciało, widoczna broń i buty; zespoły przedstawiają właściwą liczbę przeciwników.
+- **Bez dekoracyjnych napisów, numerów, ramek, logotypów UI na obrazie**, ale wiarygodne **napisy świata przedstawionego** (np. LABORATORIUM H-13, SEKTOR G-3, ZBIORNIK C-4) są mile widziane.
+- **Bez cyfrowego ziarnienia, losowych kropek, sztucznego „grunge wszędzie”.** Nie przycinaj postaci w UI: `object-fit: contain`.
+- Wybrane warianty grafik są wiążące. Nie zastępuj ich ponownymi wariantami, gdy użytkownik zatwierdził konkretny obraz.
+- **UI ASHEN jako zasoby graficzne**: ramki, przyciski i ikony powinny być plikami graficznymi, nie prowizorycznymi zamiennikami CSS. Cienkie ramki, równe odstępy, teksty mieszczą się w ramach, grafiki centrowane.
+- Globalne przyciski: zielone potwierdzenia, czerwone usuwanie; ramki cieńsze w Postaci, Ekwipunku, Wyprawach, Anomaliach.
+- Pasek boczny: unikalne ikony; nie duplikować Kredytów/Złomu, które są na górnym pasku.
+- Postać: duże ikony atrybutów, przycisk „i” do opisów; punkty do rozdania w tej samej stylistyce ramki, widoczne kółko poziomu, ramka Szczęście (liczba, ikona, opis).
+- W ekwipunku: hover/klik otwiera okno bez zasłaniania przycisków; po akcji okno zamyka się; sloty broń/odzież/akcesoria/artefakty.
+- Zestawy: 10 presetów, większe numery, aktywne zielone, brakujące czerwone, nazwy wielkimi literami. Przycisk informacyjny „i” otwiera **osobny modal** z opisem bonusów, nie rozwijaną sekcję psującą przewijanie.
+- Wyprawy: odchudzone ramki i pola Trudność/Poziom/Czas, bez niepotrzebnych ikon; raport w globalnym stylu. Anomalie, Starcia i Wiadomości w spójnych ramkach.
+- Sprawdzaj przewijanie strony i nakładanie elementów, bo były wcześniej błędy.
+- Formalny standard: `data/ASHEN_STANDARD_GRAFIK_BOSSOW.md`.
+
+### 6. MECHANIKI ROZGRYWKI
+**Postać/ekwipunek**
+- Archetypy: Tropiciel, Strażnik, Technik.
+- Sloty: broń jedno-/dwuręczna (biała/palna/dystans), koszulka, kurtka/pancerz, spodnie, buty, rękawice, głowa, **trzy akcesoria** (nie pierścienie/amulet).
+- Jakość: 5 poziomów od Zwykły do Mityczny; ulepszenia +1…+5.
+- Przedmioty mogą mieć 0–3 gniazda artefaktów; przy zerze wyświetlać „Brak gniazd artefaktów”.
+- Bazowe parametry przedmiotu, **w tym liczba ataków, nie rosną od poziomu postaci**. Zmiany pochodzą z prefiksów, sufiksów, gniazd artefaktów i setów.
+- Broni dwuręcznej przypisuje się większe obrażenia i preferencję krytyka, ale matematyka balansu jest na później.
+- 10 presetów współdzieli jeden ekwipunek; raz legalnie zapisany preset można ponownie założyć bez ponownego sprawdzenia wymagań tego samego przedmiotu.
+- Akcesoria: zestawowy bonus dopiero przy **3/3**. Odzież: od 3 elementów, rośnie przy 4 i 5. Siła bonusu od **średniej jakości**, wynik jako **liczby całkowite**.
+- 15 rodzin prefiksów oraz grupy sufiksów: ofensywne, krytyczne, przebicie, szybkość, celność, obrona, uniki, regeneracja, hybrydy. Poprawna gramatyka nazw; nie kopiować nazw BloodWars.
+
+**Wyprawy**
+- Proste PvE: Ruiny osiedla, Stary szpital, Posterunek wojskowy (rozszerzać fabularnie).
+- Łupy przyznawane **automatycznie** przy zakończeniu; bez osobnego przycisku „odbierz”. **Ekwipunek zablokowany przez całą wyprawę**; Szczęście liczone z właściwej migawki, bez manipulowania sprzętem przed odbiorem.
+- Szczęście jako cecha wpływająca na jakość łupów. Wstępne prefiksy: „Odkrywczy” (odzież) i „Zdobywczy” (akcesoria), nazwy tymczasowo przyjęte, wartości niezatwierdzone. Dawny limit +15 oceniono jako zbyt niski.
+
+**Strefa Anomalii**
+- Pięć regionów, regeneracja Rezonatora: **12 / 24 / 36 / 48 / 72 h**.
+- Liczniki regionalne niezależne, ale wybór jednej anomalii blokuje wejście do innych do regeneracji.
+- Katalog artefaktów **8 rodzin × 6 wariantów = 48**, brak prefiksów/sufiksów artefaktów.
+- Rezonans liczy globalnie egzemplarze rodziny: 3 sztuki = bonus podstawowy, 6 = pełny; liczy się 6 najsilniejszych, powtórki możliwe.
+- Artefakty jako łupy **wyłącznie ze Strefy Anomalii**, nie z normalnych wypraw.
+
+**Ekspedycje frakcyjne**
+- Przy zapisaniu/dodaniu do drużyny **nie zamrażaj ekwipunku**.
+- Rozstrzygnięcie o **pełnej godzinie**; na **5 minut przed rozstrzygnięciem** migawka aktualnie założonego ekwipunku zostaje zamrożona. Do tego czasu gracz może zmieniać przedmioty.
+- Rekrutacja, limity sumy poziomów, limit aktywnych wypraw, taktyki, raporty do Wiadomości, odznaki, indywidualne łupy. Użytkownik chce możliwość kooperacyjnej walki z bossami.
+- **Nie przenoś zasady blokowania sprzętu ze zwykłych wypraw do frakcyjnych** — to dwa różne modele.
+- Nagrody: obecnie funkcja serwera ma specyficzne unikatowe łupy dla 1–3, a 4–18 używają ogólnej tabeli; rozszerzenie zawartości łupów jest **do zaprojektowania**, balans zostawić na końcu.
+
+**PvP i frakcje**
+- PvP offline/online, limit **2 ataki dziennie na tego samego przeciwnika**, reset o północy, raport do obrońcy, bez trwałej utraty PŻ.
+- Mała kradzież zasobów obrońcy, zabezpieczyć przed farmieniem.
+- Zakaz atakowania członków własnej frakcji (sprawdzenie po stronie serwera); szpiegowanie własnej frakcji dozwolone.
+- Plan „**Wywiad na Pustkowiach**”: przycisk „Wyślij zwiad” w profilu; 3 poziomy: Obserwacja (siła i styl), Rozpoznanie (części ekwipunku i bonusy), Infiltracja (szczegóły). **Nie przedstawiaj jako gotowej funkcji**.
+- PvP Online/UI: brak paginacji, gdy tylko jedna strona; usunąć testowy napis „100 profili”; miniatury awatarów/fallback postaci.
+
+**Kryjówka/frakcja**
+- Kryjówka: magazyn, sypialnia, warsztat, legowisko, garaż, ambulatorium — po pięć poziomów.
+- Osada/frakcja: budynki muszą mieć **prawidłową skalę**, nie stać na drogach, mieścić się w wyznaczonych polach; dla poziomów 1–5 dostrzegalna zmiana grafiki. Nie wycinać prymitywnie budynków z wielkiej planszy, to tworzy paski i artefakty.
+- Do rozważenia zbrojownia frakcyjna: gracze udostępniają przedmioty do wspólnej puli, zachowując własność; presety mogą odwoływać się do pożyczonych przedmiotów tylko przy aktualnej dostępności. **Plan, nie wdrożenie**.
+
+### 7. CO JEST ZATWIERDZONE, A CO NIE
+**Zatwierdzone:** fabuła pięciu aktów i równoległych wątków, wybór i publikacja grafik 1–18, reguły blokad ekwipunku (różne dla PvE i frakcji), zestawy, artefakty i rezonans, Szczęście w Postaci, globalne przyciski, cienkie ramki, brak płatności, testy na darmowym Supabase, aktywny cron.
+**Robocze:** dokładne wartości statystyk bossów, ekonomia i szanse nagród, wartości prefiksów Szczęścia, projekt bossów Aktu IV/V oraz nowe unikalne łupy.
+**Nie wdrożone lub niepotwierdzone:** finałowa zawartość Aktów IV/V, „Wywiad na Pustkowiach”, zbrojownia frakcyjna, przeglądarkowy test realnej ekspedycji 13–18, pełny balans.
+
+### 8. KOLEJNOŚĆ DALSZYCH PRAC (DECYZJA UŻYTKOWNIKA)
+1. **Akt IV — Martwy Sektor:** odczytać kanon Starć z `js/game.js`, zaprojektować sześć odrębnych bossów **19–24** ekspedycji (z uwzględnieniem Strażnika Zero jako bossa Starć), potem osobne obrazy 3:4 i wdrożenie.
+2. **Akt V — Rdzeń Otchłani:** analogicznie sześć bossów **25–30**, nie dublować Serca Otchłani.
+3. Grafiki lokacji Starć, Wypraw, Anomalii, Ekspedycji, ikon i ramek; brakujące systemy (zwiad, rozwój frakcji, przedmioty, interfejs).
+4. Domknąć zawartość pięciu aktów, przetestować funkcjonalność.
+5. **Balans dopiero na końcu.**
+
+Można zmieniać kolejność prac graficznych na życzenie użytkownika. Nie używaj starych list projektowych 30 bossów jako definitywnego kanonu bez sprawdzenia ostatnich decyzji i kodu.
+
+### 9. WAŻNE ZASADY BEZPIECZEŃSTWA I WIARYGODNOŚCI
+- Nie przekazuj kluczy Supabase `service_role`, haseł ani danych osobowych.
+- W testach SQL używaj transakcji `BEGIN ... ROLLBACK` i sprawdzaj po nich brak trwałych rekordów; symulacje nie są testem uczciwego balansu.
+- Przy modyfikacji bazy najpierw porównaj bieżące definicje funkcji. Stare kopie SQL nie mogą ślepo nadpisywać nowszych funkcji.
+- To, że archiwum zawiera SQL migracji, **nie oznacza, że zawiera pełną kopię bazy Supabase**. Kopia SQL i dane użytkowników to różne rzeczy.
+- Odnotowuj konkretne commity GitHub i rzeczywiście przeprowadzone testy. „Nie sprawdzono” jest lepsze niż fikcyjne „działa”.
+- Jeżeli grafika została zaakceptowana, **przejdź do następnej**, nie generuj ponownie tej samej postaci.
+- **Po większym etapie i przy zmianie czatu: odśwież ten dokument i podaj pełny ZIP gry.**
+
+### 10. PIERWSZA WIADOMOŚĆ DO NOWEGO CZATU
+„Kontynuujemy ASHEN — Kroniki Upadku. Przeczytaj plik `PRZEKAZANIE_DO_NOWEGO_CZATU_2026-12-09.md`, `ASHEN_KANON_FABULY.md`, `ASHEN_STANDARD_GRAFIK_BOSSOW.md` oraz sprawdź bieżący stan repo `Mitrudil/ashen-060-preview` i Supabase ASHEN. Mamy bossów ekspedycji 1–18, Akt III opublikowany i przetestowany na serwerze w transakcjach ROLLBACK. Teraz najpierw grafiki i zawartość Aktu IV/V, interfejs i brakujące funkcje. **Balans zostawiamy na sam koniec.** Krótkie «ok» to polecenie kontynuowania. Po każdym etapie aktualizuj pełny ZIP gry i dokument przekazania. Nie pytaj o fakty już zawarte w przekazaniu.”
