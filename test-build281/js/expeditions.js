@@ -116,7 +116,16 @@ const ASHEN_ACT_IV_ART = Object.freeze({
   '23':'boss-23-widmowy-operator.webp',
   '24':'boss-24-marszalek-gluchej-sieci.webp'
 });
-function bossCardPortraitFile(entity,bossId){const act4=ASHEN_ACT_IV_ART[String(entity?.id||bossId||'')];if(act4)return act4;const act3=ASHEN_ACT_III_ART[String(entity?.id||bossId||'')];if(act3)return act3;const act2=ASHEN_ACT_II_ART[String(entity?.id||bossId||'')];if(act2)return act2;return GROUP_BOSS_ART[String(entity?.id||bossId||'')]||GROUP_BOSS_ART[String(entity?.name||'')]||entity?.portraitGroup||bossPortraitFile(entity,bossId)}
+// ASHEN_ACT_V_BOSS_ART_V1 — zatwierdzone osobne ilustracje 25–30.
+const ASHEN_ACT_V_ART = Object.freeze({
+  '25':'boss-25-zniwiarz-szybow.webp',
+  '26':'boss-26-straznik-reaktora.webp',
+  '27':'boss-27-eksperyment-omega.webp',
+  '28':'boss-28-kaplan-otchlani.webp',
+  '29':'boss-29-awatar-skazenia.webp',
+  '30':'boss-30-herold-otchlani.webp'
+});
+function bossCardPortraitFile(entity,bossId){const act5=ASHEN_ACT_V_ART[String(entity?.id||bossId||'')];if(act5)return act5;const act4=ASHEN_ACT_IV_ART[String(entity?.id||bossId||'')];if(act4)return act4;const act3=ASHEN_ACT_III_ART[String(entity?.id||bossId||'')];if(act3)return act3;const act2=ASHEN_ACT_II_ART[String(entity?.id||bossId||'')];if(act2)return act2;return GROUP_BOSS_ART[String(entity?.id||bossId||'')]||GROUP_BOSS_ART[String(entity?.name||'')]||entity?.portraitGroup||bossPortraitFile(entity,bossId)}
 function bossImage(file,alt,cls=''){return file?`<div class="${cls||'expedition-boss-art'}"><img src="./assets/bosses/${esc(file)}" alt="${esc(alt||'Boss')}" loading="lazy"></div>`:''}
 function enemyPortrait(enemy,index,bossId){const file=bossPortraitFile(enemy,bossId);return file?`<div class="expedition-enemy-portrait"><img src="./assets/bosses/${esc(file)}" alt="${esc(enemy?.name||'Wróg')}" loading="lazy"></div>`:`<div class="expedition-enemy-avatar">☠<span>${index+1}</span></div>`}
 function totalsRows(totals=[]){return totals.map((t,i)=>`<tr><td>${i+1}</td><td>${Number(t.attempts)||0}</td><td>${Number(t.hits)||0}</td><td>${Number(t.misses)||0}</td><td>${Number(t.critical)||0}</td><td>${Number(t.damage)||0}</td></tr>`).join('')}
