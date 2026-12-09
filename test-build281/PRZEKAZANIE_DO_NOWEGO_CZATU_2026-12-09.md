@@ -1,5 +1,15 @@
+## SYPIALNIA — PUBLIKACJA GRAFIK 1–5 POTWIERDZONA (9.12.2026)
+Instalator `WDROZ_SYPIALNIE.bat` zgłosił: `OPUBLIKOWANO: 5 nowych grafik Sypialni (1-5) w main.` i `Kopie poprzednich grafik: KOPIA_STARYCH_GRAFIK`.
+Niezależna kontrola GitHub API potwierdziła pięć plików w `test-build281/assets/bunker/rooms/` na gałęzi `main` (head publikacji `d98746163dacc960c23098a2f752c4dcad241ac6`):
+- `bedroom-level1.webp` — 172580 bajtów, SHA blob `d1cc4b8e54584234a16c0340dfbeba4d3bd43b5d`
+- `bedroom-level2.webp` — 242160 bajtów, SHA blob `4067ec121ea22d3c126a4d53aa35441b5016b200`
+- `bedroom-level3.webp` — 225594 bajty, SHA blob `0ace8deac8e4c0f69fa9832b17c084bed715fb54`
+- `bedroom-level4.webp` — 281128 bajtów, SHA blob `949c0a3c63771cc0c7140708c8b426025d9da42f`
+- `bedroom-level5.webp` — 325624 bajty, SHA blob `de0ed974693a76431fb64decb0a6583b42ddf042`
+**Nie potrzeba ponownego instalatora.** Kod `bedroomBackgroundByLevel` ma już wersjonowanie obrazów `sypialnia-nowa-seria-20261209`. Kryjówka, bonusy i zapisy niezmienione. Nie potwierdzano jeszcze ręcznie wyglądu w przeglądarce ani układu responsywnego. Następny pakiet: po obejrzeniu Sypialni w działającej grze przejść do następnego pomieszczenia Schronu 17 (np. Magazyn) i 5 osobnych scen w spójnym układzie, bez kolaży i wycinania. Bilansowanie wyłącznie na końcu.
+
 ## NOWA SERIA SYPIALNI — GRAFIKI 1–5, INSTALATOR (9 grudnia 2026)
-Użytkownik **zatwierdził cały zestaw pięciu osobnych ilustracji Sypialni** i poprosił o podmianę w grze. Nowe grafiki są w paczce lokalnej `ASHEN_SYPIALNIA_1-5_WDROZENIE.zip`; załączona paczka zawiera instalator `WDROZ_SYPIALNIE.bat`, obraz kontrolny, pliki WebP 1600×900 i SHA256. Instalator pobiera aktualny `main`, zachowuje kopię pięciu starych grafik i zastępuje `test-build281/assets/bunker/rooms/bedroom-level1.webp` … `bedroom-level5.webp`, po czym publikuje zmianę w GitHub. **Ważne: publikacja obrazów NIE JEST jeszcze potwierdzona; dopóki użytkownik nie uruchomi instalatora i nie zweryfikujemy GitHub API, stare grafiki mogą nadal być widoczne na stronie.**
+Użytkownik **zatwierdził cały zestaw pięciu osobnych ilustracji Sypialni** i poprosił o podmianę w grze. Nowe grafiki są w paczce lokalnej `ASHEN_SYPIALNIA_1-5_WDROZENIE.zip`; załączona paczka zawiera instalator `WDROZ_SYPIALNIE.bat`, obraz kontrolny, pliki WebP 1600×900 i SHA256. Instalator pobiera aktualny `main`, zachowuje kopię pięciu starych grafik i zastępuje `test-build281/assets/bunker/rooms/bedroom-level1.webp` … `bedroom-level5.webp`, po czym publikuje zmianę w GitHub. **Publikacja pięciu obrazów potwierdzona na GitHub API 9 grudnia 2026; nie uruchamiać instalatora ponownie.**
 Wybór źródeł zatwierdzonej progresji (każda osobną sceną, bez kadrowania kolaży):
 1. `ponure_schronienie_w_bunkrze.png` — bardzo surowa, pusta kwatera.
 2. `sypialnia_bunkra_poziomu_2.png` — prosty regał, biurko i łóżko.
