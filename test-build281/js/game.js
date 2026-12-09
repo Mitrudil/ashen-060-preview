@@ -4883,12 +4883,12 @@ function hideoutSvgThing(slot,id){if(id==='none')return '';
  if(id==='trophy')content=`<path d="M-8 -82 h16 v50 h-16z" fill="#7c8b83"/><path d="M-43 -59 Q-23 -80 0 -62 Q23 -80 43 -59 Q51 -28 23 -17 L12 5 H-12 L-23 -17 Q-51 -28 -43 -59Z" fill="#695d4d" stroke="#b8a17d" stroke-width="5"/><path d="M-13 14 H13 L20 57 H-20 Z" fill="#726452"/><path d="M-33 65 H33" stroke="#b8a17d" stroke-width="9"/>`;
  return content?`<g transform="translate(${slot==='left'?218:slot==='center'?488:slot==='right'?759:480} ${slot==='wall'?174:405})">${content}</g>`:'';
 }
-const bedroomBackgroundByLevel=lvl=>`./assets/bunker/rooms/bedroom-level${Math.max(1,Math.min(5,lvl))}.webp?v=0.1.54.2`;
+const bedroomBackgroundByLevel=lvl=>`./assets/bunker/rooms/bedroom-level${Math.max(1,Math.min(5,lvl))}.webp?v=${APP_VERSION}`;
 function hideoutScene(h){
  const lvl=roomLevel('bedroom');
- const roomLabel=lvl===1?'Poziom 1 — surowa sypialnia':lvl===2?'Poziom 2 — odnowiona sypialnia':'Poziom 3 — wyposażona sypialnia';
+ const roomLabel=['Poziom 1 — surowa sypialnia','Poziom 2 — odnowiona sypialnia','Poziom 3 — wyposażona sypialnia','Poziom 4 — rozbudowana sypialnia','Poziom 5 — w pełni rozwinięta sypialnia'][lvl-1];
  // Cała scena pochodzi z jednej gotowej ilustracji. Żadnych nakładek z meblami.
- return `<svg viewBox="0 0 960 540" role="img" aria-label="Sypialnia Schronu 17: ${roomLabel}" xmlns="http://www.w3.org/2000/svg"><rect width="960" height="540" fill="#151b20"/><image href="${bedroomBackgroundByLevel(lvl)}" x="0" y="0" width="960" height="540" preserveAspectRatio="xMidYMid slice"/></svg>`;
+ return `<svg viewBox="0 0 960 540" role="img" aria-label="Sypialnia Schronu 17: ${roomLabel}" xmlns="http://www.w3.org/2000/svg"><rect width="960" height="540" fill="#151b20"/><image href="${bedroomBackgroundByLevel(lvl)}" x="0" y="0" width="960" height="540" preserveAspectRatio="xMidYMid meet"/></svg>`;
 }
 
 function hideoutChoice(key,current){return `<div class="hideout-group"><h3>${({left:'Lewa strona pomieszczenia',center:'Środek pomieszczenia',right:'Prawa strona pomieszczenia',wall:'Dekoracja ścienna',light:'Oświetlenie'})[key]}</h3><div class="hideout-choice">${HIDEOUT_OPTIONS[key].map(([id,title])=>`<button type="button" data-hideout-slot="${key}" data-hideout-item="${id}" class="${id===current?'selected':''}" aria-pressed="${id===current}">${escape(title)}</button>`).join('')}</div></div>`}
