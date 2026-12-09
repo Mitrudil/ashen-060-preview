@@ -107,7 +107,16 @@ const ASHEN_ACT_III_ART = Object.freeze({
   '17':'boss-17-nosiciel-pierwszego-wzoru.webp',
   '18':'boss-18-architekt-izolacji.webp'
 });
-function bossCardPortraitFile(entity,bossId){const act3=ASHEN_ACT_III_ART[String(entity?.id||bossId||'')];if(act3)return act3;const act2=ASHEN_ACT_II_ART[String(entity?.id||bossId||'')];if(act2)return act2;return GROUP_BOSS_ART[String(entity?.id||bossId||'')]||GROUP_BOSS_ART[String(entity?.name||'')]||entity?.portraitGroup||bossPortraitFile(entity,bossId)}
+// ASHEN_ACT_IV_BOSS_ART_V1 — osobne grafiki wybrane przez testera; balans niezmieniony.
+const ASHEN_ACT_IV_ART = Object.freeze({
+  '19':'boss-19-naczelnik-sluz.webp',
+  '20':'boss-20-patrol-czerwonego-sygnalu.webp',
+  '21':'boss-21-zelazny-cerber.webp',
+  '22':'boss-22-oddzial-protokol-nocny.webp',
+  '23':'boss-23-widmowy-operator.webp',
+  '24':'boss-24-marszalek-gluchej-sieci.webp'
+});
+function bossCardPortraitFile(entity,bossId){const act4=ASHEN_ACT_IV_ART[String(entity?.id||bossId||'')];if(act4)return act4;const act3=ASHEN_ACT_III_ART[String(entity?.id||bossId||'')];if(act3)return act3;const act2=ASHEN_ACT_II_ART[String(entity?.id||bossId||'')];if(act2)return act2;return GROUP_BOSS_ART[String(entity?.id||bossId||'')]||GROUP_BOSS_ART[String(entity?.name||'')]||entity?.portraitGroup||bossPortraitFile(entity,bossId)}
 function bossImage(file,alt,cls=''){return file?`<div class="${cls||'expedition-boss-art'}"><img src="./assets/bosses/${esc(file)}" alt="${esc(alt||'Boss')}" loading="lazy"></div>`:''}
 function enemyPortrait(enemy,index,bossId){const file=bossPortraitFile(enemy,bossId);return file?`<div class="expedition-enemy-portrait"><img src="./assets/bosses/${esc(file)}" alt="${esc(enemy?.name||'Wróg')}" loading="lazy"></div>`:`<div class="expedition-enemy-avatar">☠<span>${index+1}</span></div>`}
 function totalsRows(totals=[]){return totals.map((t,i)=>`<tr><td>${i+1}</td><td>${Number(t.attempts)||0}</td><td>${Number(t.hits)||0}</td><td>${Number(t.misses)||0}</td><td>${Number(t.critical)||0}</td><td>${Number(t.damage)||0}</td></tr>`).join('')}
