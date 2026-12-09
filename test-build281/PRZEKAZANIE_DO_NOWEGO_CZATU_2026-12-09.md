@@ -1,6 +1,6 @@
 # ASHEN – KRONIKI UPADKU
 ## Pełne przekazanie projektu do nowego czatu
-**Stan na: 9 grudnia 2026.** Dokument jest aktualizowanym punktem odniesienia; zawsze porównuj go z bieżącym stanem repozytorium i Supabase. Nie przedstawiaj elementów planowanych jako wdrożonych.
+**Stan na: 9 grudnia 2026 — aktualizacja po rozpoczęciu wdrażania Aktu IV.** Dokument jest aktualizowanym punktem odniesienia; zawsze porównuj go z bieżącym stanem repozytorium i Supabase. Nie przedstawiaj elementów planowanych jako wdrożonych.
 
 ### 0. INSTRUKCJA DLA NOWEGO CZATU — PRZECZYTAJ NAJPIERW
 Jesteś kontynuatorem projektu polskiej przeglądarkowej gry **ASHEN — Kroniki Upadku**. Użytkownik jest jedynym testerem; jego krótkie „ok”, „pasuje”, „świetnie” oznacza **zgodę i polecenie dalszego działania**, a nie zatrzymanie prac ani kolejne pytanie o zgodę. Działaj samodzielnie w repozytorium i w bezpiecznych testach, pokazuj konkretne wyniki. Nie obiecuj pracy w tle.
@@ -62,7 +62,7 @@ W Supabase funkcja `ashen_expedition_boss` zna 1–18, `ashen_expedition_state` 
 
 Pliki: `tests/ashen-act3-cycle-rollback.sql`, `tests/ashen-act3-supabase-audit.sql`, `data/AKT_III_RAPORT_KONTROLI_SERWERA.md`.
 
-**Akty IV i V:** grafiki bossów i serwerowa zawartość ekspedycji **jeszcze nie są wykonane**. Następny priorytet to ich koncepcje wizualne i grafiki, bez balansu. Najpierw porównaj z kanonem w `js/game.js`.
+**Akt IV:** grafiki 19–24 zostały zatwierdzone, katalog i serwerowa zawartość wdrożone. Przed ogłoszeniem pełnej publikacji sprawdź obecność sześciu plików WebP w repozytorium i wykonanie lokalnego instalatora. **Akt V:** grafiki i serwer jeszcze nie są wykonane. Następny priorytet po wdrożeniu obrazów Aktu IV to osobne ilustracje 25–30, bez balansu.
 
 ### 5. ZASADY GRAFIK I UI (NIE NEGOCJOWAĆ BEZ POWODU)
 - Oprawa mroczna, realistyczna, postapokaliptyczna, różnorodność sylwetek i scenerii, czytelne materiały.
@@ -129,7 +129,7 @@ Pliki: `tests/ashen-act3-cycle-rollback.sql`, `tests/ashen-act3-supabase-audit.s
 **Nie wdrożone lub niepotwierdzone:** finałowa zawartość Aktów IV/V, „Wywiad na Pustkowiach”, zbrojownia frakcyjna, przeglądarkowy test realnej ekspedycji 13–18, pełny balans.
 
 ### 8. KOLEJNOŚĆ DALSZYCH PRAC (DECYZJA UŻYTKOWNIKA)
-1. **Akt IV — Martwy Sektor:** odczytać kanon Starć z `js/game.js`, zaprojektować sześć odrębnych bossów **19–24** ekspedycji (z uwzględnieniem Strażnika Zero jako bossa Starć), potem osobne obrazy 3:4 i wdrożenie.
+1. **Akt IV — Martwy Sektor:** sześć postaci **19–24** i mapowanie są gotowe, Supabase wdrożony; dokończyć publikację 6 WebP przez instalator użytkownika i niezależnie potwierdzić obecność w GitHub.
 2. **Akt V — Rdzeń Otchłani:** analogicznie sześć bossów **25–30**, nie dublować Serca Otchłani.
 3. Grafiki lokacji Starć, Wypraw, Anomalii, Ekspedycji, ikon i ramek; brakujące systemy (zwiad, rozwój frakcji, przedmioty, interfejs).
 4. Domknąć zawartość pięciu aktów, przetestować funkcjonalność.
@@ -146,5 +146,15 @@ Można zmieniać kolejność prac graficznych na życzenie użytkownika. Nie uż
 - Jeżeli grafika została zaakceptowana, **przejdź do następnej**, nie generuj ponownie tej samej postaci.
 - **Po większym etapie i przy zmianie czatu: odśwież ten dokument i podaj pełny ZIP gry.**
 
+### Aktualizacja 9.12.2026 — AKT IV WDROŻONY PO STRONIE SERWERA
+- **Bossowie 19–24 są już zdefiniowani w Supabase ASHEN:** 19 Naczelnik Śluz (1), 20 Patrol Czerwonego Sygnału (2), 21 Żelazny Cerber (1), 22 Oddział Protokół Nocny (3), 23 Widmowy Operator (1), 24 Marszałek Głuchej Sieci (1).
+- Funkcje `ashen_expedition_boss`, `ashen_expedition_limits`, `ashen_expedition_state`, `ashen_expedition_create` rozszerzone do 24. Ograniczenia CHECK dla boss_id i progu odblokowania rozszerzono do 30 na przyszły Akt V; resolver podnosi próg do 30. Migracja: `test-build281/multiplayer/supabase/018_act4_bosses_19_24.sql`. Test SQL 18–24 pomyślny przed wdrożeniem, odczyt 24/24 poprawny po wdrożeniu.
+- `test-build281/js/expeditions.js` ma mapowanie portretów 19–24. **Binarnych WebP nie opublikowano jeszcze na GitHubie automatycznie**: przygotowano osobną paczkę z sześcioma zatwierdzonymi plikami i skryptem `WDROZ_AKT_IV.bat`. Sprawdź najnowszy stan repo (czy pliki 19–24 są już obecne) zanim ogłosisz kompletne wdrożenie.
+- Wybrane warianty grafik: #19 agresywny Naczelnik ze zdjęcia `Postapokaliptyczny strażnik bunkra-3.webp` (śluza Z-03); #20 dwóch odmiennych patrolowców — smukły zwiadowca, ciężki strzelec (Z-04); #21 mniejszy szum, czworonożny robot z działem na grzbiecie (Z-04); #22 snajper, ciężki tarczownik, inżynierka z terminalem (Z-04), wybrano wersję po redukcji szumu; #23 lewitujący, częściowo przezroczysty Widmowy Operator w centrali z czerwonymi monitorami — **ta wersja**, nie człowiek z tabletem; #24 **ostatnio wybrany** Marszałek: łysy dowódca w poszarpanym płaszczu, krzyczący z uniesioną dłonią i ciężką bronią, czerwone światła i ekran mapy; użytkownik wybrał ten wariant zamiast wcześniejszego z zieloną bronią.
+- **Nie zastępuj tych wybranych obrazów kolażami.** Powstałe wcześniej plansze zbiorcze Aktu IV/V były błędnymi generacjami, nie są zatwierdzonymi assetami gry.
+- **Balansem nie zajmujemy się teraz**: wartości parametrów 19–24 to placeholdery, wyraźnie robocze.
+- **Następny kierunek**: po opublikowaniu i zweryfikowaniu grafik 19–24 przygotować sześć **osobnych** bossów 25–30 do Aktu V; sprawdzić kanon Starć 41–50 i nie kopiować Serca Otchłani.
+- **Kopie nowy czat**: po każdym większym etapie dostarczać bieżące archiwum `main` z GitHub oraz aktualizowany dokument. Lokalne paczki ZIP grafik to dodatek — nie zastępują pełnej gry.
+
 ### 10. PIERWSZA WIADOMOŚĆ DO NOWEGO CZATU
-„Kontynuujemy ASHEN — Kroniki Upadku. Przeczytaj plik `PRZEKAZANIE_DO_NOWEGO_CZATU_2026-12-09.md`, `ASHEN_KANON_FABULY.md`, `ASHEN_STANDARD_GRAFIK_BOSSOW.md` oraz sprawdź bieżący stan repo `Mitrudil/ashen-060-preview` i Supabase ASHEN. Mamy bossów ekspedycji 1–18, Akt III opublikowany i przetestowany na serwerze w transakcjach ROLLBACK. Teraz najpierw grafiki i zawartość Aktu IV/V, interfejs i brakujące funkcje. **Balans zostawiamy na sam koniec.** Krótkie «ok» to polecenie kontynuowania. Po każdym etapie aktualizuj pełny ZIP gry i dokument przekazania. Nie pytaj o fakty już zawarte w przekazaniu.”
+„Kontynuujemy ASHEN — Kroniki Upadku. Przeczytaj plik `PRZEKAZANIE_DO_NOWEGO_CZATU_2026-12-09.md`, `ASHEN_KANON_FABULY.md`, `ASHEN_STANDARD_GRAFIK_BOSSOW.md` oraz sprawdź bieżący stan repo `Mitrudil/ashen-060-preview` i Supabase ASHEN. Mamy bossów ekspedycji 1–24 na serwerze, Akt III opublikowany i przetestowany, Akt IV czeka na potwierdzenie publikacji sześciu obrazów WebP przez instalator; następnie Akt V, interfejs i brakujące funkcje. **Balans zostawiamy na sam koniec.** Krótkie «ok» to polecenie kontynuowania. Po każdym etapie aktualizuj pełny ZIP gry i dokument przekazania. Nie pytaj o fakty już zawarte w przekazaniu.”
