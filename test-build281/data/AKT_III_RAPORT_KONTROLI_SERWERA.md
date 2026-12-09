@@ -17,7 +17,8 @@
 - Dodatkowo wykonano sześć **sztucznych zwycięstw** ze wzmocnioną kopią migawki **wewnątrz transakcji** (bez zmiany profilu postaci): każdy boss 13–18 przyznał dokładnie **jedną nagrodę, jedną odznakę organizatora** i zwiększył próg odblokowania.
 - Wykonano `ROLLBACK`; ponowna kontrola potwierdziła **0 utworzonych na stałe wypraw Aktu III oraz 0 aktywnych wypraw**.
 - Skrypt do powtarzania testu: `tests/ashen-act3-cycle-rollback.sql`. Test może zwiększyć sam licznik sekwencji identyfikatorów — to nie są nowe rekordy.
-- Test nie mierzy uczciwości balansu, ponieważ ścieżka zwycięstwa używa syntetycznych atrybutów. Nie zastępuje testu rozstrzygnięcia przez cykliczny harmonogram CRON o faktycznej pełnej godzinie.
+- Test nie mierzy uczciwości balansu, ponieważ ścieżka zwycięstwa używa syntetycznych atrybutów. Nie zastępuje end-to-end rzeczywistej ekspedycji o pełnej godzinie.
+- Harmonogram `pg_cron` jest aktywny: zadanie `ashen-expeditions-v032` uruchamia `public.ashen_expedition_process_due()` **co minutę**, a osiem ostatnich sprawdzonych wykonań ma status `succeeded` (9.12.2026, 20:16–20:23 UTC). Dowodzi to działania schedulera, ale nie potwierdza jeszcze rozstrzygnięcia rzeczywistej ekspedycji Aktu III.
 
 ## Ograniczenia i następne kroki
 - W momencie kontroli **brak utworzonych ekspedycji 13–18**; liczba rozstrzygniętych walk Aktu III = **0**.
@@ -28,6 +29,6 @@
 - Wykonane testy SQL nie modyfikowały kont, postaci, nagród ani istniejących walk.
 
 ## Następny pakiet prac
-1. Sprawdzić rzeczywiste uruchomienie harmonogramu CRON podczas zaplanowanej pełnej godziny oraz UI przeglądarkowe (nie wykonywano jeszcze).
+1. Harmonogram CRON sprawdzony i aktywny; pozostał test rzeczywistego rozstrzygnięcia jednej ekspedycji Aktu III i UI przeglądarkowego.
 2. Przeprowadzić legalną ekspedycję bossa 13 po zdobyciu wymaganego postępu; bez sztucznego odblokowywania frakcji.
 3. Zaprojektować osobne łupy, unikatowe przedmioty i balans Aktu III; obecny system daje bossom 13–18 ogólne nagrody.
