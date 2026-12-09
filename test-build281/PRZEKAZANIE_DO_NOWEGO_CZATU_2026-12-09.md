@@ -1,6 +1,24 @@
+## AKT V — NAJNOWSZA AKTUALIZACJA 9.12.2026
+**Stan:** 30/30 bossów skonfigurowanych w Supabase ASHEN, mapowanie portretów 25–30 dodane do `test-build281/js/expeditions.js`. Migracja: `test-build281/multiplayer/supabase/020_act5_bosses_25_30.sql`. Test SQL 24–30 przed migracją i odczyt 30/30 po migracji pomyślny. Sześć sztucznych zwycięstw 25–30 przez zamrożenie składu, rozstrzygnięcie, odznakę, indywidualny łup i progresję: **przetestowano z `BEGIN ... ROLLBACK`**, bez trwałej ingerencji w konta lub ekwipunek. Nie przeprowadzono realnego przeglądarkowego testu Actu V. Balans odkładamy na sam koniec, parametry są jedynie roboczymi wartościami technicznymi.
+
+**WYBRANE OSOBNE GRAFIKI 25–30 (każda 1086 × 1448, docelowo WebP):**
+1. **25 Żniwiarz Szybów** — **pierwsza** wersja z ciepłym oświetleniem szybu i żółtymi akcentami; drapieżny półmechaniczny łowca z chwytną dłonią i mechanicznymi nogami. Nie zastępować późniejszymi podobnymi wariantami.
+2. **26 Strażnik Reaktora** — wybrany **dwunożny potężny robot R-01 z działami w ramionach**, stojący w ciemnej hali z czerwono-pomarańczowym reaktorem. Nie mylić z kilkoma niezaakceptowanymi lewitującymi kulami.
+3. **27 Eksperyment Omega** — olbrzymi mutant z pojemnikami czerwonego płynu w czerwono oświetlonym laboratorium.
+4. **28 Kapłan Otchłani** — zatwierdzona **ciemniejsza** wersja kapłana w zniszczonych szatach, z laską i umiarkowaną turkusową poświatą, bez prześwietlonej niebieskiej aureoli.
+5. **29 Awatar Skażenia** — **pierwsza** wersja ogromnego potwora o popękanym pancerzu, zielonym świecącym rdzeniu klatki piersiowej i toksycznej zielonej mgle. Późniejsze wersje z poprawkami szumu odrzucono.
+6. **30 Herold Otchłani** — **drugi** czytelniejszy wariant ogromnego biomechanicznego kolosa z turkusową energią w piersi i oczach, wyraźniejszym, mniej nakrapianym pancerzem. Klimat poprzedniego wariantu nieco mroczniejszy, ale użytkownik ostatecznie wybrał drugi ze względu na czytelność w grze. Robocza nazwa `Herold Otchłani` odrębna od `Serce Otchłani` — to ostatnie jest finałem Starć (poziom 50).
+
+**OPRAWA CAŁEGO AKTU:** przeciwnicy ze Starć 41–50 mają częste chłodne niebiesko-turkusowe akcenty. W przyszłości można subtelnie ujednolicić kolorystyczną tożsamość Starć i Ekspedycji, ale **nie przerabiać obecnie zatwierdzonych wizerunków**. Nie zwiększać ziarna przez słowa `gritty/ultra-detailed` przy generowaniu.
+
+**Publikacja WebP:** zebrano te sześć dokładnych zatwierdzonych grafik w paczce `ASHEN_AKT_V_GRAFIKI_25-30_I_PRZEKAZANIE.zip`, razem z `WDROZ_AKT_V.bat`, PowerShell i sumami SHA256. Po uruchomieniu instalatora sprawdzić w GitHub `main` istnienie plików `boss-25-zniwiarz-szybow.webp`, `boss-26-straznik-reaktora.webp`, `boss-27-eksperyment-omega.webp`, `boss-28-kaplan-otchlani.webp`, `boss-29-awatar-skazenia.webp`, `boss-30-herold-otchlani.webp`. **Nie twierdzić, że obrazy już są opublikowane, dopóki kontrola GitHub tego nie potwierdzi.**
+
+**DALSZY PRIORYTET PO ZAMKNIĘCIU AKTU V:** lokacje i grafiki UI, urozmaicenie mechanik, zwiad i frakcje, spójność fabularna, pełna lista łupów. Balans na końcu. **Ważne:** po każdym większym etapie dostarczać pełny ZIP repozytorium i aktualne pełne ustalenia, nie jedynie paczkę różnic.
+
+
 # ASHEN – KRONIKI UPADKU
 ## Pełne przekazanie projektu do nowego czatu
-**Stan na: 9 grudnia 2026 — aktualizacja po rozpoczęciu wdrażania Aktu IV.** Dokument jest aktualizowanym punktem odniesienia; zawsze porównuj go z bieżącym stanem repozytorium i Supabase. Nie przedstawiaj elementów planowanych jako wdrożonych.
+**Stan na: 9 grudnia 2026 — aktualizacja po wdrożeniu serwerowym Aktu V.** Dokument jest aktualizowanym punktem odniesienia; zawsze porównuj go z bieżącym stanem repozytorium i Supabase. Nie przedstawiaj elementów planowanych jako wdrożonych.
 
 ### 0. INSTRUKCJA DLA NOWEGO CZATU — PRZECZYTAJ NAJPIERW
 Jesteś kontynuatorem projektu polskiej przeglądarkowej gry **ASHEN — Kroniki Upadku**. Użytkownik jest jedynym testerem; jego krótkie „ok”, „pasuje”, „świetnie” oznacza **zgodę i polecenie dalszego działania**, a nie zatrzymanie prac ani kolejne pytanie o zgodę. Działaj samodzielnie w repozytorium i w bezpiecznych testach, pokazuj konkretne wyniki. Nie obiecuj pracy w tle.
