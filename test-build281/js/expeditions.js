@@ -89,7 +89,16 @@ function hpEnemy(v,m){const value=Math.max(0,Number(v)||0),max=Math.max(1,Number
 function hpLabel(v,m){return `${Math.max(0,Math.round(Number(v)||0))} / ${Math.max(1,Math.round(Number(m)||1))}`}
 function portrait(profile){const origin=['scout','fighter','tech'].includes(profile?.origin)?profile.origin:'scout';const gender=profile?.gender==='female'?'f':'m';return `<img src="./assets/characters/${origin}-${gender}-full.png" alt="${esc(profile?.name||'Postać')}" loading="lazy">`}
 function bossPortraitFile(entity,bossId){const id=String(entity?.id||bossId||'');if((id==='5'||id==='6')&&GROUP_BOSS_ART[id])return GROUP_BOSS_ART[id];return entity?.portrait||FALLBACK_BOSS_ART[String(entity?.name||'')]||FALLBACK_BOSS_ART[id]||''}
-function bossCardPortraitFile(entity,bossId){return GROUP_BOSS_ART[String(entity?.id||bossId||'')]||GROUP_BOSS_ART[String(entity?.name||'')]||entity?.portraitGroup||bossPortraitFile(entity,bossId)}
+// ASHEN_ACT_II_BOSS_ART_V1 â€” zatwierdzone ilustracje kart i aktywnych ekspedycji.
+const ASHEN_ACT_II_ART = Object.freeze({
+  '7':'boss-07-komendant-polnocnej-bramy.webp',
+  '8':'boss-08-wilki-czarnej-linii.webp',
+  '9':'boss-09-zelazny-piec.webp',
+  '10':'boss-10-straznicy-zelaznego-konwoju.webp',
+  '11':'boss-11-sad-czerwonego-placu.webp',
+  '12':'boss-12-marszalek-bezprawia.webp'
+});
+function bossCardPortraitFile(entity,bossId){const act2=ASHEN_ACT_II_ART[String(entity?.id||bossId||'')];if(act2)return act2;return GROUP_BOSS_ART[String(entity?.id||bossId||'')]||GROUP_BOSS_ART[String(entity?.name||'')]||entity?.portraitGroup||bossPortraitFile(entity,bossId)}
 function bossImage(file,alt,cls=''){return file?`<div class="${cls||'expedition-boss-art'}"><img src="./assets/bosses/${esc(file)}" alt="${esc(alt||'Boss')}" loading="lazy"></div>`:''}
 function enemyPortrait(enemy,index,bossId){const file=bossPortraitFile(enemy,bossId);return file?`<div class="expedition-enemy-portrait"><img src="./assets/bosses/${esc(file)}" alt="${esc(enemy?.name||'Wróg')}" loading="lazy"></div>`:`<div class="expedition-enemy-avatar">☠<span>${index+1}</span></div>`}
 function totalsRows(totals=[]){return totals.map((t,i)=>`<tr><td>${i+1}</td><td>${Number(t.attempts)||0}</td><td>${Number(t.hits)||0}</td><td>${Number(t.misses)||0}</td><td>${Number(t.critical)||0}</td><td>${Number(t.damage)||0}</td></tr>`).join('')}
