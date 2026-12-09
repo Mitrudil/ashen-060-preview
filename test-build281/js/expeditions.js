@@ -98,7 +98,16 @@ const ASHEN_ACT_II_ART = Object.freeze({
   '11':'boss-11-sad-czerwonego-placu.webp',
   '12':'boss-12-marszalek-bezprawia.webp'
 });
-function bossCardPortraitFile(entity,bossId){const act2=ASHEN_ACT_II_ART[String(entity?.id||bossId||'')];if(act2)return act2;return GROUP_BOSS_ART[String(entity?.id||bossId||'')]||GROUP_BOSS_ART[String(entity?.name||'')]||entity?.portraitGroup||bossPortraitFile(entity,bossId)}
+// ASHEN_ACT_III_BOSS_ART_V1 — zatwierdzone ilustracje kart; definicje walk w Supabase osobno.
+const ASHEN_ACT_III_ART = Object.freeze({
+  '13':'boss-13-nadzorca-czarnego-kordonu.webp',
+  '14':'boss-14-siostry-izolatorium.webp',
+  '15':'boss-15-pozeracz-zbiornikow.webp',
+  '16':'boss-16-straz-laboratorium-h13.webp',
+  '17':'boss-17-nosiciel-pierwszego-wzoru.webp',
+  '18':'boss-18-architekt-izolacji.webp'
+});
+function bossCardPortraitFile(entity,bossId){const act3=ASHEN_ACT_III_ART[String(entity?.id||bossId||'')];if(act3)return act3;const act2=ASHEN_ACT_II_ART[String(entity?.id||bossId||'')];if(act2)return act2;return GROUP_BOSS_ART[String(entity?.id||bossId||'')]||GROUP_BOSS_ART[String(entity?.name||'')]||entity?.portraitGroup||bossPortraitFile(entity,bossId)}
 function bossImage(file,alt,cls=''){return file?`<div class="${cls||'expedition-boss-art'}"><img src="./assets/bosses/${esc(file)}" alt="${esc(alt||'Boss')}" loading="lazy"></div>`:''}
 function enemyPortrait(enemy,index,bossId){const file=bossPortraitFile(enemy,bossId);return file?`<div class="expedition-enemy-portrait"><img src="./assets/bosses/${esc(file)}" alt="${esc(enemy?.name||'Wróg')}" loading="lazy"></div>`:`<div class="expedition-enemy-avatar">☠<span>${index+1}</span></div>`}
 function totalsRows(totals=[]){return totals.map((t,i)=>`<tr><td>${i+1}</td><td>${Number(t.attempts)||0}</td><td>${Number(t.hits)||0}</td><td>${Number(t.misses)||0}</td><td>${Number(t.critical)||0}</td><td>${Number(t.damage)||0}</td></tr>`).join('')}
