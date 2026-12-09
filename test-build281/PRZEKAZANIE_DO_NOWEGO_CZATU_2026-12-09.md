@@ -1,3 +1,14 @@
+### Potwierdzenie publikacji Aktu V — 9.12.2026
+Instalator `WDROZ_AKT_V.bat` zgłosił `OPUBLIKOWANO: 6 obrazow Aktu V (25-30) w main`. Niezależny odczyt GitHub API potwierdził obecność **6/6 wybranych obrazów** w `test-build281/assets/bosses/`, gałąź `main`:
+- `boss-25-zniwiarz-szybow.webp` (273116 bajtów)
+- `boss-26-straznik-reaktora.webp` (297528 bajtów)
+- `boss-27-eksperyment-omega.webp` (343222 bajty)
+- `boss-28-kaplan-otchlani.webp` (290702 bajty)
+- `boss-29-awatar-skazenia.webp` (366960 bajtów)
+- `boss-30-herold-otchlani.webp` (316040 bajtów)
+
+Commit publikacji grafik: `4e67a1a21381ad0d390895442e737b4af1f823da`. Grafiki **są już w repo** — nie trzeba powtarzać instalatora ani przesyłać obrazów ponownie. W Supabase skonfigurowano wszystkich 30 bossów; testy sztucznych zwycięstw 25–30 przeszły w transakcji `ROLLBACK`, bez wpływu na konta, nagrody i postęp. **Niezrealizowane:** pełny test przeglądarkowy normalnej ekspedycji do bossów V aktu, ostateczny balans i dalsze rozbudowanie gry. Balans odłożyć do końca.
+
 ## AKT V — NAJNOWSZA AKTUALIZACJA 9.12.2026
 **Stan:** 30/30 bossów skonfigurowanych w Supabase ASHEN, mapowanie portretów 25–30 dodane do `test-build281/js/expeditions.js`. Migracja: `test-build281/multiplayer/supabase/020_act5_bosses_25_30.sql`. Test SQL 24–30 przed migracją i odczyt 30/30 po migracji pomyślny. Sześć sztucznych zwycięstw 25–30 przez zamrożenie składu, rozstrzygnięcie, odznakę, indywidualny łup i progresję: **przetestowano z `BEGIN ... ROLLBACK`**, bez trwałej ingerencji w konta lub ekwipunek. Nie przeprowadzono realnego przeglądarkowego testu Actu V. Balans odkładamy na sam koniec, parametry są jedynie roboczymi wartościami technicznymi.
 
@@ -11,7 +22,7 @@
 
 **OPRAWA CAŁEGO AKTU:** przeciwnicy ze Starć 41–50 mają częste chłodne niebiesko-turkusowe akcenty. W przyszłości można subtelnie ujednolicić kolorystyczną tożsamość Starć i Ekspedycji, ale **nie przerabiać obecnie zatwierdzonych wizerunków**. Nie zwiększać ziarna przez słowa `gritty/ultra-detailed` przy generowaniu.
 
-**Publikacja WebP:** zebrano te sześć dokładnych zatwierdzonych grafik w paczce `ASHEN_AKT_V_GRAFIKI_25-30_I_PRZEKAZANIE.zip`, razem z `WDROZ_AKT_V.bat`, PowerShell i sumami SHA256. Po uruchomieniu instalatora sprawdzić w GitHub `main` istnienie plików `boss-25-zniwiarz-szybow.webp`, `boss-26-straznik-reaktora.webp`, `boss-27-eksperyment-omega.webp`, `boss-28-kaplan-otchlani.webp`, `boss-29-awatar-skazenia.webp`, `boss-30-herold-otchlani.webp`. **Nie twierdzić, że obrazy już są opublikowane, dopóki kontrola GitHub tego nie potwierdzi.**
+**Publikacja WebP:** zebrano te sześć dokładnych zatwierdzonych grafik w paczce `ASHEN_AKT_V_GRAFIKI_25-30_I_PRZEKAZANIE.zip`, razem z `WDROZ_AKT_V.bat`, PowerShell i sumami SHA256. Potwierdzono publikację w GitHub `main` następujących plików `boss-25-zniwiarz-szybow.webp`, `boss-26-straznik-reaktora.webp`, `boss-27-eksperyment-omega.webp`, `boss-28-kaplan-otchlani.webp`, `boss-29-awatar-skazenia.webp`, `boss-30-herold-otchlani.webp`. **Publikacja potwierdzona bezpośrednio w GitHub API (commit `4e67a1a`).**
 
 **DALSZY PRIORYTET PO ZAMKNIĘCIU AKTU V:** lokacje i grafiki UI, urozmaicenie mechanik, zwiad i frakcje, spójność fabularna, pełna lista łupów. Balans na końcu. **Ważne:** po każdym większym etapie dostarczać pełny ZIP repozytorium i aktualne pełne ustalenia, nie jedynie paczkę różnic.
 
