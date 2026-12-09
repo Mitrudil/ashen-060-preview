@@ -1,5 +1,5 @@
 # ASHEN — Akt IV: Martwy Sektor — katalog ekspedycji 19–24 (koncepcja robocza)
-**Data:** 2026-12-09. **Status:** projekt fabularno-graficzny, NIE wdrożony na serwerze. **Balans wyłącznie na końcu.**
+**Data:** 2026-12-09. **Status:** projekt zatwierdzony wizualnie, definicje wdrożone do serwera; publikacja binarnych obrazów wymaga potwierdzenia po uruchomieniu instalatora. **Balans wyłącznie na końcu.**
 
 ## Kanon
 Na podstawie `js/game.js`, Starcia 31–40: wojskowe bramy, implanty, snajperzy tuneli, laboratoryjne śluzy, syntetyczny żołnierz Echo-6, zwiadowcy z czerwonym wizjerem, hydrauliczne egzoszkielety, zaginione oddziały, Strażnik Zero. To świat **systemów obronnych, automatów, instalacji, żołnierzy po latach izolacji** — przejście od biologicznego Aktu III w kierunku technicznego Aktu V.
@@ -30,6 +30,8 @@ Po odzyskaniu zapisów Architekta Izolacji frakcja odnajduje szereg wciąż dzia
 ## Stan wdrożenia
 - [x] Analiza kanonu Starć 31–40.
 - [x] Propozycja sześciu bossów frakcyjnych 19–24 i ich lokacji.
-- [ ] Zatwierdzenie ostatecznych wizerunków; eksport i publikacja sześciu grafik.
-- [ ] Katalog i funkcje serwerowe; statystyki jako robocze, **bez balansu**.
-- [ ] Testy i spójność UI.
+- [x] Zatwierdzenie ostatecznych wizerunków i eksport 6 osobnych grafik WebP.
+- [ ] Potwierdzenie publikacji 6 obrazów w repozytorium (instalator WDROZ_AKT_IV.bat).
+- [x] Katalog i funkcje serwerowe wdrożone, statystyki są robocze, **bez balansu**.
+- [x] Test odczytu definicji 19–24 i składu przeciwników.
+- [ ] Test pełnej, rzeczywistej ekspedycji i obecności obrazów w UI po publikacji.
