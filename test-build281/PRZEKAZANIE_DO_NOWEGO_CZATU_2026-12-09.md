@@ -1,3 +1,13 @@
+## NOWA SERIA SYPIALNI — GRAFIKI 1–5, INSTALATOR (9 grudnia 2026)
+Użytkownik **zatwierdził cały zestaw pięciu osobnych ilustracji Sypialni** i poprosił o podmianę w grze. Nowe grafiki są w paczce lokalnej `ASHEN_SYPIALNIA_1-5_WDROZENIE.zip`; załączona paczka zawiera instalator `WDROZ_SYPIALNIE.bat`, obraz kontrolny, pliki WebP 1600×900 i SHA256. Instalator pobiera aktualny `main`, zachowuje kopię pięciu starych grafik i zastępuje `test-build281/assets/bunker/rooms/bedroom-level1.webp` … `bedroom-level5.webp`, po czym publikuje zmianę w GitHub. **Ważne: publikacja obrazów NIE JEST jeszcze potwierdzona; dopóki użytkownik nie uruchomi instalatora i nie zweryfikujemy GitHub API, stare grafiki mogą nadal być widoczne na stronie.**
+Wybór źródeł zatwierdzonej progresji (każda osobną sceną, bez kadrowania kolaży):
+1. `ponure_schronienie_w_bunkrze.png` — bardzo surowa, pusta kwatera.
+2. `sypialnia_bunkra_poziomu_2.png` — prosty regał, biurko i łóżko.
+3. `utylitarna_sypialnia_w_bunkrze_o_zmierzchu.png` — solidniejszy regał i łóżko.
+4. `a_detailed_cinematic_realistic_game_style_interi.png` — **wybrany wzorzec** rozbudowanej kwatery, szafy, dwie półki, stanowisko pracy.
+5. `weteran_s_luksusowa_kwatera_w_bunkrze.png` — kwatera weterana z elektroniką, dodatkowym oświetleniem i lepszym łóżkiem.
+**Kod przygotowany w GitHub commit `c4d0352`:** `bedroomBackgroundByLevel` dodaje `?v=sypialnia-nowa-seria-20261209`, aby wymusić odświeżenie obrazów. Pozostałe moduły Kryjówki oraz koszty, mechaniki i zapisy bez zmian. Balans gry dopiero na końcu. Po pozytywnym uruchomieniu instalatora sprawdzić rozmiary/obecność pięciu obrazów, dokonać weryfikacji i dodać wpis potwierdzenia do tego dokumentu.
+
 ## NOWY ETAP: KRYJÓWKA — SCHRON 17 (9.12.2026)
 Po ukończeniu publikacji bossów 1–30 użytkownik wybrał rozwój **zakładki Kryjówka** jako następnego priorytetu. **Nie zajmować się teraz balansem**.
 - Skontrolowano bieżący kod `test-build281/js/game.js` i katalog grafik `test-build281/assets/bunker/rooms/`. Są **6 pomieszczeń × 5 poziomów = 30 istniejących obrazów WebP**; stan funkcji i propozycje pakietów zapisano w `test-build281/data/KRYJOWKA_PLAN_ROZWOJU_2026-12-09.md`.
