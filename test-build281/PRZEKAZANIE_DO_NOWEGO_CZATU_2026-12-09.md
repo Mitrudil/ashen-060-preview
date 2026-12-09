@@ -1,3 +1,10 @@
+## NOWY ETAP: KRYJÓWKA — SCHRON 17 (9.12.2026)
+Po ukończeniu publikacji bossów 1–30 użytkownik wybrał rozwój **zakładki Kryjówka** jako następnego priorytetu. **Nie zajmować się teraz balansem**.
+- Skontrolowano bieżący kod `test-build281/js/game.js` i katalog grafik `test-build281/assets/bunker/rooms/`. Są **6 pomieszczeń × 5 poziomów = 30 istniejących obrazów WebP**; stan funkcji i propozycje pakietów zapisano w `test-build281/data/KRYJOWKA_PLAN_ROZWOJU_2026-12-09.md`.
+- **Pierwsza poprawka już wdrożona na `main`:** commit `1cbce74` — sypialnia wyświetla całe tło zamiast obciętego kadru (`meet` zamiast `slice`); opisy dostępności dla poziomów 1–5 poprawne; cache z `APP_VERSION`. Brak zmian bonusów, danych graczy i mechanik.
+- **Najbliższy pakiet:** przegląd scen pomieszczeń (kontynuacja przestrzeni pomiędzy poziomami), bezpieczny **podgląd poziomów 1–5 bez zmiany zapisu postaci**, dopracowanie interfejsu i grafiki. Obecny test poziomów w Laboratorium jest zapisywany w danych postaci, więc nie używać go beztrosko.
+- **Pełne archiwum**: po każdym większym etapie podać ZIP całego repozytorium i aktualne pełne przekazanie; nie tylko pojedyncze pliki ani mini-paczkę.
+
 ### Potwierdzenie publikacji Aktu V — 9.12.2026
 Instalator `WDROZ_AKT_V.bat` zgłosił `OPUBLIKOWANO: 6 obrazow Aktu V (25-30) w main`. Niezależny odczyt GitHub API potwierdził obecność **6/6 wybranych obrazów** w `test-build281/assets/bosses/`, gałąź `main`:
 - `boss-25-zniwiarz-szybow.webp` (273116 bajtów)
