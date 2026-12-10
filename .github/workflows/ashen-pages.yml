@@ -35,8 +35,10 @@ jobs:
           touch _site/.nojekyll
           test -f _site/index.html
           test -f _site/test-build281/index.html
-          for level in 1 2 3 4 5; do
-            test -s "_site/test-build281/assets/bunker/rooms/sanctuary-level${level}.webp"
+          for room in sanctuary garage infirmary; do
+            for level in 1 2 3 4 5; do
+              test -s "_site/test-build281/assets/bunker/rooms/${room}-level${level}.webp"
+            done
           done
 
       - name: Skonfiguruj GitHub Pages
