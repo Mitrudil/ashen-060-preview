@@ -4189,8 +4189,8 @@ let workshopFilter={query:'',category:'all',rarity:'all',upgrade:'all'};
 function workshopGroup(inst){
  const slot=statsOf(inst)?.slot||def(inst)?.slot;
  if(weaponSlot(slot))return 'weapon';
- if(['extra','extra2','extra3','accessory','amulet','ring'].includes(slot))return 'accessory';
- if(['head','torso','chest','shirt','pants','legs','feet','gloves','hands','armor','jacket'].includes(slot))return 'clothing';
+ if(['extra','extra2','extra3'].includes(slot))return 'accessory';
+ if(['head','shirt','outer','hands','pants','boots'].includes(slot))return 'clothing';
  // Rzeczywista kategoria bazuje na katalogu, nie zmienia mechaniki przedmiotu.
  return /akcesori|naszyjnik|pierście|amulet/i.test(slotName(slot))?'accessory':'clothing';
 }

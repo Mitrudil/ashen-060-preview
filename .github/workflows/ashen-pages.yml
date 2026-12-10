@@ -49,6 +49,9 @@ jobs:
         with:
           path: _site
 
+      - name: Zaczekaj na indeksowanie przeslanego artefaktu
+        run: sleep 25
+
       - name: Opublikuj GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
