@@ -6004,3 +6004,90 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-workshop-v2 .workshop-catalog h3,
  .ashen-premium-shell .ashen-workshop-v2 .workshop-station h3{font-size:19px}
 }
+
+/* ASHEN Warsztat V3: spokojne powierzchnie, bez rozciągania tekstury płyty */
+/* Metalowa obwódka pozostaje plikiem WebP; wyłączamy wyłącznie powiększane
+   wypełnienie z 9-slice, które na screenshotach wyglądało jak smugi. */
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header::before,
+.ashen-premium-shell .ashen-workshop-v2 .workshop-catalog::before,
+.ashen-premium-shell .ashen-workshop-v2 .workshop-station::before,
+.ashen-premium-shell .ashen-workshop-v2 .workshop-help-modal::before{
+ border-image-slice:48 69 48 69;
+}
+/* Tła są jednolite, bardzo delikatnie cieniowane; nie rozciągamy bitmap. */
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header,
+.ashen-premium-shell .ashen-workshop-v2 .workshop-catalog,
+.ashen-premium-shell .ashen-workshop-v2 .workshop-station,
+.ashen-premium-shell .ashen-workshop-v2 .workshop-help-modal{
+ background:linear-gradient(135deg,#171b1c 0%,#111719 52%,#101415 100%);
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header{
+ padding:15px 23px 16px;
+ min-height:0;
+ gap:12px;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header h2{
+ font-size:clamp(20px,2vw,24px);margin:3px 0 4px;line-height:1.2;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header p{
+ margin:0;line-height:1.4;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header .tag{
+ font-size:10px;letter-spacing:.06em;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header .workshop-header-level{
+ font-size:12px;line-height:1.25;padding:2px 4px;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-catalog,
+.ashen-premium-shell .ashen-workshop-v2 .workshop-station{
+ padding:21px 23px 23px;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-filters{
+ padding:7px 0 8px;margin-bottom:8px;
+}
+.ashen-premium-shell .ashen-workshop-v2 .work-list{
+ gap:6px;max-height:570px;padding-right:3px;
+}
+.ashen-premium-shell .ashen-workshop-v2 .work-item{
+ padding:9px 10px;gap:10px;min-height:0;line-height:1.3;
+}
+.ashen-premium-shell .ashen-workshop-v2 .work-item .grow{
+ display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+}
+.ashen-premium-shell .ashen-workshop-v2 .work-item .grow strong{
+ font-size:13px;line-height:1.35;
+}
+.ashen-premium-shell .ashen-workshop-v2 .work-item .grow small{
+ line-height:1.35;font-size:11px;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-upgrade-pill{
+ align-self:center;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-current-stats{
+ display:grid;gap:6px;margin:9px 0 13px;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-current-stat{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ padding:11px 13px;background:#0b1214;
+ border-bottom:1px solid #6f5a3b70;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-current-stat span{
+ color:#c1cac7;font-size:13px;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-current-stat strong{
+ color:#e4c997;font-size:16px;font-variant-numeric:tabular-nums;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-max-notice{
+ margin-top:12px;line-height:1.45;
+}
+@media(max-width:850px){
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-header{padding:15px 20px}
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-catalog,
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-station{padding:20px}
+}
+@media(max-width:450px){
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-header{padding:16px 18px}
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-catalog,
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-station{padding:19px 18px}
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-item{overflow-wrap:anywhere}
+}
