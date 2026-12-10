@@ -1,6 +1,11 @@
 name: ASHEN - publikacja GitHub Pages
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'test-build281/**'
+      - '.github/workflows/ashen-pages.yml'
   workflow_dispatch:
 
 permissions:
