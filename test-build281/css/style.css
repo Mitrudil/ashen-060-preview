@@ -5926,9 +5926,9 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .ashen-workshop-v2 .workshop-station::before,
 .ashen-premium-shell .ashen-workshop-v2 .workshop-help-modal::before{
  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
- border-style:solid;border-color:transparent;border-width:29px 35px;
+ border-style:solid;border-color:transparent;border-width:10px 12px;
  border-image-source:url('../assets/ui-281/panel-metal.webp');
- border-image-slice:48 69 48 69 fill;border-image-width:29px 35px;
+ border-image-slice:48 69 48 69 fill;border-image-width:10px 12px;
  border-image-repeat:stretch;
 }
 .ashen-premium-shell .ashen-workshop-v2 .workshop-header > *,
@@ -5938,11 +5938,11 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  position:relative;z-index:1;min-width:0;
 }
 .ashen-premium-shell .ashen-workshop-v2 .workshop-header{
- padding:30px 37px 31px;margin-top:8px;
+ padding:21px 24px 23px;margin-top:8px;
 }
 .ashen-premium-shell .ashen-workshop-v2 .workshop-catalog,
 .ashen-premium-shell .ashen-workshop-v2 .workshop-station{
- padding:34px 36px 36px;min-width:0;
+ padding:22px 24px 24px;min-width:0;
 }
 .ashen-premium-shell .ashen-workshop-v2 .workshop-filters{
  padding:10px 0;margin-bottom:14px;background:transparent;border:0;border-radius:0;
@@ -5954,22 +5954,53 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  border:0;border-bottom:1px solid #9b815b;border-radius:0;padding:3px 5px;
 }
 .ashen-premium-shell .ashen-workshop-v2 .workshop-help-modal{
- padding:35px 39px 38px;max-width:620px;width:min(620px,100%);max-height:85vh;
+ padding:25px 28px 28px;max-width:620px;width:min(620px,100%);max-height:85vh;
  overflow-y:auto;overflow-x:hidden;
  background-color:#101719;
 }
 .ashen-premium-shell .ashen-workshop-v2 .workshop-help-overlay{overflow-y:auto}
 .ashen-premium-shell .ashen-workshop-v2 .workshop-foot{justify-content:flex-end;margin:12px 0 0}
 @media(max-width:850px){
- .ashen-premium-shell .ashen-workshop-v2 .workshop-header{padding:27px 28px}
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-header{padding:21px 22px}
  .ashen-premium-shell .ashen-workshop-v2 .workshop-catalog,
- .ashen-premium-shell .ashen-workshop-v2 .workshop-station{padding:30px 28px 32px}
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-station{padding:21px 22px 23px}
 }
 @media(max-width:450px){
- .ashen-premium-shell .ashen-workshop-v2 .workshop-header{padding:25px 24px;flex-wrap:wrap}
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-header{padding:19px 18px;flex-wrap:wrap}
  .ashen-premium-shell .ashen-workshop-v2 .workshop-catalog,
- .ashen-premium-shell .ashen-workshop-v2 .workshop-station{padding:28px 24px 30px}
- .ashen-premium-shell .ashen-workshop-v2 .workshop-help-modal{padding:30px 26px}
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-station{padding:20px 19px 22px}
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-help-modal{padding:23px 20px}
  .ashen-premium-shell .ashen-workshop-v2 .workshop-stat-row{grid-template-columns:1fr;gap:4px}
  .ashen-premium-shell .ashen-workshop-v2 .workshop-stat-row small{grid-column:1}
+}
+
+/* Warsztat V2 korekta: identyczna smukła ramka jak Ekwipunek V122. */
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header h2,
+.ashen-premium-shell .ashen-workshop-v2 .workshop-catalog h3,
+.ashen-premium-shell .ashen-workshop-v2 .workshop-station h3{
+ max-width:100%;overflow-wrap:anywhere;line-height:1.28;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header{
+ flex-wrap:wrap;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header > div{
+ flex:1 1 220px;min-width:0;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header h2{
+ display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-header h2 .workshop-header-level{
+ margin:0;white-space:normal;
+}
+.ashen-premium-shell .ashen-workshop-v2 .work-item .grow,
+.ashen-premium-shell .ashen-workshop-v2 .work-selected > div{
+ min-width:0;overflow-wrap:anywhere;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-help-modal::before{
+ border-width:10px 12px;border-image-width:10px 12px;
+}
+@media(max-width:450px){
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-header h2{font-size:22px}
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-catalog h3,
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-station h3{font-size:19px}
 }
