@@ -4907,7 +4907,8 @@ function bunkerRoomSvg(type,h,compact=false){
  const storage=type==='storage';
  // Grafiki pomieszczeń są pełnymi ilustracjami 16:9, nie wyciętymi fragmentami planszy.
  // Ten sam asset działa w miniaturze przekroju bazy i dużym widoku pomieszczenia.
- const background=`./assets/bunker/rooms/${type}-level${Math.max(1,Math.min(5,roomLevel(type)))}.webp?v=${APP_VERSION}`;
+ const imageVersion=type==='storage'?'magazyn-nowa-seria-20261210':APP_VERSION;
+ const background=`./assets/bunker/rooms/${type}-level${Math.max(1,Math.min(5,roomLevel(type)))}.webp?v=${imageVersion}`;
  const label=BUNKER_ROOMS[type]?.name||'MODUŁ';
  const level=roomLevel(type);
  return `<svg viewBox="0 0 960 540" role="img" aria-label="${label} w Schronie 17, poziom ${level}" xmlns="http://www.w3.org/2000/svg"><rect width="960" height="540" fill="#151b20"/><image href="${background}" x="0" y="0" width="960" height="540" preserveAspectRatio="xMidYMid meet"/></svg>`;
