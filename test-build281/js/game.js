@@ -4907,7 +4907,7 @@ function bunkerRoomSvg(type,h,compact=false){
  const storage=type==='storage';
  // Grafiki pomieszczeń są pełnymi ilustracjami 16:9, nie wyciętymi fragmentami planszy.
  // Ten sam asset działa w miniaturze przekroju bazy i dużym widoku pomieszczenia.
- const imageVersion=type==='storage'?'magazyn-nowa-seria-20261210':type==='workshop'?'warsztat-nowa-seria-20261210':type==='sanctuary'?'legowisko-nowa-seria-20261210':type==='garage'?'garaz-nowa-seria-20261210':APP_VERSION;
+ const imageVersion=type==='storage'?'magazyn-nowa-seria-20261210':type==='workshop'?'warsztat-nowa-seria-20261210':type==='sanctuary'?'legowisko-nowa-seria-20261210':type==='garage'?'garaz-nowa-seria-20261210':type==='infirmary'?'ambulatorium-nowa-seria-20261210':APP_VERSION;
  const background=`./assets/bunker/rooms/${type}-level${Math.max(1,Math.min(5,roomLevel(type)))}.webp?v=${imageVersion}`;
  const label=BUNKER_ROOMS[type]?.name||'MODUŁ';
  const level=roomLevel(type);
