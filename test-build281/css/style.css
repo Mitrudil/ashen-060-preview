@@ -6157,3 +6157,179 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
   width:100%!important;min-width:0;
  }
 }
+
+/* ASHEN MAGAZYN V1 — pełny ilustrowany ekran zasobów */
+/* Grafiki przedmiotów to istniejące pliki WebP. Cienkie ramki z panel-metal.webp
+   nie używają fill: środek tła nie jest rozciąganą teksturą. */
+.ashen-premium-shell .ashen-storage-v1{
+ --storage-ink:#e7d8bd;--storage-gold:#e0ba81;--storage-metal:url('../assets/ui-281/panel-metal.webp');
+ display:grid;gap:18px;min-width:0;color:var(--storage-ink);
+}
+.ashen-premium-shell .ashen-storage-v1 h2,
+.ashen-premium-shell .ashen-storage-v1 h3,
+.ashen-premium-shell .ashen-storage-v1 h4{font-family:Georgia,serif;line-height:1.24}
+.ashen-premium-shell .ashen-storage-v1 p{line-height:1.55}
+.ashen-premium-shell .ashen-storage-hero{
+ position:relative;min-height:208px;display:flex;align-items:center;
+ isolation:isolate;overflow:hidden;padding:32px 38px;
+ background:#11191b url('../assets/bunker/rooms/storage-level5.webp') center 53%/cover no-repeat;
+ border:1px solid #6f563b;border-radius:4px;
+ box-shadow:inset 0 0 0 1px #0a0c0d,0 11px 27px #0008;
+}
+.ashen-premium-shell .ashen-storage-hero::before{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:linear-gradient(90deg,rgba(8,12,14,.98) 0%,rgba(9,12,14,.9) 43%,rgba(8,12,14,.25) 100%);
+}
+.ashen-premium-shell .ashen-storage-hero::after,
+.ashen-premium-shell .ashen-storage-status::after,
+.ashen-premium-shell .ashen-storage-card::after,
+.ashen-premium-shell .ashen-storage-artifacts::after,
+.ashen-premium-shell .ashen-storage-rules::after,
+.ashen-premium-shell .ashen-storage-test::after{
+ content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+ border:solid transparent;border-width:9px 11px;
+ border-image-source:var(--storage-metal);
+ border-image-slice:48 69 48 69;
+ border-image-width:9px 11px;border-image-repeat:stretch;
+}
+.ashen-premium-shell .ashen-storage-hero-copy{position:relative;z-index:2;max-width:620px;min-width:0}
+.ashen-premium-shell .ashen-storage-kicker{display:block;color:#dbab6c;font-size:11px;font-weight:800;letter-spacing:.14em}
+.ashen-premium-shell .ashen-storage-hero h2{color:#f4dfbc;font-size:clamp(25px,2.4vw,36px);margin:7px 0 8px}
+.ashen-premium-shell .ashen-storage-hero p{font-size:14px;max-width:540px;color:#c5c6c1;margin:0}
+.ashen-premium-shell .ashen-storage-status{
+ position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;
+ margin-top:-17px;padding:13px 20px;isolation:isolate;
+ background:linear-gradient(115deg,#16191a,#0e1517 65%,#13191a);border-radius:3px;
+}
+.ashen-premium-shell .ashen-storage-status-part{
+ position:relative;z-index:2;display:flex;align-items:center;gap:13px;min-width:0;
+ padding:6px 12px;
+}
+.ashen-premium-shell .ashen-storage-status-part + .ashen-storage-status-part{border-left:1px solid #75604466;padding-left:23px}
+.ashen-premium-shell .ashen-storage-status-part img{width:53px;height:53px;object-fit:contain;flex:0 0 53px}
+.ashen-premium-shell .ashen-storage-status-part small{display:block;font-size:10px;font-weight:800;letter-spacing:.07em;color:#c9ae80;margin-bottom:4px}
+.ashen-premium-shell .ashen-storage-status-part strong{display:block;color:#efcf94;font-size:clamp(18px,1.8vw,25px)}
+.ashen-premium-shell .ashen-storage-status-part .ashen-storage-bonus{color:#9fe1a0}
+.ashen-premium-shell .ashen-storage-group{min-width:0}
+.ashen-premium-shell .ashen-storage-group-title{
+ display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;
+ margin:0 2px 9px;border-bottom:1px solid #6b563b60;padding-bottom:7px;
+}
+.ashen-premium-shell .ashen-storage-group-title h3{margin:0;color:#e3ba7d;font-size:20px}
+.ashen-premium-shell .ashen-storage-group-title span{font-size:11px;color:#a8a9a2}
+.ashen-premium-shell .ashen-storage-special-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.ashen-premium-shell .ashen-storage-resource-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.ashen-premium-shell .ashen-storage-paired-groups{display:grid;grid-template-columns:1fr 1fr;gap:19px;min-width:0}
+.ashen-premium-shell .ashen-storage-paired-groups .ashen-storage-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ashen-premium-shell .ashen-storage-card{
+ position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;
+ min-width:0;min-height:145px;padding:18px 15px;
+ border-radius:3px;background:linear-gradient(145deg,#191d1e,#111718 65%,#131517);
+ overflow:hidden;
+}
+.ashen-premium-shell .ashen-storage-resource-art{
+ position:relative;flex:0 0 41%;width:41%;max-width:130px;aspect-ratio:1/1;min-width:0;
+ display:flex;align-items:center;justify-content:center;
+}
+.ashen-premium-shell .ashen-storage-resource-art img{
+ display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+ filter:drop-shadow(0 8px 9px #000a);
+}
+.ashen-premium-shell .ashen-storage-resource-copy{
+ position:relative;z-index:2;min-width:0;flex:1;display:grid;align-content:center;gap:5px;
+}
+.ashen-premium-shell .ashen-storage-card h4{
+ margin:0;color:#ead0a3;font-size:clamp(13px,1.05vw,17px);overflow-wrap:anywhere;
+}
+.ashen-premium-shell .ashen-storage-number{
+ color:#f4d293;font-size:clamp(19px,1.8vw,27px);line-height:1.18;
+ font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.ashen-premium-shell .ashen-storage-card p{
+ font-size:11px;color:#aeb8b6;margin:0;line-height:1.4;
+}
+.ashen-premium-shell .ashen-storage-special-card{
+ min-height:182px;padding:19px 24px;
+ background:linear-gradient(115deg,#221b17,#12181b 75%);
+}
+.ashen-premium-shell .ashen-storage-special-card .ashen-storage-resource-art{
+ flex-basis:35%;width:35%;max-width:186px;
+}
+.ashen-premium-shell .ashen-storage-special-card h4{font-size:20px}
+.ashen-premium-shell .ashen-storage-special-card .ashen-storage-number{font-size:34px}
+.ashen-premium-shell .ashen-storage-special-card p{font-size:12px;max-width:300px}
+.ashen-premium-shell .ashen-storage-paired-groups .ashen-storage-card{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ text-align:center;min-height:157px;padding:15px 11px;
+}
+.ashen-premium-shell .ashen-storage-paired-groups .ashen-storage-resource-art{
+ flex:0 0 auto;width:85px;height:75px;max-width:100%;
+}
+.ashen-premium-shell .ashen-storage-paired-groups .ashen-storage-resource-copy{justify-items:center;gap:4px}
+.ashen-premium-shell .ashen-storage-paired-groups .ashen-storage-card p{display:none}
+.ashen-premium-shell .ashen-storage-bottom{
+ display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.92fr);
+ gap:14px;align-items:stretch;
+}
+.ashen-premium-shell .ashen-storage-artifacts,
+.ashen-premium-shell .ashen-storage-rules,
+.ashen-premium-shell .ashen-storage-test{
+ min-width:0;position:relative;isolation:isolate;
+ background:linear-gradient(135deg,#191c1b,#101618 74%);
+ padding:20px 21px 22px;
+}
+.ashen-premium-shell .ashen-storage-bottom-heading{display:flex;align-items:center;gap:9px;min-width:0;margin-bottom:11px}
+.ashen-premium-shell .ashen-storage-bottom-heading img{width:39px;height:39px;object-fit:contain;flex:0 0 39px}
+.ashen-premium-shell .ashen-storage-bottom-heading h3{font-size:18px;color:#e6c18b;margin:0;overflow-wrap:anywhere}
+.ashen-premium-shell .ashen-storage-rules p,.ashen-premium-shell .ashen-storage-test p{font-size:12px;color:#b8c0bb;margin:0 0 12px}
+.ashen-premium-shell .ashen-storage-rules-bonus strong{color:#9fe1a0}
+.ashen-premium-shell .ashen-storage-artifacts > .panel{
+ position:relative;z-index:2;background:transparent!important;
+ border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;
+}
+.ashen-premium-shell .ashen-storage-artifacts > .panel > h3{display:none}
+.ashen-premium-shell .ashen-storage-artifacts > .panel > p{font-size:12px;color:#b8c0bb}
+.ashen-premium-shell .ashen-storage-artifacts .ashen-socket-lab-row{
+ border-bottom:1px solid #66563d70;padding:7px 0;font-size:12px;
+}
+.ashen-premium-shell .ashen-storage-artifacts .ashen-socket-lab-row span{overflow-wrap:anywhere}
+.ashen-premium-shell .ashen-storage-test-button{
+ position:relative;z-index:2;display:block;cursor:pointer;margin:14px auto 0;
+ min-height:45px;padding:7px 16px;
+ border:solid transparent;border-width:10px 13px;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp');
+ border-image-slice:60 105 60 105 fill;border-image-width:10px 13px;
+ border-image-repeat:stretch;background:transparent!important;box-shadow:none;
+ color:#f3dda9;font:700 12px/1.2 Georgia,serif;
+}
+.ashen-premium-shell .ashen-storage-test-button:hover{
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp');filter:none;
+}
+.ashen-premium-shell .ashen-storage-test-status{display:block;color:#a9d8b3;font-size:12px;margin:12px 0}
+@media(max-width:1250px){
+ .ashen-premium-shell .ashen-storage-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ashen-premium-shell .ashen-storage-paired-groups{grid-template-columns:1fr}
+ .ashen-premium-shell .ashen-storage-paired-groups .ashen-storage-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ashen-premium-shell .ashen-storage-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ashen-premium-shell .ashen-storage-artifacts{grid-column:1/-1}
+}
+@media(max-width:780px){
+ .ashen-premium-shell .ashen-storage-hero{min-height:185px;padding:25px 24px}
+ .ashen-premium-shell .ashen-storage-status{grid-template-columns:1fr;gap:0;padding:13px 15px}
+ .ashen-premium-shell .ashen-storage-status-part + .ashen-storage-status-part{border-left:0;border-top:1px solid #75604466;padding-left:12px}
+ .ashen-premium-shell .ashen-storage-special-grid{grid-template-columns:1fr}
+ .ashen-premium-shell .ashen-storage-bottom{grid-template-columns:1fr}
+ .ashen-premium-shell .ashen-storage-artifacts{grid-column:auto}
+}
+@media(max-width:490px){
+ .ashen-premium-shell .ashen-storage-hero{min-height:178px;padding:23px 20px}
+ .ashen-premium-shell .ashen-storage-hero h2{font-size:24px}
+ .ashen-premium-shell .ashen-storage-resource-grid{grid-template-columns:1fr}
+ .ashen-premium-shell .ashen-storage-paired-groups .ashen-storage-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ashen-premium-shell .ashen-storage-card{min-height:135px}
+ .ashen-premium-shell .ashen-storage-special-card{padding:18px 15px}
+ .ashen-premium-shell .ashen-storage-special-card .ashen-storage-resource-art{flex-basis:35%;width:35%}
+ .ashen-premium-shell .ashen-storage-special-card h4{font-size:17px}
+ .ashen-premium-shell .ashen-storage-special-card .ashen-storage-number{font-size:27px}
+ .ashen-premium-shell .ashen-storage-paired-groups .ashen-storage-card{min-height:146px}
+}
