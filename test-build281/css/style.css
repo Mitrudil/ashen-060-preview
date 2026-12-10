@@ -6333,3 +6333,41 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-storage-special-card .ashen-storage-number{font-size:27px}
  .ashen-premium-shell .ashen-storage-paired-groups .ashen-storage-card{min-height:146px}
 }
+
+/* Magazyn V1.1 — podsumowanie i rozwijana lista artefaktów */
+.ashen-premium-shell .ashen-storage-artifact-summary{
+ position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
+ margin:14px 0;
+}
+.ashen-premium-shell .ashen-storage-artifact-summary span{
+ display:grid;gap:4px;text-align:center;padding:11px 5px;
+ border:1px solid #6f593b68;background:#0b1415;
+ color:#bdc3bd;font-size:11px;
+}
+.ashen-premium-shell .ashen-storage-artifact-summary strong{
+ font:700 19px/1.1 Georgia,serif;color:#f0d19a;font-variant-numeric:tabular-nums;
+}
+.ashen-premium-shell .ashen-storage-artifact-details{
+ position:relative;z-index:2;min-width:0;
+}
+.ashen-premium-shell .ashen-storage-artifact-details > summary{
+ display:block;cursor:pointer;text-align:center;width:max-content;max-width:100%;
+ padding:10px 18px;margin:12px auto 0;
+ border:solid transparent;border-width:9px 13px;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp');
+ border-image-slice:60 105 60 105 fill;border-image-width:9px 13px;
+ border-image-repeat:stretch;
+ color:#f1d8a6;font:700 12px/1.2 Georgia,serif;
+}
+.ashen-premium-shell .ashen-storage-artifact-details > summary:hover{
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp');
+}
+.ashen-premium-shell .ashen-storage-artifact-details[open] > .panel{
+ margin-top:14px!important;
+ max-height:380px;overflow:auto;
+ scrollbar-width:thin;
+}
+.ashen-premium-shell .ashen-storage-artifact-details > .panel{
+ background:transparent!important;border:0!important;padding:0!important;
+}
+.ashen-premium-shell .ashen-storage-artifact-details > .panel > h3{display:none}
