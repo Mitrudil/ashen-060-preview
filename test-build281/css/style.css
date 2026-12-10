@@ -5857,3 +5857,19 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .ashen-v147-expeditions .expedition-boss-art img{object-fit:cover!important;object-position:center center!important}
 .ashen-premium-shell .ashen-v147-expeditions .expedition-boss-grid{align-items:stretch}
 .ashen-premium-shell .ashen-v147-expeditions .expedition-boss-section-head>.tag{white-space:nowrap}
+
+/* Kryjówka — dwie kondygnacje; nowe pokoje są zapowiedziami bez interakcji. */
+.bunker-floor-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 15px}
+.bunker-floor-tabs button{min-width:0;padding:12px 14px;border:1px solid #53615c;border-radius:8px;background:#172025;color:#c0cbc6;text-align:center;font-weight:750;cursor:pointer}
+.bunker-floor-tabs button small{display:block;font-size:11px;opacity:.76;font-weight:450;margin-top:3px}
+.bunker-floor-tabs button.is-active{color:#f7d8a2;border-color:#d5b174;background:#29302b;box-shadow:inset 0 0 0 1px #b18b54}
+.bunker-floor-tabs button:focus-visible{outline:2px solid #e0b578;outline-offset:3px}
+.bunker-soon{opacity:.82;cursor:default;border-color:#465453;background:#121b1e}
+.bunker-soon:hover{background:#121b1e;border-color:#465453}
+.bunker-soon-preview{width:100%;aspect-ratio:3/2;border-radius:3px;border:1px solid #374640;background:linear-gradient(150deg,#1b2829,#11181c 65%,#26302b);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;color:#b8ad96}
+.bunker-soon-lock{height:35px;width:35px;border:2px solid #756b59;border-radius:50%;display:grid;place-items:center;font-size:30px;line-height:1;font-family:Georgia,serif}
+.bunker-soon-label{border:1px solid #786b52;border-radius:4px;padding:5px 9px;color:#d4be91;font-size:10px;font-weight:800;letter-spacing:.07em;text-align:center}
+.bunker-level-two .bunker-cutaway{align-items:stretch}
+.bunker-level-two .bunker-module:last-child{grid-column:auto}
+.bunker-level-two .bunker-module strong{color:#e0d1b3}
+@media(max-width:690px){.bunker-floor-tabs{gap:7px}.bunker-floor-tabs button{padding:10px 6px}.bunker-level-two .bunker-module:last-child{grid-column:auto}}
