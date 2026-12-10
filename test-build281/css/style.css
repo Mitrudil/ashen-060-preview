@@ -6092,32 +6092,43 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-workshop-v2 .workshop-item{overflow-wrap:anywhere}
 }
 
-/* ASHEN Warsztat V4: przycisk ulepszenia w stylu graficznym V121 */
-/* Zamiast rozciąganej bitmapy rusted-orange.webp używamy sprawdzonego
-   oryginalnego przycisku ASHEN. Bez fill, więc środek się nie deformuje. */
+/* ASHEN Warsztat V5 — wspólny standard graficznych przycisków V121.
+   Poprzedni V4 pominął 'fill', tworząc pusty zielony prostokąt z osobną ramą.
+   Używamy tej samej definicji co zaakceptowane przyciski Ekwipunku i Wiadomości. */
 .ashen-premium-shell .ashen-workshop-v2 button.primary.workshop-upgrade-button{
- box-sizing:border-box;min-height:51px;display:flex;align-items:center;justify-content:center;
- border:solid transparent!important;border-width:11px 16px!important;
+ position:relative;display:inline-flex!important;align-items:center;justify-content:center;
+ box-sizing:border-box;width:auto!important;max-width:100%;min-width:min(320px,100%);
+ min-height:49px;align-self:center;margin:10px auto 0;
+ padding:7px 16px!important;
+ border:solid transparent!important;border-width:11px 15px!important;
  border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
- border-image-slice:60 105 60 105!important;
- border-image-width:11px 16px!important;
- border-image-repeat:stretch!important;
+ border-image-slice:60 105 60 105 fill!important;
+ border-image-width:11px 15px!important;border-image-repeat:stretch!important;
  border-image-outset:0!important;
- background:#203029!important;background-image:none!important;
- border-radius:0!important;box-shadow:none!important;
- font:700 14px/1.2 Georgia,serif!important;color:#e4f4d6!important;
- text-align:center;text-shadow:0 1px 2px #000b!important;
- padding:8px 18px!important;white-space:normal;
+ background:transparent!important;background-image:none!important;
+ border-radius:0!important;box-shadow:none!important;clip-path:none!important;
+ color:#f4dfb9!important;font:700 13px/1.2 Georgia,serif!important;
+ text-align:center;text-shadow:0 2px 3px #000!important;
+ white-space:normal;overflow-wrap:anywhere;filter:none!important;
+}
+.ashen-premium-shell .ashen-workshop-v2 button.primary.workshop-upgrade-button::before,
+.ashen-premium-shell .ashen-workshop-v2 button.primary.workshop-upgrade-button::after{
+ content:none!important;display:none!important;
 }
 .ashen-premium-shell .ashen-workshop-v2 button.primary.workshop-upgrade-button:hover:not(:disabled){
  border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
- background:#293a2b!important;filter:none!important;
+ background:transparent!important;filter:none!important;transform:translateY(-1px);
 }
 .ashen-premium-shell .ashen-workshop-v2 button.primary.workshop-upgrade-button:active:not(:disabled){
  border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;
- background:#19291e!important;transform:translateY(1px);
+ background:transparent!important;transform:translateY(1px);
 }
 .ashen-premium-shell .ashen-workshop-v2 button.primary.workshop-upgrade-button:disabled{
  border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
- opacity:.54;
+ background:transparent!important;opacity:.54;
+}
+@media(max-width:450px){
+ .ashen-premium-shell .ashen-workshop-v2 button.primary.workshop-upgrade-button{
+  width:100%!important;min-width:0;
+ }
 }
