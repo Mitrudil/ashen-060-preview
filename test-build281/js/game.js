@@ -4159,7 +4159,7 @@ function storage(){
  const resources=[
   {id:'scrap',label:'Złom',source:'./assets/ui/resources/scrap.webp',group:'technical',note:'Podstawowy surowiec do prac i napraw.'},
   {id:'czesci',label:'Części mechaniczne',source:'./assets/ui/resources/parts.webp',group:'technical',note:'Elementy maszyn, broni i wyposażenia.'},
-  {id:'tworzywo',label:'Tworzywo / chemikalia',source:'./assets/ui/resources/polymer.webp',group:'technical',note:'Materiał stosowany w ulepszeniach.'},
+  {id:'tworzywo',label:'Chemikalia',source:'./assets/ui/resources/polymer.webp',group:'technical',note:'Materiał stosowany w ulepszeniach.'},
   {id:'elektronika',label:'Elektronika',source:'./assets/ui/resources/electronics.webp',group:'technical',note:'Układy i podzespoły elektroniczne.'},
   {id:'tkanina',label:'Tkanina',source:'./assets/ui/resources/fabric.webp',group:'utility',note:'Materiał do elementów ubioru.'},
   {id:'skora',label:'Skóra',source:'./assets/ui/resources/leather.webp',group:'utility',note:'Wytrzymały materiał użytkowy.'},
@@ -4176,6 +4176,7 @@ function storage(){
  const specialCard=x=>'<article class="ashen-storage-card ashen-storage-special-card"><div class="ashen-storage-resource-art"><img loading="lazy" decoding="async" src="'+x.source+'" alt=""></div><div class="ashen-storage-resource-copy"><h4>'+escape(x.label)+'</h4><strong class="ashen-storage-number">'+fmt(x.value)+'</strong><p>'+escape(x.note)+'</p></div></article>';
  const group=(id,title,sub)=>'<section class="ashen-storage-group"><div class="ashen-storage-group-title"><h3>'+title+'</h3><span>'+sub+'</span></div><div class="ashen-storage-resource-grid">'+resources.filter(x=>x.group===id).map(card).join('')+'</div></section>';
  const artifacts=artifactStockPanel();
+ const stock=state.artifactStock||[],artifactFree=stock.filter(x=>!x.socketItemUid).length;
  const testPack=state.factionTestPackGranted?'<span class="ashen-storage-test-status">Pakiet testowy odebrany.</span>':'<button type="button" class="ashen-storage-test-button" data-action="faction-test-pack">Odbierz pakiet testowy</button>';
  return section('Magazyn Schronu 17',`
  <div class="ashen-storage-v1">
@@ -4190,7 +4191,7 @@ function storage(){
   ${group('technical','Materiały techniczne','Surowce i podzespoły')}
   <div class="ashen-storage-paired-groups">${group('utility','Materiały użytkowe','Ubrania i wyposażenie')}${group('survival','Zasoby bytowe','Przetrwanie schronu')}</div>
   <div class="ashen-storage-bottom">
-   <section class="ashen-storage-artifacts"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/cores.webp" alt=""><h3>Magazyn artefaktów</h3></div>${artifacts}</section>
+   <section class="ashen-storage-artifacts"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/cores.webp" alt=""><h3>Magazyn artefaktów</h3></div><div class="ashen-storage-artifact-summary"><span>Posiadane <strong>${stock.length}</strong></span><span>Osadzone <strong>${stock.length-artifactFree}</strong></span><span>Wolne <strong>${artifactFree}</strong></span></div><details class="ashen-storage-artifact-details"><summary>Przeglądaj artefakty</summary>${artifacts}</details></section>
    <section class="ashen-storage-rules"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/scrap.webp" alt=""><h3>Handel i odzysk</h3></div><p>Sprzedaż niepotrzebnych przedmiotów zapewnia kredyty. Rozkładanie zwraca materiały zależne od kategorii i jakości przedmiotu.</p><p>Wyposażone i zabezpieczone przedmioty podlegają ograniczeniom. Zarządzanie przedmiotami odbywa się w Ekwipunku.</p><p class="ashen-storage-rules-bonus">Twój bonus do odzysku: <strong>+${salvageBonus}%</strong></p></section>
    <section class="ashen-storage-test"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/parts.webp" alt=""><h3>Materiały testowe</h3></div><p>Jednorazowy pakiet do sprawdzania rozbudowy schronu oraz wpłat frakcyjnych. Zasoby trafiają wyłącznie do aktywnej postaci.</p>${testPack}</section>
   </div>
