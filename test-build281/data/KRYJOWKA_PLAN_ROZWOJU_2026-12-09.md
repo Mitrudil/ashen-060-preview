@@ -31,3 +31,17 @@ Nie zmieniono kosztów, bonusów, zapisów ani obrazów źródłowych.
 - **Nie przenosić błędnych rozwiązań z dawnego projektu osady frakcyjnej**: budynki nie mogą stać na drogach, skala ma być sensowna, wstawki bez pasków i poszarpanych krawędzi.
 - Nie wykonywać balansu kosztów/bonusów przed ukończeniem funkcji i oprawy.
 - Kopie po etapach: cały GitHub ZIP oraz aktualny dokument przekazania do nowego czatu.
+
+
+## Warsztat — pomysły do przyszłego opracowania (10.12.2026)
+**Status: odłożone / lista koncepcji, NIE zatwierdzona mechanika i NIE wdrażać teraz.**
+
+Użytkownik jest zainteresowany możliwością **tworzenia i przerabiania przedmiotów**, a także **modyfikowania prefiksów i sufiksów**, ale świadomie odkłada projekt tych systemów, ponieważ mogłyby zaburzyć zdobywanie łupów i balans gry.
+
+Potencjalne kierunki do późniejszego omówienia:
+- **Wytwarzanie przedmiotów** z materiałów i odnalezionych schematów.
+- **Przerabianie istniejących przedmiotów**, z ograniczeniami i kosztami do późniejszego ustalenia.
+- **Modyfikacje prefiksów i sufiksów** — ich zakres, losowość, dostępność, ograniczenia i wpływ na gospodarkę wymagają osobnego projektu.
+- Ewentualne uzależnienie części funkcji od poziomu Warsztatu w Schronie 17 — **niezatwierdzone**, bez modyfikowania istniejącego ulepszania +0…+5.
+
+**Granice ustalenia:** żadnych nowych receptur, materiałów, procentowych szans, kosztów, zmian schematów jakości ani ingerencji w dropy na tym etapie. Priorytetem pozostaje dopracowanie interfejsu Warsztatu i zachowanie dotychczasowych zasad. Nie utożsamiać tej listy z gotową funkcjonalnością.
