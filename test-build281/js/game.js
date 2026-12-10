@@ -4154,7 +4154,48 @@ function disposeBulk(mode){
  save();render();
 }
 function wallet(){return `<div class="economy-wallet"><div>🪙 Kredyty: <strong>${state.credits.toLocaleString('pl-PL')}</strong></div><div>⚙ Złom: <strong>${state.scrap.toLocaleString('pl-PL')}</strong></div><button data-page="storage">Magazyn surowców →</button><button data-page="workshop">Warsztat →</button></div>`}
-function storage(){return section('Magazyn i gospodarka',`<div class="panel section"><h3 style="color:var(--gold);margin-top:0">Odzyskane surowce</h3><p class="muted">Materiały wykorzystasz już teraz w Warsztacie do ulepszania broni, pancerzy i akcesoriów. Wyższe poziomy wymagają również rdzeni technologicznych. Schematy przedwojenne zbierasz na przyszłe receptury. Żywność, wodę i zaopatrzenie medyczne możesz dobrowolnie przekazać frakcji; nie są zużywane automatycznie.</p><div class="material-grid"><div class="material-card"><div class="material-name">Rdzenie technologiczne</div><div class="value">${state.cores}</div></div><div class="material-card"><div class="material-name">Schematy przedwojenne</div><div class="value">${state.schematics}</div><div class="small muted">Do przyszłych receptur</div></div>${materialKeys.map(k=>`<div class="material-card"><div class="material-name">${materialLabels[k]}</div><div class="value">${getStock(k).toLocaleString('pl-PL')}</div></div>`).join('')}</div></div>${artifactStockPanel()}<div class="panel section"><span class="tag">TRYB TESTOWY · BAZA FRAKCJI</span><h3>📦 Duży pakiet materiałów</h3><p class="small muted">Jednorazowa paczka do testowania rozbudowy i wpłat: 50 000 złomu, 20 000 każdego pozostałego materiału (w tym żywności, wody i zaopatrzenia medycznego), 100 000 kredytów, 100 rdzeni i 100 schematów. Trafia do prywatnych zapasów aktywnej postaci — nic nie jest wpłacane automatycznie do frakcji.</p>${state.factionTestPackGranted?'<p class="good small">✓ Duży pakiet testowy został już odebrany na tej postaci.</p>':'<button class="primary" data-action="faction-test-pack">📦 Odbierz duży pakiet testowy</button>'}</div><div class="panel"><h3 style="color:var(--gold);margin-top:0">Zasady handlu</h3><p>Sprzedaż przedmiotów przynosi <strong>kredyty</strong>, a rozkładanie — materiały właściwe dla danej kategorii. Rzadkość zwiększa wartość sprzedaży i liczbę odzyskanych surowców.</p><p class="muted small">Wyposażone przedmioty trzeba najpierw zdjąć. Epickie i legendarne znaleziska są automatycznie zabezpieczane kłódką. Każdą operację sprzedaży lub rozłożenia potwierdzasz osobno.</p></div>`)}
+function storage(){
+ const storageLevel=roomLevel('storage'), salvageBonus=(storageLevel-1)*10;
+ const resources=[
+  {id:'scrap',label:'Złom',source:'./assets/ui/resources/scrap.webp',group:'technical',note:'Podstawowy surowiec do prac i napraw.'},
+  {id:'czesci',label:'Części mechaniczne',source:'./assets/ui/resources/parts.webp',group:'technical',note:'Elementy maszyn, broni i wyposażenia.'},
+  {id:'tworzywo',label:'Tworzywo / chemikalia',source:'./assets/ui/resources/polymer.webp',group:'technical',note:'Materiał stosowany w ulepszeniach.'},
+  {id:'elektronika',label:'Elektronika',source:'./assets/ui/resources/electronics.webp',group:'technical',note:'Układy i podzespoły elektroniczne.'},
+  {id:'tkanina',label:'Tkanina',source:'./assets/ui/resources/fabric.webp',group:'utility',note:'Materiał do elementów ubioru.'},
+  {id:'skora',label:'Skóra',source:'./assets/ui/resources/leather.webp',group:'utility',note:'Wytrzymały materiał użytkowy.'},
+  {id:'food',label:'Żywność',source:'./assets/ui/resources/food.webp',group:'survival',note:'Zapasy bytowe schronu.'},
+  {id:'water',label:'Czysta woda',source:'./assets/ui/resources/water.webp',group:'survival',note:'Zapas bezpiecznej wody.'},
+  {id:'medical',label:'Zaopatrzenie medyczne',source:'./assets/ui/resources/medical.webp',group:'survival',note:'Materiały na potrzeby przetrwania.'}
+ ];
+ const special=[
+  {id:'cores',label:'Rdzenie technologiczne',source:'./assets/ui/resources/cores.webp',value:state.cores||0,note:'Rzadkie elementy używane przy zaawansowanym ulepszaniu wyposażenia.'},
+  {id:'schematics',label:'Schematy przedwojenne',source:'./assets/ui/resources/schematics.webp',value:state.schematics||0,note:'Odnalezione projekty zachowane na przyszłe receptury.'}
+ ];
+ const fmt=n=>Number(n||0).toLocaleString('pl-PL');
+ const card=x=>'<article class="ashen-storage-card" data-storage-resource="'+x.id+'"><div class="ashen-storage-resource-art"><img loading="lazy" decoding="async" src="'+x.source+'" alt=""></div><div class="ashen-storage-resource-copy"><h4>'+escape(x.label)+'</h4><strong class="ashen-storage-number">'+fmt(getStock(x.id))+'</strong><p>'+escape(x.note)+'</p></div></article>';
+ const specialCard=x=>'<article class="ashen-storage-card ashen-storage-special-card"><div class="ashen-storage-resource-art"><img loading="lazy" decoding="async" src="'+x.source+'" alt=""></div><div class="ashen-storage-resource-copy"><h4>'+escape(x.label)+'</h4><strong class="ashen-storage-number">'+fmt(x.value)+'</strong><p>'+escape(x.note)+'</p></div></article>';
+ const group=(id,title,sub)=>'<section class="ashen-storage-group"><div class="ashen-storage-group-title"><h3>'+title+'</h3><span>'+sub+'</span></div><div class="ashen-storage-resource-grid">'+resources.filter(x=>x.group===id).map(card).join('')+'</div></section>';
+ const artifacts=artifactStockPanel();
+ const testPack=state.factionTestPackGranted?'<span class="ashen-storage-test-status">Pakiet testowy odebrany.</span>':'<button type="button" class="ashen-storage-test-button" data-action="faction-test-pack">Odbierz pakiet testowy</button>';
+ return section('Magazyn Schronu 17',`
+ <div class="ashen-storage-v1">
+  <header class="ashen-storage-hero">
+   <div class="ashen-storage-hero-copy"><span class="ashen-storage-kicker">SCHRON 17 · ZAPASY OCALAŁYCH</span><h2>Magazyn Schronu 17</h2><p>Centralne zapasy surowców, materiałów i zasobów potrzebnych do przetrwania oraz rozwoju wyposażenia.</p></div>
+  </header>
+  <div class="ashen-storage-status">
+   <div class="ashen-storage-status-part"><img src="./assets/emblems-v26/storage.webp" alt=""><div><small>MAGAZYN W KRYJÓWCE</small><strong>Poziom ${storageLevel} / 5</strong></div></div>
+   <div class="ashen-storage-status-part"><img src="./assets/ui/resources/parts.webp" alt=""><div><small>BONUS DO ODZYSKU MATERIAŁÓW</small><strong class="ashen-storage-bonus">+${salvageBonus}%</strong></div></div>
+  </div>
+  <section class="ashen-storage-group ashen-storage-featured"><div class="ashen-storage-group-title"><h3>Zasoby specjalne</h3><span>Rzadkie znaleziska</span></div><div class="ashen-storage-special-grid">${special.map(specialCard).join('')}</div></section>
+  ${group('technical','Materiały techniczne','Surowce i podzespoły')}
+  <div class="ashen-storage-paired-groups">${group('utility','Materiały użytkowe','Ubrania i wyposażenie')}${group('survival','Zasoby bytowe','Przetrwanie schronu')}</div>
+  <div class="ashen-storage-bottom">
+   <section class="ashen-storage-artifacts"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/cores.webp" alt=""><h3>Magazyn artefaktów</h3></div>${artifacts}</section>
+   <section class="ashen-storage-rules"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/scrap.webp" alt=""><h3>Handel i odzysk</h3></div><p>Sprzedaż niepotrzebnych przedmiotów zapewnia kredyty. Rozkładanie zwraca materiały zależne od kategorii i jakości przedmiotu.</p><p>Wyposażone i zabezpieczone przedmioty podlegają ograniczeniom. Zarządzanie przedmiotami odbywa się w Ekwipunku.</p><p class="ashen-storage-rules-bonus">Twój bonus do odzysku: <strong>+${salvageBonus}%</strong></p></section>
+   <section class="ashen-storage-test"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/parts.webp" alt=""><h3>Materiały testowe</h3></div><p>Jednorazowy pakiet do sprawdzania rozbudowy schronu oraz wpłat frakcyjnych. Zasoby trafiają wyłącznie do aktywnej postaci.</p>${testPack}</section>
+  </div>
+ </div>`);
+}
 
 // Wersja 0.1.13: warsztat bez ryzyka porażki, koszt każdej kolejnej operacji rośnie.
 const WORKSHOP_COST=[
