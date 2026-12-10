@@ -6132,3 +6132,28 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
   width:100%!important;min-width:0;
  }
 }
+
+/* ASHEN Warsztat V6: przycisk potwierdzenia zielony i dokładnie wyśrodkowany */
+/* Oryginalny przycisk ASHEN V121 zostaje graficzny. Tylko jego
+   bursztynową wersję kolorujemy dla pozytywnej akcji Warsztatu. */
+.ashen-premium-shell .ashen-workshop-v2 .workshop-station button.primary.workshop-upgrade-button{
+ display:flex!important;
+ width:fit-content!important;
+ min-width:min(320px,100%);
+ max-width:100%;
+ margin:13px auto 1px!important;
+ justify-content:center;
+ align-items:center;
+ filter:hue-rotate(88deg) saturate(.82)!important;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-station button.primary.workshop-upgrade-button:hover:not(:disabled){
+ filter:hue-rotate(88deg) saturate(1.05) brightness(1.12)!important;
+}
+.ashen-premium-shell .ashen-workshop-v2 .workshop-station button.primary.workshop-upgrade-button:disabled{
+ filter:hue-rotate(88deg) saturate(.35) grayscale(.25)!important;
+}
+@media(max-width:450px){
+ .ashen-premium-shell .ashen-workshop-v2 .workshop-station button.primary.workshop-upgrade-button{
+  width:100%!important;min-width:0;
+ }
+}
