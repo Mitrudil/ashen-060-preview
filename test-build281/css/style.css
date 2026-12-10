@@ -5953,9 +5953,6 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .ashen-workshop-v2 .workshop-header-level{
  border:0;border-bottom:1px solid #9b815b;border-radius:0;padding:3px 5px;
 }
-.ashen-premium-shell .ashen-workshop-v2 .workshop-info-button{
- border-image-source:url('../assets/ui-281/button-metal.webp');
-}
 .ashen-premium-shell .ashen-workshop-v2 .workshop-help-modal{
  padding:35px 39px 38px;max-width:620px;width:min(620px,100%);max-height:85vh;
  overflow-y:auto;overflow-x:hidden;
