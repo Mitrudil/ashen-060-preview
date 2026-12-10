@@ -6371,3 +6371,7 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  background:transparent!important;border:0!important;padding:0!important;
 }
 .ashen-premium-shell .ashen-storage-artifact-details > .panel > h3{display:none}
+
+/* Magazyn: główny tytuł jest już w ilustrowanym nagłówku, bez duplikatu. */
+.ashen-premium-shell .section:has(> .ashen-storage-v1) > h2{display:none}
+.ashen-premium-shell .section:has(> .ashen-storage-v1){margin-top:0}
