@@ -1,0 +1,47 @@
+name: ASHEN - publikacja GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ashen-pages-manual-deploy
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publikacja ASHEN
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pobierz aktualny kod
+        uses: actions/checkout@v4
+
+      - name: Przygotuj statyczna strone bez plikow Git
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
+          touch _site/.nojekyll
+          test -f _site/index.html
+          test -f _site/test-build281/index.html
+          for level in 1 2 3 4 5; do
+            test -s "_site/test-build281/assets/bunker/rooms/sanctuary-level${level}.webp"
+          done
+
+      - name: Skonfiguruj GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Wyslij pliki strony
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Opublikuj GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
