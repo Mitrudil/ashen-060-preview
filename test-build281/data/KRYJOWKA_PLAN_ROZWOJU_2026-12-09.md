@@ -45,3 +45,12 @@ Potencjalne kierunki do późniejszego omówienia:
 - Ewentualne uzależnienie części funkcji od poziomu Warsztatu w Schronie 17 — **niezatwierdzone**, bez modyfikowania istniejącego ulepszania +0…+5.
 
 **Granice ustalenia:** żadnych nowych receptur, materiałów, procentowych szans, kosztów, zmian schematów jakości ani ingerencji w dropy na tym etapie. Priorytetem pozostaje dopracowanie interfejsu Warsztatu i zachowanie dotychczasowych zasad. Nie utożsamiać tej listy z gotową funkcjonalnością.
+
+
+## UI ASHEN — globalny audyt rozciąganych teł (10.12.2026)
+**Status: do przeprowadzenia moduł po module, bez pochopnego zastępowania zatwierdzonych grafik.**
+Użytkownik zgłosił, że tekstury tła paneli w różnych zakładkach przypominają bitmapy maksymalnie rozciągnięte w edytorze graficznym. W Warsztacie V3 rozpoczęto poprawę: istniejący `assets/ui-281/panel-metal.webp` zachowano do **cienkiej graficznej obwódki**, ale usunięto `fill` z `border-image-slice` dla głównych paneli Warsztatu, zastępując rozciągnięty środek spokojną ciemną powierzchnią. Zmiana dotyczy tylko Warsztatu.
+
+**Dalsza kontrola**: Postać, Ekwipunek, Wyprawy, Anomalie, Starcia, Wiadomości, Raporty, PvP, Frakcje, Ekspedycje, Kryjówka, Magazyn i pozostałe ekrany. Ustalić, które miejsca rzeczywiście rozciągają wnętrze `panel-metal.webp` przez `border-image-slice ... fill`, a które mają osobne zaakceptowane tło lokacji. Nie usuwać grafik świata, portretów ani zaakceptowanych ramek; naśladować efekt Warsztatu tylko po kontroli właściwej zakładki. Obowiązuje cienka metalowa ramka jak Ekwipunek V122 i zachowanie odstępów tekstu. Każdy etap: sprawdzić szerokości ekranu, przewijanie, okna modalne i konflikty CSS.
+
+**Nie zmieniać** mechanik, parametrów przedmiotów, zapisów ani danych Supabase podczas porządkowania teł.
