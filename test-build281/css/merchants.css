@@ -172,3 +172,27 @@
  .ashen-premium-shell .ashen-merchant-offer{flex-direction:column;align-items:stretch}
  .ashen-premium-shell .ashen-merchant-offer > div:last-child{align-items:stretch}
 }
+
+/* ASHEN Handlarze V3 — osobne ilustracje stanowisk; starszy asset daje bezpieczne tło
+   na publikacji Pages, dopóki pliki WebP nie znajdą się w katalogu assets/merchants-v1. */
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene{
+ background-size:cover,cover,cover!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper{
+ background-image:linear-gradient(90deg,rgba(7,11,12,.48),rgba(7,11,12,.04)),
+ url('../assets/merchants-v1/scrapper-01.webp'),
+ url('../assets/bunker/rooms/storage-level5.webp')!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer{
+ background-image:linear-gradient(90deg,rgba(7,11,12,.48),rgba(7,11,12,.04)),
+ url('../assets/merchants-v1/armorer-01.webp'),
+ url('../assets/bunker/rooms/storage-level5.webp')!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-broker{
+ background-image:linear-gradient(90deg,rgba(7,11,12,.48),rgba(7,11,12,.04)),
+ url('../assets/merchants-v1/broker-01.webp'),
+ url('../assets/bunker/rooms/storage-level5.webp')!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene::before{display:none!important}
