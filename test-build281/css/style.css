@@ -6375,3 +6375,121 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 /* Magazyn: główny tytuł jest już w ilustrowanym nagłówku, bez duplikatu. */
 .ashen-premium-shell .section:has(> .ashen-storage-v1) > h2{display:none}
 .ashen-premium-shell .section:has(> .ashen-storage-v1){margin-top:0}
+
+/* ASHEN Magazyn V2 — duże ilustracje zintegrowane z kartą */
+/* Wspólna ilustracja nie jest naklejoną ikoną.  Zajmuje dużą część karty,
+   a stopniowany kolor wnika w ciemny panel niczym oświetlenie otoczenia. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium{
+ --storage-amber:rgba(188,109,38,.22);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card{
+ --storage-glow:rgba(159,100,47,.23);
+ display:flex;align-items:center;gap:4px;
+ background:
+  radial-gradient(ellipse at 20% 67%,var(--storage-glow),transparent 61%),
+  linear-gradient(110deg,#1d1b19 0%,#111619 58%,#111617 100%);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card[data-storage-resource="scrap"]{--storage-glow:rgba(161,105,48,.29)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card[data-storage-resource="czesci"]{--storage-glow:rgba(170,139,92,.22)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card[data-storage-resource="tworzywo"]{--storage-glow:rgba(51,146,69,.20)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card[data-storage-resource="elektronika"]{--storage-glow:rgba(49,113,139,.23)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card[data-storage-resource="tkanina"]{--storage-glow:rgba(152,118,69,.25)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card[data-storage-resource="skora"]{--storage-glow:rgba(139,83,42,.27)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card[data-storage-resource="food"]{--storage-glow:rgba(172,113,41,.22)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card[data-storage-resource="water"]{--storage-glow:rgba(59,106,125,.22)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card[data-storage-resource="medical"]{--storage-glow:rgba(121,85,62,.21)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-special-card:first-child{--storage-glow:rgba(224,111,20,.40)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-special-card:nth-child(2){--storage-glow:rgba(44,118,181,.35)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-resource-art{
+ position:relative;z-index:0;flex:0 0 46%;width:46%;max-width:none;
+ height:145px;aspect-ratio:auto;margin:-13px 0 -13px -10px;
+ overflow:hidden;
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-resource-art::after{
+ content:'';position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,transparent 58%,#141719 100%);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-resource-art img{
+ width:100%;height:100%;object-fit:cover;object-position:center;
+ border:0;border-radius:0;
+ filter:none;
+ -webkit-mask-image:radial-gradient(ellipse 75% 73% at 45% 50%,#000 38%,transparent 100%);
+ mask-image:radial-gradient(ellipse 75% 73% at 45% 50%,#000 38%,transparent 100%);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-resource-copy{
+ z-index:2;margin-left:-3px;gap:7px;
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card h4{
+ font-size:clamp(14px,1.05vw,17px);text-wrap:balance;
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-number{
+ font-size:clamp(21px,1.85vw,29px);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-card p{
+ font-size:11px;line-height:1.45;color:#c5c6c1;
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-special-card{
+ min-height:175px;padding:12px 22px;
+ background:
+  radial-gradient(ellipse at 22% 60%,var(--storage-glow),transparent 64%),
+  linear-gradient(115deg,#231c1a,#10171a 72%);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-art{
+ flex-basis:43%;width:43%;height:185px;max-width:none;margin:-18px 4px -18px -18px;
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-copy{
+ margin-left:0;gap:8px;
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-special-card h4{font-size:clamp(18px,1.5vw,23px)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-special-card .ashen-storage-number{font-size:clamp(30px,2.4vw,39px)}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-special-card p{max-width:290px;font-size:12px}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card{
+ min-height:158px;padding:9px;justify-content:center;gap:2px;
+ background:
+  radial-gradient(ellipse at 46% 37%,var(--storage-glow),transparent 73%),
+  linear-gradient(#1b1b19,#101719);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-art{
+ flex:0 0 auto;width:95%;height:89px;max-width:none;margin:-8px 0 0;
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-art::after{
+ background:linear-gradient(0deg,#141718 0%,transparent 35%);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-copy{
+ margin:0;gap:3px;
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card h4{
+ font-size:clamp(12px,1.05vw,16px);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-number{
+ font-size:clamp(18px,1.6vw,24px);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-artifacts{
+ background:
+  radial-gradient(ellipse at 10% 62%,rgba(90,107,30,.19),transparent 63%),
+  linear-gradient(120deg,#1e201a,#101618 74%);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-artifacts .ashen-storage-bottom-heading img{
+ width:63px;height:63px;flex-basis:63px;object-fit:cover;
+ -webkit-mask-image:radial-gradient(circle,#000 55%,transparent 95%);
+ mask-image:radial-gradient(circle,#000 55%,transparent 95%);
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-rules{
+ background:radial-gradient(ellipse at 14% 25%,rgba(141,88,41,.13),transparent 70%),#15191a;
+}
+.ashen-premium-shell .ashen-storage-premium .ashen-storage-test{
+ background:radial-gradient(ellipse at 12% 25%,rgba(103,112,65,.14),transparent 73%),#14191a;
+}
+@media(max-width:1250px){
+ .ashen-premium-shell .ashen-storage-premium .ashen-storage-card{min-height:160px}
+ .ashen-premium-shell .ashen-storage-premium .ashen-storage-resource-art{height:150px}
+}
+@media(max-width:780px){
+ .ashen-premium-shell .ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-art{height:165px}
+}
+@media(max-width:490px){
+ .ashen-premium-shell .ashen-storage-premium .ashen-storage-card{gap:4px;padding:12px}
+ .ashen-premium-shell .ashen-storage-premium .ashen-storage-resource-art{height:125px;margin:-8px 0 -8px -8px}
+ .ashen-premium-shell .ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-art{height:146px}
+ .ashen-premium-shell .ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-art{height:82px;margin:0}
+}
