@@ -6493,3 +6493,134 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-premium-shell .ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-art{height:146px}
  .ashen-premium-shell .ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-art{height:82px;margin:0}
 }
+
+/* ASHEN MAGAZYN V3 — panoramiczne ilustracje bez cięć i bez podzielonych teł */
+/* Panoramiczne obrazy są jedną sceną karty. Nie dzielimy karty na prostokąt
+   grafiki i tekstu; oryginalny obraz zanika stopniowo pod tekstem. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card{
+ position:relative;display:block!important;isolation:isolate;
+ min-height:176px;padding:15px 19px!important;
+ overflow:hidden;
+ background:radial-gradient(ellipse at 18% 70%,var(--storage-glow),transparent 72%),#101619!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card .ashen-storage-resource-art{
+ position:absolute!important;inset:0!important;
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:none!important;min-width:0!important;aspect-ratio:auto!important;
+ flex:none!important;margin:0!important;padding:0!important;
+ pointer-events:none;z-index:0;overflow:hidden;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card .ashen-storage-resource-art::after{
+ content:none!important;display:none!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card .ashen-storage-resource-art img{
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:none!important;object-fit:cover!important;object-position:center center!important;
+ border:0!important;border-radius:0!important;
+ filter:none!important;
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 29%,rgba(0,0,0,.92) 39%,rgba(0,0,0,.28) 57%,transparent 78%)!important;
+ mask-image:linear-gradient(90deg,#000 0%,#000 29%,rgba(0,0,0,.92) 39%,rgba(0,0,0,.28) 57%,transparent 78%)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card .ashen-storage-resource-copy{
+ position:relative!important;z-index:2;
+ display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;
+ min-height:144px!important;width:52%!important;max-width:52%!important;min-width:0!important;
+ margin:0 0 0 48%!important;padding:4px 0!important;gap:6px!important;
+ background:none!important;text-align:left!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card h4{
+ margin:0!important;font-size:clamp(14px,1.1vw,18px)!important;
+ line-height:1.26!important;text-align:left!important;overflow-wrap:normal!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-number{
+ display:block;font-size:clamp(20px,1.75vw,29px);line-height:1.15;
+ white-space:nowrap;letter-spacing:.01em;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card p{
+ margin:0!important;font-size:11px;line-height:1.4;
+}
+/* Specjalne karty panoramiczne zachowują całe przedmioty we własnym kadrze. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card{
+ min-height:205px!important;padding:18px 26px!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-art{
+ width:61%!important;right:auto!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-art img{
+ object-fit:contain!important;object-position:left center!important;
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 42%,rgba(0,0,0,.7) 69%,transparent 98%)!important;
+ mask-image:linear-gradient(90deg,#000 0%,#000 42%,rgba(0,0,0,.7) 69%,transparent 98%)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-copy{
+ width:47%!important;max-width:47%!important;margin-left:53%!important;
+ min-height:168px!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card h4{
+ font-size:clamp(19px,1.5vw,24px)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card .ashen-storage-number{
+ font-size:clamp(30px,2.4vw,39px)!important;
+}
+/* Dwie grupy po trzy duże karty. Koniec małych, przyciętych kafelków. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups{
+ grid-template-columns:minmax(0,1fr)!important;gap:19px!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-grid{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card{
+ display:block!important;min-height:178px!important;
+ padding:15px 19px!important;text-align:left!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-resource-art{
+ width:100%!important;height:100%!important;inset:0!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-resource-copy{
+ width:52%!important;max-width:52%!important;margin:0 0 0 48%!important;
+ min-height:145px!important;align-items:flex-start!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card h4{
+ font-size:clamp(14px,1.12vw,18px)!important;
+}
+/* Przy krótszej szerokości pojedyncze karty nie muszą wchodzić na siebie. */
+@media(max-width:1350px){
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-resource-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+}
+@media(max-width:780px){
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card{
+  min-height:185px!important;
+ }
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-copy{
+  min-height:148px!important;
+ }
+}
+@media(max-width:480px){
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-resource-grid,
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-grid{
+  grid-template-columns:1fr!important;
+ }
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card{
+  min-height:160px!important;padding:12px 15px!important;
+ }
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card .ashen-storage-resource-copy{
+  min-height:135px!important;
+ }
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card{
+  padding:13px 15px!important;min-height:170px!important;
+ }
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-art{
+  width:58%!important;
+ }
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-copy{
+  margin-left:49%!important;width:51%!important;max-width:51%!important;
+  min-height:145px!important;
+ }
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card h4{
+  font-size:17px!important;
+ }
+}
