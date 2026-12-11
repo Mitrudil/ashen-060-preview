@@ -4165,19 +4165,19 @@ document.addEventListener('error',e=>{
 function storage(){
  const storageLevel=roomLevel('storage'), salvageBonus=(storageLevel-1)*10;
  const resources=[
-  {id:'scrap',label:'Złom',source:'./assets/storage-v2/storage-scrap.webp',fallback:'./assets/ui/resources/scrap.webp',group:'technical',note:'Podstawowy surowiec do prac i napraw.'},
-  {id:'czesci',label:'Części mechaniczne',source:'./assets/storage-v2/storage-parts.webp',fallback:'./assets/ui/resources/parts.webp',group:'technical',note:'Elementy maszyn, broni i wyposażenia.'},
-  {id:'tworzywo',label:'Chemikalia',source:'./assets/storage-v2/storage-chemicals.webp',fallback:'./assets/ui/resources/polymer.webp',group:'technical',note:'Materiał stosowany w ulepszeniach.'},
-  {id:'elektronika',label:'Elektronika',source:'./assets/storage-v2/storage-electronics.webp',fallback:'./assets/ui/resources/electronics.webp',group:'technical',note:'Układy i podzespoły elektroniczne.'},
-  {id:'tkanina',label:'Tkanina',source:'./assets/storage-v2/storage-fabric.webp',fallback:'./assets/ui/resources/fabric.webp',group:'utility',note:'Materiał do elementów ubioru.'},
-  {id:'skora',label:'Skóra',source:'./assets/storage-v2/storage-leather.webp',fallback:'./assets/ui/resources/leather.webp',group:'utility',note:'Wytrzymały materiał użytkowy.'},
-  {id:'food',label:'Żywność',source:'./assets/storage-v2/storage-food.webp',fallback:'./assets/ui/resources/food.webp',group:'survival',note:'Zapasy bytowe schronu.'},
-  {id:'water',label:'Czysta woda',source:'./assets/storage-v2/storage-water.webp',fallback:'./assets/ui/resources/water.webp',group:'survival',note:'Zapas bezpiecznej wody.'},
-  {id:'medical',label:'Zaopatrzenie medyczne',source:'./assets/storage-v2/storage-medical.webp',fallback:'./assets/ui/resources/medical.webp',group:'survival',note:'Materiały na potrzeby przetrwania.'}
+  {id:'scrap',label:'Złom',source:'./assets/storage-v3/scrap.webp',fallback:'./assets/ui/resources/scrap.webp',group:'technical',note:'Podstawowy surowiec do prac i napraw.'},
+  {id:'czesci',label:'Części mechaniczne',source:'./assets/storage-v3/parts.webp',fallback:'./assets/ui/resources/parts.webp',group:'technical',note:'Elementy maszyn, broni i wyposażenia.'},
+  {id:'tworzywo',label:'Chemikalia',source:'./assets/storage-v3/chemicals.webp',fallback:'./assets/ui/resources/polymer.webp',group:'technical',note:'Materiał stosowany w ulepszeniach.'},
+  {id:'elektronika',label:'Elektronika',source:'./assets/storage-v3/electronics.webp',fallback:'./assets/ui/resources/electronics.webp',group:'technical',note:'Układy i podzespoły elektroniczne.'},
+  {id:'tkanina',label:'Tkanina',source:'./assets/storage-v3/fabric.webp',fallback:'./assets/ui/resources/fabric.webp',group:'utility',note:'Materiał do elementów ubioru.'},
+  {id:'skora',label:'Skóra',source:'./assets/storage-v3/leather.webp',fallback:'./assets/ui/resources/leather.webp',group:'utility',note:'Wytrzymały materiał użytkowy.'},
+  {id:'food',label:'Żywność',source:'./assets/storage-v3/food.webp',fallback:'./assets/ui/resources/food.webp',group:'survival',note:'Zapasy bytowe schronu.'},
+  {id:'water',label:'Czysta woda',source:'./assets/storage-v3/water.webp',fallback:'./assets/ui/resources/water.webp',group:'survival',note:'Zapas bezpiecznej wody.'},
+  {id:'medical',label:'Zaopatrzenie medyczne',source:'./assets/storage-v3/medical.webp',fallback:'./assets/ui/resources/medical.webp',group:'survival',note:'Materiały na potrzeby przetrwania.'}
  ];
  const special=[
-  {id:'cores',label:'Rdzenie technologiczne',source:'./assets/storage-v2/storage-core.webp',fallback:'./assets/ui/resources/cores.webp',value:state.cores||0,note:'Rzadkie elementy używane przy zaawansowanym ulepszaniu wyposażenia.'},
-  {id:'schematics',label:'Schematy przedwojenne',source:'./assets/storage-v2/storage-schematics.webp',fallback:'./assets/ui/resources/schematics.webp',value:state.schematics||0,note:'Odnalezione projekty zachowane na przyszłe receptury.'}
+  {id:'cores',label:'Rdzenie technologiczne',source:'./assets/storage-v3/core.webp',fallback:'./assets/ui/resources/cores.webp',value:state.cores||0,note:'Rzadkie elementy używane przy zaawansowanym ulepszaniu wyposażenia.'},
+  {id:'schematics',label:'Schematy przedwojenne',source:'./assets/storage-v3/schematics.webp',fallback:'./assets/ui/resources/schematics.webp',value:state.schematics||0,note:'Odnalezione projekty zachowane na przyszłe receptury.'}
  ];
  const fmt=n=>Number(n||0).toLocaleString('pl-PL');
  const card=x=>'<article class="ashen-storage-card" data-storage-resource="'+x.id+'"><div class="ashen-storage-resource-art"><img loading="lazy" decoding="async" src="'+x.source+'" data-storage-fallback="'+x.fallback+'" alt=""></div><div class="ashen-storage-resource-copy"><h4>'+escape(x.label)+'</h4><strong class="ashen-storage-number">'+fmt(getStock(x.id))+'</strong><p>'+escape(x.note)+'</p></div></article>';
