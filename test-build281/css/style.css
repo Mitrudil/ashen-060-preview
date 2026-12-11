@@ -6931,3 +6931,23 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  mask-image:none!important;
 }
 /* Tekst i szerokosc kafli pozostaja dokladnie takie jak w V6.3. */
+
+
+/* ASHEN MAGAZYN V6.5 — wyrownanie dolnych nazw i ilosci */
+/* Tylko tekst w „Materiały użytkowe” i „Zasoby bytowe”.
+   Poprzedni selektor V4 wyśrodkowywał liczbę na 100% szerokości;
+   ujednolicamy ją z lewą krawędzią nazwy i opisu. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-resource-copy{
+ align-items:flex-start!important;
+ text-align:left!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card h4,
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-number,
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card p{
+ width:auto!important;
+ max-width:100%!important;
+ text-align:left!important;
+ align-self:flex-start!important;
+ margin-left:0!important;
+ margin-right:0!important;
+}
