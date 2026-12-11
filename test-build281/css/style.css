@@ -6734,37 +6734,15 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 
 
 
-/* ASHEN MAGAZYN V6 — tylko czytelnosc technicznych i poziome dolne kafle */
-/* Zasoby specjalne zostają w 100% w wyglądzie V4.
-   Materiały techniczne zachowują swoje kadry i stalowe ramki.
-   Zdjęcie delikatnie wygasa zanim zaczyna się nazwa surowca. */
-.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card .ashen-storage-resource-art{
- width:53%!important;
- right:auto!important;
-}
-.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card .ashen-storage-resource-art img{
- object-fit:contain!important;
- object-position:left center!important;
- -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 68%,rgba(0,0,0,.65) 83%,transparent 100%)!important;
- mask-image:linear-gradient(90deg,#000 0%,#000 68%,rgba(0,0,0,.65) 83%,transparent 100%)!important;
-}
-.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card .ashen-storage-resource-copy{
- margin:0 0 0 49%!important;
- width:51%!important;max-width:51%!important;
- padding:7px 7px 7px 9px!important;
- gap:5px!important;
-}
+/* ASHEN MAGAZYN V6.1 — tylko wielkość tekstu materiałów technicznych.
+   Bez zmiany grafiki, kadrów, tła, szerokości lub położenia tekstu z V4. */
 .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card h4{
- font-size:clamp(12px,.9vw,15px)!important;
- line-height:1.26!important;
- overflow-wrap:break-word!important;
-}
-.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-number{
- font-size:clamp(19px,1.53vw,26px)!important;
+ font-size:clamp(12px,.85vw,14px)!important;
+ line-height:1.28!important;
 }
 .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card p{
  font-size:10px!important;
- line-height:1.35!important;
+ line-height:1.3!important;
 }
 /* TYLKO materiały użytkowe i bytowe: identyczna pozioma kompozycja
    jak techniczne — obraz po lewej, napisy po prawej. */
