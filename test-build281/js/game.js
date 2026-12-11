@@ -4154,32 +4154,40 @@ function disposeBulk(mode){
  save();render();
 }
 function wallet(){return `<div class="economy-wallet"><div>🪙 Kredyty: <strong>${state.credits.toLocaleString('pl-PL')}</strong></div><div>⚙ Złom: <strong>${state.scrap.toLocaleString('pl-PL')}</strong></div><button data-page="storage">Magazyn surowców →</button><button data-page="workshop">Warsztat →</button></div>`}
+// Obrazki Magazynu: fallback tylko do istniejących assetów, dopóki pliki v2 nie są opublikowane.
+document.addEventListener('error',e=>{
+ const img=e.target;
+ if(!(img instanceof HTMLImageElement)||!img.matches('.ashen-storage-v1 img[data-storage-fallback]'))return;
+ const fallback=img.getAttribute('data-storage-fallback');
+ img.removeAttribute('data-storage-fallback');
+ if(fallback)img.src=fallback;
+},true);
 function storage(){
  const storageLevel=roomLevel('storage'), salvageBonus=(storageLevel-1)*10;
  const resources=[
-  {id:'scrap',label:'Złom',source:'./assets/ui/resources/scrap.webp',group:'technical',note:'Podstawowy surowiec do prac i napraw.'},
-  {id:'czesci',label:'Części mechaniczne',source:'./assets/ui/resources/parts.webp',group:'technical',note:'Elementy maszyn, broni i wyposażenia.'},
-  {id:'tworzywo',label:'Chemikalia',source:'./assets/ui/resources/polymer.webp',group:'technical',note:'Materiał stosowany w ulepszeniach.'},
-  {id:'elektronika',label:'Elektronika',source:'./assets/ui/resources/electronics.webp',group:'technical',note:'Układy i podzespoły elektroniczne.'},
-  {id:'tkanina',label:'Tkanina',source:'./assets/ui/resources/fabric.webp',group:'utility',note:'Materiał do elementów ubioru.'},
-  {id:'skora',label:'Skóra',source:'./assets/ui/resources/leather.webp',group:'utility',note:'Wytrzymały materiał użytkowy.'},
-  {id:'food',label:'Żywność',source:'./assets/ui/resources/food.webp',group:'survival',note:'Zapasy bytowe schronu.'},
-  {id:'water',label:'Czysta woda',source:'./assets/ui/resources/water.webp',group:'survival',note:'Zapas bezpiecznej wody.'},
-  {id:'medical',label:'Zaopatrzenie medyczne',source:'./assets/ui/resources/medical.webp',group:'survival',note:'Materiały na potrzeby przetrwania.'}
+  {id:'scrap',label:'Złom',source:'./assets/storage-v2/storage-scrap.webp',fallback:'./assets/ui/resources/scrap.webp',group:'technical',note:'Podstawowy surowiec do prac i napraw.'},
+  {id:'czesci',label:'Części mechaniczne',source:'./assets/storage-v2/storage-parts.webp',fallback:'./assets/ui/resources/parts.webp',group:'technical',note:'Elementy maszyn, broni i wyposażenia.'},
+  {id:'tworzywo',label:'Chemikalia',source:'./assets/storage-v2/storage-chemicals.webp',fallback:'./assets/ui/resources/polymer.webp',group:'technical',note:'Materiał stosowany w ulepszeniach.'},
+  {id:'elektronika',label:'Elektronika',source:'./assets/storage-v2/storage-electronics.webp',fallback:'./assets/ui/resources/electronics.webp',group:'technical',note:'Układy i podzespoły elektroniczne.'},
+  {id:'tkanina',label:'Tkanina',source:'./assets/storage-v2/storage-fabric.webp',fallback:'./assets/ui/resources/fabric.webp',group:'utility',note:'Materiał do elementów ubioru.'},
+  {id:'skora',label:'Skóra',source:'./assets/storage-v2/storage-leather.webp',fallback:'./assets/ui/resources/leather.webp',group:'utility',note:'Wytrzymały materiał użytkowy.'},
+  {id:'food',label:'Żywność',source:'./assets/storage-v2/storage-food.webp',fallback:'./assets/ui/resources/food.webp',group:'survival',note:'Zapasy bytowe schronu.'},
+  {id:'water',label:'Czysta woda',source:'./assets/storage-v2/storage-water.webp',fallback:'./assets/ui/resources/water.webp',group:'survival',note:'Zapas bezpiecznej wody.'},
+  {id:'medical',label:'Zaopatrzenie medyczne',source:'./assets/storage-v2/storage-medical.webp',fallback:'./assets/ui/resources/medical.webp',group:'survival',note:'Materiały na potrzeby przetrwania.'}
  ];
  const special=[
-  {id:'cores',label:'Rdzenie technologiczne',source:'./assets/ui/resources/cores.webp',value:state.cores||0,note:'Rzadkie elementy używane przy zaawansowanym ulepszaniu wyposażenia.'},
-  {id:'schematics',label:'Schematy przedwojenne',source:'./assets/ui/resources/schematics.webp',value:state.schematics||0,note:'Odnalezione projekty zachowane na przyszłe receptury.'}
+  {id:'cores',label:'Rdzenie technologiczne',source:'./assets/storage-v2/storage-core.webp',fallback:'./assets/ui/resources/cores.webp',value:state.cores||0,note:'Rzadkie elementy używane przy zaawansowanym ulepszaniu wyposażenia.'},
+  {id:'schematics',label:'Schematy przedwojenne',source:'./assets/storage-v2/storage-schematics.webp',fallback:'./assets/ui/resources/schematics.webp',value:state.schematics||0,note:'Odnalezione projekty zachowane na przyszłe receptury.'}
  ];
  const fmt=n=>Number(n||0).toLocaleString('pl-PL');
- const card=x=>'<article class="ashen-storage-card" data-storage-resource="'+x.id+'"><div class="ashen-storage-resource-art"><img loading="lazy" decoding="async" src="'+x.source+'" alt=""></div><div class="ashen-storage-resource-copy"><h4>'+escape(x.label)+'</h4><strong class="ashen-storage-number">'+fmt(getStock(x.id))+'</strong><p>'+escape(x.note)+'</p></div></article>';
- const specialCard=x=>'<article class="ashen-storage-card ashen-storage-special-card"><div class="ashen-storage-resource-art"><img loading="lazy" decoding="async" src="'+x.source+'" alt=""></div><div class="ashen-storage-resource-copy"><h4>'+escape(x.label)+'</h4><strong class="ashen-storage-number">'+fmt(x.value)+'</strong><p>'+escape(x.note)+'</p></div></article>';
+ const card=x=>'<article class="ashen-storage-card" data-storage-resource="'+x.id+'"><div class="ashen-storage-resource-art"><img loading="lazy" decoding="async" src="'+x.source+'" data-storage-fallback="'+x.fallback+'" alt=""></div><div class="ashen-storage-resource-copy"><h4>'+escape(x.label)+'</h4><strong class="ashen-storage-number">'+fmt(getStock(x.id))+'</strong><p>'+escape(x.note)+'</p></div></article>';
+ const specialCard=x=>'<article class="ashen-storage-card ashen-storage-special-card"><div class="ashen-storage-resource-art"><img loading="lazy" decoding="async" src="'+x.source+'" data-storage-fallback="'+x.fallback+'" alt=""></div><div class="ashen-storage-resource-copy"><h4>'+escape(x.label)+'</h4><strong class="ashen-storage-number">'+fmt(x.value)+'</strong><p>'+escape(x.note)+'</p></div></article>';
  const group=(id,title,sub)=>'<section class="ashen-storage-group"><div class="ashen-storage-group-title"><h3>'+title+'</h3><span>'+sub+'</span></div><div class="ashen-storage-resource-grid">'+resources.filter(x=>x.group===id).map(card).join('')+'</div></section>';
  const artifacts=artifactStockPanel();
  const stock=state.artifactStock||[],artifactFree=stock.filter(x=>!x.socketItemUid).length;
  const testPack=state.factionTestPackGranted?'<span class="ashen-storage-test-status">Pakiet testowy odebrany.</span>':'<button type="button" class="ashen-storage-test-button" data-action="faction-test-pack">Odbierz pakiet testowy</button>';
  return section('Magazyn Schronu 17',`
- <div class="ashen-storage-v1">
+ <div class="ashen-storage-v1 ashen-storage-premium">
   <header class="ashen-storage-hero">
    <div class="ashen-storage-hero-copy"><span class="ashen-storage-kicker">SCHRON 17 · ZAPASY OCALAŁYCH</span><h2>Magazyn Schronu 17</h2><p>Centralne zapasy surowców, materiałów i zasobów potrzebnych do przetrwania oraz rozwoju wyposażenia.</p></div>
   </header>
@@ -4191,7 +4199,7 @@ function storage(){
   ${group('technical','Materiały techniczne','Surowce i podzespoły')}
   <div class="ashen-storage-paired-groups">${group('utility','Materiały użytkowe','Ubrania i wyposażenie')}${group('survival','Zasoby bytowe','Przetrwanie schronu')}</div>
   <div class="ashen-storage-bottom">
-   <section class="ashen-storage-artifacts"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/cores.webp" alt=""><h3>Magazyn artefaktów</h3></div><div class="ashen-storage-artifact-summary"><span>Posiadane <strong>${stock.length}</strong></span><span>Osadzone <strong>${stock.length-artifactFree}</strong></span><span>Wolne <strong>${artifactFree}</strong></span></div><details class="ashen-storage-artifact-details"><summary>Przeglądaj artefakty</summary>${artifacts}</details></section>
+   <section class="ashen-storage-artifacts"><div class="ashen-storage-bottom-heading"><img src="./assets/storage-v2/storage-artifact.webp" data-storage-fallback="./assets/ui/resources/cores.webp" alt=""><h3>Magazyn artefaktów</h3></div><div class="ashen-storage-artifact-summary"><span>Posiadane <strong>${stock.length}</strong></span><span>Osadzone <strong>${stock.length-artifactFree}</strong></span><span>Wolne <strong>${artifactFree}</strong></span></div><details class="ashen-storage-artifact-details"><summary>Przeglądaj artefakty</summary>${artifacts}</details></section>
    <section class="ashen-storage-rules"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/scrap.webp" alt=""><h3>Handel i odzysk</h3></div><p>Sprzedaż niepotrzebnych przedmiotów zapewnia kredyty. Rozkładanie zwraca materiały zależne od kategorii i jakości przedmiotu.</p><p>Wyposażone i zabezpieczone przedmioty podlegają ograniczeniom. Zarządzanie przedmiotami odbywa się w Ekwipunku.</p><p class="ashen-storage-rules-bonus">Twój bonus do odzysku: <strong>+${salvageBonus}%</strong></p></section>
    <section class="ashen-storage-test"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/parts.webp" alt=""><h3>Materiały testowe</h3></div><p>Jednorazowy pakiet do sprawdzania rozbudowy schronu oraz wpłat frakcyjnych. Zasoby trafiają wyłącznie do aktywnej postaci.</p>${testPack}</section>
   </div>
