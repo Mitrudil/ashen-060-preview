@@ -964,7 +964,7 @@ function pickLoot(loc,exploration=null,forcedCount=null){
  return picks;
 }
 const PAGE_KEY='ashen-active-page';
-const PAGE_IDS=new Set(['character','companion','transport','missions','arena','pvp','messages','clans','expeditions','players','inventory','workshop','storage','reports','bunker','zone','laboratory']);
+const PAGE_IDS=new Set(['character','companion','transport','missions','arena','pvp','messages','clans','expeditions','players','inventory','workshop','storage','merchants','reports','bunker','zone','laboratory']);
 let page='character',message='',invFilter='all',invGroup='all',selectedUid=null,workshopUid=null;
 let inventorySearchQuery='';
 let inventoryStatusFilter='all';
@@ -3233,6 +3233,7 @@ const NAV_MENU_ITEMS=[
  ['bunker','Kryjówka','bunker','base'],
  ['workshop','Warsztat','workshop','craft'],
  ['storage','Magazyn','storage','gear'],
+ ['merchants','Handlarze','storage','craft'],
  ['companion','Towarzysze','companion','companion'],
  ['transport','Transport','transport','transport'],
  ['players','Gracze','players','survivor'],
@@ -4162,6 +4163,110 @@ document.addEventListener('error',e=>{
  img.removeAttribute('data-storage-fallback');
  if(fallback)img.src=fallback;
 },true);
+
+/* ASHEN MERCHANTS V1 BUILD281: osobne placówki, oferty i zakupy w stanie postaci. */
+const ASHEN_MERCHANTS={
+ scrapper:{name:'Złomiarz',subtitle:'Handel surowcami',icon:'⚙',cost:[0,300,800,1900,4500],place:['Prowizoryczne stoisko','Skład odzysku','Punkt sortowania','Magazyn techniczny','Centrala surowców']},
+ armorer:{name:'Płatnerz Pustkowi',subtitle:'Broń, odzież i akcesoria',icon:'⚔',cost:[0,500,1400,3200,7500],place:['Stół rusznikarza','Punkt napraw','Warsztat zbrojmistrza','Zbrojownia Pustkowi','Kuźnia ocalałych']},
+ broker:{name:'Czarnorynkowy Pośrednik',subtitle:'Rzadkie znaleziska i technologie',icon:'◈',cost:[0,900,2400,5500,13000],place:['Ukryta kryjówka','Sekretny kantor','Skład kontrabandy','Bunkier handlowy','Archiwum tajemnic']}
+};
+let ashenMerchantSelected='scrapper';
+function ashenMerchantState(){
+ if(!state.merchants||typeof state.merchants!=='object'||Array.isArray(state.merchants))state.merchants={};
+ for(const id of Object.keys(ASHEN_MERCHANTS)){
+  const old=state.merchants[id];
+  if(!old||typeof old!=='object'||Array.isArray(old))state.merchants[id]={level:1,cycle:null,offers:[]};
+  const m=state.merchants[id];
+  m.level=Math.min(5,Math.max(1,Math.floor(Number(m.level)||1)));
+  if(!Array.isArray(m.offers))m.offers=[];
+ }
+ return state.merchants;
+}
+function ashenMerchantCycle(id){
+ const days=Math.floor(Date.now()/86400000);
+ return Math.floor(days/(id==='broker'?3:1));
+}
+function ashenMerchantRng(id,cycle,level){
+ // Na potrzeby lokalnych testów oferta jest deterministyczna w obrębie rotacji.
+ const identity=[state.name,state.origin,state.gender,state.createdAt||'',devActiveId(),id,cycle,level].join(':');
+ let seed=2166136261;
+ for(let i=0;i<identity.length;i++)seed=Math.imul(seed^identity.charCodeAt(i),16777619)>>>0;
+ return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+}
+function ashenMerchantOffer(id){
+ const m=ashenMerchantState()[id],cycle=ashenMerchantCycle(id);
+ if(m.cycle===cycle)return m;
+ const rnd=ashenMerchantRng(id,cycle,m.level);
+ const offers=[];
+ if(id==='scrapper'){
+  const pool=['scrap','czesci','tworzywo','elektronika','tkanina','skora','food','water','medical'];
+  const count=Math.min(pool.length,3+m.level);
+  for(let i=0;i<count;i++){
+   const k=pool.splice(Math.floor(rnd()*pool.length),1)[0];
+   const qty=4+m.level*3+Math.floor(rnd()*7);
+   offers.push({key:'s'+i,type:'material',id:k,quantity:qty,price:Math.ceil(qty*(k==='scrap'?2:k==='elektronika'?10:6)),sold:false});
+  }
+ }else{
+  const catalog=items.filter(d=>d&&d.id&&d.name&&d.slot&&d.slot!=='material'&&!d.artifact&&d.slot!=='artifact'&&!d.bossUnique);
+  const count=id==='broker'?2+Math.ceil(m.level/2):3+m.level;
+  for(let i=0;i<count&&catalog.length;i++){
+   const d=catalog.splice(Math.floor(rnd()*catalog.length),1)[0];
+   const qualityCap=id==='broker'?Math.min(3,Math.floor((m.level+1)/2)):Math.min(2,Math.floor(m.level/2));
+   const rarity=Math.floor(rnd()*(qualityCap+1));
+   const isWeapon=['weapon','hand1','hand2'].includes(d.slot);
+   const family=isWeapon?'weapon':d.slot==='extra'?'accessory':'clothing';
+   // Używamy tylko istniejących rodzin modyfikatorów; nie tworzymy nowych bonusów.
+   const prefPool=newPrefixDefs.filter(a=>a.on===family);
+   const sufPool=newSuffixDefs.filter(a=>a.on===family);
+   const prefix=m.level>=3&&prefPool.length&&rnd()<(.13+m.level*.04)?prefPool[Math.floor(rnd()*prefPool.length)].id:null;
+   const suffix=m.level>=4&&sufPool.length&&rnd()<(.10+m.level*.035)?sufPool[Math.floor(rnd()*sufPool.length)].id:null;
+   const price=Math.round((id==='broker'?360:110)*(1+m.level*.45)*(1+rarity*1.35)*(prefix?1.4:1)*(suffix?1.4:1));
+   offers.push({key:'e'+i,type:'equipment',id:d.id,rarity,prefix,suffix,price,sold:false});
+  }
+ }
+ if(id==='broker'&&m.level>=3)offers.push({key:'scheme',type:'scheme',quantity:1+m.level-3,price:700*m.level,sold:false});
+ m.offers=offers;m.cycle=cycle;save();return m;
+}
+function ashenMerchantUpgrade(id){
+ const cfg=ASHEN_MERCHANTS[id],m=ashenMerchantState()[id];if(!cfg||!m)return;
+ if(m.level>=5){message='Placówka osiągnęła poziom maksymalny.';render();return;}
+ const cost=cfg.cost[m.level],scrap=Math.round(cost*.16);
+ if(state.credits<cost||state.scrap<scrap){message='Brakuje kredytów lub złomu na rozbudowę.';render();return;}
+ state.credits-=cost;state.scrap-=scrap;m.level++;m.cycle=null;m.offers=[];
+ message=cfg.name+': osiągnięto poziom '+m.level+'.';save();render();
+}
+function ashenMerchantBuy(id,key){
+ if(!Object.prototype.hasOwnProperty.call(ASHEN_MERCHANTS,id))return;
+ const m=ashenMerchantOffer(id),o=m.offers.find(x=>x.key===key);
+ if(!o||o.sold)return;
+ if(!Number.isFinite(o.price)||o.price<0||state.credits<o.price){message='Nie masz wystarczającej liczby kredytów.';render();return;}
+ if(o.type==='equipment'&&zone255EquipmentLocked()){message='Wyposażenie jest zablokowane podczas aktywnej wyprawy lub ekspedycji.';render();return;}
+ if(o.type==='material'&&!materialKeys.includes(o.id))return;
+ if(o.type==='equipment'&&!items.some(x=>x.id===o.id))return;
+ if(!['equipment','material','scheme'].includes(o.type))return;
+ state.credits-=o.price;o.sold=true;
+ if(o.type==='material'){
+  if(o.id==='scrap')state.scrap+=o.quantity;
+  else state.materials[o.id]=(state.materials[o.id]||0)+o.quantity;
+ }else if(o.type==='scheme'){
+  state.schematics=(Number(state.schematics)||0)+o.quantity;
+ }else{
+  state.inventory.push({uid:'merchant-'+Date.now()+'-'+Math.floor(Math.random()*1e8),id:o.id,rarity:o.rarity,prefix:o.prefix||undefined,suffix:o.suffix||undefined,upgrade:0,locked:o.rarity>=3});
+ }
+ message='Transakcja zakończona. Towar trafił do '+(o.type==='equipment'?'Ekwipunku.':'Magazynu.');
+ save();render();
+}
+function ashenMerchantView(){
+ const shops=ashenMerchantState(),id=ashenMerchantSelected,cfg=ASHEN_MERCHANTS[id],m=ashenMerchantOffer(id);
+ const tabs=Object.entries(ASHEN_MERCHANTS).map(([k,v])=>'<button type="button" class="ashen-merchant-tab '+(k===id?'active':'')+'" data-merchant-select="'+k+'"><span>'+v.icon+' '+escape(v.name)+'</span><small>POZIOM '+shops[k].level+' / 5</small></button>').join('');
+ const offers=m.offers.map(o=>{
+  const label=o.type==='material'?materialLabels[o.id]+' × '+o.quantity:o.type==='scheme'?'Schematy przedwojenne × '+o.quantity:(()=>{try{return statsOf({id:o.id,rarity:o.rarity,prefix:o.prefix,suffix:o.suffix,upgrade:0})?.name||item(o.id)?.name||o.id}catch{return item(o.id)?.name||o.id}})();
+  return '<div class="ashen-merchant-offer"><div><strong>'+escape(label)+'</strong><small>'+(o.type==='equipment'?'Wyposażenie':o.type==='scheme'?'Technologia':'Surowce')+'</small></div><div><b>'+o.price.toLocaleString('pl-PL')+' kredytów</b><button type="button" data-merchant-buy="'+id+':'+o.key+'" '+(o.sold||state.credits<o.price?'disabled':'')+'>'+(o.sold?'Wykupiono':'Kup')+'</button></div></div>';
+ }).join('');
+ const cost=m.level<5?cfg.cost[m.level]:0,scrap=Math.round(cost*.16);
+ return section('Handlarze Pustkowi', '<div class="ashen-merchant-page"><p class="muted">Trzy niezależne placówki. Inwestycje odblokowują bogatsze oferty, ale najcenniejsze łupy nadal zdobywasz podczas rozgrywki.</p><div class="ashen-merchant-tabs">'+tabs+'</div><div class="ashen-merchant-shop"><div class="ashen-merchant-scene merchant-'+id+' level-'+m.level+'"><div class="ashen-merchant-scene-caption"><span>SEKTOR 17 · HANDEL</span><h3>'+escape(cfg.name)+'</h3><p>'+escape(cfg.subtitle)+'</p><strong>'+escape(cfg.place[m.level-1])+'</strong></div></div><div class="ashen-merchant-development"><div class="ashen-merchant-development-head"><strong>Rozwój placówki</strong><span>POZIOM '+m.level+' / 5</span></div><div class="ashen-merchant-levels">'+Array.from({length:5},(_,i)=>'<span class="'+(i<m.level?'filled':'')+'"></span>').join('')+'</div>'+(m.level<5?'<p>Następny poziom odblokowuje większą ofertę i lepsze towary.</p><button class="primary" data-merchant-upgrade="'+id+'" '+(state.credits<cost||state.scrap<scrap?'disabled':'')+'>Rozbuduj · '+cost.toLocaleString('pl-PL')+' kredytów + '+scrap+' złomu</button>':'<p class="good">Maksymalny poziom placówki.</p>')+'</div><div class="ashen-merchant-stock"><h3>Aktualna oferta</h3><p class="small muted">'+(id==='broker'?'Nowa oferta co 72 godziny.':'Nowa oferta codziennie.')+' Każdy towar można kupić tylko raz w danej rotacji.</p>'+offers+'</div></div></div>');
+}
+
 function storage(){
  const storageLevel=roomLevel('storage'), salvageBonus=(storageLevel-1)*10;
  const resources=[
@@ -5298,7 +5403,7 @@ const onlineReportPosition=onlineReportScroll?{inside:onlineReportScroll.scrollT
 // Zachowujemy tez pozycje i otwarte rundy raportu Starc PvE przy przebudowie ekranu.
 const arenaReportScroll=(page==='arena'&&arenaReportOpen!==null)?document.querySelector('.arena-report-overlay .arena-report-dialog-scroll'):null;
 const arenaReportPosition=arenaReportScroll?{report:arenaReportOpen,inside:arenaReportScroll.scrollTop,page:window.scrollY,expanded:[...arenaReportScroll.querySelectorAll('.arena-round-card')].map(d=>d.open)}:null;
-sync();let views={character,companion,transport,missions,arena,laboratory,zone:()=>window.AshenZone239?.html(zone244Reconcile(),zone103Context())||'<section class="section"><h2>Strefa Anomalii</h2><p>Moduł nie został wczytany.</p></section>',pvp:()=>window.ASHEN_ONLINE?.pvpHtml()||'<section class="section"><h2>PvP online</h2><p>Wczytywanie modułu PvP…</p></section>',messages:()=>window.ASHEN_ONLINE?.mailHtml()||'<p>Wczytywanie wiadomości…</p>',clans:()=>window.ASHEN_CLANS?.html()||'<p>Wczytywanie klanów…</p>',players:()=>window.ASHEN_PLAYERS?.html()||'<p>Wczytywanie graczy…</p>',expeditions:()=>window.ASHEN_EXPEDITIONS?.html()||'<p>Wczytywanie ekspedycji…</p>',inventory,workshop,storage,reports,bunker};$('app').innerHTML=`<div class="shell ashen-wide-shell ${page==='missions'?'ashen-missions-shell':''} ${page==='character'?'ashen-character-shell':''} ${page==='laboratory'?'ashen-laboratory-shell':''} ashen-premium-shell"><header class="header"><div><div class="brand">ASHEN</div><div class="sub">KRONIKI UPADKU <span class="ashen-build-tag">BUILD ${APP_BUILD_NUMBER}</span> <span class="ashen-engine-version">Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)}</span></div></div><div class="dev-profile-header"><small>TRYB LOKALNY + OPCJONALNY ZAPIS ONLINE</small><div class="ashen-cloud-header-actions">${window.ASHEN_ONLINE?.reportResumeButton?.()||''}<button type="button" data-cloud-open="1">☁ Konto online</button><button type="button" data-dev-panel="1">☷ Profil: ${escape(devCurrentLabel())}</button></div></div></header>${devPanelOpen?devPanel():''}<div class="layout"><aside class="sidebar ashen-main-sidebar"><div class="ashen-sidebar-profile"><div class="ashen-sidebar-kicker">SCHRON OCALAŁEGO</div><strong class="ashen-sidebar-name">${escape(state.name)}</strong><p class="muted ashen-sidebar-origin">Poziom ${state.level} · ${originTitle(state.origin,state.gender)}</p><div class="ashen-sidebar-strip"><span class="ashen-sidebar-pill energy">Energia: ∞</span></div></div><div class="ashen-sidebar-nav-head"><span class="ashen-sidebar-nav-label">NAWIGACJA</span><span class="ashen-sidebar-nav-line" aria-hidden="true"></span></div><nav class="nav">${state.created?nav():''}</nav></aside><main class="main">${state.created?resourceBar():''}${message&&!(page==='arena'&&arenaReportOpen!==null)&&!(page==='expeditions'&&window.ASHEN_EXPEDITIONS?.isReportOpen?.())?`<div class="notice" style="margin-bottom:12px">${escape(message)}</div>`:''}${state.created?views[page]():creation()}${itemDetailContent()}<div class="footer">ASHEN · Build ${APP_BUILD_NUMBER} · Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)} · 5 profili lokalnych · Opcjonalna chmura</div><input id="ashen-import-file" type="file" accept=".json,application/json" hidden aria-label="Plik zapisu gry JSON"></main></div></div>${window.ASHEN_PLAYERS?.dialog?.()||''}${window.ASHEN_ONLINE?.reportDialog?.()||''}`;
+sync();let views={character,companion,transport,missions,arena,laboratory,zone:()=>window.AshenZone239?.html(zone244Reconcile(),zone103Context())||'<section class="section"><h2>Strefa Anomalii</h2><p>Moduł nie został wczytany.</p></section>',pvp:()=>window.ASHEN_ONLINE?.pvpHtml()||'<section class="section"><h2>PvP online</h2><p>Wczytywanie modułu PvP…</p></section>',messages:()=>window.ASHEN_ONLINE?.mailHtml()||'<p>Wczytywanie wiadomości…</p>',clans:()=>window.ASHEN_CLANS?.html()||'<p>Wczytywanie klanów…</p>',players:()=>window.ASHEN_PLAYERS?.html()||'<p>Wczytywanie graczy…</p>',expeditions:()=>window.ASHEN_EXPEDITIONS?.html()||'<p>Wczytywanie ekspedycji…</p>',inventory,workshop,storage,merchants:ashenMerchantView,reports,bunker};$('app').innerHTML=`<div class="shell ashen-wide-shell ${page==='missions'?'ashen-missions-shell':''} ${page==='character'?'ashen-character-shell':''} ${page==='laboratory'?'ashen-laboratory-shell':''} ashen-premium-shell"><header class="header"><div><div class="brand">ASHEN</div><div class="sub">KRONIKI UPADKU <span class="ashen-build-tag">BUILD ${APP_BUILD_NUMBER}</span> <span class="ashen-engine-version">Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)}</span></div></div><div class="dev-profile-header"><small>TRYB LOKALNY + OPCJONALNY ZAPIS ONLINE</small><div class="ashen-cloud-header-actions">${window.ASHEN_ONLINE?.reportResumeButton?.()||''}<button type="button" data-cloud-open="1">☁ Konto online</button><button type="button" data-dev-panel="1">☷ Profil: ${escape(devCurrentLabel())}</button></div></div></header>${devPanelOpen?devPanel():''}<div class="layout"><aside class="sidebar ashen-main-sidebar"><div class="ashen-sidebar-profile"><div class="ashen-sidebar-kicker">SCHRON OCALAŁEGO</div><strong class="ashen-sidebar-name">${escape(state.name)}</strong><p class="muted ashen-sidebar-origin">Poziom ${state.level} · ${originTitle(state.origin,state.gender)}</p><div class="ashen-sidebar-strip"><span class="ashen-sidebar-pill energy">Energia: ∞</span></div></div><div class="ashen-sidebar-nav-head"><span class="ashen-sidebar-nav-label">NAWIGACJA</span><span class="ashen-sidebar-nav-line" aria-hidden="true"></span></div><nav class="nav">${state.created?nav():''}</nav></aside><main class="main">${state.created?resourceBar():''}${message&&!(page==='arena'&&arenaReportOpen!==null)&&!(page==='expeditions'&&window.ASHEN_EXPEDITIONS?.isReportOpen?.())?`<div class="notice" style="margin-bottom:12px">${escape(message)}</div>`:''}${state.created?views[page]():creation()}${itemDetailContent()}<div class="footer">ASHEN · Build ${APP_BUILD_NUMBER} · Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)} · 5 profili lokalnych · Opcjonalna chmura</div><input id="ashen-import-file" type="file" accept=".json,application/json" hidden aria-label="Plik zapisu gry JSON"></main></div></div>${window.ASHEN_PLAYERS?.dialog?.()||''}${window.ASHEN_ONLINE?.reportDialog?.()||''}`;
 if(page==='inventory'){
  // V122: tylko zwykle akcje Ekwipunku dostaja grafiki V121. Przyciski ikon i nazwy
  // przedmiotow nie sa przyciskami akcji i celowo zachowuja swoj wyglad.
@@ -5661,7 +5766,8 @@ function updateZoneResonator(){
  const fill=bar?.querySelector('span');if(fill)fill.style.width=pct+'%';
 }
 
-function act(e){if(zone255EquipmentLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-preset-save],[data-preset-clear],[data-lock],[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie jest zablokowane podczas aktywnej wyprawy, historii Strefy lub po potwierdzonym przyjęciu do ekspedycji klanowej.';render();return}if(e.target?.matches?.('[data-workshop-help-close-overlay]')){workshopHelpOpen=false;render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.regionCooldownMs(window.AshenZone239.regionOfStory(previous.story)):null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:Math.min(15,explorationStats().luck)}));page='zone';render()}catch(err){message=err.message;render()}return}
+function act(e){const mb=e.target.closest?.('[data-merchant-buy],[data-merchant-select],[data-merchant-upgrade]');if(mb){if(mb.dataset.merchantSelect){if(ASHEN_MERCHANTS[mb.dataset.merchantSelect])ashenMerchantSelected=mb.dataset.merchantSelect;render();return;}if(mb.dataset.merchantUpgrade){ashenMerchantUpgrade(mb.dataset.merchantUpgrade);return;}if(mb.dataset.merchantBuy){const [id,key]=mb.dataset.merchantBuy.split(':');ashenMerchantBuy(id,key);return;}}
+if(zone255EquipmentLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-preset-save],[data-preset-clear],[data-lock],[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie jest zablokowane podczas aktywnej wyprawy, historii Strefy lub po potwierdzonym przyjęciu do ekspedycji klanowej.';render();return}if(e.target?.matches?.('[data-workshop-help-close-overlay]')){workshopHelpOpen=false;render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.regionCooldownMs(window.AshenZone239.regionOfStory(previous.story)):null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:Math.min(15,explorationStats().luck)}));page='zone';render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-region')){try{
  const i=Number(b.dataset.zoneRegion),regions=window.AshenZone239.regions;
  if(!Number.isInteger(i)||i<0||i>=regions.length||!zone103RegionUnlocked(i))throw Error('Ten region jest zablokowany.');
