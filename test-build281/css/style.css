@@ -6890,3 +6890,44 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card[data-storage-resource="food"]{--storage-v63-tint:rgba(164,113,51,.23)}
 .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card[data-storage-resource="water"]{--storage-v63-tint:rgba(61,112,150,.25)}
 .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card[data-storage-resource="medical"]{--storage-v63-tint:rgba(133,76,65,.21)}
+
+
+/* ASHEN MAGAZYN V6.4 — naprawa twardej krawedzi obrazu */
+/* W V6.3 maska byla nalozona na <img>, a rozmiar i krawedz samego
+   kontenera obrazu nadal pozostawaly widoczne. Teraz wygaszamy CALY
+   kontener w szerszej strefie, zanim zacznie sie tekst. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium
+> .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card .ashen-storage-resource-art{
+ position:absolute!important;
+ inset:0 auto 0 0!important;
+ width:67%!important;
+ height:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ margin:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+ z-index:0!important;
+ background:transparent!important;
+ -webkit-mask-image:linear-gradient(to right,#000 0%,#000 45%,rgba(0,0,0,.94) 56%,rgba(0,0,0,.52) 69%,rgba(0,0,0,.16) 78%,transparent 86%)!important;
+ mask-image:linear-gradient(to right,#000 0%,#000 45%,rgba(0,0,0,.94) 56%,rgba(0,0,0,.52) 69%,rgba(0,0,0,.16) 78%,transparent 86%)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium
+> .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card .ashen-storage-resource-art::after{
+ display:none!important;
+ content:none!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium
+> .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card .ashen-storage-resource-art img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ margin:0!important;
+ padding:0!important;
+ object-fit:contain!important;
+ object-position:left center!important;
+ -webkit-mask-image:none!important;
+ mask-image:none!important;
+}
+/* Tekst i szerokosc kafli pozostaja dokladnie takie jak w V6.3. */
