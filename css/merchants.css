@@ -1,0 +1,29 @@
+/* ASHEN Handlarze — wydzielony styl, bez naruszania ramek globalnych. */
+.ashen-merchant-page{display:grid;gap:18px}
+.ashen-merchant-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ashen-merchant-tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:77px;padding:14px;text-align:left;border:1px solid #554b3c;background:linear-gradient(145deg,#242623,#151a1b);color:#e6ded0;font-weight:700}
+.ashen-merchant-tab small{color:#b6ae9c;font-size:12px;font-weight:400}
+.ashen-merchant-tab.is-selected{border-color:#9c8b60;box-shadow:inset 0 0 0 1px #685a3c;background:linear-gradient(145deg,#38352d,#1c211f)}
+.ashen-merchant-shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.88fr);gap:14px}
+.ashen-merchant-scene{min-height:250px;position:relative;display:flex;align-items:flex-end;overflow:hidden;border:1px solid #5b5546;background:radial-gradient(ellipse at 68% 28%,#4c493b,#252c2b 40%,#101619 86%);box-shadow:inset 0 0 35px #0e0e0e}
+.ashen-merchant-scene.merchant-armorer{background:radial-gradient(ellipse at 65% 35%,#504035,#292623 45%,#101617 87%)}
+.ashen-merchant-scene.merchant-broker{background:radial-gradient(ellipse at 70% 30%,#2e5050,#202a2d 40%,#0d141a 86%)}
+.ashen-merchant-scene-caption{position:relative;z-index:1;width:100%;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.8));text-shadow:0 2px 6px #000}
+.ashen-merchant-scene-caption span{color:#c3b48e;font-size:11px;letter-spacing:1.6px}
+.ashen-merchant-scene-caption h3{margin:8px 0 4px;color:#e9dfc5;font-size:25px}
+.ashen-merchant-scene-caption p{margin:0;color:#c6c5bd}
+.ashen-merchant-development,.ashen-merchant-stock{border:1px solid #555047;background:linear-gradient(155deg,#222727,#171b1e);padding:17px}
+.ashen-merchant-development>div:first-child{display:flex;justify-content:space-between;gap:12px}
+.ashen-merchant-development>div:first-child span{color:#ccba91}
+.ashen-merchant-levels{display:flex;gap:5px;margin:17px 0}
+.ashen-merchant-levels span{height:9px;flex:1;background:#343839;border:1px solid #44494a}
+.ashen-merchant-levels span.filled{background:#617765;border-color:#879982}
+.ashen-merchant-stock{grid-column:1/-1}
+.ashen-merchant-stock h3{margin:0 0 6px;color:#d9c699}
+.ashen-merchant-offer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0;border-top:1px solid #434641}
+.ashen-merchant-offer>div{display:flex;flex-direction:column;gap:5px}
+.ashen-merchant-offer>div:last-child{align-items:flex-end}
+.ashen-merchant-offer small{font-size:12px;color:#aba99e}
+.ashen-merchant-offer button{min-width:85px}
+.ashen-merchant-offer b{color:#d9c99d}
+@media(max-width:850px){.ashen-merchant-tabs{grid-template-columns:1fr}.ashen-merchant-shop{grid-template-columns:1fr}.ashen-merchant-scene{min-height:205px}}
