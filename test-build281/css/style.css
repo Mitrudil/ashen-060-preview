@@ -6624,3 +6624,111 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
   font-size:17px!important;
  }
 }
+
+/* ASHEN MAGAZYN V4 â€” poprawione kadrowanie i pionowy uklad dolnych kart */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card{
+ background:
+  radial-gradient(ellipse at 18% 56%,var(--storage-glow),transparent 62%),
+  linear-gradient(90deg,rgba(11,16,18,.98) 0%,rgba(10,15,17,.96) 34%,rgba(11,16,18,.92) 100%) !important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card .ashen-storage-resource-art img{
+ object-fit:contain!important;
+ object-position:left center!important;
+ padding:0 0 0 6px!important;
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 56%,rgba(0,0,0,.86) 72%,transparent 94%)!important;
+ mask-image:linear-gradient(90deg,#000 0%,#000 56%,rgba(0,0,0,.86) 72%,transparent 94%)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card .ashen-storage-resource-copy{
+ width:49%!important;
+ max-width:49%!important;
+ margin:0 0 0 49%!important;
+ min-height:148px!important;
+ padding:4px 6px 4px 0!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-art{
+ width:58%!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-art img{
+ object-fit:contain!important;
+ object-position:left center!important;
+ padding-left:8px!important;
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 66%,rgba(0,0,0,.72) 82%,transparent 100%)!important;
+ mask-image:linear-gradient(90deg,#000 0%,#000 66%,rgba(0,0,0,.72) 82%,transparent 100%)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-special-card .ashen-storage-resource-copy{
+ width:45%!important;
+ max-width:45%!important;
+ margin-left:52%!important;
+ min-height:164px!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups{
+ grid-template-columns:minmax(0,1fr)!important;
+ gap:19px!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-grid{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:13px!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card{
+ min-height:208px!important;
+ display:block!important;
+ padding:14px 14px 16px!important;
+ background:
+  radial-gradient(ellipse at 50% 16%,var(--storage-glow),transparent 64%),
+  linear-gradient(180deg,rgba(11,16,18,.97) 0%,rgba(10,15,17,.94) 62%,rgba(11,16,18,.98) 100%) !important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-resource-art{
+ position:absolute!important;
+ inset:0 0 36% 0!important;
+ width:100%!important;
+ height:auto!important;
+ display:block!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-resource-art img{
+ width:100%!important;
+ height:100%!important;
+ object-fit:contain!important;
+ object-position:center top!important;
+ padding:8px 8px 0!important;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.72) 80%,transparent 100%)!important;
+ mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.72) 80%,transparent 100%)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-resource-copy{
+ position:absolute!important;
+ left:14px!important;
+ right:14px!important;
+ bottom:12px!important;
+ width:auto!important;
+ max-width:none!important;
+ margin:0!important;
+ min-height:0!important;
+ padding:0!important;
+ align-items:center!important;
+ text-align:center!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card h4,
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-number{
+ text-align:center!important;
+ width:100%!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card p{
+ display:none!important;
+}
+@media(max-width:1350px){
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-resource-grid,
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+}
+@media(max-width:560px){
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-resource-grid,
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-grid{
+  grid-template-columns:1fr!important;
+ }
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card .ashen-storage-resource-copy{
+  width:50%!important;
+  max-width:50%!important;
+  margin-left:47%!important;
+ }
+}
+
