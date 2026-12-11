@@ -6732,3 +6732,130 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  }
 }
 
+
+
+/* ASHEN MAGAZYN V6 — tylko czytelnosc technicznych i poziome dolne kafle */
+/* Zasoby specjalne zostają w 100% w wyglądzie V4.
+   Materiały techniczne zachowują swoje kadry i stalowe ramki.
+   Zdjęcie delikatnie wygasa zanim zaczyna się nazwa surowca. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card .ashen-storage-resource-art{
+ width:53%!important;
+ right:auto!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card .ashen-storage-resource-art img{
+ object-fit:contain!important;
+ object-position:left center!important;
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 68%,rgba(0,0,0,.65) 83%,transparent 100%)!important;
+ mask-image:linear-gradient(90deg,#000 0%,#000 68%,rgba(0,0,0,.65) 83%,transparent 100%)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card .ashen-storage-resource-copy{
+ margin:0 0 0 49%!important;
+ width:51%!important;max-width:51%!important;
+ padding:7px 7px 7px 9px!important;
+ gap:5px!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card h4{
+ font-size:clamp(12px,.9vw,15px)!important;
+ line-height:1.26!important;
+ overflow-wrap:break-word!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-number{
+ font-size:clamp(19px,1.53vw,26px)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium > .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card p{
+ font-size:10px!important;
+ line-height:1.35!important;
+}
+/* TYLKO materiały użytkowe i bytowe: identyczna pozioma kompozycja
+   jak techniczne — obraz po lewej, napisy po prawej. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups{
+ grid-template-columns:minmax(0,1fr)!important;
+ gap:19px!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:13px!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:initial!important;
+ text-align:left!important;
+ min-height:174px!important;
+ padding:15px 18px!important;
+ gap:0!important;
+ background:
+  radial-gradient(ellipse at 18% 55%,var(--storage-glow),transparent 66%),
+  linear-gradient(90deg,#181c1b 0%,#111819 55%,#0d1416 100%)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-resource-art{
+ position:absolute!important;
+ inset:0 auto 0 0!important;
+ flex:none!important;
+ width:54%!important;height:100%!important;
+ max-width:none!important;
+ margin:0!important;padding:0!important;
+ overflow:hidden!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-resource-art::after{
+ display:none!important;
+ content:none!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-resource-art img{
+ width:100%!important;height:100%!important;
+ object-fit:contain!important;
+ object-position:left center!important;
+ padding:0!important;margin:0!important;
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 71%,rgba(0,0,0,.65) 84%,transparent 100%)!important;
+ mask-image:linear-gradient(90deg,#000 0%,#000 71%,rgba(0,0,0,.65) 84%,transparent 100%)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-resource-copy{
+ position:relative!important;
+ inset:auto!important;
+ flex:0 0 auto!important;
+ width:51%!important;max-width:51%!important;
+ min-width:0!important;min-height:135px!important;
+ margin:0 0 0 49%!important;
+ padding:7px 5px 7px 9px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-content:center!important;
+ gap:6px!important;
+ text-align:left!important;
+ background:none!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card h4{
+ font-size:clamp(14px,1vw,17px)!important;
+ line-height:1.25!important;
+ width:auto!important;text-align:left!important;
+ overflow-wrap:break-word!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-number{
+ width:auto!important;
+ font-size:clamp(20px,1.7vw,28px)!important;
+ text-align:left!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card p{
+ display:block!important;
+ font-size:11px!important;
+ line-height:1.4!important;
+ text-align:left!important;
+}
+/* Na dużym ekranie 3 bytowe karty obok siebie są zbyt wąskie na tekst.
+   Dwie kolumny sprawiają, że wszystkie kafelki są czytelne i jednakowe. */
+@media(max-width:850px){
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-resource-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+}
+@media(max-width:480px){
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card{
+  min-height:158px!important;
+  padding:12px 13px!important;
+ }
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card .ashen-storage-resource-copy{
+  padding:6px 3px 6px 7px!important;
+ }
+}
