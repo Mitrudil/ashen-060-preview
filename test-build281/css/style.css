@@ -6852,3 +6852,41 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
   grid-template-columns:minmax(0,1fr)!important;
  }
 }
+
+
+/* ASHEN MAGAZYN V6.3 — wyłącznie tonacja i miękkie przejścia.
+   Zatwierdzony wygląd rdzeni/schematów, szerokości kart, napisy i układ bez zmian. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium
+> .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card{
+ --storage-v63-tint:rgba(160,105,55,.24);
+ background:
+   radial-gradient(ellipse at 20% 54%,var(--storage-v63-tint),transparent 65%),
+   linear-gradient(90deg,#1d1a19 0%,#15191a 54%,#101719 100%)!important;
+}
+/* Wygaszanie samej ilustracji rozciągnięte do prawej krawędzi strefy obrazu:
+   koniec grafiki zlewa się z tłem, bez twardej pionowej kreski. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium
+> .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card .ashen-storage-resource-art img{
+ -webkit-mask-image:linear-gradient(to right,#000 0%,#000 46%,rgba(0,0,0,.9) 61%,rgba(0,0,0,.45) 81%,transparent 100%)!important;
+ mask-image:linear-gradient(to right,#000 0%,#000 46%,rgba(0,0,0,.9) 61%,rgba(0,0,0,.45) 81%,transparent 100%)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium
+> .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card[data-storage-resource="scrap"]{--storage-v63-tint:rgba(170,92,42,.29)}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium
+> .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card[data-storage-resource="czesci"]{--storage-v63-tint:rgba(128,140,146,.21)}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium
+> .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card[data-storage-resource="tworzywo"]{--storage-v63-tint:rgba(59,137,80,.23)}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium
+> .ashen-storage-group:not(.ashen-storage-featured) .ashen-storage-card[data-storage-resource="elektronika"]{--storage-v63-tint:rgba(44,120,143,.25)}
+/* Dolne grupy: tylko tonalność tła. Nie dotykamy obrazu, maski ani pozycji tekstu. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card{
+ --storage-v63-tint:rgba(150,110,65,.2);
+ background:
+   radial-gradient(ellipse at 18% 55%,var(--storage-v63-tint),transparent 67%),
+   linear-gradient(90deg,#1c1b19 0%,#151a1a 53%,#101719 100%)!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card[data-storage-resource="tkanina"]{--storage-v63-tint:rgba(168,127,72,.25)}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card[data-storage-resource="skora"]{--storage-v63-tint:rgba(156,91,54,.24)}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card[data-storage-resource="food"]{--storage-v63-tint:rgba(164,113,51,.23)}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card[data-storage-resource="water"]{--storage-v63-tint:rgba(61,112,150,.25)}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-paired-groups .ashen-storage-card[data-storage-resource="medical"]{--storage-v63-tint:rgba(133,76,65,.21)}
