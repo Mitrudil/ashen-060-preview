@@ -6951,3 +6951,20 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  margin-left:0!important;
  margin-right:0!important;
 }
+
+
+/* ASHEN MAGAZYN V6.6: dwa panele dolne po usunieciu testowych */
+/* Tylko dolna sekcja Magazynu: dwie karty zamiast trzech.
+   Nie zmieniamy zatwierdzonych kafli surowcow ani ramek. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-bottom{
+ grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;
+ gap:16px!important;
+}
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-bottom .ashen-storage-artifacts{
+ grid-column:auto!important;
+}
+@media(max-width:780px){
+ .ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-bottom{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+}
