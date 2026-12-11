@@ -4185,7 +4185,7 @@ function storage(){
  const group=(id,title,sub)=>'<section class="ashen-storage-group"><div class="ashen-storage-group-title"><h3>'+title+'</h3><span>'+sub+'</span></div><div class="ashen-storage-resource-grid">'+resources.filter(x=>x.group===id).map(card).join('')+'</div></section>';
  const artifacts=artifactStockPanel();
  const stock=state.artifactStock||[],artifactFree=stock.filter(x=>!x.socketItemUid).length;
- const testPack=state.factionTestPackGranted?'<span class="ashen-storage-test-status">Pakiet testowy odebrany.</span>':'<button type="button" class="ashen-storage-test-button" data-action="faction-test-pack">Odbierz pakiet testowy</button>';
+
  return section('Magazyn Schronu 17',`
  <div class="ashen-storage-v1 ashen-storage-premium">
   <header class="ashen-storage-hero">
@@ -4201,7 +4201,7 @@ function storage(){
   <div class="ashen-storage-bottom">
    <section class="ashen-storage-artifacts"><div class="ashen-storage-bottom-heading"><img src="./assets/storage-v2/storage-artifact.webp" data-storage-fallback="./assets/ui/resources/cores.webp" alt=""><h3>Magazyn artefaktów</h3></div><div class="ashen-storage-artifact-summary"><span>Posiadane <strong>${stock.length}</strong></span><span>Osadzone <strong>${stock.length-artifactFree}</strong></span><span>Wolne <strong>${artifactFree}</strong></span></div><details class="ashen-storage-artifact-details"><summary>Przeglądaj artefakty</summary>${artifacts}</details></section>
    <section class="ashen-storage-rules"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/scrap.webp" alt=""><h3>Handel i odzysk</h3></div><p>Sprzedaż niepotrzebnych przedmiotów zapewnia kredyty. Rozkładanie zwraca materiały zależne od kategorii i jakości przedmiotu.</p><p>Wyposażone i zabezpieczone przedmioty podlegają ograniczeniom. Zarządzanie przedmiotami odbywa się w Ekwipunku.</p><p class="ashen-storage-rules-bonus">Twój bonus do odzysku: <strong>+${salvageBonus}%</strong></p></section>
-   <section class="ashen-storage-test"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/parts.webp" alt=""><h3>Materiały testowe</h3></div><p>Jednorazowy pakiet do sprawdzania rozbudowy schronu oraz wpłat frakcyjnych. Zasoby trafiają wyłącznie do aktywnej postaci.</p>${testPack}</section>
+   
   </div>
  </div>`);
 }
