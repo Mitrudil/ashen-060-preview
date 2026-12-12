@@ -2937,9 +2937,16 @@ function companionBonus(id=companionId()){
  return id==='dog'?`${Math.min(100,shown)}% szans na dodatkowy łup`:id==='cat'?`+${shown}% złomu`:id==='raven'?`+${shown}% doświadczenia`:id==='rat'?`${Math.min(100,shown)}% szans na dodatkowe materiały`:id==='fox'?`+${Math.floor(n)} Szczęścia`:id==='hawk'?`+${shown} celności w PvE`:id==='wolf'?`+${shown}% obrażeń w PvE`:id==='owl'?`Wywiad / szpiegowanie · etap ${companionStage(id)+1}/3 (integracja w planie)`:id==='monitor'?`Odporność / Anomalie · etap ${companionStage(id)+1}/3 (integracja w planie)`:`+${shown} pancerza i uniku`;
 }
 function companionArt(id,stage=companionStage(id)){
- // Szczur ma komplet trzech przygotowanych slotow; podmieniamy wyłącznie ilustracje przy ich akceptacji.
- if(['rat','fox','hawk','wolf','owl','monitor'].includes(id)){const n=Math.max(1,Math.min(3,Number(stage)+1||1));return `<div class="ashen-pet-art-placeholder ashen-pet-art-${id}" role="img" aria-label="${COMPANIONS[id].name} — grafika etapu ${n} w przygotowaniu"><span class="ashen-pet-placeholder-glyph" aria-hidden="true">${COMPANIONS[id].icon}</span><span class="ashen-pet-placeholder-name">${escape(COMPANIONS[id].name.toLocaleUpperCase('pl-PL'))}</span><span class="ashen-pet-placeholder-step">ETAP ${n} · GRAFIKA W PRZYGOTOWANIU</span></div>`;}
- return COMPANIONS[id]?`<img src="./assets/rosters/companion-${id}-${Math.max(1,stage+1)}.webp?v=${APP_VERSION}" alt="${COMPANIONS[id].name}, etap ${stage+1}" loading="lazy">`:'<span>🐾</span>';
+ if(!COMPANIONS[id])return '<span>🐾</span>';
+ const n=Math.max(1,Math.min(3,Number(stage)+1||1));
+ const placeholder=`<div class="ashen-pet-art-placeholder ashen-pet-art-${id}" role="img" aria-label="${escape(COMPANIONS[id].name)} — grafika etapu ${n} w przygotowaniu"><span class="ashen-pet-placeholder-glyph" aria-hidden="true">${COMPANIONS[id].icon}</span><span class="ashen-pet-placeholder-name">${escape(COMPANIONS[id].name.toLocaleUpperCase('pl-PL'))}</span><span class="ashen-pet-placeholder-step">ETAP ${n} · GRAFIKA W PRZYGOTOWANIU</span></div>`;
+ // Zatwierdzone ilustracje szczura i lisa: nazwy plikow sa juz ustalone.
+ // Jesli obrazy nie zostaly jeszcze przeslane do repo, pozostaw estetyczny placeholder.
+ if(id==='rat'||id==='fox'){
+  return `<div class="ashen-companion-art-file"><img src="./assets/rosters/companion-${id}-${n}.webp?v=281-pet-images-1" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="ashen-companion-art-fallback" style="display:none">${placeholder}</div></div>`;
+ }
+ if(['hawk','wolf','owl','monitor'].includes(id))return placeholder;
+ return `<img src="./assets/rosters/companion-${id}-${n}.webp?v=${APP_VERSION}" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy">`;
 }
 function vehicleArt(id,stage=0){return VEHICLES.some(v=>v.id===id)?`<img src="./assets/rosters/vehicle-${id}-${id==='foot'?1:stage+1}.webp?v=${APP_VERSION}&load=${VEHICLE_ART_LOAD_TOKEN}" alt="${escape((VEHICLES.find(v=>v.id===id)||{}).name||id)}${id==='foot'?'':`, etap ${stage+1}`}" loading="lazy">`:'<span class="ashen-onfoot">🥾</span>'}
 const VEHICLES=[
