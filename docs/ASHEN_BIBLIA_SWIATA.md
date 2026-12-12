@@ -320,3 +320,62 @@ Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw.
 - Ustalić nazwę grupy kontrolującej wodę, kim była osoba, dla której Karel potrzebował lekarstw, dlaczego jego ludzie nie wrócili, jak pozyskał dowody i jak rada Ostoi wydaje wyroki.
 - Do decyzji: czy gracz może obronić Karela publicznie, czy tajemnica ma pozostać między nim a bohaterem, oraz jak mocno Karel wróci w Akcie II.
 - **STAN:** zatwierdzony kierunek niejednoznacznej tajemnicy; opis konkretnego oszustwa/sabotażu i trzy epilogi są propozycją. Żadnego wdrożenia w Build 281, grafik, save'ów ani Supabase.
+
+
+## XIV. Akt I „Prawo Popiołu” — pełna oś narracyjna, ROBOCZY SCENARIUSZ 2026-12-12
+
+**UŻYTKOWNIK POLECIŁ KONTYNUOWAĆ** opracowanie całego Aktu I zgodnego z wcześniejszym zatwierdzonym kierunkiem: trzy pochodzenia bohatera, osobiste zaginięcie i zagrożona osada, moralnie niejednoznaczna tajemnica Karela, wspólny kanon oraz pięć aktów. **Poniższe dokładne sceny i przypisania to propozycja, nie osobno zatwierdzony scenariusz ani wdrożenie.**
+
+**Źródło dla podziału przeciwników:** `test-build281/data/ASHEN_KANON_FABULY.md` — Akt I (Starcia 1–10, boss **Król Złomowiska**), ekspedycje Aktu I (bossowie #1–6, ostatni **Strażnik Bunkra B-9**), drugi akt Starć **Ziemie Bezprawia / Egzekutor**, szerszy tytuł aktu i Ekspedycji **Żelazne Prawo**. Nie utożsamiać tych dwóch nazwowych poziomów. Nie zastępować działających walk i katalogów bez sprawdzenia `test-build281/js/game.js`.
+
+### XIV.1. Pięć rozdziałów narracyjnych
+
+| Etap | Nazwa robocza | Przebieg | Wynik / aktywność |
+|---|---|---|---|
+| 1 | **Pusta Brama** | Karel nie wraca; Nera odnajduje porzucony wóz; pierwsze ślady transportu 18. | Prolog, Postać, pierwsza Wyprawa w Ruinach osiedla, Starcia początku katalogu. |
+| 2 | **Cena Wody** | Ostoi grozi niedobór wody, który wynika z sabotażu; Boran utrzymuje przepompownię, bohater szuka części i map. | Kryjówka, fabularne kontrakty oraz gwarantowane tropy niezależne od RNG łupów. |
+| 3 | **Ludzie Bez Znaków** | Grupy szabrowników, przejmowanie dróg, dowód, że Karel znał plany sabotażu. | Dalsze Starcia i wybory o informatorach, niezależne dialogi pochodzenia. |
+| 4 | **Dług za Wodę** | Spotkanie z Karelem w starej stacji pomp, ujawnienie jego przeszłości i odpowiedzialności; Karel przekazuje dowody przeciw grupie kontrolującej zasoby. | Komiks konfrontacyjny, włączenie Karela do wspólnego rozwiązania problemu. |
+| 5 | **Prawo Popiołu** | Pokonanie lokalnej siatki wyzysku i odzyskanie stabilności wody; Król Złomowiska kończy niezależny wątek Starć i pozostawia trop transportów. | Decyzja o osobistym losie Karela, wspólny finał Aktu I, wskazanie Żelaznego Prawa (Akt II). |
+
+**Warunek wspólnego zakończenia fabularnego (propozycja):** bohater zna rolę Karela, osada jest uratowana, odnaleziono dokument dotyczący sieci dostaw i drogę dalej. Szczegóły bramek i wymogów nieuzgodnione. Decyzja o Karelu zmienia osobisty epilog, nie wynik obrony osady i nie ukończenie Aktu I.
+
+### XIV.2. Starcia 1–10 — rola, nie zmiana katalogu
+- 1–3: zagrożenia na szlakach i w ruinach, wprowadzenie walk i pierwszych śladów.
+- 4–6: obrzeża starego miasta, dezerterzy, strzępy dokumentacji i napięcie związane z ludzkim spiskiem.
+- 7–9: uzbrojone grupy, drogi złomiarzy, docieranie do źródeł informacji.
+- **10 Król Złomowiska:** silny lokalny przywódca obrotu odzyskanymi częściami, korzystał z procederu przejmowania zasobów. Ma w swoim rejestrze informacje o transporcie 18, ale nie jest automatycznie najwyższym organizatorem wieloaktowego konfliktu.
+- Ścisłe dopasowanie nazw i tekstów 1–9 do kodu gry wymaga audytu przed wdrożeniem.
+
+### XIV.3. Ekspedycje frakcyjne — równoległy wątek, nie bramka solo
+- Akt I: sześć bossów; ostatni **Strażnik Bunkra B-9**. Wcześniejsze robocze nazwy/projekty: Rzeźnik ze Złomowiska, Kanałowy Pożeracz, Trzej Bracia Rdzy, Pies Theta, Doktor Zarazy. Zweryfikować dokładny katalog i kolejność przeciw `game.js` lub źródłu serwerowemu przed modyfikacją gry.
+- Funkcje fabularne: kontrola złomu, kanały, handel, opuszczone instalacje, medyczne tajemnice bez zdradzania zarodników (Akt III), dokumenty schronu B-9, z których może wynikać trop dla dalszych aktów.
+- Członkostwo we frakcji **nieobowiązkowe**; ekspedycje ujawniają dodatkową perspektywę i lore, a nie jedyne wymagane clue do kontynuacji kampanii.
+
+### XIV.4. Anomalie — osobna opowieść Aktu I
+- Strefa ma niezależne historie i **Dziennik odkryć**; można zachować subtelny motyw trzech krótkich i jednego długiego sygnału, ale bez ujawniania genezy katastrofy.
+- Jeżeli w istniejących przygodach jest „Ostatni sygnał”, nie zmieniać jej automatycznie na prolog ani nie powielać wprowadzających scen.
+- Przejście kampanii nie może wymagać wylosowania jednej określonej historii przy odnowie Rezonatora (12/24/36/48/72 godzin według pięciu regionów), a reguły blokowania regionów pozostają nienaruszone.
+
+### XIV.5. Główne sceny do przyszłego komiksu (ROBOCZE)
+
+1. 3 kadry Starego Świata i nowej rzeczywistości — intro.
+2. 2–3 kadry indywidualnego pochodzenia.
+3. 3 kadry pustego wozu, rozmowy z Nerą, nocnego sygnału — incydent.
+4. 2–3 kadry prywatnej konfrontacji z Karelem w stacji pomp, mapa z jego znakiem.
+5. 2–3 kadry finałowego ujawnienia sabotażu i konsekwencji dla mieszkańców.
+6. 2 kadry epilogu Karela (osobisty wariant) i zapowiedzi szlaku Żelaznego Prawa.
+- Pomiędzy scenami gra ma prowadzić do Wypraw, Starć i rozwoju postaci; dialogów nie wpychać do raportów walk jako długich ścian tekstu. Komiks do ponownego odtworzenia w Kronice, pomijalny przy powtórnym przejściu.
+
+### XIV.6. Spójność decyzji trzech pochodzeń
+- **Wychowanek Szlaków:** Tala zna znaczenie znaków konwoju i pomaga ustalić drogę do Karla; w późniejszym epilogu widzi koszt długu w sieci handlowej.
+- **Dziecko Bastionu:** Radan sprawdza meldunki i ujawnia nadużycie rozkazów. Bohater ocenia dawną zasadę Karela o odpowiedzialności za wybór.
+- **Uczeń Złomiarza:** Iwa rozpoznaje manipulację zaworami i potwierdza techniczne dowody; bohater zna skalę szkód, lecz nie otrzymuje automatycznego bonusu bojowego.
+- Niezależnie od pochodzenia każdy gracz poznaje pełne niezbędne dowody i ma dostęp do trzech osobistych epilogów. Nie tworzyć dziewięciu kampanii.
+
+### XIV.7. Rzeczy do decyzji przed wdrożeniem
+- Potwierdzić nazwy etapów, NPC, Ostoi, przeszłość Karela i jego epilogowe wybory.
+- Zweryfikować dokładny katalog Starć i Ekspedycji oraz istniejące teksty narracyjne w aktualnym kodzie; sprawdzić, czy boss #5 „Doktor Zarazy” w Akcie I jest obecny i jak jest opisany, bez sprzeczności z rozwojem Skażenia dopiero w Akcie III.
+- Zatwierdzić postęp: jaki minimalny zakres obowiązkowych działań Starcia/Wyprawy/Anomalie, bez farmienia rzadkich przedmiotów i bez powielania cooldownów.
+- Ustalić charakter i nazwę grupy kontrolującej wodę oraz mapę okolicy Ostoi; przygotować konkretne sceny/narrację do późniejszego wdrożenia.
+- **STAN:** tylko scenariusz w Biblii. Nie zmieniono gry, przeciwników, grafik, baz danych, zapisów ani Build 281.
