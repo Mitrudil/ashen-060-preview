@@ -3034,7 +3034,7 @@ function vehicleArt(id,stage=0){
  if(!v)return '<span class="ashen-onfoot">🥾</span>';
  if(id==='apc'){
   const n=Math.max(1,Math.min(3,Number(stage)+1||1));
-  return `<div class="ashen-vehicle-art-pending" role="img" aria-label="${escape(v.name)}, etap ${n}, grafika w przygotowaniu"><span class="ashen-vehicle-art-symbol" aria-hidden="true">${v.icon}</span><strong>${escape(v.name)}</strong><small>ETAP ${n}/3 · GRAFIKA W PRZYGOTOWANIU</small></div>`;
+  return `<img src="./assets/rosters/vehicle-apc-${n}.webp?v=apc-20261212-final-v1" alt="${escape(v.name)}, etap ${n}" loading="lazy">`;
  }
  if(id==='quad'){
   const n=Math.max(1,Math.min(3,Number(stage)+1||1));
