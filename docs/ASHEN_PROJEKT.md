@@ -615,3 +615,11 @@
 - **SPÓJNOŚĆ:** trzy pochodzenia bohatera pozwalają na inne dialogi, lecz nie zmieniają prawdy o Karelu. Akt II „Żelazne Prawo” rozwija sieć szlaków/konwojów bez przedwczesnego Skażenia; nie ujawniać tajemnicy przyczyny Upadku. Bez real-time odliczania zapasu wody lub losowej blokady wątku.
 - **DOKUMENT:** pełny projekt i przykładowa scena „Stara stacja pomp” w `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XIII.
 - **OTWARTE:** szczegóły jego przeszłości, organizatorzy sabotażu, ocalała załoga, nazwa osady i postaci, ostateczna forma wyboru, relacje z frakcjami. **Nie wdrożono** do gry, nie zmieniono builda, grafik, save'ów ani Supabase.
+
+
+### 2026-12-12 — Akt I „Prawo Popiołu”: pięć rozdziałów narracyjnych (SCENARIUSZ ROBOCZY)
+- **ROZWINIĘTO PO ZGODZIE NA KONTYNUACJĘ:** pełną oś fabuły Aktu I: (1) Pusta Brama; (2) Cena Wody; (3) Ludzie Bez Znaków; (4) Dług za Wodę; (5) Prawo Popiołu. Karel znika, śledztwo ujawnia jego udział w sabotażu wody, bohater ratuje osadę, podejmuje osobistą decyzję o Karelu i odkrywa tropy prowadzące do Żelaznego Prawa. Nazwy i treści rozdziałów są ROBOCZE i nie zostały osobno zatwierdzone.
+- **ZWERYFIKOWANE ŹRÓDŁO TEMATYKI:** `test-build281/data/ASHEN_KANON_FABULY.md`: Akt I Starcia 1–10 kończy **Król Złomowiska**, ekspedycje Aktu I mają 6 bossów z finałem **Strażnik Bunkra B-9**. Każdy tryb zachowuje własną linię opowieści, bez przepisania bossów Starć do Ekspedycji. Dokładne nazwy i kolejność pierwszych pięciu bossów ekspedycji oraz teksty Starć 1–9 do audytu w aktualnym kodzie przed wdrożeniem.
+- **ANOMALIE:** własny wątek, istniejący Dziennik i historia `Ostatni sygnał` bez wymuszenia rzadkiego losowania jako warunku kampanii; nie dotykać 12/24/36/48/72 godzin ani blokad.
+- **PEŁNY SCENARIUSZ:** `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XIV, z podziałem scen komiksowych, różnic pochodzeń, konsekwencji, ograniczeń i rzeczy do decyzji.
+- **STAN:** tylko dokumentacja; bez zmian Build 281, kodu walk, assetów, zapisów i Supabase. Przebieg niezweryfikowany w uruchomionej grze.
