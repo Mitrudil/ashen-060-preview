@@ -419,3 +419,9 @@
 ### 2026-12-12 — Quad zwiadowczy: publikacja trzech grafik potwierdzona
 - **WDROŻONE:** użytkownik uruchomił aktualizator, zgłosił SUKCES, commit `f3cf992ff3367426124a55cbd49d2571f715bd9d`. Sprawdzono bezpośrednio na GitHubie dokładnie trzy nowe pliki: `test-build281/assets/rosters/vehicle-quad-1.webp` (302910 B), `vehicle-quad-2.webp` (308146 B), `vehicle-quad-3.webp` (337628 B). Kod odwołujący się do plików i parametr cache zostały już wcześniej wdrożone.
 - **STATUS:** 3/3 etapów Quada opublikowane; wyświetlanie i przełączanie etapów w przeglądarce do końcowej weryfikacji. Nie dotyczy Transportera pancernego, którego grafiki wciąż wymagają osobnego projektu.
+
+
+### 2026-12-12 — zgłoszenie czarnego ekranu po publikacji Quada (diagnostyka)
+- Użytkownik zgłosił **czarny ekran** po opublikowaniu 3/3 grafik Quada. Potwierdzono poprawne rozmieszczenie trzech WebP na GitHubie. Zweryfikowano parserem JavaScript, że `test-build281/js/game.js` nie ma błędu składni; **przyczyna błędu podczas uruchomienia pozostaje nieustalona**. Nie wolno uznać awarii za naprawioną wyłącznie na podstawie kontroli składni.
+- **WDROŻONO DIAGNOSTYKĘ, NIE POTWIERDZONĄ NAPRAWĘ:** w `test-build281/index.html` dodano lekki, niezależny przechwytywacz błędów `error`/`unhandledrejection`. Jeżeli po załadowaniu dokumentu kontener `#app` pozostaje pusty, wyświetla niekasujący danych komunikat diagnostyczny ze szczegółami pierwszego błędu i przyciskiem odświeżenia. Zmieniono też parametr cache `game.js` na `281-quad-boot-diagnostic-20261212-v2`; commit `6f215c1`.
+- **DO WERYFIKACJI:** otworzyć najnowszy link i zebrać treść błędu wyświetloną przez diagnostykę lub konsolę przeglądarki. Dopiero wtedy zidentyfikować źródło i wdrożyć potwierdzoną naprawę. Nie resetować zapisów ani usuwać zatwierdzonych grafik.
