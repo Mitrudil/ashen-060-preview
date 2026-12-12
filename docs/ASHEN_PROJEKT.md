@@ -251,3 +251,11 @@
 - Przygotowano wizualne projekty progresji: I lekka uprząż i jedna sakwa, II lekkie płyty + ekwipunek ochronny, III pełniejszy pancerz do Anomalii i pojemniki ochronne.
 - Próby generowania kolejnych ilustracji zwróciły **plansze z trzema etapami i podpisami, zamiast trzech osobnych plików**. Zgodnie z zatwierdzonymi zasadami nie wolno wycinać małych obrazów z plansz ani publikować planszy w grze. Wyniki to tylko koncepcje; **nie oznaczać Warana jako gotowego i nie publikować**.
 - Otwarte: uzyskać 3 osobne obrazy o pełnej rozdzielczości, sprawdzić powtarzalność sylwetki i tła, zatwierdzić, przygotować pliki `companion-monitor-{1,2,3}.webp` i dopiero podpiąć do gry. Nadal do integracji bonus odporności w Anomaliach.
+
+### 2026-12-12 — Waran skażenia: trzy osobne pliki i publikacja
+- Użytkownik zaakceptował trzy osobno wygenerowane grafiki Warana i polecił wdrożenie. Przygotowano dokładnie trzy WebP **1672×941**, na jednakowym ciemnym tle, ze stałą sylwetką i pyskiem w prawo: `companion-monitor-{1,2,3}.webp`.
+- I: skórzana uprząż i jedna sakwa; II: dodatkowe metalowe osłony, ekwipunek; III: ciężki pancerz skażeniowy, zbiorniki ochronne i przewody. Bez gogli. Powstały z oddzielnych obrazów, bez wycinania z plansz.
+- KOD PRZYGOTOWANY: w `companionArt` obsługa id `monitor` przez ścieżkę `./assets/rosters/companion-monitor-N.webp` z fallbackiem i osobnym parametrem cache; commit `fd03d83`. Skrypt HTML odświeżony: `74613fa`.
+- PACZKA: `ASHEN_Waran_Skazenia_Grafiki_GitHub_Jeden_Klik.zip` zawiera `grafiki_waran.zip` z trzema obrazami, `Publikuj_Warana_ASHEN.ps1`, i plik `START - WRZUC WARANA NA GITHUB.cmd`. Bazuje na skutecznym wzorcu `Invoke-GitCommand`. Wypakować i uruchomić dwuklikiem. **Binaria jeszcze NIE POTWIERDZONE na GitHubie**. Przedtem bezpośrednia próba `git ls-remote` zakończyła się błędem DNS `Could not resolve host: github.com`.
+- Mechanika premii Warana (odporność/anomalie) pozostaje do podłączenia niezależnie od grafiki; nie deklarować ukończenia bonusu.
+- **Kolejny etap graficzny:** audyt i odnowienie oryginalnej czwórki Kot cieni, Pies tropiciel, Kruk zwiadowca, Dzik pustkowi. Wszystkie mają już 3 pliki w repo, ale wymagają oceny zgodności ze standardem 1672×941 i jednolitego tła. Nie usuwać starych grafik przed zatwierdzeniem nowych.
