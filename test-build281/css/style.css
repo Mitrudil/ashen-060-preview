@@ -6968,3 +6968,19 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
   grid-template-columns:minmax(0,1fr)!important;
  }
 }
+
+/* Build 281: historia wypraw dostepna bez dodatkowej strony Raporty. */
+.mission-screen .ashen-mission-archive{margin-top:16px;padding:12px 16px}
+.mission-screen .ashen-mission-archive-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 4px;color:#e7d2ab;background:transparent;border:0;text-align:left;cursor:pointer}
+.mission-screen .ashen-mission-archive-toggle>span:first-child{display:flex;flex-direction:column;gap:4px}
+.mission-screen .ashen-mission-archive-toggle small{font-size:10px;letter-spacing:1.2px;color:#b29d7c}
+.mission-screen .ashen-mission-archive-toggle strong{font:700 19px/1.2 Georgia,serif}
+.mission-screen .ashen-mission-archive-toggle>span:last-child{font-size:12px;color:#c9b797}
+.mission-screen .ashen-mission-archive-list{border-top:1px solid #62533d;padding-top:12px}
+.mission-screen .ashen-mission-archive-entry{background:rgba(13,17,19,.7);border:1px solid rgba(183,153,103,.28);margin:8px 0;padding:12px}
+.mission-screen .ashen-mission-archive-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mission-screen .ashen-mission-archive-row>div:first-child{flex:1 1 225px;min-width:0}
+.mission-screen .ashen-mission-archive-row small{display:block;color:#a8a39b;margin-top:3px}
+.mission-screen .ashen-mission-archive-awards{color:#d6be94;font-size:12px}
+.mission-screen .ashen-mission-archive-report{margin-top:12px;padding-top:12px;border-top:1px solid rgba(183,153,103,.35)}
+@media(max-width:600px){.mission-screen .ashen-mission-archive{padding:9px}.mission-screen .ashen-mission-archive-row>button{width:100%}}
