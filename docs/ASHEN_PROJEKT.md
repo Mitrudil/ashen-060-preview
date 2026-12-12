@@ -172,3 +172,7 @@
 - Przygotowano nową serię na bazie **jednego wilka**: stała sylwetka, umaszczenie, blizny i kierunek pyska w prawo. Progres ma polegać na wyposażeniu: I skórzana uprząż i jedna sakwa; II metalowy naramiennik, torby i dodatkowe ochraniacze; III rozbudowany pancerz bojowy, zasobniki i oznaczenia ASHEN. Bez gogli.
 - Wygenerowano nowe pliki `companion-wolf-{1,2,3}.webp` i paczkę do nadpisania `ASHEN_Wilk_Popiolow_POPRAWIONE_GRAFIKI_Jeden_Klik.zip` zawierającą poprawiony aktualizator PowerShell. **Nowych binariów nie oznaczać jako wdrożone do czasu uruchomienia paczki i sprawdzenia repozytorium.**
 - Zaktualizowano odświeżanie obrazów: commit `9d14033` i `30d0799`. Mechanika gry bez zmian.
+
+### 2026-12-12 — potwierdzenie publikacji poprawionego Wilka
+- Potwierdzono w drzewie gałęzi `main` trzy grafiki `test-build281/assets/rosters/companion-wolf-{1,2,3}.webp` po udanym aktualizatorze PowerShell V2. Aktualne SHAs blobów: `f37391b`, `2105150`, `6b4d15a` (rozmiary 208514/217970/224376 bajtów).
+- Użytkownik potwierdził sukces publikacji; ocena wyglądu w przeglądarce nadal pozostaje po jego stronie. Kolejny planowany gatunek do grafik: **Sowa milczenia**, potem **Waran skażenia**.
