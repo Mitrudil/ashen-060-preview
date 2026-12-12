@@ -1,74 +1,147 @@
-/* ASHEN Build 281 — Towarzysze, autentyczne grafiki ramek i przycisków gry.
-   Kolejny trening ujawniamy dopiero po odblokowaniu poprzedniego. */
-.ashen-companion-screen{
- --ashen-companion-steel:url('../assets/ui-281/panel-metal.webp');
- --ashen-companion-btn:url('../assets/ui/buttons-v121/normal.webp');
+/* ASHEN 281 — Towarzysze: pojedyncze oryginalne grafiki ramek, bez kafelkowego tla.
+   Ramki z panel-metal.webp uzywaja dziewieciu wycinkow, bez powielania pelnego obrazu. */
+.ashen-premium-shell .ashen-companion-screen {
+ --ashen-pet-metal:url('../assets/ui-281/panel-metal.webp');
+ color:#e7d6bb;
 }
-.ashen-companion-screen .premium-hero,
-.ashen-companion-screen .premium-active,
-.ashen-companion-screen .premium-choice,
-.ashen-companion-screen .premium-section-title,
-.ashen-companion-screen .ashen-companion-next{
- position:relative;isolation:isolate;
- background:rgba(12,15,17,.92)!important;
+.ashen-premium-shell .ashen-companion-screen .premium-hero,
+.ashen-premium-shell .ashen-companion-screen .premium-active,
+.ashen-premium-shell .ashen-companion-screen .premium-choice,
+.ashen-premium-shell .ashen-companion-screen .premium-section-title,
+.ashen-premium-shell .ashen-companion-screen .ashen-companion-next{
+ background:#111416!important;
+ background-image:none!important;
  border:solid transparent!important;
- border-width:15px 19px!important;
- border-image-source:var(--ashen-companion-steel)!important;
- border-image-slice:48 69 48 69 fill!important;
- border-image-width:15px 19px!important;
+ border-width:12px 15px!important;
+ border-image-source:var(--ashen-pet-metal)!important;
+ border-image-slice:48 69 48 69!important;
+ border-image-width:12px 15px!important;
  border-image-repeat:stretch!important;
  border-radius:0!important;
- box-shadow:0 6px 18px #0006!important;
+ box-shadow:inset 0 0 20px #0007,0 6px 16px #0007!important;
+ overflow:visible!important;
+ min-width:0;
 }
-.ashen-companion-screen .premium-hero{padding:10px 12px 13px!important}
-.ashen-companion-screen .premium-active{padding:12px 13px!important;margin-top:12px}
-.ashen-companion-screen .premium-choice{padding:9px!important;overflow:visible!important}
-.ashen-companion-screen .premium-section-title{padding:8px 13px!important;margin:16px 0 10px!important}
-.ashen-companion-screen .premium-choice-body{min-width:0}
-.ashen-companion-screen .premium-active-picture,
-.ashen-companion-screen .premium-choice-image{
- border:solid transparent!important;border-width:9px 12px!important;
- border-image-source:var(--ashen-companion-steel)!important;
- border-image-slice:48 69 48 69 fill!important;
- border-image-width:9px 12px!important;border-image-repeat:stretch!important;
- border-radius:0!important;background-color:#101719!important;
- overflow:hidden;
+.ashen-premium-shell .ashen-companion-screen .premium-hero{
+ padding:10px 14px!important;
 }
-.ashen-companion-screen .premium-active-picture img,
-.ashen-companion-screen .premium-choice-image img{object-fit:contain;display:block}
-.ashen-companion-screen button[data-companion],
-.ashen-companion-screen button[data-companion-upgrade],
-.ashen-companion-screen button[data-page="bunker"]{
- appearance:none;box-sizing:border-box;cursor:pointer;
- color:#f1ddba!important;font:700 13px/1.2 Georgia,serif!important;
- text-align:center;min-height:44px;
+.ashen-premium-shell .ashen-companion-screen .premium-active{
+ display:grid!important;
+ grid-template-columns:minmax(245px,345px) minmax(0,1fr)!important;
+ column-gap:23px!important;
+ row-gap:12px!important;
+ align-items:start!important;
+ padding:15px!important;
+ margin-top:14px;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-active-picture{
+ grid-row:1 / span 2;
+ width:100%!important;
+ height:auto!important;
+ aspect-ratio:760/460!important;
+ min-height:200px!important;
+ max-height:none!important;
+ padding:0!important;
+ display:block!important;
+ border:0!important;border-image:none!important;
+ border-radius:0!important;background:#10171a!important;
+ overflow:hidden!important;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-active-picture img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ padding:0!important;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-active-copy{
+ grid-column:2;min-width:0;align-self:start;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-active>button{
+ grid-column:2!important;grid-row:auto!important;
+ justify-self:start!important;align-self:start!important;
+ max-width:100%;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-choices.companions{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-choice{
+ display:flex;flex-direction:column;
+ padding:6px!important;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-choice-image{
+ height:auto!important;
+ aspect-ratio:760/460!important;
+ min-height:0!important;
+ padding:0!important;
+ border:0!important;border-image:none!important;border-radius:0!important;
+ background:#10171a!important;
+ overflow:hidden!important;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-choice-image img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center!important;padding:0!important;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-choice-body{
+ padding:10px!important;
  background:transparent!important;
- border:solid transparent!important;border-width:11px 16px!important;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-section-title{
+ padding:7px 12px!important;margin:17px 0 12px!important;
+}
+.ashen-premium-shell .ashen-companion-screen .ashen-companion-next{
+ padding:7px 10px!important;
+ display:flex;flex-direction:column;gap:6px;
+ margin:14px 0 8px;max-width:560px;
+ border-width:9px 12px!important;
+ border-image-width:9px 12px!important;
+}
+.ashen-companion-next-head{
+ color:#d5ae78;letter-spacing:.07em;
+ font:700 11px/1.35 Georgia,serif;
+}
+.ashen-companion-next strong{color:#f3ddb5;font-size:14px}
+.ashen-companion-next small{color:#bcc3bd;font-size:11px;line-height:1.45}
+.ashen-companion-next.completed strong{color:#a7d39b}
+.ashen-premium-shell .ashen-companion-screen button[data-companion],
+.ashen-premium-shell .ashen-companion-screen button[data-companion-upgrade],
+.ashen-premium-shell .ashen-companion-screen button[data-page="bunker"]{
+ cursor:pointer!important;appearance:none!important;
+ border:solid transparent!important;border-width:9px 13px!important;
  border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
  border-image-slice:60 105 60 105 fill!important;
- border-image-width:11px 16px!important;
+ border-image-width:9px 13px!important;
  border-image-repeat:stretch!important;
+ background:transparent!important;
  border-radius:0!important;box-shadow:none!important;
- padding:7px 13px!important;
+ color:#f1d8a6!important;
+ font:700 13px/1.2 Georgia,serif!important;
+ min-height:45px;padding:8px 13px!important;
+ text-align:center;
 }
-.ashen-companion-screen button[data-companion]:not(:disabled):hover,
-.ashen-companion-screen button[data-companion-upgrade]:not(:disabled):hover,
-.ashen-companion-screen button[data-page="bunker"]:not(:disabled):hover{
+.ashen-premium-shell .ashen-companion-screen button[data-companion]:not(:disabled):hover,
+.ashen-premium-shell .ashen-companion-screen button[data-companion-upgrade]:not(:disabled):hover,
+.ashen-premium-shell .ashen-companion-screen button[data-page="bunker"]:not(:disabled):hover{
  border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
- color:#fff1ce!important;
 }
-.ashen-companion-screen button[data-companion]:active:not(:disabled),
-.ashen-companion-screen button[data-companion-upgrade]:active:not(:disabled){
- border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;
+.ashen-premium-shell .ashen-companion-screen button:disabled{
+ opacity:.52!important;cursor:default!important;
 }
-.ashen-companion-screen button:disabled{opacity:.55!important;cursor:default!important;filter:grayscale(.45)}
-.ashen-companion-screen .premium-btn-sub{display:block;color:#ceba96;font-size:10px;margin-top:4px}
-.ashen-companion-next{padding:8px 10px!important;margin:12px 0!important;display:flex;flex-direction:column;gap:6px;max-width:570px}
-.ashen-companion-next-head{color:#d8b274;font:700 11px/1.3 Georgia,serif;letter-spacing:1px}
-.ashen-companion-next strong{color:#f2e3c4;font-size:14px}
-.ashen-companion-next small{color:#c3bca9;font-size:11px;line-height:1.35}
-.ashen-companion-next.completed strong{color:#a7cd9e}
-@media(max-width:680px){
- .ashen-companion-screen .premium-active{display:flex;flex-direction:column;gap:9px}
- .ashen-companion-screen .premium-choice{min-width:0}
+.ashen-premium-shell .ashen-companion-screen .premium-btn-sub{
+ display:block;font-size:10px;color:#cab695;
+}
+@media(max-width:1130px){
+ .ashen-premium-shell .ashen-companion-screen .premium-active{grid-template-columns:minmax(200px,285px) minmax(0,1fr)!important}
+ .ashen-premium-shell .ashen-companion-screen .premium-choices.companions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:790px){
+ .ashen-premium-shell .ashen-companion-screen .premium-active{grid-template-columns:minmax(0,1fr)!important}
+ .ashen-premium-shell .ashen-companion-screen .premium-active-picture{
+  grid-column:1;grid-row:auto;width:100%!important;max-width:600px;min-height:0!important;
+ }
+ .ashen-premium-shell .ashen-companion-screen .premium-active-copy,
+ .ashen-premium-shell .ashen-companion-screen .premium-active>button{
+  grid-column:1!important;grid-row:auto!important;
+ }
+}
+@media(max-width:590px){
+ .ashen-premium-shell .ashen-companion-screen .premium-choices.companions{grid-template-columns:minmax(0,1fr)}
 }
