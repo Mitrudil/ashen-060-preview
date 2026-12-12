@@ -4270,7 +4270,7 @@ function ashenMerchantView(){
  }).join('');
  const previewLevel=Number(ashenMerchantArtPreview[id])||m.level;
  const artPreviewControls='<div class="ashen-merchant-art-preview"><span>PODGLĄD GRAFIK · TEST</span><div class="ashen-merchant-art-preview-buttons">'+Array.from({length:5},(_,i)=>'<button type="button" class="ashen-merchant-art-level '+(previewLevel===i+1?'active':'')+'" data-merchant-art-preview="'+id+':'+(i+1)+'" aria-pressed="'+(previewLevel===i+1)+'">'+(i+1)+'</button>').join('')+'<button type="button" class="ashen-merchant-art-reset" data-merchant-art-reset="'+id+'">Aktualny poziom</button></div><small>Zmienia tylko ilustrację. Poziom sklepu, zakupy i zapis pozostają bez zmian.</small></div>';
- const merchantArtFiles={armorer:['quartermaster-01.webp','quartermaster-02.webp','quartermaster-03.webp',null,null]};
+ const merchantArtFiles={armorer:['quartermaster-01.webp','quartermaster-02.webp','quartermaster-03.webp','quartermaster-04.webp',null]};
  const selectedArt=merchantArtFiles[id]?.[previewLevel-1]||null;
  const previewArt=selectedArt?'<img class="ashen-merchant-scene-photo" alt="" src="./assets/merchants-v1/'+selectedArt+'?v=merchant-l1-l2-fix-20261212" decoding="async">':'';
  const cost=m.level<5?cfg.cost[m.level]:0,scrap=Math.round(cost*.16);
