@@ -2915,32 +2915,38 @@ function ashenStorageAuditHtml(){
  </div>`;
 }
 function laboratory(){
- return section('Laboratorium',`<div class="ashen-281-v6-laboratory">
-  <div class="ashen-281-v6-lab-hero"><span>WYDZIELONA STREFA TESTERA · BUILD 281 V6</span><h3>Laboratorium Pustkowi</h3>
-  <p>Symulacje i narzędzia do porównywania mechanik. To nie jest część rozgrywki. Testy nie przyznają doświadczenia, surowców ani przedmiotów, o ile nie wykonasz osobnej czynności wyraźnie oznaczonej jako zmieniająca profil.</p>
-  <div class="ashen-281-v6-lab-tags"><span>⚙ Mechanika bez zmian</span><span>◈ Planer lokalny</span><span>⌖ Bez nagród z symulacji</span></div></div>
-  <div class="ashen-281-v6-lab-head"><span>01 · EKSPERYMENTY Z ZESTAWAMI</span><h3>Planer odzieży i akcesoriów</h3><p>Porównuj 6+0, 3+3, jakość i efekty zestawów, nie zmieniając rzeczywiście założonego ekwipunku.</p></div>
-  <div class="ashen-281-v6-lab-section">${setPlannerPanel()}</div>
-  <div class="ashen-281-v6-lab-head"><span>02 · TESTY WALKI</span><h3>Symulacje Starć</h3><p>Statystyczne porównania silnika walki — wyniki nie są zapisywane jako prawdziwe walki.</p></div>
-  <div class="ashen-281-v6-lab-section">${combatLabHtml()}</div>
-  <div class="ashen-281-v6-lab-head"><span>03 · EKSPERYMENTY UZBROJENIA</span><h3>Modele broni</h3><p>Eksperymentalne zestawienia obrażeń i balansu bez ingerowania w wyposażenie bohatera.</p></div>
-  <div class="ashen-281-v6-lab-section">${weaponLabHtml()}</div>
-  <div class="ashen-281-v6-lab-head"><span>04 · PRÓBY ETAPÓW</span><h3>Testowe Starcia</h3><p>Odblokowanie wyboru etapów w zakładce Starcia wyłącznie do prób bez nagród. Przełącznik jest lokalny i nie ma wpływu na prawdziwy postęp.</p></div>
-  <div class="ashen-281-v6-lab-section"><div class="arena-test-controls ${arenaTestMode?'is-active':''}"><div><strong>${arenaTestMode?'Tryb testowy aktywny':'Tryb testowy wyłączony'}</strong><p>Wybór dowolnego etapu bez wcześniejszego zwycięstwa. Brak XP, łupów i odblokowywania kolejnych poziomów.</p></div><button type="button" data-arena-test-toggle="1" aria-pressed="${arenaTestMode}" class="${arenaTestMode?'primary':''}">${arenaTestMode?'✓ Wyłącz tryb testowy':'Włącz tryb testowy'}</button><button type="button" data-page="arena">Przejdź do Starć</button></div></div>
-  <div class="ashen-281-v6-lab-head"><span>05 · PRÓBY KRYJÓWKI</span><h3>Sceny pomieszczeń · poziomy 1–5</h3><p>Zmiany testowe dotyczą prawdziwego zapisu i aktywnych bonusów. Nie używaj ich podczas normalnej gry.</p></div>
-  <div class="ashen-281-v6-lab-section">${bunkerLabPanel()}</div>
-  <div class="ashen-281-v6-lab-head"><span>06 · KATALOG BAZOWY</span><h3>Katalog 100 przedmiotów</h3><p>Diagnostyka bazy przedmiotów — bez modyfikowania ekwipunku i łupów.</p></div>
-  <div class="ashen-281-v6-lab-section">${equipmentCatalogPanel()}</div>
-  <div class="ashen-281-v6-lab-head"><span>07 · TESTY ZESTAWÓW Z</span><h3>Laboratorium Setów Z</h3><p>Narzędzia testowania kompletów i zdolności Mistrzostwa.</p></div>
-  <div class="ashen-281-v6-lab-section">${zLabPanel()}</div>
-  <div class="ashen-281-v6-lab-head"><span>08 · TESTOWE ARTEFAKTY</span><h3>Przydział artefaktów do testów</h3><p>Jednorazowy przydział zmienia zapis aktualnej postaci. Stan kolekcji znajdziesz w Magazynie.</p></div>
-  <div class="ashen-281-v6-lab-section panel section"><button data-artifact-test-pack ${state.artifactTestPack237?'disabled':''}>Przydziel 3 artefakty testowe (jednorazowo)</button></div>
-  <div class="ashen-281-v6-lab-head"><span>09 · TESTY STREFY ANOMALII</span><h3>Historie i próby nagród</h3><p>Próby oraz narzędzia diagnostyczne przeniesione ze Strefy. Zwykła rozgrywka nie pokazuje tych opcji.</p></div>
-  <div class="ashen-281-v6-lab-section">${zoneLaboratoryPanel()}</div>
-  <div class="ashen-281-v6-lab-head"><span>10 · DIAGNOSTYKA PVP</span><h3>Testy i audyt PvP online</h3><p>Kontrola raportów, aktywacji Mistrzostw Z i synchronizacji zestawów. Wyłącznie dla testera.</p></div>
-  <div class="ashen-281-v6-lab-section">${window.ASHEN_ONLINE?.pvpLaboratoryHtml?.()||'<p class="muted">Moduł PvP nie jest jeszcze dostępny.</p>'}</div>
- <div class="ashen-281-v6-lab-head"><span>11 · BEZPIECZEŃSTWO ZAPISÓW</span><h3>Pamięć przeglądarki</h3><p>Podgląd zajętego miejsca bez kasowania danych i bez przenoszenia zapisów do innych technologii.</p></div>
- <div class="ashen-281-v6-lab-section">${ashenStorageAuditHtml()}</div>
+ return section('Narzędzia testowe',`<div class="ashen-281-v6-laboratory ashen-tools-clean">
+  <div class="ashen-281-v6-lab-hero"><span>ASHEN · BUILD 281 · NARZĘDZIA TESTERA</span><h3>Kontrola gry</h3>
+   <p>Potrzebne narzędzia do sprawdzania funkcji gry i bezpieczeństwa zapisów. Dawne symulatory balansu zostały wycofane z widoku; właściwy balans wykonamy ponownie po ukończeniu mechanik.</p>
+   <div class="ashen-281-v6-lab-tags"><span>◈ Bez automatycznego kasowania zapisów</span><span>⌖ LocalStorage bez nowych usług</span></div></div>
+  <div class="ashen-281-v6-lab-head"><span>01 · BEZPIECZEŃSTWO POSTACI</span><h3>Pamięć przeglądarki</h3><p>Sprawdź zajęte miejsce, największe zapisy i wykonaj eksport JSON przed dalszymi testami.</p></div>
+  <div class="ashen-281-v6-lab-section">${ashenStorageAuditHtml()}</div>
+  <div class="ashen-281-v6-lab-head"><span>02 · KONTROLA POSTĘPU</span><h3>Testowe Starcia</h3><p>Sprawdzanie późniejszych etapów bez potrzeby wcześniejszego zwycięstwa. Próby testowe nie przyznają nagród.</p></div>
+  <div class="ashen-281-v6-lab-section"><div class="arena-test-controls ${arenaTestMode?'is-active':''}"><div><strong>${arenaTestMode?'Tryb testowy aktywny':'Tryb testowy wyłączony'}</strong><p>Można wybierać niedostępne etapy. Wyniki nie odblokowują postępu i nie przyznają XP ani łupów.</p></div><button type="button" data-arena-test-toggle="1" aria-pressed="${arenaTestMode}" class="${arenaTestMode?'primary':''}">${arenaTestMode?'✓ Wyłącz tryb testowy':'Włącz tryb testowy'}</button><button type="button" data-page="arena">Przejdź do Starć</button></div></div>
+  <details class="ashen-tools-details">
+   <summary>Strefa Anomalii · próby i powtórki</summary>
+   <p class="small muted">Powtórki są oddzielone od prób z nagrodami. Testy przyznające nagrody mogą zmieniać zapis postaci.</p>
+   <div class="ashen-281-v6-lab-section">${zoneLaboratoryPanel()}</div>
+  </details>
+  <details class="ashen-tools-details">
+   <summary>Diagnostyka PvP online</summary>
+   <p class="small muted">Kontrola raportów, synchronizacji i bonusów. Narzędzia audytu pozostają dostępne do testowania PvP.</p>
+   <div class="ashen-281-v6-lab-section">${window.ASHEN_ONLINE?.pvpLaboratoryHtml?.()||'<p class="muted">Moduł PvP nie jest jeszcze dostępny.</p>'}</div>
+  </details>
+  <details class="ashen-tools-details ashen-tools-risk">
+   <summary>Zaawansowane testy · mogą zmieniać zapis postaci</summary>
+   <div class="notice" role="note"><strong>UWAGA · Zmiana zapisanej postaci</strong><p>Przed użyciem wykonaj eksport JSON. Testy Kryjówki i Setów Z mogą trwale zmieniać bonusy lub stan wyposażenia. Nie są symulacjami balansu.</p></div>
+   <h4>Poziomy pomieszczeń Kryjówki</h4>
+   <div class="ashen-281-v6-lab-section">${bunkerLabPanel()}</div>
+   <h4>Sety Z i Mistrzostwo</h4>
+   <div class="ashen-281-v6-lab-section">${zLabPanel()}</div>
+  </details>
+  <details class="ashen-tools-details">
+   <summary>Audyt katalogu 100 przedmiotów</summary>
+   <p class="small muted">Tylko diagnostyka katalogu; bez przydzielania przedmiotów.</p>
+   <div class="ashen-281-v6-lab-section">${equipmentCatalogPanel()}</div>
+  </details>
+  <p class="small muted ashen-tools-footnote">Planery zestawów, stare symulacje walk i modele broni nie są już wyświetlane. Zapisane wcześniej wyniki pozostają nietknięte do bezpiecznego audytu pamięci.</p>
  </div>`);
 }
 function arena(){
@@ -3363,7 +3369,7 @@ const NAV_MENU_ITEMS=[
  ['transport','Transport','transport','transport'],
  ['players','Gracze','players','survivor'],
  ['reports','Raporty','reports','comms'],
- ['laboratory','Laboratorium · TEST','laboratory','lab']
+ ['laboratory','Narzędzia testowe','laboratory','lab']
 ];
 function nav(){
  const unread=window.ASHEN_ONLINE?.unreadCount?.()||0;
