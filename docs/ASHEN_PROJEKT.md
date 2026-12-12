@@ -302,3 +302,8 @@
 - Użytkownik potwierdził sukces jednoklikowego aktualizatora Psa tropiciela. Zweryfikowano w drzewie GitHub `main` pliki `test-build281/assets/rosters/companion-dog-1.webp` (SHA `31e4960`), `companion-dog-2.webp` (SHA `8b4b273`), `companion-dog-3.webp` (SHA `a441835`).
 - Zatem 8/10 towarzyszy ma nowy komplet trzech grafik (24 pliki), do ukończenia pozostają Kruk zwiadowca (pierwszy nowy obraz przygotowany, etap II/III do wygenerowania) i Dzik pustkowi.
 - Zasada obowiązująca: osobne obrazy 1672×941, jednolite ciemne tło, ten sam osobnik we wszystkich etapach, tylko rozwój wyposażenia, pysk/dziób w prawo, bez gogli. Nie publikować niezatwierdzonych plansz zbiorczych.
+
+### 2026-12-12 — Kruk zwiadowca: etap II ukończony, III nadal otwarty
+- Po potwierdzeniu publikacji Psa przygotowano osobną grafikę **etapu II Kruka**: czarny ptak z chłodnym połyskiem, blizną pod okiem, dziób w prawo; rozbudowana skórzana uprząż, sakwa, mapnik, dwie fiolki i lekki sprzęt łączności. Zachowano pojedynczy kadr na ciemnym tle, bez gogli.
+- Dwie kolejne próby uzyskania etapu III Kruka wygenerowały omyłkowo Psa tropiciela. **Wyniki odrzucono**. Etap III Kruka pozostaje niegotowy; ani plików Kruka, ani mechaniki w repozytorium nie podmieniono.
+- Aktualny zakres prac: ujednolicona seria Kruka I/II przygotowana koncepcyjnie, do publikacji wymagany jeszcze pojedynczy obraz III, kontrola spójności i komplet trzech WebP 1672×941. Następny graficzny towarzysz: Dzik pustkowi.
