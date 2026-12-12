@@ -461,3 +461,81 @@ Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw.
 - **Akt II:** fabularna oś obejmuje zbrojną kontrolę szlaków i rafinerii w „Żelaznym Prawie”; rozdział Starć 11–20 nadal nazywa się „Ziemie Bezprawia”.
 
 **OTWARTE DO ZATWIERDZENIA:** dokładna liczba zadań, wszystkie nowe dialogi, nazwy miejsc i aktów, mechanika śledztwa, bramki na progres Starć, ostateczny wybór Karela, chronologia i przydział scen komiksowych. **STAN:** tylko scenariusz, nie kod ani testy.
+
+
+## XVI. Dialogi, konsekwencje i projekt Kroniki — 2026-12-12, KONCEPCJA ROBOCZA
+
+**ZATWIERDZONE WCZEŚNIEJ:** trzy pochodzenia bohatera; osobiste decyzje z konsekwencjami we wspólnym kanonie; zaginiona ważna osoba + zagrożona osada; Karel ukrywa niejednoznaczną tajemnicę. **NIEZATWIERDZONE SZCZEGÓŁY:** podane tutaj konkretne dialogi, wybory Q06, układ ekranu Kroniki i znaczniki zapisu. Zadania 01–10 z rozdziału XV pozostają szkicem.
+
+### XVI.1. Trzy duże wybory w Akcie I (roboczo)
+1. **Prolog — „Cudze zapasy”**: `help` (udzielić pomocy), `recover` (odzyskać żywność), `deal` (wymienić pomoc za informacje). Każdy wariant pozostawia możliwość zdobycia głównego tropu. Powrót w Akcie II jako alternatywny dialog/ostrzeżenie/nieufność albo egzekwowanie umowy, nie ekskluzywny bonus.
+2. **Q06 — „Fałszywy sojusz”**: `protect` (ochronić świadka i badać dowody dyskretnie), `public` (ujawnić mieszkańcom jego zeznania), `investigate` (jeszcze nie osądzać Karela, sprawdzić informacje na własną rękę). Zmienia stosunek Nery, innych mieszkańców, świadków i opcjonalne zadania, ale nie odblokowanie historii ani końcowe ujawnienie sabotażu.
+3. **Q10 — „Cena zaufania”**: `second_chance` (pozwolić Karelowi naprawić szkody pod nadzorem osady), `trial` (publiczne zeznanie i osąd), `departure` (umożliwić odejście po przekazaniu dowodów). Trzy osobiste epilogi, wspólne ocalenie osady i otwarcie Aktu II. Brak trwałej premii PvP lub dostępu do wyjątkowego ekwipunku.
+
+**Odróżniać decyzje od informacji:** częste zwykłe odpowiedzi dialogowe nie muszą tworzyć flag ani odrębnych questów. Nie trzeba mnożyć wyborów co ekran.
+
+### XVI.2. Sceny dialogowe do korekty
+
+**Q06 — Nera, dowód na współpracę**
+- [Nera rozkłada plan szlaków i mapę zatrzymaną przy najemniku.]
+- Nera: „Znasz ten znak?”
+- Bohater: „Nie. Powinienem?”
+- Nera: „Karel używał go na swoich mapach. Mówił, że oznacza bezpieczny postój.”
+- [Pokazuje mapę najemników.]
+- Nera: „Tutaj oznacza miejsce przejęcia transportu.”
+- Bohater: „Może ktoś skopiował jego mapę.”
+- Nera: „Też tak pomyślałam. Dopóki nie znalazłam daty. Karel naniósł ten znak trzy dni przed awarią.”
+- Bohater: „Co chcesz z tym zrobić?”
+- Nera: „Właśnie o to miałam cię zapytać.”
+- [Gracz: ochronić świadka / ujawnić zeznania / badać dyskretnie samodzielnie.]
+
+**Q08 — konfrontacja, dopowiedzenie odpowiedzialności Karela**
+- [Stara stacja pomp, generator i mapa z jego znakiem.]
+- Bohater: „Wiedziałeś, co planują?”
+- Karel: „Wiedziałem, że chcą nas przestraszyć. Powiedzieli, że tylko na dzień zamkną ujęcie.”
+- Bohater: „I uwierzyłeś?”
+- Karel: „Chciałem uwierzyć. To co innego.”
+- Bohater: „Ludzie nie mają wody przez twoją decyzję.”
+- Karel: „Tak. I dlatego nie zostawię ich z tym samych.”
+- [Karel przekazuje dokumenty i pomaga zatrzymać dalszy sabotaż. Osobisty osąd następuje dopiero po wspólnym ocaleniu Ostoi.]
+
+**Q10 — krótkie epilogi, odrębne wypowiedzi**
+- Wspólny kadr: [Boran odkręca zawór, w osadzie znów płynie woda. Nera czeka na placu.]
+- Boran: „Woda płynie. Na razie tyle mogę obiecać.”
+- Nera: „A co z Karelem?”
+- Wariant `second_chance`: „Zostanie. Nie jako bohater. Będzie naprawiał to, co pomógł zepsuć.”
+- Wariant `trial`: „Niech wszyscy usłyszą, co zrobił. Niech rada zdecyduje, co dalej.”
+- Wariant `departure`: „Nie wróci przez tę bramę. Ale przynajmniej zostawił nam prawdę.”
+- Każdy wariant kończy się wspólną wzmianką o szlaku do Żelaznego Pasa i kolejnej części historii.
+
+### XVI.3. Koncepcja ekranu „Kronika”
+**Cel:** nie drugi magazyn raportów, tylko krótki punkt odniesienia fabularnego.
+
+**Zakładka „Zadanie”:**
+- Nazwa aktu / rozdziału; aktualne zadanie Q01–Q10; maksymalnie 2–3 cele „wykonano / do wykonania”; krótki fabularny kontekst i następny krok.
+- Postęp główny przechowywany jako identyfikatory etapów; już ukończone Starcia są zaliczane z istniejącego stanu. Po ukończeniu — wpis archiwalny do ponownego przeczytania, bez ponownego przyznania nagród.
+- Odnośniki do faktycznych modułów Wypraw/Starć (docelowo), ale nie wymuszać stałych nawigacji między ekranami w trakcie auto-walki.
+
+**Zakładka „Wybory”:**
+- Zwięzła lista podjętych decyzji: (1) ranny szabrownik, (2) świadek Q06, (3) los Karela, wraz z osobistym opisem tego, co wiadomo na danym etapie.
+- Nie zdradzać przyszłych konsekwencji, nie przedstawiać wyboru jako „dobry/zły”, nie pokazywać niezrealizowanych opcji jako błędów.
+- Do powtórnego czytania dialogi/komiksy z etapu historii; odtwarzanie bez ponownego wykonywania decyzji.
+
+**Zakładka „Odkrycia”:**
+- Fragmenty meldunków i dokumentów, numery transportów, mapy, poznane organizacje/NPC. Tylko wpisy już odkryte przez postać, bez spoilerów z przyszłych aktów.
+- Dziennik Anomalii zachowuje własną funkcję i katalog; Kronika może jedynie linkować do niego, bez kopiowania pełnych 36 historii i raportów.
+
+**Wizualnie:** istniejąca cienka metalowa grafika ramki i globalne przyciski ASHEN; nie zastępować zaakceptowanych assetów przypadkowym CSS. Dla przyszłej komiksowej sceny osobna warstwa/dialog z możliwością pominięcia i powtórzenia z archiwum.
+
+### XVI.4. Minimalny stan i bezpieczeństwo (PROPOZYCJA, NIE WDROŻENIE)
+- `originId` — `roads/bastion/scrapper`;
+- `story.act1.currentQuestId`, `story.act1.completedQuestIds`, `story.act1.clueIds` — małe identyfikatory zamiast zduplikowanych narracji;
+- `storyChoices.prologue_scavenger`, `storyChoices.act1_witness`, `storyChoices.karel_fate` — małe flagi decyzji;
+- Teksty dialogów trzymać statycznie w katalogu tekstowym gry; lokalnie/chmurowo zapisywać tylko identyfikatory, znacznik obejrzenia sceny i postęp.
+- Wydarzenia online i nagrody wymagają kiedyś walidacji serwerowej i idempotencji. Nie wywoływać odtwarzaniem scen nowego łupu/PD ani nie zmieniać ekwipunku lub cooldownu Anomalii.
+- Testy przyszłego wdrożenia: 3 pochodzenia × 3 archetypy, trzy wybory z każdego kluczowego punktu, odświeżenie w środku dialogu, pomijanie i powtórki, nowa/stara postać, brak QuotaExceededError, synchronizacja chmury, osiągnięcia Starć ukończonych przed nową fabułą.
+
+### XVI.5. Otwarte kwestie
+- Zatwierdzenie nazwy „Kronika” i jej położenia w istniejącym menu oraz finalnych nazw NPC i miejsc;
+- Ostateczna treść dialogów, konsekwencje Q06, możliwość odejścia Karela mimo odpowiedzialności, długość komiksów;
+- Audyt rzeczywistego UI i zapisu gry przed implementacją. **Stan: tylko dokumentacja koncepcyjna, bez zmian w Build 281.**
