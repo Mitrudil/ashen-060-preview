@@ -333,3 +333,18 @@
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-2 .ashen-merchant-scene-photo{
  object-position:center 50%!important;
 }
+
+/* Build 281 - widoczna głowa na poziomie I i osobna scena poziomu IV. */
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-1 .ashen-merchant-scene-photo{
+ object-fit:cover!important;object-position:center top!important;
+ background:#101415!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-4{
+ background-image:linear-gradient(125deg,#222927,#111719)!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-4::before{
+ display:none!important;content:none!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-4 .ashen-merchant-scene-photo{
+ object-fit:cover!important;object-position:center 22%!important;
+}
