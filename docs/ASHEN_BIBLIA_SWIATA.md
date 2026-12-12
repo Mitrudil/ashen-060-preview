@@ -539,3 +539,34 @@ Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw.
 - Zatwierdzenie nazwy „Kronika” i jej położenia w istniejącym menu oraz finalnych nazw NPC i miejsc;
 - Ostateczna treść dialogów, konsekwencje Q06, możliwość odejścia Karela mimo odpowiedzialności, długość komiksów;
 - Audyt rzeczywistego UI i zapisu gry przed implementacją. **Stan: tylko dokumentacja koncepcyjna, bez zmian w Build 281.**
+
+
+## XVII. Projekt graficzno-funkcjonalny Kroniki i scen dialogowych — 2026-12-12, ROBOCZY
+
+**Cel:** rozwinąć zaakceptowany kierunek indywidualnej kampanii w spójną koncepcję UX, bez zmieniania Build 281 i bez tworzenia grafik. **Zweryfikowano menu** w `test-build281/js/game.js`, tablica `NAV_MENU_ITEMS`: Postać, Wiadomości, Ekwipunek, Wyprawy, Strefa Anomalii, Starcia, PvP, Frakcje, Ekspedycje, Kryjówka, Warsztat, Magazyn, Handlarze, Towarzysze, Transport, Gracze, Narzędzia testowe. W obecnym menu nie ma Kroniki.
+
+### XVII.1. Umiejscowienie i struktura — PROPOZYCJA
+- Dodanie jednej pozycji menu **Kronika** bezpośrednio po **Postaci** i przed **Wiadomościami**; nie tworzyć kolejnej osobnej pozycji „Raporty”, uprzednio usuniętej.
+- Trzy sekcje Kroniki: **Zadania** (bieżący cel i archiwum ukończonych), **Wybory** (osobiste decyzje, bez spoilerów i moralnych ocen), **Archiwum** (zebrane dokumenty, zapisy rozmów i możliwość ponownego obejrzenia scen).
+- Nagłówek: aktualny Akt, rozdział narracyjny, progress zadań i pochodzenie. Główna karta: nazwa zadania, 2–3 warunki, „ostatnie odkrycie”, docelowy przycisk „Przejdź do celu” powiązany z właściwym modułem. Warianty starszych zadań mogą mieć stan „ukończone”.
+- Osobny **Dziennik odkryć** Strefy Anomalii pozostaje w tamtym module. Kronika może zawierać jedynie odnośnik, nie kopiować 36 historii. Raporty Starć, PvP i Ekspedycji też pozostają w ich modułach.
+- Zero nowych systemów nagród w Kronice. Odtworzenie dokumentu lub komiksu jest tylko odczytem.
+
+### XVII.2. Dwa formaty opowieści — PROPOZYCJA
+1. **Zwykłe dialogi**: kompaktowe okno modalne w stylu graficznych ramek ASHEN; portret rozmówcy, imię, krótkie kwestie tekstowe, przyciski „Dalej” i „Historia rozmowy”; brak niekontrolowanego skoku po innym ekranie.
+2. **Sceny komiksowe**: panoramiczna grafika, pod którą osobny obszar narracji lub dialogu, aby dymki nie zasłaniały twarzy i ważnych szczegółów. Kluczowe sceny: intro świata, unikalna scena pochodzenia, Pusta Brama/nocny sygnał, konfrontacja z Karelem, ocalenie osady, osobisty epilog.
+- Proponowany standard projektu kadrów: szeroki kadr 16:9, istotne postacie i detale w bezpiecznym środku kadru z myślą o ekranach mobilnych. **Nie generowano ani nie zatwierdzono żadnego zasobu graficznego.**
+- Kontrolki: „Dalej”, „Pomiń”, „Historia rozmowy”; pominięcie nie może przypadkiem przyjąć decyzji gracza. Przy wymaganym wyborze pokazać opcje w oddzielnej, czytelnej fazie, a nie w trakcie automatycznego przewijania.
+- Dialogi, które już odczytano, dostępne w Archiwum; ponowne obejrzenie bez nowego RNG, PD, łupu, walidacji questów czy zmiany flag.
+
+### XVII.3. Styl ASHEN — spójność
+- Ciemna, realistyczna paleta z metalowymi / zużytymi akcentami, bez intensywnego szumu i świecących kropek.
+- Ramki, przyciski i ikony jako dedykowane grafiki istniejącego standardu ASHEN, **nie zastępować ich przypadkowymi CSS-owymi imitacjami**. Wstępna makieta to wyłącznie funkcjonalny model rozmieszczenia.
+- Większe sceny nie mogą przykrywać podstawowej nawigacji bez działającego przycisku zamknięcia; przy mobilnym ekranie tekst pozostaje czytelny, grafiki nie są obcięte, a przyciski nie nachodzą na ramkę.
+- Ograniczyć natarczywe przerywniki: dialogi mogą być krótkie, komiks tylko dla ważnych kulminacji. Pierwsze otwarcie prologu może być obowiązkowe narracyjnie, ale powtórki możliwe do pominięcia.
+
+### XVII.4. Model przyszłej implementacji / testy
+- Osobne katalogi tekstów i scen: statyczne `sceneId`, `dialogueId`, `questId`, `originId` oraz warunek dostępności; w save tylko identyfikatory, bez pełnej kopii tekstów i grafik.
+- Otwieranie i odtwarzanie scen nie jest zdarzeniem przyznającym nagrody. Ukończenie Starć i Wypraw pobierane z istniejących danych, bez drugiej kopii bojowego progresu.
+- Wymagane przyszłe testy: nowa postać, istniejąca postać, 3 pochodzenia × 3 archetypy, trzy finały Karela, odświeżenie podczas sceny, pominięcie, zamknięcie i wznowienie, wersja mobilna, przekroczenie długości tekstu, pamięć lokalna i chmura.
+- **Status:** projekt funkcjonalny do zatwierdzenia, bez implementacji, assetów, zmian bazy danych i testów runtime.
