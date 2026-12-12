@@ -584,3 +584,10 @@
 - **AUDYT STAREJ BIBLII:** odnaleziono w Bibliotece użytkownika `ASHEN_BIBLIA_SWIATA_I_KAMPANII_102A.md` z 2026-12-06. To cenny materiał z rozwinięciem koncepcji ECHO/Splot/ZERO i starć 1–50, ale nie jest w całości zatwierdzonym kanonem; jej proponowane czasy Anomalii 12/24/72/72/72 nie obowiązują (aktualne 12/24/36/48/72). Starej Biblii nie usuwano ani nie nadpisywano.
 - **OBOWIĄZEK PRZY KOLEJNYCH USTALENIACH FABULARNYCH:** aktualizować zarówno ten dziennik projektowy, jak i `docs/ASHEN_BIBLIA_SWIATA.md`, odróżniając zatwierdzenie od implementacji i od testów.
 - **STAN:** tylko dokumentacja; bez zmian kodu, save'ów, grafik i Supabase. Otwarty pozostaje wybór nazw geograficznych, genezy Upadku, organizacji oraz szczegółów pierwszych questów.
+
+
+### 2026-12-12 — prolog i geneza bohatera: pierwszy projekt fabularny (BEZ WDROŻENIA)
+- **NOWY CEL ZGŁOSZONY PRZEZ UŻYTKOWNIKA:** stworzyć historię protagonisty, otwarcie rozgrywki i wprowadzenie do świata. Docelowo wybrane sceny i dialogi mogą zostać przedstawione w formie komiksowej, ale na razie bez tworzenia grafik.
+- **PROPOZYCJA (NIEZATWIERDZONA):** postać urodzona po Upadku, bez narzuconego imienia/płci i motywu „wybrańca”; trzy opcjonalne pochodzenia (Wychowanek Szlaków / Dziecko Bastionu / Uczeń Złomiarza), nie zastępujące istniejących klas Tropiciel/Strażnik/Technik. Wstęp 3 kadry o Starym Świecie, następnie osada i bohaterowie Boran (mechanik) oraz Nera (zwiadowczyni), dziwny brak ludzi na szlaku, nocny sygnał radiowy i zaginięcie zwiadowcy. Pierwsze misje wiążą Ruiny osiedla, Starcie, łup, trop i Kryjówkę, z prostą decyzją moralnie niejednoznaczną.
+- **UWAGA O ISTNIEJĄCYCH MOTYWACH:** roboczy tytuł „Ostatni sygnał” występuje już w Anomaliach; nie dublować bez świadomego powiązania. Wątki Skażenia i prawdziwej przyczyny Upadku pozostają zakryte na początku.
+- **DOKUMENT:** pełny projekt prologu oraz lista decyzji otwartych znajdują się w `docs/ASHEN_BIBLIA_SWIATA.md` (rozdział X). Nie zmieniono gry, grafiki, danych ani Supabase. Przed implementacją uzgodnić konkretny scenariusz, sprawdzić przepływ tworzenia postaci i testy.
