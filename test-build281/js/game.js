@@ -2942,10 +2942,10 @@ function companionArt(id,stage=companionStage(id)){
  const placeholder=`<div class="ashen-pet-art-placeholder ashen-pet-art-${id}" role="img" aria-label="${escape(COMPANIONS[id].name)} — grafika etapu ${n} w przygotowaniu"><span class="ashen-pet-placeholder-glyph" aria-hidden="true">${COMPANIONS[id].icon}</span><span class="ashen-pet-placeholder-name">${escape(COMPANIONS[id].name.toLocaleUpperCase('pl-PL'))}</span><span class="ashen-pet-placeholder-step">ETAP ${n} · GRAFIKA W PRZYGOTOWANIU</span></div>`;
  // Zatwierdzone ilustracje szczura i lisa: nazwy plikow sa juz ustalone.
  // Jesli obrazy nie zostaly jeszcze przeslane do repo, pozostaw estetyczny placeholder.
- if(id==='rat'||id==='fox'||id==='hawk'||id==='wolf'||id==='owl'){
-  return `<div class="ashen-companion-art-file"><img src="./assets/rosters/companion-${id}-${n}.webp?v=${id==='owl'?'owl-unified-10ea32b-6a2cd96-fa11429-v5':'281-companion-owl-unified-v4'}" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="ashen-companion-art-fallback" style="display:none">${placeholder}</div></div>`;
+ if(id==='rat'||id==='fox'||id==='hawk'||id==='wolf'||id==='owl'||id==='monitor'){
+  return `<div class="ashen-companion-art-file"><img src="./assets/rosters/companion-${id}-${n}.webp?v=${id==='monitor'?'monitor-stages-v1':id==='owl'?'owl-unified-10ea32b-6a2cd96-fa11429-v5':'281-companion-owl-unified-v4'}" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="ashen-companion-art-fallback" style="display:none">${placeholder}</div></div>`;
  }
- if(id==='monitor')return placeholder;
+ 
  return `<img src="./assets/rosters/companion-${id}-${n}.webp?v=${APP_VERSION}" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy">`;
 }
 function vehicleArt(id,stage=0){return VEHICLES.some(v=>v.id===id)?`<img src="./assets/rosters/vehicle-${id}-${id==='foot'?1:stage+1}.webp?v=${APP_VERSION}&load=${VEHICLE_ART_LOAD_TOKEN}" alt="${escape((VEHICLES.find(v=>v.id===id)||{}).name||id)}${id==='foot'?'':`, etap ${stage+1}`}" loading="lazy">`:'<span class="ashen-onfoot">🥾</span>'}
