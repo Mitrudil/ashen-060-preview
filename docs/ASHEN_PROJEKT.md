@@ -606,3 +606,12 @@
 - **SZCZEGÓŁOWY SCENARIUSZ:** `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XII. Nie używać rzeczywistego licznika czasu ani kary za nieobecność gracza do wymuszania ratowania osady; istniejące pierwsze Starcie, Wyprawy, RNG łupów, zapisy i chmura bez zmian.
 - **OTWARTE:** los Karela, sprawcy sabotażu, cel przejęcia infrastruktury, tempo odkrywania dokumentów, fabularny finał Aktu I oraz wszystkie dialogi i finalne nazwy.
 - **STAN:** aktualizacja dokumentacji koncepcyjnej wyłącznie; brak wdrożenia do Build 281 i brak testów runtime.
+
+
+### 2026-12-12 — Karel ukrywa niejednoznaczną tajemnicę (ZATWIERDZONY KIERUNEK, SZCZEGÓŁY ROBOCZE)
+- **ZATWIERDZONE:** Karel nie jest wyłącznie porwanym ani prostym zdrajcą; jego przeszłość i własne decyzje mają budzić uzasadnione wątpliwości moralne. Gracz poznaje je stopniowo i sam rozstrzyga osobisty stosunek do niego; wspólny kanon i finał rozdziałów nie ulegają rozszczepieniu.
+- **PROPOZYCJA „DŁUG ZA WODĘ” (NIEZATWIERDZONA):** Karel kilka lat wcześniej przekazał mapy i kody pomp w zamian za lekarstwa dla bliskiego; dane wykorzystano do wymuszania kontroli nad osadami. W Ostoi znów zgadza się na pozornie kontrolowaną awarię, a potem odkrywa plan trwałego podporządkowania osady, kradnie dowody i znika. W Akcie I gracz stopniowo znajduje ślady jego winy, spotyka go w starej stacji pomp, zabezpiecza osadę i decyduje o osobistym losie Karela.
+- **TRZY ROBOCZE EPILOGI:** druga szansa pod kontrolą mieszkańców / jawne zeznania i osąd / pozwolenie Karelowi odejść po przekazaniu dowodów. Wszystkie pozostawiają dostęp do wspólnej kampanii i możliwe późniejsze spotkania NPC; nie dawać odmiennej stałej przewagi bojowej.
+- **SPÓJNOŚĆ:** trzy pochodzenia bohatera pozwalają na inne dialogi, lecz nie zmieniają prawdy o Karelu. Akt II „Żelazne Prawo” rozwija sieć szlaków/konwojów bez przedwczesnego Skażenia; nie ujawniać tajemnicy przyczyny Upadku. Bez real-time odliczania zapasu wody lub losowej blokady wątku.
+- **DOKUMENT:** pełny projekt i przykładowa scena „Stara stacja pomp” w `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XIII.
+- **OTWARTE:** szczegóły jego przeszłości, organizatorzy sabotażu, ocalała załoga, nazwa osady i postaci, ostateczna forma wyboru, relacje z frakcjami. **Nie wdrożono** do gry, nie zmieniono builda, grafik, save'ów ani Supabase.
