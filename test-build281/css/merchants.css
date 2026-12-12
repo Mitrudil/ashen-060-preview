@@ -266,3 +266,8 @@
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-2{
  background-image:linear-gradient(90deg,rgba(8,10,10,.47) 0%,rgba(8,10,10,.04) 86%),url('../assets/merchants-v1/quartermaster-02.webp')!important;
 }
+
+/* Kwatermistrz Pustkowi — poziom III, oryginalna ilustracja warsztatu bojowego. */
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-3{
+ background-image:linear-gradient(90deg,rgba(8,10,10,.47) 0%,rgba(8,10,10,.04) 86%),url('../assets/merchants-v1/quartermaster-03.webp')!important;
+}
