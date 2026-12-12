@@ -161,3 +161,8 @@
 - **KOD WDROŻONY:** mechanizm `companionArt` obsługuje Wilka, pokazuje placeholder, gdy plik niedostępny; commit `6266935`, odświeżenie cache `3fd6ba4`.
 - **PACZKA LOKALNA DO WGRANIA:** `ASHEN_Wilk_Popiolow_GitHub_Jeden_Klik.zip` zawiera obrazy i poprawiony aktualizator PowerShell, taki sam schemat jak pomyślnie użyty przy Jastrzębiu. Wymaga jednorazowego uruchomienia przez użytkownika; **nie oznaczać jako opublikowane do momentu potwierdzenia w drzewie GitHub**.
 - **POZOSTAŁE DO ZROBIENIA:** Sowa milczenia i Waran skażenia; ich mechaniki specjalne nie zostały jeszcze w pełni podłączone. Zachować wspólny kierunek głów w prawo i brak gogli.
+
+### 2026-12-12 — zasada publikowania grafik
+- **Preferencja użytkownika:** przy każdej serii assetów najpierw próbować samodzielnie opublikować pliki bezpośrednio w GitHub, sprawdzając dostępne kanały przesyłania binariów. Nie przechodzić automatycznie do ręcznego PowerShell.
+- Gdy publikacja bezpośrednia jest technicznie niedostępna, używać poprawionego aktualizatora PowerShell „jeden klik” jako planu zapasowego. Nie deklarować wgrania, dopóki pliki nie pojawią się w repozytorium.
+- **Potwierdzono w drzewie GitHub:** wszystkie `companion-{rat,fox,hawk,wolf}-{1,2,3}.webp` (12 plików) są na gałęzi main w `test-build281/assets/rosters/`.
