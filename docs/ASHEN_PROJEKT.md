@@ -457,3 +457,11 @@
 - **ASSETY/STYL:** sekcje zaawansowane otrzymały spójne ramki graficzne oparte na `panel-metal.webp` w `css/laboratory.css`, commit `73947f4`. Cache JS i CSS odświeżono w `test-build281/index.html`, commit `93ab783`.
 - **BEZPIECZEŃSTWO:** nie kasowano żadnych kluczy localStorage, zapisów postaci ani poprzednich raportów. Żadne nowe zapisy nie są generowane przez usunięte z widoku formularze symulacji. `IndexedDB` pozostaje odłożone, bez nowej konfiguracji.
 - **DO WERYFIKACJI:** wygląd i nawigacja w przeglądarce, działanie testowych Starć, bezpiecznego audytu pamięci, zwijanych narzędzi i eksportu JSON; właściwe zapisy po `QuotaExceededError`. W następnej osobnej fazie ocenić zależności funkcji starych laboratoriów przed fizycznym wycięciem ich kodu, i dopiero po eksporcie oraz potwierdzeniu użytkownika ewentualnie zwalniać miejsce po ich danych. Grafiki Quada pozostają opublikowane na GitHubie, ale tymczasowo niepodłączone od rollbacku sprzed naprawy limitu.
+
+
+### 2026-12-12 — przywrócenie opublikowanych grafik Quada (Build 281)
+- **POTWIERDZONE NA GITHUBIE:** trzy wcześniej zatwierdzone WebP (commit `f3cf992`) istnieją pod ścieżkami `test-build281/assets/rosters/vehicle-quad-1.webp` (302910 B), `vehicle-quad-2.webp` (308146 B), `vehicle-quad-3.webp` (337628 B).
+- **WDROŻONE W KODZIE:** `vehicleArt('quad', stage)` ponownie wyświetla właściwe obrazy dla etapów 1–3; prosty `img` tak jak dla pozostałych pojazdów, bez dodatkowych kontenerów i inline fallbacku. `vehicleArt('apc',stage)` zachowuje pole „Grafika w przygotowaniu”. Commit JS `f21755c`.
+- **PORZĄDKI:** usunięto nieużywane style dawnych kontenerów `ashen-quad-art-file` w `css/transport.css`, commit `8b78ec5`. Odświeżono cache plików `game.js` i `transport.css` w `index.html`, commit `b022f83`.
+- **NIE ZMIENIONO:** lokalnych zapisów, ochrony przed `QuotaExceededError`, mechanik Transportu, poziomów i kosztów oraz pozostałych obrazów. Problemy z czarnym ekranem wcześniej powodowało przepełnienie `localStorage`, nie obrazy.
+- **DO WERYFIKACJI:** ręczny test w przeglądarce przy aktywnym Quadzie i etapach 1, 2 i 3. Sprawdzić również wyświetlanie miniatury w katalogu, dużego podglądu i działanie zapisów. Brak potwierdzonego testu manualnego w środowisku użytkownika.
