@@ -34,18 +34,28 @@ function characterAssetBase(id='scout',gender='male'){return `${normalizeOrigin(
 const DEV_START_ACTIVE=devActiveId();
 function devProfileSaveKey(id){return DEV_SLOT_PREFIX+id;}
 function devPrepareLegacy(){
- const mainSlot=localStorage.getItem(devProfileSaveKey('main'));
- const historical=localStorage.getItem(LEGACY_KEY);
- if(DEV_START_ACTIVE==='main'){
-  // Main is active: its most recent historical save wins; keep a separate copy.
-  if(historical!==null)localStorage.setItem(devProfileSaveKey('main'),historical);
-  else if(mainSlot!==null)localStorage.setItem(LEGACY_KEY,mainSlot);
- }else{
-  // In 0.2.0 the legacy key mirrored the selected tester. Restore the main
-  // player's historical key from the already preserved main slot.
-  if(mainSlot!==null)localStorage.setItem(LEGACY_KEY,mainSlot);
-  else if(historical!==null)localStorage.setItem(devProfileSaveKey('main'),historical);
- }
+ // Nie kopiujemy wielkiego zapisu przy kazdym uruchomieniu. Limit localStorage
+ // nie moze blokowac gry ani prowokowac kasowania istniejacych profili.
+ try{
+  const mainKey=devProfileSaveKey('main');
+  const mainSlot=localStorage.getItem(mainKey);
+  const historical=localStorage.getItem(LEGACY_KEY);
+  if(DEV_START_ACTIVE==='main'){
+   // Historyczny klucz jest aktywnym zapisem glownej postaci.
+   if(historical!==null && historical!==mainSlot){
+    try{localStorage.setItem(mainKey,historical)}catch(err){console.warn('ASHEN: brak miejsca na kopie glownej postaci; pozostawiono oryginal.',err)}
+   }else if(historical===null && mainSlot!==null){
+    try{localStorage.setItem(LEGACY_KEY,mainSlot)}catch(err){console.warn('ASHEN: brak miejsca na migracje zapisu; oryginal zachowany.',err)}
+   }
+  }else{
+   // Inny profil aktywny: nie zastępuj niepotrzebnie historycznej kopii.
+   if(mainSlot!==null && historical!==mainSlot){
+    try{localStorage.setItem(LEGACY_KEY,mainSlot)}catch(err){console.warn('ASHEN: migracja kopii glownej postaci pominieta (limit pamieci).',err)}
+   }else if(mainSlot===null && historical!==null){
+    try{localStorage.setItem(mainKey,historical)}catch(err){console.warn('ASHEN: brak miejsca na kopie profilu glownego; oryginal zachowany.',err)}
+   }
+  }
+ }catch(err){console.warn('ASHEN: niedostepna pamiec lokalna, kontynuacja startu.',err)}
 }
 devPrepareLegacy();
 const KEY=devActiveId()==='main'?LEGACY_KEY:devProfileSaveKey(devActiveId());
@@ -974,7 +984,28 @@ let inventoryPreSelectionView=null; // V44: poprzednie filtry do przywrócenia p
 let bulkRarityThreshold='0'; // V45: wybrana jakość musi przetrwać render i pokazywać faktyczny próg
 try{const previousPage=localStorage.getItem(PAGE_KEY);if(PAGE_IDS.has(previousPage))page=previousPage}catch{}
 function setPage(next){page=PAGE_IDS.has(next)?next:'character';window.ASHEN_ONLINE?.onPageChanged?.(page);try{localStorage.setItem(PAGE_KEY,page)}catch{}}let bulkSelected=new Set();const $=id=>document.getElementById(id),item=id=>items.find(x=>x.id===id),rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){try{const data=JSON.stringify(state);localStorage.setItem(KEY,data);if(devActiveId()==='main')localStorage.setItem(devProfileSaveKey('main'),data);if(!state.labSetBackup)window.ASHEN_ONLINE?.localChanged()}catch{message='Nie można zapisać postępu w tej przeglądarce.'}}if(artifactMigrationPending){try{const backupKey=KEY+'-backup-before-237-artifacts';if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,artifactPreMigrationSnapshot)}catch{}save();}if(equipmentCleaned){
+function save(){
+ // Najpierw zapis autorytatywny. Niepowodzenie drugiej, opcjonalnej kopii
+ // nie moze uniewaznic sukcesu zapisu postaci ani zatrzymac renderowania.
+ let primarySaved=false;
+ try{
+  const data=JSON.stringify(state);
+  localStorage.setItem(KEY,data);
+  primarySaved=true;
+  if(devActiveId()==='main'){
+   try{
+    const mirrorKey=devProfileSaveKey('main');
+    if(localStorage.getItem(mirrorKey)!==data)localStorage.setItem(mirrorKey,data);
+   }catch(err){console.warn('ASHEN: brak miejsca na opcjonalna kopie postaci, zapis podstawowy zachowany.',err)}
+  }
+ }catch(err){
+  console.warn('ASHEN: nie mozna zapisac postepu (limit pamieci lub blokada).',err);
+  message='Brak miejsca na zapis postępu w przeglądarce. Wyeksportuj postać do JSON; nie usuwaj danych strony.';
+ }
+ if(primarySaved && !state.labSetBackup){
+  try{window.ASHEN_ONLINE?.localChanged?.()}catch(err){console.warn('ASHEN: synchronizacja zapisu zostala odroczona.',err)}
+ }
+}if(artifactMigrationPending){try{const backupKey=KEY+'-backup-before-237-artifacts';if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,artifactPreMigrationSnapshot)}catch{}save();}if(equipmentCleaned){
  for(const oldKey of ['ashen-set-compare-v0474','ashen-all-sets-v0475'])try{localStorage.removeItem(oldKey)}catch{}
  save();
 }
