@@ -550,3 +550,12 @@
 - **PLAN MODELU DANYCH:** zapisywać jednorazowe decyzje jako małe identyfikatory wyborów, bez duplikowania całych raportów i rozgałęzionych tekstów w localStorage; skutki nagród i globalny wynik wydarzeń rozliczać autorytatywnie i idempotentnie. Nie wdrażać bez osobnego projektu technicznego i testów.
 - **OTWARTE:** częstotliwość decyzji, możliwość ich zmiany, skala reputacji, skutki dla handlu i walk, powtarzalność historii, konkretne organizacje świata i pierwszy zatwierdzony quest decyzyjny. Balans końcowy odłożony.
 - **STAN:** tylko decyzja projektowa i propozycje, bez zmian kodu/builda, assetów, zapisów i Supabase.
+
+
+### 2026-12-12 — chronologia świata: Upadek 40–60 lat przed rozgrywką (ZATWIERDZONE)
+- **ZATWIERDZONE:** główne wydarzenie nazywane Upadkiem nastąpiło **40–60 lat przed teraźniejszością ASHEN**. Nie ustalono jeszcze dokładnej liczby lat ani daty kalendarzowej; wszelkie proponowane punkty czasowe pośrednie to szkic do zatwierdzenia, nie kanon.
+- **KONSEKWENCJE KANONICZNE:** współistnieją nieliczni naoczni świadkowie dawnego świata, generacja dzieci Upadku oraz dorosłe pokolenie wychowane już na Pustkowiach. Ruiny i technologia mają pół wieku zużycia; część infrastruktury wciąż działa dzięki konserwacji, paliwu, autonomicznym systemom lub źródłom zasilania do późniejszego wyjaśnienia. Powstały odrębne osady, szlaki handlowe i organizacje walczące o władzę.
+- **NIE USTALONO:** jednoznacznej przyczyny katastrofy, nazwy państw/regionu świata, roku w kalendarzu, roli eksperymentalnych instalacji oraz winnych Upadku. Mogą stanowić stopniowo odkrywaną tajemnicę, ale wcześniejsze sugestie nie są jeszcze zatwierdzonymi faktami fabularnymi.
+- **ZGODNOŚĆ Z AKTAMI:** Akt I — lokalne konflikty i pierwsze ślady przeszłości; Akt II „Żelazne Prawo” — najemnicy, porządek wojskowy, rafinerie i Egzekutor, bez wprowadzania zarodników przed czasem; późniejsze akty rozwijają skażenie, technologię i Anomalie. Starcia, Ekspedycje i Anomalie zachowują własne wątki wspólnej historii. Zatwierdzony katalog bossów pozostaje bez zmian.
+- **WAŻNA UWAGA FABULARNA:** historia Widmowego Kła (tygrys z zoo, zmieniony przez Anomalię) powinna być możliwa w przedziale 40–60 lat; jej szczegóły wymagają uzasadnienia długowieczności lub przesunięcia historii do potomka zwierzęcia, zanim zostanie zatwierdzony precyzyjny kanon.
+- **STAN:** dopisano decyzję do dokumentacji, nie zmieniono gry, mechanik, zapisów ani assetów.
