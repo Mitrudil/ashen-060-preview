@@ -116,3 +116,21 @@ Poniższy model używa **52 lat po Upadku** jako pomocniczego zegara; dokładna 
 - Po każdej zatwierdzonej zmianie historii/geografii aktualizować **oba** pliki oraz jasno oznaczać, czy to **zatwierdzone / robocze / wdrożone / przetestowane**.
 - Dawna „Biblia 102A” pozostaje źródłem pomysłów, nie automatycznym źródłem aktualnych decyzji. Niczego nie usuwać z kanonu przez milczące zastąpienie.
 - Ostatni przegląd: **2026-12-12**. Gra nie była przy tej aktualizacji zmieniana.
+
+
+## X. Prolog bohatera i wprowadzenie do gry — PROPOZYCJA 2026-12-12, NIEZATWIERDZONA
+
+**Zgłoszony kierunek przez użytkownika:** zaplanować historię postaci i mocne wprowadzenie do ASHEN, a w przyszłości oprawić wybrane sceny i dialogi w formie komiksowej. **Nie generujemy teraz grafik i nie wdrażamy prologu w Build 281.**
+
+**Koncepcja protagonisty:** zwykła osoba z pokolenia urodzonego po Upadku, bez narzuconego imienia, płci, amnezji, „wybraństwa” ani z góry określonej moralności. Proponowane wybory pochodzenia: Wychowanek Szlaków (zwiadowcy/handel), Dziecko Bastionu (obrona osady), Uczeń Złomiarza (warsztat). Pochodzenie ma mieć przede wszystkim konsekwencje fabularne, a nie silne przewagi w balansie. Możliwa inspiracja trzema istniejącymi archetypami Tropiciel, Strażnik, Technik; nie wprowadzać nowych klas.
+
+**Robocza dramaturgia:**
+1. 3 kadry wprowadzające różnicę między Starym Światem a teraźniejszością 40–60 lat po Upadku.
+2. Osada na Popielnych Nizinach (nazwa Ostoja nadal robocza); mechanik **Boran** i zwiadowczyni **Nera** (imiona robocze). Nera donosi o dziwnie porzuconym konwoju.
+3. W nocy stare radio łapie trzy krótkie sygnały i jeden długi, hasła „posterunek” i „transport osiemnaście”; Boran wyraźnie coś zataja. Zbieżność z dawną opowieścią Anomalii „Ostatni sygnał” należy rozwiązać poprzez świadome powiązanie albo zmianę tytułu prologu, nie bezrefleksyjne skopiowanie.
+4. Rankiem jeden z mieszkańców znika; bohater rusza sprawdzić ślady w **Ruinach osiedla**.
+5. Krótki, fabularny samouczek: Postać/ekwipunek → Wyprawa → pierwsze Starcie → raport/łupy → trop do dalszej kampanii → Kryjówka. Nie zmieniać dotychczasowej logiki nagród i nie uzależniać pierwszego tropu od losowego unikatowego łupu.
+6. Pierwsza decyzja poboczna: ranny szabrownik ze skradzioną żywnością — pomoc, odzyskanie zapasów lub układ za informacje. Skutki mają wracać później, ale nie blokować głównej fabuły.
+7. Docelowa oprawa: kilka krótkich komiksowych kadrów i dymków/dialogów, potem zwykły interfejs gry, bez długiej, obowiązkowej animacji; rozważyć pomijanie przy ponownych postaciach i archiwum w Kronice.
+
+**NIE USTALONO:** dokładny tytuł prologu, NPC i miejsce startu, szczegóły jego przeszłości, ilość kadrów, wybór pochodzenia czy jedynie archetypu, rozgałęzienia i końcowy zwrot fabularny. Żaden z powyższych nowych elementów nie jest na razie zatwierdzonym kanonem.
