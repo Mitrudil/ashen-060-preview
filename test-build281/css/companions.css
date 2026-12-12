@@ -1,0 +1,40 @@
+
+/* ASHEN 281 — Towarzysze: informacja o trzech etapach bez zmiany mechaniki. */
+.ashen-companion-info {
+ margin:12px 0 14px;
+ border:1px solid #6f5a3d;
+ border-radius:4px;
+ background:linear-gradient(180deg,rgba(31,35,32,.96),rgba(17,21,21,.96));
+ color:#d5c6a9;
+}
+.ashen-companion-info summary {
+ display:flex;align-items:center;gap:9px;
+ cursor:pointer;list-style:none;padding:11px 13px;
+ font-size:12px;font-weight:700;line-height:1.4;
+}
+.ashen-companion-info summary::-webkit-details-marker{display:none}
+.ashen-companion-info summary::after{content:'+';font-size:18px;margin-left:auto;color:#ccb182}
+.ashen-companion-info[open] summary::after{content:'−'}
+.ashen-companion-info summary:hover{color:#f3ddb0;background:#ffffff08}
+.ashen-companion-info-icon{
+ display:inline-flex;align-items:center;justify-content:center;
+ width:20px;height:20px;flex-shrink:0;
+ border:1px solid #b48b50;border-radius:50%;
+ font:700 13px Georgia,serif;color:#f1d49a;
+}
+.ashen-companion-info-content{padding:0 12px 12px;border-top:1px solid #66573e66}
+.ashen-companion-info-status{font-size:12px;margin:12px 0;color:#dec99d}
+.ashen-companion-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ashen-companion-info-step{
+ display:flex;flex-direction:column;gap:6px;min-width:0;
+ padding:10px;border:1px solid #4d5044;
+ background:#111819;
+}
+.ashen-companion-info-step.unlocked{border-color:#648260;background:#162018}
+.ashen-companion-info-step-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ashen-companion-info-step-head strong{font-size:12px;color:#eed4a7}
+.ashen-companion-info-step-head span{font-size:10px;color:#a8ba9e}
+.ashen-companion-info-step p{font-size:12px;margin:0;line-height:1.4}
+.ashen-companion-info-step small{font-size:10px;color:#aeb8af;line-height:1.4}
+.ashen-companion-info-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:#b9c3b9}
+@media(max-width:1000px){.ashen-companion-info-grid{grid-template-columns:1fr}}
