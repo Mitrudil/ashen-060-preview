@@ -276,3 +276,7 @@
 - **PACZKA:** `ASHEN_Kot_Cieni_Nowy_Standard_Jeden_Klik.zip` zawiera 3 WebP, poprawiony PowerShell z funkcją `Invoke-GitCommand` i starter `START - WRZUC KOTA NA GITHUB.cmd`. Docelowy folder `test-build281/assets/rosters/`.
 - **KOD PRZYGOTOWANY** do podmiany: `bb50616` (obsługa obrazów Kota z fallbackiem i unikalną wersją URL), `efa4655` (odświeżenie cache JS). **BINARIA NIE SĄ JESZCZE POTWIERDZONE NA GITHUB**; obecne obrazy pozostaną do uruchomienia aktualizatora.
 - Następni do ujednolicenia: Pies tropiciel, Kruk zwiadowca, Dzik pustkowi. Nie zmieniano ich mechanik ani bonusów.
+
+### 2026-12-12 — Kot cieni: potwierdzenie publikacji
+- Użytkownik potwierdził sukces jednoklikowego aktualizatora i publikację nowej serii 3 grafik Kota cieni. Zweryfikowano w GitHub `main` ścieżki `test-build281/assets/rosters/companion-cat-1.webp` (SHA `2241793`), `companion-cat-2.webp` (SHA `91767c3`), `companion-cat-3.webp` (SHA `545627c`). Nowy standard 1672×941, ciemne tło, stała sylwetka, rosnący ekwipunek.
+- Następne gatunki do odnowienia: **Pies tropiciel**, potem **Kruk zwiadowca** i **Dzik pustkowi**. Weryfikacja poprawności w GitHub nie zastępuje testu renderowania w przeglądarce.
