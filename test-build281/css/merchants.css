@@ -348,3 +348,16 @@
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-4 .ashen-merchant-scene-photo{
  object-fit:cover!important;object-position:center 22%!important;
 }
+
+/* Kwatermistrz V: druga scena bez obcinania glowy + nowa ilustracja V. */
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-2 .ashen-merchant-scene-photo{
+ object-fit:contain!important;
+ object-position:center center!important;
+ background:#101415!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-5::before{
+ display:none!important;content:none!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-5 .ashen-merchant-scene-photo{
+ object-fit:cover!important;object-position:center 25%!important;
+}
