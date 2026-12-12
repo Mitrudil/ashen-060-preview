@@ -515,3 +515,11 @@
 - KOD: `test-build281/js/game.js` commit `0b417b8`, CSS `test-build281/css/style.css` commit `88be590`, odświeżenie cache `test-build281/index.html` commit `cef8420`.
 - NIE ZMIENIONO: logiki zakończenia wyprawy, łupów, historii 30 wypraw, danych postaci, nawigacji, synchronizacji z Supabase. Nie czyszczono localStorage.
 - DO WERYFIKACJI: widok świeżego raportu na komputerze i telefonie, nienachodzenie metalowej ramki na przyciski i loot, reakcja Zamknij, przewijanie długiego raportu i wygląd przycisków archiwum. Test składni JavaScript nie potwierdza pełnego testu przeglądarkowego.
+
+
+### 2026-12-12 — ochrona miejsca w localStorage, audyt i brak nowych lustrzanych zapisów (Build 281)
+- **DIAGNOZA KODU:** zwykła funkcja `save()` zapisuje autorytatywny profil do jednego klucza. Jednak odbiór nagrody ekspedycji, nagrody anomalii oraz pobranie zapisu chmurowego nadal nadpisywały pełny `ashen-dev-slot-v021:main`, mimo że autorytatywny zapis głównej postaci mieści się w `ashen-save-v010`.
+- **WDROŻONE:** usunięto trzy dodatkowe zapisy lustrzane i zbędny zapis lustrzany w rollbacku nagrody ekspedycyjnej. Pozostawiono autorytatywne zapisy i ich weryfikację, sygnały synchronizacji online, istniejące kopie historyczne i backup przy imporcie. Kod JS commit `0609569`.
+- **NARZĘDZIA TESTOWE:** nowy przycisk „Eksportuj pełną kopię pamięci (JSON)” pobiera na dysk wszystkie aktualne klucze i wartości `localStorage` tego pochodzenia; nie usuwa ich ani nie wysyła na serwer. Uwaga: taki plik może zawierać dane profili i sesji — zachować prywatnie; to kopia diagnostyczna, a nie funkcja automatycznego importu.
+- **ODŁOŻONE:** automatyczne usuwanie starych pełnych kopii i przenoszenie danych do IndexedDB. Brak danych z rzeczywistego audytu przeglądarki pozwalających bezpiecznie ustalić, które kopie można wyczyścić.
+- **DO WERYFIKACJI:** ręczny eksport całej pamięci i pojedynczej postaci, lista największych kluczy, odbiór nagrody ekspedycji i anomalii, pobranie chmury, przeładowanie strony i ponowny zapis przy dotychczasowym zapisie użytkownika. Samo ograniczenie przyszłych duplikatów nie odzyskuje miejsca zajętego przez historyczne kopie.
