@@ -2883,7 +2883,37 @@ function zoneLaboratoryPanel(){
  if(zone252CanTest())tests.push(`<label for="zone-252-test-story">Historia do próby z nagrodami</label><select id="zone-252-test-story">${options}</select><button type="button" data-zone-test-252="1">Jednorazowy test Build 252 z nagrodami</button>`);
  return `<div class="ashen-zone-lab-controls">${noReward}<details class="panel"><summary>Zaawansowane testy nagród — mogą zmienić zapis postaci</summary><p class="small muted">Próby uruchamiają rzeczywiste rozliczenia i mogą uruchomić regenerację odpowiednią dla regionu. Korzystaj z kont testowych.</p>${tests.join('')||'<p class="small muted">Brak obecnie dostępnych jednorazowych testów.</p>'}</details><button type="button" data-page="zone">Przejdź do Strefy Anomalii</button></div>`;
 }
-/* ASHEN 281 — audyt miejsca: tylko odczyt, bez automatycznego kasowania. */
+/* ASHEN 281 — audyt miejsca oraz reczne, potwierdzane usuwanie starych kopii reconnect. */
+let reconnectBackupExported=false;
+const ASHEN_RECONNECT_OLD=/^ashen-cloud-reconnect-v152:[0-9a-f-]{36}:[0-9]{10,16}$/i;
+function ashenOldReconnectEntries(){
+ const result=[];
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);
+  if(key&&ASHEN_RECONNECT_OLD.test(key)){
+   const value=localStorage.getItem(key);
+   if(value!==null)result.push({key,bytes:(key.length+value.length)*2});
+  }
+ }
+ return result;
+}
+function ashenRemoveOldReconnect(){
+ if(!reconnectBackupExported){message='Najpierw wyeksportuj pelna kopie pamieci JSON i sprawdz pobrany plik.';render();return;}
+ const matches=ashenOldReconnectEntries();
+ if(!matches.length){message='Brak historycznych kopii reconnect do usuniecia.';render();return;}
+ const total=(matches.reduce((n,x)=>n+x.bytes,0)/1048576).toFixed(2).replace('.',',');
+ const answer=prompt(`Znaleziono ${matches.length} kopii reconnect-v152 (ok. ${total} MiB).\nSprawdz, czy pobrano pelna kopie JSON.\nNie beda usuwane zapisy postaci ani inne klucze.\nAby potwierdzic, wpisz: USUN KOPIE`,'');
+ if(answer!=='USUN KOPIE')return;
+ if(!confirm(`Ostateczne potwierdzenie: usunac ${matches.length} historycznych kopii reconnect-v152?\nNie mozna cofnac bez kopii JSON.`))return;
+ const currentKeys=new Set(ashenOldReconnectEntries().map(x=>x.key));
+ if(matches.some(x=>!currentKeys.has(x.key))||currentKeys.size!==matches.length){message='Zawartosc pamieci ulegla zmianie. Powtorz audyt.';render();return;}
+ let removed=0;
+ try{for(const entry of matches){localStorage.removeItem(entry.key);if(localStorage.getItem(entry.key)===null)removed++;else throw Error('Nie udalo sie usunac wpisu.')}}
+ catch(err){message=`Usunieto ${removed} z ${matches.length} wpisow. Blad: ${err.message}`;render();return;}
+ reconnectBackupExported=false;
+ message=`Usunieto ${removed} historycznych kopii reconnect (ok. ${total} MiB). Inne zapisy pozostaly bez zmian. Sprawdz zapis postaci.`;
+ render();
+}
 function ashenStorageAudit(){
  const entries=[];
  try{
@@ -2904,6 +2934,8 @@ function ashenStorageAuditHtml(){
  const mib=bytes=>(bytes/1048576).toFixed(2).replace('.',',')+' MiB';
  const size=data.entries.slice(0,12);
  const percent=Math.round(data.bytes/(5*1048576)*100);
+ const reconnect=ashenOldReconnectEntries();
+ const reconnectMiB=(reconnect.reduce((sum,e)=>sum+e.bytes,0)/1048576).toFixed(2).replace('.',',');
  return `<div class="panel section ashen-storage-audit">
   <h3>Stan pamięci lokalnej</h3>
   <p>Szacunkowa zajętość <strong>${mib(data.bytes)}</strong> (w tym dane ASHEN: <strong>${mib(data.ashenBytes)}</strong>), łącznie ${data.entries.length} wpisów. Typowy limit localStorage to około 5 MiB. To przybliżony rozmiar tekstu UTF-16, nie dokładny pomiar limitu Chrome.</p>
@@ -2913,6 +2945,7 @@ function ashenStorageAuditHtml(){
   <p class="small muted">Nie czyścimy tych wpisów automatycznie. Część to zapisy postaci i kopie z poprzednich wersji. Przed usunięciem jakichkolwiek danych należy sprawdzić kopię JSON.</p>
   <button type="button" class="primary" data-action="export">Eksportuj aktywną postać (JSON)</button>
   <button type="button" class="primary" data-action="export-storage-audit">Eksportuj pełną kopię pamięci (JSON)</button>
+  ${reconnect.length?`<div class="panel" style="margin-top:12px"><strong>Historyczne kopie ponownego łączenia: ${reconnect.length} (ok. ${reconnectMiB} MiB)</strong><p class="small muted">Usuwanie tylko wpisów ashen-cloud-reconnect-v152 z identyfikatorem i znacznikiem czasu. Przed usunięciem pobierz i sprawdź pełną kopię pamięci JSON. Kopie nie zostaną usunięte automatycznie.</p><button type="button" data-action="remove-old-reconnect">Usuń stare kopie reconnect (po potwierdzeniu)</button></div>`:'<p class="small muted">Brak historycznych kopii reconnect-v152.</p>'}
  </div>`;
 }
 function exportStorageAudit(){
@@ -2922,6 +2955,7 @@ function exportStorageAudit(){
   if(key!==null)data.entries[key]=localStorage.getItem(key);
  }
  exportSave(data,'ashen-pelna-kopia-pamieci');
+ reconnectBackupExported=true;
 }
 function laboratory(){
  return section('Narzędzia testowe',`<div class="ashen-281-v6-laboratory ashen-tools-clean">
@@ -6066,7 +6100,7 @@ if(b.dataset.equip!==undefined){
   try{render()}catch(renderErr){console.error('[ASHEN] Błąd odświeżania ekwipunku',renderErr);alert(message)}
  }
  return;
-}if(b.dataset.action==='rename'){let name=prompt('Imię postaci (2–24 znaki):',state.name);if(name!==null&&name.trim().length>=2&&name.trim().length<=24){state.name=name.trim();save();render()}return}if(b.dataset.action==='heal'){if(state.scrap>=20&&state.hp<maxHp()){state.scrap-=20;message='Zdrowie przywrócone.';save();render()}return}if(b.dataset.action==='import'){$('ashen-import-file')?.click();return}if(b.dataset.action==='restore-backup'){restoreSaveBackup();return}if(b.dataset.action==='reset'){if(confirm('Rozpocząć nową grę? Bieżący postęp zostanie zastąpiony, ale zapiszemy jego kopię w tej przeglądarce.')){try{backupCurrentAndReplace(fresh());location.reload()}catch(err){message=err.message;render()}}return}if(b.dataset.action==='export'){exportSave();return}if(b.dataset.action==='export-storage-audit'){exportStorageAudit();return}}
+}if(b.dataset.action==='rename'){let name=prompt('Imię postaci (2–24 znaki):',state.name);if(name!==null&&name.trim().length>=2&&name.trim().length<=24){state.name=name.trim();save();render()}return}if(b.dataset.action==='heal'){if(state.scrap>=20&&state.hp<maxHp()){state.scrap-=20;message='Zdrowie przywrócone.';save();render()}return}if(b.dataset.action==='import'){$('ashen-import-file')?.click();return}if(b.dataset.action==='restore-backup'){restoreSaveBackup();return}if(b.dataset.action==='reset'){if(confirm('Rozpocząć nową grę? Bieżący postęp zostanie zastąpiony, ale zapiszemy jego kopię w tej przeglądarce.')){try{backupCurrentAndReplace(fresh());location.reload()}catch(err){message=err.message;render()}}return}if(b.dataset.action==='export'){exportSave();return}if(b.dataset.action==='export-storage-audit'){exportStorageAudit();return}if(b.dataset.action==='remove-old-reconnect'){ashenRemoveOldReconnect();return}}
 document.addEventListener('toggle',e=>{
  const t=e.target;
  // Ignore toggle events from discarded nodes during innerHTML replacement.
