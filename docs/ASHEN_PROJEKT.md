@@ -166,3 +166,9 @@
 - **Preferencja użytkownika:** przy każdej serii assetów najpierw próbować samodzielnie opublikować pliki bezpośrednio w GitHub, sprawdzając dostępne kanały przesyłania binariów. Nie przechodzić automatycznie do ręcznego PowerShell.
 - Gdy publikacja bezpośrednia jest technicznie niedostępna, używać poprawionego aktualizatora PowerShell „jeden klik” jako planu zapasowego. Nie deklarować wgrania, dopóki pliki nie pojawią się w repozytorium.
 - **Potwierdzono w drzewie GitHub:** wszystkie `companion-{rat,fox,hawk,wolf}-{1,2,3}.webp` (12 plików) są na gałęzi main w `test-build281/assets/rosters/`.
+
+### 2026-12-12 — poprawka grafik Wilka popiołów (wersja 2)
+- Użytkownik odrzucił poprzednią serię Wilka: etapy 1 i 2 wyglądały niemal identycznie, zmieniała się anatomia/sylwetka zwierzęcia, etap 3 był za słaby wizualnie.
+- Przygotowano nową serię na bazie **jednego wilka**: stała sylwetka, umaszczenie, blizny i kierunek pyska w prawo. Progres ma polegać na wyposażeniu: I skórzana uprząż i jedna sakwa; II metalowy naramiennik, torby i dodatkowe ochraniacze; III rozbudowany pancerz bojowy, zasobniki i oznaczenia ASHEN. Bez gogli.
+- Wygenerowano nowe pliki `companion-wolf-{1,2,3}.webp` i paczkę do nadpisania `ASHEN_Wilk_Popiolow_POPRAWIONE_GRAFIKI_Jeden_Klik.zip` zawierającą poprawiony aktualizator PowerShell. **Nowych binariów nie oznaczać jako wdrożone do czasu uruchomienia paczki i sprawdzenia repozytorium.**
+- Zaktualizowano odświeżanie obrazów: commit `9d14033` i `30d0799`. Mechanika gry bez zmian.
