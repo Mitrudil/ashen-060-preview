@@ -321,3 +321,15 @@
  inset:10px;justify-content:center;align-items:center;color:#aa9a7d;
  font:700 15px Georgia,serif;letter-spacing:2px;opacity:.8;
 }
+
+/* Kwatermistrz visual fixes: level I always shows the whole frame. */
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-1{
+ background-color:#101415!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-1 .ashen-merchant-scene-photo{
+ object-fit:contain!important;object-position:center center!important;
+ background:#101415;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-2 .ashen-merchant-scene-photo{
+ object-position:center 50%!important;
+}
