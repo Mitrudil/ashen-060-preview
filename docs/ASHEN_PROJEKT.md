@@ -217,3 +217,9 @@
 - **Bezpośrednia publikacja z lokalnego kontenera nie powiodła się**: próba Git zakończyła się DNS `Could not resolve host: github.com`; zmiany tekstowe kodu można publikować konektorem GitHub, lecz brak sprawdzonego mostu do przesłania bajtów WebP. W pierwszej kolejności podjęto bezpośrednią próbę zgodnie z życzeniem użytkownika; zapasowo przygotowano aktualizator.
 - **KOD GOTOWY**: zaktualizowano URL obrazów w `companionArt` oraz parametry cache (`761091b`, `2483630`). **Grafiki nadal wymagają uruchomienia aktualizatora i potwierdzenia ich SHA w repozytorium; nie opisywać jako opublikowanych**.
 - Kolejne prace: ujednolicona Sowa milczenia, potem Waran skażenia i kontrola czterech wcześniejszych towarzyszy.
+
+### 2026-12-12 — potwierdzenie publikacji Jastrzębia i Wilka w nowym standardzie
+- Użytkownik potwierdził sukces jednoklikowego aktualizatora PowerShell. Zweryfikowano sześć obecnych blobów w drzewie GitHub `main` pod `test-build281/assets/rosters/companion-{hawk,wolf}-{1,2,3}.webp`.
+- Jastrząb SHA: `4f7f6e3`, `38c1391`, `44b3b65`; Wilk SHA: `27cd8e1`, `ce9faa3`, `f0a8c6f`.
+- Są to nowe serie w standardzie 1672×941, ciemne tło. Ewentualna ocena wizualna w grze po stronie użytkownika.
+- Następne zadanie: nowa seria Sowy milczenia (trzy osobne grafiki, ta sama postać, tylko rozwój wyposażenia), potem Waran skażenia.
