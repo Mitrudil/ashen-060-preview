@@ -323,3 +323,9 @@
 ### 2026-12-12 — Kruk zwiadowca: publikacja potwierdzona
 - Użytkownik potwierdził sukces jednoklikowego aktualizatora. GitHub main zawiera nowe trzy pliki `test-build281/assets/rosters/companion-raven-1.webp` (SHA `9259f1b`, 159506 B), `companion-raven-2.webp` (SHA `6300e3a`, 140644 B), `companion-raven-3.webp` (SHA `c53fd1d`, 166088 B). Zatem 9/10 gatunków z odnowionymi grafikami, 27/30 plików.
 - Dzik pustkowi pozostaje ostatnim gatunkiem do odnowienia: etap I koncepcyjnie przygotowany, etap II/III do ukończenia w osobnych ilustracjach. Stare trzy pliki Dzika w repo pozostają bez zmian.
+
+### 2026-12-12 — Dzik pustkowi: nowy etap II, etap III nadal otwarty
+- Zweryfikowano pomyślną publikację nowych trzech plików Kruka na GitHub `main`, nowy SHA: `9259f1b`, `6300e3a`, `c53fd1d`. Łącznie 9/10 gatunków z ujednoliconymi ilustracjami (27/30).
+- Wykonano **osobny etap II Dzika pustkowi**: ten sam ciemny, szczeciniasty dzik z blizną i kłami skierowanymi w prawo; nowe metalowe osłony barku, sakwy i zrolowany ekwipunek, jednolite czarne tło. Etap I także gotowy w poprzedniej rozmowie.
+- Przy próbie uzyskania etapu III generator omyłkowo tworzył planszę trzech Dzików, a potem planszę Kruka. **Nie publikować tych plansz ani nie wycinać z nich grafik**. Brakuje zaakceptowanego, pojedynczego etapu III Dzika, więc trzy stare pliki `companion-boar-{1,2,3}.webp` pozostają bez zmian, brak paczki aktualizacyjnej Dzika.
+- Dalej: wygenerować pojedynczy etap III Dzika w identycznej sylwetce i mrocznym tle, pełny obraz 1672×941; po ukończeniu przygotować komplet 3 osobnych WebP, spróbować GitHub bezpośrednio, a jeśli niemożliwe użyć jednoklikowego PowerShell; potwierdzić nowe SHA po publikacji.
