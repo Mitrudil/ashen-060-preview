@@ -1,0 +1,100 @@
+/* ASHEN Build 281 — Transport: ramki i przyciski ze wspolnych assetow ASHEN.
+   Zakres tylko wyglad. Bez zmian mechaniki pojazdow i ich modulow.
+   :has() izoluje widok Transportu, bez modyfikowania ogromnego game.js. */
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles){
+ --ashen-transport-metal:url('../assets/ui-281/panel-metal.webp');
+ color:#e7d6bb;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) :is(.premium-hero,.premium-active,.premium-section-title,.premium-choice,.ashen-vehicle-modules,.ashen-vehicle-module,.ashen-roster-test,.ashen-roster-test-banner){
+ background:#111416!important;background-image:none!important;
+ border:solid transparent!important;border-width:12px 15px!important;
+ border-image-source:var(--ashen-transport-metal)!important;
+ border-image-slice:48 69 48 69!important;
+ border-image-width:12px 15px!important;
+ border-image-repeat:stretch!important;
+ border-radius:0!important;
+ box-shadow:inset 0 0 20px #0007,0 6px 16px #0007!important;
+ min-width:0;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-hero{padding:10px 14px!important}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-active{
+ display:grid!important;grid-template-columns:minmax(245px,345px) minmax(0,1fr)!important;
+ column-gap:23px!important;row-gap:12px!important;align-items:start!important;
+ padding:15px!important;margin-top:14px;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-active-picture{
+ grid-row:1 / span 2;width:100%!important;height:auto!important;min-height:190px!important;
+ aspect-ratio:760/460!important;max-height:none!important;
+ padding:0!important;background:#10171a!important;border:0!important;border-image:none!important;border-radius:0!important;overflow:hidden!important;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-active-picture img{
+ width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-active-copy{grid-column:2;min-width:0}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-active>button{
+ grid-column:2!important;grid-row:auto!important;justify-self:start!important;max-width:100%;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-choices.vehicles{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-choice{
+ display:flex;flex-direction:column;overflow:visible!important;padding:6px!important;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-choice-image{
+ height:auto!important;aspect-ratio:760/460!important;min-height:0!important;
+ padding:0!important;border:0!important;border-image:none!important;border-radius:0!important;
+ background:#10171a!important;overflow:hidden!important;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-choice-image img{
+ display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-choice-body{padding:10px!important;background:transparent!important}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-section-title{padding:7px 12px!important;margin:17px 0 12px!important}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-modules{padding:12px!important;margin:18px 0 23px!important}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-module-grid{gap:12px}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-module{padding:10px!important;gap:8px;overflow:visible!important}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) :is(.ashen-roster-test,.ashen-roster-test-banner){padding:9px!important;margin:10px 0!important}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) :is(
+ button[data-vehicle],button[data-vehicle-upgrade],button[data-vehicle-module],
+ button[data-vehicle-test-unlock],.ashen-roster-test-buttons button,button[data-page="bunker"]
+){
+ appearance:none!important;background:transparent!important;
+ border:solid transparent!important;border-width:9px 13px!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;
+ border-image-width:9px 13px!important;border-image-repeat:stretch!important;
+ border-radius:0!important;box-shadow:none!important;
+ color:#f1d8a6!important;font:700 13px/1.2 Georgia,serif!important;
+ min-height:45px;padding:8px 13px!important;text-align:center;white-space:normal!important;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) :is(
+ button[data-vehicle],button[data-vehicle-upgrade],button[data-vehicle-module],
+ button[data-vehicle-test-unlock],.ashen-roster-test-buttons button,button[data-page="bunker"]
+):not(:disabled):hover{
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) :is(
+ button[data-vehicle].premium-outline,.ashen-roster-test-buttons button.is-current
+){
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+ color:#e4eedb!important;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) button:disabled{
+ opacity:.52!important;cursor:default!important;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) button[data-vehicle-module]{margin-top:auto!important}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-roster-test-buttons{gap:7px!important}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-btn-sub{display:block;font-size:10px;color:#cab695}
+@media(max-width:1130px){
+ .ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-choices.vehicles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:790px){
+ .ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-active{grid-template-columns:minmax(0,1fr)!important}
+ .ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-active-picture{grid-column:1;grid-row:auto;min-height:0!important;max-width:600px}
+ .ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-active-copy,
+ .ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-active>button{grid-column:1!important;grid-row:auto!important}
+ .ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-module-grid{grid-template-columns:1fr}
+}
+@media(max-width:590px){
+ .ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-choices.vehicles{grid-template-columns:minmax(0,1fr)!important}
+}
