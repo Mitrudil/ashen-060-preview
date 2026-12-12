@@ -261,3 +261,8 @@
 
 /* Kwatermistrz: dedykowana grafika poziomu 1, bez rycerskich zbroi; kolejne poziomy otrzymają oddzielne obrazy. */
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer{background-position:center 42%!important}
+
+/* Kwatermistrz Pustkowi — własna ilustracja dla etapu 2, bez podmiany przycisków. */
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-2{
+ background-image:linear-gradient(90deg,rgba(8,10,10,.47) 0%,rgba(8,10,10,.04) 86%),url('../assets/merchants-v1/quartermaster-02.webp')!important;
+}
