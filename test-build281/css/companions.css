@@ -193,3 +193,11 @@
 .ashen-companion-gallery-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:12px}
 .ashen-companion-gallery-dialog>p{text-align:center;color:#aaa391;padding:0 14px 14px;font-size:12px}
 @media(max-width:600px){.ashen-companion-gallery-image{height:48vh;min-height:180px}.ashen-companion-gallery-head h3{font-size:17px}}
+
+
+/* Obrazy Rat/Fox zostaną wyświetlone automatycznie po dodaniu do assets/rosters. */
+.ashen-companion-art-file{display:flex;align-items:stretch;justify-content:center;width:100%;height:100%;min-height:145px;overflow:hidden}
+.ashen-companion-art-file>img{display:block;width:100%;height:100%;object-fit:contain}
+.ashen-companion-art-fallback{width:100%;height:100%;min-height:145px}
+.ashen-companion-art-fallback>.ashen-pet-art-placeholder{width:100%;height:100%}
+.ashen-companion-gallery-image .ashen-companion-art-file{min-height:220px}
