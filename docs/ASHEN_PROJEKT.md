@@ -376,3 +376,10 @@
 - **BINARIA NIEOPUBLIKOWANE:** bezpośrednia próba Git z kontenera zakończyła się błędem DNS `Could not resolve host: github.com`; narzędzie połączonego GitHub nie zapewniło transportu wygenerowanych plików WebP z kontenera. Przygotowano sprawdzoną co do zawartości paczkę `ASHEN_Miazdzyciel_Strefy_Grafiki_Jeden_Klik.zip` z trzema obrazami, skryptem PowerShell i CMD. Skrypt publikuje wyłącznie trzy WebP do `test-build281/assets/rosters/` i nie modyfikuje kodu. Wymaga uruchomienia przez użytkownika i potwierdzenia SHA w GitHub. Dopóki to nie nastąpi, stan: **33/36 opublikowanych grafik**, a nie 36/36.
 - **POMYSŁ NA PRZYSZŁOŚĆ:** użytkownik rozważa dodanie kolejnych trzech całkowicie autorskich bestii Anomalii, niepodobnych do rzeczywistych zwierząt. To osobny przyszły etap, NIE są obecnie dodane do katalogu 12 towarzyszy.
 - Pozostaje: zweryfikować publikację trzech grafik Miażdżyciela oraz wyświetlanie nowych grafik w przeglądarce; dopiero potem zamknąć etap ilustracji 12 towarzyszy.
+
+
+### 2026-12-12 — Miażdżyciel Strefy opublikowany, komplet ilustracji 36/36
+- Użytkownik potwierdził sukces jednoklikowego aktualizatora, commit `f9f6af8`. Zweryfikowano bezpośrednio w GitHub `main` pliki: `test-build281/assets/rosters/companion-crusher-1.webp` (SHA `2dbf989`, 220368 B), `companion-crusher-2.webp` (`737ae2f`, 378634 B), `companion-crusher-3.webp` (`1c5be08`, 530896 B).
+- **Komplet opublikowanych ilustracji Towarzyszy:** 12 gatunków × 3 etapy = **36/36**. W kodzie podłączenie obrazów Miażdżyciela z fallbackiem i cache zostało wcześniej zapisane (`073311f`, `325c389`).
+- UWAGA: publikacja plików i istnienie odwołań w kodzie potwierdzone; poprawność wizualna w przeglądarce, wszystkie etapy treningu oraz działanie bonusów PvE/PvP/ekspedycji wymagają dalszych testów. Szczególnie trzeba sprawdzić wcześniejsze zgłoszenie użytkownika, że Widmowy Kieł mimo publikacji nie pojawił się w grze.
+- Następne zadanie: audyt wyświetlania i działania nowych towarzyszy, potem ewentualne projekty trzech autorskich bestii Anomalii (pomysł na przyszłość, jeszcze niezatwierdzone gatunki).
