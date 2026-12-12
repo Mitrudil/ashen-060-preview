@@ -174,3 +174,22 @@
 .ashen-premium-shell .ashen-companion-screen .premium-active-picture:has(.ashen-pet-art-placeholder){
  display:flex!important;align-items:stretch;
 }
+
+
+/* Build 281: podgląd trzech etapów ilustracji bez zmiany mechaniki. */
+.ashen-companion-open-gallery{display:inline-flex;align-items:center;justify-content:center;margin:8px 0;padding:8px 12px;border:1px solid #6b6356;border-radius:6px;color:#e4d7bf;background:#272824;cursor:pointer;font:inherit}
+.ashen-companion-open-gallery:hover{border-color:#c3a576;background:#343129}
+.ashen-companion-screen .ashen-roster-test{margin:8px 0 12px}
+.ashen-companion-gallery-overlay{position:fixed;inset:0;z-index:21000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.84)}
+.ashen-companion-gallery-dialog{width:min(980px,100%);max-height:95vh;overflow:auto;background:#181917;color:#e5dfd1;border:1px solid #766c5b;box-shadow:0 12px 60px #000}
+.ashen-companion-gallery-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #555044}
+.ashen-companion-gallery-head span{font-size:11px;letter-spacing:.14em;color:#bbad8a}
+.ashen-companion-gallery-head h3{margin:3px 0 0;font-size:21px}
+.ashen-companion-gallery-head button,.ashen-companion-gallery-controls button{border:1px solid #706857;border-radius:5px;background:#282722;color:#e4d9c6;padding:8px 12px;cursor:pointer}
+.ashen-companion-gallery-controls button.is-current{background:#324136;border-color:#789d75;color:#dcf4d8}
+.ashen-companion-gallery-image{height:min(68vh,620px);min-height:240px;padding:12px;display:grid;place-items:center;overflow:hidden}
+.ashen-companion-gallery-image img{width:100%;height:100%;object-fit:contain}
+.ashen-companion-gallery-image .ashen-pet-art-placeholder{width:100%;height:100%;min-height:240px}
+.ashen-companion-gallery-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:12px}
+.ashen-companion-gallery-dialog>p{text-align:center;color:#aaa391;padding:0 14px 14px;font-size:12px}
+@media(max-width:600px){.ashen-companion-gallery-image{height:48vh;min-height:180px}.ashen-companion-gallery-head h3{font-size:17px}}
