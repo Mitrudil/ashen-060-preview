@@ -264,3 +264,8 @@
 - Użytkownik potwierdził udaną publikację trzech grafik Warana przez PowerShell. Zweryfikowano na GitHub gałąź main: `test-build281/assets/rosters/companion-monitor-1.webp` (SHA `69f28be`, 180044 B), `companion-monitor-2.webp` (SHA `99c1906`, 173824 B), `companion-monitor-3.webp` (SHA `b9d8759`, 191166 B).
 - **Komplet sześciu nowych gatunków** (Szczur, Lis, Jastrząb, Wilk, Sowa, Waran) ma po trzy pliki WebP w repozytorium (18/18). Nie mylić tego z pełnym zakończeniem balansowania ani realizacją mechanik Wywiadu i odporności na Anomalie.
 - Następne ilustracje: odnowienie pierwotnej czwórki — Kot cieni (rozpoczęty etap I), Pies tropiciel, Kruk zwiadowca, Dzik pustkowi. Nie zmieniać biologicznego wyglądu zwierzęcia między etapami, preferować jakość nowych grafik i ciemne tło 1672×941.
+
+### 2026-12-12 — Kot cieni: odnowienie w toku
+- Rozpoczęto nową serię na ciemnym jednolitym tle w standardzie 1672×941. Kot czarnoszary pręgowany z bursztynowymi oczami, blizną na policzku, uszkodzonym uchem i pyskiem w prawo. Etap I: lekka uprząż i jedna sakwa. Etap II: rozbudowana uprząż, sakwy, zwój i metalowa osłona.
+- Przy próbach etapu III generator omyłkowo tworzył Warana skażenia zamiast Kota. Błędne obrazy odrzucono. **Seria Kota nie jest jeszcze kompletna; nie podmieniać istniejących grafik w grze**. Ostateczne zaakceptowane trzy obrazy mają być osobnymi plikami, bez planszy.
+- Kolejność po ukończeniu Kota: Pies tropiciel, Kruk zwiadowca, Dzik pustkowi. Nie zmieniano mechanik.
