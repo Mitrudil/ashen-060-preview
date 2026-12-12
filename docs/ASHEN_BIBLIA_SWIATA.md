@@ -224,3 +224,50 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 `originId` = `roads` / `bastion` / `scrapper`, `prologueStage` = pojedyncza faza, `storyChoices.prologue_scavenger` = `help` / `recover` / `deal`, niewielki zbiór znaczników odtworzenia komiksu. Treść dialogów powinna pozostać w katalogu tekstów gry, a nie w każdym zapisie postaci. Konieczne testy: 3×3 pochodzenie/archetyp, trzy wersje wyboru, pierwsza porażka, ponowne wejście po odświeżeniu, drugi profil, eksport i import, chmura, omijanie scen bez utraty flag. W istniejących profilach prolog nie może samoczynnie blokować dostępu do starych funkcji.
 
 **DO UZGODNIENIA:** finalny tytuł prologu, trzy nazwy pochodzeń, postacie NPC, miejscowość, długość prologu, data i geneza transportu 18, wybór i konsekwencje, czy pochodzenia mają jakiekolwiek bonusy. Zatwierdzony jest wybór **trzech pochodzeń**, a nie cała treść tej propozycji.
+
+
+## XII. Motywacja prologu: zaginięcie + zagrożenie osady — ZATWIERDZONY KIERUNEK 2026-12-12
+
+**ZATWIERDZONE:** osobista motywacja bohatera ma wynikać z zaginięcia bliskiej mu osoby, a równolegle musi istnieć **rzeczywiste zagrożenie dla społeczności osady**. Te dwa wątki są ze sobą powiązane. Wariant nie wyklucza trzech pochodzeń ani wspólnego kanonu. Nie uzależnia prologu od zegara real-time ani nie wymaga pokonania niewspółmiernie trudnego przeciwnika.
+
+### XII.1. Roboczy bohater zaginiony: Karel
+
+**ROBOCZE — do zatwierdzenia imienia, roli i losu:** Karel to ok. 35-letni zwiadowca, przewodnik karawan i zaufany mieszkaniec Ostoi. To zwykły człowiek, nie wybraniec, człowiek o szczególnej wiedzy ani automatyczna ofiara tragedii. Gracz ma osobisty powód, aby go odnaleźć; nie narzucamy pokrewieństwa ani romansu.
+
+- **Wychowanek Szlaków:** Karel kiedyś uratował bohatera podczas ataku na karawanę; więź przyjaźni i wspólnej drogi.
+- **Dziecko Bastionu:** Karel nauczył bohatera patrolowania i krytycznego podejścia do rozkazów; więź ucznia i mentora.
+- **Uczeń Złomiarza:** Karel dostarczał warsztatowi części i wspierał pierwsze naprawy bohatera; więź oparta na zaufaniu i wzajemnej pomocy.
+- **Nera pozostaje w osadzie** i bada zaginięcie; nie znika zamiast Karela. **Boran** zna powiązania transportu 18. Kontakty pochodzenia Tala/Radan/Iwa są odrębne od zaginionego.
+
+### XII.2. Robocze zagrożenie: przepompownia Ostoi
+
+Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw. Ciśnienie spada, zapasy maleją. Karel rusza wraz z niewielką ekipą po części i informacje o zapasowym ujęciu. Ostatni meldunek: „Znaleźliśmy coś przy starej drodze. Wracamy inną trasą. Nie wysyłajcie nikogo za nami”. Następnie znika z grupą; odnajduje się pusty wóz. Odkryty później sabotaż wskazuje, że **awaria i zaginięcie nie są niezależnymi przypadkami**. Dokładni sprawcy, cel sabotażu, los Karela i źródło transportu osiemnaście pozostają tajemnicą do rozpisania i zatwierdzenia.
+
+**Ochrona mechanik:** niedobór wody jest dramaturgią prologu, **nie** nowym licznikiem realnych godzin, utratą postaci, podatkiem z zasobów ani automatycznym wyłączaniem funkcji osady. Pilność opowieści nie może powodować utraty postępu po nieobecności gracza. Zagrożenie ma być fabularnie wiarygodne i później rozwiązywalne.
+
+### XII.3. Roboczy przebieg prologu — zmiany wobec rozdziału XI
+
+1. **Po scenie pochodzenia** gracz ma krótką znajomą rozmowę z Karelem, który szykuje się na szlak. Dialog indywidualny, ale to samo wspólne zaginięcie.
+2. **Pusta brama:** Karel nie wraca, Nera znalazła porzucony wóz, Boran obawia się o wodę; konflikt priorytetów: jedna osoba kontra potrzeby osady.
+3. **Nocny radiowy sygnał** z hasłami posterunku i transportu 18, bez zdradzenia przyczyny Upadku.
+4. **Przygotowanie:** Postać / dowolny archetyp Tropiciel/Strażnik/Technik / wyposażenie.
+5. **Pierwsze Ruiny osiedla**, pierwsze Starcie i osobny, gwarantowany trop do śledztwa. Porażka nie zamyka opowieści. Łupy i blokady wypraw pozostają zgodne z mechaniką.
+6. **Ranny szabrownik** i pierwszy wybór: pomoc, odzyskanie skradzionych zapasów lub wymiana za informacje. Konsekwencja powraca w przyszłości; każda gałąź pozwala dotrzeć do głównego tropu.
+7. **Powrót:** metalowa tabliczka „18” i osobista rzecz Karela; Boran ujawnia, że zna numer transportu. Ślady wskazują sabotaż przepompowni. Koniec prologu w chwili ujawnienia **wspólnej stawki**, a nie natychmiastowego poznania całej tajemnicy.
+8. **Akt I:** zadania w dwóch połączonych liniach: (a) odnalezienie Karela / sprawdzenie tropów i (b) zabezpieczenie dopływu wody / osady. Obie prowadzą do tego samego pierwszego większego konfliktu; postęp głównego aktu nie zależy od konkretnych losowych przedmiotów.
+
+### XII.4. Przykładowe dialogi, nie kanon
+
+- Karel do bohatera przed wyjściem: „Nie robię nic głupiego. Sprawdzę pompę, odbiorę części i wrócę, zanim Boran zacznie narzekać”.
+- Nera po odnalezieniu wozu: „Zapasów nie ruszyli. Śladów odejścia też nie ma. To nie jest zwykła zasadzka”.
+- Boran po awarii: „Jeśli nie przywrócimy pompowania, nie trzeba będzie nas atakować. Sami stąd odejdziemy”.
+- Po powrocie: Nera pokazuje pęknięte mocowanie zaworu; Boran rozpoznaje świadomie uszkodzony element i numer 18; pytanie dotyczy zarówno zaginionego, jak i planu wobec osady.
+
+### XII.5. Otwarte decyzje do osobnej akceptacji
+
+- Czy Karel przeżyje, czy zostanie odnaleziony przed końcem Aktu I, czy zagadka będzie trwała dłużej? Unikać nieodwracalnego uśmiercania postaci gracza.
+- Czy niedobór wody ma pozostać lokalnym kryzysem, czy stać się fragmentem celowego przejmowania osad i szlaków — przy zachowaniu tego, że Akt II dotyczy ludzi, rafinerii i Żelaznego Prawa?
+- Dokładny scenariusz, miejsce Ostoi, nazwiska i osobowości Borana/Nery/Karela oraz tempo scen komiksowych.
+- Mechaniki samouczka i wybór źródeł informacji dostosować do aktualnego kodu po audycie; nie deklarować wdrożenia.
+
+**STAN:** zatwierdzono typ motywacji; reszta to konkretna propozycja scenariusza, nadal do zatwierdzenia. Brak zmian Build 281, grafik, save'ów i Supabase.
