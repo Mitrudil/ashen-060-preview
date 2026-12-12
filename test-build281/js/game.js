@@ -742,6 +742,8 @@ function luckBreakdown(){
  const resonance=resonanceBonuses();
  for(const r of resonance.active)add('Rezonans: '+r.config.name,r.config.luck,'resonance','resonance');
  add('Zestawy wyposażenia',setEngineEffects()?.effects?.luck,'set','set');
+ // Lis daje rzeczywiste Szczęście przed migawką wyprawy; źródło widoczne w rozbiciu statystyki.
+ if(companionId()==='fox'&&companionStage('fox')>=0)add('Lis pustkowi · tropienie jakości',Math.floor(petPower('fox')),'companion','pet');
  add('Osadzone artefakty 0.6',artifactSocketPassives()?.totals?.luck,'artifact','socket');
  // V77: oddzielna premia poszukiwawcza nowych artefaktów Nomadycznych.
  // Liczymy wyłącznie rozpoznane artefakty osadzone w faktycznie założonym wyposażeniu.
@@ -1718,7 +1720,7 @@ function heroDefense(options={}){
  const setArmor=bonusEffects.armorPct||0;
  const pet=companionId()==='boar'?petPower('boar'):0;
  const vehicleArmor=options.expedition?2*activeVehicleModule('armor'):0;
- return {hp:maxHp(),acc:6+a.per*1.3+(bonusEffects.accuracy||0)+artifactEffects.accuracy,dodge:3+a.dex*1.1+pet+(bonusEffects.dodge||0)+artifactEffects.dodge,
+ return {hp:maxHp(),acc:6+a.per*1.3+(companionId()==='hawk'?petPower('hawk'):0)+(bonusEffects.accuracy||0)+artifactEffects.accuracy,dodge:3+a.dex*1.1+pet+(bonusEffects.dodge||0)+artifactEffects.dodge,
   armor:rawArmor+Math.round(rawArmor*setArmor/100)+Math.floor(a.end/4)+pet+vehicleArmor+(bonusEffects.armorFlat||0)+artifactEffects.armor,
   setArmor,pet,vehicleArmor,rawArmor};
 }
@@ -1794,7 +1796,7 @@ function fight(enemy,options={}){
    const zEarly=isHero&&zActive('accessory_persuasive')?3:0;
    const rp=isHero&&weapon&&resonanceEngine?resonanceEngine.weapon(pveResonance,resonanceSim,weaponType(weapon.weapon)):null;
    const tunedAttributes=rp?.perception?{...a,per:a.per+rp.perception}:a;
-   const accuracy=isHero&&weapon?weaponAccuracy(tunedAttributes,weapon.weapon)+(se.accuracy||0)+(rp?.accuracy||0)+(xy.missed?(se.afterMissAccuracy||0):0)+(xy.dodged?(se.afterDodgeAccuracy||0):0)+(r<=2?(se.earlyAccuracy||0):0)+zEarly:attacker.acc;
+   const accuracy=isHero&&weapon?weaponAccuracy(tunedAttributes,weapon.weapon)+(companionId()==='hawk'?petPower('hawk'):0)+(se.accuracy||0)+(rp?.accuracy||0)+(xy.missed?(se.afterMissAccuracy||0):0)+(xy.dodged?(se.afterDodgeAccuracy||0):0)+(r<=2?(se.earlyAccuracy||0):0)+zEarly:attacker.acc;
    const chance=clamp(70+2*(accuracy-defender.dodge)+(isHero?(weapon?.weapon.accuracy||0):0),15,95);
    const handName=weapon?' ('+(weapon.hand==='right'?'prawa':'lewa')+' ręka, '+Math.round(weapon.power*100)+'%)':'';
    // Wspólny resolver 0.6.0: Starcia i samotne Wyprawy.
@@ -1819,7 +1821,7 @@ function fight(enemy,options={}){
    if(isHero&&zActive('accessory_reflexive')&&mastery.chargedDodge&&mastery.dodgeRound<=r&&mastery.reflexiveRound!==r){bonusPen+=4;mastery.reflexiveRound=r;zLog(r,'Refleksyjny: przebicie po uniku')}
    const effectiveArmor=isHero?Math.max(0,defender.armor-(labWeapon?.labPen||0)-(se.armorPen||0)-(rp?.penetration||0)-bonusPen):defender.armor;
    if(isHero){
-     raw=Math.max(1,Math.floor(raw*(1+(se.damagePct||0)/100+(rp?.damagePct||0)/100+(xy.missed?(se.afterMissDamage||0):0)/100)));
+     raw=Math.max(1,Math.floor(raw*(1+(se.damagePct||0)/100+(rp?.damagePct||0)/100+(companionId()==='wolf'?petPower('wolf'):0)/100+(xy.missed?(se.afterMissDamage||0):0)/100)));
      xy.missed=false;xy.dodged=false;
      if(r===1&&performance.hits===0)raw=Math.floor(raw*(1+(se.firstHit||0)/100));
      if(zActive('armor_agile')&&performance.hits===0&&!modern){raw=Math.max(1,Math.floor(raw*1.12));zLog(r,'Zwinny: błyskawiczny start')}
@@ -2897,13 +2899,16 @@ const COMPANIONS={
  cat:{name:'Kot cieni',desc:'Cichy szabrownik wyszukujący złom i drobiazgi.',icon:'🐈'},
  raven:{name:'Kruk zwiadowca',desc:'Rozpoznaje teren i pomaga zdobywać doświadczenie.',icon:'🐦'},
  rat:{name:'Szczur kanałowy',desc:'Zwinny zbieracz części. Podczas zwycięskich wypraw ma szansę odnaleźć dodatkowe materiały: mechaniczne, elektroniczne lub chemiczne.',icon:'🐀'},
- fox:{name:'Lis pustkowi',desc:'Sprytny poszukiwacz ukrytych schowków. Po zwycięskiej wyprawie może odnaleźć dodatkowe kredyty.',icon:'🦊'},
- owl:{name:'Sowa ruin',desc:'Czujna obserwatorka ruin. Po zwycięskiej wyprawie może przynieść dodatkowe środki medyczne.',icon:'🦉'},
+ fox:{name:'Lis pustkowi',desc:'Instynkt poszukiwacza podnosi Szczęście i jakość łupów ze zwykłych wypraw.',icon:'🦊'},
+ hawk:{name:'Jastrząb ruin',desc:'Precyzyjnie wskazuje słabe punkty przeciwników. Zwiększa celność w lokalnych walkach PvE.',icon:'🦅'},
+ wolf:{name:'Wilk popiołów',desc:'Groźny drapieżnik zwiększający obrażenia podczas lokalnych walk PvE.',icon:'🐺'},
+ owl:{name:'Sowa milczenia',desc:'Mistrzyni cichego zwiadu. Przyszły bonus do Wywiadu na Pustkowiach i szpiegowania.',icon:'🦉'},
+ monitor:{name:'Waran skażenia',desc:'Odporny na zagrożenia Pustkowi. Przyszły bonus ochronny w Strefie Anomalii.',icon:'🦎'},
  boar:{name:'Dzik pustkowi',desc:'Wytrzymały obrońca. Zwiększa pancerz i zdolność unikania ran.',icon:'🐗'}
 };
-const PET_BONUSES={dog:[12,18,25],cat:[10,15,20],raven:[8,12,16],rat:[15,25,35],fox:[12,22,32],owl:[12,20,30],boar:[2,4,6]};
-const COMPANION_UNLOCK_LEVEL={cat:1,rat:3,dog:5,fox:8,raven:10,boar:15,owl:20};
-const COMPANION_TRAIN_LEVEL={cat:[3,8,15],rat:[5,10,17],dog:[7,12,20],fox:[10,16,24],raven:[12,18,25],boar:[17,23,30],owl:[22,28,35]};
+const PET_BONUSES={dog:[12,18,25],cat:[10,15,20],raven:[8,12,16],rat:[15,25,35],fox:[2,4,6],hawk:[2,4,6],wolf:[2,4,6],owl:[2,4,6],monitor:[2,4,6],boar:[2,4,6]};
+const COMPANION_UNLOCK_LEVEL={cat:1,rat:3,dog:5,fox:8,raven:10,hawk:13,boar:15,wolf:20,owl:25,monitor:30};
+const COMPANION_TRAIN_LEVEL={cat:[3,8,15],rat:[5,10,17],dog:[7,12,20],fox:[10,16,24],raven:[12,18,25],hawk:[15,21,28],boar:[17,23,30],wolf:[22,28,35],owl:[27,33,40],monitor:[32,38,45]};
 const COMPANION_TRAIN_PET_LEVEL=[2,4,6];
 const COMPANION_TRAIN_COST=[{credits:200,scrap:60,parts:10},{credits:450,scrap:120,parts:20},{credits:900,scrap:240,parts:40}];
 function companionStage(id=companionId()){if(!id)return -1;const n=Number(state.companionLevels?.[id]);return Number.isFinite(n)?Math.max(-1,Math.min(2,Math.trunc(n))):-1}
@@ -2929,11 +2934,11 @@ function companionBonus(id=companionId()){
  if(!id||!PET_BONUSES[id])return '';
  const n=petPower(id),shown=Number(n.toFixed(1));
  if(companionStage(id)<0)return 'Trening I: nieaktywny';
- return id==='dog'?`${Math.min(100,shown)}% szans na dodatkowy łup`:id==='cat'?`+${shown}% złomu`:id==='raven'?`+${shown}% doświadczenia`:id==='rat'?`${Math.min(100,shown)}% szans na dodatkowe materiały`:id==='fox'?`${Math.min(100,shown)}% szans na kredyty`:id==='owl'?`${Math.min(100,shown)}% szans na dodatkowe leki`:`+${shown} pancerza i uniku`;
+ return id==='dog'?`${Math.min(100,shown)}% szans na dodatkowy łup`:id==='cat'?`+${shown}% złomu`:id==='raven'?`+${shown}% doświadczenia`:id==='rat'?`${Math.min(100,shown)}% szans na dodatkowe materiały`:id==='fox'?`+${Math.floor(n)} Szczęścia`:id==='hawk'?`+${shown} celności w PvE`:id==='wolf'?`+${shown}% obrażeń w PvE`:id==='owl'?`Wywiad / szpiegowanie · etap ${companionStage(id)+1}/3 (integracja w planie)`:id==='monitor'?`Odporność / Anomalie · etap ${companionStage(id)+1}/3 (integracja w planie)`:`+${shown} pancerza i uniku`;
 }
 function companionArt(id,stage=companionStage(id)){
  // Szczur ma komplet trzech przygotowanych slotow; podmieniamy wyłącznie ilustracje przy ich akceptacji.
- if(['rat','fox','owl'].includes(id)){const n=Math.max(1,Math.min(3,Number(stage)+1||1));return `<div class="ashen-pet-art-placeholder ashen-pet-art-${id}" role="img" aria-label="${COMPANIONS[id].name} — grafika etapu ${n} w przygotowaniu"><span class="ashen-pet-placeholder-glyph" aria-hidden="true">${COMPANIONS[id].icon}</span><span class="ashen-pet-placeholder-name">${escape(COMPANIONS[id].name.toLocaleUpperCase('pl-PL'))}</span><span class="ashen-pet-placeholder-step">ETAP ${n} · GRAFIKA W PRZYGOTOWANIU</span></div>`;}
+ if(['rat','fox','hawk','wolf','owl','monitor'].includes(id)){const n=Math.max(1,Math.min(3,Number(stage)+1||1));return `<div class="ashen-pet-art-placeholder ashen-pet-art-${id}" role="img" aria-label="${COMPANIONS[id].name} — grafika etapu ${n} w przygotowaniu"><span class="ashen-pet-placeholder-glyph" aria-hidden="true">${COMPANIONS[id].icon}</span><span class="ashen-pet-placeholder-name">${escape(COMPANIONS[id].name.toLocaleUpperCase('pl-PL'))}</span><span class="ashen-pet-placeholder-step">ETAP ${n} · GRAFIKA W PRZYGOTOWANIU</span></div>`;}
  return COMPANIONS[id]?`<img src="./assets/rosters/companion-${id}-${Math.max(1,stage+1)}.webp?v=${APP_VERSION}" alt="${COMPANIONS[id].name}, etap ${stage+1}" loading="lazy">`:'<span>🐾</span>';
 }
 function vehicleArt(id,stage=0){return VEHICLES.some(v=>v.id===id)?`<img src="./assets/rosters/vehicle-${id}-${id==='foot'?1:stage+1}.webp?v=${APP_VERSION}&load=${VEHICLE_ART_LOAD_TOKEN}" alt="${escape((VEHICLES.find(v=>v.id===id)||{}).name||id)}${id==='foot'?'':`, etap ${stage+1}`}" loading="lazy">`:'<span class="ashen-onfoot">🥾</span>'}
@@ -3206,16 +3211,9 @@ function finish(){
   state.materials[key]=(Number(state.materials[key])||0)+quantity;
   ratMaterials[key]=quantity;
  }
- // Lis i sowa otrzymują jedno niezależne losowanie tylko po zwycięstwie.
-  const companionFinds={credits:0,medical:0};
-  if(result.won&&companionId()==='fox'&&companionStage('fox')>=0&&Math.random()<Math.min(1,petPower('fox')/100)){
-    const found=rand(20,50);state.credits+=found;companionFinds.credits=found;
-  }
-  if(result.won&&companionId()==='owl'&&companionStage('owl')>=0&&Math.random()<Math.min(1,petPower('owl')/100)){
-    const found=rand(1,2);state.materials.medical=(Number(state.materials.medical)||0)+found;companionFinds.medical=found;
-  }
+ // Lis wpływa na Szczęście przed zapisaniem migawki wyprawy; usunięto błędne nagrody z poprzedniej rewizji.
   if(result.won)gainCompanionXp(({ruins:12,hospital:23,outpost:35}[loc.id]||12));
- let levels=levelUp();const story=storyForExpedition(loc.id);state.reports.unshift({equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date().toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,companionFinds,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels});
+ let levels=levelUp();const story=storyForExpedition(loc.id);state.reports.unshift({equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date().toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels});
  state.reports=state.reports.slice(0,30);state.mission=null;state.missionOutcomePending=true;
  message=''; // Pełny raport wyprawy jest już wyświetlany na ekranie Wypraw.
  save()
@@ -3367,12 +3365,12 @@ function character(){let a=attrs();const comp=companionId()?COMPANIONS[companion
 function companionTrainingDetails(id){
  if(!COMPANIONS[id]||!isCompanionOwned(id))return '';
  const step=companionStage(id)+1;
- const label={dog:'Szansa na dodatkowy łup',cat:'Więcej złomu',raven:'Więcej doświadczenia',rat:'Szansa na dodatkowe materiały',fox:'Szansa na kredyty',owl:'Szansa na dodatkowe leki',boar:'Pancerz i unik'}[id];
+ const label={dog:'Szansa na dodatkowy łup',cat:'Więcej złomu',raven:'Więcej doświadczenia',rat:'Szansa na dodatkowe materiały',fox:'Szczęście',hawk:'Celność w PvE',wolf:'Obrażenia w PvE',owl:'Wywiad i szpiegowanie',monitor:'Odporność na anomalie',boar:'Pancerz i unik'}[id];
  if(step>=3)return '<div class="ashen-companion-next completed"><strong>✓ Trening ukończony</strong><small>Wszystkie trzy etapy rozwoju zostały odblokowane.</small></div>';
  const req=companionTrainRequirements(id);
  if(!req)return '';
  const bonus=PET_BONUSES[id][step];
- const unit=id==='boar'?' pkt':'%';
+ const unit=['boar','fox','hawk','owl','monitor'].includes(id)?' pkt':'%';
  return '<div class="ashen-companion-next"><span class="ashen-companion-next-head">NASTĘPNY TRENING · ETAP '+(step+1)+'/3</span><strong>'+escape(label)+': '+(id==='boar'?'+':'')+bonus+unit+'</strong><small>Wymagania: postać '+req.character+' lvl · zwierzę '+req.pet+' lvl</small><small>Koszt: '+req.cost.credits+' kr. · '+req.cost.scrap+' złomu · '+req.cost.parts+' części</small></div>';
 }
 function companion(){
@@ -3448,12 +3446,12 @@ function missionRewardSummary(r){
  const supplies=r.supplies&&typeof r.supplies==='object'?r.supplies:{};
  const provisions=['food','water','medical'].reduce((sum,key)=>sum+Math.max(0,Number(supplies[key])||0),0);
  const ratFinds=r.ratMaterials&&typeof r.ratMaterials==='object'?Object.entries(r.ratMaterials).filter(([k,v])=>['czesci','elektronika','tworzywo'].includes(k)&&Number(v)>0):[];
-  const foxCredits=Math.max(0,Number(r.companionFinds?.credits)||0),owlMedical=Math.max(0,Number(r.companionFinds?.medical)||0);
+
  const special=r.special&&typeof r.special==='object'?r.special:{};
  const rare= Math.max(0,Number(special.cores)||0)+Math.max(0,Number(special.schematics)||0);
  const n= drops.length;
  const label=n===1?'przedmiot':n>=2&&n<=4?'przedmioty':'przedmiotów';
- return `<div class="mission-reward-summary" aria-label="Podsumowanie zdobyczy"><span class="${n?'earned':'empty'}">▣ ${n} ${label} ekwipunku</span><span>🥫 ${provisions} zapasów</span>${rare?`<span>◈ ${rare} rzadkich zasobów</span>`:''}${ratFinds.length?`<span>🐀 ${ratFinds.map(([k,v])=>`+${Math.floor(Number(v))} ${escape(materialLabels[k]||k)}`).join(' · ')} · Szczur kanałowy</span>`:''}${foxCredits?`<span>🦊 +${foxCredits} kredytów · Lis pustkowi</span>`:''}${owlMedical?`<span>🦉 +${owlMedical} środków medycznych · Sowa ruin</span>`:''}${!r.won?'<span class="empty">↩ Bez gwarantowanego łupu</span>':''}</div>`;
+ return `<div class="mission-reward-summary" aria-label="Podsumowanie zdobyczy"><span class="${n?'earned':'empty'}">▣ ${n} ${label} ekwipunku</span><span>🥫 ${provisions} zapasów</span>${rare?`<span>◈ ${rare} rzadkich zasobów</span>`:''}${ratFinds.length?`<span>🐀 ${ratFinds.map(([k,v])=>`+${Math.floor(Number(v))} ${escape(materialLabels[k]||k)}`).join(' · ')} · Szczur kanałowy</span>`:''}${!r.won?'<span class="empty">↩ Bez gwarantowanego łupu</span>':''}</div>`;
 }
 function missionStoryBody(r){
  const lost='Starcie kończy się odwrotem. Udało ci się przeżyć, lecz nie zdobyto gwarantowanego łupu z wyposażenia.';
@@ -4545,7 +4543,7 @@ function inventoryCombatSummary(){
  const a=attrs(),attacks=heroAttacks(),main=attacks[0],mainWeapon=main?.weapon||statsOf({id:'knife',rarity:0});
  const attackRanges=attacks.map(at=>({...weaponDamageRange(a,at.weapon,at.power),weapon:at.weapon,hand:at.hand,power:at.power}));
  const range={low:attackRanges.reduce((sum,v)=>sum+v.low,0),high:attackRanges.reduce((sum,v)=>sum+v.high,0)};
- const accuracy=Math.round(main?weaponAccuracy(a,mainWeapon):6+(a.per||0)*1.3);
+ const accuracy=Math.round((main?weaponAccuracy(a,mainWeapon):6+(a.per||0)*1.3)+(companionId()==='hawk'?petPower('hawk'):0));
  const crit=Math.round(clamp(.05+(a.per||0)*.005+((mainWeapon?.critPp)||0)/100+(setEngineEffects().effects.critChance||0)/100,0,.35)*100);
  const dodge=Math.round(3+(a.dex||0)*1.1+(companionId()==='boar'?(petPower('boar')||0):0)+(setEngineEffects().effects.dodge||0));
  return {range,attackRanges,accuracy,crit,dodge,armor:equippedArmorTotal(),hp:maxHp(),attacks:attacks.length,weapon:mainWeapon};
