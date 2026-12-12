@@ -297,3 +297,8 @@
 - Rozpoczęto nowe ilustracje Kruka zwiadowcy zgodnie ze standardem 1672×941, prawy profil, prawie czarne neutralne tło. **Etap I wykonany jako pojedynczy obraz**: czarny kruk z chłodnym połyskiem, blizną pod okiem, lekką skórzaną uprzężą i jedną sakwą, bez gogli.
 - Przy próbie uzyskania etapu II generator omyłkowo wrócił do planszy Psa tropiciela, więc ten rezultat odrzucono. **Etap II i III Kruka nie są ukończone.** Nie modyfikowano istniejących plików `companion-raven-{1,2,3}.webp` w GitHubie.
 - Grafiki Psa tropiciela mają gotową paczkę `ASHEN_Pies_Tropiciel_Nowy_Standard_Jeden_Klik.zip` i przygotowane ścieżki w JS, lecz użytkownik nie potwierdził jeszcze jej uruchomienia. Kolejny krok: ukończyć Kruka w trzech osobnych obrazach, potem Dzik pustkowi.
+
+### 2026-12-12 — Pies tropiciel: potwierdzenie publikacji
+- Użytkownik potwierdził sukces jednoklikowego aktualizatora Psa tropiciela. Zweryfikowano w drzewie GitHub `main` pliki `test-build281/assets/rosters/companion-dog-1.webp` (SHA `31e4960`), `companion-dog-2.webp` (SHA `8b4b273`), `companion-dog-3.webp` (SHA `a441835`).
+- Zatem 8/10 towarzyszy ma nowy komplet trzech grafik (24 pliki), do ukończenia pozostają Kruk zwiadowca (pierwszy nowy obraz przygotowany, etap II/III do wygenerowania) i Dzik pustkowi.
+- Zasada obowiązująca: osobne obrazy 1672×941, jednolite ciemne tło, ten sam osobnik we wszystkich etapach, tylko rozwój wyposażenia, pysk/dziób w prawo, bez gogli. Nie publikować niezatwierdzonych plansz zbiorczych.
