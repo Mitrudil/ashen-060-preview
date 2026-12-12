@@ -6984,3 +6984,43 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .mission-screen .ashen-mission-archive-awards{color:#d6be94;font-size:12px}
 .mission-screen .ashen-mission-archive-report{margin-top:12px;padding-top:12px;border-top:1px solid rgba(183,153,103,.35)}
 @media(max-width:600px){.mission-screen .ashen-mission-archive{padding:9px}.mission-screen .ashen-mission-archive-row>button{width:100%}}
+
+/* Build 281: raport z wyprawy korzysta z istniejących graficznych assetów ASHEN. */
+.ashen-v86-screen .mission-result-now.ashen-mission-result-framed{
+ position:relative;isolation:isolate;overflow:visible;
+ border:0!important;border-radius:2px!important;
+ padding:35px 40px 38px!important;
+ background:linear-gradient(155deg,#25221dbf,#101718 64%,#0d1214)!important;
+ box-shadow:inset 0 0 0 3px #20170d,0 12px 30px #000b!important;
+}
+.ashen-v86-screen .mission-result-now.ashen-mission-result-framed:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+ border:solid transparent;border-width:27px 33px;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:39 57 39 57;border-image-repeat:stretch;
+}
+.ashen-v86-screen .mission-result-now.ashen-mission-result-framed:after{pointer-events:none}
+.ashen-v86-screen .mission-result-now.ashen-mission-result-framed .mission-result-head{
+ padding-bottom:17px;margin-bottom:19px;
+}
+.ashen-premium-shell .mission-result-head button.ashen-mission-report-close,
+.ashen-premium-shell .ashen-mission-archive-row button.ashen-mission-archive-open{
+ position:relative;display:inline-flex!important;align-items:center;justify-content:center;
+ min-height:48px;width:auto!important;min-width:132px;max-width:100%;
+ padding:7px 14px!important;
+ border:solid transparent!important;border-width:11px 15px!important;border-radius:0!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;border-image-width:11px 15px!important;
+ border-image-repeat:stretch!important;
+ background:transparent!important;box-shadow:none!important;
+ color:#f4dfb9!important;font:700 13px/1.2 Georgia,serif!important;
+ text-align:center;text-shadow:0 2px 3px #000!important;
+ cursor:pointer;
+}
+.ashen-premium-shell .mission-result-head button.ashen-mission-report-close:hover,
+.ashen-premium-shell .ashen-mission-archive-row button.ashen-mission-archive-open:hover{filter:brightness(1.16)}
+@media(max-width:700px){
+ .ashen-v86-screen .mission-result-now.ashen-mission-result-framed{padding:27px 22px 30px!important}
+ .ashen-v86-screen .mission-result-now.ashen-mission-result-framed:before{border-width:19px 22px}
+ .ashen-v86-screen .mission-result-head button.ashen-mission-report-close{min-width:110px}
+}
