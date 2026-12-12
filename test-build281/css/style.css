@@ -6968,21 +6968,3 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
   grid-template-columns:minmax(0,1fr)!important;
  }
 }
-
-/* Build 281: czytelne, zwijane archiwum ostatnich 30 Wypraw. */
-.mission-screen .ashen-mission-archive{margin-top:16px;padding:12px 16px;min-width:0}
-.mission-screen .ashen-mission-archive-toggle{display:flex;align-items:center;gap:12px;width:100%;padding:10px 6px;min-height:62px;background:transparent;border:0;color:#e8d6ba;text-align:left;cursor:pointer}
-.mission-screen .ashen-mission-archive-toggle>span:first-child{display:flex;flex-direction:column;gap:3px;flex:1}
-.mission-screen .ashen-mission-archive-toggle small{font-size:10px;letter-spacing:1.5px;color:#a89c83}
-.mission-screen .ashen-mission-archive-toggle strong{font:700 19px/1.2 Georgia,serif;letter-spacing:.7px}
-.mission-screen .ashen-mission-archive-toggle>span:last-child{font-size:23px}
-.mission-screen .ashen-mission-archive-count{font-size:12px;color:#c5b69d;white-space:nowrap}
-.mission-screen .ashen-mission-archive-body{border-top:1px solid #665b46;padding:13px 3px 4px}
-.mission-screen .ashen-mission-archive-entry{border:1px solid rgba(182,149,94,.29);background:#121719d9;margin:9px 0;padding:10px}
-.mission-screen .ashen-mission-archive-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.mission-screen .ashen-mission-archive-summary>div:first-child{flex:1 1 270px;line-height:1.55}
-.mission-screen .ashen-mission-archive-summary>div:first-child small{display:block;color:#a9a8a2;font-size:12px}
-.mission-screen .ashen-mission-archive-rewards{color:#d7c49c;font-size:12px;white-space:nowrap}
-.mission-screen .ashen-mission-archive-summary button{min-width:140px}
-.mission-screen .ashen-mission-archive-detail{border-top:1px solid #514738;margin-top:12px;padding:12px 4px}
-@media(max-width:640px){.mission-screen .ashen-mission-archive{padding:9px}.mission-screen .ashen-mission-archive-count{white-space:normal}.mission-screen .ashen-mission-archive-summary button{width:100%}}
