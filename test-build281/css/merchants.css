@@ -375,3 +375,17 @@
  font:700 15px/1.5 Georgia,serif;letter-spacing:.03em;
  text-shadow:0 2px 6px #000;
 }
+
+/* Złomiarz 1–5: samodzielne sceny. Ten sam młody handlarz, rozbudowa stanowiska. */
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper .ashen-merchant-scene-photo{
+ object-fit:cover!important;object-position:center 22%!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper.level-1 .ashen-merchant-scene-photo{
+ object-position:center 10%!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper.level-2 .ashen-merchant-scene-photo{
+ object-position:center 18%!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper .ashen-merchant-scene-caption{
+ background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.58) 58%,transparent)!important;
+}
