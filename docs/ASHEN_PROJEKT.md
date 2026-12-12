@@ -531,3 +531,12 @@
 - **OGRANICZENIE:** przeglądarka nie pozwala potwierdzić, że plik został rzeczywiście zachowany na dysku — użytkownik musi sam go sprawdzić. Eksport pełnej pamięci może zawierać dane sesji i jest prywatną kopią diagnostyczną. Usunięcie starych kopii reconnect wykluczy ewentualne ręczne odzyskanie ich bez pobranego JSON.
 - **NIE ZMIENIONO:** klucza `ashen-save-v010`, innych kluczy profili, backupów importu i migracji, Supabase, zasad synchronizacji, mechanik walk i nagród. Przed usunięciem zalecany także eksport osobnej aktywnej postaci.
 - **DO WERYFIKACJI:** ręczny test wykonania pełnej kopii, liczby 5 kluczy przed i 0 po usunięciu, odzyskanego miejsca, nowego zapisu i odświeżenia postaci, ochrony przed błędnym potwierdzeniem oraz zachowania logowania online.
+
+
+### 2026-12-12 — decyzja: hybrydowy świat fabularny i globalne wydarzenia (PROJEKT, BEZ WDROŻENIA)
+- **ZATWIERDZONO KIERUNEK:** ASHEN ma łączyć indywidualną pięcioaktową fabułę z globalnymi wydarzeniami online i działaniami frakcji. Kampania postaci nie jest uzależniona od bieżącego kalendarza wydarzeń. Zachowujemy rozdzielne wątki Starć, Anomalii i Ekspedycji, z istniejącymi bossami i kolejnością fabularną (Akt II ludzie i rafinerie; skażenie później).
+- **WSTĘPNA KONCEPCJA, NIEZATWIERDZONE SZCZEGÓŁY:** cztery typy wydarzeń: lokalne, regionalne, globalne i fabularne/kroniki sezonowe. Aktywności: zwiad, wyprawy/kontrakty, zasoby i walki, opcjonalne zadania frakcyjne. Nagradzanie progowe i indywidualne, limit wkładu zapobiegający farmieniu; brak pay-to-win i przymusu codziennego logowania.
+- **OCHRONA DOSTĘPU:** brak nieodwracalnego blokowania głównej fabuły i kluczowych odkryć dla graczy niezalogowanych podczas wydarzenia. Archiwum zakończonych wydarzeń w Kronice; istniejący Dziennik Anomalii zachowuje swoją funkcję.
+- **PLAN TECHNICZNY, NIE WDROŻENIE:** globalny stan wydarzeń i zaliczanie udziału powinny być autorytatywne po stronie serwera/Supabase, z idempotentnym rozliczeniem i kontrolą limitów; nie przechowywać duplikowanych wielkich raportów w localStorage (niedawny QuotaExceededError). Dla offline podgląd fabuły bez fałszywego naliczania wspólnego postępu.
+- **OTWARTE DECYZJE:** rytm wydarzeń, poziomy odblokowania, dokładne nagrody, wpływ porażek społeczności, mechanika chronienia frakcji, sposób prezentacji kroniki, wariant pierwszego wydarzenia. Szczegółowy balans nadal odłożony.
+- **STAN:** tylko uzgodniony kierunek i koncepcja, brak modyfikacji kodu, grafik czy danych rozgrywki.
