@@ -269,3 +269,10 @@
 - Rozpoczęto nową serię na ciemnym jednolitym tle w standardzie 1672×941. Kot czarnoszary pręgowany z bursztynowymi oczami, blizną na policzku, uszkodzonym uchem i pyskiem w prawo. Etap I: lekka uprząż i jedna sakwa. Etap II: rozbudowana uprząż, sakwy, zwój i metalowa osłona.
 - Przy próbach etapu III generator omyłkowo tworzył Warana skażenia zamiast Kota. Błędne obrazy odrzucono. **Seria Kota nie jest jeszcze kompletna; nie podmieniać istniejących grafik w grze**. Ostateczne zaakceptowane trzy obrazy mają być osobnymi plikami, bez planszy.
 - Kolejność po ukończeniu Kota: Pies tropiciel, Kruk zwiadowca, Dzik pustkowi. Nie zmieniano mechanik.
+
+### 2026-12-12 — Kot cieni: komplet trzech osobnych grafik
+- Ukończono nową serię Kota cieni: trzy odrębne grafiki, każda WebP **1672×941**, jednolite ciemne tło, ten sam czarno-szary kot z bursztynowymi oczami, blizną i uszkodzonym uchem, pysk w prawo; I lekka uprząż, II dodatkowe sakwy i naramiennik, III zaawansowany pancerz i wyposażenie. Zamiast nieudanych plansz porównawczych wykorzystano trzy osobne obrazy.
+- Przy etapie III oryginalny obraz miał 1671×941, więc dodano tylko 1 piksel skrajnego tła (bez rozciągania postaci), zachowując jakość. Weryfikacja plików wynikowych: `companion-cat-1.webp` 220990 B, `companion-cat-2.webp` 247752 B, `companion-cat-3.webp` 213240 B; wszystkie 1672×941.
+- **PACZKA:** `ASHEN_Kot_Cieni_Nowy_Standard_Jeden_Klik.zip` zawiera 3 WebP, poprawiony PowerShell z funkcją `Invoke-GitCommand` i starter `START - WRZUC KOTA NA GITHUB.cmd`. Docelowy folder `test-build281/assets/rosters/`.
+- **KOD PRZYGOTOWANY** do podmiany: `bb50616` (obsługa obrazów Kota z fallbackiem i unikalną wersją URL), `efa4655` (odświeżenie cache JS). **BINARIA NIE SĄ JESZCZE POTWIERDZONE NA GITHUB**; obecne obrazy pozostaną do uruchomienia aktualizatora.
+- Następni do ujednolicenia: Pies tropiciel, Kruk zwiadowca, Dzik pustkowi. Nie zmieniano ich mechanik ani bonusów.
