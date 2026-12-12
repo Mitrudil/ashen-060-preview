@@ -228,3 +228,8 @@
 - Po potwierdzeniu przez użytkownika publikacji nowych Jastrzębia i Wilka przygotowano trzy osobne, nowe realistyczne ilustracje Sowy milczenia z ciemnym neutralnym tłem i głową w prawo. Wszystkie zapisane do oceny jako WebP 1672×941, seria `ASHEN_Sowa_Milczenia_Nowa_Seria_Do_Oceny.zip`.
 - Etap I lekka uprząż i jedna sakwa, etap II dodatkowa osłona, mapa/radio, etap III elitarny pancerz i wyposażenie wywiadowcze.
 - **STATUS:** wersja koncepcyjna do oceny; nie podmieniono dotychczasowych `companion-owl-{1,2,3}.webp` w repozytorium i nie zmieniono mechanik. Przed publikacją użytkownik powinien ocenić zgodność sylwetki i wyposażenia z jego oczekiwaniami.
+
+### 2026-12-12 — Sowa zatwierdzona do podmiany, Waran etap I
+- Użytkownik potwierdził krótkim „ok” akceptację nowej serii Sowy milczenia (3 × WebP, 1672×941, jednolite ciemne tło). Przygotowano aktualizator `ASHEN_Sowa_Milczenia_Nowy_Standard_Jeden_Klik.zip` zawierający poprawny skrypt PowerShell i 3 grafiki. **Obrazy nie są jeszcze potwierdzone na GitHubie**; publikacja po uruchomieniu aktualizatora. Odświeżono cache: `0220d35` (game.js), `d3ca241` (index.html).
+- Waran skażenia: wykonano nową realistyczną koncepcję etapu I na czarnym tle, waran przypominający warana z Komodo, czarno-oliwkowa łuska, żółte oko, blizna na szyi, jedna skórzana sakwa, pysk w prawo. Etap II/III jeszcze **niegotowy** — kolejne generacje omyłkowo dawały obrazy Sowy i zostały odrzucone. Nie podmieniać niczego w katalogu Warana przed ukończeniem 3 spójnych ilustracji.
+- Przy publikacji próbować najpierw bezpośrednio Github, jeśli brak binarnej ścieżki, stosować sprawdzony jednoklikowy PowerShell; nie oznaczać grafiki jako opublikowanej bez weryfikacji drzewa plików.
