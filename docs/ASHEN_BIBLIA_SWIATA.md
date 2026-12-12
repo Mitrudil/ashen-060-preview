@@ -1,0 +1,118 @@
+# ASHEN — Kroniki Upadku
+## Biblia świata i fabuły · wydanie aktualizowane 2026-12-12
+
+> **Status:** dokument kanonu i decyzji fabularnych. Priorytet źródeł: (1) nowsze jawne zatwierdzenia użytkownika; (2) `docs/ASHEN_PROJEKT.md` i faktyczne działanie kodu; (3) wcześniejsza „Biblia fabularna i projekt rozwoju kampanii · Etap KONCEPCYJNY 102A” z 2026-12-06 — materiał archiwalny, **nie** bezwarunkowo obowiązujący kanon.
+>
+> **ZATWIERDZONE** = użytkownik zatwierdził kierunek; **ROBOCZE** = proponowana nazwa/fakt/historia; **DO SPRAWDZENIA** = stan wdrożenia wymaga kontroli kodu. Niniejszy dokument nie dowodzi implementacji fabuły.
+
+## I. Fundament — ZATWIERDZONE
+
+1. **Ramy czasowe:** Upadek nastąpił **40–60 lat** przed teraźniejszością rozgrywki. Wariant 52 lat jest roboczy, nie potwierdzony jako dokładna liczba. Nieliczni starsi ocalali pamiętają dawną cywilizację; co najmniej dwa późniejsze pokolenia zbudowały nową codzienność Pustkowi.
+2. **Geografia:** autorski, fikcyjny region świata **inspirowany Europą Środkowo-Wschodnią**, nie literalnie Polska ani konkretne współczesne państwo.
+3. **Krajobraz:** **zróżnicowany** — miasta, blokowiska, fabryki, kopalnie, rafinerie i koleje, ale też lasy, góry, rzeki, mokradła, pola i wsie. Nie sprowadzać całej gry do jednego industrialnego lub leśnego biomu.
+4. **Struktura fabuły:** jedna nadrzędna opowieść przez **pięć aktów**, opowiadana z różnych perspektyw: Starcia (konflikty i władza), Anomalie (tajemnice i odkrycia), Wyprawy (życie, zasoby, ślady), Ekspedycje frakcyjne (duże zagrożenia i wspólne walki). Wątki nie powinny kopiować tych samych scen/lokacji między trybami.
+5. **Decyzje:** osobiste wybory mają **realne konsekwencje**: kontakty, relacje, dostępność zadań pobocznych, dialogi i warianty epilogów. Cała społeczność ma **jeden kanon świata**; wybory jednostki nie tworzą sprzecznych wersji historii głównych antagonistów. Nie blokują na zawsze głównej kampanii.
+6. **Świat online:** kampania indywidualna współistnieje z **globalnymi wydarzeniami** i opcjonalnym udziałem frakcji. Nieobecność podczas wydarzenia nie może zamykać ważnych faktów fabularnych; potrzebne archiwum/kronika. Wydarzenia mogą mieć wspólne rozstrzygnięcie, lecz indywidualne epilogi.
+7. **Porządek aktów:** Akt II nosi zatwierdzoną nazwę **„Żelazne Prawo”** i dotyczy bandytów, najemników, rafinerii, władzy i Egzekutora. Silne wątki zarodników, mutacji i biologicznego Skażenia rozwijamy **później**, przede wszystkim od Aktu III. Zachować zatwierdzone projekty i katalog 30 bossów Ekspedycji — po sześć na akt.
+8. **Postęp bez pułapek:** odkrycia głównego wątku nie mogą zależeć od trafienia jednej niezwykle rzadkiej losowej historii, uczestnictwa w klanie ani od wydarzenia, które już minęło.
+9. **Spójność ASHEN:** mroczny, realistyczny klimat; technologia Starego Świata istnieje jako częściowo funkcjonujący, odzyskany zasób, a nie powszechna bezproblemowa infrastruktura. Wszystkie szczegóły tego, co ją zasila, pozostają do ustalenia.
+
+## II. Geografia — ROBOCZY ATLAS, nazwy niezatwierdzone
+
+Główny obszar: **Pogranicze Popiołów** (propozycja). Pięć umownych obszarów **nie oznacza automatycznie** pięciu mechanicznych regionów Strefy Anomalii.
+
+| Nazwa robocza | Krajobraz | Wątki / funkcje |
+|---|---|---|
+| **Popielne Niziny** | mieszane lasy, jeziora, pola, wioski, zrujnowane osiedla | początek gry, lokalne konflikty, zwykłe Wyprawy |
+| **Żelazny Pas** | huty, rafinerie, terminale, linie kolejowe | Akt II, szlaki, konwoje, przemysł i najemnicy |
+| **Martwe Dorzecze** | rzeki, kanały, chemiczne zakłady, mokradła | ślady laboratoriów, stopniowe ujawnianie Skażenia |
+| **Góry Milczenia** | lasy górskie, przełęcze, kamieniołomy, tunele, bunkry | dawna infrastruktura i późniejsze sekrety |
+| **Ziemie Rezonansu** | lasy, dawne wojskowe tereny i zakłócone obszary | najtrudniejsze Anomalie i tajemnice Upadku |
+
+### Osady i lokalizacje — ROBOCZE
+
+- **Ostoja** — osada ocalałych, możliwe powiązanie ze startem fabuły; nie zastępuje indywidualnej Kryjówki gracza.
+- **Węzeł / Węzeł Szlaków** — miasto kolejowo-handlowe, centralny rynek i sieć konwojów.
+- **Czerwony Plac** — nazwa miejsca pasująca do zatwierdzonego bossa ekspedycyjnego „Sąd Czerwonego Placu” (#11).
+- **Czarne Piece** — strefa przemysłowa powiązana z „Chemikiem Czarnych Pieców — Żelaznym Piecem” (#09).
+- **Izolatorium** — strefa związana z „Siostrami Izolatorium” (#14).
+- **Stacja Zero** — **niezatwierdzona** instalacja z możliwym związkiem z końcem kampanii; nie traktować jej istnienia ani roli jako faktu.
+
+### Istniejące aktywności, których nie przemianowujemy bez decyzji
+
+- Trzy zwykłe Wyprawy: **Ruiny osiedla**, **Stary szpital**, **Posterunek wojskowy** (bliskie/średnie/dalekie).
+- Starcia mają własny rozwój rozdziałów, Anomalie osobny dziennik i historie, a Ekspedycje 30 projektowanych bossów.
+- W przyszłości należy dopasować wszystkie opowieści do geografii, nie kasując wcześniej opracowanych nazw i grafiki.
+
+## III. Historia przed rozpoczęciem gry — ROBOCZA OŚ CZASU
+
+Poniższy model używa **52 lat po Upadku** jako pomocniczego zegara; dokładna liczba lat i nazwy epok **nie zostały zatwierdzone**.
+
+| Okres | Możliwy przebieg |
+|---|---|
+| Przed rokiem 0 | Uprzemysłowiona cywilizacja, technologie, sieci energetyczne i laboratoria |
+| Rok 0 | **Upadek**; dokładna przyczyna nadal nieustalona |
+| 1–8 | „Czas Ciszy”: odcięte miasta, schrony, walka o żywność i bezpieczeństwo |
+| 9–23 | „Epoka Złomiarzy”: naprawy, pierwsze osady, targi i szlaki |
+| 24–40 | „Wojny o Pustkowia”: lokalne porządki i konflikty o przemysł |
+| 41–51 | „Narastający Niepokój”: rosnąca liczba doniesień o niezwykłych zjawiskach |
+| 52 | Przykładowy początek opowieści gracza |
+
+**Pokolenia:** świadkowie dawnej cywilizacji, dzieci Upadku, wychowani na Pustkowiach. Do wykorzystania w NPC, dialogach, pamiętnikach i sprzecznych relacjach.
+
+## IV. Kanon aktów i utrzymanie istniejących bossów
+
+- **Akt I:** przetrwanie i konflikty lokalne; pierwsze niejasne ślady przeszłości. Nazwa „Prawo Popiołu” występowała wcześniej jako robocza. Nie zmieniać bossów/rozdziałów w kodzie bez weryfikacji.
+- **Akt II — Żelazne Prawo:** wojskowa dyscyplina, konwoje, rafinerie, najemnicy, Egzekutor. W ekspedycjach #07 Komendant Północnej Bramy, #08 Wilki Czarnej Linii, #09 Chemik Czarnych Pieców — Żelazny Piec, #10 Strażnicy Żelaznego Konwoju, #11 Sąd Czerwonego Placu, #12 Marszałek Bezprawia. **Nie przenosić zarodników tutaj.**
+- **Akt III:** narastające Skażenie; znane zaakceptowane projekty bossów obejmują „Siostry Izolatorium”, „Siewcę Zarodników”, „Matkę Skażenia”. Weryfikować pełny katalog #13–18 przed dopisaniem precyzyjnych nazw i pozycji fabularnych.
+- **Akt IV:** dawne technologie, instalacje i konsekwencje Upadku — szczegóły fabularne nadal otwarte; grafiki bossów #19–24 zatwierdzone.
+- **Akt V:** zaawansowane Anomalie, docieranie do źródła zagadki — dokładny finał i przyczyna Upadku **niezatwierdzone**; grafiki #25–30 zatwierdzone.
+
+### Ważny przykład ciągłości świata
+**Widmowy Kieł** jest zatwierdzony jako wielki tygrys pochodzący według dotychczasowej historii z zoo, zmieniony przez Anomalię. Gdy Upadek nastąpił 40–60 lat temu, należy wyjaśnić jego nienaturalną długowieczność, pochodzenie od potomka lub charakter legendy. Nie zmieniać jego gatunku ani ilustracji.
+
+## V. Świat społeczny — decyzje i propozycje
+
+**ZATWIERDZONE:** osobiste wybory, konsekwencje, wspólny kanon; duże wydarzenia społecznościowe współistnieją z niezależnym postępem gracza. Brak „moralności dobro/zło” jako zatwierdzonej osi — system reputacji był propozycją.
+
+**ROBOCZE organizacje NPC, nie klany graczy:** Wolne Osady, Żelazne Prawo, Wędrowcy, Archiwiści. Do opracowania relacje, liderzy, prawa, gospodarka, konflikty i ograniczenia reputacji.
+
+**ROBOCZY przykład decyzji:** „Cena milczenia” — kurier posiada informacje o magazynach Żelaznego Prawa. Gracz wybiera przekazanie ich osadnikom, wojsku lub samodzielne dochodzenie. Może to zmienić relacje i historię poboczną, ale nie może odwrócić wspólnego kanonu Aktu II.
+
+**ROBOCZY przykład wydarzenia globalnego:** „Cisza na Czarnej Linii” — zaginione konwoje, dochodzenie, tropienie najemników, wspólny postęp i rozstrzygnięcie; szczegółowe terminy i nagrody do zatwierdzenia. Możliwe typy wydarzeń: lokalne, regionalne, globalne, kroniki sezonowe.
+
+**Kronika:** propozycja zbiorczego archiwum kampanii i wydarzeń, przy zachowaniu istniejącego Dziennika odkryć w Anomaliach; nie dublować niepotrzebnie UI.
+
+## VI. Zgodność z aktualną mechaniką — NIE NADPISYWAĆ
+
+- **Anomalie:** pięć regionów, zatwierdzone czasy regeneracji Rezonatora **12/24/36/48/72 godzin**, 8 rodzin × 6 wariantów artefaktów (48 typów), 3/6 rezonansu z sześciu najmocniejszych sztuk rodziny. Niezależne liczniki regionów, ale wybranie jednej Anomalii blokuje pozostałe do regeneracji zgodnie z istniejącą zasadą. Szczegóły sprawdzić w kodzie przed przebudową.
+- **Wyprawy:** nagrody automatyczne, Szczęście obliczane z ekwipunku zablokowanego na wyprawie. Nie zmieniać systemu na odbieranie ręczne w ramach questów.
+- **Ekspedycje:** snapshot i blokada założonego ekwipunku 5 minut przed ustaloną godziną rozstrzygnięcia; nie zmieniać na blokadę już przy zapisaniu do frakcyjnej wyprawy.
+- **Frakcje:** współpraca opcjonalna w kampanii solo; brak mikropłatności/Premium.
+- **Dane:** nie duplikować pełnych historii i raportów w localStorage; globalny wynik i wypłaty wydarzeń muszą być zabezpieczone serwerowo, liczone raz.
+
+## VII. Audyt „Biblii 102A” z 6 grudnia — uwagi i niezgodności
+
+1. **ECHO / Splot / ZERO i szczegółowy finał:** poprzedni plik rozwijał je kreatywnie, ale wyraźnie oznaczał jako **niezatwierdzone**. Nie przyjmować bez osobnej decyzji przyczyny Upadku, „pęknięcia czasu”, natury artefaktów czy finałowego reaktora.
+2. **Zegary Anomalii:** poprzednia propozycja `12/24/72/72/72` jest nieaktualna wobec zatwierdzonych `12/24/36/48/72`. Nie przywracać starego pomysłu.
+3. **Zmiana przypisań historii Anomalii:** projekt przeniesienia 36 dawnych historii między regionami pozostaje szkicem, nie obowiązującym wdrożeniem.
+4. **50 Starć i bramki rozdziałów:** w starej Biblii opisano stan dawnego V101 oraz proponowane wymagania ukończenia Starć 10/20/30/40/50, lecz nie należy z tego wnioskować, że istniejący Build 281 już realizuje te bramki.
+5. **Nowe Wyprawy:** „Kanały serwisowe”, „Przedpole Rdzenia” i pozostałe nie są zatwierdzonymi dodatkowymi aktywnościami.
+6. **Konflikt tematów:** wcześniejsze wzmianki o biologicznym Skażeniu w Akcie I/II trzeba zharmonizować z późniejszą decyzją: rozwój zarodników i główny rozdział Skażenia dopiero później, a Akt II to „Żelazne Prawo”.
+7. **Trzy różne znaczenia słowa region:** (a) obszary geograficzne atlasu, (b) regiony mechaniki Anomalii, (c) rozdziały/akty kampanii — **nie utożsamiać** ich bez projektu i zgody.
+
+## VIII. Otwarte pytania i kolejność prac
+
+1. Zatwierdzić lub przemianować „Pogranicze Popiołów” i nazwy pięciu geograficznych obszarów.
+2. Ustalić główną osadę, miasta, szlaki, przełęcze, geografię rzek, położenie ruin i fabrycznych kompleksów.
+3. Uzgodnić kanon samej katastrofy: odróżnić wiedzę bohatera od obiektywnej historii świata.
+4. Zaprojektować organizacje NPC, główne postacie i system reputacji — tylko jeśli ma sens w mechanice.
+5. Powiązać 30 bossów Ekspedycji, istniejące Starcia, 36 opowieści Anomalii oraz trzy Wyprawy z atlasem.
+6. Zatwierdzić pierwsze wydarzenie globalne i osobisty quest wyboru; później dopiero modele danych/testy/Supabase/UI.
+
+## IX. Reguła utrzymywania Biblii
+
+- **Jedno miejsce odniesienia do fabuły:** ten plik; dokument `docs/ASHEN_PROJEKT.md` pozostaje nadrzędnym rejestrem decyzji całej gry, mechanik i dziennika zmian.
+- Po każdej zatwierdzonej zmianie historii/geografii aktualizować **oba** pliki oraz jasno oznaczać, czy to **zatwierdzone / robocze / wdrożone / przetestowane**.
+- Dawna „Biblia 102A” pozostaje źródłem pomysłów, nie automatycznym źródłem aktualnych decyzji. Niczego nie usuwać z kanonu przez milczące zastąpienie.
+- Ostatni przegląd: **2026-12-12**. Gra nie była przy tej aktualizacji zmieniana.
