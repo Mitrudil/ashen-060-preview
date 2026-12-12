@@ -190,3 +190,8 @@
 - Waran skażenia: powstały wstępne realistyczne koncepcje bazowe wielkiego warana z łuskami oliwkowo-szarymi, bliznami, żółtawym okiem i pyskiem w prawo; najprostszy etap to skórzana uprząż i jedna sakwa.
 - Kolejne generacje dla etapów II/III omyłkowo przedstawiały sowę lub stylistykę pixel-art; **odrzucone**, nie publikować ich jako Warana. Trzy docelowe pliki `companion-monitor-{1,2,3}.webp` NIE są jeszcze gotowe.
 - Nadal obowiązuje stała anatomia, bez gogli; etap II wyposażenie ochronne, etap III wyraźnie rozwinięta ochrona przed anomaliami. Wymaga ukończenia ilustracji, przygotowania plików, podłączenia i publikacji.
+
+### 2026-12-12 — Sowa milczenia: korekta spójności trzech etapów
+- Użytkownik ocenił opublikowaną serię Sowy milczenia jako niespójną: pomiędzy etapami zmienia się wygląd samej sowy zamiast wyposażenia. **Poprzednia seria odrzucona artystycznie**, mimo że pliki są nadal w grze do czasu zatwierdzonej zamiany.
+- Nowa zasada: identyczne umaszczenie, oczy, dziób, charakterystyczne pióra/„uszy”, blizna, proporcje, pozycja i kierunek w prawo na wszystkich trzech ilustracjach. Zmieniać tylko osprzęt: I skórzana uprząż i jedna sakwa, II wyraźny zestaw zwiadowczy, III elitarny sprzęt wywiadu i pancerz. Bez gogli.
+- Wygenerowano nowe koncepcje etapów I/II/III do oceny, **jeszcze nie zaakceptowane ani nieopublikowane**. Przed podmianą konieczna kontrola wizualnej tożsamości ptaka; generatywne warianty mogą różnić się pozą i proporcjami, więc nie oznaczać ich automatycznie jako gotowe.
