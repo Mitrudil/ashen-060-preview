@@ -362,3 +362,9 @@
 - **PLIKI PRZYGOTOWANE, NIEOPUBLIKOWANE:** `companion-phantom-{1,2,3}.webp`, każdy 1672×941. Oryginał III miał 1671×941 — dodano 1 piksel skrajnego tła bez skalowania postaci. Odpowiednio 273496 / 367014 / 480816 bajtów.
 - Przygotowana lokalna paczka `ASHEN_Widmowy_Kiel_Grafiki_Jeden_Klik.zip` zawiera 3 WebP, `Publikuj_Widmowego_Kla_ASHEN.ps1`, plik CMD i instrukcję. Aktualizator po rozpakowaniu ma skopiować grafiki do `test-build281/assets/rosters/`, podłączyć je dla `phantom` w `test-build281/js/game.js`, zmienić opis gatunku i odświeżyć cache `test-build281/index.html`.
 - **STATUS:** publikacja assetów i zmiana kodu gry nadal DO WERYFIKACJI po uruchomieniu aktualizatora. Nie twierdzić, że obrazy są już na GitHub. Obecny Build 281 do publikacji pozostaje bez zmian. Mechanik i bonusów bojowych nie zmieniano. Następny etap: Miażdżyciel Strefy.
+
+
+### 2026-12-12 — Widmowy Kieł: publikacja trzech grafik potwierdzona
+- Użytkownik uruchomił poprawiony aktualizator, który zgłosił sukces i commit `b5c9b61`. Zweryfikowano bezpośrednio w GitHub `main` trzy pliki: `test-build281/assets/rosters/companion-phantom-1.webp` (blob `74327f4`, 273496 B), `companion-phantom-2.webp` (`9ff7222`, 367014 B), `companion-phantom-3.webp` (`7e1f015`, 480816 B).
+- W `test-build281/js/game.js` funkcja `companionArt` dla `phantom` korzysta teraz z trzech nowych WebP i osobnego znacznika cache `phantom-tiger-20261212-v1`, z fallbackiem gdy grafika się nie załaduje. Dalsza weryfikacja wyglądu w przeglądarce pozostaje do wykonania.
+- Stan galerii Towarzyszy: **33/36 grafik**, 11/12 gatunków z kompletem. Ostatni graficzny towarzysz: **Miażdżyciel Strefy** (3 etapy). Nie zmieniano balansowania ani serwerowych mechanik PvP i ekspedycji.
