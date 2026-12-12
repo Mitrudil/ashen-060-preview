@@ -540,3 +540,13 @@
 - **PLAN TECHNICZNY, NIE WDROŻENIE:** globalny stan wydarzeń i zaliczanie udziału powinny być autorytatywne po stronie serwera/Supabase, z idempotentnym rozliczeniem i kontrolą limitów; nie przechowywać duplikowanych wielkich raportów w localStorage (niedawny QuotaExceededError). Dla offline podgląd fabuły bez fałszywego naliczania wspólnego postępu.
 - **OTWARTE DECYZJE:** rytm wydarzeń, poziomy odblokowania, dokładne nagrody, wpływ porażek społeczności, mechanika chronienia frakcji, sposób prezentacji kroniki, wariant pierwszego wydarzenia. Szczegółowy balans nadal odłożony.
 - **STAN:** tylko uzgodniony kierunek i koncepcja, brak modyfikacji kodu, grafik czy danych rozgrywki.
+
+
+### 2026-12-12 — wybory indywidualne i wspólny kanon świata (ZATWIERDZONY KIERUNEK, BEZ WDROŻENIA)
+- **ZATWIERDZONE:** osobiste decyzje fabularne gracza mają mieć konsekwencje (kontakty, relacje, dostępne wątki poboczne, warianty opowieści, nagrody), lecz świat posiada jeden wspólny kanon i jedną główną historię pięciu aktów dla wszystkich. Nie tworzymy odrębnych, sprzecznych wersji losu głównych antagonistów ani historii Upadku.
+- **ZASADA OCHRONY POSTĘPU:** decyzje nie zamykają trwale głównej fabuły i odkryć niezbędnych do jej ukończenia; frakcje graczy i wspólne wydarzenia nie zastępują osobistej kampanii. Wydarzenia online mogą mieć wspólny rezultat oraz indywidualne epilogi zgodne z wyborami gracza.
+- **PROPONOWANE, JESZCZE NIEZATWIERDZONE SZCZEGÓŁY:** zamiast osi dobro/zło wielotorowe relacje/reputacja z organizacjami świata; robocze nazwy Wolne Osady, Żelazne Prawo, Wędrowcy, Archiwiści. Są to środowiska fabularne/NPC, nie nowe klany graczy. Należy pilnować zgodności Żelaznego Prawa z zatwierdzonym Aktem II.
+- **PRZYKŁAD PROJEKTOWY:** „Cena milczenia” — kurier i dokumenty o magazynach Żelaznego Prawa; gracz przekazuje informacje osadnikom, wojsku lub bada je sam. Decyzje zmieniają osobisty wątek, kontakty i poboczne zadania, ale nie anulują kanonicznych wydarzeń Aktu II. Ta historia nie jest jeszcze zatwierdzonym questem ani elementem gry.
+- **PLAN MODELU DANYCH:** zapisywać jednorazowe decyzje jako małe identyfikatory wyborów, bez duplikowania całych raportów i rozgałęzionych tekstów w localStorage; skutki nagród i globalny wynik wydarzeń rozliczać autorytatywnie i idempotentnie. Nie wdrażać bez osobnego projektu technicznego i testów.
+- **OTWARTE:** częstotliwość decyzji, możliwość ich zmiany, skala reputacji, skutki dla handlu i walk, powtarzalność historii, konkretne organizacje świata i pierwszy zatwierdzony quest decyzyjny. Balans końcowy odłożony.
+- **STAN:** tylko decyzja projektowa i propozycje, bez zmian kodu/builda, assetów, zapisów i Supabase.
