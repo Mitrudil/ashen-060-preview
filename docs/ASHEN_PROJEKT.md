@@ -233,3 +233,9 @@
 - Użytkownik potwierdził krótkim „ok” akceptację nowej serii Sowy milczenia (3 × WebP, 1672×941, jednolite ciemne tło). Przygotowano aktualizator `ASHEN_Sowa_Milczenia_Nowy_Standard_Jeden_Klik.zip` zawierający poprawny skrypt PowerShell i 3 grafiki. **Obrazy nie są jeszcze potwierdzone na GitHubie**; publikacja po uruchomieniu aktualizatora. Odświeżono cache: `0220d35` (game.js), `d3ca241` (index.html).
 - Waran skażenia: wykonano nową realistyczną koncepcję etapu I na czarnym tle, waran przypominający warana z Komodo, czarno-oliwkowa łuska, żółte oko, blizna na szyi, jedna skórzana sakwa, pysk w prawo. Etap II/III jeszcze **niegotowy** — kolejne generacje omyłkowo dawały obrazy Sowy i zostały odrzucone. Nie podmieniać niczego w katalogu Warana przed ukończeniem 3 spójnych ilustracji.
 - Przy publikacji próbować najpierw bezpośrednio Github, jeśli brak binarnej ścieżki, stosować sprawdzony jednoklikowy PowerShell; nie oznaczać grafiki jako opublikowanej bez weryfikacji drzewa plików.
+
+### 2026-12-12 — potwierdzenie publikacji nowej Sowy milczenia
+- Użytkownik potwierdził sukces jednoklikowego aktualizatora podmieniającego trzy grafiki Sowy milczenia w ujednoliconym standardzie.
+- Zweryfikowano obecność trzech nowych plików w drzewie GitHub `main`: `test-build281/assets/rosters/companion-owl-1.webp` (SHA `10ea32b`, 198522 B), `companion-owl-2.webp` (SHA `6a2cd96`, 206832 B), `companion-owl-3.webp` (SHA `fa11429`, 210854 B).
+- Obecne ilustracje Sowy w grze pochodzą z nowej serii 1672×941 na ciemnym tle. Końcowy wygląd do ewentualnej oceny wizualnej przez użytkownika.
+- W kolekcji nowej szóstki pozostał do opracowania graficznie **Waran skażenia** (etapy II i III, a potem publikacja kompletu). Mechanika odporności/anomalii nadal wymaga osobnego podłączenia.
