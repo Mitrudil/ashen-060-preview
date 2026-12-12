@@ -2883,6 +2883,37 @@ function zoneLaboratoryPanel(){
  if(zone252CanTest())tests.push(`<label for="zone-252-test-story">Historia do próby z nagrodami</label><select id="zone-252-test-story">${options}</select><button type="button" data-zone-test-252="1">Jednorazowy test Build 252 z nagrodami</button>`);
  return `<div class="ashen-zone-lab-controls">${noReward}<details class="panel"><summary>Zaawansowane testy nagród — mogą zmienić zapis postaci</summary><p class="small muted">Próby uruchamiają rzeczywiste rozliczenia i mogą uruchomić regenerację odpowiednią dla regionu. Korzystaj z kont testowych.</p>${tests.join('')||'<p class="small muted">Brak obecnie dostępnych jednorazowych testów.</p>'}</details><button type="button" data-page="zone">Przejdź do Strefy Anomalii</button></div>`;
 }
+/* ASHEN 281 — audyt miejsca: tylko odczyt, bez automatycznego kasowania. */
+function ashenStorageAudit(){
+ const entries=[];
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const key=localStorage.key(i);
+   if(key===null)continue;
+   const value=localStorage.getItem(key)||'';
+   // Liczba bajtow przy zalozeniu 2 B/jednostke UTF-16 (szacunek).
+   entries.push({key,bytes:(key.length+value.length)*2,owned:key.startsWith('ashen-')||key.startsWith('ASHEN')});
+  }
+ }catch(err){return {error:'Odczyt danych przeglądarki jest zablokowany: '+String(err?.message||err)}}
+ entries.sort((a,b)=>b.bytes-a.bytes);
+ return {entries,bytes:entries.reduce((sum,e)=>sum+e.bytes,0),ashenBytes:entries.filter(e=>e.owned).reduce((sum,e)=>sum+e.bytes,0)};
+}
+function ashenStorageAuditHtml(){
+ const data=ashenStorageAudit();
+ if(data.error)return `<div class="notice">${escape(data.error)}</div>`;
+ const mib=bytes=>(bytes/1048576).toFixed(2).replace('.',',')+' MiB';
+ const size=data.entries.slice(0,12);
+ const percent=Math.round(data.bytes/(5*1048576)*100);
+ return `<div class="panel section ashen-storage-audit">
+  <h3>Stan pamięci lokalnej</h3>
+  <p>Szacunkowa zajętość <strong>${mib(data.bytes)}</strong> (w tym dane ASHEN: <strong>${mib(data.ashenBytes)}</strong>), łącznie ${data.entries.length} wpisów. Typowy limit localStorage to około 5 MiB. To przybliżony rozmiar tekstu UTF-16, nie dokładny pomiar limitu Chrome.</p>
+  <p class="small muted">${percent>=80?'Uwaga: prawdopodobnie zbliżasz się do limitu zapisów. Zrób eksport JSON.':'To zestawienie służy wyłącznie do odczytu. Nie usuwa ani nie modyfikuje zapisów.'}</p>
+  <h4>Największe wpisy w pamięci</h4>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Klucz danych</th><th style="text-align:right">Rozmiar (szac.)</th></tr></thead><tbody>${size.map(e=>`<tr><td style="padding:6px;border-bottom:1px solid #49433b;overflow-wrap:anywhere">${escape(e.key)}</td><td style="padding:6px;border-bottom:1px solid #49433b;text-align:right;white-space:nowrap">${mib(e.bytes)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted">Nie czyścimy tych wpisów automatycznie. Część to zapisy postaci i kopie z poprzednich wersji. Przed usunięciem jakichkolwiek danych należy sprawdzić kopię JSON.</p>
+  <button type="button" class="primary" data-action="export">Eksportuj aktywną postać (JSON)</button>
+ </div>`;
+}
 function laboratory(){
  return section('Laboratorium',`<div class="ashen-281-v6-laboratory">
   <div class="ashen-281-v6-lab-hero"><span>WYDZIELONA STREFA TESTERA · BUILD 281 V6</span><h3>Laboratorium Pustkowi</h3>
@@ -2908,6 +2939,8 @@ function laboratory(){
   <div class="ashen-281-v6-lab-section">${zoneLaboratoryPanel()}</div>
   <div class="ashen-281-v6-lab-head"><span>10 · DIAGNOSTYKA PVP</span><h3>Testy i audyt PvP online</h3><p>Kontrola raportów, aktywacji Mistrzostw Z i synchronizacji zestawów. Wyłącznie dla testera.</p></div>
   <div class="ashen-281-v6-lab-section">${window.ASHEN_ONLINE?.pvpLaboratoryHtml?.()||'<p class="muted">Moduł PvP nie jest jeszcze dostępny.</p>'}</div>
+ <div class="ashen-281-v6-lab-head"><span>11 · BEZPIECZEŃSTWO ZAPISÓW</span><h3>Pamięć przeglądarki</h3><p>Podgląd zajętego miejsca bez kasowania danych i bez przenoszenia zapisów do innych technologii.</p></div>
+ <div class="ashen-281-v6-lab-section">${ashenStorageAuditHtml()}</div>
  </div>`);
 }
 function arena(){
