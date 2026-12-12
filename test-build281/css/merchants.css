@@ -271,3 +271,34 @@
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-3{
  background-image:linear-gradient(90deg,rgba(8,10,10,.47) 0%,rgba(8,10,10,.04) 86%),url('../assets/merchants-v1/quartermaster-03.webp')!important;
 }
+
+/* TYMCZASOWO: wybór ilustracji poziomów 1–5, bez ingerencji w mechanikę. */
+.ashen-premium-shell .ashen-merchant-art-preview{
+ margin-top:17px;padding:13px 0 0;border-top:1px solid #6d594399;
+ display:flex;flex-direction:column;gap:8px;
+}
+.ashen-premium-shell .ashen-merchant-art-preview > span{
+ color:#d5bb86;font:700 11px/1.3 Georgia,serif;letter-spacing:1px;
+}
+.ashen-premium-shell .ashen-merchant-art-preview-buttons{
+ display:flex;gap:7px;flex-wrap:wrap;align-items:center;
+}
+.ashen-premium-shell .ashen-merchant-art-preview-buttons button{
+ min-width:35px;min-height:34px;padding:5px 9px!important;
+ border:1px solid #776348!important;border-radius:3px!important;
+ background:#161d1d!important;color:#d9c5a1!important;
+ font:700 13px/1 Georgia,serif!important;cursor:pointer;
+}
+.ashen-premium-shell .ashen-merchant-art-preview-buttons button.active{
+ border-color:#c3a16a!important;background:#584527!important;
+ box-shadow:inset 0 0 0 1px #cfaa65,0 0 10px #d7932c55!important;color:#fff4d1!important;
+}
+.ashen-premium-shell .ashen-merchant-art-preview-buttons button:hover{
+ filter:brightness(1.24);
+}
+.ashen-premium-shell .ashen-merchant-art-preview-buttons button.ashen-merchant-art-reset{
+ min-width:auto;font-size:11px!important;
+}
+.ashen-premium-shell .ashen-merchant-art-preview > small{
+ color:#adbbb5;font-size:11px;line-height:1.45;
+}
