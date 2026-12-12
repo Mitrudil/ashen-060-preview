@@ -361,3 +361,17 @@
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer.level-5 .ashen-merchant-scene-photo{
  object-fit:cover!important;object-position:center 25%!important;
 }
+
+/* Złomiarz V1: nowe stanowisko początkowe i bezpieczny brak niegotowych obrazów. */
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper.level-1 .ashen-merchant-scene-photo{
+ object-fit:cover!important;object-position:center 25%!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene:has(.ashen-merchant-no-art){
+ background-image:linear-gradient(140deg,#1c2221,#111718)!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-no-art{
+ position:absolute;z-index:1;inset:0;display:grid;place-items:center;
+ padding:30px;text-align:center;color:#c3b18d;
+ font:700 15px/1.5 Georgia,serif;letter-spacing:.03em;
+ text-shadow:0 2px 6px #000;
+}
