@@ -638,3 +638,11 @@
 - **ROBOCZY PROJEKT KRONIKI:** trzy sekcje „Zadanie”, „Wybory”, „Odkrycia”; jeden aktywny główny cel, 2–3 warunki, archiwum przeczytanych scen i dialogów. Dziennik Anomalii pozostaje odrębny, raporty i postęp bojowy nie są dublowane.
 - **TECHNICZNIE W PRZYSZŁOŚCI:** zapisywać tylko małe identyfikatory pochodzenia, zadań, odkryć i decyzji. Treści tekstowe w plikach gry, bez dublowania w localStorage, ponownego naliczania nagród lub spoilerów. Zaakceptowane graficzne ramki i przyciski należy zachować; przed implementacją sprawdzić strukturę UI i chmurę.
 - **STATUS:** zaproponowane detale nie są jeszcze osobno zatwierdzonymi dialogami/UI. Nie zmieniono gry, Build 281, assetów, zapisów ani Supabase; brak testów runtime.
+
+
+### 2026-12-12 — projekt funkcjonalny Kroniki i scen dialogowych (WYŁĄCZNIE DOKUMENTACJA)
+- **ZWERYFIKOWANO W KODZIE:** `test-build281/js/game.js`, `NAV_MENU_ITEMS`, brak istniejącej pozycji Kroniki. Proponowane miejsce nowej pozycji: po „Postać”, przed „Wiadomości”; nie przywracać osobnej zakładki „Raporty”.
+- **KONCEPCJA, NIEZATWIERDZONA W DETALACH:** trzy sekcje Kroniki — Zadania (aktywny cel i postęp), Wybory (osobista historia bez spoilerów), Archiwum (odkryte dokumenty i powtórki scen). Dziennik Anomalii pozostaje odrębny, raporty we właściwych modułach.
+- **DWA TRYBY PREZENTACJI:** krótkie okno dialogowe z portretem i kwestiami oraz panoramiczna scena komiksowa dla kluczowych momentów. Przyciski Dalej/Pomiń/Historia rozmowy; nie pomijać lub zatwierdzać wyborów automatycznie.
+- **GRAFIKA:** zachować ramki, ikony i przyciski jako grafiki w standardzie ASHEN, nie imitacje w CSS. Model układu jest makietą funkcjonalną, nie gotowym assetem. Pełny opis w `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XVII.
+- **STAN:** tylko dokumentacja; bez zmian Build 281, kodu gry, grafiki, Supabase, zapisów i bez testów runtime.
