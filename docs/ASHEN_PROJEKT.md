@@ -313,3 +313,9 @@
 - Każdy gotowy WebP 1672×941: `companion-raven-1.webp` 159506 B, `companion-raven-2.webp` 140644 B, `companion-raven-3.webp` 166088 B. Etap III miał źródłowo 1671×941, dodano jeden piksel skrajnego tła bez skalowania postaci. Brak wycinania z plansz.
 - PACZKA: `ASHEN_Kruk_Zwiadowca_Nowy_Standard_Jeden_Klik.zip` zawiera `grafiki_kruk.zip` i jednoklikowy PowerShell. Kod podłączony: `ab29897`, zmiana cache w index: `81b4235`. **Binaria nadal do opublikowania przez aktualizator, nie zostały potwierdzone w GitHub.**
 - Następny do odnowienia: **Dzik pustkowi**. Dopiero po publikacji jego 3 obrazów i Kruka będzie komplet 30 nowych grafik w 10 gatunkach. Mechaniki pozostają poza zakresem wymiany assetów.
+
+### 2026-12-12 — Dzik pustkowi: etap I, pozostałe do wykonania
+- Po ukończeniu trzech osobnych ilustracji Kruka i przygotowaniu paczki `ASHEN_Kruk_Zwiadowca_Nowy_Standard_Jeden_Klik.zip` rozpoczęto Dzika pustkowi.
+- **Etap I**: osobna realistyczna ilustracja masywnego dzika, ciemnobrązowo-szara długa szczecina, blizna pod okiem, wyszczerbione ucho, wyraziste kły, lekka skórzana uprząż i jedna sakwa, pysk w prawo, czarne neutralne tło. Plik koncepcyjny źródłowy `a_hyper_realistic_cinematic_concept_art_style_ima.png` (nie został opublikowany).
+- Próby utworzenia dalszych etapów zamiast dzika generowały **plansze i kolejne grafiki Kruka**, więc wszystkie odrzucono. **Etapy II i III Dzika są nadal do wykonania**, istniejące pliki `companion-boar-{1,2,3}.webp` w repo pozostają bez zmian. Nie deklarować zakończenia bez kompletu osobnych obrazów 1672×941.
+- Kruk: 3 nowe pliki gotowe w aktualizatorze i podłączone w kodzie; **nie są jeszcze potwierdzone na GitHubie**. Ważne po uruchomieniu aktualizatora: sprawdzić nowe SHA plików i ewentualny cache.
