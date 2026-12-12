@@ -630,3 +630,11 @@
 - **ZWERYFIKOWANE W KODZIE:** `test-build281/js/game.js`, tablica `ARENA_STAGES`, poziomy 1–10: Głodny Włóczęga, Zbieracz z Żelaznej Drogi, Rdzawy Rozbójnik, Skażony Ratownik, Mutant z Kanałów, Dezerter z Posterunku, Pielgrzym Pyłu, Snajper Złomowiska, Żelazny Egzekutor, Król Złomowiska. Zachowano oryginalną kolejność i nazwy. Istniejące w Akcie I „Skażony” i „Mutant” nie stanowią jeszcze ujawnienia wątków zarodników z Aktu III.
 - **PROPOZYCJA BRAMEK:** główny postęp oparty o wygrane istniejących Starć oraz pierwszy zwykły wypad do Ruin osiedla, z gwarantowanymi tropami questowymi, niezależnymi od RNG łupów. Brak wymuszenia Ekspedycji, rzadkiej opowieści Anomalii, cooldownu, losowego przedmiotu lub kosztownego poziomu Kryjówki. Ukończone wcześniej Starcia powinny się zaliczać.
 - **STATUS:** szczegóły scenariusza i bramki niezatwierdzone; nie zmieniono Build 281, kodu gry, danych gracza, Supabase, grafik ani automatycznych nagród. Brak testów runtime.
+
+
+### 2026-12-12 — Akt I: dialogi, wybory i projekt ekranu Kroniki (KONCEPCJA, NIE WDROŻENIE)
+- **DODANO ROZDZIAŁ XVI** w `docs/ASHEN_BIBLIA_SWIATA.md`: rozwinięcie dialogu Nery przy znalezieniu dowodu na współpracę Karela (Q06), rozmowy konfrontacyjnej w stacji pomp (Q08), epilogu z trzema odpowiedziami dotyczącymi Karela (Q10).
+- **ROBOCZY PLAN DECYZJI:** (1) ranny szabrownik w prologu; (2) ochrona świadka / publiczne zeznania / samodzielna weryfikacja podczas Q06; (3) druga szansa / publiczny osąd / odejście Karela przy Q10. Wspólny wynik kampanii pozostaje jednakowy, indywidualne relacje i wpisy Kroniki różnią się.
+- **ROBOCZY PROJEKT KRONIKI:** trzy sekcje „Zadanie”, „Wybory”, „Odkrycia”; jeden aktywny główny cel, 2–3 warunki, archiwum przeczytanych scen i dialogów. Dziennik Anomalii pozostaje odrębny, raporty i postęp bojowy nie są dublowane.
+- **TECHNICZNIE W PRZYSZŁOŚCI:** zapisywać tylko małe identyfikatory pochodzenia, zadań, odkryć i decyzji. Treści tekstowe w plikach gry, bez dublowania w localStorage, ponownego naliczania nagród lub spoilerów. Zaakceptowane graficzne ramki i przyciski należy zachować; przed implementacją sprawdzić strukturę UI i chmurę.
+- **STATUS:** zaproponowane detale nie są jeszcze osobno zatwierdzonymi dialogami/UI. Nie zmieniono gry, Build 281, assetów, zapisów ani Supabase; brak testów runtime.
