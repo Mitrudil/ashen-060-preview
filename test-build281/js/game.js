@@ -2912,7 +2912,16 @@ function ashenStorageAuditHtml(){
   <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Klucz danych</th><th style="text-align:right">Rozmiar (szac.)</th></tr></thead><tbody>${size.map(e=>`<tr><td style="padding:6px;border-bottom:1px solid #49433b;overflow-wrap:anywhere">${escape(e.key)}</td><td style="padding:6px;border-bottom:1px solid #49433b;text-align:right;white-space:nowrap">${mib(e.bytes)}</td></tr>`).join('')}</tbody></table></div>
   <p class="small muted">Nie czyścimy tych wpisów automatycznie. Część to zapisy postaci i kopie z poprzednich wersji. Przed usunięciem jakichkolwiek danych należy sprawdzić kopię JSON.</p>
   <button type="button" class="primary" data-action="export">Eksportuj aktywną postać (JSON)</button>
+  <button type="button" class="primary" data-action="export-storage-audit">Eksportuj pełną kopię pamięci (JSON)</button>
  </div>`;
+}
+function exportStorageAudit(){
+ const data={format:'ashen-localstorage-audit-v1',savedAt:new Date().toISOString(),origin:location.origin,entries:{}};
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);
+  if(key!==null)data.entries[key]=localStorage.getItem(key);
+ }
+ exportSave(data,'ashen-pelna-kopia-pamieci');
 }
 function laboratory(){
  return section('Narzędzia testowe',`<div class="ashen-281-v6-laboratory ashen-tools-clean">
@@ -5458,7 +5467,7 @@ window.ASHEN_FACTION_SETTLE_EXPEDITION=(cost,direction= -1)=>{
 window.ASHEN_APPLY_CLOUD_SAVE=function(raw){
  const data=validImport(raw);
  backupCurrentAndReplace(data);
- if(devActiveId()==='main')localStorage.setItem(devProfileSaveKey('main'),JSON.stringify(data));
+ // Bez dodatkowej kopii glownej postaci: LEGACY_KEY jest juz zapisany.
  activateImportedSave(data,'Pobrano zapis z chmury');
  const persisted=JSON.parse(localStorage.getItem(KEY)||'null');
  if(!persisted||persisted.scrap!==data.scrap)throw Error('Nie udało się potwierdzić zapisu w aktywnym profilu.');
@@ -5577,14 +5586,14 @@ window.ASHEN_APPLY_EXPEDITION_REWARD=function(reward){
   const data=JSON.stringify(state);
   localStorage.setItem(KEY,data);
   if(localStorage.getItem(KEY)!==data)throw Error('Przeglądarka nie potwierdziła zapisu nagrody.');
-  if(devActiveId()==='main')localStorage.setItem(devProfileSaveKey('main'),data);
+  // Nie duplikuj zapisu glownej postaci po odbiorze nagrody.
   window.ASHEN_ONLINE?.localChanged?.();
   message='Odebrano nagrodę za ekspedycję: '+xp+' EXP, '+credits+' kredytów, '+scrap+' złomu'+(itemId?' oraz przedmiot':'')+'.';
   render();
   return {alreadyApplied:false,name:state.name,levels};
  }catch(err){
   state=JSON.parse(previous);message=prevMessage;
-  try{localStorage.setItem(KEY,previous);if(devActiveId()==='main')localStorage.setItem(devProfileSaveKey('main'),previous)}catch{}
+  try{localStorage.setItem(KEY,previous)}catch{}
   throw err;
  }
 };
@@ -5940,7 +5949,7 @@ function zone244Claim(session){
   const encoded=JSON.stringify(state);
   localStorage.setItem(KEY,encoded);
   if(localStorage.getItem(KEY)!==encoded)throw Error('Nie mozna potwierdzic zapisu nagrody.');
-  if(devActiveId()==='main')localStorage.setItem(devProfileSaveKey('main'),encoded);
+  // Nie zapisuj ponownie kopii lustrzanej glownej postaci.
   window.ASHEN_ONLINE?.localChanged?.();
   session.rewardClaimed=true;zone239Write(session);
  }catch(err){state=JSON.parse(previous);throw err;}
@@ -6057,7 +6066,7 @@ if(b.dataset.equip!==undefined){
   try{render()}catch(renderErr){console.error('[ASHEN] Błąd odświeżania ekwipunku',renderErr);alert(message)}
  }
  return;
-}if(b.dataset.action==='rename'){let name=prompt('Imię postaci (2–24 znaki):',state.name);if(name!==null&&name.trim().length>=2&&name.trim().length<=24){state.name=name.trim();save();render()}return}if(b.dataset.action==='heal'){if(state.scrap>=20&&state.hp<maxHp()){state.scrap-=20;message='Zdrowie przywrócone.';save();render()}return}if(b.dataset.action==='import'){$('ashen-import-file')?.click();return}if(b.dataset.action==='restore-backup'){restoreSaveBackup();return}if(b.dataset.action==='reset'){if(confirm('Rozpocząć nową grę? Bieżący postęp zostanie zastąpiony, ale zapiszemy jego kopię w tej przeglądarce.')){try{backupCurrentAndReplace(fresh());location.reload()}catch(err){message=err.message;render()}}return}if(b.dataset.action==='export'){exportSave();return}}
+}if(b.dataset.action==='rename'){let name=prompt('Imię postaci (2–24 znaki):',state.name);if(name!==null&&name.trim().length>=2&&name.trim().length<=24){state.name=name.trim();save();render()}return}if(b.dataset.action==='heal'){if(state.scrap>=20&&state.hp<maxHp()){state.scrap-=20;message='Zdrowie przywrócone.';save();render()}return}if(b.dataset.action==='import'){$('ashen-import-file')?.click();return}if(b.dataset.action==='restore-backup'){restoreSaveBackup();return}if(b.dataset.action==='reset'){if(confirm('Rozpocząć nową grę? Bieżący postęp zostanie zastąpiony, ale zapiszemy jego kopię w tej przeglądarce.')){try{backupCurrentAndReplace(fresh());location.reload()}catch(err){message=err.message;render()}}return}if(b.dataset.action==='export'){exportSave();return}if(b.dataset.action==='export-storage-audit'){exportStorageAudit();return}}
 document.addEventListener('toggle',e=>{
  const t=e.target;
  // Ignore toggle events from discarded nodes during innerHTML replacement.
