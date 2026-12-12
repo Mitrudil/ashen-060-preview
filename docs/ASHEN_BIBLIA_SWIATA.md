@@ -271,3 +271,52 @@ Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw.
 - Mechaniki samouczka i wybór źródeł informacji dostosować do aktualnego kodu po audycie; nie deklarować wdrożenia.
 
 **STAN:** zatwierdzono typ motywacji; reszta to konkretna propozycja scenariusza, nadal do zatwierdzenia. Brak zmian Build 281, grafik, save'ów i Supabase.
+
+
+## XIII. Karel: niejednoznaczna tajemnica i jej konsekwencje — KIERUNEK ZATWIERDZONY 2026-12-12
+
+**ZATWIERDZONE:** Karel ukrywa niejednoznaczną moralnie tajemnicę, której poznanie zmienia ocenę bohatera; nie jest tylko niewinną ofiarą ani prostym zdrajcą. Historia ma wiązać jego zaginięcie, osobistą więź z jednym z trzech pochodzeń oraz zagrożenie osady. Gracz uzyskuje możliwość osobistego osądu Karela, lecz pozostaje w jednej wspólnej kampanii. **Konkretna przeszłość, sprawcy, szczegóły i dialogi poniżej — ROBOCZE, do zatwierdzenia.**
+
+### XIII.1. Robocza przeszłość „Dług za wodę”
+- Kilka lat przed prologiem Karel pracował przy szlakach dostaw wody i znał przejścia techniczne/przepompownie. W okresie epidemii pilnie potrzebował lekarstw dla bliskiej osoby; wymienił mapy i kody starej infrastruktury na leki. Tych samych danych później używano do szantażu osad poprzez kontrolę ujęć wody.
+- Karel rozpoznał skutki, zerwał kontakt z organizatorami i zamieszkał w Ostoi. Nie jest wyszkolonym agentem projektu przedwojennego ani znawcą prawdziwej przyczyny Upadku.
+- Dawni wspólnicy odnajdują go. Podsuwają plan **kontrolowanej** awarii w Ostoi jako argument do zawarcia układu zaopatrzeniowego. Karel świadomie pomaga w przygotowaniu pierwszego etapu, łudząc się, że nie będzie ofiar.
+- Dowiaduje się, że celem jest trwałe podporządkowanie osady, wycofuje się, zabiera dokumenty oraz zmienia trasę, by ukryć się przy starej stacji pomp. Jego zniknięcie i awaria mają tę samą przyczynę, ale pozostaje winny konkretnego czynu.
+- **Transport 18** jest roboczym śladem sieci dawnych dostaw/infrastruktury, nie ujawnia jeszcze natury Anomalii ani przyczyny Upadku. Możliwy związek tej sieci z Żelaznym Prawem rozwijamy stopniowo dopiero w Akcie II; nie robić bez dowodów z Karela najwyższego organizatora wszystkich wydarzeń.
+
+### XIII.2. Kolejność ujawnienia — ROBOCZA
+1. Prolog: Karel znika po zgłoszeniu problemu z wodą; zostaje osobisty przedmiot i znak 18.
+2. Początek Aktu I: odnaleziony zapis dowodzi, że Karel znał zakazaną trasę wcześniej niż twierdził.
+3. Środek Aktu I: schemat przepompowni z jego adnotacjami i relacja najemnika sugerują dobrowolny udział w awarii.
+4. Przed finałem Aktu I: spotkanie w opuszczonej stacji pomp; przyznanie się do współpracy i przedstawienie dokumentów dotyczących szantażu osad.
+5. Finał Aktu I: gracz wraz z Karelem i osadą powstrzymuje plan przejęcia ujęcia; potem musi zdecydować o osobistym stosunku do jego winy. Wspólny kanon: spisek wyszedł na jaw, kryzys zażegnany, droga do Aktu II otwarta. Osobisty epilog Karela zależy od decyzji.
+6. Akt II: wątki handlu, konwojów, kontroli zasobów i Żelaznego Prawa mogą nawiązać do zdobytych dokumentów; nie wykorzystywać w Akcie I biologicznych zarodników ani nie ujawniać jeszcze ECHO/Splotu/ZERO.
+
+### XIII.3. Decyzja finałowa — trzy osobiste epilogi (ROBOCZE)
+
+| Postawa gracza | Osobisty rezultat | Późniejszy ślad |
+|---|---|---|
+| **Dać drugą szansę** | Karel zostaje na warunkach rady osady, zobowiązany do naprawienia szkód, a gracz podtrzymuje kontakt. | Prośba o pomoc, ostrzeżenia i ograniczona dostępność Karela jako kontaktu NPC. |
+| **Ujawnić wszystko i żądać osądu** | Karel publicznie zeznaje; rada podejmuje decyzję o jego odpowiedzialności. Nie przesądzamy arbitralnie drastycznej kary. | Zaufanie części osadników; trudniejsza relacja osobista, możliwość kolejnego spotkania. |
+| **Pomóc mu odejść** | Gracz nie neguje winy, ale pozwala Karelowi opuścić osadę po przekazaniu dowodów, a sam musi wyjaśnić jego nieobecność. | Możliwe spotkanie na szlakach, pretensje mieszkańców do decyzji gracza. |
+
+**Wspólna historia** nie pozwala różnym wyborom anulować finału Aktu I lub zmieniać historii Żelaznego Prawa w sposób sprzeczny między graczami. Nie wprowadzać nagrody bojowej gwarantującej przewagę dla jednej ścieżki; decyzja nie powinna blokować rozdziałów, artefaktów lub uczestnictwa we frakcji.
+
+### XIII.4. Pochodzenie a ocena Karela
+
+- **Wychowanek Szlaków:** Karel kiedyś uratował bohatera z napadniętej karawany. W finale najtrudniej oddzielić dawną wdzięczność od obecnej winy. Tala może dostarczyć informacje o sieci konwojów.
+- **Dziecko Bastionu:** Karel uczył, że rozkaz nie zwalnia z odpowiedzialności. Bohater może skonfrontować mentora z jego własną zasadą. Radan zwraca uwagę na złamanie bezpieczeństwa osady.
+- **Uczeń Złomiarza:** Karel zaopatrywał warsztat w części; bohater zna techniczne szczegóły sabotażu i może docisnąć go pytaniami. Iwa sprawdza dowody.
+- Warianty dialogu pochodzenia muszą być wyraźne, ale dowody o winie dostępne na wszystkich trzech ścieżkach. Trzy pochodzenia × trzy decyzje osobiste nie wymagają dziewięciu osobnych linii kampanii.
+
+### XIII.5. Proponowana scena komiksowa: „Stara stacja pomp”
+- Schody zalanego obiektu, niski generator, mapy, samotny Karel; przeciwnikami są strach i utrata zaufania, nie walka z bossem.
+- Bohater widzi na planie jego ręczne znaki; Karel przyznaje, że celowo współpracował przy przygotowaniu awarii, choć sądził, że będzie czasowa.
+- Kluczowa kwestia (robocza): „Możesz mnie nienawidzić. Ale najpierw musimy uruchomić tę przeklętą pompę”.
+- Utrzymać ponury, naturalny język bez moralizującego narratora; pokazać konsekwencje w działaniach mieszkańców.
+
+### XIII.6. Spójność mechanik i rzeczy do ustalenia
+- Brak zegara rzeczywistego dla deficytu wody i brak kary za przerwę w grze. Progres przez fabularne etapy, nie RNG pojedynczego łupu; utrzymać istniejące pierwsze Starcia i Wyprawy bez cichej podmiany.
+- Ustalić nazwę grupy kontrolującej wodę, kim była osoba, dla której Karel potrzebował lekarstw, dlaczego jego ludzie nie wrócili, jak pozyskał dowody i jak rada Ostoi wydaje wyroki.
+- Do decyzji: czy gracz może obronić Karela publicznie, czy tajemnica ma pozostać między nim a bohaterem, oraz jak mocno Karel wróci w Akcie II.
+- **STAN:** zatwierdzony kierunek niejednoznacznej tajemnicy; opis konkretnego oszustwa/sabotażu i trzy epilogi są propozycją. Żadnego wdrożenia w Build 281, grafik, save'ów ani Supabase.
