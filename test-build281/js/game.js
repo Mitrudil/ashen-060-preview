@@ -1780,6 +1780,8 @@ function fight(enemy,options={}){
  const zLog=(r,text)=>lines.push(`Runda ${r}: Mistrzostwo Z — ${text}.`);
  const zShield=(r,amount,text)=>{hero.shield+=Math.max(1,Math.round(amount));zLog(r,`${text} (+${Math.round(amount)} osłony)`)};
  const foe={...enemy},lines=[];
+ const activeAnomalous=options.combat060===true&&!options.testSnapshot&&companionStage(companionId())>=0?companionId():null;
+ const anomalyCompanion={phantomLastRound:-100,crusherLastRound:0};
  if(zActive('accessory_persuasive'))zLog(1,'Przekonujący: autorytet (+3 celności)');
  // Rozszerzone raporty zapisujemy tylko dla Starć. Wyprawy pozostają bez zmian.
  const recordRounds=!!options.recordRounds;
@@ -1860,8 +1862,26 @@ function fight(enemy,options={}){
    const actualDamage=Math.min(defender.hp,dmg);
    defender.hp=Math.max(0,defender.hp-dmg);
    performance.hits++;performance.damage+=actualDamage;performance.potential+=dmg;performance.best=Math.max(performance.best,actualDamage);if(critical)performance.crits++;
-   if(isHero)mastery.roundHits++;
-   else {
+   if(isHero){
+     mastery.roundHits++;
+     if(activeAnomalous==='phantom'&&r-anomalyCompanion.phantomLastRound>=3){
+       const power=Math.max(1,Math.floor(petPower('phantom')));
+       defender.armor=Math.max(0,defender.armor-power);
+       defender.dodge=Math.max(0,defender.dodge-power);
+       anomalyCompanion.phantomLastRound=r;
+       lines.push(`Runda ${r}: Widmowy Kieł osłabia pancerz i unik przeciwnika o ${power}.`);
+     }
+     if(activeAnomalous==='crusher'&&anomalyCompanion.crusherLastRound!==r&&random()<Math.min(.45,petPower('crusher')/100)&&defender.hp>0){
+       const crush=Math.max(1,Math.floor(4+state.level*.7+companionLevel('crusher')*.5));
+       const extra=Math.min(defender.hp,crush);
+       defender.hp=Math.max(0,defender.hp-crush);
+       const broken=Math.max(1,Math.floor(petPower('crusher')/4));
+       defender.armor=Math.max(0,defender.armor-broken);
+       performance.damage+=extra;performance.potential+=crush;performance.best=Math.max(performance.best,extra);
+       anomalyCompanion.crusherLastRound=r;
+       lines.push(`Runda ${r}: Miażdżyciel Strefy zadaje ${extra} dodatkowych obrażeń i kruszy pancerz o ${broken}.`);
+     }
+   } else {
       mastery.roundLoss+=actualDamage;
       if(zActive('armor_reinforced')&&hero.hp>0&&hero.hp<=heroMaxHp*.30&&zOnce('armor_reinforced')){const heal=Math.max(1,Math.round(heroMaxHp*.10));hero.hp=Math.min(heroMaxHp,hero.hp+heal);zLog(r,`Wzmocniony: drugi oddech (+${heal} PŻ)`)}
       if(zActive('accessory_versatile')&&mastery.roundLoss>=heroMaxHp*.25&&zOnce('accessory_versatile'))zShield(r,heroMaxHp*.10,'Wszechstronny: osłona po ciężkim trafieniu');
@@ -2904,12 +2924,17 @@ const COMPANIONS={
  wolf:{name:'Wilk popiołów',desc:'Groźny drapieżnik zwiększający obrażenia podczas lokalnych walk PvE.',icon:'🐺'},
  owl:{name:'Sowa milczenia',desc:'Mistrzyni cichego zwiadu. Przyszły bonus do Wywiadu na Pustkowiach i szpiegowania.',icon:'🦉'},
  monitor:{name:'Waran skażenia',desc:'Odporny na zagrożenia Pustkowi. Przyszły bonus ochronny w Strefie Anomalii.',icon:'🦎'},
- boar:{name:'Dzik pustkowi',desc:'Wytrzymały obrońca. Zwiększa pancerz i zdolność unikania ran.',icon:'🐗'}
+ boar:{name:'Dzik pustkowi',desc:'Wytrzymały obrońca. Zwiększa pancerz i zdolność unikania ran.',icon:'🐗'},
+ phantom:{name:'Widmowy Kieł',desc:'Pojmany drapieżnik Zony. Jego widmowy impuls destabilizuje obronę i uniki wrogów w lokalnych walkach PvE.',icon:'👻'},
+ crusher:{name:'Miażdżyciel Strefy',desc:'Ustabilizowana bestia Anomalii. Potężny cios wspierający kruszy pancerz przeciwnika w lokalnych walkach PvE.',icon:'🦍'}
 };
-const PET_BONUSES={dog:[12,18,25],cat:[10,15,20],raven:[8,12,16],rat:[15,25,35],fox:[2,4,6],hawk:[2,4,6],wolf:[2,4,6],owl:[2,4,6],monitor:[2,4,6],boar:[2,4,6]};
-const COMPANION_UNLOCK_LEVEL={cat:1,rat:3,dog:5,fox:8,raven:10,hawk:13,boar:15,wolf:20,owl:25,monitor:30};
-const COMPANION_TRAIN_LEVEL={cat:[3,8,15],rat:[5,10,17],dog:[7,12,20],fox:[10,16,24],raven:[12,18,25],hawk:[15,21,28],boar:[17,23,30],wolf:[22,28,35],owl:[27,33,40],monitor:[32,38,45]};
+const PET_BONUSES={dog:[12,18,25],cat:[10,15,20],raven:[8,12,16],rat:[15,25,35],fox:[2,4,6],hawk:[2,4,6],wolf:[2,4,6],owl:[2,4,6],monitor:[2,4,6],boar:[2,4,6],phantom:[3,5,8],crusher:[8,12,16]};
+const COMPANION_UNLOCK_LEVEL={cat:1,rat:3,dog:5,fox:8,raven:10,hawk:13,boar:15,wolf:20,owl:25,monitor:30,phantom:35,crusher:40};
+const COMPANION_TRAIN_LEVEL={cat:[3,8,15],rat:[5,10,17],dog:[7,12,20],fox:[10,16,24],raven:[12,18,25],hawk:[15,21,28],boar:[17,23,30],wolf:[22,28,35],owl:[27,33,40],monitor:[32,38,45],phantom:[37,43,50],crusher:[42,48,55]};
 const COMPANION_TRAIN_PET_LEVEL=[2,4,6];
+// Sortowanie po poziomie, a nie kolejności wpisania w katalogu.
+function companionCatalogOrdered(){return Object.entries(COMPANIONS).sort(([a,ca],[b,cb])=>(COMPANION_UNLOCK_LEVEL[a]??999)-(COMPANION_UNLOCK_LEVEL[b]??999)||ca.name.localeCompare(cb.name,'pl'))}
+const ANOMALY_COMPANION_COST={phantom:{cores:2},crusher:{cores:4}}; // wartosci testowe, balans pozniej
 const COMPANION_TRAIN_COST=[{credits:200,scrap:60,parts:10},{credits:450,scrap:120,parts:20},{credits:900,scrap:240,parts:40}];
 function companionStage(id=companionId()){if(!id)return -1;const n=Number(state.companionLevels?.[id]);return Number.isFinite(n)?Math.max(-1,Math.min(2,Math.trunc(n))):-1}
 function petPower(id=companionId()){const stage=companionStage(id);return id&&PET_BONUSES[id]&&stage>=0?PET_BONUSES[id][stage]*(1+0.025*(roomLevel('sanctuary')-1))*(1+0.015*(companionLevel(id)-1)):0}
@@ -2934,7 +2959,7 @@ function companionBonus(id=companionId()){
  if(!id||!PET_BONUSES[id])return '';
  const n=petPower(id),shown=Number(n.toFixed(1));
  if(companionStage(id)<0)return 'Trening I: nieaktywny';
- return id==='dog'?`${Math.min(100,shown)}% szans na dodatkowy łup`:id==='cat'?`+${shown}% złomu`:id==='raven'?`+${shown}% doświadczenia`:id==='rat'?`${Math.min(100,shown)}% szans na dodatkowe materiały`:id==='fox'?`+${Math.floor(n)} Szczęścia`:id==='hawk'?`+${shown} celności w PvE`:id==='wolf'?`+${shown}% obrażeń w PvE`:id==='owl'?`Wywiad / szpiegowanie · etap ${companionStage(id)+1}/3 (integracja w planie)`:id==='monitor'?`Odporność / Anomalie · etap ${companionStage(id)+1}/3 (integracja w planie)`:`+${shown} pancerza i uniku`;
+ return id==='dog'?`${Math.min(100,shown)}% szans na dodatkowy łup`:id==='cat'?`+${shown}% złomu`:id==='raven'?`+${shown}% doświadczenia`:id==='rat'?`${Math.min(100,shown)}% szans na dodatkowe materiały`:id==='fox'?`+${Math.floor(n)} Szczęścia`:id==='hawk'?`+${shown} celności w PvE`:id==='wolf'?`+${shown}% obrażeń w PvE`:id==='owl'?`Wywiad / szpiegowanie · etap ${companionStage(id)+1}/3 (integracja w planie)`:id==='monitor'?`Odporność / Anomalie · etap ${companionStage(id)+1}/3 (integracja w planie)`:id==='phantom'?`−${shown} pancerza i uniku wroga w PvE (impuls po trafieniu)`:id==='crusher'?`${Math.min(45,shown)}% szans na Miażdżący Cios w PvE`:`+${shown} pancerza i uniku`;
 }
 function companionArt(id,stage=companionStage(id)){
  if(!COMPANIONS[id])return '<span>🐾</span>';
@@ -2946,6 +2971,7 @@ function companionArt(id,stage=companionStage(id)){
   return `<div class="ashen-companion-art-file"><img src="./assets/rosters/companion-${id}-${n}.webp?v=${id==='boar'?'boar-unified-20261212-v1':id==='raven'?'raven-unified-20261212-v1':id==='dog'?'dog-unified-20261212-v1':id==='cat'?'cat-unified-20261212-v1':id==='monitor'?'monitor-stages-v1':id==='owl'?'owl-unified-10ea32b-6a2cd96-fa11429-v5':'281-companion-owl-unified-v4'}" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="ashen-companion-art-fallback" style="display:none">${placeholder}</div></div>`;
  }
  
+ if(id==='phantom'||id==='crusher')return placeholder;
  return `<img src="./assets/rosters/companion-${id}-${n}.webp?v=${APP_VERSION}" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy">`;
 }
 function vehicleArt(id,stage=0){return VEHICLES.some(v=>v.id===id)?`<img src="./assets/rosters/vehicle-${id}-${id==='foot'?1:stage+1}.webp?v=${APP_VERSION}&load=${VEHICLE_ART_LOAD_TOKEN}" alt="${escape((VEHICLES.find(v=>v.id===id)||{}).name||id)}${id==='foot'?'':`, etap ${stage+1}`}" loading="lazy">`:'<span class="ashen-onfoot">🥾</span>'}
@@ -3049,6 +3075,14 @@ function chooseCompanion(id){
   state.companion=id;message=`Aktywny towarzysz: ${COMPANIONS[id].name}.`;save();render();return;
  }
  if(state.level<COMPANION_UNLOCK_LEVEL[id]){message=`${COMPANIONS[id].name} wymaga poziomu postaci ${COMPANION_UNLOCK_LEVEL[id]}.`;render();return}
+ const anomalyCost=ANOMALY_COMPANION_COST[id];
+ if(anomalyCost){
+  const cores=Number(state.cores)||0;
+  if(cores<anomalyCost.cores){message=`Aby ustabilizować ${COMPANIONS[id].name}, potrzebujesz ${anomalyCost.cores} rdzeni Anomalii (masz ${cores}).`;render();return}
+  if(!confirm(`Ustabilizować i związać na stałe: ${COMPANIONS[id].name}?\nKoszt testowy: ${anomalyCost.cores} rdzeni Anomalii. System pojmania w Strefie zostanie rozbudowany później.`))return;
+  state.cores=cores-anomalyCost.cores;state.ownedCompanions.push(id);state.companionLevels[id]=-1;state.companion=id;
+  message=`${COMPANIONS[id].name} został ustabilizowany w Legowisku.`;save();render();return;
+ }
  const cost=state.ownedCompanions.length?500:0;
  if(state.credits<cost){message=`Potrzebujesz ${cost} kredytów na przygarnięcie towarzysza.`;render();return}
  if(!confirm(`Przygarnąć na stałe: ${COMPANIONS[id].name}${cost?' za '+cost+' kredytów':' bez kosztów'}?`))return;
@@ -3378,12 +3412,12 @@ function character(){let a=attrs();const comp=companionId()?COMPANIONS[companion
 function companionTrainingDetails(id){
  if(!COMPANIONS[id]||!isCompanionOwned(id))return '';
  const step=companionStage(id)+1;
- const label={dog:'Szansa na dodatkowy łup',cat:'Więcej złomu',raven:'Więcej doświadczenia',rat:'Szansa na dodatkowe materiały',fox:'Szczęście',hawk:'Celność w PvE',wolf:'Obrażenia w PvE',owl:'Wywiad i szpiegowanie',monitor:'Odporność na anomalie',boar:'Pancerz i unik'}[id];
+ const label={dog:'Szansa na dodatkowy łup',cat:'Więcej złomu',raven:'Więcej doświadczenia',rat:'Szansa na dodatkowe materiały',fox:'Szczęście',hawk:'Celność w PvE',wolf:'Obrażenia w PvE',owl:'Wywiad i szpiegowanie',monitor:'Odporność na anomalie',boar:'Pancerz i unik',phantom:'Destabilizacja obrony i uniku w PvE',crusher:'Miażdżący Cios w PvE'}[id];
  if(step>=3)return '<div class="ashen-companion-next completed"><strong>✓ Trening ukończony</strong><small>Wszystkie trzy etapy rozwoju zostały odblokowane.</small></div>';
  const req=companionTrainRequirements(id);
  if(!req)return '';
  const bonus=PET_BONUSES[id][step];
- const unit=['boar','fox','hawk','owl','monitor'].includes(id)?' pkt':'%';
+ const unit=['boar','fox','hawk','owl','monitor','phantom'].includes(id)?' pkt':'%';
  return '<div class="ashen-companion-next"><span class="ashen-companion-next-head">NASTĘPNY TRENING · ETAP '+(step+1)+'/3</span><strong>'+escape(label)+': '+(id==='boar'?'+':'')+bonus+unit+'</strong><small>Wymagania: postać '+req.character+' lvl · zwierzę '+req.pet+' lvl</small><small>Koszt: '+req.cost.credits+' kr. · '+req.cost.scrap+' złomu · '+req.cost.parts+' części</small></div>';
 }
 function companion(){
@@ -3395,7 +3429,7 @@ function companion(){
  <div class="premium-active"><div class="premium-active-picture">${active?companionArt(selected,companionPreviewStages[selected]??stage):'<span>🐾</span>'}</div><div class="premium-active-copy"><div class="tag">AKTYWNY TOWARZYSZ</div><h3>${active?active.name:'Brak aktywnego zwierzęcia'}</h3><p class="muted">${active?active.desc:'Przygarnij zwierzę lub wybierz je z kolekcji.'}</p><div class="premium-active-bonus">${active?`Trening ${Math.max(0,stage+1)}/3 · Poziom ${level} · ${companionBonus()}`:'Bonusy zwierząt są nieaktywne'}</div>${active?`<div class="ashen-pet-xp">Doświadczenie: ${xp} / ${companionXpNeed(level)}<div class="ashen-pet-xp-track"><span style="width:${Math.min(100,Math.round(xp/companionXpNeed(level)*100))}%"></span></div></div>`:''}${active?companionTrainingDetails(selected):''}</div>${active&&req?`<button data-companion-upgrade ${state.mission||block?'disabled':''} class="primary">Rozwiń trening ${req.step+1}/3<span class="premium-btn-sub">${req.cost.credits} kr. · ${req.cost.scrap} złomu · ${req.cost.parts} części</span></button>`:'<button data-page="bunker" class="premium-outline">Zobacz Legowisko</button>'}</div>
  
  <div class="premium-section-title"><h3>Twoja kolekcja</h3><span>${owned.length} / ${Object.keys(COMPANIONS).length} gatunków · jeden aktywny</span></div>
- <div class="premium-choices companions">${Object.entries(COMPANIONS).map(([id,c])=>{const has=isCompanionOwned(id),chosen=selected===id,pl=companionLevel(id),petXp=companionExp(id),unlock=COMPANION_UNLOCK_LEVEL[id],petStage=companionStage(id),next=has?companionTrainRequirements(id):null;return `<article class="premium-choice ${chosen?'is-selected':''}"><div class="premium-choice-image">${companionArt(id,companionPreviewStages[id]??petStage)}</div><div class="premium-choice-body"><h3>${c.name}</h3><button type="button" class="ashen-companion-open-gallery" data-companion-preview="${id}">🔎 Otwórz duży podgląd</button>${companionTestControls(id)}<p>${c.desc}</p><div class="premium-bonus">${has?`Poziom ${pl} · Trening ${Math.max(0,petStage+1)}/3 · ${companionBonus(id)}`:`Odblokowanie na poziomie postaci ${unlock}`}</div>${has?`<p class="small muted">EXP zwierzęcia: ${petXp}/${companionXpNeed(pl)} ${next?`· Następny trening: postać ${next.character} lvl / zwierzę ${next.pet} lvl`:''}</p>`:''}<div class="premium-foot"><button data-companion="${id}" ${chosen||state.mission||(!has&&state.level<unlock)?'disabled':''} class="${chosen?'premium-outline':'primary'}">${chosen?'✓ Aktywny':has?'Aktywuj':state.level<unlock?'Od poziomu '+unlock:`Przygarnij${owned.length?' · 500 kr.':' · za darmo'}`}</button></div></div></article>`}).join('')}</div><p class="small muted">Poziom towarzysza nie ma górnego limitu i pozostaje niezależny od poziomu postaci. Po przegranej wyprawie nie dostaje PD; powtórzone Starcia dają 25% standardowego PD zwierzęcia (minimum 1). Każdy kolejny poziom dodaje 1,5% wartości bazowej premii aktywnego zwierzęcia (wzrost liniowy), a wymagane PD rosną wraz z poziomem. Trening włączasz ręcznie po spełnieniu wymagań.</p>${companionGalleryPanel()}</div>`)
+ <div class="premium-choices companions">${companionCatalogOrdered().map(([id,c])=>{const has=isCompanionOwned(id),chosen=selected===id,pl=companionLevel(id),petXp=companionExp(id),unlock=COMPANION_UNLOCK_LEVEL[id],petStage=companionStage(id),next=has?companionTrainRequirements(id):null;return `<article class="premium-choice ${chosen?'is-selected':''}"><div class="premium-choice-image">${companionArt(id,companionPreviewStages[id]??petStage)}</div><div class="premium-choice-body"><h3>${c.name}</h3><button type="button" class="ashen-companion-open-gallery" data-companion-preview="${id}">🔎 Otwórz duży podgląd</button>${companionTestControls(id)}<p>${c.desc}</p><div class="premium-bonus">${has?`Poziom ${pl} · Trening ${Math.max(0,petStage+1)}/3 · ${companionBonus(id)}`:`Odblokowanie na poziomie postaci ${unlock}`}</div>${has?`<p class="small muted">EXP zwierzęcia: ${petXp}/${companionXpNeed(pl)} ${next?`· Następny trening: postać ${next.character} lvl / zwierzę ${next.pet} lvl`:''}</p>`:''}<div class="premium-foot"><button data-companion="${id}" ${chosen||state.mission||(!has&&state.level<unlock)?'disabled':''} class="${chosen?'premium-outline':'primary'}">${chosen?'✓ Aktywny':has?'Aktywuj':state.level<unlock?'Od poziomu '+unlock:ANOMALY_COMPANION_COST[id]?`Ustabilizuj · ${ANOMALY_COMPANION_COST[id].cores} rdzenie`:`Przygarnij${owned.length?' · 500 kr.':' · za darmo'}`}</button></div></div></article>`}).join('')}</div><p class="small muted">Poziom towarzysza nie ma górnego limitu i pozostaje niezależny od poziomu postaci. Po przegranej wyprawie nie dostaje PD; powtórzone Starcia dają 25% standardowego PD zwierzęcia (minimum 1). Każdy kolejny poziom dodaje 1,5% wartości bazowej premii aktywnego zwierzęcia (wzrost liniowy), a wymagane PD rosną wraz z poziomem. Trening włączasz ręcznie po spełnieniu wymagań.</p>${companionGalleryPanel()}</div>`)
 }
 function transport(){
  const current=vehicleDef(),stage=vehicleStage(),bonus=Math.round((1-vehicleTimeFactor())*100),ownedVehicles=state.ownedVehicles||[];
