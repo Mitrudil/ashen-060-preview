@@ -2943,7 +2943,7 @@ function companionArt(id,stage=companionStage(id)){
  // Zatwierdzone ilustracje szczura i lisa: nazwy plikow sa juz ustalone.
  // Jesli obrazy nie zostaly jeszcze przeslane do repo, pozostaw estetyczny placeholder.
  if(id==='rat'||id==='fox'||id==='hawk'||id==='wolf'||id==='owl'){
-  return `<div class="ashen-companion-art-file"><img src="./assets/rosters/companion-${id}-${n}.webp?v=281-companion-owl-unified-v4" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="ashen-companion-art-fallback" style="display:none">${placeholder}</div></div>`;
+  return `<div class="ashen-companion-art-file"><img src="./assets/rosters/companion-${id}-${n}.webp?v=${id==='owl'?'owl-unified-10ea32b-6a2cd96-fa11429-v5':'281-companion-owl-unified-v4'}" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="ashen-companion-art-fallback" style="display:none">${placeholder}</div></div>`;
  }
  if(id==='monitor')return placeholder;
  return `<img src="./assets/rosters/companion-${id}-${n}.webp?v=${APP_VERSION}" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy">`;
