@@ -280,3 +280,8 @@
 ### 2026-12-12 — Kot cieni: potwierdzenie publikacji
 - Użytkownik potwierdził sukces jednoklikowego aktualizatora i publikację nowej serii 3 grafik Kota cieni. Zweryfikowano w GitHub `main` ścieżki `test-build281/assets/rosters/companion-cat-1.webp` (SHA `2241793`), `companion-cat-2.webp` (SHA `91767c3`), `companion-cat-3.webp` (SHA `545627c`). Nowy standard 1672×941, ciemne tło, stała sylwetka, rosnący ekwipunek.
 - Następne gatunki do odnowienia: **Pies tropiciel**, potem **Kruk zwiadowca** i **Dzik pustkowi**. Weryfikacja poprawności w GitHub nie zastępuje testu renderowania w przeglądarce.
+
+### 2026-12-12 — Pies tropiciel: rozpoczęcie odnowienia
+- Po potwierdzeniu przez użytkownika publikacji grafiki Kota rozpoczęto odnowienie Psa tropiciela. Zrobiono **jeden prawidłowy osobny obraz koncepcyjny etapu I**: czarno-brązowy pies w typie owczarka niemieckiego, blizna na policzku, lekka skórzana uprząż i jedna sakwa, pysk w prawo, ciemne neutralne tło.
+- Następne dwie próby generatora omyłkowo wygenerowały Kota cieni, nie Psa; **odrzucone**. Etap II i III Psa nie istnieją jeszcze w zaakceptowanej formie. Nie zmieniano żadnych plików psa w repozytorium i nie tworzono paczki publikacyjnej.
+- Do wykonania: dwa osobne obrazy tego samego psa, etap II średnio rozbudowana uprząż i dodatkowe naramienniki/sakwy, etap III wyraźnie rozwinięta ochrona i wyposażenie tropiciela. Trzymać standard 1672×941, ciemne tło, stałą anatomię, bez gogli.
