@@ -383,3 +383,10 @@
 - **Komplet opublikowanych ilustracji Towarzyszy:** 12 gatunków × 3 etapy = **36/36**. W kodzie podłączenie obrazów Miażdżyciela z fallbackiem i cache zostało wcześniej zapisane (`073311f`, `325c389`).
 - UWAGA: publikacja plików i istnienie odwołań w kodzie potwierdzone; poprawność wizualna w przeglądarce, wszystkie etapy treningu oraz działanie bonusów PvE/PvP/ekspedycji wymagają dalszych testów. Szczególnie trzeba sprawdzić wcześniejsze zgłoszenie użytkownika, że Widmowy Kieł mimo publikacji nie pojawił się w grze.
 - Następne zadanie: audyt wyświetlania i działania nowych towarzyszy, potem ewentualne projekty trzech autorskich bestii Anomalii (pomysł na przyszłość, jeszcze niezatwierdzone gatunki).
+
+
+### 2026-12-12 — trzy przyszłe bestie Anomalii: zapowiedzi w kolekcji
+- Użytkownik potwierdził, że wszystkie dotychczasowe grafiki Towarzyszy działają poprawnie w przeglądarce. Obecna kolekcja 12 gatunków i 36 ilustracji jest ukończona graficznie.
+- **ZATWIERDZONE:** trzy dodatkowe, całkowicie autorskie bestie Anomalii zaprojektujemy później. Na razie mają istnieć w Towarzyszach jedynie jako **trzy osobne nieaktywne kafelki „DOSTĘPNE WKRÓTCE”**, na wzór modułów poziomu 2 Kryjówki. Bez ustalonych nazw, poziomów, statystyk, mechanik zdobywania i treningu.
+- **WDROŻONE W KODZIE:** poniżej aktualnej kolekcji Towarzyszy znajduje się osobna sekcja „Przyszłe bestie Anomalii”, trzy numeryczne zapowiedzi „Nieodkryta bestia 01/02/03”, bez aktywnych przycisków. Nie są dopisywane do `COMPANIONS`, więc licznik nadal oznacza **12 rzeczywistych gatunków**, a nie 15. Nie naruszono bonusów, danych gracza, sortowania ani poziomowania zwierząt.
+- Kod UI: `1d3facf`; styl (ramki ASHEN i wygląd „wkrótce” analogiczny do Kryjówki): `eff409d`; cache strony: `fad5606`. Wymaga sprawdzenia wyglądu w przeglądarce; nie twierdzić, że nowe trzy bestie są odblokowane.
