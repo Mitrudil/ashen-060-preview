@@ -89,9 +89,18 @@
 - Następny planowany towarzysz: **Lis pustkowi**.
 - **DO WERYFIKACJI:** pełna lista już istniejących zwierząt, ich mnożniki, wzory rozwoju poziomu, koszty, szczegółowe warunki odblokowania. Nie wymyślać tych wartości bez odczytu kodu.
 
+
+### Rozszerzenie kolekcji — 2026-12-12, Build 281 (kolejna rewizja)
+- **WDROŻONE W KODZIE:** `Lis pustkowi` (ID `fox`) — od poziomu postaci 8, trzy etapy treningu (postać 10/16/24, towarzysz 2/4/6), bazowa szansa 12/22/32% na 20–50 dodatkowych kredytów po zwycięskiej zwykłej wyprawie. Nagroda zapisywana w raporcie i dopisywana do zasobów.
+- **NOWA PROPOZYCJA WDROŻONA DO TESTÓW:** `Sowa ruin` (ID `owl`) — od poziomu postaci 20, trzy etapy treningu (postać 22/28/35, towarzysz 2/4/6), bazowa szansa 12/20/30% na 1–2 dodatkowe środki medyczne po zwycięskiej zwykłej wyprawie. Nagroda zapisywana w raporcie i magazynie.
+- Oba zwierzęta korzystają z tych samych trzech kosztów treningu, wzoru rozwoju poziomu (+1,5% premii bazowej na poziom) i wzrostu premii z Legowiska (+2,5% na poziom powyżej 1) co istniejący katalog; szanse ograniczone do 100%.
+- **GRAFIKI:** po trzy pola zastępcze, bez finalnych ilustracji. Szczur nadal czeka na finalne trzy obrazy. Wizualizacje lisa i sowy dopracujemy oddzielnie.
+- **NIE WYKONANO:** testów manualnych w przeglądarce ani pomiarów balansu. Status wdrożenia odnosi się do zapisania kodu, nie do zweryfikowania pełnego działania.
+- **Zmiana kodu:** `b8acee4`. **Odświeżenie cache strony:** `c280522`.
+
 ## 10. Aktualny backlog
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
-2. Przejść do Lisa pustkowi i dalszych zwierząt.
+2. Przetestować Lisa pustkowi i Sowę ruin na wszystkich trzech etapach; zatwierdzić ich kierunek artystyczny i finalne bonusy.
 3. Audyt kodu Towarzyszy: pełen katalog, poziomowanie bez limitu, efekty każdego poziomu, Legowisko, spójność teł.
 4. Uporządkować magazyn i usunąć „Materiały testowe”; ustalić magazyn artefaktów.
 5. Zaprojektować mechanikę handlarzy i ekonomię bez zbędnego sklepu.
@@ -99,3 +108,5 @@
 
 ## 11. Dziennik zmian dokumentacji
 - **2026-12-12:** założono stały dokument po stwierdzeniu przerw w poprzednim dokumentowaniu; odtworzono zatwierdzone zasady z rozmów i skojarzono Build 281 z commitami GitHub. Nie wykonano pełnego audytu kodu.
+
+- **2026-12-12 (rewizja):** dodano Lisa pustkowi i nową propozycję Sowa ruin, wraz z trzema etapami treningu, bonusami wypraw i polami na obrazy. Historia commitów w sekcji 9.
