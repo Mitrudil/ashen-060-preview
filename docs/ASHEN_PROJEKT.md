@@ -506,3 +506,12 @@
 - Kod `test-build281/js/game.js`: `2e21c95`. Styl `test-build281/css/style.css`: `3e0cf7d`. Cache `test-build281/index.html`: `8573215`.
 - NIE USUNIĘTO: raportów, historii Starć, PvP, Ekspedycji, zapisów postaci ani funkcji starej ukrytej podstrony. Bez potwierdzenia nie uznawać runtime za przetestowany.
 - DO WERYFIKACJI: uruchomienie na dotychczasowym zapisie po czarnym ekranie, brak pozycji Raporty w menu, historia wypraw dostępna w Wyprawach, poprawność wyświetlania starszych raportów i brak błędów konsoli.
+
+
+### 2026-12-12 — oprawa raportu świeżej wyprawy w stylu ASHEN (Build 281)
+- Użytkownik pokazał zrzut z raportu otwartego po zakończeniu zwykłej wyprawy: prostokątny panel bez właściwej metalowej oprawy ASHEN i niespójny przycisk Zamknij. Podstawowa mechanika wypraw, zawartość raportu i nagrody były prawidłowe, problem dotyczył oprawy.
+- W `missionInstantResult()` dołożono do raportu klasy istniejącego systemu ramek ASHEN (`ashen-frame-major`, `ashen-mission-result-framed`); do przycisku Zamknij oraz przycisków rozwijających archiwum — klasę graficznych przycisków z istniejących assetów V121. Nie generowano nowych ramek CSS: zastosowano istniejące `assets/ui-281/panel-metal.webp` oraz `assets/ui/buttons-v121/normal.webp`.
+- CSS ograniczony do panelu raportu i przycisków raportów: metalowa ramka nakładana jako border-image z panel-metal.webp, prawidłowe odstępy na ramkę, prawdziwa grafika przycisku. Zachowano pozostałe komponenty Wypraw bez zmian.
+- KOD: `test-build281/js/game.js` commit `0b417b8`, CSS `test-build281/css/style.css` commit `88be590`, odświeżenie cache `test-build281/index.html` commit `cef8420`.
+- NIE ZMIENIONO: logiki zakończenia wyprawy, łupów, historii 30 wypraw, danych postaci, nawigacji, synchronizacji z Supabase. Nie czyszczono localStorage.
+- DO WERYFIKACJI: widok świeżego raportu na komputerze i telefonie, nienachodzenie metalowej ramki na przyciski i loot, reakcja Zamknij, przewijanie długiego raportu i wygląd przycisków archiwum. Test składni JavaScript nie potwierdza pełnego testu przeglądarkowego.
