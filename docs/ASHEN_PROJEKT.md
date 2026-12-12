@@ -292,3 +292,8 @@
 - Utworzono `ASHEN_Pies_Tropiciel_Nowy_Standard_Jeden_Klik.zip` z zagnieżdżonym `grafiki_pies.zip`, poprawionym PowerShell `Publikuj_Psa_ASHEN.ps1` i starterem `START - WRZUC PSA NA GITHUB.cmd`. Wymaga ręcznego uruchomienia przez użytkownika; **nowe obrazy nie są jeszcze potwierdzone na GitHubie**.
 - KOD PRZYGOTOWANY: obsługa wersjonowanych grafik Psa w `companionArt` z placeholderem w razie braku pliku: commit `c2099fe`; odświeżenie cache JS: `2a564e9`. Mechanika Psa bez zmian.
 - Następni do odnowienia: **Kruk zwiadowca** i **Dzik pustkowi**. Weryfikować jakość i stałą anatomię przed podmianą.
+
+### 2026-12-12 — Kruk zwiadowca: pierwszy etap i kontrola generatora
+- Rozpoczęto nowe ilustracje Kruka zwiadowcy zgodnie ze standardem 1672×941, prawy profil, prawie czarne neutralne tło. **Etap I wykonany jako pojedynczy obraz**: czarny kruk z chłodnym połyskiem, blizną pod okiem, lekką skórzaną uprzężą i jedną sakwą, bez gogli.
+- Przy próbie uzyskania etapu II generator omyłkowo wrócił do planszy Psa tropiciela, więc ten rezultat odrzucono. **Etap II i III Kruka nie są ukończone.** Nie modyfikowano istniejących plików `companion-raven-{1,2,3}.webp` w GitHubie.
+- Grafiki Psa tropiciela mają gotową paczkę `ASHEN_Pies_Tropiciel_Nowy_Standard_Jeden_Klik.zip` i przygotowane ścieżki w JS, lecz użytkownik nie potwierdził jeszcze jej uruchomienia. Kolejny krok: ukończyć Kruka w trzech osobnych obrazach, potem Dzik pustkowi.
