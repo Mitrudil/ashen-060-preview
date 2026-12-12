@@ -204,3 +204,8 @@
 - **STAN ŹRÓDŁOWY (fizycznie sprawdzone przesłane paczki):** Szczur 1672×941, Lis 1672×941, Jastrząb 1254×1254, Wilk V2 1620×971, Sowa 1536×1152. Różnice wymagają poprawy, mimo że pojedynczy gatunek miał jednolite wymiary trzech etapów.
 - **ZADANIE:** przygotować spójne zamienniki ilustracji Jastrzębia, Wilka, Sowy i kolejnego Warana; zachować obecne obrazy w repozytorium do czasu obejrzenia i zaakceptowania nowych. Nowy standard dotyczy również czterech wcześniejszych towarzyszy (Kot/Pies/Kruk/Dzik): należy je osobno sprawdzić i ewentualnie ujednolicić.
 - **KONTROLA JAKOŚCI:** przed publikacją weryfikować rozmiar każdej z 3 grafik, kierunek, ciemne tło, tę samą sylwetkę i wyraźną progresję ekwipunku. Dopiero po akceptacji nadpisywać pliki w GitHubie; nie nazywać samego dostosowania CSS ukończoną normalizacją grafik.
+
+### 2026-12-12 — priorytet jakości przy ujednolicaniu grafik
+- **NOWA DECYZJA UŻYTKOWNIKA:** gdy dopasowanie dotychczasowych ilustracji do wspólnego formatu lub tła mogłoby obniżyć jakość, należy zaprojektować **nowe obrazy od podstaw**. Nie rozciągać, deformować ani mechanicznie przerabiać istniejących grafik tylko po to, by spełniły wymiar.
+- Standard docelowy pozostaje: 1672 × 941 px, jednolite ciemne tło jak u Szczura i Lisa, pełna sylwetka, głowy w prawo, trzy etapy tego samego zwierzęcia z progresją wyłącznie ekwipunku, bez gogli.
+- Akceptacja jakości i spójności ma pierwszeństwo przed tempem publikacji. Dotychczasowe obrazy pozostają w grze do czasu zatwierdzenia zamienników.
