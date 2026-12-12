@@ -245,3 +245,9 @@
 - Zweryfikowano obecność trzech nowych plików WebP w GitHub `main` i zgodne ścieżki w `companionArt`. Nie udało się potwierdzić statusu wdrożenia GitHub Pages przez dostępne narzędzia; nie przypisywać problemu definitywnie cache.
 - Wprowadzono **osobny unikalny parametr cache dla Sowy** (`owl-unified-10ea32b-6a2cd96-fa11429-v5`) przy URL grafik, a także nowy parametr skryptu `game.js` (`281-owl-cache-repair-v5`), aby przeglądarka ponownie pobierała JS i obrazy. Kod: `b42e69c`; HTML: `b487121`. Składnia JS sprawdzona.
 - Wymaga kontroli przez użytkownika w przeglądarce, czy widać nowe trzy grafiki; jeśli nadal nie, sprawdzić w narzędziach deweloperskich żądania obrazów i działanie GitHub Pages, zamiast zakładać sukces.
+
+### 2026-12-12 — Waran skażenia: rozwój wyglądu i problem generowania plansz
+- Zatwierdzony kierunek: to samo zwierzę w 3 etapach, łuski ciemno-oliwkowe z żółtawym cętkowaniem, blizna na szyi, oczy bursztynowe, sylwetka przypominająca warana z Komodo, pysk w prawo; płótno 1672×941 WebP, ciemne jednolite tło jak Szczur/Lis, brak gogli i napisów.
+- Przygotowano wizualne projekty progresji: I lekka uprząż i jedna sakwa, II lekkie płyty + ekwipunek ochronny, III pełniejszy pancerz do Anomalii i pojemniki ochronne.
+- Próby generowania kolejnych ilustracji zwróciły **plansze z trzema etapami i podpisami, zamiast trzech osobnych plików**. Zgodnie z zatwierdzonymi zasadami nie wolno wycinać małych obrazów z plansz ani publikować planszy w grze. Wyniki to tylko koncepcje; **nie oznaczać Warana jako gotowego i nie publikować**.
+- Otwarte: uzyskać 3 osobne obrazy o pełnej rozdzielczości, sprawdzić powtarzalność sylwetki i tła, zatwierdzić, przygotować pliki `companion-monitor-{1,2,3}.webp` i dopiero podpiąć do gry. Nadal do integracji bonus odporności w Anomaliach.
