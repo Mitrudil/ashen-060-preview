@@ -577,3 +577,10 @@
 - **GEOGRAFIA FUNKCJONALNA:** drogi, mosty, linie kolejowe, rzeczne przeprawy i konwoje mają wiązać handel, frakcje i wydarzenia, nie tylko dekorować mapę. Użytkownik zatwierdził zróżnicowanie świata, ale nie akceptował jeszcze nazw ani rozmieszczenia poszczególnych obszarów i osad.
 - **OTWARTE:** dokładna mapa, skala odległości, przydział lokacji i bossów, granice obszarów, stałe osadnictwo i infrastruktura, finalne nazwy, struktura organizacji, przedwojenna historia.
 - **STAN:** dopisano koncepcję i zatwierdzone zróżnicowanie do dokumentacji, bez zmian kodu, grafik, save'ów i Supabase.
+
+
+### 2026-12-12 — aktualizacja Biblii świata i audyt starszej wersji 102A (DOKUMENTACJA)
+- **NOWY DOKUMENT:** `docs/ASHEN_BIBLIA_SWIATA.md` — aktualny punkt odniesienia dla kanonu, geografii, historii i wydarzeń. Zachowuje zatwierdzone decyzje z 12 grudnia, rozdziela nazwy robocze od kanonu i wylicza kwestie do rozstrzygnięcia.
+- **AUDYT STAREJ BIBLII:** odnaleziono w Bibliotece użytkownika `ASHEN_BIBLIA_SWIATA_I_KAMPANII_102A.md` z 2026-12-06. To cenny materiał z rozwinięciem koncepcji ECHO/Splot/ZERO i starć 1–50, ale nie jest w całości zatwierdzonym kanonem; jej proponowane czasy Anomalii 12/24/72/72/72 nie obowiązują (aktualne 12/24/36/48/72). Starej Biblii nie usuwano ani nie nadpisywano.
+- **OBOWIĄZEK PRZY KOLEJNYCH USTALENIACH FABULARNYCH:** aktualizować zarówno ten dziennik projektowy, jak i `docs/ASHEN_BIBLIA_SWIATA.md`, odróżniając zatwierdzenie od implementacji i od testów.
+- **STAN:** tylko dokumentacja; bez zmian kodu, save'ów, grafik i Supabase. Otwarty pozostaje wybór nazw geograficznych, genezy Upadku, organizacji oraz szczegółów pierwszych questów.
