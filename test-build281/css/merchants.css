@@ -392,23 +392,23 @@
 
 /* Złomiarz V2: niezależne tła obrazów dla wszystkich pięciu poziomów; naprawa pustego podglądu. */
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper.level-1{
- background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-01.webp?v=scrapper-show-20261212')!important;
+ background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-01.webp?v=scrapper-clean-series-20261212-v2')!important;
  background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;
 }
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper.level-2{
- background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-02.webp?v=scrapper-show-20261212')!important;
+ background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-02.webp?v=scrapper-clean-series-20261212-v2')!important;
  background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;
 }
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper.level-3{
- background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-03.webp?v=scrapper-show-20261212')!important;
+ background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-03.webp?v=scrapper-clean-series-20261212-v2')!important;
  background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;
 }
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper.level-4{
- background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-04.webp?v=scrapper-show-20261212')!important;
+ background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-04.webp?v=scrapper-clean-series-20261212-v2')!important;
  background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;
 }
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper.level-5{
- background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-05.webp?v=scrapper-show-20261212')!important;
+ background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-05.webp?v=scrapper-clean-series-20261212-v2')!important;
  background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;
 }
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper::before{display:none!important;content:none!important}
