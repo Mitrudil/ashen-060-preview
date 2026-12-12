@@ -154,3 +154,10 @@
 - **PUBLIKACJA GRAFIK**: przygotowano paczkę z działającym wzorcem poprawionego aktualizatora PowerShell V2: `ASHEN_Jastrzab_Ruin_GitHub_Jeden_Klik.zip`. Uruchomić `START - WRZUC JASTRZEBIA NA GITHUB.cmd`; automat wrzuci trzy grafiki do repozytorium i wykona commit. **Nie potwierdzono publikacji obrazów na GitHubie przed uruchomieniem aktualizatora.**
 - Sprawdzono nazwy i zawartość ZIP, ścieżki assetów, a także obecność pobranych sześciu grafik Szczura i Lisa na gałęzi `main`.
 - Następne gatunki do wykonania graficznie: Wilk popiołów, Sowa milczenia, Waran skażenia. Nie zwiększać wizualnego szumu; wszystkie głowy/pyski/dzioby w prawo.
+
+### 2026-12-12 — Jastrząb opublikowany, Wilk przygotowany
+- **POTWIERDZONE W DRZEWIE GITHUB:** `companion-hawk-1.webp`, `companion-hawk-2.webp`, `companion-hawk-3.webp` w `test-build281/assets/rosters/`. Wcześniej potwierdzono też wszystkie trzy grafiki szczura i lisa; razem 9 plików.
+- **WILK POPIOŁÓW:** komplet trzech grafik (profil w prawo, bez gogli; etap I lekka uprząż, II wyraźny sprzęt wyprawowy, III pancerz barkowy i ekwipunek bojowy). Trzy osobne pliki WebP: `companion-wolf-{1,2,3}.webp`.
+- **KOD WDROŻONY:** mechanizm `companionArt` obsługuje Wilka, pokazuje placeholder, gdy plik niedostępny; commit `6266935`, odświeżenie cache `3fd6ba4`.
+- **PACZKA LOKALNA DO WGRANIA:** `ASHEN_Wilk_Popiolow_GitHub_Jeden_Klik.zip` zawiera obrazy i poprawiony aktualizator PowerShell, taki sam schemat jak pomyślnie użyty przy Jastrzębiu. Wymaga jednorazowego uruchomienia przez użytkownika; **nie oznaczać jako opublikowane do momentu potwierdzenia w drzewie GitHub**.
+- **POZOSTAŁE DO ZROBIENIA:** Sowa milczenia i Waran skażenia; ich mechaniki specjalne nie zostały jeszcze w pełni podłączone. Zachować wspólny kierunek głów w prawo i brak gogli.
