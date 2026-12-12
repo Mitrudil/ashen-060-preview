@@ -98,3 +98,42 @@
 @media(max-width:590px){
  .ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .premium-choices.vehicles{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* Build 281: nowe pojazdy oczekujace na grafiki oraz 3 nieaktywne transporty anomalijne. */
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-art-pending{
+ width:100%;height:100%;min-height:145px;box-sizing:border-box;display:flex;
+ flex-direction:column;align-items:center;justify-content:center;gap:8px;
+ padding:12px;text-align:center;background:radial-gradient(ellipse at 48% 32%,#25302d 0%,#111819 55%,#090f12 100%);color:#e5c99d;
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-art-symbol{
+ font-size:clamp(35px,4vw,60px);line-height:1;filter:grayscale(.4) drop-shadow(0 6px 6px #000b)
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-art-pending strong{
+ font:700 13px/1.35 Georgia,serif;letter-spacing:.04em
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-art-pending small{
+ color:#aab5ab;font:700 10px/1.4 Georgia,serif;letter-spacing:.03em
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-soon{
+ opacity:.82;cursor:default
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-soon .premium-choice-image{
+ display:flex!important;align-items:stretch
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-soon-preview{
+ width:100%;height:100%;min-height:145px;aspect-ratio:auto;box-sizing:border-box;
+ border:1px solid #374640;border-radius:0
+}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-soon .premium-choice-body h3{color:#d8cab1}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-soon .premium-foot{margin-top:auto}
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-vehicle-soon .premium-foot button:disabled{
+ width:100%;opacity:.72!important;
+ border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;
+ border-image-width:9px 13px!important;
+ border-image-repeat:stretch!important;
+ border-width:9px 13px!important;border-style:solid!important;border-color:transparent!important;
+ background:transparent!important;border-radius:0!important;
+ color:#ceb991!important;font:700 13px/1.2 Georgia,serif!important;
+ min-height:45px;padding:8px 13px!important;cursor:default!important
+}
