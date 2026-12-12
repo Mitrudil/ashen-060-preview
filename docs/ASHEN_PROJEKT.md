@@ -568,3 +568,12 @@
 - **ZASADA PROJEKTOWA:** lokacje gry mają mieć sens w geografii i logistyce świata: Ruiny osiedla, Stary szpital, Posterunek wojskowy, przemysł Aktu II i lokalizacje Anomalii. Między obszarami istnieją drogi, linie kolejowe, rzeki oraz szlaki zaopatrzenia; otwieranie dalszych terenów stopniowo wraz z fabułą, bez trwałego blokowania indywidualnej kampanii przez wydarzenia online.
 - **OTWARTE:** finalna nazwa regionu, nazwy miejscowości i osad, skala i mapa obszaru, położenie głównej kryjówki, rodzaj klimatu, nazwane grupy NPC, dokładne przypisanie rozdziałów/bossów do miejsc, prawdziwa przyczyna Upadku i data kalendarzowa. Wszystkie powyższe szczegóły pozostają propozycją.
 - **STAN:** aktualizacja dokumentacji koncepcyjnej wyłącznie; bez zmian kodu gry, assetów, bazy danych i zapisów.
+
+
+### 2026-12-12 — zróżnicowany krajobraz oraz rozwój regionów ASHEN (ZATWIERDZONY KIERUNEK)
+- **ZATWIERDZONE:** autorski region ASHEN inspirowany Europą Środkowo-Wschodnią ma być krajobrazowo zróżnicowany: miasta, przemysł, lasy, góry, rzeki, mokradła i wsie. Nie dominują wyłącznie fabryki ani wyłącznie dzika przyroda.
+- **POPRZEDNIE ZASADY BEZ ZMIAN:** Upadek 40–60 lat temu; pięć aktów; kampania indywidualna z wyborami w jednym kanonie; globalne wydarzenia; Akt II „Żelazne Prawo” o ludziach, najemnikach, rafineriach, bez przedwczesnego wątku zarodników. Istniejące lokacje, bossowie i mechanika Anomalii pozostają nietknięte.
+- **ROBOCZY PLAN MIEJSC (NIEZATWIERDZONE NAZWY):** Popielne Niziny (wsie, las, blokowiska, osady), Żelazny Pas (huty, rafinerie, kolej), Martwe Dorzecze (rzeki, kanały, mokradła i zakłady chemiczne), Góry Milczenia (tunele, kopalnie, schrony), Ziemie Rezonansu (zakłócenia/anomalne obszary). Proponowane ważne punkty: Ostoja (osada startowa), Węzeł (centralny handel i kolej), Czerwony Plac, Czarne Piece, Izolatorium, Stacja Zero (tajemnica wymagająca dopracowania).
+- **GEOGRAFIA FUNKCJONALNA:** drogi, mosty, linie kolejowe, rzeczne przeprawy i konwoje mają wiązać handel, frakcje i wydarzenia, nie tylko dekorować mapę. Użytkownik zatwierdził zróżnicowanie świata, ale nie akceptował jeszcze nazw ani rozmieszczenia poszczególnych obszarów i osad.
+- **OTWARTE:** dokładna mapa, skala odległości, przydział lokacji i bossów, granice obszarów, stałe osadnictwo i infrastruktura, finalne nazwy, struktura organizacji, przedwojenna historia.
+- **STAN:** dopisano koncepcję i zatwierdzone zróżnicowanie do dokumentacji, bez zmian kodu, grafik, save'ów i Supabase.
