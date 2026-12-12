@@ -184,3 +184,9 @@
 - **PUBLIKACJA BINARIÓW:** bezpośrednia próba użycia lokalnego Git nie powiodła się z powodu braku rozpoznawania `github.com` w środowisku roboczym; GitHub konektor obsługuje zapisy tekstowe, lecz nie pobiera bezpośrednio plików z lokalnego kontenera. Z tego powodu użyto zapasowego aktualizatora. **NIE TWIERDZIĆ**, że obrazy są już w repo, zanim zostanie wykonany skrypt.
 - Mechanika „Wywiad i szpiegowanie” dla Sowy pozostaje osobnym zadaniem; sama grafika nie oznacza wdrożenia bonusu.
 - Następny graficzny towarzysz: **Waran skażenia**.
+
+### 2026-12-12 — Sowa opublikowana, Waran w przygotowaniu
+- Potwierdzone w drzewie GitHub `test-build281/assets/rosters/companion-owl-1.webp`, `companion-owl-2.webp`, `companion-owl-3.webp` (sha odpowiednio `673ec2f`, `3b19ba8`, `e582d6f`); użytkownik potwierdził sukces aktualizatora. Łącznie 15 opublikowanych grafik nowej szóstki (szczur/lis/jastrząb/wilk/sowa).
+- Waran skażenia: powstały wstępne realistyczne koncepcje bazowe wielkiego warana z łuskami oliwkowo-szarymi, bliznami, żółtawym okiem i pyskiem w prawo; najprostszy etap to skórzana uprząż i jedna sakwa.
+- Kolejne generacje dla etapów II/III omyłkowo przedstawiały sowę lub stylistykę pixel-art; **odrzucone**, nie publikować ich jako Warana. Trzy docelowe pliki `companion-monitor-{1,2,3}.webp` NIE są jeszcze gotowe.
+- Nadal obowiązuje stała anatomia, bez gogli; etap II wyposażenie ochronne, etap III wyraźnie rozwinięta ochrona przed anomaliami. Wymaga ukończenia ilustracji, przygotowania plików, podłączenia i publikacji.
