@@ -390,3 +390,11 @@
 - **ZATWIERDZONE:** trzy dodatkowe, całkowicie autorskie bestie Anomalii zaprojektujemy później. Na razie mają istnieć w Towarzyszach jedynie jako **trzy osobne nieaktywne kafelki „DOSTĘPNE WKRÓTCE”**, na wzór modułów poziomu 2 Kryjówki. Bez ustalonych nazw, poziomów, statystyk, mechanik zdobywania i treningu.
 - **WDROŻONE W KODZIE:** poniżej aktualnej kolekcji Towarzyszy znajduje się osobna sekcja „Przyszłe bestie Anomalii”, trzy numeryczne zapowiedzi „Nieodkryta bestia 01/02/03”, bez aktywnych przycisków. Nie są dopisywane do `COMPANIONS`, więc licznik nadal oznacza **12 rzeczywistych gatunków**, a nie 15. Nie naruszono bonusów, danych gracza, sortowania ani poziomowania zwierząt.
 - Kod UI: `1d3facf`; styl (ramki ASHEN i wygląd „wkrótce” analogiczny do Kryjówki): `eff409d`; cache strony: `fad5606`. Wymaga sprawdzenia wyglądu w przeglądarce; nie twierdzić, że nowe trzy bestie są odblokowane.
+
+
+### 2026-12-12 — Transport: ramki i przyciski w graficznym stylu ASHEN (Build 281)
+- Użytkownik zdecydował, że po ukończeniu kolekcji Towarzyszy następnym etapem są ramki i przyciski Transportu; tylko wygląd, bez zmian pojazdów, modułów, kosztów i bonusów.
+- **WDROŻONE W KODZIE:** nowy arkusz `test-build281/css/transport.css` (commit `3b73f04`) przenosi na ekran Transportu ten sam zaakceptowany system dziewięcioczęściowej grafiki `panel-metal.webp` co w Towarzyszach. Obejmuje nagłówek, aktywny pojazd, karty pojazdów, sekcję modułów i trzy karty modułów, a także ramki testowe. Używa rzeczywistych assetów `buttons-v121/normal.webp`, `hover.webp`, `selected.webp` dla wyboru/aktywacji pojazdów, ulepszeń i przełączania etapów. Nie zastępuje ramek i przycisków samą dekoracją CSS.
+- Arkusz ograniczony jest do widoku `ashen-premium-screen:has(.premium-choices.vehicles)`, aby nie zmieniać Towarzyszy ani innych ekranów. Ma responsywny układ 3/2/1 kolumn oraz zmniejszony układ aktywnego pojazdu na telefonach.
+- **CACHE/PUBLIKACJA:** dodano arkusz po `companions.css` do `test-build281/index.html`, commit `bc2761a`. Żaden mechanizm pojazdów, poziomowania, treningów i zapisów nie został zmieniony.
+- **DO WERYFIKACJI:** sprawdzić w przeglądarce przyciski, wszystkie karty, moduły, duży podgląd pojazdu i układ na telefonie; w razie potrzeby skorygować odstępy. Zakres zmian ograniczony do stylów.
