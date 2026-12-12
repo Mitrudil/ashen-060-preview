@@ -408,7 +408,7 @@
  background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;
 }
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper.level-5{
- background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-05.webp?v=scrapper-original-hq-20261212-v3')!important;
+ background-image:linear-gradient(90deg,rgba(8,10,10,.48),rgba(8,10,10,.02)),url('../assets/merchants-v1/scrapper-05.webp?v=scrapper-hall-level5-v4')!important;
  background-size:cover!important;background-position:center 25%!important;background-repeat:no-repeat!important;
 }
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper::before{display:none!important;content:none!important}
