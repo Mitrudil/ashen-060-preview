@@ -209,3 +209,11 @@
 - **NOWA DECYZJA UŻYTKOWNIKA:** gdy dopasowanie dotychczasowych ilustracji do wspólnego formatu lub tła mogłoby obniżyć jakość, należy zaprojektować **nowe obrazy od podstaw**. Nie rozciągać, deformować ani mechanicznie przerabiać istniejących grafik tylko po to, by spełniły wymiar.
 - Standard docelowy pozostaje: 1672 × 941 px, jednolite ciemne tło jak u Szczura i Lisa, pełna sylwetka, głowy w prawo, trzy etapy tego samego zwierzęcia z progresją wyłącznie ekwipunku, bez gogli.
 - Akceptacja jakości i spójności ma pierwszeństwo przed tempem publikacji. Dotychczasowe obrazy pozostają w grze do czasu zatwierdzenia zamienników.
+
+### 2026-12-12 — seria ujednolicona Jastrząb + Wilk: 6 obrazów
+- NOWE, osobno wygenerowane serie Jastrzębia ruin i Wilka popiołów po trzy etapy, każda ilustracja **1672 × 941 px, WebP**, ciemne neutralne tło zgodne ze wzorcem Szczura i Lisa, głowa/pysk w prawo, bez gogli. Nie wykonano deformującego przeskalowania starych grafik.
+- Jastrząb: wersja I lekka uprząż, II sprzęt zwiadowczy, III dodatkowe pancerze i ładownice. Wilk: I lekka uprząż, II wyposażenie ochronne i torby, III rozbudowany pancerz i wyposażenie bojowe. Nowe serie są wstępnie gotowe; **użytkownik nie dokonał jeszcze ostatecznej oceny wizualnej**.
+- PLIK: `ASHEN_Jastrzab_Wilk_Nowy_Standard_Jeden_Klik.zip` zawiera 6 WebP w `grafiki_jastrzab_wilk.zip` i jednoklikowy aktualizator PowerShell. Docelowe ścieżki: `test-build281/assets/rosters/companion-{hawk,wolf}-{1,2,3}.webp`.
+- **Bezpośrednia publikacja z lokalnego kontenera nie powiodła się**: próba Git zakończyła się DNS `Could not resolve host: github.com`; zmiany tekstowe kodu można publikować konektorem GitHub, lecz brak sprawdzonego mostu do przesłania bajtów WebP. W pierwszej kolejności podjęto bezpośrednią próbę zgodnie z życzeniem użytkownika; zapasowo przygotowano aktualizator.
+- **KOD GOTOWY**: zaktualizowano URL obrazów w `companionArt` oraz parametry cache (`761091b`, `2483630`). **Grafiki nadal wymagają uruchomienia aktualizatora i potwierdzenia ich SHA w repozytorium; nie opisywać jako opublikowanych**.
+- Kolejne prace: ujednolicona Sowa milczenia, potem Waran skażenia i kontrola czterech wcześniejszych towarzyszy.
