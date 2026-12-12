@@ -173,37 +173,60 @@
  .ashen-premium-shell .ashen-merchant-offer > div:last-child{align-items:stretch}
 }
 
-/* ASHEN Handlarze V3 — osobne ilustracje stanowisk; starszy asset daje bezpieczne tło
-   na publikacji Pages, dopóki pliki WebP nie znajdą się w katalogu assets/merchants-v1. */
+/* V3.2 — uporządkowany interfejs, z wykorzystaniem istniejących assetów ASHEN. */
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-tab{
+ padding:16px 21px!important;min-height:84px;
+ transition:transform .13s ease,filter .13s ease;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-tab.active{
+ filter:brightness(1.15);
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-tab.active::before{
+ filter:brightness(1.45) sepia(.1) saturate(1.15);
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-tab:hover:not(.active){
+ filter:brightness(1.2);transform:translateY(-1px);
+}
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene{
- background-size:cover,cover,cover!important;
- background-position:center!important;
- background-repeat:no-repeat!important;
-}
-.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper{
- background-image:linear-gradient(90deg,rgba(7,11,12,.48),rgba(7,11,12,.04)),
- url('../assets/merchants-v1/scrapper-01.avif'),
- linear-gradient(180deg,#13191b,#27201a)!important;
-}
-.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer{
- background-image:linear-gradient(90deg,rgba(7,11,12,.48),rgba(7,11,12,.04)),
- url('../assets/merchants-v1/armorer-01.avif'),
- linear-gradient(180deg,#13191b,#27201a)!important;
-}
-.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-broker{
- background-image:linear-gradient(90deg,rgba(7,11,12,.48),rgba(7,11,12,.04)),
- url('../assets/merchants-v1/broker-01.avif'),
- linear-gradient(180deg,#13191b,#27201a)!important;
+ background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
+ min-height:310px;
 }
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene::before{display:none!important}
-
-/* V3.1 live illustrations: one dedicated image per trader, no warehouse fallback. */
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-scrapper{
- background-image:linear-gradient(90deg,rgba(8,10,10,.48) 0%,rgba(8,10,10,.05) 80%),url('../assets/merchants-v1/scrapper-01.avif')!important;
+ background-image:linear-gradient(90deg,rgba(8,10,10,.47) 0%,rgba(8,10,10,.04) 86%),url('../assets/merchants-v1/scrapper-01.avif')!important;
 }
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-armorer{
- background-image:linear-gradient(90deg,rgba(8,10,10,.48) 0%,rgba(8,10,10,.05) 80%),url('../assets/merchants-v1/armorer-01.avif')!important;
+ background-image:linear-gradient(90deg,rgba(8,10,10,.47) 0%,rgba(8,10,10,.04) 86%),url('../assets/merchants-v1/armorer-01.avif')!important;
 }
 .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene.merchant-broker{
- background-image:linear-gradient(90deg,rgba(8,10,10,.48) 0%,rgba(8,10,10,.05) 80%),url('../assets/merchants-v1/broker-01.avif')!important;
+ background-image:linear-gradient(90deg,rgba(8,10,10,.47) 0%,rgba(8,10,10,.04) 86%),url('../assets/merchants-v1/broker-01.avif')!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene-caption{
+ background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.56) 65%,transparent);
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-stock{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-stock > h3,
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-stock > p{
+ grid-column:1/-1;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer{
+ margin:4px 0;min-height:76px;gap:12px;padding:13px 15px!important;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer > div:first-child{
+ flex:1 1 auto;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-development button.primary{
+ margin-top:12px;
+}
+@media(max-width:1050px){
+ .ashen-premium-shell .ashen-merchant-page .ashen-merchant-stock{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+ .ashen-premium-shell .ashen-merchant-page .ashen-merchant-scene{min-height:245px}
+}
+@media(max-width:700px){
+ .ashen-premium-shell .ashen-merchant-page .ashen-merchant-tab{min-height:65px}
+ .ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer{min-height:68px}
 }
