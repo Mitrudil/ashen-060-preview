@@ -307,3 +307,9 @@
 - Po potwierdzeniu publikacji Psa przygotowano osobną grafikę **etapu II Kruka**: czarny ptak z chłodnym połyskiem, blizną pod okiem, dziób w prawo; rozbudowana skórzana uprząż, sakwa, mapnik, dwie fiolki i lekki sprzęt łączności. Zachowano pojedynczy kadr na ciemnym tle, bez gogli.
 - Dwie kolejne próby uzyskania etapu III Kruka wygenerowały omyłkowo Psa tropiciela. **Wyniki odrzucono**. Etap III Kruka pozostaje niegotowy; ani plików Kruka, ani mechaniki w repozytorium nie podmieniono.
 - Aktualny zakres prac: ujednolicona seria Kruka I/II przygotowana koncepcyjnie, do publikacji wymagany jeszcze pojedynczy obraz III, kontrola spójności i komplet trzech WebP 1672×941. Następny graficzny towarzysz: Dzik pustkowi.
+
+### 2026-12-12 — Kruk zwiadowca: 3 osobne obrazy ukończone
+- Trzy osobno wygenerowane grafiki Kruka zwiadowcy: I lekka skórzana uprząż i jedna sakwa, II dodatkowy sprzęt wywiadowczy (mapnik, fiolki, łączność), III elitarny zwiadowca (osłona skrzydła, powiększony bagaż, kompas, luneta, czerwone elementy materiałowe). Niezmienna anatomia: czarne pióra o chłodnym połysku, blizna przy oku, dziób w prawo. Bez gogli.
+- Każdy gotowy WebP 1672×941: `companion-raven-1.webp` 159506 B, `companion-raven-2.webp` 140644 B, `companion-raven-3.webp` 166088 B. Etap III miał źródłowo 1671×941, dodano jeden piksel skrajnego tła bez skalowania postaci. Brak wycinania z plansz.
+- PACZKA: `ASHEN_Kruk_Zwiadowca_Nowy_Standard_Jeden_Klik.zip` zawiera `grafiki_kruk.zip` i jednoklikowy PowerShell. Kod podłączony: `ab29897`, zmiana cache w index: `81b4235`. **Binaria nadal do opublikowania przez aktualizator, nie zostały potwierdzone w GitHub.**
+- Następny do odnowienia: **Dzik pustkowi**. Dopiero po publikacji jego 3 obrazów i Kruka będzie komplet 30 nowych grafik w 10 gatunkach. Mechaniki pozostają poza zakresem wymiany assetów.
