@@ -134,3 +134,9 @@
 - **WDROŻONY KOD UI:** w kolekcji każdy gatunek ma przyciski podglądu etapów I/II/III oraz duże okno, które nie zmienia statystyk ani nie wykonuje treningu. Komity `9cc99a7` (JS), `9b4e7a9` (CSS), `33e69da` (cache).
 - **JASTRZĄB RUIN:** przygotowana pierwsza koncepcja graficzna (ptak zwrócony w prawo, bez gogli), jeszcze niezaakceptowana i nieopublikowana w grze. Następne etapy graficzne Jastrzębia nadal do opracowania.
 - **OTWARTE:** dostarczyć sześć WebP do repozytorium i uaktywnić istniejące sloty w `companionArt`; przetestować działający podgląd w przeglądarce (syntaktycznie poprawny, bez pełnego testu manualnego). Następnie ukończyć ilustracje Jastrzębia.
+
+### 2026-12-12 — diagnostyka przesyłania grafik GitHub
+- Narzędzie GitHub `create_file/update_file` obsługuje jedynie tekst UTF-8. GitHub `create_blob` przyjmuje również base64, ale pliki binarne znajdują się w środowisku roboczym i nie istnieje w dostępnych integracjach automatyczna ścieżka przekazania bajtów lokalnego pliku do argumentu konektora GitHub. Nie jest to dowód braku uprawnień do repo.
+- 6 grafik Szczura i Lisa dostępnych w paczce `ASHEN_Towarzysze_Grafiki_Szczur_Lis.zip` (ścieżki `test-build281/assets/rosters/companion-{rat,fox}-{1,2,3}.webp`). Do wrzucenia przez stronę GitHub „Upload files” do `test-build281/assets/rosters/` (wgrać po rozpakowaniu, nie sam ZIP).
+- **Kod podłączony**: `companionArt` próbuje odczytać wymienione pliki, a jeśli zwrócą błąd, pokazuje dotychczasowe placeholders. Po przesłaniu sześciu WebP obrazy powinny pojawić się automatycznie; jest wersjonowanie cache. Commity: `405dde7` (JS), `ceffec3` (CSS), `ae8decd` (index).
+- Walidacja składni JS OK; faktycznej obecności binariów w GitHub nie potwierdzono — nadal **DO WGRANIA**. Powinno być potwierdzone po rzeczywistym pojawieniu się plików w drzewie repo.
