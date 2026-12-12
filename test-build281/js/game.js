@@ -2897,11 +2897,13 @@ const COMPANIONS={
  cat:{name:'Kot cieni',desc:'Cichy szabrownik wyszukujący złom i drobiazgi.',icon:'🐈'},
  raven:{name:'Kruk zwiadowca',desc:'Rozpoznaje teren i pomaga zdobywać doświadczenie.',icon:'🐦'},
  rat:{name:'Szczur kanałowy',desc:'Zwinny zbieracz części. Podczas zwycięskich wypraw ma szansę odnaleźć dodatkowe materiały: mechaniczne, elektroniczne lub chemiczne.',icon:'🐀'},
+ fox:{name:'Lis pustkowi',desc:'Sprytny poszukiwacz ukrytych schowków. Po zwycięskiej wyprawie może odnaleźć dodatkowe kredyty.',icon:'🦊'},
+ owl:{name:'Sowa ruin',desc:'Czujna obserwatorka ruin. Po zwycięskiej wyprawie może przynieść dodatkowe środki medyczne.',icon:'🦉'},
  boar:{name:'Dzik pustkowi',desc:'Wytrzymały obrońca. Zwiększa pancerz i zdolność unikania ran.',icon:'🐗'}
 };
-const PET_BONUSES={dog:[12,18,25],cat:[10,15,20],raven:[8,12,16],rat:[15,25,35],boar:[2,4,6]};
-const COMPANION_UNLOCK_LEVEL={cat:1,rat:3,dog:5,raven:10,boar:15};
-const COMPANION_TRAIN_LEVEL={cat:[3,8,15],rat:[5,10,17],dog:[7,12,20],raven:[12,18,25],boar:[17,23,30]};
+const PET_BONUSES={dog:[12,18,25],cat:[10,15,20],raven:[8,12,16],rat:[15,25,35],fox:[12,22,32],owl:[12,20,30],boar:[2,4,6]};
+const COMPANION_UNLOCK_LEVEL={cat:1,rat:3,dog:5,fox:8,raven:10,boar:15,owl:20};
+const COMPANION_TRAIN_LEVEL={cat:[3,8,15],rat:[5,10,17],dog:[7,12,20],fox:[10,16,24],raven:[12,18,25],boar:[17,23,30],owl:[22,28,35]};
 const COMPANION_TRAIN_PET_LEVEL=[2,4,6];
 const COMPANION_TRAIN_COST=[{credits:200,scrap:60,parts:10},{credits:450,scrap:120,parts:20},{credits:900,scrap:240,parts:40}];
 function companionStage(id=companionId()){if(!id)return -1;const n=Number(state.companionLevels?.[id]);return Number.isFinite(n)?Math.max(-1,Math.min(2,Math.trunc(n))):-1}
@@ -2927,11 +2929,11 @@ function companionBonus(id=companionId()){
  if(!id||!PET_BONUSES[id])return '';
  const n=petPower(id),shown=Number(n.toFixed(1));
  if(companionStage(id)<0)return 'Trening I: nieaktywny';
- return id==='dog'?`${Math.min(100,shown)}% szans na dodatkowy łup`:id==='cat'?`+${shown}% złomu`:id==='raven'?`+${shown}% doświadczenia`:id==='rat'?`${Math.min(100,shown)}% szans na dodatkowe materiały`:`+${shown} pancerza i uniku`;
+ return id==='dog'?`${Math.min(100,shown)}% szans na dodatkowy łup`:id==='cat'?`+${shown}% złomu`:id==='raven'?`+${shown}% doświadczenia`:id==='rat'?`${Math.min(100,shown)}% szans na dodatkowe materiały`:id==='fox'?`${Math.min(100,shown)}% szans na kredyty`:id==='owl'?`${Math.min(100,shown)}% szans na dodatkowe leki`:`+${shown} pancerza i uniku`;
 }
 function companionArt(id,stage=companionStage(id)){
  // Szczur ma komplet trzech przygotowanych slotow; podmieniamy wyłącznie ilustracje przy ich akceptacji.
- if(id==='rat'){const n=Math.max(1,Math.min(3,Number(stage)+1||1));return `<div class="ashen-pet-art-placeholder ashen-pet-art-rat" role="img" aria-label="Szczur kanałowy — grafika etapu ${n} w przygotowaniu"><span class="ashen-pet-placeholder-glyph" aria-hidden="true">🐀</span><span class="ashen-pet-placeholder-name">SZCZUR KANAŁOWY</span><span class="ashen-pet-placeholder-step">ETAP ${n} · GRAFIKA W PRZYGOTOWANIU</span></div>`;}
+ if(['rat','fox','owl'].includes(id)){const n=Math.max(1,Math.min(3,Number(stage)+1||1));return `<div class="ashen-pet-art-placeholder ashen-pet-art-${id}" role="img" aria-label="${COMPANIONS[id].name} — grafika etapu ${n} w przygotowaniu"><span class="ashen-pet-placeholder-glyph" aria-hidden="true">${COMPANIONS[id].icon}</span><span class="ashen-pet-placeholder-name">${escape(COMPANIONS[id].name.toLocaleUpperCase('pl-PL'))}</span><span class="ashen-pet-placeholder-step">ETAP ${n} · GRAFIKA W PRZYGOTOWANIU</span></div>`;}
  return COMPANIONS[id]?`<img src="./assets/rosters/companion-${id}-${Math.max(1,stage+1)}.webp?v=${APP_VERSION}" alt="${COMPANIONS[id].name}, etap ${stage+1}" loading="lazy">`:'<span>🐾</span>';
 }
 function vehicleArt(id,stage=0){return VEHICLES.some(v=>v.id===id)?`<img src="./assets/rosters/vehicle-${id}-${id==='foot'?1:stage+1}.webp?v=${APP_VERSION}&load=${VEHICLE_ART_LOAD_TOKEN}" alt="${escape((VEHICLES.find(v=>v.id===id)||{}).name||id)}${id==='foot'?'':`, etap ${stage+1}`}" loading="lazy">`:'<span class="ashen-onfoot">🥾</span>'}
@@ -3204,8 +3206,16 @@ function finish(){
   state.materials[key]=(Number(state.materials[key])||0)+quantity;
   ratMaterials[key]=quantity;
  }
- if(result.won)gainCompanionXp(({ruins:12,hospital:23,outpost:35}[loc.id]||12));
- let levels=levelUp();const story=storyForExpedition(loc.id);state.reports.unshift({equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date().toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels});
+ // Lis i sowa otrzymują jedno niezależne losowanie tylko po zwycięstwie.
+  const companionFinds={credits:0,medical:0};
+  if(result.won&&companionId()==='fox'&&companionStage('fox')>=0&&Math.random()<Math.min(1,petPower('fox')/100)){
+    const found=rand(20,50);state.credits+=found;companionFinds.credits=found;
+  }
+  if(result.won&&companionId()==='owl'&&companionStage('owl')>=0&&Math.random()<Math.min(1,petPower('owl')/100)){
+    const found=rand(1,2);state.materials.medical=(Number(state.materials.medical)||0)+found;companionFinds.medical=found;
+  }
+  if(result.won)gainCompanionXp(({ruins:12,hospital:23,outpost:35}[loc.id]||12));
+ let levels=levelUp();const story=storyForExpedition(loc.id);state.reports.unshift({equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date().toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,companionFinds,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels});
  state.reports=state.reports.slice(0,30);state.mission=null;state.missionOutcomePending=true;
  message=''; // Pełny raport wyprawy jest już wyświetlany na ekranie Wypraw.
  save()
@@ -3357,7 +3367,7 @@ function character(){let a=attrs();const comp=companionId()?COMPANIONS[companion
 function companionTrainingDetails(id){
  if(!COMPANIONS[id]||!isCompanionOwned(id))return '';
  const step=companionStage(id)+1;
- const label={dog:'Szansa na dodatkowy łup',cat:'Więcej złomu',raven:'Więcej doświadczenia',rat:'Szansa na dodatkowe materiały',boar:'Pancerz i unik'}[id];
+ const label={dog:'Szansa na dodatkowy łup',cat:'Więcej złomu',raven:'Więcej doświadczenia',rat:'Szansa na dodatkowe materiały',fox:'Szansa na kredyty',owl:'Szansa na dodatkowe leki',boar:'Pancerz i unik'}[id];
  if(step>=3)return '<div class="ashen-companion-next completed"><strong>✓ Trening ukończony</strong><small>Wszystkie trzy etapy rozwoju zostały odblokowane.</small></div>';
  const req=companionTrainRequirements(id);
  if(!req)return '';
@@ -3438,11 +3448,12 @@ function missionRewardSummary(r){
  const supplies=r.supplies&&typeof r.supplies==='object'?r.supplies:{};
  const provisions=['food','water','medical'].reduce((sum,key)=>sum+Math.max(0,Number(supplies[key])||0),0);
  const ratFinds=r.ratMaterials&&typeof r.ratMaterials==='object'?Object.entries(r.ratMaterials).filter(([k,v])=>['czesci','elektronika','tworzywo'].includes(k)&&Number(v)>0):[];
+  const foxCredits=Math.max(0,Number(r.companionFinds?.credits)||0),owlMedical=Math.max(0,Number(r.companionFinds?.medical)||0);
  const special=r.special&&typeof r.special==='object'?r.special:{};
  const rare= Math.max(0,Number(special.cores)||0)+Math.max(0,Number(special.schematics)||0);
  const n= drops.length;
  const label=n===1?'przedmiot':n>=2&&n<=4?'przedmioty':'przedmiotów';
- return `<div class="mission-reward-summary" aria-label="Podsumowanie zdobyczy"><span class="${n?'earned':'empty'}">▣ ${n} ${label} ekwipunku</span><span>🥫 ${provisions} zapasów</span>${rare?`<span>◈ ${rare} rzadkich zasobów</span>`:''}${ratFinds.length?`<span>🐀 ${ratFinds.map(([k,v])=>`+${Math.floor(Number(v))} ${escape(materialLabels[k]||k)}`).join(' · ')} · Szczur kanałowy</span>`:''}${!r.won?'<span class="empty">↩ Bez gwarantowanego łupu</span>':''}</div>`;
+ return `<div class="mission-reward-summary" aria-label="Podsumowanie zdobyczy"><span class="${n?'earned':'empty'}">▣ ${n} ${label} ekwipunku</span><span>🥫 ${provisions} zapasów</span>${rare?`<span>◈ ${rare} rzadkich zasobów</span>`:''}${ratFinds.length?`<span>🐀 ${ratFinds.map(([k,v])=>`+${Math.floor(Number(v))} ${escape(materialLabels[k]||k)}`).join(' · ')} · Szczur kanałowy</span>`:''}${foxCredits?`<span>🦊 +${foxCredits} kredytów · Lis pustkowi</span>`:''}${owlMedical?`<span>🦉 +${owlMedical} środków medycznych · Sowa ruin</span>`:''}${!r.won?'<span class="empty">↩ Bez gwarantowanego łupu</span>':''}</div>`;
 }
 function missionStoryBody(r){
  const lost='Starcie kończy się odwrotem. Udało ci się przeżyć, lecz nie zdobyto gwarantowanego łupu z wyposażenia.';
