@@ -176,3 +176,11 @@
 ### 2026-12-12 — potwierdzenie publikacji poprawionego Wilka
 - Potwierdzono w drzewie gałęzi `main` trzy grafiki `test-build281/assets/rosters/companion-wolf-{1,2,3}.webp` po udanym aktualizatorze PowerShell V2. Aktualne SHAs blobów: `f37391b`, `2105150`, `6b4d15a` (rozmiary 208514/217970/224376 bajtów).
 - Użytkownik potwierdził sukces publikacji; ocena wyglądu w przeglądarce nadal pozostaje po jego stronie. Kolejny planowany gatunek do grafik: **Sowa milczenia**, potem **Waran skażenia**.
+
+### 2026-12-12 — Sowa milczenia, trzy osobne ilustracje
+- Przygotowano trzy **osobne** obrazy Sowy milczenia `companion-owl-1.webp` / `companion-owl-2.webp` / `companion-owl-3.webp`. Niezmienny typ ptaka, głowa i dziób w prawo; kolejne poziomy: podróżny z jedną torbą / wyposażenie rozpoznawcze / opancerzony elitarny zwiadowca. Bez gogli. Do obrazów nie używano wycinków z plansz porównawczych.
+- Obrazy w paczce lokalnej `ASHEN_Sowa_Milczenia_GitHub_Jeden_Klik.zip`, do publikacji w `test-build281/assets/rosters/`. Aktualizator korzysta z poprawionej funkcji `Invoke-GitCommand` i uwierzytelnienia Git Credential Manager.
+- **KOD PODŁĄCZONY:** `companionArt` wyświetla 3 etapy Sowy i fallback do pola zastępczego, jeśli WebP jest nieobecny. Commit `a2ca0c1`; odświeżenie cache `5d6c830`.
+- **PUBLIKACJA BINARIÓW:** bezpośrednia próba użycia lokalnego Git nie powiodła się z powodu braku rozpoznawania `github.com` w środowisku roboczym; GitHub konektor obsługuje zapisy tekstowe, lecz nie pobiera bezpośrednio plików z lokalnego kontenera. Z tego powodu użyto zapasowego aktualizatora. **NIE TWIERDZIĆ**, że obrazy są już w repo, zanim zostanie wykonany skrypt.
+- Mechanika „Wywiad i szpiegowanie” dla Sowy pozostaje osobnym zadaniem; sama grafika nie oznacza wdrożenia bonusu.
+- Następny graficzny towarzysz: **Waran skażenia**.
