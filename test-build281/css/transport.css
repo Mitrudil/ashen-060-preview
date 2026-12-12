@@ -137,17 +137,3 @@
  color:#ceb991!important;font:700 13px/1.2 Georgia,serif!important;
  min-height:45px;padding:8px 13px!important;cursor:default!important
 }
-
-/* Build 281: 3 osobne obrazy Quada, odpowiedni kadr takze dla aktywnego pojazdu. */
-.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-quad-art-file{
- display:flex;align-items:stretch;justify-content:center;width:100%;height:100%;min-height:145px;overflow:hidden;
-}
-.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-quad-art-file>img{
- display:block;width:100%;height:100%;object-fit:contain;object-position:center;
-}
-.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-quad-art-fallback{
- width:100%;height:100%;min-height:145px;
-}
-.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) .ashen-quad-art-fallback>.ashen-vehicle-art-pending{
- width:100%;height:100%;
-}
