@@ -134,3 +134,93 @@ Poniższy model używa **52 lat po Upadku** jako pomocniczego zegara; dokładna 
 7. Docelowa oprawa: kilka krótkich komiksowych kadrów i dymków/dialogów, potem zwykły interfejs gry, bez długiej, obowiązkowej animacji; rozważyć pomijanie przy ponownych postaciach i archiwum w Kronice.
 
 **NIE USTALONO:** dokładny tytuł prologu, NPC i miejsce startu, szczegóły jego przeszłości, ilość kadrów, wybór pochodzenia czy jedynie archetypu, rozgałęzienia i końcowy zwrot fabularny. Żaden z powyższych nowych elementów nie jest na razie zatwierdzonym kanonem.
+
+
+## XI. Trzy pochodzenia bohatera — ZATWIERDZONY WYBÓR 2026-12-12, PROLOG ROBOCZY
+
+**ZATWIERDZONE:** przy tworzeniu postaci gracz wybiera jedno z trzech pochodzeń: **Wychowanek Szlaków**, **Dziecko Bastionu**, **Uczeń Złomiarza**. Każde ma własną przeszłość, osobne przedstawienie podczas prologu oraz rozpoznawalne skutki późniejszych wyborów. Nie zastępują one trzech istniejących archetypów bojowych **Tropiciel / Strażnik / Technik**, które można zestawiać dowolnie z pochodzeniami. Nie tworzyć osobnych światów ani trzech odrębnych kampanii.
+
+### XI.1. Kręgosłup historii — ROBOCZY
+
+- Główny bohater jest wychowany po Upadku, ma własne imię nadane przez gracza; bez narzuconej płci, wyglądu, „wybraństwa” czy amnezji. **Pochodzenie wyjaśnia przeszłość, a decyzje gracza kształtują przyszłość**.
+- Późniejsze spotkanie trzech ścieżek we wspólnej osadzie na Popielnych Nizinach (nazwa **Ostoja** robocza). To samo wydarzenie: zaginiony zwiadowca, pusty wóz na szlaku, stary odbiornik przechwytujący trzy krótkie impulsy i jeden długi, hasło **„transport osiemnaście”**. Tajemnica dotyczy dokumentów/transportu, a nie od razu zarodników lub przyczyny katastrofy.
+- Wspólny lokalny opiekun/świadek: **Boran** (mechanik), wspólna zwiadowczyni: **Nera** — obie nazwy robocze. Zaginiona osoba nie powinna bez potrzeby zależeć od płci/imienia gracza.
+- Roboczy tytuł **„Szlak osiemnasty”** zamiast „Ostatni sygnał”, aby nie dublować już istniejącej historii Strefy Anomalii. Sam rytm może być świadomym foreshadowingiem istniejących anomalii, ale bez ujawniania genezy.
+- Komiks na później: 3 kadry wspólnego świata, 2–3 kadry osobistego pochodzenia, 3 kadry incydentu w osadzie, następnie interaktywny dialog i proste działania z gry, finał 2–3 kadry. Tekst w Kronice; możliwość pominięcia ponownych projekcji.
+- Gracz powinien spotkać tę samą oś kampanii niezależnie od pochodzenia. Pochodzenie nie zmienia zatwierdzonych bossów ani nie nadaje wartości bojowych przed osobnym bilansem.
+
+### XI.2. Pochodzenia — charakter i własna scena
+
+**A. Wychowanek Szlaków**
+- Dzieciństwo w wędrownych karawanach i na punktach postojowych; zna procedury sygnałów, naprawy w trasie i cenę informacji. Nie musi być tropicielem z klasy.
+- Scena otwarcia: przed świtem bohater pomaga odczytać znaki przy wozie wracającym pustym ze szlaku; rozpoznaje znak dawnego przewoźnika zamalowany świeżą farbą.
+- Osobisty kontakt: **Tala**, doświadczona kurierka, znająca handel i relacje między szlakami (imię robocze).
+- Osobisty niepokój: wóz nie został porzucony w pośpiechu, lecz przygotowany do odnalezienia.
+- Późniejszy skutek: alternatywne dialogi z handlarzami i konwojami, jeden kontrakt zwiadowczy / informacyjny, łatwiejsze odkrycie pobocznego tropu, bez gwarantowanego lepszego lootu.
+
+**B. Dziecko Bastionu**
+- Wychowanie w umocnionej osadzie; zna zmiany wart, zasady obrony, napięcie między bezpieczeństwem a posłuszeństwem.
+- Scena otwarcia: bohater pełni wartę, gdy powraca samotny zwiadowca i pada sprzeczny meldunek z posterunku; jedna z ksiąg wejść została później poprawiona.
+- Osobisty kontakt: **Radan**, były dowódca warty, surowy nauczyciel, który ukrywa część informacji (imię robocze).
+- Osobisty niepokój: osada otrzymała ostrzeżenie wcześniej niż powinno dotrzeć.
+- Późniejszy skutek: alternatywne kontakty z obrońcami i dezerterami, kontrakt ochronny, dodatkowe możliwości dialogowe dotyczące obowiązku i rozkazów. Nie wymuszać klasy Strażnika.
+
+**C. Uczeń Złomiarza**
+- Dzieciństwo w warsztacie odzyskującym części z urządzeń Starego Świata; zna mechanikę, ale niekoniecznie teorię skomplikowanych urządzeń.
+- Scena otwarcia: przy rozbiórce starego radia słyszy krótki rytm w urządzeniu, które nie ma podłączonego zasilania; Boran rozpoznaje nietypową tabliczkę części.
+- Osobisty kontakt: **Iwa**, zbieraczka podzespołów i dawna współpracownica Borana (imię robocze).
+- Osobisty niepokój: na urządzeniu znajduje się numer 18 oraz znak odpowiadający jednemu z dawnych listów przewozowych.
+- Późniejszy skutek: dialogi warsztatowe i z badaczami, poboczny kontrakt naprawczy, dodatkowe sposoby interpretacji wskazówek; nie wymuszać klasy Technika.
+
+### XI.3. Rozpisany prolog „Szlak osiemnasty” — ROBOCZY SCENARIUSZ
+
+**SEKWENCJA 0 — Początek (komiks, 3 kadry)**
+1. Dawna ulica w pełnym świetle, zachowane stare zdjęcie. Narracja: „Mówią, że kiedyś świat nie potrzebował murów”.
+2. Ta sama dzielnica po pół wieku: drzewa wyrastają z asfaltu, okna pozabijane deskami, dwie osoby niosą wodę obok ruin. „Dla mnie świat od zawsze wyglądał inaczej”.
+3. Karawana przekracza zniszczony most; światło osady za murem. „Na Pustkowiach nikt nie pyta, kim miałeś być. Pytają, co potrafisz zrobić jutro”.
+
+**SEKWENCJA 1 — Wybór pochodzenia (komiks 2–3 kadry, dialogi)**
+- Szlaki: powracający pusty wóz, przerobione oznaczenia, kurierka Tala: „Nie zgubił się. Ktoś chciał, żebyśmy go znaleźli”.
+- Bastion: zapis na bramie, sprzeczny rozkaz, Radan: „Rozkaz nie musi być prawdziwy. Musi tylko dotrzeć pierwszy”.
+- Złomiarz: odbiornik bez zasilania, Boran i Iwa: „Nie podłączyłem go” / „To dlaczego nadaje?”.
+- Wspólny cel po tej scenie: stawić się u Nery w osadzie.
+
+**SEKWENCJA 2 — Incydent (komiks + krótka rozmowa)**
+- Nera wraca z północnego szlaku: pusty wóz, nietknięte zapasy, brak śladów odejścia.
+- Dialog zależny od pochodzenia: Szlaki rozpoznają manipulację znakami; Bastion zauważa fałszywy meldunek; Złomiarz rozpoznaje nietypowy element radiowy. Każda wiedza poszerza opis, lecz żaden wariant nie blokuje tropu.
+- W nocy nadajnik: trzy krótkie i jeden długi sygnał. Urwany komunikat: „...posterunek... transport osiemnaście...”. Boran każe wyłączyć radio, nie wyjaśnia dlaczego.
+- Rankiem brak zwiadowcy, który badał transport. Nera prosi bohatera o zwiad. Początek aktywnej rozgrywki.
+
+**SEKWENCJA 3 — Mechaniki jako zadania, bez nowych cooldownów**
+1. **Postać i ekwipunek:** sprawdzenie wyposażenia od Borana; pełna swoboda wyboru Tropiciel/Strażnik/Technik niezależnie od pochodzenia.
+2. **Ruiny osiedla:** podstawowa Wyprawa. Pierwsze gwarantowane odnalezienie śladu zadania jest osobne od normalnego RNG łupów i automatycznych nagród. Ochrona ekwipunku i Szczęścia zgodna z istniejącą mechaniką.
+3. **Pierwsze Starcie:** spotkanie na szlaku, zgodne z początkowym poziomem i istniejącą listą Starć; nie zastępować domyślnych przeciwników bez audytu kodu. Porażka nie zamyka prologu, można ponowić aktywność.
+4. **Ranny szabrownik:** pierwszy wybór: pomóc, odebrać cudze zapasy, targować się o informacje. Zapisać jeden identyfikator wyboru, nie trzy osobne wersje kanonu. Nie blokować postępu ani głównego tropu.
+5. **Powrót:** Nera i Boran analizują metalową tabliczkę „18”; Boran wyjmuje dokument z takim samym numerem. Zza muru słychać nieznany silnik. Koniec prologu: tytuł ASHEN, następny cel odnalezienia źródła transportów.
+6. **Kryjówka:** dostęp do osobistego schronienia / opcjonalna krótka prezentacja istniejącej mechaniki; Ostoja jako osada NPC nie zastępuje kryjówki.
+
+**Przykładowy wspólny dialog finału:**
+- Nera: „Ślady kończą się przy drodze. Dalej ktoś je zatarł”.
+- Bohater: „Ale zostawił numer”.
+- Boran: „Osiemnaście...”.
+- Bohater: „Wiesz, do czego należał?”.
+- Boran: „Do transportu, który miał nigdy nie wyjechać”.
+- [Odległy silnik. Za oknem gaśnie światło strażnicy.]
+
+### XI.4. Różnice, które mają powracać
+
+| Etap | Szlaki | Bastion | Złomiarz |
+|---|---|---|---|
+| Prolog | rozpoznanie oznaczeń konwoju | sprzeczności w meldunku | radiowy sygnał i części |
+| Akt I | kurierka Tala i zwiad | wartownik Radan i obrona | Iwa i tajne części |
+| Akt II | konwoje i handel Żelaznego Prawa | rozkazy, dezerterzy i posterunki | rafinerie i dawne terminale |
+| Akt III+ | trasy izolacji | archiwa kwarantanny | sprzęt pomiarowy i zapisy |
+| Wydarzenia online | osobne relacje uczestników, ale wspólny wynik | jw. | jw. |
+
+Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej czy pomijania normalnych blokad za wybór pochodzenia. Różnice w scenach powinny być widoczne, ale koszt realizacji kontrolowany (jeden wspólny ciąg scen z krótkimi wariantami, nie trzy kampanie).
+
+### XI.5. Proponowane zapisy i testy (NIE WDROŻONE)
+
+`originId` = `roads` / `bastion` / `scrapper`, `prologueStage` = pojedyncza faza, `storyChoices.prologue_scavenger` = `help` / `recover` / `deal`, niewielki zbiór znaczników odtworzenia komiksu. Treść dialogów powinna pozostać w katalogu tekstów gry, a nie w każdym zapisie postaci. Konieczne testy: 3×3 pochodzenie/archetyp, trzy wersje wyboru, pierwsza porażka, ponowne wejście po odświeżeniu, drugi profil, eksport i import, chmura, omijanie scen bez utraty flag. W istniejących profilach prolog nie może samoczynnie blokować dostępu do starych funkcji.
+
+**DO UZGODNIENIA:** finalny tytuł prologu, trzy nazwy pochodzeń, postacie NPC, miejscowość, długość prologu, data i geneza transportu 18, wybór i konsekwencje, czy pochodzenia mają jakiekolwiek bonusy. Zatwierdzony jest wybór **trzech pochodzeń**, a nie cała treść tej propozycji.
