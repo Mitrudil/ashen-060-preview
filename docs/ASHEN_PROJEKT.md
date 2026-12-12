@@ -259,3 +259,8 @@
 - PACZKA: `ASHEN_Waran_Skazenia_Grafiki_GitHub_Jeden_Klik.zip` zawiera `grafiki_waran.zip` z trzema obrazami, `Publikuj_Warana_ASHEN.ps1`, i plik `START - WRZUC WARANA NA GITHUB.cmd`. Bazuje na skutecznym wzorcu `Invoke-GitCommand`. Wypakować i uruchomić dwuklikiem. **Binaria jeszcze NIE POTWIERDZONE na GitHubie**. Przedtem bezpośrednia próba `git ls-remote` zakończyła się błędem DNS `Could not resolve host: github.com`.
 - Mechanika premii Warana (odporność/anomalie) pozostaje do podłączenia niezależnie od grafiki; nie deklarować ukończenia bonusu.
 - **Kolejny etap graficzny:** audyt i odnowienie oryginalnej czwórki Kot cieni, Pies tropiciel, Kruk zwiadowca, Dzik pustkowi. Wszystkie mają już 3 pliki w repo, ale wymagają oceny zgodności ze standardem 1672×941 i jednolitego tła. Nie usuwać starych grafik przed zatwierdzeniem nowych.
+
+### 2026-12-12 — potwierdzona publikacja Warana skażenia
+- Użytkownik potwierdził udaną publikację trzech grafik Warana przez PowerShell. Zweryfikowano na GitHub gałąź main: `test-build281/assets/rosters/companion-monitor-1.webp` (SHA `69f28be`, 180044 B), `companion-monitor-2.webp` (SHA `99c1906`, 173824 B), `companion-monitor-3.webp` (SHA `b9d8759`, 191166 B).
+- **Komplet sześciu nowych gatunków** (Szczur, Lis, Jastrząb, Wilk, Sowa, Waran) ma po trzy pliki WebP w repozytorium (18/18). Nie mylić tego z pełnym zakończeniem balansowania ani realizacją mechanik Wywiadu i odporności na Anomalie.
+- Następne ilustracje: odnowienie pierwotnej czwórki — Kot cieni (rozpoczęty etap I), Pies tropiciel, Kruk zwiadowca, Dzik pustkowi. Nie zmieniać biologicznego wyglądu zwierzęcia między etapami, preferować jakość nowych grafik i ciemne tło 1672×941.
