@@ -145,3 +145,32 @@
 @media(max-width:590px){
  .ashen-premium-shell .ashen-companion-screen .premium-choices.companions{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Build 281 — trzy sloty ilustracji Szczura kanałowego, bez sztucznych grafik. */
+.ashen-premium-shell .ashen-companion-screen .ashen-pet-art-placeholder {
+ width:100%;height:100%;min-height:145px;
+ box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:8px;position:relative;overflow:hidden;text-align:center;padding:15px;
+ background:radial-gradient(ellipse at 48% 30%,#25302d 0%,#111819 52%,#090f12 100%);
+ color:#cfba96;
+}
+.ashen-premium-shell .ashen-companion-screen .ashen-pet-art-placeholder::before{
+ content:'';pointer-events:none;position:absolute;inset:0;
+ background:linear-gradient(125deg,transparent 30%,rgba(190,138,69,.055) 50%,transparent 73%);
+}
+.ashen-premium-shell .ashen-companion-screen .ashen-pet-placeholder-glyph{
+ font-size:clamp(34px,4vw,64px);line-height:1;filter:grayscale(.45) drop-shadow(0 6px 6px #000b);
+ position:relative;
+}
+.ashen-premium-shell .ashen-companion-screen .ashen-pet-placeholder-name{
+ position:relative;font:700 13px/1.35 Georgia,serif;letter-spacing:1px;color:#e5c99d;
+}
+.ashen-premium-shell .ashen-companion-screen .ashen-pet-placeholder-step{
+ position:relative;font:700 10px/1.35 Georgia,serif;letter-spacing:.6px;color:#98a69f;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-choice-image:has(.ashen-pet-art-placeholder){
+ display:flex!important;align-items:stretch;min-height:160px!important;
+}
+.ashen-premium-shell .ashen-companion-screen .premium-active-picture:has(.ashen-pet-art-placeholder){
+ display:flex!important;align-items:stretch;
+}
