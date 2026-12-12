@@ -239,3 +239,9 @@
 - Zweryfikowano obecność trzech nowych plików w drzewie GitHub `main`: `test-build281/assets/rosters/companion-owl-1.webp` (SHA `10ea32b`, 198522 B), `companion-owl-2.webp` (SHA `6a2cd96`, 206832 B), `companion-owl-3.webp` (SHA `fa11429`, 210854 B).
 - Obecne ilustracje Sowy w grze pochodzą z nowej serii 1672×941 na ciemnym tle. Końcowy wygląd do ewentualnej oceny wizualnej przez użytkownika.
 - W kolekcji nowej szóstki pozostał do opracowania graficznie **Waran skażenia** (etapy II i III, a potem publikacja kompletu). Mechanika odporności/anomalii nadal wymaga osobnego podłączenia.
+
+### 2026-12-12 — poprawka ładowania nowych grafik Sowy
+- Użytkownik zgłosił, że mimo udanego aktualizatora nowe ilustracje Sowy mogą nie wyświetlać się w przeglądarce.
+- Zweryfikowano obecność trzech nowych plików WebP w GitHub `main` i zgodne ścieżki w `companionArt`. Nie udało się potwierdzić statusu wdrożenia GitHub Pages przez dostępne narzędzia; nie przypisywać problemu definitywnie cache.
+- Wprowadzono **osobny unikalny parametr cache dla Sowy** (`owl-unified-10ea32b-6a2cd96-fa11429-v5`) przy URL grafik, a także nowy parametr skryptu `game.js` (`281-owl-cache-repair-v5`), aby przeglądarka ponownie pobierała JS i obrazy. Kod: `b42e69c`; HTML: `b487121`. Składnia JS sprawdzona.
+- Wymaga kontroli przez użytkownika w przeglądarce, czy widać nowe trzy grafiki; jeśli nadal nie, sprawdzić w narzędziach deweloperskich żądania obrazów i działanie GitHub Pages, zamiast zakładać sukces.
