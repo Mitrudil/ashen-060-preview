@@ -3032,9 +3032,13 @@ function companionArt(id,stage=companionStage(id)){
 function vehicleArt(id,stage=0){
  const v=VEHICLES.find(x=>x.id===id);
  if(!v)return '<span class="ashen-onfoot">🥾</span>';
- if(id==='quad'||id==='apc'){
+ if(id==='apc'){
   const n=Math.max(1,Math.min(3,Number(stage)+1||1));
   return `<div class="ashen-vehicle-art-pending" role="img" aria-label="${escape(v.name)}, etap ${n}, grafika w przygotowaniu"><span class="ashen-vehicle-art-symbol" aria-hidden="true">${v.icon}</span><strong>${escape(v.name)}</strong><small>ETAP ${n}/3 · GRAFIKA W PRZYGOTOWANIU</small></div>`;
+ }
+ if(id==='quad'){
+  const n=Math.max(1,Math.min(3,Number(stage)+1||1));
+  return `<img src="./assets/rosters/vehicle-quad-${n}.webp?v=quad-f3cf992-20261212" alt="${escape(v.name)}, etap ${n}" loading="lazy">`;
  }
  return `<img src="./assets/rosters/vehicle-${id}-${id==='foot'?1:stage+1}.webp?v=${APP_VERSION}&load=${VEHICLE_ART_LOAD_TOKEN}" alt="${escape(v.name)}${id==='foot'?'':`, etap ${stage+1}`}" loading="lazy">`;
 }
