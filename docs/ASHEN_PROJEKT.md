@@ -598,3 +598,11 @@
 - **PEŁNY SCENARIUSZ ROBOCZY:** w `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XI „Szlak osiemnasty”: trzy wspólne kadry świata, 3 alternatywne sceny pochodzenia, wspólny incydent w osadzie, sygnał radiowy, zaginiony zwiadowca, Wyprawa do Ruin osiedla, pierwsze Starcie, poboczna decyzja o rannym szabrowniku, finał z tabliczką transportu 18 i wejście do właściwej gry/Kryjówki. Bohaterowie Tala/Radan/Iwa, Nera/Boran, Ostoja oraz tytuł pozostają robocze.
 - **ZASADY BEZPIECZEŃSTWA MECHANIK:** gwarantowany trop kampanii odrębny od RNG łupów, nagrody zwykłych wypraw automatyczne, istniejące Starcia bez cichej podmiany, brak przymusowego członkostwa we frakcji. Dialogi i flagi małe, ponowne odtwarzanie przez Kronikę, możliwość pominięcia komiksu, brak blokowania istniejących zapisów postaci.
 - **OTWARTE DO ZATWIERDZENIA:** postacie i wszystkie kwestie dialogowe, tytuł, nazwy pochodzeń, dokładne nagrody i czas prologu, wygląd komiksu, poziomy odblokowania. Na razie NIE zmieniono kodu, grafiki, Supabase ani zapisów Build 281; nie przeprowadzono testów runtime.
+
+
+### 2026-12-12 — motywacja prologu: zaginiony bliski + zagrożona osada (ZATWIERDZONY KIERUNEK)
+- **ZATWIERDZONE:** początek ASHEN łączy osobiste zaginięcie ważnej postaci z zagrożeniem dla osady, a zdarzenia są fabularnie powiązane. Trzy pochodzenia pozostają osobne, ale wszystkie prowadzą do jednego kanonu świata. Nie narzucać graczowi relacji rodzinnej lub romantycznej ani jednego archetypu bojowego.
+- **PROPOZYCJA (NIEZATWIERDZONE SZCZEGÓŁY):** zwiadowca **Karel** był bliskim znajomym każdego bohatera na inny sposób; znika podczas wyprawy po części do przepompowni. W osadzie **Ostoja** spada dopływ wody i pojawiają się ślady sabotażu. Nera/Boran badają powiązania transportu 18. Wraz z prologiem są to pomysły fabularne, nie potwierdzone fakty kanoniczne.
+- **SZCZEGÓŁOWY SCENARIUSZ:** `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XII. Nie używać rzeczywistego licznika czasu ani kary za nieobecność gracza do wymuszania ratowania osady; istniejące pierwsze Starcie, Wyprawy, RNG łupów, zapisy i chmura bez zmian.
+- **OTWARTE:** los Karela, sprawcy sabotażu, cel przejęcia infrastruktury, tempo odkrywania dokumentów, fabularny finał Aktu I oraz wszystkie dialogi i finalne nazwy.
+- **STAN:** aktualizacja dokumentacji koncepcyjnej wyłącznie; brak wdrożenia do Build 281 i brak testów runtime.
