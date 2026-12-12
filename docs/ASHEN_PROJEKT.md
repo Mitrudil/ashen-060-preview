@@ -223,3 +223,8 @@
 - Jastrząb SHA: `4f7f6e3`, `38c1391`, `44b3b65`; Wilk SHA: `27cd8e1`, `ce9faa3`, `f0a8c6f`.
 - Są to nowe serie w standardzie 1672×941, ciemne tło. Ewentualna ocena wizualna w grze po stronie użytkownika.
 - Następne zadanie: nowa seria Sowy milczenia (trzy osobne grafiki, ta sama postać, tylko rozwój wyposażenia), potem Waran skażenia.
+
+### 2026-12-12 — Sowa milczenia, wersja jednolita do oceny
+- Po potwierdzeniu przez użytkownika publikacji nowych Jastrzębia i Wilka przygotowano trzy osobne, nowe realistyczne ilustracje Sowy milczenia z ciemnym neutralnym tłem i głową w prawo. Wszystkie zapisane do oceny jako WebP 1672×941, seria `ASHEN_Sowa_Milczenia_Nowa_Seria_Do_Oceny.zip`.
+- Etap I lekka uprząż i jedna sakwa, etap II dodatkowa osłona, mapa/radio, etap III elitarny pancerz i wyposażenie wywiadowcze.
+- **STATUS:** wersja koncepcyjna do oceny; nie podmieniono dotychczasowych `companion-owl-{1,2,3}.webp` w repozytorium i nie zmieniono mechanik. Przed publikacją użytkownik powinien ocenić zgodność sylwetki i wyposażenia z jego oczekiwaniami.
