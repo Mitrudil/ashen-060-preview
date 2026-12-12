@@ -623,3 +623,10 @@
 - **ANOMALIE:** własny wątek, istniejący Dziennik i historia `Ostatni sygnał` bez wymuszenia rzadkiego losowania jako warunku kampanii; nie dotykać 12/24/36/48/72 godzin ani blokad.
 - **PEŁNY SCENARIUSZ:** `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XIV, z podziałem scen komiksowych, różnic pochodzeń, konsekwencji, ograniczeń i rzeczy do decyzji.
 - **STAN:** tylko dokumentacja; bez zmian Build 281, kodu walk, assetów, zapisów i Supabase. Przebieg niezweryfikowany w uruchomionej grze.
+
+
+### 2026-12-12 — Akt I: projekt 10 zadań, dialogów i bramek (TYLKO DOKUMENTACJA)
+- **DODANO SCENARIUSZ ROBOCZY** do `docs/ASHEN_BIBLIA_SWIATA.md`, rozdział XV: Q01 „Człowiek, który nie wrócił”, Q02 „Ślady na asfalcie”, Q03 „Pęknięty zawór”, Q04 „Droga przez wiadukt”, Q05 „Pod spękaną ziemią”, Q06 „Fałszywy sojusz”, Q07 „Głos z ruin”, Q08 „Dług za wodę”, Q09 „Brama Złomowiska”, Q10 „Cena zaufania”. Osobne próbki dialogów Nery/Borana/Karela, warianty trzech pochodzeń i pomysł rejestracji tropów.
+- **ZWERYFIKOWANE W KODZIE:** `test-build281/js/game.js`, tablica `ARENA_STAGES`, poziomy 1–10: Głodny Włóczęga, Zbieracz z Żelaznej Drogi, Rdzawy Rozbójnik, Skażony Ratownik, Mutant z Kanałów, Dezerter z Posterunku, Pielgrzym Pyłu, Snajper Złomowiska, Żelazny Egzekutor, Król Złomowiska. Zachowano oryginalną kolejność i nazwy. Istniejące w Akcie I „Skażony” i „Mutant” nie stanowią jeszcze ujawnienia wątków zarodników z Aktu III.
+- **PROPOZYCJA BRAMEK:** główny postęp oparty o wygrane istniejących Starć oraz pierwszy zwykły wypad do Ruin osiedla, z gwarantowanymi tropami questowymi, niezależnymi od RNG łupów. Brak wymuszenia Ekspedycji, rzadkiej opowieści Anomalii, cooldownu, losowego przedmiotu lub kosztownego poziomu Kryjówki. Ukończone wcześniej Starcia powinny się zaliczać.
+- **STATUS:** szczegóły scenariusza i bramki niezatwierdzone; nie zmieniono Build 281, kodu gry, danych gracza, Supabase, grafik ani automatycznych nagród. Brak testów runtime.
