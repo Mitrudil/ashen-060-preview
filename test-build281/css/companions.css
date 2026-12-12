@@ -1,40 +1,74 @@
-
-/* ASHEN 281 — Towarzysze: informacja o trzech etapach bez zmiany mechaniki. */
-.ashen-companion-info {
- margin:12px 0 14px;
- border:1px solid #6f5a3d;
- border-radius:4px;
- background:linear-gradient(180deg,rgba(31,35,32,.96),rgba(17,21,21,.96));
- color:#d5c6a9;
+/* ASHEN Build 281 — Towarzysze, autentyczne grafiki ramek i przycisków gry.
+   Kolejny trening ujawniamy dopiero po odblokowaniu poprzedniego. */
+.ashen-companion-screen{
+ --ashen-companion-steel:url('../assets/ui-281/panel-metal.webp');
+ --ashen-companion-btn:url('../assets/ui/buttons-v121/normal.webp');
 }
-.ashen-companion-info summary {
- display:flex;align-items:center;gap:9px;
- cursor:pointer;list-style:none;padding:11px 13px;
- font-size:12px;font-weight:700;line-height:1.4;
+.ashen-companion-screen .premium-hero,
+.ashen-companion-screen .premium-active,
+.ashen-companion-screen .premium-choice,
+.ashen-companion-screen .premium-section-title,
+.ashen-companion-screen .ashen-companion-next{
+ position:relative;isolation:isolate;
+ background:rgba(12,15,17,.92)!important;
+ border:solid transparent!important;
+ border-width:15px 19px!important;
+ border-image-source:var(--ashen-companion-steel)!important;
+ border-image-slice:48 69 48 69 fill!important;
+ border-image-width:15px 19px!important;
+ border-image-repeat:stretch!important;
+ border-radius:0!important;
+ box-shadow:0 6px 18px #0006!important;
 }
-.ashen-companion-info summary::-webkit-details-marker{display:none}
-.ashen-companion-info summary::after{content:'+';font-size:18px;margin-left:auto;color:#ccb182}
-.ashen-companion-info[open] summary::after{content:'−'}
-.ashen-companion-info summary:hover{color:#f3ddb0;background:#ffffff08}
-.ashen-companion-info-icon{
- display:inline-flex;align-items:center;justify-content:center;
- width:20px;height:20px;flex-shrink:0;
- border:1px solid #b48b50;border-radius:50%;
- font:700 13px Georgia,serif;color:#f1d49a;
+.ashen-companion-screen .premium-hero{padding:10px 12px 13px!important}
+.ashen-companion-screen .premium-active{padding:12px 13px!important;margin-top:12px}
+.ashen-companion-screen .premium-choice{padding:9px!important;overflow:visible!important}
+.ashen-companion-screen .premium-section-title{padding:8px 13px!important;margin:16px 0 10px!important}
+.ashen-companion-screen .premium-choice-body{min-width:0}
+.ashen-companion-screen .premium-active-picture,
+.ashen-companion-screen .premium-choice-image{
+ border:solid transparent!important;border-width:9px 12px!important;
+ border-image-source:var(--ashen-companion-steel)!important;
+ border-image-slice:48 69 48 69 fill!important;
+ border-image-width:9px 12px!important;border-image-repeat:stretch!important;
+ border-radius:0!important;background-color:#101719!important;
+ overflow:hidden;
 }
-.ashen-companion-info-content{padding:0 12px 12px;border-top:1px solid #66573e66}
-.ashen-companion-info-status{font-size:12px;margin:12px 0;color:#dec99d}
-.ashen-companion-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.ashen-companion-info-step{
- display:flex;flex-direction:column;gap:6px;min-width:0;
- padding:10px;border:1px solid #4d5044;
- background:#111819;
+.ashen-companion-screen .premium-active-picture img,
+.ashen-companion-screen .premium-choice-image img{object-fit:contain;display:block}
+.ashen-companion-screen button[data-companion],
+.ashen-companion-screen button[data-companion-upgrade],
+.ashen-companion-screen button[data-page="bunker"]{
+ appearance:none;box-sizing:border-box;cursor:pointer;
+ color:#f1ddba!important;font:700 13px/1.2 Georgia,serif!important;
+ text-align:center;min-height:44px;
+ background:transparent!important;
+ border:solid transparent!important;border-width:11px 16px!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;
+ border-image-width:11px 16px!important;
+ border-image-repeat:stretch!important;
+ border-radius:0!important;box-shadow:none!important;
+ padding:7px 13px!important;
 }
-.ashen-companion-info-step.unlocked{border-color:#648260;background:#162018}
-.ashen-companion-info-step-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-.ashen-companion-info-step-head strong{font-size:12px;color:#eed4a7}
-.ashen-companion-info-step-head span{font-size:10px;color:#a8ba9e}
-.ashen-companion-info-step p{font-size:12px;margin:0;line-height:1.4}
-.ashen-companion-info-step small{font-size:10px;color:#aeb8af;line-height:1.4}
-.ashen-companion-info-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:#b9c3b9}
-@media(max-width:1000px){.ashen-companion-info-grid{grid-template-columns:1fr}}
+.ashen-companion-screen button[data-companion]:not(:disabled):hover,
+.ashen-companion-screen button[data-companion-upgrade]:not(:disabled):hover,
+.ashen-companion-screen button[data-page="bunker"]:not(:disabled):hover{
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;
+ color:#fff1ce!important;
+}
+.ashen-companion-screen button[data-companion]:active:not(:disabled),
+.ashen-companion-screen button[data-companion-upgrade]:active:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;
+}
+.ashen-companion-screen button:disabled{opacity:.55!important;cursor:default!important;filter:grayscale(.45)}
+.ashen-companion-screen .premium-btn-sub{display:block;color:#ceba96;font-size:10px;margin-top:4px}
+.ashen-companion-next{padding:8px 10px!important;margin:12px 0!important;display:flex;flex-direction:column;gap:6px;max-width:570px}
+.ashen-companion-next-head{color:#d8b274;font:700 11px/1.3 Georgia,serif;letter-spacing:1px}
+.ashen-companion-next strong{color:#f2e3c4;font-size:14px}
+.ashen-companion-next small{color:#c3bca9;font-size:11px;line-height:1.35}
+.ashen-companion-next.completed strong{color:#a7cd9e}
+@media(max-width:680px){
+ .ashen-companion-screen .premium-active{display:flex;flex-direction:column;gap:9px}
+ .ashen-companion-screen .premium-choice{min-width:0}
+}
