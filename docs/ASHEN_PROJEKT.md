@@ -127,3 +127,10 @@
 - **2026-12-12 (rewizja):** dodano Lisa pustkowi i nową propozycję Sowa ruin, wraz z trzema etapami treningu, bonusami wypraw i polami na obrazy. Historia commitów w sekcji 9.
 
 - **2026-12-12 (korekta kanonu):** odtworzono poprzednie ustalenia użytkownika o pełnej dziesiątce Towarzyszy. Usunięto błędną funkcję kredytową lisa i medyczną sowy; dodano Jastrzębia, Wilka, Warana; sowa nazywa się Sowa milczenia. Role, progi odblokowania i stan integracji odnotowano powyżej.
+
+### Grafiki Towarzyszy i podgląd — 2026-12-12
+- **ZATWIERDZONE GRAFIKI:** Szczur kanałowy 3 etapy (ostatni z miniaturowym kilofem), Lis pustkowi 3 etapy. Każdy zwrócony pyskiem w prawo; zwierzętom nie dodawać gogli.
+- **PAKIET PRZYGOTOWANY LOKALNIE (NIE NA GITHUB):** `ASHEN_Towarzysze_Grafiki_Szczur_Lis.zip`, sześć plików `companion-rat-1.webp` … `companion-rat-3.webp` i `companion-fox-1.webp` … `companion-fox-3.webp`, przeznaczenie `test-build281/assets/rosters/`. Oryginały uzyskano z grafiki ChatGPT i przekształcono bez kadrowania w WebP; przesłanie binarnych obrazów przez dostępne narzędzia GitHub nie powiodło się. **Nie deklarować, że zostały wdrożone do live**.
+- **WDROŻONY KOD UI:** w kolekcji każdy gatunek ma przyciski podglądu etapów I/II/III oraz duże okno, które nie zmienia statystyk ani nie wykonuje treningu. Komity `9cc99a7` (JS), `9b4e7a9` (CSS), `33e69da` (cache).
+- **JASTRZĄB RUIN:** przygotowana pierwsza koncepcja graficzna (ptak zwrócony w prawo, bez gogli), jeszcze niezaakceptowana i nieopublikowana w grze. Następne etapy graficzne Jastrzębia nadal do opracowania.
+- **OTWARTE:** dostarczyć sześć WebP do repozytorium i uaktywnić istniejące sloty w `companionArt`; przetestować działający podgląd w przeglądarce (syntaktycznie poprawny, bez pełnego testu manualnego). Następnie ukończyć ilustracje Jastrzębia.
