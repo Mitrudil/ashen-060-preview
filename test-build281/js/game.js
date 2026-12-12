@@ -2971,7 +2971,8 @@ function companionArt(id,stage=companionStage(id)){
   return `<div class="ashen-companion-art-file"><img src="./assets/rosters/companion-${id}-${n}.webp?v=${id==='boar'?'boar-unified-20261212-v1':id==='raven'?'raven-unified-20261212-v1':id==='dog'?'dog-unified-20261212-v1':id==='cat'?'cat-unified-20261212-v1':id==='monitor'?'monitor-stages-v1':id==='owl'?'owl-unified-10ea32b-6a2cd96-fa11429-v5':'281-companion-owl-unified-v4'}" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="ashen-companion-art-fallback" style="display:none">${placeholder}</div></div>`;
  }
  
- if(id==='phantom'||id==='crusher')return placeholder;
+ if(id==='phantom')return `<div class="ashen-companion-art-file"><img src="./assets/rosters/companion-phantom-${n}.webp?v=phantom-tiger-20261212-v1" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="ashen-companion-art-fallback" style="display:none">${placeholder}</div></div>`;
+  if(id==='crusher')return placeholder;
  return `<img src="./assets/rosters/companion-${id}-${n}.webp?v=${APP_VERSION}" alt="${escape(COMPANIONS[id].name)}, etap ${n}" loading="lazy">`;
 }
 function vehicleArt(id,stage=0){return VEHICLES.some(v=>v.id===id)?`<img src="./assets/rosters/vehicle-${id}-${id==='foot'?1:stage+1}.webp?v=${APP_VERSION}&load=${VEHICLE_ART_LOAD_TOKEN}" alt="${escape((VEHICLES.find(v=>v.id===id)||{}).name||id)}${id==='foot'?'':`, etap ${stage+1}`}" loading="lazy">`:'<span class="ashen-onfoot">🥾</span>'}
