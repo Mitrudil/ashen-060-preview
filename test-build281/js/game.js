@@ -4167,7 +4167,7 @@ document.addEventListener('error',e=>{
 /* ASHEN MERCHANTS V1 BUILD281: osobne placówki, oferty i zakupy w stanie postaci. */
 const ASHEN_MERCHANTS={
  scrapper:{name:'Złomiarz',subtitle:'Handel surowcami',icon:'⚙',cost:[0,300,800,1900,4500],place:['Prowizoryczne stoisko','Skład odzysku','Punkt sortowania','Magazyn techniczny','Centrala surowców']},
- armorer:{name:'Kwatermistrz Pustkowi',subtitle:'Broń, odzież i akcesoria',icon:'⚔',cost:[0,500,1400,3200,7500],place:['Prowizoryczny punkt zaopatrzenia','Punkt napraw wyposażenia','Warsztat bojowy','Zbrojownia Pustkowi','Centrum zaopatrzenia']},
+ armorer:{name:'Kwatermistrz Pustkowi',subtitle:'Wyposażenie bojowe i ochronne',icon:'⚙',cost:[0,500,1400,3200,7500],place:['Prowizoryczny punkt zaopatrzenia','Punkt napraw wyposażenia','Warsztat bojowy','Zbrojownia Pustkowi','Centrum zaopatrzenia']},
  broker:{name:'Czarnorynkowy Pośrednik',subtitle:'Rzadkie znaleziska i technologie',icon:'◈',cost:[0,900,2400,5500,13000],place:['Ukryta kryjówka','Sekretny kantor','Skład kontrabandy','Bunkier handlowy','Archiwum tajemnic']}
 };
 let ashenMerchantSelected='scrapper';
