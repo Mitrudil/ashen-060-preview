@@ -489,3 +489,11 @@
 - **KOD:** `test-build281/js/game.js` commit `3c4859e`; ramki i widok responsywny w `test-build281/css/style.css` commit `e73490f`; cache gry/style `test-build281/index.html` commit `b31e746`.
 - **NIE ZMIENIONO:** mechanik i nagród wypraw, historii Starć, PvP, Ekspedycji, profili i zapisów postaci. Nowy układ nie zwalnia sam w sobie miejsca w localStorage, ponieważ historię zachowano zgodnie z decyzją.
 - **DO WERYFIKACJI:** otwieranie/zamykanie sekcji, przegląd 30 wpisów, poprawność łupów w starszych raportach, zachowanie scrollowania na desktopie/telefonie, nawigacja po starym zapisie `reports`. Test przeglądarkowy po stronie użytkownika nadal potrzebny.
+
+
+### 2026-12-12 — awaria: czarny ekran po przeniesieniu Raportów — rollback
+- Po wdrożeniu nowego archiwum Wypraw (`3c4859e`, `e73490f`, `b31e746`) użytkownik zgłosił czarny ekran. Przyczyna runtime nie jest jeszcze potwierdzona; sama poprawność składni JavaScript nie jest testem działania.
+- Przywrócono dokładny kod gry sprzed archiwum (stan `9fcc111`), commit rollbacku `0074863`; style CSS do stanu sprzed archiwum, commit `13cc986`. W HTML przywrócono wcześniejsze odwołania, ale wymuszono nowy cache JS/CSS (`281-rollback-reports-black-screen-v1`), commit `1810398`.
+- Tymczasowo zakładka Raporty jest ponownie widoczna. Historia 30 wypraw, zapisy postaci i pozostałe mechaniki nie zostały usunięte ani zmienione. Zachowano grafiki Quada i Transportera, poprawki localStorage i Narzędzia testowe.
+- Zatwierdzony zamiar scalenia Raportów z Wyprawami pozostaje odłożony do diagnozy błędu i weryfikacji startu. Nie przedstawiać rollbacku jako potwierdzonej naprawy.
+- DO WERYFIKACJI: uruchomienie strony po rollbacku, a przy kolejnej awarii odczyt komunikatu Chrome F12 → Console. Nie czyścić danych strony przed wykonaniem kopii JSON.
