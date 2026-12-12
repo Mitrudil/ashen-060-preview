@@ -2978,7 +2978,12 @@ function companionArt(id,stage=companionStage(id)){
 function vehicleArt(id,stage=0){
  const v=VEHICLES.find(x=>x.id===id);
  if(!v)return '<span class="ashen-onfoot">🥾</span>';
- if(id==='quad'||id==='apc'){
+ if(id==='quad'){
+  const n=Math.max(1,Math.min(3,Number(stage)+1||1));
+  const placeholder=`<div class="ashen-vehicle-art-pending" role="img" aria-label="${escape(v.name)}, etap ${n}, grafika w przygotowaniu"><span class="ashen-vehicle-art-symbol" aria-hidden="true">${v.icon}</span><strong>${escape(v.name)}</strong><small>ETAP ${n}/3 · GRAFIKA W PRZYGOTOWANIU</small></div>`;
+  return `<div class="ashen-quad-art-file"><img src="./assets/rosters/vehicle-quad-${n}.webp?v=quad-approved-20261212-v1" alt="${escape(v.name)}, etap ${n}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="ashen-quad-art-fallback" style="display:none">${placeholder}</div></div>`;
+ }
+ if(id==='apc'){
   const n=Math.max(1,Math.min(3,Number(stage)+1||1));
   return `<div class="ashen-vehicle-art-pending" role="img" aria-label="${escape(v.name)}, etap ${n}, grafika w przygotowaniu"><span class="ashen-vehicle-art-symbol" aria-hidden="true">${v.icon}</span><strong>${escape(v.name)}</strong><small>ETAP ${n}/3 · GRAFIKA W PRZYGOTOWANIU</small></div>`;
  }
