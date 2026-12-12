@@ -337,3 +337,8 @@
 - KOD podłączony: `90e4313` (grafiki Dzika z fallbackiem i wersjonowaniem), `68a2cbf` (nowy adres game.js). Próba bezpośredniego Git z kontenera zakończyła się błędem DNS `Could not resolve host: github.com`; dlatego paczka PowerShell.
 - **STATUS:** obrazy Dzika NIE POTWIERDZONE na GitHub; wymagane uruchomienie aktualizatora i sprawdzenie nowych SHA. Do tego czasu nowe grafiki nie są jeszcze publiczne. Po potwierdzeniu będzie 10/10 towarzyszy, 30/30 odnowionych grafik.
 - Osobne zadania: test rzeczywistego wyświetlania, mechaniki wywiadu Sowy i odporności Warana, ogólna kontrola bonusów i równowagi rozgrywki.
+
+### 2026-12-12 — Dzik pustkowi opublikowany: 30/30 grafik Towarzyszy
+- Użytkownik potwierdził sukces jednoklikowego aktualizatora dla Dzika pustkowi. Zweryfikowano nowe pliki na GitHub main: `test-build281/assets/rosters/companion-boar-1.webp` (SHA `b57efe0`, 272216 B), `companion-boar-2.webp` (SHA `9d6a62e`, 299404 B), `companion-boar-3.webp` (SHA `2b934ff`, 339712 B).
+- **Etap odnowienia ilustracji zamknięty: 10/10 gatunków i 30/30 grafik** w `test-build281/assets/rosters/`. Wspólny format źródłowy 1672×941, ciemne tło, profile w prawo, jeden osobnik na trzy stopnie wyposażenia; weryfikacja jakości wizualnej w przeglądarce nadal może ujawnić problemy.
+- Następne zadanie: audyt rzeczywistego działania systemu Towarzyszy — bonusy, poziomowanie bez limitu, 3 etapy, Legowisko, koszty, UX kolekcji/podglądu; szczególnie nieukończone powiązania bonusu Sowy z Wywiadem/szpiegowaniem i bonusu Warana z Anomaliami. Nie twierdzić, że wszystkie te mechaniki są już wdrożone bez kontroli kodu.
