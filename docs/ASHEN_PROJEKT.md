@@ -319,3 +319,7 @@
 - **Etap I**: osobna realistyczna ilustracja masywnego dzika, ciemnobrązowo-szara długa szczecina, blizna pod okiem, wyszczerbione ucho, wyraziste kły, lekka skórzana uprząż i jedna sakwa, pysk w prawo, czarne neutralne tło. Plik koncepcyjny źródłowy `a_hyper_realistic_cinematic_concept_art_style_ima.png` (nie został opublikowany).
 - Próby utworzenia dalszych etapów zamiast dzika generowały **plansze i kolejne grafiki Kruka**, więc wszystkie odrzucono. **Etapy II i III Dzika są nadal do wykonania**, istniejące pliki `companion-boar-{1,2,3}.webp` w repo pozostają bez zmian. Nie deklarować zakończenia bez kompletu osobnych obrazów 1672×941.
 - Kruk: 3 nowe pliki gotowe w aktualizatorze i podłączone w kodzie; **nie są jeszcze potwierdzone na GitHubie**. Ważne po uruchomieniu aktualizatora: sprawdzić nowe SHA plików i ewentualny cache.
+
+### 2026-12-12 — Kruk zwiadowca: publikacja potwierdzona
+- Użytkownik potwierdził sukces jednoklikowego aktualizatora. GitHub main zawiera nowe trzy pliki `test-build281/assets/rosters/companion-raven-1.webp` (SHA `9259f1b`, 159506 B), `companion-raven-2.webp` (SHA `6300e3a`, 140644 B), `companion-raven-3.webp` (SHA `c53fd1d`, 166088 B). Zatem 9/10 gatunków z odnowionymi grafikami, 27/30 plików.
+- Dzik pustkowi pozostaje ostatnim gatunkiem do odnowienia: etap I koncepcyjnie przygotowany, etap II/III do ukończenia w osobnych ilustracjach. Stare trzy pliki Dzika w repo pozostają bez zmian.
