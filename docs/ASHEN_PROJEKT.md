@@ -140,3 +140,9 @@
 - 6 grafik Szczura i Lisa dostępnych w paczce `ASHEN_Towarzysze_Grafiki_Szczur_Lis.zip` (ścieżki `test-build281/assets/rosters/companion-{rat,fox}-{1,2,3}.webp`). Do wrzucenia przez stronę GitHub „Upload files” do `test-build281/assets/rosters/` (wgrać po rozpakowaniu, nie sam ZIP).
 - **Kod podłączony**: `companionArt` próbuje odczytać wymienione pliki, a jeśli zwrócą błąd, pokazuje dotychczasowe placeholders. Po przesłaniu sześciu WebP obrazy powinny pojawić się automatycznie; jest wersjonowanie cache. Commity: `405dde7` (JS), `ceffec3` (CSS), `ae8decd` (index).
 - Walidacja składni JS OK; faktycznej obecności binariów w GitHub nie potwierdzono — nadal **DO WGRANIA**. Powinno być potwierdzone po rzeczywistym pojawieniu się plików w drzewie repo.
+
+### Przywrócony jednoklikowy aktualizator PowerShell (2026-12-12)
+- Przygotowano paczkę `ASHEN_Towarzysze_Jedno_Klikniecie_GitHub.zip`: `START - WRZUC GRAFIKI NA GITHUB.cmd`, `Publikuj_Grafiki_ASHEN.ps1`, `grafiki_szczur_lis.zip`, instrukcja.
+- Skrypt rozpakowuje 6 WebP, klonuje tylko potrzebny fragment aktualnego repozytorium (`git clone --depth 1 --filter=blob:none --sparse`), kopiuje obrazy do `test-build281/assets/rosters/`, wykonuje commit i `git push origin main`. Nie wymaga ręcznego uploadu przez przeglądarkę; korzysta z istniejącego Git for Windows/Git Credential Manager.
+- **Status:** paczka przygotowana i poprawność ZIP sprawdzona, ale skrypt na Windows jeszcze NIE został uruchomiony przez użytkownika i publikacja binariów NIE jest potwierdzona. Przy kolejnym potwierdzeniu sukcesu należy odczytać obecność wszystkich sześciu plików w drzewie GitHub i zaktualizować status.
+- Dla nowych serii grafik kontynuować model: `CMD + PS1 + pliki WebP w ZIP`, uruchomienie dwuklikiem, bez ręcznego wybierania sześciu plików.
