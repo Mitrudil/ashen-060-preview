@@ -34,28 +34,16 @@ function characterAssetBase(id='scout',gender='male'){return `${normalizeOrigin(
 const DEV_START_ACTIVE=devActiveId();
 function devProfileSaveKey(id){return DEV_SLOT_PREFIX+id;}
 function devPrepareLegacy(){
- // Nie kopiujemy wielkiego zapisu przy kazdym uruchomieniu. Limit localStorage
- // nie moze blokowac gry ani prowokowac kasowania istniejacych profili.
+ // Jeden autorytatywny zapis glownej postaci: LEGACY_KEY.
+ // Dawne klucze lustrzane pozostaja nietkniete, ale nie sa juz
+ // tworzone / nadpisywane podczas kazdego startu gry.
  try{
-  const mainKey=devProfileSaveKey('main');
-  const mainSlot=localStorage.getItem(mainKey);
-  const historical=localStorage.getItem(LEGACY_KEY);
-  if(DEV_START_ACTIVE==='main'){
-   // Historyczny klucz jest aktywnym zapisem glownej postaci.
-   if(historical!==null && historical!==mainSlot){
-    try{localStorage.setItem(mainKey,historical)}catch(err){console.warn('ASHEN: brak miejsca na kopie glownej postaci; pozostawiono oryginal.',err)}
-   }else if(historical===null && mainSlot!==null){
-    try{localStorage.setItem(LEGACY_KEY,mainSlot)}catch(err){console.warn('ASHEN: brak miejsca na migracje zapisu; oryginal zachowany.',err)}
-   }
-  }else{
-   // Inny profil aktywny: nie zastępuj niepotrzebnie historycznej kopii.
-   if(mainSlot!==null && historical!==mainSlot){
-    try{localStorage.setItem(LEGACY_KEY,mainSlot)}catch(err){console.warn('ASHEN: migracja kopii glownej postaci pominieta (limit pamieci).',err)}
-   }else if(mainSlot===null && historical!==null){
-    try{localStorage.setItem(mainKey,historical)}catch(err){console.warn('ASHEN: brak miejsca na kopie profilu glownego; oryginal zachowany.',err)}
-   }
-  }
- }catch(err){console.warn('ASHEN: niedostepna pamiec lokalna, kontynuacja startu.',err)}
+  if(localStorage.getItem(LEGACY_KEY)!==null)return;
+  const previous=localStorage.getItem(devProfileSaveKey('main'));
+  if(previous===null)return;
+  try{localStorage.setItem(LEGACY_KEY,previous)}
+  catch(err){console.warn('ASHEN: brak miejsca na odzyskanie glownej postaci z dawnej kopii.',err)}
+ }catch(err){console.warn('ASHEN: inicjalizacja lokalnych zapisow bez migracji.',err)}
 }
 devPrepareLegacy();
 const KEY=devActiveId()==='main'?LEGACY_KEY:devProfileSaveKey(devActiveId());
@@ -66,8 +54,8 @@ function devSwitch(id){
  if(!list.some(x=>x.id===id))throw Error('Nieznany profil.');
  if(localStorage.getItem(devProfileSaveKey(id))===null)throw Error('Profil nie zawiera zapisu.');
  // Only preserve the active profile; never copy its save onto another profile.
- const currentSave=localStorage.getItem(KEY);
- if(currentSave!==null)localStorage.setItem(devProfileSaveKey(current),currentSave);
+ // Zapis glownej postaci pozostaje w LEGACY_KEY; inne profile juz
+ // maja osobne klucze. Nie duplikujemy danych przy przelaczaniu.
  localStorage.setItem(DEV_ACTIVE,id);
  location.reload();
 }
@@ -992,12 +980,8 @@ function save(){
   const data=JSON.stringify(state);
   localStorage.setItem(KEY,data);
   primarySaved=true;
-  if(devActiveId()==='main'){
-   try{
-    const mirrorKey=devProfileSaveKey('main');
-    if(localStorage.getItem(mirrorKey)!==data)localStorage.setItem(mirrorKey,data);
-   }catch(err){console.warn('ASHEN: brak miejsca na opcjonalna kopie postaci, zapis podstawowy zachowany.',err)}
-  }
+  // Nie utrzymujemy drugiej, pelnej kopii glownej postaci przy kazdej zmianie.
+  // Dawny klucz lustrzany jest zachowany do recznego audytu / eksportu.
  }catch(err){
   console.warn('ASHEN: nie mozna zapisac postepu (limit pamieci lub blokada).',err);
   message='Brak miejsca na zapis postępu w przeglądarce. Wyeksportuj postać do JSON; nie usuwaj danych strony.';
