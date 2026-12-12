@@ -497,3 +497,12 @@
 - Tymczasowo zakładka Raporty jest ponownie widoczna. Historia 30 wypraw, zapisy postaci i pozostałe mechaniki nie zostały usunięte ani zmienione. Zachowano grafiki Quada i Transportera, poprawki localStorage i Narzędzia testowe.
 - Zatwierdzony zamiar scalenia Raportów z Wyprawami pozostaje odłożony do diagnozy błędu i weryfikacji startu. Nie przedstawiać rollbacku jako potwierdzonej naprawy.
 - DO WERYFIKACJI: uruchomienie strony po rollbacku, a przy kolejnej awarii odczyt komunikatu Chrome F12 → Console. Nie czyścić danych strony przed wykonaniem kopii JSON.
+
+
+### 2026-12-12 — Raporty: bezpieczne scalenie po awaryjnym rollbacku (Build 281)
+- Użytkownik potwierdził, że przywrócona wersja uruchamia się, ale osobna zakładka Raporty nadal widnieje w menu. Zgodnie z zatwierdzonym planem usunięto samą pozycję menu Raporty i dodano zwijane archiwum w Wyprawach.
+- W przeciwieństwie do poprzedniego nieudanego wdrożenia **zachowano** identyfikator `reports` w PAGE_IDS, działającą funkcję `reports()` oraz obsługę starszego zapisanego widoku. To ogranicza ryzyko czarnego ekranu, jeśli przeglądarka pamięta poprzednią podstronę. Zatwierdzony cel usunięcia osobnej widocznej zakładki jest zrealizowany; wewnętrzna kompatybilność pozostaje celowo.
+- Historia wypraw korzysta bezpośrednio z istniejących maksymalnie 30 wpisów `state.reports`. Zwijany spis pokazuje wynik, lokację, datę, PD, złom. Szczegóły tylko wybranego wpisu wyświetla istniejąca funkcja `missionReportDetail()`. Nie tworzy się nowych zapisów ani kopii lokalnych.
+- Kod `test-build281/js/game.js`: `2e21c95`. Styl `test-build281/css/style.css`: `3e0cf7d`. Cache `test-build281/index.html`: `8573215`.
+- NIE USUNIĘTO: raportów, historii Starć, PvP, Ekspedycji, zapisów postaci ani funkcji starej ukrytej podstrony. Bez potwierdzenia nie uznawać runtime za przetestowany.
+- DO WERYFIKACJI: uruchomienie na dotychczasowym zapisie po czarnym ekranie, brak pozycji Raporty w menu, historia wypraw dostępna w Wyprawach, poprawność wyświetlania starszych raportów i brak błędów konsoli.
