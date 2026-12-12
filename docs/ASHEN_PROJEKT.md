@@ -146,3 +146,11 @@
 - Skrypt rozpakowuje 6 WebP, klonuje tylko potrzebny fragment aktualnego repozytorium (`git clone --depth 1 --filter=blob:none --sparse`), kopiuje obrazy do `test-build281/assets/rosters/`, wykonuje commit i `git push origin main`. Nie wymaga ręcznego uploadu przez przeglądarkę; korzysta z istniejącego Git for Windows/Git Credential Manager.
 - **Status:** paczka przygotowana i poprawność ZIP sprawdzona, ale skrypt na Windows jeszcze NIE został uruchomiony przez użytkownika i publikacja binariów NIE jest potwierdzona. Przy kolejnym potwierdzeniu sukcesu należy odczytać obecność wszystkich sześciu plików w drzewie GitHub i zaktualizować status.
 - Dla nowych serii grafik kontynuować model: `CMD + PS1 + pliki WebP w ZIP`, uruchomienie dwuklikiem, bez ręcznego wybierania sześciu plików.
+
+### 2026-12-12 — Jastrząb ruin, komplet trzech grafik
+- Przygotowano trzy osobne ilustracje Jastrzębia ruin w mrocznym stylu ASHEN, dziób zawsze w prawo, bez gogli; sprzęt rośnie etapami I/II/III.
+- Powstały `companion-hawk-1.webp`, `companion-hawk-2.webp`, `companion-hawk-3.webp`, docelowo `test-build281/assets/rosters/`.
+- **ZMIANA KODU**: `companionArt` podejmuje próbę załadowania tych trzech grafik w kolekcji i dużym podglądzie, a przy braku pliku nadal pokazuje placeholder — commit `3987b4a`. Odświeżono cache przez `f3c8c2a`.
+- **PUBLIKACJA GRAFIK**: przygotowano paczkę z działającym wzorcem poprawionego aktualizatora PowerShell V2: `ASHEN_Jastrzab_Ruin_GitHub_Jeden_Klik.zip`. Uruchomić `START - WRZUC JASTRZEBIA NA GITHUB.cmd`; automat wrzuci trzy grafiki do repozytorium i wykona commit. **Nie potwierdzono publikacji obrazów na GitHubie przed uruchomieniem aktualizatora.**
+- Sprawdzono nazwy i zawartość ZIP, ścieżki assetów, a także obecność pobranych sześciu grafik Szczura i Lisa na gałęzi `main`.
+- Następne gatunki do wykonania graficznie: Wilk popiołów, Sowa milczenia, Waran skażenia. Nie zwiększać wizualnego szumu; wszystkie głowy/pyski/dzioby w prawo.
