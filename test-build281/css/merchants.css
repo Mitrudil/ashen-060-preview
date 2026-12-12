@@ -230,3 +230,31 @@
  .ashen-premium-shell .ashen-merchant-page .ashen-merchant-tab{min-height:65px}
  .ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer{min-height:68px}
 }
+
+/* Build 281 Handlarze: authentic game item illustrations inside merchant offers. */
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer > .ashen-merchant-offer-info{
+ display:flex;flex-direction:row;align-items:center;gap:12px;flex:1 1 auto;min-width:0;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer-desc{
+ display:flex;flex-direction:column;gap:5px;flex:1 1 auto;min-width:0;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-thumb{
+ display:flex;justify-content:center;align-items:center;flex:0 0 56px;
+ width:56px;height:56px;overflow:hidden;padding:5px;
+ background:#101719;border:1px solid #736146;box-shadow:inset 0 0 11px #000b;
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-thumb img{
+ width:100%;height:100%;object-fit:contain;display:block;
+ filter:drop-shadow(0 2px 3px #000a);
+}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer{
+ min-height:82px;
+}
+@media(max-width:500px){
+ .ashen-premium-shell .ashen-merchant-page .ashen-merchant-thumb{
+  width:44px;height:44px;flex-basis:44px;padding:3px;
+ }
+ .ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer{
+  gap:8px;
+ }
+}
