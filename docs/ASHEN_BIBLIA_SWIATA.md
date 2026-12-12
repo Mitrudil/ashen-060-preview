@@ -379,3 +379,85 @@ Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw.
 - Zatwierdzić postęp: jaki minimalny zakres obowiązkowych działań Starcia/Wyprawy/Anomalie, bez farmienia rzadkich przedmiotów i bez powielania cooldownów.
 - Ustalić charakter i nazwę grupy kontrolującej wodę oraz mapę okolicy Ostoi; przygotować konkretne sceny/narrację do późniejszego wdrożenia.
 - **STAN:** tylko scenariusz w Biblii. Nie zmieniono gry, przeciwników, grafik, baz danych, zapisów ani Build 281.
+
+
+## XV. Akt I — dziesięć zadań i warunki przejścia (PROJEKT ROBOCZY, 2026-12-12)
+
+**Cel:** przekształcenie pięciu rozdziałów narracyjnych z XIV w konkretne zadania i dialogi. **Nie wdrożono** systemu questów. Nazwy, NPC i zamierzone powiązania z fabułą pozostają do zatwierdzenia.
+
+**Zweryfikowano aktualny kod:** `test-build281/js/game.js`, tablica `ARENA_STAGES`, obecne Starcia Aktu I:
+1. Głodny Włóczęga, 2. Zbieracz z Żelaznej Drogi, 3. Rdzawy Rozbójnik, 4. Skażony Ratownik, 5. Mutant z Kanałów, 6. Dezerter z Posterunku, 7. Pielgrzym Pyłu, 8. Snajper Złomowiska, 9. Żelazny Egzekutor, 10. Król Złomowiska (boss).
+**Uwaga:** istniejący Mutant z Kanałów (5) i Skażony Ratownik (4) nie oznaczają pozwolenia na ujawnienie zarodników Aktu III. Obecne postacie pozostają w grze, a przyczyny ich stanu mogą być niewyjaśnione.
+
+### XV.1. Zadania główne — ROBOCZE
+
+| ID | Nazwa | Warunki wejścia | Rozgrywka i fabuła | Gwarantowany trop/efekt (nie RNG łupu) |
+|---|---|---|---|---|
+| A1-Q01 | Człowiek, który nie wrócił | Nowa postać, pochodzenie i archetyp | Karel wychodzi, nie wraca; Nera i Boran informują o wodzie, bohater przygotowuje się | Ostatni meldunek Karela; dostęp do Q02 |
+| A1-Q02 | Ślady na asfalcie | Q01 + pierwsza wyprawa do Ruin osiedla oraz wygrane Starcia 1–2 **(propozycja bramki)** | Pusty wóz, ruiny, włóczęga, zbieracz | Osobisty przedmiot Karela oraz ślad manipulacji transportem |
+| A1-Q03 | Pęknięty zawór | Q02 | Boran bada instalację, gracz dokonuje oględzin i poznaje braki części; nie wymaga losowania przedmiotów | Potwierdzenie sabotażu, rodzaj uszkodzenia |
+| A1-Q04 | Droga przez wiadukt | Q03 + Starcia 3–4 | Rdzawy Rozbójnik oraz Skażony Ratownik, opuszczona dokumentacja dostaw przy szpitalu | Stary zapis z oznaczeniem „18” |
+| A1-Q05 | Pod spękaną ziemią | Q04 + Starcia 5–6 | Mutant z Kanałów i Dezerter z Posterunku; ślad pobytu Karela w dokumentach | Podpis Karela w rejestrze |
+| A1-Q06 | Fałszywy sojusz | Q05 | Nera przesłuchuje świadka; gracz zestawia informację z mapą przepompowni; inny komentarz według pochodzenia | Dowód dobrowolnej współpracy Karela, lecz bez pełnego kontekstu |
+| A1-Q07 | Głos z ruin | Q06 + Starcia 7–8 | Pielgrzym Pyłu i Snajper Złomowiska; poszukiwanie wiadomości od Karela | Wskazanie kryjówki, ostrzeżenie o zaworze |
+| A1-Q08 | Dług za wodę | Q07 | Komiks konfrontacji z Karelem w starej stacji pomp; jego przyznanie się do współpracy i przekazanie dowodów | Wiedza o winie i planie przejęcia ujęcia; plan przeciwdziałania |
+| A1-Q09 | Brama Złomowiska | Q08 + Starcie 9 | Pokonanie Żelaznego Egzekutora, strażnika Króla Złomowiska | Rejestr wstrzymanych części |
+| A1-Q10 | Cena zaufania | Q09 + Starcie 10 (Król Złomowiska) | Zabezpieczenie ujęcia, dokumenty z rynku części, decyzja o Karelu i epilog | Wspólny finał: Ostoja uratowana, lokalny proceder ujawniony, trop Aktu II. Osobista flaga epilogu Karela |
+
+**Wersje pierwotnych Starć nie są modyfikowane:** dla każdego zadania wykorzystywana jest faktyczna wygrana zgodnie z obecnym katalogiem, a dokument fabularny nie zastępuje zwykłego łupu, PD ani kredytów. Numer etapu nie powinien być wymagany wielokrotnie, jeśli gracz legalnie ukończył go przed odblokowaniem questów; kwestie synchronizacji z istniejącymi postaciami do implementacji.
+
+### XV.2. Próbki dialogów — ROBOCZE
+
+**Q01 — Nera, Pusta Brama**
+- Nera: „Wóz znalazłam przy starej drodze. Ładunek leżał nietknięty”.
+- Bohater: „A Karel?”.
+- Nera: „Po nim zostały tylko ślady, które ktoś starannie zatarł”.
+- Boran: „Kiedy już skończycie patrzeć na ziemię, ktoś musi jeszcze naprawić pompę”.
+
+**Q03 — Boran, Pęknięty zawór**
+- Bohater: „Wygląda na zużycie”.
+- Boran: „Zużycie zostawia rdzę. Tu ktoś najpierw poluzował mocowanie, a potem zerwał zawór”.
+- Bohater: „Kto miał dostęp?”.
+- Boran: „Zbyt wielu. I kilku takich, którzy nie powinni”.
+
+**Q06 — Nera, Fałszywy sojusz**
+- Nera: „Świadek widział Karela przy obcych. Bez broni, bez więzów”.
+- Bohater: „Może chciał ich tylko przechytrzyć”.
+- Nera: „Może. Dlatego nie chcę jeszcze nazywać go zdrajcą”.
+
+**Q08 — Karel, Dług za wodę**
+- Bohater: „Na planie jest twój znak”.
+- Karel: „Wiem. Sam go tam postawiłem”.
+- Bohater: „Pomogłeś im”.
+- Karel: „Tak. I potem próbowałem to odkręcić. To nie unieważnia tego pierwszego”.
+
+**Q10 — Boran i Nera, finał**
+- Boran: „Woda płynie. Nie pytaj, ile razy jeszcze naprawię to żelastwo”.
+- Nera: „W osadzie wiedzą, co się stało. A co z Karelem?”.
+- (Tutaj wybór postawy gracza; wynik osądu i relacji pozostaje osobisty, nie zmienia uratowania osady.)
+
+### XV.3. Rozgałęzienia pochodzeń — ROBOCZE
+
+- `roads` (Wychowanek Szlaków): Q02 dodatkowe rozpoznanie sfałszowanych znaków wozu przez Talę; Q06 alternatywna hipoteza szantażu konwojów; Q10 indywidualna rozmowa o długu.
+- `bastion` (Dziecko Bastionu): Q01 sprzeczny meldunek wejścia; Q05 Radan wyjaśnia anomalie w rejestrze posterunku; Q10 inna rozmowa o łamaniu rozkazów.
+- `scrapper` (Uczeń Złomiarza): Q03 Iwa potwierdza metodę manipulacji zaworem; Q04 rozpoznanie części transportu 18; Q10 rozmowa o odpowiedzialności technika.
+- Warianty dają inne dialogi, dodatkowe wpisy Kroniki i opcjonalne małe poboczne zadania, ale **te same gwarantowane wskazówki główne**. Pochodzenie niezależne od archetypu.
+
+### XV.4. Model progresji i warunki bezpiecznego wdrożenia — ROBOCZE
+
+1. **Jedno aktualne zadanie główne** i czytelny cel w Kronice, a lista ukończonych dostępna do ponownego odczytania. Zadania poboczne niezależne od głównego.
+2. Ukończenie Starć 1–10 potwierdzane poprzez odczyt istniejącego stanu; nie wymaga ponownego pokonywania ukończonych walk. Ochrona legacy-postaci (sposób przejścia prologu/oznaczenia nieustalony).
+3. Prologowa Wyprawa korzysta z istniejących Ruin osiedla i obowiązujących blokad ekwipunku, losowania nagrody i Szczęścia. Trop questowy jest gwarantowany po zaliczeniu celu, nie przedmiotem do ręcznego odbierania czy farmienia.
+4. **Nie wymagać** udziału w Ekspedycji, określonej historii Anomalii, specjalnego artefaktu, upłynięcia 12h+ ani określonego rozwoju Kryjówki. Inne tryby pokazują równoległą historię bez blokowania kampanii solo.
+5. Karel ma trzy możliwe osobiste wyniki (druga szansa / jawne zeznania / odejście), ale osada zostaje uratowana w każdym. Wymaga zapisu identyfikatora decyzji i osobnych krótkich epilogów, nie 3 kompletnych światów.
+6. Brak czasu rzeczywistego dla kryzysu wody, mikropłatności, losowego przymusu lub konsekwencji karzących użytkownika za nieobecność.
+7. Docelowe identyfikatory (przykład): `originId`, `story.act1.questCompleted`, `story.act1.clues`, `storyChoices.prologue_scavenger`, `storyChoices.karel_fate`; szczegóły schema i migracji do uzgodnienia z kodem oraz Supabase. Nie duplikować opowiadań i raportów w localStorage.
+
+### XV.5. Kolejność fabuły a istniejący katalog
+
+- **Starcia:** poziomy 1–10 i przeciwnicy wyżej **potwierdzeni bezpośrednio w game.js**, ale nie potwierdzono poprawności nowego scenariusza w grze.
+- **Anomalie:** pięć regionów i osobny Dziennik; aktywności odkrywają dodatkowe lore; nie przesuwać wątków Skażenia z Aktu III do pierwszego aktu. Istniejące w Starciach 4 i 5 określenia „Skażony” oraz „Mutant” są już w kodzie i należy zachować je do osobnej decyzji o rozbudowie narracji.
+- **Ekspedycje:** katalog sześciu bossów Aktu I pozostaje oddzielny; końcowy Strażnik Bunkra B-9 nie zastępuje Króla Złomowiska. Nie wymuszać frakcji do solowej fabuły.
+- **Akt II:** fabularna oś obejmuje zbrojną kontrolę szlaków i rafinerii w „Żelaznym Prawie”; rozdział Starć 11–20 nadal nazywa się „Ziemie Bezprawia”.
+
+**OTWARTE DO ZATWIERDZENIA:** dokładna liczba zadań, wszystkie nowe dialogi, nazwy miejsc i aktów, mechanika śledztwa, bramki na progres Starć, ostateczny wybór Karela, chronologia i przydział scen komiksowych. **STAN:** tylko scenariusz, nie kod ani testy.
