@@ -80,3 +80,8 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Sprawdzono rzeczywisty kod i katalog: `test-build281/js/game.js` odsyła do 25 plików `assets/items/weapons/*.webp`, 10 plików `assets/items/armor/*.webp` i 6 plików `assets/items/head/*.webp`; te pliki istnieją na gałęzi roboczej. **Nie są więc „brakujące” wszystkie dotychczasowe bronie, pancerze i głowy.**
 - Jest też `test-build281/js/ashen-060-base-catalog-121.js` z rozszerzonym katalogiem koncepcyjnym oznaczonym `diagnostic_only_not_equippable` i `draft_not_for_production`. W tym katalogu m.in. **„Samopał improwizowany” (base-01-05)** nie ma odpowiednika w pierwotnym katalogu. Nie przedstawiać draftu jako wdrożonego elementu i nie dodawać go do gry bez ustalenia.
 - Przy dalszych grafikach: najpierw audyt konkretnego ID i istniejącego assetu, zachować jednolity format, osobne obrazy, styl realistyczny mroczny ASHEN, bez kropek/ziarna, bez tekstów i bez ramki rysowanej wewnątrz samego przedmiotu. Wdrażać tylko zaakceptowane finalne grafiki. 
+
+## Audyt braków grafik ekwipunku — wykonany
+- Dokument z pełną listą 25 brakujących ilustracji: `test-build281/AUDYT_BRAKUJACYCH_GRAFIK_EKWIPUNKU_2026-12-13.md`.
+- Na 100 pozycji koncepcyjnego katalogu: **75 posiada dopasowaną grafikę istniejącego lub legacy przedmiotu, 25 nie posiada** (11 broni, 14 ubioru: 3 głowy, 4 koszulki, 3 spodnie, 4 buty). Pancerze: 0 braków w tej metodzie. W aktywnych zestawach `*_ART_IDS` z `game.js` nie wykryto brakującego pliku graficznego.
+- Użytkownik zaznaczył, aby **nie próbować generować grafiki broni**. Kolejny sensowny zestaw to 3 grafiki głowy; pamiętać, że brakujące pozycje są w katalogu diagnostycznym, nie automatycznie wprowadzone do gry.
