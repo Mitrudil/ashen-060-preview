@@ -1,0 +1,92 @@
+{
+  "scene": "prolog-ostoja-powrot",
+  "width": 1672,
+  "height": 941,
+  "language": "pl",
+  "texts": [
+    {
+      "id": "intro_label",
+      "box": [
+        18,
+        12,
+        453,
+        77
+      ],
+      "text": "OSTOJA. DZISIAJ, O ŚWICIE.",
+      "kind": "caption",
+      "fontSize": 23
+    },
+    {
+      "id": "pump",
+      "box": [
+        252,
+        265,
+        430,
+        344
+      ],
+      "text": "Pompa znów\nnie działa.",
+      "kind": "bubble",
+      "fontSize": 19
+    },
+    {
+      "id": "nera",
+      "box": [
+        1131,
+        267,
+        1301,
+        359
+      ],
+      "text": "Karel nie wrócił\nz północy.",
+      "kind": "bubble",
+      "fontSize": 19
+    },
+    {
+      "id": "boran",
+      "box": [
+        173,
+        507,
+        386,
+        610
+      ],
+      "text": "Znalazłem jego\nostatni ślad.",
+      "kind": "bubble",
+      "fontSize": 19
+    },
+    {
+      "id": "hero",
+      "box": [
+        876,
+        511,
+        1102,
+        606
+      ],
+      "text": "Gdzie mam\ngo szukać?",
+      "kind": "bubble",
+      "fontSize": 20
+    },
+    {
+      "id": "road",
+      "box": [
+        19,
+        741,
+        445,
+        809
+      ],
+      "text": "PÓŁNOCNY SZLAK.",
+      "kind": "caption",
+      "fontSize": 25
+    },
+    {
+      "id": "road_narration",
+      "box": [
+        1222,
+        822,
+        1632,
+        903
+      ],
+      "text": "TAM URYWA SIĘ TROP KARELA.",
+      "kind": "caption",
+      "fontSize": 20
+    }
+  ]
+}

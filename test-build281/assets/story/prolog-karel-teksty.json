@@ -13,7 +13,7 @@
         360,
         73
       ],
-      "text": "OSTOJA. DZIEŃ PRZED WYJAZDEM.",
+      "text": "OSTOJA. DZIEŃ WCZEŚNIEJ.",
       "kind": "caption",
       "size": 22,
       "fontSize": 18
@@ -21,23 +21,23 @@
     {
       "id": "boran_warning",
       "box": [
-        665,
+        663,
         31,
-        867,
-        123
+        863,
+        135
       ],
       "text": "Omijaj stary\nposterunek, Karel.",
       "kind": "bubble",
       "size": 21,
-      "fontSize": 21
+      "fontSize": 19
     },
     {
       "id": "karel_question",
       "box": [
-        837,
-        158,
-        970,
-        227
+        826,
+        149,
+        995,
+        234
       ],
       "text": "Czego mi nie\nmówisz?",
       "kind": "bubble",
@@ -73,10 +73,10 @@
     {
       "id": "karel_flashlight",
       "box": [
-        535,
-        351,
-        732,
-        435
+        524,
+        346,
+        735,
+        446
       ],
       "text": "Wezmę latarkę.\nWrócę przed nocą.",
       "kind": "bubble",
@@ -86,33 +86,33 @@
     {
       "id": "karel_promise",
       "box": [
-        1054,
-        345,
-        1238,
-        446
+        1115,
+        348,
+        1252,
+        430
       ],
-      "text": "Poradzę sobie,\nNera.",
+      "text": "Wrócę, Nera.",
       "kind": "bubble",
       "size": 22,
-      "fontSize": 22
+      "fontSize": 19
     },
     {
       "id": "nera_caution",
       "box": [
-        1063,
-        501,
-        1227,
-        594
+        1091,
+        505,
+        1236,
+        568
       ],
-      "text": "Uważaj. Ludzie\nznikają na szlaku.",
+      "text": "Uważaj.\nZnikają ludzie.",
       "kind": "bubble",
       "size": 18,
-      "fontSize": 18
+      "fontSize": 17
     },
     {
       "id": "caption_departure",
       "box": [
-        30,
+        29,
         691,
         439,
         753
@@ -125,10 +125,10 @@
     {
       "id": "caption_missing",
       "box": [
-        1346,
-        844,
-        1618,
-        893
+        1374,
+        837,
+        1617,
+        895
       ],
       "text": "NIE WRÓCIŁ.",
       "kind": "caption",
