@@ -1,9 +1,15 @@
-/* ASHEN · Pierwsze kroki. Korzysta z istniejącego stylu paneli i przycisków gry. */
-.ashen-tutorial-banner{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 22px;margin:12px 0 20px;position:relative;background:rgba(20,29,30,.96);border:1px solid #6b6957;box-shadow:0 6px 21px rgba(0,0,0,.4)}
-.ashen-tutorial-text{flex:1 1 270px;min-width:0}
-.ashen-tutorial-text h3{margin:8px 0;font-size:clamp(17px,2vw,22px);color:#e8d6b7}
-.ashen-tutorial-text p{line-height:1.55;margin-bottom:0}
-.ashen-tutorial-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-left:auto}
-.ashen-tutorial-actions button{min-height:44px;font:inherit;cursor:pointer}
-.ashen-tutorial-actions button:not(.primary){background:transparent;color:#c7c2af;border:1px solid #777064;padding:9px 14px}
-@media(max-width:700px){.ashen-tutorial-banner{padding:14px}.ashen-tutorial-actions{justify-content:flex-start;width:100%;margin-left:0}}
+/* ASHEN V2: spotlight samouczka. Ramka korzysta z istniejącego assetu panel-metal. */
+#ashen-tour-root{position:fixed;inset:0;z-index:2147482000;pointer-events:none}
+.ashen-tour-shade{position:fixed;background:rgba(0,0,0,.79);pointer-events:auto}
+.ashen-tour-ring{position:fixed;border:2px solid #d5ab62;box-shadow:0 0 0 3px rgba(201,150,76,.18),0 0 28px rgba(243,172,78,.68);border-radius:6px;pointer-events:none}
+.ashen-tour-dialog{position:fixed;box-sizing:border-box;pointer-events:auto;max-height:calc(100dvh - 24px);overflow:auto;padding:21px 23px;color:#e7dbc8;background:#111719 url('../assets/ui-281/panel-metal.webp') center / 420px auto repeat;border:2px solid #8e6e45;border-radius:8px;box-shadow:inset 0 0 0 3px #241b14,0 13px 55px #000}
+.ashen-tour-kicker{display:block;color:#deb57d;font-size:12px;letter-spacing:.14em;font-weight:800}
+.ashen-tour-dialog h3{margin:8px 0 12px;color:#f0d6aa;font-size:clamp(19px,2.1vw,25px);line-height:1.2}
+.ashen-tour-dialog p{color:#e1dbcd;font-size:15px;line-height:1.6;margin:0 0 17px}
+.ashen-tour-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.ashen-tour-controls button{font:inherit;min-height:44px;padding:10px 15px;cursor:pointer;border:1px solid #9a7a4c;border-radius:4px;color:#f9e3be;background:#3f2a1c}
+.ashen-tour-controls .ashen-tour-next{background:#714a24;font-weight:750}
+.ashen-tour-controls .ashen-tour-skip{background:#111719;color:#c9c1b2}
+.ashen-tour-task{font-weight:750;color:#c9aa76;line-height:1.35;font-size:13px;margin-right:auto}
+.ashen-tour-controls button:focus-visible{outline:2px solid #f3cb83;outline-offset:3px}
+@media(max-width:720px){.ashen-tour-dialog{padding:14px 16px}.ashen-tour-dialog p{font-size:14px}}
