@@ -27,7 +27,9 @@ assert(game.includes("state.tutorial.step='waiting';\n   state.tutorial.firstMis
 assert(game.includes("if(storySceneData().read.mission_first&&state.missionOutcomePending){\n   t.step='loot';"),'7/7 must require an explicit click after first scene');
 assert(game.includes("next:'Dalej do raportu'"),'6/7 needs an explicit manual advance after the first scene');
 assert(game.includes("state.missionOutcomePending=true;\n   page='missions';"),'first scene must keep report available until manual step 7');
-assert(game.includes("state.tutorial.step='loot'"),'first mission must preserve final step 7');
+assert(!game.includes("state.tutorial.step='loot'"),'first mission must not jump to step 7');
+assert(game.includes("t.step='loot';"),'step 7 must be reachable only from explicit action');
+assert(game.includes("ashenTourWaitAcknowledged=false;"),'step 6 must reappear after story');
 assert(game.includes("(step==='mission'&&!state.tutorial.firstMissionStarted)"),'step 5 must not be hidden by old guide flag');
 assert(game.includes("t.guides.missions=true;"),'step 7 must complete its guide');
 assert(!game.includes("loot:'loot-inventory'"),'step 7 must not be duplicated');
