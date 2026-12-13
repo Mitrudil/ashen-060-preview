@@ -752,3 +752,10 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - **CSS `5738d7f`, cache `353e107`**. Sprawdzenie składni `new Function(game.js)` PASS; sprawdzono obecność obu wywołań komiksu i zgodność klamer CSS.
 - **Publikacja assetów:** przygotowano `ASHEN_Komiks_Prolog_Aktualizator_V1.zip` zawierający te trzy pliki i gotowy PowerShell/CMD do wysłania na `main` repo `Mitrudil/ashen-060-preview`. **Na tym etapie binarne grafiki nie zostały jeszcze przesłane do GitHub — użytkownik musi uruchomić aktualizator, by komiks faktycznie wyświetlał się w grze**. W razie braku plików prolog daje tekstową informację awaryjną.
 - **OGRANICZENIE:** to **jedna gotowa plansza** pożegnania Karela, nie cały wielostronicowy prolog ani sceny z oboma protagonistami. Pierwsza osobna plansza z wygenerowanymi błędami polskimi NIE została dodana do gry. Nadal do przygotowania: pozostałe poprawne plansze, kontrola grafiki i tekstów w przeglądarce, ikonografia Kroniki i pełna warstwa questów.
+
+
+## XXIX. Publikacja komiksu prologu — POTWIERDZONA 2026-12-13
+- Po naprawie składni PowerShell w aktualizatorze V2 użytkownik otrzymał komunikat „SUKCES: komiks prologu i polskie napisy są na GitHubie!”.
+- **Potwierdzono ponownym odczytem API GitHub** pliki: `test-build281/assets/story/prolog-karel-wyjazd.webp` (SHA `dcf0968`), `prolog-karel-teksty.png` (SHA `0e8b4b5`) oraz `prolog-karel-teksty.json` (SHA `0c9ba66`). Wcześniejszy stan „oczekuje na publikację” jest nieaktualny.
+- Gra ma kod prologu z tymi dwiema warstwami graficznymi oraz odczyt w Kronice. **Nie wykonano jeszcze wizualnego testu w przeglądarce ani potwierdzenia położenia tekstów**. Aby zobaczyć prolog automatycznie, użyć nowego profilu testowego: istniejący profil może mieć już flagę ukończonego prologu.
+- Weryfikacja typografii/rozmieszczenia dymków i ciągłości scen ma pierwszeństwo przed przygotowaniem kolejnych plansz.
