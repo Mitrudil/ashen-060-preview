@@ -3610,32 +3610,30 @@ let ashenTourWaitAcknowledged=false;
 let ashenTourScrollBound=false;
 const TUTORIAL_CORE_STEPS=['character','attributes','inventory','equipment','mission','waiting','loot','loot-inventory'];
 const TUTORIAL_PAGE_GUIDES={
- arena:{target:'.arena-progress-stats, .arena-note, .arena-progress, .section',title:'Starcia · Pierwsze wejście',detail:'Starcia są pojedynkami z kolejnymi przeciwnikami. Pokonuj etapy po kolei, zdobywaj doświadczenie i odczytuj raporty walk. Pierwsze zwycięstwo w wyznaczonym etapie może odkryć fragment historii.'},
- chronicle:{target:'.ashen-chronicle, .section',title:'Kronika · Twoja historia',detail:'Tutaj możesz ponownie przeczytać prolog i odkryte wydarzenia. Kronika nie wymaga osobnego wykonywania zadań i nie daje nagród za samo czytanie.'},
- companion:{target:'.section',title:'Towarzysze',detail:'Możesz rozwijać pomocników i korzystać z ich premii. Sprawdź wymagany poziom i wybierz towarzysza pasującego do swojego stylu gry.'},
- transport:{target:'.section',title:'Transport',detail:'Transport pomaga w wyprawach i można go ulepszać. Przyjrzyj się dostępnym pojazdom i ich modułom.'},
- zone:{target:'.section',title:'Strefa Anomalii',detail:'Anomalie mają własne regiony, opowieści i artefakty. Zwróć uwagę na ograniczenia Rezonatora i poziom zagrożenia.'},
- pvp:{target:'.section',title:'PvP',detail:'Tutaj zmierzysz się z innymi ocalałymi. Możesz obejrzeć przeciwników i raporty, zanim zdecydujesz się na walkę.'},
- clans:{target:'.section',title:'Frakcje',detail:'Frakcje łączą graczy, pozwalają współpracować i organizować ekspedycje. Nie musisz dołączać do frakcji, aby ukończyć główną historię.'},
- expeditions:{target:'.section',title:'Ekspedycje',detail:'Ekspedycje to zespołowe walki z bossami i dodatkowe wątki świata ASHEN. Są opcjonalne wobec głównej fabuły.'},
- bunker:{target:'.section',title:'Kryjówka',detail:'Rozwijaj pomieszczenia kryjówki, aby uzyskać premie i nowe możliwości swojej postaci.'},
- workshop:{target:'.section',title:'Warsztat',detail:'W warsztacie możesz zajmować się ulepszeniami i sprawdzać wymagania materiałowe.'},
- storage:{target:'.section',title:'Magazyn',detail:'Tutaj kontrolujesz zapasy i zgromadzone przedmioty. Zwracaj uwagę na materiały wykorzystywane do rozwoju.'},
- merchants:{target:'.section',title:'Handlarze',detail:'Handlarze oferują różne towary. Przed zakupem sprawdź ich właściwości i cenę.'},
- messages:{target:'.section',title:'Wiadomości',detail:'Skrzynka przechowuje wiadomości od innych graczy oraz raporty i informacje o wydarzeniach.'},
- players:{target:'.section',title:'Gracze',detail:'Tutaj możesz przeglądać innych ocalałych i ich profile.'},
- reports:{target:'.section',title:'Raporty',detail:'Raporty pozwalają sprawdzić wyniki aktywności, jeśli są dostępne w danej wersji gry.'},
- laboratory:{target:'.section',title:'Narzędzia testowe',detail:'To narzędzia deweloperskie. Nie są częścią normalnego samouczka gracza.'}
+ arena:{target:'.arena-progress-stats, .arena-note, .arena-progress, .section',title:'Starcia · Droga przez Pustkowia',detail:'Tutaj walczysz z kolejnymi przeciwnikami. Etapy odblokowujesz po zwycięstwie, a walka rozgrywa się automatycznie. Przed rozpoczęciem sprawdź przeciwnika i swoje wyposażenie. Po walce przeczytaj raport, aby zrozumieć trafienia, uniki i obrażenia. Pierwsze zwycięstwa w ważnych etapach odkrywają fragmenty Kroniki.'},
+ chronicle:{target:'.ashen-chronicle, .section',title:'Kronika · Ślady przeszłości',detail:'Twoja historia odkrywa się podczas normalnej gry. W Kronice wrócisz do komiksowego prologu oraz poznanych wydarzeń. Nie musisz czytać wszystkiego od razu; odkryte wpisy zostaną tutaj. Samo czytanie nie zużywa zasobów ani nie przyznaje dodatkowych nagród.'},
+ companion:{target:'.section',title:'Towarzysze · Nie jesteś sam',detail:'Towarzysze pomagają w walce i mają własny rozwój. Kolejnych poznasz wraz ze wzrostem poziomu postaci. Wybierz dostępnego pomocnika, obejrzyj jego premie i rozwijaj go w swoim tempie. Nie każdy towarzysz pasuje do tego samego stylu walki.'},
+ transport:{target:'.section',title:'Transport · Dalej na szlak',detail:'Pojazdy to osobny sposób rozwijania możliwości wypraw. Sprawdź dostępne modele, ich wymagania oraz ulepszenia. Przed wydaniem zasobów porównaj korzyści — nie musisz od razu inwestować w pierwszy pojazd.'},
+ zone:{target:'.section',title:'Strefa Anomalii · Nasłuchuj sygnału',detail:'Wybierasz region, a Rezonator prowadzi Cię przez niebezpieczną historię. To tutaj zdobywa się artefakty do gniazd ekwipunku. Regiony różnią się trudnością i czasem regeneracji Rezonatora. Po zakończeniu opowieści możesz wrócić do niej w Dzienniku odkryć.'},
+ pvp:{target:'.section',title:'PvP · Inni ocalali',detail:'W tej zakładce możesz odszukać innych graczy i sprawdzić ich profile. Walki rozstrzygane są automatycznie, a ich przebieg zapisuje raport. Jednego przeciwnika możesz zaatakować maksymalnie dwa razy dziennie. Członkowie tej samej frakcji nie mogą walczyć przeciw sobie.'},
+ clans:{target:'.section',title:'Frakcje · Siła ocalałych',detail:'Frakcja pozwala współpracować z innymi graczami i wspólnie podejmować wyzwania. Członkostwo otwiera drogę do ekspedycji frakcyjnych, ale nie jest obowiązkowe do rozwijania samotnej postaci ani poznawania głównej historii.'},
+ expeditions:{target:'.section',title:'Ekspedycje · Wspólne starcie',detail:'Ekspedycja to walka drużyny z potężnym przeciwnikiem. Uczestnicy przygotowują wyposażenie przed wyznaczoną godziną; na pięć minut przed rozstrzygnięciem skład i ekwipunek zostają zamrożone. Po walce sprawdź raport i indywidualnie przyznane nagrody.'},
+ bunker:{target:'.section',title:'Kryjówka · Twój azyl',detail:'Kryjówka to miejsce stopniowego rozwoju zaplecza postaci. Każde pomieszczenie ma własne poziomy i korzyści. Sprawdź wymagane materiały przed rozbudową — nie musisz rozwijać wszystkich pomieszczeń jednocześnie.'},
+ workshop:{target:'.section',title:'Warsztat · Ulepsz wyposażenie',detail:'Tutaj rozwijasz wybrane elementy wyposażenia z wykorzystaniem dostępnych zasobów. Przed potwierdzeniem sprawdź koszt i wymagania ulepszenia. Warto zachować materiały na przedmiot, którego rzeczywiście zamierzasz używać.'},
+ storage:{target:'.section',title:'Magazyn · Zapasy ocalałego',detail:'Magazyn gromadzi zasoby potrzebne do rozwoju i wytwarzania. Możesz tu sprawdzić, co posiadasz, zanim zaplanujesz ulepszenie albo rozbudowę Kryjówki. Wyposażenie postaci i jego zestawy znajdziesz w Ekwipunku.'},
+ merchants:{target:'.section',title:'Handlarze · Handel na Pustkowiach',detail:'Handlarze mają różne oferty. Obejrzyj przedmiot i jego cenę, zanim wydasz zasoby. Zakup nie musi oznaczać, że przedmiot będzie lepszy od łupu znalezionego na wyprawie.'},
+ messages:{target:'.section',title:'Wiadomości · Wieści z Pustkowi',detail:'Tutaj trafiają wiadomości i informacje o wydarzeniach, w tym dostępne raporty z aktywności frakcji. Sprawdzaj skrzynkę po ważniejszych działaniach — nie musisz jednak zaglądać tu po każdej wyprawie.'},
+ players:{target:'.section',title:'Gracze · Poznaj ocalałych',detail:'Wyszukaj innych ocalałych i zajrzyj na ich profile. Możesz porównać postacie i poznać przeciwników przed podjęciem decyzji o walce. Ta lista nie jest samouczkiem PvP — szczegóły walk poznasz w zakładce PvP.'}
 };
 const TUTORIAL_TOUR={
- character:{page:'character',target:'.ashen-281-v9-identity',title:'1 / 7 · Twoja postać',detail:'To Twoja karta postaci. Sprawdzisz tutaj poziom, doświadczenie i podstawowe informacje. Zaraz pokażę Ci rozwój atrybutów.',next:'Dalej'},
- attributes:{page:'character',target:'.ashen-281-v9-attribute-map, .ashen-281-attribute-map, .character-info-panel',title:'2 / 7 · Rozwijaj atrybuty',detail:'Atrybuty wpływają na możliwości postaci. Sprawdź opisy przy ikonkach „i” i wydawaj zdobyte punkty. Teraz zobaczmy wyposażenie.',next:'Przejdź do Ekwipunku'},
- inventory:{page:'inventory',target:'.inventory-premium-stage .paperdoll, .inventory-premium-stage',title:'3 / 7 · Ekwipunek',detail:'Widzisz miejsca na broń, pancerz i akcesoria. Nóż i kurtkę masz już założone.',next:'Dalej'},
- equipment:{page:'inventory',target:'[data-slot="right"],.inventory-premium-stage',title:'4 / 7 · Sprawdź przedmiot',detail:'Klikając ikonę albo nazwę wyposażonego przedmiotu, zobaczysz jego statystyki. Możesz też tu wracać i zmieniać ekwipunek, kiedy zechcesz.',next:'Przejdź do Wypraw'},
- mission:{page:'missions',target:'[data-mission="ruins"]',title:'5 / 7 · Pierwsza wyprawa',detail:'Kliknij podświetlone „Wyrusz na wyprawę” przy Ruinach osiedla. To prawdziwa czynność. Potem możesz swobodnie korzystać z poznanych zakładek.',action:true},
- waiting:{page:'missions',target:'.mission-active-strip, .mission-screen',title:'6 / 7 · Wyprawa trwa',detail:'Wyprawa zakończy się po upływie zwykłego czasu. Możesz powtarzać wyprawy później i korzystać z poznanych zakładek. Po powrocie sprawdzimy łupy.',next:'Gram dalej'},
- loot:{page:'missions',target:'#mission-result-now,.mission-screen',title:'7 / 7 · Raport z wyprawy',detail:'Sprawdź wynik i otrzymane przedmioty. Potem przejdziemy do Ekwipunku. Nie musisz zdobyć konkretnego przedmiotu, by iść dalej.',next:'Otwórz Ekwipunek'},
- 'loot-inventory':{page:'inventory',target:'.inventory-premium-layout, .inventory-premium-stage',title:'7 / 7 · Zdobyte wyposażenie',detail:'Przejrzyj zdobyte przedmioty. Możesz założyć coś nowego lub wrócić na wyprawę po kolejne łupy. Starcia i Kronika będą dostępne w menu.',next:'Rozumiem'}
+ character:{page:'character',target:'.ashen-281-v9-identity',title:'1 / 7 · Ocalony na Pustkowiach',detail:'To Twoja postać. Tutaj widzisz poziom, postęp doświadczenia i najważniejsze informacje. Z czasem będą pojawiać się nowe możliwości, ale nie musisz poznawać ich wszystkich od razu.',next:'Dalej'},
+ attributes:{page:'character',target:'.ashen-281-v9-attribute-map, .ashen-281-attribute-map, .character-info-panel',title:'2 / 7 · Twoje atrybuty',detail:'Wydawaj zdobyte punkty, aby rozwijać postać w wybranym kierunku. Ikony „i” wyjaśniają działanie poszczególnych atrybutów. Nie ma obowiązku wydawania wszystkich punktów od razu.',next:'Otwórz Ekwipunek'},
+ inventory:{page:'inventory',target:'.inventory-premium-stage .paperdoll, .inventory-premium-stage',title:'3 / 7 · To, co masz przy sobie',detail:'Ekwipunek pokazuje broń, odzież, akcesoria i dostępne miejsca na wyposażenie. Przedmioty założone na postać wpływają na jej możliwości w walce. Możesz wracać tutaj po każdym nowym łupie.',next:'Dalej'},
+ equipment:{page:'inventory',target:'[data-slot="right"],.inventory-premium-stage',title:'4 / 7 · Poznaj swój sprzęt',detail:'Kliknij przedmiot, aby obejrzeć jego statystyki. Zwróć uwagę na jakość, wymagania i ewentualne premie. Później poznasz też zestawy oraz gniazda artefaktów. Podczas trwającej zwykłej wyprawy wyposażenia nie można zmieniać.',next:'Przejdź do Wypraw'},
+ mission:{page:'missions',target:'[data-mission="ruins"]',title:'5 / 7 · Pierwszy krok poza Ostoję',detail:'Ruiny osiedla to pierwszy teren zwykłych wypraw. Wybierz podświetlony przycisk wyprawy, aby rozpocząć prawdziwe poszukiwanie zasobów i przedmiotów. Możesz też pominąć instrukcję i wybrać własne tempo gry.',action:true},
+ waiting:{page:'missions',target:'.mission-active-strip, .mission-screen',title:'6 / 7 · Wyprawa już trwa',detail:'Wyprawy wymagają czasu i rozstrzygają się automatycznie. W czasie oczekiwania możesz przeglądać poznane już zakładki. Po powrocie otrzymasz wynik i ewentualne łupy bez osobnego przycisku odbioru.',next:'Rozumiem'},
+ loot:{page:'missions',target:'#mission-result-now,.mission-screen',title:'7 / 7 · Powrót z Pustkowi',detail:'Obejrzyj raport: pokazuje rezultat wyprawy, zdobyte doświadczenie i nagrody. Nie musisz znaleźć konkretnego przedmiotu, aby kontynuować grę. Za chwilę sprawdzisz, czy warto zmienić wyposażenie.',next:'Sprawdź Ekwipunek'},
+ 'loot-inventory':{page:'inventory',target:'.inventory-premium-layout, .inventory-premium-stage',title:'7 / 7 · Teraz decydujesz Ty',detail:'Porównaj łupy z tym, co już nosisz. Możesz dalej chodzić na wyprawy, rozwijać atrybuty albo wybrać nowo dostępną zakładkę Starcia czy Kronika. Każdą nową część gry poznasz w osobnym, krótkim wprowadzeniu.',next:'Rozpocznij odkrywanie'}
 };
 function tutorialActive(){return !!(state.tutorial&&typeof state.tutorial==='object'&&state.tutorial.step!=='done'&&state.storyIntroSeen)}
 function tutorialStage(){
@@ -3672,28 +3670,39 @@ function tutorialGuide(){
 function tutorialAction(action){
  if(!tutorialActive())return;
  const t=state.tutorial,step=tutorialStage(),guide=tutorialGuide();
- if(action==='skip'){t.step='done';t.basicFinished=true;t.fullUnlocked=true;ashenTourDeferred=null;removeTutorialOverlay();save();render();return;}
- if(action==='later'){
-  ashenTourDeferred=guide?.id||step;
-  removeTutorialOverlay();
-  return;
+ if(!guide)return;
+ const completeModule=()=>{
+  if(!t.guides||typeof t.guides!=='object')t.guides={};
+  t.guides[page]=true;
+  // After first visiting Starcia, the player may explore the remaining menu freely.
+  if(page==='arena')t.fullUnlocked=true;
+  ashenTourDeferred=null;removeTutorialOverlay();save();render();
+ };
+ if(action==='skip'){
+  if(guide.module){completeModule();return;}
+  // Skip only the currently introduced area, never every future tutorial.
+  const nextAfterSkip={character:'inventory',attributes:'inventory',inventory:'mission',equipment:'mission',mission:'explore',waiting:'explore',loot:'explore','loot-inventory':'explore'};
+  const upcoming=nextAfterSkip[step];
+  if(!upcoming)return;
+  if(['character','attributes'].includes(step)){t.guides={...(t.guides||{}),character:true};}
+  if(['inventory','equipment'].includes(step)){t.guides={...(t.guides||{}),inventory:true};}
+  if(['mission','waiting','loot','loot-inventory'].includes(step)){t.guides={...(t.guides||{}),missions:true};}
+  t.step=upcoming;
+  if(upcoming==='explore'){t.basicFinished=true;t.openCombat=true;}
+  ashenTourDeferred=null;
+  if(TUTORIAL_TOUR[upcoming])setPage(TUTORIAL_TOUR[upcoming].page);
+  removeTutorialOverlay();save();render();return;
  }
  if(action==='wait'&&step==='waiting'){ashenTourWaitAcknowledged=true;ashenTourDeferred='waiting';removeTutorialOverlay();return;}
  if(action!=='next')return;
- if(guide?.module){
-  if(!t.guides||typeof t.guides!=='object')t.guides={};
-  t.guides[page]=true;ashenTourDeferred=null;removeTutorialOverlay();save();render();return;
- }
+ if(guide.module){completeModule();return;}
  const next={character:'attributes',attributes:'inventory',inventory:'equipment',equipment:'mission',loot:'loot-inventory'};
  if(next[step]){
   t.step=next[step];
   ashenTourDeferred=null;
   setPage(TUTORIAL_TOUR[t.step].page);
  }else if(step==='loot-inventory'){
-  t.basicFinished=true;
-  t.openCombat=true;
-  t.step='explore';
-  ashenTourDeferred=null;
+  t.basicFinished=true;t.openCombat=true;t.step='explore';ashenTourDeferred=null;
  }else return;
  removeTutorialOverlay();save();render();
 }
@@ -3728,7 +3737,7 @@ function showTutorialOverlay(){
  if(!target)return;
  const root=document.createElement('div');root.id='ashen-tour-root';
  const realAction=!!guide.action;
- root.innerHTML=`<div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-ring"></div><section class="ashen-tour-dialog" role="dialog" aria-modal="${realAction?'false':'true'}" aria-label="Samouczek ASHEN"><span class="ashen-tour-kicker">ASHEN · PIERWSZE KROKI</span><h3>${escape(guide.title)}</h3><p>${escape(guide.detail)}</p><div class="ashen-tour-controls">${realAction?'<span class="ashen-tour-task">Kliknij wskazany przycisk</span>':`<button type="button" class="ashen-tour-next" data-tour-action="${guide.id==='waiting'?'wait':'next'}">${escape(guide.next)}</button>`}<button type="button" class="ashen-tour-later" data-tour-action="later">Wrócę później</button><button type="button" class="ashen-tour-skip" data-tour-action="skip">Pomiń samouczek</button></div></section>`;
+ root.innerHTML=`<div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-ring"></div><section class="ashen-tour-dialog" role="dialog" aria-modal="${realAction?'false':'true'}" aria-label="Samouczek ASHEN"><span class="ashen-tour-kicker">ASHEN · PRZEWODNIK OCALAŁEGO</span><h3>${escape(guide.title)}</h3><p>${escape(guide.detail)}</p><div class="ashen-tour-controls">${realAction?'<span class="ashen-tour-task">Kliknij wskazany przycisk</span>':`<button type="button" class="ashen-tour-next" data-tour-action="${guide.id==='waiting'?'wait':'next'}">${escape(guide.next)}</button>`}<button type="button" class="ashen-tour-skip" data-tour-action="skip">Pomiń samouczek</button></div></section>`;
  document.body.appendChild(root);
  const bounds=target.getBoundingClientRect();
  if(bounds.top<85||bounds.bottom>window.innerHeight-110)target.scrollIntoView({behavior:'auto',block:'center'});
