@@ -7065,3 +7065,10 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-chronicle-steps>div{border:1px solid #554b3b;border-radius:10px;padding:14px;background:#131a1f}
 .ashen-chronicle-steps strong{color:#eacb9d}
 @media(max-width:760px){.ashen-chronicle-steps{grid-template-columns:1fr}.ashen-chronicle .panel{padding:15px}}
+
+/* Kronika V1.1 — zadania fabularne, bez zmieniania nagród i zapisu. */
+.ashen-chronicle-quest-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 18px}
+.ashen-chronicle-quest{border:1px solid #554b3b;border-radius:10px;padding:14px;background:#131a1f}
+.ashen-chronicle-quest h3{margin:8px 0;font:700 19px/1.2 Georgia,serif;color:#eacb9d}
+.ashen-chronicle-quest p{line-height:1.55}
+@media(max-width:850px){.ashen-chronicle-quest-list{grid-template-columns:1fr}}
