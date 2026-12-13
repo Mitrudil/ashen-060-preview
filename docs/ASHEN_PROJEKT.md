@@ -931,5 +931,16 @@
 - **WARIANT B ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** organizacja powiązana z dawnymi wspólnikami Karela, kontrolująca wodę i odpowiedzialna za sabotaż Ostoi nazywa się **Straż Źródeł**. Publiczna nazwa sugeruje ochronę ujęć i dostaw, ale organizacja w rzeczywistości monopolizuje dostęp do wody i wykorzystuje zależność osad do ich podporządkowania.
 - **ZNACZENIE ZNAKU:** insygnium znalezione przy porzuconym wozie należy do **Straży Źródeł**. Nera, Ors i gracz nie znają jeszcze jego znaczenia na etapie pierwszego zwiadu; nie zdradzać związku z Karelem przed właściwym odkryciem.
 - **WYCOFANE KONKURENCYJNE NAZWY:** „Żelazny Przepływ” i „Syndykat Studni”. Nie traktować ich jako alternatywnego aktywnego kanonu.
-- **NADAL DO DECYZJI:** wygląd symbolu, struktura grupy, przywódcy, sposób ujawnienia nazwy podczas śledztwa i dalsze sceny Aktu I.
+- **ZATWIERDZONE (nr 22–23):** symbol jako pieczęć wodociągów z kroplą; Boran częściowo rozpoznaje znak po powrocie zwiadu. **NADAL DO DECYZJI:** finalna grafika, struktura grupy, przywódcy, pełne ujawnienie nazwy i dalsze sceny Aktu I.
 - **STAN:** tylko dokumentacja; bez zmian kodu gry, assetów, komiksu, zapisów ani Supabase.
+
+### 2026-12-13 — DECYZJA NR 22: PIECZĘĆ WODOCIĄGÓW STRAŻY ŹRÓDEŁ
+- **WARIANT C ZATWIERDZONY:** symbol Straży Źródeł to **pieczęć wodociągów** — prosty geometryczny znak dawnej administracji technicznej, z kroplą wody wpisaną w układ rur lub siatki. Ma sprawiać wrażenie instytucjonalnego, a nie bandyckiego, i nadawać się na pojazdy oraz wyposażenie.
+- **WYCOFANE ALTERNATYWY:** kropla w żelaznej tarczy i kropla w celowniku. Dokładny plik graficzny pozostaje otwarty.
+
+### 2026-12-13 — DECYZJA NR 23: BORAN CZĘŚCIOWO ROZPOZNAJE SYMBOL
+- **WARIANT A ZATWIERDZONY:** **po powrocie zwiadu do Ostoi Boran częściowo rozpoznaje znak**. Kojarzy go z dawną infrastrukturą wodną, transportami części i pogłoskami o przejmowaniu ujęć wody. Nie zna całej Straży Źródeł ani prawdziwej historii współpracy Karela i nie ujawnia kompletnego spisku.
+- **CIĄGŁOŚĆ:** Nera, Ors i gracz nie rozpoznali symbolu na miejscu; słowa Borana to częściowy trop, a nie dowód zdrady Karela.
+- **ODRZUCONE:** pierwsze rozpoznanie Nery z dokumentów, pierwsze rozpoznanie Dagana z oznaczeń cystern, całkowity brak rozpoznania do dalszego etapu.
+- **OTWARTE:** dokładny dialog Borana, kolejne potwierdzenie tropu, pełne znaczenie symbolu i chwila ujawnienia nazwy postaci gracza.
+- **STAN:** uzupełniono decyzje nr 22 i 23 w dokumentacji; bez zmian gry, komiksu, grafik, save'ów ani Supabase.
