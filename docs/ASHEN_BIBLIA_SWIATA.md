@@ -623,3 +623,32 @@ Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw.
 - Ta plansza jest wzorcem **referencyjnym**, nie gotowym zaimplementowanym kreatorem postaci; szczegóły wyglądu trzeba odtwarzać na podstawie zaakceptowanego obrazu, nie losowo. Wyłącznie dwie stałe wersje: kobieta i mężczyzna.
 - Rozmowy/komiksy nadal mają zachować ustalone twarze NPC i stosować puste dymki z osobną, poprawną polską typografią. Nie rozbudowywać opcji wyglądu; priorytet to gra i fabuła.
 - **STAN:** zatwierdzenie wyglądu w dokumentacji; nie dodano obrazów do repozytorium i nie zmieniono Build 281.
+
+
+## XIX. Audyt kreatora Build 281 i docelowa uproszczona postać — 2026-12-13
+
+**Zweryfikowane bezpośrednio w `test-build281/js/game.js`:** nowa postać ma już pola `gender` (`male/female`) i `origin` (`scout/fighter/tech`). Aktualny interfejs pokazuje imię, płeć, trzy archetypy z **sześcioma sylwetkami różnymi dla kombinacji płci/archetypu** oraz dominującą rękę. `origin` to **w rzeczywistości dotychczasowy archetyp bojowy**, a NIE fabularne pochodzenie. Funkcje `normalizeOrigin`, `originTitle`, `characterAssetBase`, `characterPortrait`, `characterFigure` i `creation` oraz istniejące premia startowe i renderowanie zależą od tego pola.
+
+**Istniejące premie potwierdzone z kodu**:
+- `scout`: +2 Zręczności, +1 Percepcji; obecny tytuł Zwiadowca/Zwiadowczyni (fabularny preferowany tytuł specjalizacji Tropiciel);
+- `fighter`: +2 Siły, +1 Wytrzymałości; Wojownik/Wojowniczka (fabularny tytuł Strażnik);
+- `tech`: +2 Inteligencji, +1 Percepcji; Technik/Techniczka.
+**NIE zmieniać bonusów bez odrębnej decyzji balansowej.** Wstępne nazwy Tropiciel/Strażnik/Technik pochodzą z nowszych ustaleń projektowych; ich dokładne wyświetlanie trzeba zsynchronizować z istniejącymi nazwami Zwiadowca/Wojownik/Technik.
+
+### XIX.1. Docelowe 3 niezależne wybory (ZATWIERDZONY KIERUNEK, NIE WDROŻONE)
+1. **Wygląd**: `gender` = `male/female`; jedna sylwetka i jeden portret na wariant, niezależnie od innych wyborów. Oba warianty graficzne zatwierdzone w rozdziale XVIII.6.
+2. **Pochodzenie fabularne**: NOWE osobne pole, np. `storyOrigin` = `roads/bastion/scrapper` (Wychowanek Szlaków / Dziecko Bastionu / Uczeń Złomiarza); wpływa na prolog, kontakty i dialogi, na razie **bez dodatków bojowych**.
+3. **Specjalizacja/archetyp**: ZACHOWAĆ istniejące `state.origin` = `scout/fighter/tech` jako wewnętrzny identyfikator specjalizacji i źródło premii. W interfejsie można nazwać go specjalizacją, ale nie przemianowywać bez potrzeby w save'ach i w PvP.
+
+**UWAGA KRYTYCZNA:** NIE zapisywać `roads/bastion/scrapper` w istniejącym `state.origin`, bo `normalizeOrigin` uzna to za nieznane i nadpisze jako `scout`, a inne zależne mechaniki i portrety mogą się rozjechać. Osobne `storyOrigin` będzie docelowo wymagane, lecz jeszcze nie zostało zaimplementowane.
+
+### XIX.2. Bezpieczna kolejność przyszłego wdrożenia
+1. Odczytać **wszystkie** odwołania do `state.origin`, grafik postaci, eksportu/importu i chmurowych snapshotów; ustalić także miejsce dla `storyOrigin` bez kolizji z istniejącym kontraktem serwera.
+2. Zachować istniejące `gender`, `origin` i premie, dodać osobne fabularne `storyOrigin` dla **nowej postaci**. Dla starych zapisów bez pochodzenia ustalić neutralny status/wybór przy wejściu do Kroniki bez resetu; nie przypisywać arbitrarnie konkretnej przeszłości.
+3. Po umieszczeniu zatwierdzonych dwóch obrazów w repo przepiąć portrety i sylwetki z `origin + gender` na **samą płeć**, bez zamiany postaci NPC. Do tego czasu **nie podmieniać** działających assetów ani wysyłać pustych ścieżek do `img`.
+4. Prosty ekran: imię, kobieta/mężczyzna, trzy pochodzenia, trzy specjalizacje; ręka dominująca to **istniejąca reguła walki** (pierwsza 100%, druga 80%) i jej usunięcie wymaga osobnego uzgodnienia — nie usuwać jej przez pomyłkę przy uproszczeniu formularza.
+5. Oddzielnie podłączyć prolog i flagi fabularne; tekst w UTF-8 i poprawna polska typografia niezależnie od obrazów.
+6. Testy: 2 wyglądy × 3 pochodzenia × 3 specjalizacje = **18 kombinacji ustawień przy 2 sylwetkach**, stary zapis, profile lokalne, kopie JSON, chmura, PvP, ekwipunek, Kryjówka, Starcia, F5 i przeglądarka incognito. Premie nie mogą zostać naliczone dwa razy.
+
+### XIX.3. Status
+To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieniono gry, grafik, save'ów, Supabase ani Build 281. Ostatnie „OK” użytkownika upoważnia do kontynuacji rozplanowania pierwszego wejścia; nie stanowi osobnej akceptacji ewentualnego resetu lub zmiany balansu.
