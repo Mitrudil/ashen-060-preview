@@ -133,3 +133,8 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Użytkownik zaakceptował poprawiony, bojowy wariant Czapki szturmowej (odpowiedź: „ok”). Ma usztywnienia boczne, krótszy daszek, pasy, ciemny materiał. Jest w bieżącym czacie; **nie została dodana do repozytorium ani gry**.
 - Dwie kolejne próby wykonania **Maski popiołowej (`base-06-09`)** dały błędnie następną czapkę szturmową. **Nie zaliczać tych obrazów jako Maska popiołowa** i nie mylić z zatwierdzonym projektem Czapki szturmowej.
 - Maska popiołowa wymaga odrębnej grafiki: twarz zakryta maską filtrującą, brak daszka/czapki. W przypadku utrzymujących się powtórek zmienić sesję/kontekst generatora, nie mnożyć identycznych prób.
+
+## Maska popiołowa `base-06-09` — ZATWIERDZONA
+- Użytkownik zaakceptował grafikę maski popiołowej: ciężka, zużyta maska filtracyjna z dwoma okrągłymi filtrami, ciemnym wizjerem, poszarpanym kapturem, zabrudzeniami i przygaszonymi czerwonymi detalami; odpowiedź: **„ok”**.
+- Grafika w aktualnej rozmowie, **jeszcze nie wrzucona do repozytorium i nie podłączona do gry**. Nie mylić z nieudanymi wcześniejszymi próbami, które zwracały kolejne czapki.
+- Kolejny brakujący element głowy: `base-06-07` **Hełm przemysłowy**, projekt o wyraźnie innej formie — twarda skorupa hełmu roboczego z użytkowymi wzmocnieniami, nie czapka i nie maska.
