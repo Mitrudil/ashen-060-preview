@@ -128,3 +128,8 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 ## Buty szturmowe `base-10-09` — ZATWIERDZONE
 - Użytkownik zatwierdził ilustrację ciemnych ciężkich butów szturmowych z czerwonymi akcentami, zapięciami, grubą podeszwą i wzmocnieniami, odpowiedź **„ok”**. Ilustracja jest w aktualnym czacie, jeszcze **nie opublikowana w repozytorium i nie podłączona w grze**.
 - Zakończono wizualne projekty czterech brakujących pozycji butów `base-10-06` do `base-10-09` (wybrane wersje w bieżącym czacie; uważać na częste powtarzanie motywów). Kolejne braki to trzy nakrycia głowy: `base-06-07` Hełm przemysłowy, `base-06-08` Czapka szturmowa, `base-06-09` Maska popiołowa. Wcześniejsze próby hełmu przemysłowego zostały odrzucone przez generator, można rozpocząć od Czapki szturmowej.
+
+## Czapka szturmowa `base-06-08` — zaakceptowana, problem kolejnego generatora
+- Użytkownik zaakceptował poprawiony, bojowy wariant Czapki szturmowej (odpowiedź: „ok”). Ma usztywnienia boczne, krótszy daszek, pasy, ciemny materiał. Jest w bieżącym czacie; **nie została dodana do repozytorium ani gry**.
+- Dwie kolejne próby wykonania **Maski popiołowej (`base-06-09`)** dały błędnie następną czapkę szturmową. **Nie zaliczać tych obrazów jako Maska popiołowa** i nie mylić z zatwierdzonym projektem Czapki szturmowej.
+- Maska popiołowa wymaga odrębnej grafiki: twarz zakryta maską filtrującą, brak daszka/czapki. W przypadku utrzymujących się powtórek zmienić sesję/kontekst generatora, nie mnożyć identycznych prób.
