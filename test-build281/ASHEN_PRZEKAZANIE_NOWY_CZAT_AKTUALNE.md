@@ -85,3 +85,8 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Dokument z pełną listą 25 brakujących ilustracji: `test-build281/AUDYT_BRAKUJACYCH_GRAFIK_EKWIPUNKU_2026-12-13.md`.
 - Na 100 pozycji koncepcyjnego katalogu: **75 posiada dopasowaną grafikę istniejącego lub legacy przedmiotu, 25 nie posiada** (11 broni, 14 ubioru: 3 głowy, 4 koszulki, 3 spodnie, 4 buty). Pancerze: 0 braków w tej metodzie. W aktywnych zestawach `*_ART_IDS` z `game.js` nie wykryto brakującego pliku graficznego.
 - Użytkownik zaznaczył, aby **nie próbować generować grafiki broni**. Kolejny sensowny zestaw to 3 grafiki głowy; pamiętać, że brakujące pozycje są w katalogu diagnostycznym, nie automatycznie wprowadzone do gry.
+
+## Grafika koszulki polowej — aprobata użytkownika
+- Wygenerowano koncepcję **Koszulka polowa** (`base-08-06`): zużyta, ciemna oliwkowo-brązowa koszula z naszywanymi wzmocnieniami, kieszeniami, naprawami, na ciemnym neutralnym tle, realistycznie malarska.
+- Użytkownik ocenił wynik: **„no i super”** — zaakceptowany kierunek wizualny. W rozmowie jest oryginalny wygenerowany obraz; pliku **jeszcze nie wrzucono do repozytorium i nie podpięto pod przedmiot w grze**. Nie mylić akceptacji wyglądu z publikacją.
+- Kolejny brak z katalogu to `base-08-07` Podkoszulek ochronny, potem `base-08-08` Koszulka z włókna aramidowego, `base-08-09` Koszulka pograniczna. Dbać o różnorodność sylwetek i materiałów, bez nadmiernych kropek/szumu.
