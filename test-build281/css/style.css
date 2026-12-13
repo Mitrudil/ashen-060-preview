@@ -7024,3 +7024,25 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  .ashen-v86-screen .mission-result-now.ashen-mission-result-framed:before{border-width:19px 22px}
  .ashen-v86-screen .mission-result-head button.ashen-mission-report-close{min-width:110px}
 }
+
+
+/* ASHEN Build 281 — tworzenie postaci: kompaktowe pochodzenie i specjalizacja.
+   Nie używać wysokich kart po archetypach dla opcji fabularnych bez grafiki. */
+.creation-panel .creation-story-origin-grid,
+.creation-panel .creation-specialization-grid{align-items:stretch}
+.creation-panel .creation-story-origin-grid .origin-card,
+.creation-panel .creation-specialization-grid .origin-card{
+ min-height:128px;height:auto;justify-content:center;overflow:hidden;
+ border-radius:14px;background:linear-gradient(160deg,#222c34 0%,#151c23 100%)
+}
+.creation-panel .creation-story-origin-grid .origin-card-body,
+.creation-panel .creation-specialization-grid .origin-card-body{padding:18px 17px 20px}
+.creation-panel .creation-story-origin-grid .origin-card-body h3,
+.creation-panel .creation-specialization-grid .origin-card-body h3{font-size:clamp(18px,1.4vw,23px);line-height:1.2}
+.creation-panel .creation-story-origin-grid .origin-card:focus-within,
+.creation-panel .creation-specialization-grid .origin-card:focus-within,
+.creation-panel .creation-gender-grid .gender-card:focus-within{outline:2px solid #e6bb77;outline-offset:3px}
+@media(max-width:720px){
+ .creation-panel .creation-story-origin-grid .origin-card,
+ .creation-panel .creation-specialization-grid .origin-card{min-height:110px}
+}
