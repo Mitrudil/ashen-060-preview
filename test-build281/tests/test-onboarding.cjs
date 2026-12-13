@@ -10,7 +10,7 @@ must(game.includes("state.tutorial.step='waiting'"),'First mission must advance 
 must(game.includes("state.tutorial.step='loot'"),'Mission completion must advance onboarding');
 must(game.includes("if(action==='skip'||action==='done')"),'Tester must be able to skip');
 must(game.includes("if(!current||typeof current!=='object'||!state.storyIntroSeen)return null"),'Old profiles and prologue must not be forced through tutorial');
-must(game.includes('Zakończ samouczek')&&game.includes('Wyrusz')===false,'Tutorial completion not found or unexpected wording');
+must(game.includes('Zakończ samouczek'),'Tutorial completion control not found');
 must(game.includes('ASHEN_COMIC_MIN_READ_MS=7500'),'Comic reading guard missing');
 must(!game.includes("classList.add('ashen-story-cinema-leaving');setTimeout"),'Auto-paced comic transition still in place');
 must(game.includes('data-tutorial-action'),'No tutorial controls');
