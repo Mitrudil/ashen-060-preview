@@ -3777,7 +3777,9 @@ function tutorialPosition(){
  const box=(el,l,t,w,h)=>{el.style.left=l+'px';el.style.top=t+'px';el.style.width=Math.max(0,w)+'px';el.style.height=Math.max(0,h)+'px'};
  box(shade[0],0,0,vw,y);box(shade[1],0,y,x,bottom-y);box(shade[2],right,y,vw-right,bottom-y);box(shade[3],0,bottom,vw,vh-bottom);
  box(root.querySelector('.ashen-tour-ring'),x,y,right-x,bottom-y);
- const card=root.querySelector('.ashen-tour-dialog'),w=Math.min(410,vw-28),h=card.offsetHeight||180;
+ const card=root.querySelector('.ashen-tour-dialog'),w=Math.min(470,vw-28);
+ card.style.width=w+'px'; // Ustal szerokość przed pomiarem wysokości; tekst zawija się zależnie od szerokości.
+ const h=Math.min(card.offsetHeight||210,vh-24);
  let left=right+18,top=y;
  if(left+w>vw-12)left=Math.max(12,x-w-18);
  if(left+w>vw-12||left<12)left=Math.max(12,Math.min(vw-w-12,x));
