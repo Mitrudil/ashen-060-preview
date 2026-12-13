@@ -692,3 +692,10 @@
 - **ROBOCZE PREMIE STARTOWE, DO SWOBODNEGO BALANSOWANIA:** Tropiciel +2 Percepcji +1 Zręczności; Strażnik +2 Wytrzymałości +1 Siły; Technik +2 Inteligencji +1 Zręczności. Wyświetlane nazwy specjalizacji zmieniono z Zwiadowcy/Wojownika na Tropiciela/Strażnika. Istniejące profile zachowują wcześniej przyznane wartości; nowych premii nie nalicza się automatycznie ponownie.
 - **WERYFIKACJA:** ponowne pobranie z repo i test parsowania przez silnik JS — PASS. **NIE wykonano** testów przeglądarkowych, incognito, zapisów online ani wizualnego QA; nie można jeszcze twierdzić, że wszystko działa. Nie zmieniano Supabase.
 - **DO WDROŻENIA:** 2 zatwierdzone portrety (aktualne 6 wariantów grafik zależnych od specjalizacji pozostaje), pokazanie storyOrigin w Kartotece, pełny prolog i Kronika. Szczegóły w `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XX.
+
+
+### 2026-12-13 — przyszły balans specjalizacji: premie procentowe od treningu (ZATWIERDZONY KIERUNEK)
+- **Decyzja użytkownika:** stałe bonusy startowe +1/+2 do statystyk nie powinny docelowo być główną korzyścią ze specjalizacji, gdyż tracą znaczenie na poziomach 10–20. W późniejszym balansie rozważyć **procentowe premie od bazowych atrybutów rozwijanych w treningu**, dzięki którym specjalizacje skalują się z rozwojem postaci.
+- **Kierunek, nie konkretne liczby:** baza powinna być oddzielona od przedmiotów, prefiksów, sufiksów, artefaktów i setów; wzory, wielkości %, zaokrąglanie i konkretny przydział atrybutów ustalić podczas balansu.
+- Obecne startowe +2/+1 z commitu dfef6e9 są rozwiązaniem **tymczasowym**, do przebudowy bez sztucznego utrzymywania; nie nakładać automatycznie procentów na stare premie.
+- **SZCZEGÓŁY:** Biblia świata rozdział XXI. **STAN:** wyłącznie dokumentacja; bez zmian Build 281, kodu, save'ów i Supabase.
