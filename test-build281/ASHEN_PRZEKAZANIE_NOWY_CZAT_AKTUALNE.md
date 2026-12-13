@@ -95,3 +95,8 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Użytkownik zaakceptował ostateczną wersję wygenerowanego Podkoszulka ochronnego po usunięciu artefaktów w lewym dolnym rogu tła, odpowiedź: **„no i pasuje”**.
 - Grafika: ciemnoszara bezrękawnikowa odzież ochronna, realistyczne zużycie, wzmocnione przeszycia i materiałowe panele, czyste ciemne tło. **Zaakceptowana finalna wersja jest w rozmowie jako obraz wygenerowany**, nie została jeszcze opublikowana w repozytorium ani podłączona w grze.
 - Następny planowany element: `base-08-08` Koszulka z włókna aramidowego. Wzorcami wizualnymi są zatwierdzone Koszulka polowa `base-08-06` i Podkoszulek ochronny `base-08-07`, ale kolejny element powinien wyraźnie różnić się konstrukcją i kształtem.
+
+## Zaakceptowana grafika `base-08-08` — Koszulka z włókna aramidowego
+- Wygenerowano odzież z długimi rękawami, wytartą ciemno-brązową tkaniną aramidową, wzmocnionymi ramionami i panelami, bez postaci, na ciemnym tle. Użytkownik zatwierdził: **„dobra, niech zostanie”**.
+- Grafika znajduje się w bieżącym czacie; **nie została jeszcze opublikowana w repozytorium i nie została podłączona w grze**. Aktualnie zaakceptowane trzy ilustracje koszulek: `base-08-06`, `base-08-07`, `base-08-08`.
+- Następna brakująca grafika: `base-08-09` — Koszulka pograniczna. Wyraźnie odróżnić jej konstrukcję od poprzednich, zachowując styl ASHEN.
