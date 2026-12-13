@@ -764,3 +764,11 @@
 - **NIEZALEŻNE POTWIERDZENIE REPO:** `prolog-karel-wyjazd.webp` SHA `dcf0968`, `prolog-karel-teksty.png` SHA `0e8b4b5`, `prolog-karel-teksty.json` SHA `0c9ba66` w `test-build281/assets/story/`. Pliki graficzne odczytano jako base64, tekst jako UTF-8.
 - **STAN:** kod podłączenia sceny po utworzeniu postaci i powtórnego odczytu w Kronice jest już w repo. W przeglądarce nie wykonano jeszcze wizualnego QA, nie potwierdzono rozmieszczenia napisu względem pustych dymków ani przejścia po zakończeniu.
 - **TEST:** nowy lokalny profil (stare profile mają `storyIntroSeen`), wybór pochodzenia i rozpoczęcie gry, sprawdzenie tekstów i rozdzielczości, następnie Kronika → Archiwum. Bez kolejnego aktualizatora dla tej publikacji.
+
+
+### 2026-12-13 — QA komiksu: odrzucona grafika i nieprawidłowy początek, DWIE PLANSZE V3
+- **ZIDENTYFIKOWANY BŁĄD:** pomyłkowo wdrożono starszą scenę z nieproporcjonalnymi ramionami Karela jako otwarcie prologu; scena nie przedstawia świata ani motywacji bohatera. Zgłoszenie użytkownika zaakceptowano jako korektę fabularną.
+- **KOD commit `222faba`:** nowy chronologiczny prolog: (1) „Powrót do Ostoi” — woda, Nera, Boran, zaginięcie Karela, (2) „Dzień wcześniej — ostatni wyjazd” — retrospekcja z poprawioną grafką dostarczoną przez użytkownika, potem gra. Dodatkowe pole `storyIntroStep` w świeżym zapisie (0/1); przycisk przejścia między planszami; archiwum Kroniki pokazuje obie sceny po ukończeniu. Flaga `storyIntroSeen` nadal oznacza ukończenie. Balans i stare profile bez zmian.
+- **CACHE commit `1212ebd`:** odświeżony plik game.js.
+- **ASSETY:** w przygotowanej paczce `ASHEN_Prolog_Dwie_Plansze_Aktualizator_V3.zip` 6 plików (dwa WebP + dwa przezroczyste PNG z polskimi napisami + dwa JSON UTF-8). Plansza II korzysta dokładnie z obrazu użytkownika `Postapokaliptyczna rozmowa przy mapie.webp`; napisy dopasowano do innych współrzędnych dymków. PowerShell publikuje tylko te 6 ścieżek z weryfikacją SHA256. Uniknięto przecinka po ostatnim wpisie, który wcześniej powodował ParserError. Podglądy obu plansz wyeksportowane lokalnie.
+- **STAN:** kod zapisany, obrazów V3 **jeszcze nie wgrano na GitHub**. Test statyczny składni JS PASS; brak uruchomienia PowerShell w Windows i testu przeglądarkowego. ZAKAZ deklarowania ukończenia wdrożenia do czasu sukcesu użytkownika i QA.
