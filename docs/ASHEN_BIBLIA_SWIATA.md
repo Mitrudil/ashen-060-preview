@@ -570,3 +570,29 @@ Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw.
 - Otwieranie i odtwarzanie scen nie jest zdarzeniem przyznającym nagrody. Ukończenie Starć i Wypraw pobierane z istniejących danych, bez drugiej kopii bojowego progresu.
 - Wymagane przyszłe testy: nowa postać, istniejąca postać, 3 pochodzenia × 3 archetypy, trzy finały Karela, odświeżenie podczas sceny, pominięcie, zamknięcie i wznowienie, wersja mobilna, przekroczenie długości tekstu, pamięć lokalna i chmura.
 - **Status:** projekt funkcjonalny do zatwierdzenia, bez implementacji, assetów, zmian bazy danych i testów runtime.
+
+
+## XVIII. REGUŁY OBOWIĄZKOWE KOMIKSÓW ASHEN — ZATWIERDZONE 2026-12-13
+
+**Wyraźna decyzja użytkownika:** wszystkie kolejne ilustracje fabularne muszą zachowywać tożsamość wzorów postaci i nie mogą polegać na generatorze obrazu w sprawie polskich napisów. Obecny ostatni zaakceptowany komiks „ASHEN · Prolog — Powrót” jest **wzorcem wyglądu postaci**, nie pretekstem do ponownego projektowania ich od zera. W poprzednich próbach były błędy: kropka nad „n”, mylenie „ź” z „ż” w „odnaleźć”, błędy interpunkcyjne w „linie zaopatrzenia” i „Strefę. Odkryć”. Niedopuszczalne w gotowych scenach.
+
+### XVIII.1. Spójność twarzy i sylwetek
+- **Nera (wzorzec ostatniego zatwierdzonego kadru):** młoda kobieta o wygolonym boku głowy i tatuażach, ciemne włosy zaplecione/ułożone wysoko, kolczyk, widoczna blizna na policzku, charakterystyczny kształt oczu i twarzy. Powtarzać ten wzór, a nie losową podobną twarz.
+- **Boran:** starszy masywny mężczyzna, łysa/tatuowana głowa, **przepaska na jednym oku**, siwa rozbudowana broda, ciężkie ubranie z futrzanym kołnierzem. Powtarzać szczegóły nawet przy zmianie wyrazu twarzy i kąta kamery.
+- **Karel:** człowiek z fotografii na zaakceptowanej stronie — dłuższe ciemne włosy, zarost/broda, indywidualne rysy. Jego twarz nie może kopiować twarzy bohatera, Nery czy Borana.
+- **Bohater:** na pilotażowej stronie znajduje się mężczyzna o ciemnych potarganych włosach, krótkim zaroście i bliznach. **Uwaga:** gra ma trzy pochodzenia i postać tworzoną przez gracza; tego wyglądu nie zamrażać jako jedynego kanonicznego protagonisty. W dalszej docelowej implementacji rozważyć ujęcia bez twarzy, sylwetkę od tyłu lub wariant zależny od personalizacji.
+- **Zasada produkcyjna:** utworzyć referencyjne portrety / karty tożsamości postaci (en face, profil, 3/4, strój, detale); oprzeć kolejne kadry na zaakceptowanej grafice i wzorcu, nie na samym opisie. Zmieniać pozę, emocję, oświetlenie i perspektywę, nie tożsamość twarzy. Generator może wprowadzić odchylenia — każdą scenę porównać wizualnie z wzorcem, nie obiecywać idealnej tożsamości bez kontroli.
+- **Nie publikować** ilustracji, gdy twarze istotnych powracających NPC wyraźnie różnią się od zaakceptowanego wzorca.
+
+### XVIII.2. Polskie napisy — obowiązkowo poza generatorem
+1. Generować **same ilustracje oraz puste dymki i pola narracyjne** — bez dialogów, bez wygenerowanej pisowni, bez fałszywych polskich liter, bez napisów na przypadkowych tablicach jeśli miałyby być bezwzględnie poprawne.
+2. Dialogi i narrację przechowywać jako prawdziwy tekst w UTF-8 z diakrytykami (ą, ć, ę, ł, ń, ó, ś, ź, ż); w ostatecznej grafice składać je **prawdziwą czcionką z polskimi znakami**, w edytorze/warstwie typograficznej lub jako warstwę tekstową gry. Preferować tekst oddzielony od obrazu, także dla dostępności i mobilności.
+3. Korekta **ortografii, interpunkcji, odmiany i wielkości liter** przed złożeniem; sprawdzenie renderu przy powiększeniu; żadnych przypadkowych dodatkowych kropek, błędów „ź/ż” czy dzielenia zdań w nieodpowiednim miejscu.
+4. Nie poprawiać pojedynczych liter przez ponowne generowanie całej strony, gdy ryzykujemy zmianę postaci. Zamiast tego edytować tekstową warstwę.
+5. Ostatni zaakceptowany obraz z tekstem jest **referencją wizualną**, ale nowe sceny mają już być produkowane w powyższym oddzielonym procesie.
+
+### XVIII.3. Kolejny etap — prolog
+- Dalsze sceny mają wykorzystywać te same wzorce Nery/Borana/Karela, a wygląd bohatera należy projektować tak, by nie blokować późniejszej personalizacji.
+- Następny temat do rozwinięcia: prologowe pożegnanie Karela i jego wyjazd po części do przepompowni, późniejsze odkrycie pustego wozu lub nocny sygnał — **konkretna następna plansza nadal robocza**.
+- Scenariusz i poprawne kwestie dialogowe przygotować tekstowo przed docelowym składem. Sama grafika nie jest zatwierdzeniem dialogu ani implementacją systemu.
+- **STAN:** zatwierdzone reguły produkcyjne, bez zmian kodu gry, zapisów ani baz. Karty postaci oraz pliki komiksów do ostatecznej publikacji jeszcze wymagają przygotowania/porównania.
