@@ -614,7 +614,7 @@
 - **TRZY ROBOCZE EPILOGI:** druga szansa pod kontrolą mieszkańców / jawne zeznania i osąd / pozwolenie Karelowi odejść po przekazaniu dowodów. Wszystkie pozostawiają dostęp do wspólnej kampanii i możliwe późniejsze spotkania NPC; nie dawać odmiennej stałej przewagi bojowej.
 - **SPÓJNOŚĆ:** trzy pochodzenia bohatera pozwalają na inne dialogi, lecz nie zmieniają prawdy o Karelu. Akt II „Żelazne Prawo” rozwija sieć szlaków/konwojów bez przedwczesnego Skażenia; nie ujawniać tajemnicy przyczyny Upadku. Bez real-time odliczania zapasu wody lub losowej blokady wątku.
 - **DOKUMENT:** pełny projekt i przykładowa scena „Stara stacja pomp” w `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XIII.
-- **OTWARTE:** szczegółowa chronologia jego działań, organizatorzy sabotażu, losy ekipy, ostateczna forma wyboru i epilogów, relacje z frakcjami. Rdzeń przeszłości i świadoma odpowiedzialność Karela są już zatwierdzone. **Nie wdrożono** do gry, nie zmieniono builda, grafik, save'ów ani Supabase.
+- **OTWARTE:** szczegółowa chronologia działań Karela, organizatorzy sabotażu, los porwanego świadka, wiedza powracających, wybór i epilogi oraz relacje z frakcjami. Rdzeń przeszłości i świadoma odpowiedzialność Karela są już zatwierdzone. **Nie wdrożono** do gry, nie zmieniono builda, grafik, save'ów ani Supabase.
 
 
 ### 2026-12-12 — Akt I „Prawo Popiołu”: pięć rozdziałów narracyjnych (SCENARIUSZ ROBOCZY)
@@ -811,31 +811,38 @@
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** Karel kiedyś przekazał mapy/kody infrastruktury wodnej za lekarstwa dla bliskiej osoby, a dawni wspólnicy wykorzystali je do kontrolowania osad. Karel świadomie pomaga w **początkowym sabotażu** systemu wody Ostoi, wierząc, że awaria będzie kontrolowana; po odkryciu planu trwałego przejęcia osady próbuje powstrzymać sprawców i naprawić winę.
 - **ODRZUCONY WARIANT:** Karel niewinny bieżącego sabotażu. Nie przywracać go jako alternatywnej obowiązującej fabuły.
 - **BEZ ZMIANY:** oficjalna zaopatrzeniowa wyprawa z niewielką ekipą, prawda odsłaniana stopniowo, wspólna historia Aktu I.
-- **ZATWIERDZONA CHRONOLOGIA (decyzja nr 4):** Karel poznaje prawdę i zmienia stronę dopiero podczas wyprawy. **ZATWIERDZONE DECYZJĄ NR 5:** pierwotny ukryty cel to tajne spotkanie z dawnymi wspólnikami; na nim wychodzi na jaw plan przejęcia Ostoi. **ZATWIERDZONE (decyzja nr 6):** dokładnie jeden członek ekipy przypadkowo odkrywa część tajemnicy, bez poznania całej prawdy. **ZATWIERDZONE (decyzja nr 7):** świadek zostaje uprowadzony i jest przetrzymywany przez dawnych wspólników Karela. **NADAL ROBOCZE:** tożsamość i miejsce niewoli świadka, przebieg spotkania, organizatorzy, losy pozostałych członków, konkretne sceny i końcowy wybór gracza. Zatwierdzenie rdzenia nie oznacza zatwierdzenia wszystkich wersji dialogów i epilogów.
+- **ZATWIERDZONA CHRONOLOGIA (decyzja nr 4):** Karel poznaje prawdę i zmienia stronę dopiero podczas wyprawy. **ZATWIERDZONE DECYZJĄ NR 5:** pierwotny ukryty cel to tajne spotkanie z dawnymi wspólnikami; na nim wychodzi na jaw plan przejęcia Ostoi. **ZATWIERDZONE (decyzja nr 6):** dokładnie jeden członek ekipy przypadkowo odkrywa część tajemnicy, bez poznania całej prawdy. **ZATWIERDZONE (decyzja nr 7):** świadek zostaje uprowadzony i jest przetrzymywany przez dawnych wspólników Karela. **ZATWIERDZONE (decyzja nr 8):** pozostali członkowie wyprawy wracają do Ostoi. **NADAL ROBOCZE:** tożsamość i miejsce niewoli świadka, przebieg spotkania, organizatorzy, wiedza powracających, konkretne sceny i końcowy wybór gracza. Zatwierdzenie rdzenia nie oznacza zatwierdzenia wszystkich wersji dialogów i epilogów.
 - **STAN:** tylko dokumentacja, bez zmian gry i Supabase.
 
 ### 2026-12-13 — DECYZJA NR 4: ZWROT KARELA NASTĘPUJE PODCZAS WYPRAWY
 - **WARIANT B ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** przed wyjazdem Karel nadal wierzy dawnym wspólnikom, że awaria wodna Ostoi będzie kontrolowana. Wyrusza z niewielką ekipą oficjalnie po części i informacje o zapasowym ujęciu wody; ma już własny ukryty cel, lecz nie jest nim jeszcze powstrzymanie znanego mu planu przejęcia osady.
 - **DOPIERO NA SZLAKU** poznaje zamiar trwałego podporządkowania Ostoi. Wtedy postanawia zdradzić dawnych wspólników, przeszkodzić im i naprawić szkody po własnym sabotażu.
 - **ODRZUCONE:** Karel wiedział o prawdziwym planie jeszcze przed opuszczeniem Ostoi. Nie przywracać tej chronologii w komiksie ani w zadaniach.
-- **ROZSTRZYGNIĘTE DECYZJĄ NR 5:** prawdę Karel poznaje podczas tajnego spotkania z dawnymi wspólnikami. **ZATWIERDZONE (decyzja nr 6):** jeden członek ekipy przypadkowo poznaje część sekretu Karela, nie pełną prawdę. **ZATWIERDZONE (decyzja nr 7):** porwanie i przetrzymywanie świadka przez dawnych wspólników. **DO DECYZJI:** tożsamość świadka, miejsce niewoli, jego dalszy los, losy pozostałych towarzyszy oraz konkretne działania po zmianie strony.
+- **ROZSTRZYGNIĘTE DECYZJĄ NR 5:** prawdę Karel poznaje podczas tajnego spotkania z dawnymi wspólnikami. **ZATWIERDZONE (decyzja nr 6):** jeden członek ekipy przypadkowo poznaje część sekretu Karela, nie pełną prawdę. **ZATWIERDZONE (decyzja nr 7):** porwanie i przetrzymywanie świadka przez dawnych wspólników. **ZATWIERDZONE (decyzja nr 8):** pozostali towarzysze wracają do Ostoi. **DO DECYZJI:** tożsamość świadka, miejsce niewoli, jego dalszy los, relacja powracających oraz działania Karela po zmianie strony.
 - **STAN:** aktualizacja wyłącznie dokumentacyjna; kod gry, grafiki, zapisy i Supabase bez zmian.
 
 ### 2026-12-13 — DECYZJA NR 5: TAJNE SPOTKANIE Z DAWNYMI WSPÓLNIKAMI
 - **UŻYTKOWNIK ZATWIERDZIŁ WARIANT A:** Oficjalnie zaopatrzeniowa wyprawa Karela z niewielką ekipą ma ukryty drugi cel: Karel planuje **tajne spotkanie z dawnymi wspólnikami**. Chce przekazać informacje potrzebne do dokończenia pozornie kontrolowanej awarii i liczy na nowe dostawy wody oraz części dla Ostoi.
 - **ZWROT:** na tym spotkaniu odkrywa prawdziwy plan trwałego podporządkowania osady i dopiero wtedy decyduje się zdradzić wspólników, by naprawić winę.
 - **WYCOFANA ALTERNATYWA:** samodzielna manipulacja infrastrukturą na szlaku jako pierwotny tajny cel. Nie przywracać jej w scenariuszu jako równorzędnej wersji.
-- **ZATWIERDZONE (decyzja nr 6):** jeden niepełny świadek w ekipie. **ZATWIERDZONE (decyzja nr 7):** świadek jest porwany i przetrzymywany przez dawnych wspólników. **OTWARTE:** miejsce spotkania i uwięzienia, tożsamość świadka, losy pozostałych towarzyszy, dokładny przebieg zdobywania dowodów i późniejszego starcia. Wczesny komiks ma nie zdradzać tajemnicy.
+- **ZATWIERDZONE (decyzja nr 6):** jeden niepełny świadek w ekipie. **ZATWIERDZONE (decyzja nr 7):** świadek jest porwany i przetrzymywany przez dawnych wspólników. **ZATWIERDZONE (decyzja nr 8):** pozostali towarzysze wracają do Ostoi. **OTWARTE:** miejsce spotkania i niewoli, tożsamość świadka, wiedza powracających, szczegóły zdobywania dowodów i późniejszego starcia. Wczesny komiks ma nie zdradzać tajemnicy.
 - **STAN:** zmiana tylko dokumentacji, bez publikacji nowych dialogów, grafik lub zmian zapisów gry.
 
 ### 2026-12-13 — DECYZJA NR 6: JEDEN CZŁONEK EKIPY JEST NIEPEŁNYM ŚWIADKIEM
 - **UŻYTKOWNIK ZATWIERDZIŁ WARIANT A:** dokładnie jeden uczestnik wyprawy Karela przypadkiem widzi tajne spotkanie lub słyszy jego fragment. Wie, że Karel ukrywa część działań, ale **nie poznaje pełnej prawdy** o sabotażu. Jego częściowa wiedza może później stać się tropem w śledztwie Aktu I.
 - **NIEAKTUALNE KONKURENCYJNE WERSJE:** nikt z ekipy nie odkrywa niczego; cała ekipa zostaje wtajemniczona. Nie przywracać tych wersji w nowych scenach.
-- **ZATWIERDZONE (decyzja nr 7):** świadek zostaje porwany i przetrzymywany przez dawnych wspólników Karela. **OTWARTE:** imię i rola świadka, treść usłyszanego fragmentu, lokalizacja niewoli, dalszy los/ewentualne uwolnienie, los innych członków ekipy oraz moment dotarcia informacji do gracza.
+- **ZATWIERDZONE (decyzja nr 7):** świadek zostaje porwany i przetrzymywany przez dawnych wspólników Karela. **ZATWIERDZONE (decyzja nr 8):** reszta ekipy wraca do Ostoi. **OTWARTE:** imię i rola świadka, treść usłyszanego fragmentu, lokalizacja niewoli, dalszy los/ewentualne uwolnienie, wiedza powracających i moment dotarcia informacji do gracza.
 - **STAN:** tylko dokumentacja. Żadnych zmian builda, grafik, save'ów ani Supabase.
 
 ### 2026-12-13 — DECYZJA NR 7: ŚWIADEK PORWANY PRZEZ DAWNYCH WSPÓLNIKÓW
 - **ZATWIERDZONE PRZEZ UŻYTKOWNIKA — WARIANT A:** jeden członek wyprawy, który przypadkiem odkrył część tajemnicy Karela, zostaje uprowadzony przez jego dawnych wspólników i jest przez nich przetrzymywany. Wiedza świadka pozostaje niepełna.
 - **WYCOFANE KONKURENCYJNE WERSJE:** ucieczka i samodzielne ukrywanie się świadka na Pustkowiach; śmierć świadka z pozostawionym dowodem zamiast niewoli.
-- **DO DECYZJI:** imię/rola świadka, miejsce przetrzymywania, czy gracz go uwolni i w jakiej kolejności, los reszty ekipy. Opcjonalny scenariusz ratunkowy w Akcie I wymaga osobnego zatwierdzenia; nie ogłaszać wdrożenia Q06.
+- **ZATWIERDZONE (decyzja nr 8):** reszta ekipy wraca do Ostoi. **DO DECYZJI:** imię/rola świadka, miejsce przetrzymywania, czy gracz go uwolni i w jakiej kolejności, co wiedzą powracający. Opcjonalny scenariusz ratunkowy w Akcie I wymaga osobnego zatwierdzenia; nie ogłaszać wdrożenia Q06.
 - **STAN:** wyłącznie zmiany dokumentacji, bez zmian kodu Build 281, assetów, zapisów ani Supabase.
+
+### 2026-12-13 — DECYZJA NR 8: RESZTA WYPRAWY WRACA DO OSTOI
+- **WARIANT C ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** pozostali uczestnicy wyprawy wracają do Ostoi, ale **Karel i jeden porwany świadek nie wracają**. Powracający nie znają pełnego sekretu. Ich dokładna relacja jeszcze nie została uzgodniona.
+- **WYCOFANE KONKURENCYJNE WERSJE:** rozproszenie i nieustalone losy pozostałych jako główny wariant; śmierć wszystkich pozostałych.
+- **KOREKTA SPÓJNOŚCI:** dawne teksty o zaginięciu całej grupy są nieaktualne. Roboczy wątek pustego wozu można zachować po wyjaśnieniu sposobu jego odnalezienia. Nie zakładać, że ludzie wrócili pieszo albo z wozem. Teksty prologu i Q01–Q06 będą wymagać dostosowania przed publikacją.
+- **OTWARTE:** liczebność/role ekipy, wiedza powracających, okoliczności zajścia na szlaku, losy wozu oraz kolejność ujawnienia informacji.
+- **STAN:** tylko dokumentacja; bez zmian kodu gry, assetów, zapisów ani Supabase.
