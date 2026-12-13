@@ -903,12 +903,19 @@
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** **Nera** organizuje **ostrożny zwiad na północnym szlaku**, aby zbadać pozostawiony przez Dagana i Orsa wóz oraz tropy zaginionych Karela i Terena. Nie wysyła natychmiast dużej uzbrojonej grupy, bo istnieje ryzyko zasadzki. **Gracz dołącza do poszukiwań**. **Boran** pozostaje w Ostoi, zabezpiecza dostawy wody i organizuje awaryjne prace przy przepompowni.
 - **CIĄGŁOŚĆ:** Dagan zaleca ostrożność, Ors domaga się pilnej akcji; Nera wybiera etap zwiadowczy. Nera później odnajduje wóz. Dagan i Ors nie znają sekretu Karela, Teren nadal jest porwany, a zagrożenie wodne nie jest automatycznie rozwiązane.
 - **WYCOFANE KONKURENCYJNE WERSJE:** natychmiastowa pełnoskalowa wyprawa ratunkowa Nery; odsunięcie wszelkich poszukiwań do czasu zakończenia napraw wody.
-- **ZATWIERDZONY SKŁAD (decyzja nr 18):** Nera, gracz i Ors idą na pierwszy zwiad; Dagan zostaje w Ostoi. **OTWARTE:** szczegóły misji, dialogi i reakcje mieszkańców, ślady przy wozie oraz kolejność ujawnienia tropów. Q01–Q06 i komiks wymagają dostosowania przed publikacją.
+- **ZATWIERDZONY SKŁAD (decyzja nr 18):** Nera, gracz i Ors idą na pierwszy zwiad; Dagan zostaje w Ostoi. **ZATWIERDZONE (decyzja nr 19):** przy pozostawionym wozie zwiad odkrywa ślady szamotaniny, łuski, odcisk ciężkiego pojazdu i tajemniczy znak na metalu. **OTWARTE:** szczegóły misji, dialogi i reakcje mieszkańców, interpretacja symbolu i kolejność ujawnienia tropów. Q01–Q06 i komiks wymagają dostosowania przed publikacją.
 - **STAN:** tylko dokumentacja; bez zmian kodu gry, grafiki, komiksu, zapisów ani Supabase.
 
 ### 2026-12-13 — DECYZJA NR 18: NERA, GRACZ I ORS W PIERWSZYM ZWIADZIE
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** na pierwszy ostrożny zwiad na północnym szlaku wychodzą **Nera, postać gracza i Ors**. Nera prowadzi poszukiwania, Ors wspiera je jako ochroniarz i uczestnik poprzedniej wyprawy znający teren, a gracz towarzyszy im w śledztwie. Nera podczas poszukiwań odnajduje porzucony wóz.
 - **DAGAN POZOSTAJE W OSTOI:** odpoczywa po powrocie i może przekazać dodatkowe informacje Boranowi; nie uczestniczy w pierwszym zwiadzie. Boran kontynuuje zabezpieczanie wody i awaryjne prace przy przepompowni.
 - **WYCOFANE KONKURENCYJNE WERSJE:** pierwszy zwiad Nera + gracz + Dagan lub Nera + gracz bez trzeciej osoby. Nie wprowadzać ich do bieżącego kanonu.
-- **NADAL OTWARTE:** dokładne ślady i przedmioty przy wozie, dalszy przebieg zwiadu, dialogi i forma zadania, sposób przejścia do ratowania Terena. Bez niezatwierdzonego rozstrzygania tych scen.
+- **ZATWIERDZONE (decyzja nr 19):** ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu oraz nierozpoznany znak na metalowym elemencie. **NADAL OTWARTE:** znaczenie znaku, dalszy przebieg zwiadu, dialogi i forma zadania, sposób przejścia do ratowania Terena. Bez niezatwierdzonego rozstrzygania tych scen.
 - **STAN:** tylko dokumentacja; bez zmian działającego buildu, komiksu, assetów, zapisów ani Supabase.
+
+### 2026-12-13 — DECYZJA NR 19: ŚLADY WALKI I TAJEMNICZY ZNAK PRZY WOZIE
+- **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** zwiad **Nera + gracz + Ors** odkrywa przy pozostawionym na północnym szlaku wozie **ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu oraz charakterystyczny nieznany znak na metalowym elemencie**. Nera nie rozpoznaje symbolu; Ors podejrzewa, że obcy mogli kogoś zabrać. **Nie ma jeszcze dowodu, kto walczył lub co stało się z Karelem**.
+- **CIĄGŁOŚĆ:** Dagan i Ors wcześniej porzucili wóz, wracając pieszo do Ostoi. Nie widzieli na pewno porwania Terena, nie wiedzą o dawnych wspólnikach Karela; ich wiedza pozostaje ograniczona. Obecność śladów nie może być retroaktywnie przypisana do zeznań powracających.
+- **WYCOFANE KONKURENCYJNE WERSJE:** brak śladów walki i zniknięta skrzynia narzędziowa jako główne znalezisko; znaleziony przy wozie uszkodzony nadajnik i urwana wiadomość jako główne znalezisko. Wątek radiowy/Transportu 18 pozostaje osobnym roboczym elementem i nie jest przez to skasowany.
+- **OTWARTE:** pochodzenie łusek, ciężkiego pojazdu i znaku, dalszy trop, nowe dialogi oraz sceny komiksu. Starsze wersje dialogów Nery mówiące, że „nie było śladów”, muszą zostać zastąpione przed implementacją.
+- **STAN:** tylko dokumentacja; bez zmian gry, komiksu, grafik, zapisów ani Supabase.
