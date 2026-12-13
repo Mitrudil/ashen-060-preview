@@ -653,3 +653,11 @@
 - **ZATWIERDZONA METODA NAPISÓW:** generować ilustracje oraz **puste dymki**, a dialogi dodawać osobno przy użyciu prawdziwej czcionki z kompletem polskich znaków i ręcznej kontroli interpunkcji oraz ortografii. Nie prosić generatora obrazu o gotowy tekst polski. „ź” ma pozostać „ź”, „ż” — „ż”, brak dodatkowych kropek nad literami. Unikać regenerowania całego kadru w celu poprawki interpunkcji.
 - **PRODUKCJA:** wzorcowe portrety/karty postaci oraz pełne teksty scen można przygotować później; weryfikować jakość, nie obiecywać automatycznej stuprocentowej identyczności twarzy z generatora.
 - **BIBLIA:** `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XVIII. **STAN:** tylko trwałe ustalenie procesu i dokumentacja; bez zmian Build 281, kodu gry, assetów repo, zapisów ani Supabase.
+
+
+### 2026-12-13 — korekta komiksów: bohater musi pozostać tą samą osobą
+- **ZGŁOSZONY BŁĄD:** na kolejnej planszy mężczyzna otrzymał pełniejszą brodę i zmienione rysy, przez co trudno odróżnić bohatera pierwszej planszy od Karela.
+- **ZASADA KONTYNUACJI:** demonstracyjny bohater ma twarz z **pierwszego zaakceptowanego prologu** (krótki zarost, bez pełnej brody, potargane ciemne włosy, młodsze rysy i blizny). Karel to osobna postać ze zdjęcia w pierwszym komiksie (dłuższe włosy, pełniejsza broda, dojrzalsze rysy). Przed każdym generowaniem podpisać i dopasować wszystkie widoczne postacie do odpowiednich referencji; kontrolować ciągłość. Nera i Boran zachowują ustalone wzorce.
+- **DALSZA UWAGA:** bohater z planszy demonstracyjnej nie może automatycznie stać się jedyną twarzą wszystkich graczy, ponieważ wygląd postaci ma być personalizowany.
+- **ŹRÓDŁO:** szczegóły w `docs/ASHEN_BIBLIA_SWIATA.md` XVIII.4.
+- **STAN:** tylko dokumentacja i reguły przyszłej produkcji komiksów. Bez zmian Build 281, grafik repozytorium i danych.
