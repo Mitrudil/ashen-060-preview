@@ -944,3 +944,10 @@
 - **ODRZUCONE:** pierwsze rozpoznanie Nery z dokumentów, pierwsze rozpoznanie Dagana z oznaczeń cystern, całkowity brak rozpoznania do dalszego etapu.
 - **OTWARTE:** dokładny dialog Borana, kolejne potwierdzenie tropu, pełne znaczenie symbolu i chwila ujawnienia nazwy postaci gracza.
 - **STAN:** uzupełniono decyzje nr 22 i 23 w dokumentacji; bez zmian gry, komiksu, grafik, save'ów ani Supabase.
+
+### 2026-12-13 — DECYZJA NR 24 I NOWY TRYB PRACY NAD FABUŁĄ
+- **WARIANT A ZATWIERDZONY:** kolejnym tropem w poszukiwaniach Karela i Terena jest **opuszczona stacja pomp na północnym szlaku**, dawny punkt przeładunku części wodociągowych znany Boranowi. Wątek rozwija znaczenie pieczęci Straży Źródeł bez natychmiastowego ujawnienia Karela jako uczestnika sabotażu.
+- **POLECENIE UŻYTKOWNIKA — ZMIANA PRIORYTETÓW:** nie prowadzić osobnego głosowania nad każdą sceną, imieniem czy informacją fabularną. **Asystent samodzielnie i w większości rozwija historię**, pilnując spójności wcześniej zatwierdzonego kanonu, a użytkownikowi zostawia **wybory zmieniające rzeczywistą rozgrywkę**.
+- **PRIORYTET:** browser RPG ASHEN ma skupiać się na aktywnościach gracza, ekspedycjach, starciach, przedmiotach, progresie, nagrodach, funkcjonalności i wyglądzie. Historia ma być zwięzłym spoiwem, a nie odrębną książką, komiksem czy rozbudowanym RPG dialogowym. Nie tworzyć nowych mechanik lub interfejsów tylko dlatego, że istnieje kolejna scena fabularna.
+- **ROBOCZA OŚ AKTU I DO AUTORSKIEGO DOPRACOWANIA:** kryzys wody i zaginięcie → zwiad Nery, gracza i Orsa do wozu → częściowe rozpoznanie znaku przez Borana → opuszczona stacja pomp → tropy Straży Źródeł → stopniowe odkrywanie roli Karela, przy równoległym zabezpieczaniu wody. Szczegóły autor opracowuje bez każdorazowych akceptacji, zachowując decyzje nr 1–24.
+- **KOLEJNE PYTANIA DO UŻYTKOWNIKA:** wyłącznie funkcjonalne i mechaniczne, np. czy opowieść ma być podawana podczas standardowej rozgrywki, czy w osobnej zakładce z nagrodami i postępem. Kod, assety, komiks i zapisy pozostają niezmienione.
