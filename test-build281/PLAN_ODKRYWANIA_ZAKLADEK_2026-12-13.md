@@ -1,5 +1,5 @@
 # ASHEN — odkrywanie zakładek zgodnie z fabułą (USTALENIA I OTWARTE DECYZJE)
-Stan: 13 grudnia 2026. **Zatwierdzono indywidualne odblokowywanie zaplecza Ostoi, ale ustaloną kolejność i start po pierwszym zwycięstwie Starć; bez wymyślania dodatkowych progów poziomu. Zmiana dokumentacyjna, bez wdrażania arbitralnych progów w kodzie.**
+Stan: 13 grudnia 2026. **Zatwierdzono odblokowywanie zaplecza Ostoi po pierwszym zwycięstwie w Starciach, w ustalonej kolejności i we własnym tempie gracza. Mechanizm działa na gałęzi roboczej; wymaga testów przed publikacją.**
 
 ## Zatwierdzone
 - Prolog i początek gry są bardziej fabularne niż dalsza rozgrywka.
@@ -11,14 +11,14 @@ Stan: 13 grudnia 2026. **Zatwierdzono indywidualne odblokowywanie zaplecza Ostoi
 
 ## Zatwierdzone 13 grudnia — WARIANT C
 - **Magazyn, Kryjówka, Warsztat i Handlarze odblokowują się osobno** poprzez własne krótkie wydarzenia fabularne w Ostoi.
-- **Zatwierdzona kolejność: Magazyn → Kryjówka → Warsztat → Handlarze.** Start: po pierwszym zwycięstwie w Starciach. Każde następne wydarzenie staje się dostępne po zapoznaniu się z poprzednim — bez wymogu kolejnych walk ani limitu czasu.
+- **Zatwierdzona kolejność: Magazyn → Kryjówka → Warsztat → Handlarze.** Start: po pierwszym zwycięstwie w Starciach. **Zatwierdzony wariant A (tempo): gracz odkrywa zaplecze we własnym tempie, odwiedzając kolejne miejsca.** Każde następne miejsce odblokowuje się po poznaniu sceny poprzedniego miejsca, bez wymogu kolejnych walk, limitu czasu ani automatycznego przechodzenia dalej.
 - Każde wydarzenie ma uzasadniać pojawienie się nowej funkcji; zakładka staje się dostępna po spełnieniu zatwierdzonego kamienia milowego.
 - Scena nie może powtarzać się po odświeżeniu; odkrycie ma zapisywać się w postępie postaci i być dostępne w Kronice.
 - Gracz może pominąć instrukcję korzystania z funkcji, ale nie omijać wymagań fabularnych; wcześniejsze zakładki pozostają dostępne.
 - Krótka narracja pierwszego rozdziału jest rozbudowana, później samouczki ograniczamy do minimum.
 
 ## Brak decyzji — nie wdrażać bez akceptacji
-- Fabularne teksty czterech krótkich scen Ostoi są **robocze do oceny** (w pliku `ashen-story-milestones.js`); obecny prototyp otwiera kolejną zakładkę po przeczytaniu sceny na pierwszej wizycie w poprzedniej. Brak dodatkowych progów poziomu i walk.
+- Fabularne teksty czterech krótkich scen Ostoi są **robocze do oceny** (w pliku `ashen-story-milestones.js`); zasada ich uruchamiania na pierwszej wizycie została zatwierdzona. Brak dodatkowych progów poziomu i walk.
 - Docelowe progi pozostałych systemów (Towarzysze, Transport, PvP, Frakcje, Ekspedycje, Anomalie).
 - Nie blokować istniejących postaci testowych według nieustalonych zasad.
 
