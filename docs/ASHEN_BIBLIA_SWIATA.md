@@ -155,7 +155,7 @@ Poniższy model używa **52 lat po Upadku** jako pomocniczego zegara; dokładna 
 - Dzieciństwo w wędrownych karawanach i na punktach postojowych; zna procedury sygnałów, naprawy w trasie i cenę informacji. Nie musi być tropicielem z klasy.
 - Scena otwarcia: przed świtem bohater pomaga odczytać znaki przy wozie wracającym pustym ze szlaku; rozpoznaje znak dawnego przewoźnika zamalowany świeżą farbą.
 - Osobisty kontakt: **Tala**, doświadczona kurierka, znająca handel i relacje między szlakami (imię robocze).
-- Osobisty niepokój: wóz nie został porzucony w pośpiechu, lecz przygotowany do odnalezienia.
+- **STARA WERSJA ROBOCZA, NIEAKTUALNA (decyzje nr 11 i 19):** twierdzenie, że wóz był celowo przygotowany do odnalezienia. **KANON:** Dagan i Ors zostawili pojazd na szlaku, a zwiad Nery, gracza i Orsa znajduje przy nim ślady szamotaniny, łuski, odcisk ciężkiego pojazdu i tajemniczy znak.
 - Późniejszy skutek: alternatywne dialogi z handlarzami i konwojami, jeden kontrakt zwiadowczy / informacyjny, łatwiejsze odkrycie pobocznego tropu, bez gwarantowanego lepszego lootu.
 
 **B. Dziecko Bastionu**
@@ -180,13 +180,13 @@ Poniższy model używa **52 lat po Upadku** jako pomocniczego zegara; dokładna 
 3. Karawana przekracza zniszczony most; światło osady za murem. „Na Pustkowiach nikt nie pyta, kim miałeś być. Pytają, co potrafisz zrobić jutro”.
 
 **SEKWENCJA 1 — Wybór pochodzenia (komiks 2–3 kadry, dialogi)**
-- Szlaki: powracający pusty wóz, przerobione oznaczenia, kurierka Tala: „Nie zgubił się. Ktoś chciał, żebyśmy go znaleźli”.
+- **ROBOCZY MOTYW POCHODZENIA DO PRZEPISANIA:** dawny „powracający wóz” i celowe przygotowanie go do odkrycia są nieaktualne. Wóz stoi na północnym szlaku, pozostawiony przez Dagana i Orsa; przy nim znajdują się ślady szamotaniny, łuski, odcisk ciężkiego pojazdu i nieznany znak. Dialog Tali wymaga zmiany.
 - Bastion: zapis na bramie, sprzeczny rozkaz, Radan: „Rozkaz nie musi być prawdziwy. Musi tylko dotrzeć pierwszy”.
 - Złomiarz: odbiornik bez zasilania, Boran i Iwa: „Nie podłączyłem go” / „To dlaczego nadaje?”.
 - Wspólny cel po tej scenie: stawić się u Nery w osadzie.
 
 **SEKWENCJA 2 — Incydent (komiks + krótka rozmowa)**
-- Nera wraca z północnego szlaku: pusty wóz, nietknięte zapasy, brak śladów odejścia.
+- **KANON (decyzje 11, 18, 19):** podczas zwiadu z graczem i Orsem Nera odnajduje na północnym szlaku pusty wóz, pozostawiony wcześniej przez Dagana i Orsa. Przy pojeździe są **ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu oraz tajemniczy znak na metalowym elemencie**. Stan zapasów i konkretna interpretacja śladów pozostają otwarte.
 - Dialog zależny od pochodzenia: Szlaki rozpoznają manipulację znakami; Bastion zauważa fałszywy meldunek; Złomiarz rozpoznaje nietypowy element radiowy. Każda wiedza poszerza opis, lecz żaden wariant nie blokuje tropu.
 - W nocy nadajnik: trzy krótkie i jeden długi sygnał. Urwany komunikat: „...posterunek... transport osiemnaście...”. Boran każe wyłączyć radio, nie wyjaśnia dlaczego.
 - Rankiem brak zwiadowcy, który badał transport. Nera prosi bohatera o zwiad. Początek aktywnej rozgrywki.
@@ -250,7 +250,7 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 ### XII.3. Roboczy przebieg prologu — zmiany wobec rozdziału XI
 
 1. **Po scenie pochodzenia** gracz ma krótką znajomą rozmowę z Karelem, który szykuje się na szlak. Dialog indywidualny, ale to samo wspólne zaginięcie.
-2. **Pusta brama (scena robocza, zgodna z decyzją nr 16):** Dagan i Ors wracają pieszo do Ostoi bez Karela i porwanego Terena, pozostawiwszy wóz na szlaku. **Dagan przekazuje Nerze i Boranowi znane fakty, lecz obawia się zasadzki i sprzeciwia natychmiastowemu, nieprzygotowanemu powrotowi. Ors domaga się pilnej wyprawy ratunkowej.** **ZATWIERDZONE (decyzja nr 17):** Nera nie wysyła natychmiast dużej ekspedycji, tylko organizuje ostrożny zwiad w kierunku pozostawionego wozu; Boran zostaje w Ostoi, by zabezpieczyć wodę i nadzorować awaryjne naprawy. **ZATWIERDZONE (decyzja nr 18):** Nera wyrusza z graczem i Orsem, którego znajomość szlaku i rola ochroniarza wspierają zwiad; Dagan pozostaje w Ostoi i może przekazywać informacje Boranowi. Nera podczas poszukiwań odnajduje porzucony wóz. Konkretne dialogi, trasa i znaleziska pozostają robocze.
+2. **Pusta brama (scena robocza, zgodna z decyzją nr 16):** Dagan i Ors wracają pieszo do Ostoi bez Karela i porwanego Terena, pozostawiwszy wóz na szlaku. **Dagan przekazuje Nerze i Boranowi znane fakty, lecz obawia się zasadzki i sprzeciwia natychmiastowemu, nieprzygotowanemu powrotowi. Ors domaga się pilnej wyprawy ratunkowej.** **ZATWIERDZONE (decyzja nr 17):** Nera nie wysyła natychmiast dużej ekspedycji, tylko organizuje ostrożny zwiad w kierunku pozostawionego wozu; Boran zostaje w Ostoi, by zabezpieczyć wodę i nadzorować awaryjne naprawy. **ZATWIERDZONE (decyzja nr 18):** Nera wyrusza z graczem i Orsem, którego znajomość szlaku i rola ochroniarza wspierają zwiad; Dagan pozostaje w Ostoi i może przekazywać informacje Boranowi. Nera podczas poszukiwań odnajduje porzucony wóz. **ZATWIERDZONE (decyzja nr 19):** przy wozie grupa znajduje ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu i nierozpoznany znak na metalowym elemencie. Nera nie zna znaczenia znaku; Ors dopuszcza, że obcy mogli kogoś stąd zabrać. Konkretne dialogi, trasa i interpretacja dowodów pozostają robocze.
 3. **Nocny radiowy sygnał** z hasłami posterunku i transportu 18, bez zdradzenia przyczyny Upadku.
 4. **Przygotowanie:** Postać / dowolny archetyp Tropiciel/Strażnik/Technik / wyposażenie.
 5. **Pierwsze Ruiny osiedla**, pierwsze Starcie i osobny, gwarantowany trop do śledztwa. Porażka nie zamyka opowieści. Łupy i blokady wypraw pozostają zgodne z mechaniką.
@@ -261,7 +261,7 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 ### XII.4. Przykładowe dialogi, nie kanon
 
 - Karel do bohatera przed wyjściem: „Nie robię nic głupiego. Sprawdzę pompę, odbiorę części i wrócę, zanim Boran zacznie narzekać”.
-- Nera po odnalezieniu wozu: „Zapasów nie ruszyli. Śladów odejścia też nie ma. To nie jest zwykła zasadzka”.
+- **DAWNY DIALOG ROBOCZY — DO ZASTĄPIENIA (decyzja nr 19):** „Zapasów nie ruszyli. Śladów odejścia też nie ma. To nie jest zwykła zasadzka”. Nie jest zgodny z aktualnie zatwierdzonymi śladami szamotaniny, łuskami i odciskiem ciężkiego pojazdu. Nera nie rozpoznaje jeszcze tajemniczego znaku; dokładne nowe słowa dialogu pozostają do ustalenia.
 - Boran po awarii: „Jeśli nie przywrócimy pompowania, nie trzeba będzie nas atakować. Sami stąd odejdziemy”.
 - Po powrocie: Nera pokazuje pęknięte mocowanie zaworu; Boran rozpoznaje świadomie uszkodzony element i numer 18; pytanie dotyczy zarówno zaginionego, jak i planu wobec osady.
 
@@ -888,12 +888,19 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - **OBOWIĄZUJĄCE (wariant A):** Po wysłuchaniu Dagana i Orsa **Nera organizuje ostrożny zwiad na północnym szlaku**, by obejrzeć pozostawiony wóz i zebrać ślady zaginięcia Karela i Terena. **Nie wysyła od razu dużej uzbrojonej wyprawy ratunkowej**, aby nie narażać kolejnych mieszkańców na zasadzkę. Bohater dołącza do poszukiwań. **Boran pozostaje w Ostoi i organizuje awaryjne prace zabezpieczające dostawy wody** oraz działania przy przepompowni.
 - **CIĄGŁOŚĆ:** Nera później odnajduje opuszczony wóz na północnym szlaku. Dagan nadal opowiada się za ostrożnością, Ors za pilnym ratunkiem. Podział zadań Nery i Borana nie oznacza, że kryzys wodny zostaje automatycznie rozwiązany ani że los Terena jest znany mieszkańcom.
 - **ODRZUCONE WERSJE:** natychmiastowa pełna uzbrojona wyprawa Nery jako pierwszy krok; odłożenie poszukiwań do zakończenia napraw przepompowni. Nie przedstawiać ich jako równorzędnych scenariuszy.
-- **ZATWIERDZONE (decyzja nr 18):** pierwszy zwiad to **Nera, gracz i Ors**, Dagan pozostaje w Ostoi. **NADAL ROBOCZE:** dialogi Nery, Borana, Dagana i Orsa; trasa zwiadu, rola gracza w konkretnych etapach zadania, zawartość wozu, harmonogram i zakres awaryjnych napraw. Dawne robocze Q01–Q06 i plansze komiksu wymagają dopasowania, bez automatycznego zatwierdzenia ich scen.
+- **ZATWIERDZONE (decyzja nr 18):** pierwszy zwiad to **Nera, gracz i Ors**, Dagan pozostaje w Ostoi. **ZATWIERDZONE (decyzja nr 19):** przy wozie są ślady szamotaniny, łuski, odcisk ciężkiego pojazdu i nierozpoznany znak na metalu. **NADAL ROBOCZE:** dialogi Nery, Borana, Dagana i Orsa; trasa zwiadu, rola gracza w konkretnych etapach zadania, zawartość wozu, harmonogram i zakres awaryjnych napraw. Dawne robocze Q01–Q06 i plansze komiksu wymagają dopasowania, bez automatycznego zatwierdzenia ich scen.
 - **STATUS:** wyłącznie dokumentacja; bez zmian komiksu, buildu gry, grafik, save'ów i Supabase.
 
 ## L. Decyzja nr 18: skład pierwszego zwiadu — ZATWIERDZONE 2026-12-13
 - **OBOWIĄZUJĄCE (wariant A):** pierwszy ostrożny zwiad na północnym szlaku tworzą dokładnie **Nera, postać gracza i Ors**. **Nera** prowadzi zwiad i śledztwo, **Ors** zapewnia ochronę i zna rejon zaginięcia Karela i Terena, **gracz** bierze udział w poszukiwaniach. W czasie poszukiwań Nera odnajduje porzucony wóz.
 - **DAGAN ZOSTAJE W OSTOI:** ze względu na stan po powrocie i potrzebę przekazania informacji Boranowi; nie uczestniczy w pierwszym zwiadzie. **Boran** nadal zajmuje się dostawami wody i awaryjnymi naprawami.
 - **ODRZUCONE WERSJE:** Nera + gracz + Dagan oraz Nera + gracz bez innych uczestników jako pierwszy zwiad. Nie przedstawiać tych składów jako alternatywnego aktywnego kanonu.
-- **OTWARTE:** co dokładnie grupa znajduje przy wozie, trasa i etapy zwiadu, dialogi i ewentualne starcie, późniejszy termin akcji ratunkowej; żaden z tych szczegółów nie jest automatycznie zatwierdzony.
+- **ZATWIERDZONE (decyzja nr 19):** ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu i nieznany znak na metalowym elemencie. **OTWARTE:** znaczenie znaku, do kogo należą łuski i pojazd, trasa i etapy zwiadu, dialogi i ewentualne starcie, późniejszy termin akcji ratunkowej.
 - **STATUS:** dokumentacja, bez zmian kodu gry, komiksu, grafik, save'ów i Supabase.
+
+## LI. Decyzja nr 19: ślady szamotaniny i tajemniczy znak przy wozie — ZATWIERDZONE 2026-12-13
+- **OBOWIĄZUJĄCE (wariant A):** pierwszy zwiad **Nery, postaci gracza i Orsa** znajduje przy porzuconym na północnym szlaku wozie: **ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu oraz charakterystyczny, nieznany znak na metalowym elemencie**. Nera nie potrafi rozpoznać znaku; Ors **podejrzewa**, że uzbrojeni obcy mogli stąd kogoś zabrać. Podejrzenie nie jest dowodem ani pewnością, co stało się z Karelem lub Terenem.
+- **CIĄGŁOŚĆ:** wóz pozostawili **Dagan i Ors**, wracając pieszo do Ostoi. Ślady nie oznaczają, że Dagan lub Ors widzieli walkę albo porwanie; nie znają sekretu Karela ani losu Terena. Nie ustalono tożsamości przeciwników, znaczenia symbolu, właściciela ciężkiego pojazdu ani tego, kto brał udział w szamotaninie.
+- **ODRZUCONE WERSJE:** pojazd bez śladów walki, z brakującą skrzynią narzędziową jako głównym odkryciem; uszkodzony nadajnik z urwaną wiadomością jako główne odkrycie wozu. Dalszy niezależny wątek radiowy lub Transportu 18 nie jest automatycznie usunięty, ale **nie jest zatwierdzonym znaleziskiem tej sceny**.
+- **DO DALSZEJ DECYZJI:** czym jest znak, czy stanowi ślad konkretnej organizacji, i jaki trop prowadzi dalej. Dialogi, przedmioty i inscenizacja zwiadu wymagają późniejszego dopracowania. Starsze szkice zaprzeczające śladom szamotaniny są nieaktualne.
+- **STATUS:** wyłącznie dokumentacja; bez zmian działającego buildu, komiksu, grafik, save'ów i Supabase.
