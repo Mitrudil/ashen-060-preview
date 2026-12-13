@@ -6,8 +6,8 @@ Ostatnia aktualizacja: 13 grudnia 2026. **Przeczytać w pierwszej kolejności pr
 - **Działający Build 281:** https://mitrudil.github.io/ashen-060-preview/test-build281/ — nie był aktualizowany przez prace nad samouczkiem.
 - **Gałąź samouczka:** `feature/tutorial-odkrywanie-v4` (zmiany NIE są scalone z `main`).
 - **Draft PR #1:** https://github.com/Mitrudil/ashen-060-preview/pull/1
-- **Najnowszy podgląd offline V8:** https://raw.githack.com/Mitrudil/ashen-060-preview/feature/tutorial-odkrywanie-v4/test-build281/index-samouczek-v8.html
-- Plik źródłowy podglądu: `test-build281/index-samouczek-v8.html`.
+- **Najnowszy podgląd offline V9:** https://raw.githack.com/Mitrudil/ashen-060-preview/feature/tutorial-odkrywanie-v4/test-build281/index-samouczek-v9.html
+- Plik źródłowy podglądu: `test-build281/index-samouczek-v9.html`.
 - Dokument historycznych decyzji, testów i poprawek: `test-build281/PLAN_ODKRYWANIA_ZAKLADEK_2026-12-13.md`.
 - Kod: `test-build281/js/game.js`, `js/ashen-story-milestones.js`, `css/tutorial.css`, `css/story-milestones.css`, `index.html`.
 - Testy: `test-build281/tests/test-onboarding.cjs` i `test-story-milestones.cjs`.
@@ -45,7 +45,7 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - V5: Transport → Towarzysze.
 - V6: Anomalie → PvP → Frakcje → Ekspedycje.
 - V7: numeracja 1/7–6/7, **brak 7/7**, komiks wymuszał 7,5 s czekania.
-- **V8 (obecna najnowsza, NIEZATWIERDZONA WIZUALNIE):** usunięto przymusowe 7,5 s czekania na „Następna plansza”; po kliknięciu zamknięcia sceny `mission_first` gra wymusza ostatni krok `loot` z raportem, niezależnie od wcześniejszego zamknięcia raportu. Testy automatyczne i kontrola składni JS przeszły. Użytkownik nie przesłał jeszcze zrzutu V8.
+- **V8 (poprzedni podgląd):** usunięto przymusowe 7,5 s czekania na „Następna plansza”; po kliknięciu zamknięcia sceny `mission_first` gra wymusza ostatni krok `loot` z raportem, niezależnie od wcześniejszego zamknięcia raportu. Testy automatyczne i kontrola składni JS przeszły. Użytkownik zgłosił, że V8 automatycznie przeskakuje z 6/7 do 7/7 po scenie.
 
 ## Co trzeba zrobić jako pierwsze w następnym czacie
 1. **Poprosić jedynie o potwierdzenie podglądu V8**, jeśli jeszcze nie zostało udzielone, lub przeanalizować zrzut testowy. Dokładnie: brak oczekiwania na planszę prologu oraz pojawienie się kroku 7/7 po pierwszej Wyprawie. Nie prosić o ponowne streszczanie projektu.
@@ -58,3 +58,12 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Użytkownik nie widzi trybu Work w swoim interfejsie ChatGPT. Nie odsyłać go w kółko do Work; pracujemy w zwykłym czacie i przygotowujemy bezpieczne linki podglądu.
 - Użytkownik lubi zatwierdzać decyzje przez klikalne warianty A/B/C z przyciskiem; ograniczyć ręczne pisanie odpowiedzi.
 - Historia starszych implementacji może zawierać błędy: ponownie sprawdzać rzeczywisty kod i uruchamiać testy przed deklaracją sukcesu.
+
+## NAJNOWSZA DECYZJA I POPRAWKA — V9 (13 grudnia 2026)
+- **Wyraźna korekta zatwierdzona przez użytkownika:** scena „Pierwszy trop” ma automatycznie pojawić się po zakończeniu pierwszej wyprawy; **po zamknięciu sceny musi wrócić krok 6/7**, żeby gracz mógł dokończyć czytanie. **Dopiero kliknięcie „Dalej do raportu” otwiera 7/7.** Zabronione jest automatyczne przeskakiwanie 6/7 → 7/7.
+- Naprawiono `game.js`: ukończenie pierwszej wyprawy pozostawia `step='waiting'`; scena chwilowo zasłania samouczek; jej zamknięcie przywraca `waiting` i zeruje flagi zamknięcia; przycisk 6/7 przełącza na `step='loot'` tylko po odczytaniu sceny i przy gotowym raporcie. Jeśli wyprawa nadal trwa, przycisk 6/7 jedynie chowa informację, która po scenie pojawi się ponownie.
+- Podgląd V9: https://raw.githack.com/Mitrudil/ashen-060-preview/feature/tutorial-odkrywanie-v4/test-build281/index-samouczek-v9.html
+- Aktualny JS: `game.js?v=281-guide-sequence-v4`.
+- Testy `test-onboarding.cjs`, `test-story-milestones.cjs` oraz składnia obu plików JS: **zaliczone**. **Test wizualny V9 jeszcze nieprzeprowadzony.**
+- Najbliższe zadanie: zweryfikować nową postacią V9 sekwencję 5/7 → 6/7 → automatyczna scena → ponownie 6/7 → kliknięcie → 7/7. Nie wracać do starego planu bez tego kroku.
+- Działający Build 281 na `main` nadal bez zmian.
