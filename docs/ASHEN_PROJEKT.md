@@ -844,13 +844,13 @@
 - **WARIANT C ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** pozostali uczestnicy wyprawy wracają do Ostoi, ale **Karel i jeden porwany świadek nie wracają**. Powracający nie znają pełnego sekretu. Ich dokładna relacja jeszcze nie została uzgodniona.
 - **WYCOFANE KONKURENCYJNE WERSJE:** rozproszenie i nieustalone losy pozostałych jako główny wariant; śmierć wszystkich pozostałych.
 - **KOREKTA SPÓJNOŚCI:** dawne teksty o zaginięciu całej grupy są nieaktualne. **ZATWIERDZONE DECYZJĄ NR 11:** dwaj uczestnicy wrócili pieszo po pomoc, porzucając wóz na północnym szlaku; Nera później odnajduje pusty pojazd. Nie przywracać alternatywnych wersji powrotu wozem lub przejęcia go przez obcych. Teksty prologu i Q01–Q06 będą wymagać dostosowania przed publikacją.
-- **ZATWIERDZONE (decyzja nr 9):** cztery osoby w wyprawie — Karel, jeden porwany świadek i dwóch wracających do Ostoi. **ZATWIERDZONA RELACJA (decyzja nr 10):** Karel oddala się na północnym szlaku, następnie dwóch powracających dostrzega obcych i traci z nim kontakt. Nie wiedzą, co się stało. **ZATWIERDZONE DECYZJĄ NR 11:** dwaj powracający zostawiają wóz na północnym szlaku i idą pieszo po pomoc; Nera go później odnajduje. **OTWARTE:** imiona/role towarzyszy, szczegóły zajścia i kolejność ujawnienia informacji.
+- **ZATWIERDZONE (decyzja nr 9):** cztery osoby w wyprawie — Karel, jeden porwany świadek i dwóch wracających do Ostoi. **ZATWIERDZONA RELACJA (decyzja nr 10):** Karel oddala się na północnym szlaku, następnie dwóch powracających dostrzega obcych i traci z nim kontakt. Nie wiedzą, co się stało. **ZATWIERDZONE DECYZJĄ NR 11:** dwaj powracający zostawiają wóz na północnym szlaku i idą pieszo po pomoc; Nera go później odnajduje. **ZATWIERDZONE (decyzja nr 12):** powracający to kierowca i ochroniarz; porwany świadek jest technikiem. **OTWARTE:** imiona i charaktery towarzyszy, szczegóły zajścia i kolejność ujawnienia informacji.
 - **STAN:** tylko dokumentacja; bez zmian kodu gry, assetów, zapisów ani Supabase.
 
 ### 2026-12-13 — DECYZJA NR 9: CZTERY OSOBY W WYPRAWIE KARELA
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** wyprawa liczy **dokładnie cztery osoby łącznie**: Karel, jeden członek ekipy będący częściowym świadkiem tajnego spotkania i porwany przez dawnych wspólników Karela oraz **dwóch członków wyprawy wracających do Ostoi**.
 - **WYCOFANE KONKURENCYJNE WERSJE:** pięć osób oraz sześć lub więcej osób; nie podnosić liczebności bez osobnego zatwierdzenia.
-- **ZATWIERDZONE DECYZJĄ NR 10:** dwaj powracający widzieli obcych uzbrojonych ludzi po oddaleniu się Karela na północnym szlaku i utracili z nim kontakt; nie wiedzą, czy uciekł, został schwytany czy odszedł dobrowolnie. **NADAL DO DECYZJI:** imiona/role członków ekipy, dokładne dialogi, ślady przy porzuconym wozie i dalszy los uprowadzonego świadka.
+- **ZATWIERDZONE DECYZJĄ NR 10:** dwaj powracający widzieli obcych uzbrojonych ludzi po oddaleniu się Karela na północnym szlaku i utracili z nim kontakt; nie wiedzą, czy uciekł, został schwytany czy odszedł dobrowolnie. **ZATWIERDZONE (decyzja nr 12):** kierowca i ochroniarz wracają do Ostoi, technik jest porwanym świadkiem. **NADAL DO DECYZJI:** imiona, charaktery i dialogi towarzyszy, ślady przy porzuconym wozie i dalszy los uprowadzonego technika.
 - **STAN:** tylko uporządkowanie dokumentacji; kod, grafiki, zapis i Supabase bez zmian.
 
 ### 2026-12-13 — DECYZJA NR 10: RELACJA DWÓCH POWRACAJĄCYCH
@@ -864,5 +864,11 @@
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** dwaj uczestnicy wyprawy, którzy zobaczyli uzbrojonych obcych i stracili kontakt z Karelem, zostawiają wóz na północnym szlaku i **wracają pieszo do Ostoi po pomoc**. **Nera później odnajduje pusty wóz** w tamtym rejonie.
 - **WYCOFANE KONKURENCYJNE WERSJE:** powrót do Ostoi wozem; przejęcie pojazdu przez obcych i porzucenie w innym miejscu.
 - **SPÓJNOŚĆ:** dawne robocze sceny opisujące wóz „wracający pustym” nie mogą być używane jako aktualny stan faktyczny. Nie zmieniono zatwierdzonego układu: cztery osoby, jeden porwany świadek, dwaj wracający pieszo, Karel zaginiony.
-- **OTWARTE:** stan ładunku, ślady, dialogi i kolejność przekazania informacji w prologu; imiona i funkcje towarzyszy.
+- **ZATWIERDZONE (decyzja nr 12):** kierowca i ochroniarz wracają pieszo, a technik jest porwany. **OTWARTE:** stan ładunku, ślady, dialogi i kolejność przekazania informacji w prologu; imiona i charaktery towarzyszy.
 - **STAN:** tylko dokumentacja; bez zmian kodu, assetów, zapisów ani Supabase.
+
+### 2026-12-13 — DECYZJA NR 12: KIEROWCA, OCHRONIARZ, TECHNIK
+- **WARIANT B ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** cztery osoby w wyprawie: **Karel + kierowca + ochroniarz + technik**. **Kierowca i ochroniarz** zauważają obcych, tracą kontakt z Karelem, zostawiają wóz na północnym szlaku i **wracają pieszo do Ostoi** po pomoc. **Technik** przypadkowo odkrywa część tajemnicy Karela, po czym zostaje **uprowadzony i przetrzymywany** przez dawnych wspólników.
+- **WYCOFANA ALTERNATYWA:** mechanik i zwiadowca jako powracający oraz sanitariusz jako porwany. W aktywnym kanonie nie ma równoległego składu ekipy.
+- **OTWARTE:** imiona, wygląd, charaktery i powiązania trzech osób; treść podsłuchanego fragmentu, miejsce uwięzienia technika, późniejsze zeznania oraz szczegóły śledztwa.
+- **STAN:** tylko dokumentacja; bez zmian działającego buildu, komiksu, grafik, zapisów i Supabase.
