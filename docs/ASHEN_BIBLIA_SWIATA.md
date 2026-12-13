@@ -685,3 +685,12 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - **OTWARTE:** konkretne procenty, zaokrąglanie do pełnych liczb, łączenie z treningiem, resetem/rozdawaniem punktów, wpływ na PvE/PvP, ograniczenia i testy na poziomach 1/10/20/40+.
 - **WAŻNE:** obecne w kodzie `game.js` startowe +2/+1 są **tymczasowe**. Nie przedstawiać ich jako końcowego balansu, nie wymuszać ich zachowania. Ostateczna implementacja zastąpi stare premie zgodnie z najnowszym uzgodnieniem; nie mnożyć dwóch systemów bez świadomej decyzji.
 - **STAN:** tylko dokumentacja; zero zmian w kodzie, zapisach, assetach i bazie.
+
+
+## XXII. Pierwsze wejście fabularne po utworzeniu postaci — WDROŻENIE KODU 2026-12-13
+
+- **KOD commit f5f0c3e:** w `test-build281/js/game.js` po utworzeniu postaci pojawia się na ekranie **Postać** lekki, tekstowy panel prologowy „Ostatni spokojny wieczór” z trzema wariantami wprowadzenia do historii Karela zależnymi od `storyOrigin`. Nie zastępuje przyszłego, pełnego komiksu, dialogów i dziesięciu zadań.
+- W kartotece Postaci pokazano **Pochodzenie** niezależnie od specjalizacji i płci. Stare profile bez wybranego `storyOrigin` mają neutralną etykietę „Nie wybrano” i bez wymuszania nowego prologu.
+- Nowy znacznik `storyIntroSeen`: świeża postać zaczyna od `false`; przycisk „Przejdź do rozgrywki” ustawia `true` i zapisuje w dotychczasowym save. Starsze zapisane profile bez tego pola otrzymują `true`, więc prolog **nie wyskakuje w istniejących postaciach**.
+- Obecne panele i sprzęt, grafiki oraz premie bez zmian. Panel początkowy używa istniejących podstawowych komponentów strony, **nie pretenduje do gotowego projektu graficznego Kroniki ani komiksu**. W przyszłości zastąpimy go docelowym assetowym UI i prawdziwymi komiksowymi scenami z osobną polską typografią.
+- **WERYFIKACJA:** ponowne pobranie z GitHub, `new Function(game.js)` PASS i obecność wymaganych fragmentów kodu; **bez testów przeglądarkowych, zapisów online ani wizualnego QA**. Aktualny prolog jest uproszczonym prototypem i nie ujawnia losu Karela ani tajemnicy jego współpracy.
