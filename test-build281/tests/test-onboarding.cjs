@@ -9,8 +9,8 @@ const storyCss=fs.readFileSync(path.join(root,'css/story-milestones.css'),'utf8'
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const assert=(ok,what)=>{if(!ok)throw Error('ASHEN onboarding V4: '+what)};
 new Function(game);new Function(milestoneCode);
-assert(html.includes('tutorial.css?v=281-progressive-v6'),'stale tutorial CSS');
-assert(html.includes('game.js?v=281-ostoja-v3'),'stale game JS');
+assert(html.includes('tutorial.css?v=281-progressive-v7'),'stale tutorial CSS');
+assert(html.includes('game.js?v=281-ostoja-v4'),'stale game JS');
 assert(html.includes('ashen-story-milestones.js?v=281-ostoja-v2'),'stale story data');
 assert(game.includes("if(['character','inventory','missions'].includes(target))return true"),'known tabs should stay open');
 assert(game.includes("if(target==='arena')return tutorialBasicUnlocked();"),'arena should depend on first expedition');
@@ -26,6 +26,8 @@ assert(game.includes("if(action==='skip')"),'allow skipping module instructions'
 assert(!game.includes('Wrócę później'),'old postpone button must stay removed');
 assert(!game.includes("if(action==='skip'){t.step='done'"),'skipping one tutorial must not skip everything');
 assert(css.includes("buttons-v121/normal.webp")&&css.includes("panel-metal.webp"),'approved tutorial assets');
+assert(css.includes(".ashen-tour-dialog::before")&&css.includes("background:linear-gradient(155deg,#151b1b"),'solid legible interior must cover decorative metal beams');
+assert(game.includes("card.style.width=w+'px'; // Ustal szerokość przed pomiarem wysokości"),'must measure guide height after width is set');
 assert(storyCss.includes("buttons-v121/selected.webp")&&storyCss.includes('panel-metal.webp'),'approved story assets');
 for(const id of ['ostoja_storage','ostoja_bunker','ostoja_workshop','ostoja_merchants']){
  assert(milestoneCode.includes("id:'"+id+"'"),'missing '+id);
