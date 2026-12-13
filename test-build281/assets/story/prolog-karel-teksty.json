@@ -1,0 +1,139 @@
+{
+  "scene": "prolog-karel-wyjazd",
+  "width": 1672,
+  "height": 941,
+  "language": "pl",
+  "credits": "Tekst osobna warstwa UTF-8",
+  "texts": [
+    {
+      "id": "caption_start",
+      "box": [
+        26,
+        14,
+        360,
+        73
+      ],
+      "text": "OSTOJA. DZIEŃ PRZED WYJAZDEM.",
+      "kind": "caption",
+      "size": 22,
+      "fontSize": 18
+    },
+    {
+      "id": "boran_warning",
+      "box": [
+        665,
+        31,
+        867,
+        123
+      ],
+      "text": "Omijaj stary\nposterunek, Karel.",
+      "kind": "bubble",
+      "size": 21,
+      "fontSize": 21
+    },
+    {
+      "id": "karel_question",
+      "box": [
+        837,
+        158,
+        970,
+        227
+      ],
+      "text": "Czego mi nie\nmówisz?",
+      "kind": "bubble",
+      "size": 18,
+      "fontSize": 18
+    },
+    {
+      "id": "caption_workshop",
+      "box": [
+        1289,
+        15,
+        1621,
+        73
+      ],
+      "text": "WARSZTAT BORANA",
+      "kind": "caption",
+      "size": 23,
+      "fontSize": 23
+    },
+    {
+      "id": "caption_preparations",
+      "box": [
+        26,
+        345,
+        263,
+        403
+      ],
+      "text": "OSTATNIE PRZYGOTOWANIA",
+      "kind": "caption",
+      "size": 18,
+      "fontSize": 16
+    },
+    {
+      "id": "karel_flashlight",
+      "box": [
+        535,
+        351,
+        732,
+        435
+      ],
+      "text": "Wezmę latarkę.\nWrócę przed nocą.",
+      "kind": "bubble",
+      "size": 19,
+      "fontSize": 19
+    },
+    {
+      "id": "karel_promise",
+      "box": [
+        1054,
+        345,
+        1238,
+        446
+      ],
+      "text": "Poradzę sobie,\nNera.",
+      "kind": "bubble",
+      "size": 22,
+      "fontSize": 22
+    },
+    {
+      "id": "nera_caution",
+      "box": [
+        1063,
+        501,
+        1227,
+        594
+      ],
+      "text": "Uważaj. Ludzie\nznikają na szlaku.",
+      "kind": "bubble",
+      "size": 18,
+      "fontSize": 18
+    },
+    {
+      "id": "caption_departure",
+      "box": [
+        30,
+        691,
+        439,
+        753
+      ],
+      "text": "KAREL RUSZA NA PÓŁNOC.",
+      "kind": "caption",
+      "size": 24,
+      "fontSize": 24
+    },
+    {
+      "id": "caption_missing",
+      "box": [
+        1346,
+        844,
+        1618,
+        893
+      ],
+      "text": "NIE WRÓCIŁ.",
+      "kind": "caption",
+      "size": 28,
+      "fontSize": 28
+    }
+  ]
+}
