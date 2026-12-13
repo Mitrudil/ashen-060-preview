@@ -42,3 +42,11 @@ Stan: 13 grudnia 2026. **Zatwierdzono odblokowywanie zaplecza Ostoi po pierwszym
 - Zgłoszenie: po Starciach i Kronice Magazyn pozostawał zamknięty. Po pierwszym zwycięstwie Magazyn jest dostępny natychmiast; dopiero Kryjówka/Warsztat/Handlarze wymagają zapoznania się z poprzednią sceną.
 - Ponownie przeszły `tests/test-onboarding.cjs` i `tests/test-story-milestones.cjs` oraz kontrola składni JS (weryfikacja kodu, nie pełen test wizualny).
 - Podgląd nowej wersji: `test-build281/index-samouczek-v2.html` na gałęzi `feature/tutorial-odkrywanie-v4`, offline. Nie publikowano na `main`.
+
+## Poprawki po zrzutach samouczka V3 — raporty, Ekwipunek, Starcia, Wiadomości
+- **Wyprawy:** przy pierwszym wyświetleniu świeżego raportu przewiń do początku sekcji, aby gracz zobaczył opis wyniku i znalezione przedmioty, nie jej dół. Nie przewijaj przy każdym renderze już otwartego raportu.
+- **Ekwipunek:** ukończenie instrukcji wyposażenia zapisuje `tutorial.guides.inventory`; starsze profile, które już rozpoczęły wyprawę, naprawiają brakującą flagę przy powrocie do Ekwipunku. Nie powtarzaj samouczka tej zakładki.
+- **Starcia:** przy pierwszym wejściu podświetl prawdziwy przycisk walki etapu 1; po kliknięciu zapisz `tutorial.guides.arena`, bez wymogu zwycięstwa. Pozostaw powroty do Wypraw bez blokady.
+- **Wiadomości:** nowa decyzja robocza po analizie zawartości — udostępnij zakładkę po pierwszej zakończonej wyprawie. Są w niej wiadomości prywatne, powiadomienia PvP i raporty **ekspedycji frakcyjnych**, nie raporty zwykłych wypraw. W podglądzie offline pokaż wyjaśnienie zamiast pustego ekranu ładowania online.
+- Pozostałe moduły po Handlarzach wymagają przyszłego projektu warunków odblokowania. Nie znosić blokad samowolnie.
+- Podgląd: `test-build281/index-samouczek-v4.html` na gałęzi `feature/tutorial-odkrywanie-v4` (offline). Testy statyczne i automatu stanów przeszły; test wizualny tej wersji w przeglądarce nadal przed nami.
