@@ -987,3 +987,9 @@
 - **ISTNIEJĄCE POSTACIE:** ukończone wcześniej etapy nie mogą wymagać ponownego przejścia po aktualizacji; migracja na podstawie wiarygodnego zapisanego postępu. To, **jak pokazać zaległe sceny i wypłacić premie istniejącym profilom**, pozostaje do decyzji, bez wielokrotnego przyznawania nagród.
 - **WYCOFANE ALTERNATYWY:** wymaganie liczby powtórzeń (B) i mieszany system wymagający farmienia opcjonalnych odkryć (C) jako sposób zaliczania etapów fabularnych. Liczby progów i dopasowanie do aktualnych etapów gry jeszcze do opracowania.
 - **STAN:** tylko dokumentacja; bez zmian kodu gry, mechanik, komiksu, assetów, zapisów ani Supabase.
+
+### 2026-12-13 — BUILD 281: WDROŻENIE PIERWSZYCH SCEN FABULARNYCH
+- **ZMIANY W KODZIE:** `js/ashen-story-milestones.js` (dwa kamienie milowe Aktu I: pierwsza wygrana w Starciu 1/2), `js/game.js` (zapis `storyScenes`, jednorazowe odblokowanie, kolejka automatycznych okien po zamknięciu raportu, archiwum scen w Kronice), `css/story-milestones.css`, `index.html` i test `tests/test-story-milestones.cjs`.
+- **ZAKRES:** pierwsza działająca ścieżka odblokowania historii w Starciach; bez nowych zadań, bez obowiązku frakcji, bez zmian walki. W Kronice zastąpiono dawną listę roboczych zadań archiwum odkryć; prolog pozostaje dostępny.
+- **BEZ ZMIAN BALANSU:** dodatkowe automatyczne premie za kamienie milowe są nadal zatwierdzoną zasadą, ale **nie zaimplementowano jeszcze ich liczbowych wartości**. Nie przyznano nowej waluty ani wyposażenia. Wyprawy, Anomalie i Ekspedycje nie zostały jeszcze podłączone do nowego systemu.
+- **WERYFIKACJA:** przeprowadzono kontrolę składni skryptów i dodano statyczny test; brak jeszcze pełnego testu manualnego w przeglądarce. Zweryfikować pierwszą wygraną w Starciu 1/2, zamknięcie raportu, ponowny odczyt w Kronice, zapis i powtórną walkę.
