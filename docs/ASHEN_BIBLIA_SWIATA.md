@@ -776,3 +776,9 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - **Tekst i oprawa:** polskie napisy są osobną przezroczystą warstwą PNG na ilustracjach z pustymi dymkami; to pozwala poprawiać font, wyśrodkowanie i dialogi niezależnie od obrazu. Po uwagach użytkownika do V4 przyjęto bardziej czytelną typografię oraz korektę krótkich, naturalnych dialogów; napisy V5 są w paczce aktualizatora i oczekują na potwierdzenie publikacji.
 - **Interakcja:** pierwszy prolog jest obowiązkową, osobną pełnoekranową sceną, a nie częścią Postaci. Dwie plansze z łagodnymi filmowymi przejściami, oprawą graficzną ASHEN, blokadą innych zakładek do zakończenia i przyciskiem „Rozpocznij grę” dopiero po planszy 2. Późniejsze odtwarzanie przez Kronikę bez ponownego naliczania nagród i bez zmiany fabuły. Odrzucono obchodzenie prologu poprzez menu.
 - **Rozgraniczenie statusów:** V4 typografii użytkownik potwierdził komunikatem „SUKCES” z aktualizatora. Kod V5 i dokumentacja są na GitHub; warstwy PNG/JSON V5 nadal wymagają publikacji przez przygotowany aktualizator, a całe nowe okno wymaga testu wizualnego w przeglądarce. Nie traktować kodu jako potwierdzonego testu UX.
+
+
+## XXXII. Ustalenia po kontroli prologu V5 — korekta V6 (2026-12-13)
+- Użytkownik odrzucił rozmazaną, nienaturalnie rozciągniętą ramkę komiksu oraz zbyt szybkie, niemal automatyczne przejście między planszami; napisy nadal wymagały lepszego centrowania. Zachować zatwierdzone sceny i postacie, poprawić jedynie oprawę oraz osobną warstwę tekstów.
+- **Docelowy efekt:** ostra, nierozciągnięta metalowa ramka w stylu ASHEN, proporcjonalnie wyświetlone ilustracje, dialogi i podpisy z czytelnymi marginesami; przejście między planszami tylko za wyraźną interakcją gracza, z łagodną animacją. Nie stosować samoczynnego przewijania komiksu.
+- **Status:** kod V6 w GitHub, warstwy PNG/JSON V6 przygotowane do publikacji przez użytkownika; weryfikacja końcowa w przeglądarce otwarta.
