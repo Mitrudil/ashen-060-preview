@@ -3592,7 +3592,12 @@ const OSTOJA_UNLOCK_SEQUENCE=Object.freeze([
  // Osobne odkrycia kolejnych systemów: kolejność poznawania nie zmienia
  // poziomów odblokowania zwierząt ani kosztów/poziomów pojazdów.
  {page:'transport',scene:'ostoja_transport',required:'ostoja_merchants'},
- {page:'companion',scene:'ostoja_companion',required:'ostoja_transport'}
+ {page:'companion',scene:'ostoja_companion',required:'ostoja_transport'},
+ // Dalsza odkrywana droga: tajemnica Anomalii, potem społeczność ocalałych.
+ {page:'zone',scene:'odkrycie_anomalii',required:'ostoja_companion'},
+ {page:'pvp',scene:'odkrycie_pvp',required:'odkrycie_anomalii'},
+ {page:'clans',scene:'odkrycie_frakcji',required:'odkrycie_pvp'},
+ {page:'expeditions',scene:'odkrycie_ekspedycji',required:'odkrycie_frakcji'}
 ]);
 function storyUnlockOstojaOnVisit(){
  const step=OSTOJA_UNLOCK_SEQUENCE.find(entry=>entry.page===page);
