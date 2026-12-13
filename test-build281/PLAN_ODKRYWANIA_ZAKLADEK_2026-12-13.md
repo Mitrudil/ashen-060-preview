@@ -77,3 +77,10 @@ Stan: 13 grudnia 2026. **Zatwierdzono odblokowywanie zaplecza Ostoi po pierwszym
 - Pierwsza wyprawa: po scenie `mission_first` samouczek ustawia wyraźnie `step='loot'`, pozostawia otwarty raport i wraca na stronę Wypraw, aby wyświetlić końcowe **7/7**. Nie trzeba ręcznie zamykać raportu.
 - Próba wcześniejszego zamknięcia raportu podczas nieukończonego kroku 7/7 nie usuwa raportu; gracz może zamiast tego wybrać „Zakończ wprowadzenie” lub „Pomiń samouczek”.
 - Testy samouczka, fabuły i składni JS zaliczone; podgląd `index-samouczek-v8.html`, bez publikacji na `main`. Efekt wizualny nadal wymaga potwierdzenia na nowej postaci.
+
+## V9 — ostateczna korekta zachowania samouczka po pierwszej Wyprawie
+- Po rozpoczęciu Wyprawy 6/7 jest informacją o czasie i zasadach. Jeśli gracz kliknie „Rozumiem” zanim minie czas, okno może zniknąć, ale po zakończeniu wyprawy ma wrócić.
+- Pierwsza wyprawa kończy się (dowolny wynik) → automatycznie pojawia się „Pierwszy trop”. Zamknięcie tej sceny **nie przestawia** `step` na `loot`.
+- Po scenie **ponownie 6/7** z informacją, że raport jest gotowy. Gracz ma czas przeczytać tekst i dopiero jego własne kliknięcie „Dalej do raportu” przełącza na 7/7.
+- 7/7 wyjaśnia raport i łupy, koniec wprowadzenia jest ręczny. Wcześniejsze zakładki nadal dostępne.
+- Podgląd `index-samouczek-v9.html`, nowy JS `281-guide-sequence-v4`. Testy kodu zaliczone; pełna weryfikacja wizualna jeszcze nie.
