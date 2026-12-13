@@ -882,12 +882,19 @@
 ### 2026-12-13 — DECYZJA NR 14: CHARAKTERY DAGANA, ORSA I TERENA
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** **Dagan** — starszy, doświadczony kierowca, szorstki i praktyczny, z poczuciem winy z powodu pozostawienia towarzyszy. **Ors** — zdyscyplinowany, małomówny ochroniarz, podejrzliwy wobec obcych, zabiega o szybki powrót na szlak. **Teren** — młody, ciekawski i inteligentny technik, którego dociekliwość doprowadza do odkrycia fragmentu sekretnego spotkania Karela; potem zostaje uprowadzony.
 - **WYCOFANA ALTERNATYWA CHARAKTERÓW:** nerwowy Dagan ukrywający własne błędy, impulsywny Ors pewny zdrady Karela, starszy i ostrożny Teren. Nie przywracać tych wersji jako równorzędnych faktów.
-- **ZATWIERDZONE RELACJE (decyzja nr 15):** Dagan i Karel są wieloletnimi przyjaciółmi; Ors szanuje Karela jako dowódcę, lecz jego pewność zostaje zachwiana; Teren traktuje Karela jak mentora i starszego brata. **OTWARTE:** dokładny wiek, wygląd, pozostałe relacje bohaterów, konkretne zeznania i dialogi, dalszy los Terena oraz wydarzenia Aktu I.
+- **ZATWIERDZONE RELACJE (decyzja nr 15):** Dagan i Karel są wieloletnimi przyjaciółmi; Ors szanuje Karela jako dowódcę, lecz jego pewność zostaje zachwiana; Teren traktuje Karela jak mentora i starszego brata. **ZATWIERDZONA REAKCJA (decyzja nr 16):** Dagan przekazuje Nerze i Boranowi znane fakty, ale przestrzega przed pochopnym powrotem ze względu na ryzyko zasadzki; Ors domaga się natychmiastowej wyprawy ratunkowej. **OTWARTE:** dokładny wiek, wygląd, pozostałe relacje bohaterów, konkretne słowa zeznań, dalszy los Terena oraz wydarzenia Aktu I.
 - **STAN:** tylko dokumentacja; bez zmian buildu gry, komiksu, grafik, zapisów ani Supabase.
 
 ### 2026-12-13 — DECYZJA NR 15: RELACJE DAGANA, ORSA, TERENA Z KARELEM
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** **Dagan** — wieloletni przyjaciel Karela, uważa go za człowieka honoru i boleśnie przeżywa jego zaginięcie. **Ors** — szanuje Karela jako dowódcę, bez szczególnej bliskości; po wydarzeniach na szlaku zaczyna mieć wątpliwości, ale nie zna prawdy. **Teren** — traktuje Karela jak mentora i starszego brata; przypadkowe odkrycie części jego sekretu jest osobistym wstrząsem.
 - **WYCOFANA ALTERNATYWA:** cała trójka od początku nie ufa Karelowi (Dagan skonfliktowany o trasę, Ors z góry pewny zdrady, Teren wyłącznie zawodowy i nieufny). Nie traktować tych relacji jako równoległego kanonu.
 - **BEZ ZMIANY:** Dagan i Ors wracają pieszo po pomoc, a Teren zostaje uprowadzony; ich stan wiedzy nadal jest ograniczony zgodnie z decyzjami 6–12.
-- **OTWARTE:** dokładne dialogi i zeznania, wiek i wygląd trójki, inne relacje społeczne, szczegóły porwania i śledztwa.
+- **ZATWIERDZONA REAKCJA (decyzja nr 16):** Dagan chce działać ostrożnie i obawia się zasadzki; Ors naciska na natychmiastowy ratunek. **OTWARTE:** dokładne dialogi, wiek i wygląd trójki, inne relacje społeczne, szczegóły porwania i śledztwa.
 - **STAN:** tylko dokumentacja, bez zmian kodu gry, komiksu, grafik, save'ów ani Supabase.
+
+### 2026-12-13 — DECYZJA NR 16: DAGAN OSTROŻNY, ORS DOMAGA SIĘ RATUNKU
+- **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** po pieszym powrocie do Ostoi **Dagan** składa Nerze i Boranowi relację z tego, co sam wie o zniknięciu Karela i uzbrojonych obcych. Ze względu na możliwą zasadzkę chce działać ostrożnie i przygotować poszukiwania. **Ors** domaga się natychmiastowego zorganizowania wyprawy ratunkowej. Ich stanowiska są sprzeczne mimo wspólnego celu uratowania zaginionych.
+- **NIEAKTUALNE WARIANTY:** obaj zgodnie żądają natychmiastowej wyprawy, a spór jest tylko z Boranem; Ors jako jedyny od razu składa zeznanie, bo Dagan milczy. Nie prezentować tych alternatyw jako aktualnej fabuły.
+- **CIĄGŁOŚĆ:** Dagan i Ors nie znają prawdziwej historii sabotażu ani sposobu, w jaki Teren został uprowadzony. Nera później znajduje wóz na północnym szlaku. Zatwierdzono konflikt postaw, **nie** konkretny rezultat głosowania lub rozpoczęcie misji ratunkowej.
+- **OTWARTE:** decyzja Nery/Borana i mieszkańców, forma pierwszego zadania, dokładne dialogi, termin ratunku i późniejsza kolejność odkryć.
+- **STAN:** tylko dokumentacja; bez zmian gry, komiksu, grafik, save'ów i Supabase.
