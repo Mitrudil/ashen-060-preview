@@ -722,3 +722,9 @@
 - **Przygotowano wizualnie dwa pliki portretowe** przez kadrowanie zaakceptowanej planszy „ASHEN — BOHATEROWIE ŚWIATA” (mężczyzna, kobieta); wyeksportowano dwa obrazy WebP i ZIP. **Nie dodano tych binarnych assetów do GitHub Pages**, toteż wybór płci nadal nie pokazuje ich w grze.
 - **Do zrobienia:** opublikować pliki portretów do repozytorium, zintegrować widok płci, przetestować przełączanie i wyrównanie kadrów, łącznie z mobile. Nie przedstawiać tego etapu jako w całości zakończonego.
 - **Stan testów:** brak testów runtime; bez ingerencji w Supabase i istniejące profile.
+
+
+### 2026-12-13 — karty płci przygotowane na zatwierdzone portrety (CZĘŚCIOWE, BRAK BINARNYCH ASSETÓW NA GITHUB)
+- **KOD commit fa42ed6:** karty mężczyzny i kobiety wskazują odpowiednio na `assets/characters/ashen-hero-m.webp` oraz `ashen-hero-f.webp`; gdy obrazu jeszcze nie ma, `onerror` ukrywa pusty obraz zamiast pokazywać broken-image. **CSS commit 07ff069:** układ kart z portretami i mobile. **HTML commit ab742df:** odświeżenie cache obu plików.
+- **ASSETY:** kompletna paczka `ASHEN_portrety_do_repo.zip` zawiera zatwierdzone wycinki pełnej jakości umieszczone we właściwych ścieżkach. **Pliki nie zostały przesłane do repozytorium i nie są obecnie widoczne na GitHub Pages.** Publikacja binarnych WebP oraz test w przeglądarce pozostają otwarte.
+- **KONTROLA:** parsowanie pobranego game.js PASS; CSS ma zgodne nawiasy i jest odniesiony do elementów gry, HTML cache jest świeży. Nie przeprowadzono testu runtime, Supabase bez zmian.
