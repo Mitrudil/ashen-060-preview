@@ -646,3 +646,10 @@
 - **DWA TRYBY PREZENTACJI:** krótkie okno dialogowe z portretem i kwestiami oraz panoramiczna scena komiksowa dla kluczowych momentów. Przyciski Dalej/Pomiń/Historia rozmowy; nie pomijać lub zatwierdzać wyborów automatycznie.
 - **GRAFIKA:** zachować ramki, ikony i przyciski jako grafiki w standardzie ASHEN, nie imitacje w CSS. Model układu jest makietą funkcjonalną, nie gotowym assetem. Pełny opis w `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XVII.
 - **STAN:** tylko dokumentacja; bez zmian Build 281, kodu gry, grafiki, Supabase, zapisów i bez testów runtime.
+
+
+### 2026-12-13 — obowiązkowe zasady ilustracji fabularnych: stałe twarze, poprawna polszczyzna (ZATWIERDZONE)
+- **ZATWIERDZONE PRZEZ UŻYTKOWNIKA:** zatwierdzona plansza „Prolog — Powrót” stanowi wzorzec twarzy i sylwetek powracających NPC (Nera z wygolonym tatuażowanym bokiem głowy i blizną, Boran z siwą brodą i przepaską, Karel z dłuższymi włosami i zarostem); przed każdą kolejną sceną porównać wygląd. Bohater z ilustracji nie musi być jedyną twarzą gracza, bo istnieje personalizacja postaci i trzy pochodzenia.
+- **ZATWIERDZONA METODA NAPISÓW:** generować ilustracje oraz **puste dymki**, a dialogi dodawać osobno przy użyciu prawdziwej czcionki z kompletem polskich znaków i ręcznej kontroli interpunkcji oraz ortografii. Nie prosić generatora obrazu o gotowy tekst polski. „ź” ma pozostać „ź”, „ż” — „ż”, brak dodatkowych kropek nad literami. Unikać regenerowania całego kadru w celu poprawki interpunkcji.
+- **PRODUKCJA:** wzorcowe portrety/karty postaci oraz pełne teksty scen można przygotować później; weryfikować jakość, nie obiecywać automatycznej stuprocentowej identyczności twarzy z generatora.
+- **BIBLIA:** `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XVIII. **STAN:** tylko trwałe ustalenie procesu i dokumentacja; bez zmian Build 281, kodu gry, assetów repo, zapisów ani Supabase.
