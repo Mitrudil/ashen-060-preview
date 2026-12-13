@@ -953,8 +953,16 @@
 - **KOLEJNE PYTANIA DO UŻYTKOWNIKA:** wyłącznie funkcjonalne i mechaniczne, np. czy opowieść ma być podawana podczas standardowej rozgrywki, czy w osobnej zakładce z nagrodami i postępem. Kod, assety, komiks i zapisy pozostają niezmienione.
 
 ### 2026-12-13 — DECYZJA ROZGRYWKOWA: FABUŁA ZINTEGROWANA Z ISTNIEJĄCYMI AKTYWNOŚCIAMI
-- **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** fabuła jest odkrywana wraz z postępem w **Starciach, Wyprawach, Anomaliach i Ekspedycjach frakcyjnych**. Krótkie sceny, tropy i odkrycia uruchamiane są przez kamienie milowe w tych aktywnościach; **bez osobnego obowiązkowego systemu misji fabularnych / questowej zakładki**.
+- **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** fabuła jest odkrywana wraz z postępem w istniejących trybach: **główny wątek solo przez Starcia, Wyprawy i Anomalie**, a **dodatkowy wątek przez Ekspedycje frakcyjne**. Krótkie sceny, tropy i odkrycia uruchamiane są przez kamienie milowe w tych aktywnościach; **bez osobnego obowiązkowego systemu misji fabularnych / questowej zakładki**.
 - **SPÓJNOŚĆ Z WCZEŚNIEJSZYM PROJEKTEM:** robocze A1-Q01–Q10 i projekt „Kroniki” z sekcjami „Zadanie / Wybory / Odkrycia” **nie są specyfikacją osobnego systemu questów**. Zawarte tam sceny wolno ponownie wykorzystać jako krótkie fabularne wydarzenia w istniejących trybach. Zachować dotychczasowe działanie i nagrody trybów, bez wymogu konkretnego losowego łupu lub ponownego przejścia już zaliczonej aktywności.
 - **DO WDROŻENIA W PRZYSZŁOŚCI:** niewielkie progi/wyzwalacze fabularne powiązane z istniejącym postępem, krótka prezentacja odkryć i dostęp do już przeczytanej historii. Wykorzystać zatwierdzony Dziennik odkryć, bez dublowania systemów, jeśli to możliwe. Bez dodatkowego odliczania real-time i bez kar za nieobecność.
 - **POZOSTAŁE OTWARTE ROZSTRZYGNIĘCIA:** sposób zaliczania kamienia milowego (jednorazowy etap vs powtarzalny grind), prezentacja scen, powiązanie z zapisami już istniejących profili oraz ewentualne nagrody fabularne. Żadna z tych opcji nie jest automatycznie zatwierdzona.
 - **STAN:** tylko dokumentacja; bez zmian kodu gry, mechanik, grafik, komiksu, zapisów ani Supabase.
+
+### 2026-12-13 — DECYZJA MECHANICZNA: GŁÓWNA FABUŁA SOLO, EKSPEDYCJE FRAKCYJNE OPCJONALNE
+- **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** **całą główną historię ASHEN we wszystkich pięciu aktach da się ukończyć solo**. Postęp fabularny bazuje na istniejących Starciach, Wyprawach i Anomaliach; nie wymaga bycia członkiem frakcji, zapisu do ekspedycji ani pokonania grupowego bossa.
+- **EKSPEDYCJE FRAKCYJNE:** zachowują własnych bossów, osobny dodatkowy wątek tego samego świata, nagrody i znaczenie społecznościowe. Można odkrywać ich historię niezależnie od głównej osi; nie blokują kontynuowania historii przez samotnego gracza.
+- **DOPRECYZOWANIE POPRZEDNIEJ DECYZJI:** integracja fabuły z czterema istniejącymi aktywnościami oznacza dwa rodzaje treści: **główną solo** i **opcjonalną frakcyjną**; nie oznacza obowiązku wykonania wszystkich czterech aktywności przez jedną postać.
+- **WYCOFANE KONKURENCYJNE WERSJE:** wymagane członkostwo we frakcji w wyższych aktach lub obowiązkowa alternatywna bramka solo/ekspedycja. Nie dodawać takiego przymusu na późniejszym etapie bez świadomej zmiany tej decyzji.
+- **DO DALSZYCH DECYZJI:** czy i jakie dodatkowe nagrody daje samo odblokowanie fabularnych kamieni milowych oraz kiedy pokazywać krótkie sceny. Niczego nowego nie przyznano ani nie zaimplementowano.
+- **STAN:** tylko dokumentacja; bez zmian kodu gry, mechanik, assetów, zapisów ani Supabase.
