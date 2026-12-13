@@ -844,31 +844,37 @@
 - **WARIANT C ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** pozostali uczestnicy wyprawy wracają do Ostoi, ale **Karel i jeden porwany świadek nie wracają**. Powracający nie znają pełnego sekretu. Ich dokładna relacja jeszcze nie została uzgodniona.
 - **WYCOFANE KONKURENCYJNE WERSJE:** rozproszenie i nieustalone losy pozostałych jako główny wariant; śmierć wszystkich pozostałych.
 - **KOREKTA SPÓJNOŚCI:** dawne teksty o zaginięciu całej grupy są nieaktualne. **ZATWIERDZONE DECYZJĄ NR 11:** dwaj uczestnicy wrócili pieszo po pomoc, porzucając wóz na północnym szlaku; Nera później odnajduje pusty pojazd. Nie przywracać alternatywnych wersji powrotu wozem lub przejęcia go przez obcych. Teksty prologu i Q01–Q06 będą wymagać dostosowania przed publikacją.
-- **ZATWIERDZONE (decyzja nr 9):** cztery osoby w wyprawie — Karel, jeden porwany świadek i dwóch wracających do Ostoi. **ZATWIERDZONA RELACJA (decyzja nr 10):** Karel oddala się na północnym szlaku, następnie dwóch powracających dostrzega obcych i traci z nim kontakt. Nie wiedzą, co się stało. **ZATWIERDZONE DECYZJĄ NR 11:** dwaj powracający zostawiają wóz na północnym szlaku i idą pieszo po pomoc; Nera go później odnajduje. **ZATWIERDZONE (decyzja nr 12):** powracający to kierowca i ochroniarz; porwany świadek jest technikiem. **OTWARTE:** imiona i charaktery towarzyszy, szczegóły zajścia i kolejność ujawnienia informacji.
+- **ZATWIERDZONE (decyzja nr 9):** cztery osoby w wyprawie — Karel, jeden porwany świadek i dwóch wracających do Ostoi. **ZATWIERDZONA RELACJA (decyzja nr 10):** Karel oddala się na północnym szlaku, następnie dwóch powracających dostrzega obcych i traci z nim kontakt. Nie wiedzą, co się stało. **ZATWIERDZONE DECYZJĄ NR 11:** dwaj powracający zostawiają wóz na północnym szlaku i idą pieszo po pomoc; Nera go później odnajduje. **ZATWIERDZONE (decyzja nr 12):** powracający to kierowca i ochroniarz; porwany świadek jest technikiem. **ZATWIERDZONE IMIONA (decyzja nr 13):** Dagan — kierowca, Ors — ochroniarz, Teren — porwany technik. **OTWARTE:** charaktery, szczegóły zajścia i kolejność ujawnienia informacji.
 - **STAN:** tylko dokumentacja; bez zmian kodu gry, assetów, zapisów ani Supabase.
 
 ### 2026-12-13 — DECYZJA NR 9: CZTERY OSOBY W WYPRAWIE KARELA
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** wyprawa liczy **dokładnie cztery osoby łącznie**: Karel, jeden członek ekipy będący częściowym świadkiem tajnego spotkania i porwany przez dawnych wspólników Karela oraz **dwóch członków wyprawy wracających do Ostoi**.
 - **WYCOFANE KONKURENCYJNE WERSJE:** pięć osób oraz sześć lub więcej osób; nie podnosić liczebności bez osobnego zatwierdzenia.
-- **ZATWIERDZONE DECYZJĄ NR 10:** dwaj powracający widzieli obcych uzbrojonych ludzi po oddaleniu się Karela na północnym szlaku i utracili z nim kontakt; nie wiedzą, czy uciekł, został schwytany czy odszedł dobrowolnie. **ZATWIERDZONE (decyzja nr 12):** kierowca i ochroniarz wracają do Ostoi, technik jest porwanym świadkiem. **NADAL DO DECYZJI:** imiona, charaktery i dialogi towarzyszy, ślady przy porzuconym wozie i dalszy los uprowadzonego technika.
+- **ZATWIERDZONE DECYZJĄ NR 10:** dwaj powracający widzieli obcych uzbrojonych ludzi po oddaleniu się Karela na północnym szlaku i utracili z nim kontakt; nie wiedzą, czy uciekł, został schwytany czy odszedł dobrowolnie. **ZATWIERDZONE (decyzja nr 12):** kierowca i ochroniarz wracają do Ostoi, technik jest porwanym świadkiem. **ZATWIERDZONE IMIONA (decyzja nr 13):** Dagan, Ors i Teren. **NADAL DO DECYZJI:** charaktery i dialogi, ślady przy porzuconym wozie i dalszy los uprowadzonego Terena.
 - **STAN:** tylko uporządkowanie dokumentacji; kod, grafiki, zapis i Supabase bez zmian.
 
 ### 2026-12-13 — DECYZJA NR 10: RELACJA DWÓCH POWRACAJĄCYCH
 - **UŻYTKOWNIK ZATWIERDZIŁ WARIANT A:** na północnym szlaku Karel oddala się, mówiąc, że musi załatwić pewną sprawę. Dwaj członkowie wyprawy widzą obcych, uzbrojonych ludzi i tracą z nim kontakt. Wracają do Ostoi, **nie wiedząc, czy Karel uciekł, został schwytany, czy dobrowolnie odszedł z obcymi**.
 - Powracający **nie znają sekretnego układu ani udziału Karela w sabotażu**. Jeden inny uczestnik wyprawy posiada częściową wiedzę, lecz jest uprowadzony i przetrzymywany przez dawnych wspólników Karela.
 - **NIEAKTUALNE KONKURENCYJNE WERSJE:** pewność powracających, że Karel dobrowolnie poszedł z obcymi; przekonanie o porwaniu obu zaginionych po zaobserwowanym ataku jako kanoniczne zeznanie.
-- **OTWARTE:** imiona i role członków, szczegółowe zeznania i moment ich przekazania, sytuacja porwania świadka, szczegóły odnalezienia porzuconego wozu i dalszy los Karela.
+- **ZATWIERDZONE (decyzja nr 13):** Dagan jest kierowcą, Ors ochroniarzem, Teren technikiem. **OTWARTE:** szczegółowe zeznania i moment ich przekazania, sytuacja porwania Terena, szczegóły odnalezienia porzuconego wozu i dalszy los Karela.
 - **STATUS:** dokumentacja; bez zmian kodu/komiksu. Q01–Q06 muszą zostać zharmonizowane z tymi faktami przed wdrożeniem.
 
 ### 2026-12-13 — DECYZJA NR 11: PORZUCONY WÓZ I POWRÓT PIESZO
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** dwaj uczestnicy wyprawy, którzy zobaczyli uzbrojonych obcych i stracili kontakt z Karelem, zostawiają wóz na północnym szlaku i **wracają pieszo do Ostoi po pomoc**. **Nera później odnajduje pusty wóz** w tamtym rejonie.
 - **WYCOFANE KONKURENCYJNE WERSJE:** powrót do Ostoi wozem; przejęcie pojazdu przez obcych i porzucenie w innym miejscu.
 - **SPÓJNOŚĆ:** dawne robocze sceny opisujące wóz „wracający pustym” nie mogą być używane jako aktualny stan faktyczny. Nie zmieniono zatwierdzonego układu: cztery osoby, jeden porwany świadek, dwaj wracający pieszo, Karel zaginiony.
-- **ZATWIERDZONE (decyzja nr 12):** kierowca i ochroniarz wracają pieszo, a technik jest porwany. **OTWARTE:** stan ładunku, ślady, dialogi i kolejność przekazania informacji w prologu; imiona i charaktery towarzyszy.
+- **ZATWIERDZONE (decyzja nr 12):** kierowca i ochroniarz wracają pieszo, a technik jest porwany. **ZATWIERDZONE IMIONA (decyzja nr 13):** Dagan, Ors, Teren. **OTWARTE:** stan ładunku, ślady, dialogi i kolejność przekazania informacji w prologu oraz charaktery towarzyszy.
 - **STAN:** tylko dokumentacja; bez zmian kodu, assetów, zapisów ani Supabase.
 
 ### 2026-12-13 — DECYZJA NR 12: KIEROWCA, OCHRONIARZ, TECHNIK
 - **WARIANT B ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** cztery osoby w wyprawie: **Karel + kierowca + ochroniarz + technik**. **Kierowca i ochroniarz** zauważają obcych, tracą kontakt z Karelem, zostawiają wóz na północnym szlaku i **wracają pieszo do Ostoi** po pomoc. **Technik** przypadkowo odkrywa część tajemnicy Karela, po czym zostaje **uprowadzony i przetrzymywany** przez dawnych wspólników.
 - **WYCOFANA ALTERNATYWA:** mechanik i zwiadowca jako powracający oraz sanitariusz jako porwany. W aktywnym kanonie nie ma równoległego składu ekipy.
-- **OTWARTE:** imiona, wygląd, charaktery i powiązania trzech osób; treść podsłuchanego fragmentu, miejsce uwięzienia technika, późniejsze zeznania oraz szczegóły śledztwa.
+- **ZATWIERDZONE IMIONA (decyzja nr 13):** Dagan — kierowca, Ors — ochroniarz, Teren — porwany technik. **OTWARTE:** wygląd, charaktery i relacje, treść podsłuchanego fragmentu, miejsce uwięzienia Terena, późniejsze zeznania oraz szczegóły śledztwa.
 - **STAN:** tylko dokumentacja; bez zmian działającego buildu, komiksu, grafik, zapisów i Supabase.
+
+### 2026-12-13 — DECYZJA NR 13: DAGAN, ORS, TEREN
+- **WARIANT B ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** **Dagan** — kierowca, **Ors** — ochroniarz, **Teren** — porwany technik. Wszyscy są członkami czteroosobowej wyprawy wraz z Karelem. Dagan i Ors wracają pieszo do Ostoi i pozostawiają wóz na szlaku; Teren poznaje część tajemnicy i trafia w niewolę dawnych wspólników Karela.
+- **WYCOFANA ALTERNATYWA NAZW:** Rusk/Varek/Iven. Nie przedstawiać tych imion jako równoległych postaci ani zastępczych oznaczeń.
+- **DO DECYZJI:** charaktery, wygląd, wiek, relacje, dokładne informacje ujawniane przez Dagana i Orsa oraz to, co podsłuchał Teren.
+- **STAN:** aktualizacja wyłącznie dokumentacji, bez zmian w kodzie gry, grafikach, komiksie, zapisach czy Supabase.
