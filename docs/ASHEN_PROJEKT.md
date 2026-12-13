@@ -742,3 +742,10 @@
 - **KOD:** commit `c865fee` — `game.js` dodaje znacznik cache do żeńskiego `ashen-hero-f.webp`; `index.html` commit `73c306c` wymusza odświeżenie game.js.
 - **PRZYGOTOWANO DO INSTALACJI:** `ASHEN_Podmiana_Portretu_Kobiety_V2.zip` z nowym portretem 1108×1420 WebP i gotowym aktualizatorem PowerShell/CMD. Skrypt podmienia i commituje WYŁĄCZNIE `test-build281/assets/characters/ashen-hero-f.webp`, nie rusza męskiego portretu i nie dotyka zapisów ani balansu.
 - **STAN:** grafika jeszcze nieopublikowana w repo. Weryfikacja poprawności ZIP i hashów przygotowanych danych wykonana; rzeczywiste uruchomienie skryptu na Windows i wyświetlanie w przeglądarce do sprawdzenia po zwrotnym komunikacie aktualizatora.
+
+
+### 2026-12-13 — PODMIANA PORTRETU KOBIETY ZAKOŃCZONA, 3 ZADANIA W KRONICE (TESTY RUNTIME OTWARTE)
+- **POTWIERDZONE:** użytkownik uruchomił aktualizator PowerShell V2 i otrzymał „SUKCES”; GitHub API potwierdził obecność nowego `test-build281/assets/characters/ashen-hero-f.webp` (blob SHA `ffa9ecd5`, base64, nie LFS). Poprzedni status oczekiwania na publikację jest nieaktualny. Grafiki nie sprawdzano jeszcze w przeglądarce.
+- **KOD `2fca4f0`:** w Kronice pokazuje się pierwsza trójka fabularnych celów Aktu I: (1) `Człowiek, który nie wrócił` = przeczytanie prologu, (2) `Ślady na asfalcie` = zwycięstwo w Starciu I, (3) `Pęknięty zawór` = zwycięstwo w Starciu II. Statusy odczytywane ze stanu gry, bez zmian nagród, zasad walki i zapisu, bez nowych przedmiotów. Otwieranie Kroniki nie wypłaca nagród. Przycisk do Starć, jeżeli są aktywne nieukończone cele.
+- **UWAGA:** to prototyp zakładki zadań, nie pełen system fabularny: brak oddzielnych wydarzeń, wyborów, dialogów i narracji przy zdobyciu etapu. Nie deklarować ukończenia Aktu I ani systemu Kroniki.
+- **CSS `d41b34d`**, **cache `7022d03`**; `game.js` odczytany po zmianach, `new Function` PASS. Bez testów w przeglądarce, incognito i chmurze. Bez zmian Supabase.
