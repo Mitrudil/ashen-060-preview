@@ -736,3 +736,10 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - **KOD commit c865fee:** w `game.js` odwołanie do żeńskiego WebP ma znacznik `?v=clean-female-20261213-v2`; **HTML commit 73c306c:** nowy token wersji game.js. Oba ograniczają ryzyko wyświetlania poprzedniej wersji obrazu po podmianie.
 - Dostarczona paczka `ASHEN_Podmiana_Portretu_Kobiety_V2.zip` zawiera tylko docelowy WebP + skrypt PowerShell oraz CMD; skrypt sprawdza SHA256, kopiuje i commituje wyłącznie portret kobiety, a następnie wysyła go na main.
 - **TESTY:** integralność ZIP i obrazów potwierdzona; PowerShell nieuruchomiony na Windows; publikacja GitHub i wizualne zachowanie w grze do potwierdzenia po komunikacie SUKCES.
+
+
+## XXVII. Zakończenie publikacji portretu kobiety i trzy zadania Kroniki — 2026-12-13
+- **Portret:** użytkownik uruchomił `ASHEN_Podmiana_Portretu_Kobiety_V2.zip` i zgłosił „SUKCES”. Weryfikacja `fetch_file` na GitHub z kodowaniem base64 potwierdziła `test-build281/assets/characters/ashen-hero-f.webp`, blob SHA `ffa9ecd5`, rzeczywista zawartość binarna bez LFS. Poprzedni status „czeka na publikację” jest nieaktualny. Samo wyświetlanie poprawki w przeglądarce nie było sprawdzane.
+- **Kronika — kod commit `2fca4f0`:** trzy pierwsze nazwy z zatwierdzonego roboczego katalogu fabularnego Aktu I: `Człowiek, który nie wrócił`, `Ślady na asfalcie`, `Pęknięty zawór`. Widok pokazuje status zależny wyłącznie od przeczytanego prologu i zapisanych zwycięstw Starć I/II (`state.arena.highest`). Dzięki temu nie ma dodatkowego klikania, wypłat czy duplikowania progresu.
+- **Ważne ograniczenie:** to **lekki śledzący widok celów**, a NIE pełny mechanizm misji, finałowe teksty fabularne, sceny dialogowe czy osobne nagrody. Kody i lokalizacje dalszych 7 questów nadal niezaimplementowane. Nie wymusza przydziału pochodzenia starszym postaciom.
+- **CSS `d41b34d`, HTML cache `7022d03`**. Składnia pliku JS po pobraniu z GitHub: PASS. Brak testów interfejsu w przeglądarce, na telefonie, incognito, ani Supabase.
