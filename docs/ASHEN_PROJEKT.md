@@ -757,3 +757,10 @@
 - **CSS `5738d7f`**, **index.html `353e107`**. Brak plików obsługiwany awaryjną informacją tekstową; teksty dostępne także w szczegółach pod sceną.
 - **WERYFIKACJA:** ponowny odczyt GitHub i składnia `game.js` PASS; obecność dwóch użyć obrazu (prolog i archiwum) oraz zgodność klamer CSS; ZIP test integralności PASS, podgląd wygenerowanej warstwy skontrolowany. **Brak testów komiksu w realnej przeglądarce i brak publikacji assetów**. Starsze profile po ukończeniu prologu nie zobaczą go ponownie automatycznie.
 - **DO DALSZYCH PRAC:** kolejne plansze bez typograficznych błędów, zachowanie zatwierdzonych twarzy postaci, druga wersja protagonistki w scenach z protagonistą, komplet scen fabularnych i przejrzysta integracja z zadaniami Aktu I.
+
+
+### 2026-12-13 — KOMIKS PROLOGU OPUBLIKOWANY (AKTUALIZATOR V2)
+- **SUKCES WINDOWS:** użytkownik uruchomił poprawiony PowerShell V2 i otrzymał informację o publikacji wszystkich trzech plików.
+- **NIEZALEŻNE POTWIERDZENIE REPO:** `prolog-karel-wyjazd.webp` SHA `dcf0968`, `prolog-karel-teksty.png` SHA `0e8b4b5`, `prolog-karel-teksty.json` SHA `0c9ba66` w `test-build281/assets/story/`. Pliki graficzne odczytano jako base64, tekst jako UTF-8.
+- **STAN:** kod podłączenia sceny po utworzeniu postaci i powtórnego odczytu w Kronice jest już w repo. W przeglądarce nie wykonano jeszcze wizualnego QA, nie potwierdzono rozmieszczenia napisu względem pustych dymków ani przejścia po zakończeniu.
+- **TEST:** nowy lokalny profil (stare profile mają `storyIntroSeen`), wybór pochodzenia i rozpoczęcie gry, sprawdzenie tekstów i rozdzielczości, następnie Kronika → Archiwum. Bez kolejnego aktualizatora dla tej publikacji.
