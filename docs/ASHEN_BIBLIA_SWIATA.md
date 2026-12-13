@@ -728,3 +728,11 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - Odczyt archiwum to tylko prezentacja tekstu: brak wypłat XP/łupów, zmian flag czy ponownych konsekwencji. Zawartość do docelowej rozbudowy; Zadania i Wybory są na ten moment zapowiedzią, NIE implementacją questów.
 - **CSS commit fa39c74**, **cache index.html commit 927605a**. Do menu użyto istniejącej ikony wiadomości jako tymczasowego zastępnika; do zrobienia unikalny asset graficzny ikony Kroniki zgodnie z zasadą UI ASHEN, oraz docelowe obrazowe ramki.
 - Test statyczny po ponownym pobraniu kodu z GitHub: `new Function(game.js)` PASS; identyfikator strony, funkcja, menu i rejestr widoków są obecne. **Brak testów interfejsu w przeglądarce, Supabase i urządzeniach mobilnych**; nie stwierdzać pełnej funkcjonalnej weryfikacji.
+
+
+## XXVII. Korekta portretu bohaterki: usunięcie białej kreski — 2026-12-13
+- Użytkownik zgłosił białą pionową kreskę na portrecie kobiety w kreatorze (artefakt wycięcia z planszy porównawczej). Po zaprezentowaniu nowej ilustracji zaakceptował jej publikację, polecając „wrzucamy do gry”.
+- **Nowy plik docelowy:** `test-build281/assets/characters/ashen-hero-f.webp`, przygotowany z zaakceptowanego odświeżonego portretu kobiety w rozdzielczości 1108×1420, WebP wysokiej jakości; męski portret niezmieniony. **Publikacja binarnego pliku przez aktualizator PowerShell — oczekuje na uruchomienie użytkownika.**
+- **KOD commit c865fee:** w `game.js` odwołanie do żeńskiego WebP ma znacznik `?v=clean-female-20261213-v2`; **HTML commit 73c306c:** nowy token wersji game.js. Oba ograniczają ryzyko wyświetlania poprzedniej wersji obrazu po podmianie.
+- Dostarczona paczka `ASHEN_Podmiana_Portretu_Kobiety_V2.zip` zawiera tylko docelowy WebP + skrypt PowerShell oraz CMD; skrypt sprawdza SHA256, kopiuje i commituje wyłącznie portret kobiety, a następnie wysyła go na main.
+- **TESTY:** integralność ZIP i obrazów potwierdzona; PowerShell nieuruchomiony na Windows; publikacja GitHub i wizualne zachowanie w grze do potwierdzenia po komunikacie SUKCES.
