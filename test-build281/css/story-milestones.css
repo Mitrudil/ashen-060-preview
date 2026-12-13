@@ -1,10 +1,13 @@
 /* ASHEN · dyskretna scena fabularna po ważnym etapie */
 .ashen-story-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,11,.88)}
-.ashen-story-card{width:min(650px,100%);max-height:90vh;overflow:auto;background:linear-gradient(150deg,#1b2428,#111719 70%);border:1px solid #57605c;box-shadow:0 12px 55px rgba(0,0,0,.8),inset 0 0 0 2px #202a2c;padding:clamp(18px,4vw,36px);color:#e2ddd0}
+.ashen-story-card{width:min(650px,100%);max-height:90vh;overflow:auto;background:#111719 url('../assets/ui-281/panel-metal.webp') center / 420px auto repeat;border:2px solid #8e6e45;box-shadow:0 12px 55px rgba(0,0,0,.8),inset 0 0 0 2px #202a2c;padding:clamp(18px,4vw,36px);color:#e2ddd0}
 .ashen-story-card .ashen-story-kicker{display:block;color:#a49a80;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 .ashen-story-card h2{margin:12px 0 20px;font-size:clamp(22px,4vw,30px);color:#e3ddcf}
 .ashen-story-card p{line-height:1.75;color:#c9c7bc;font-size:16px}
-.ashen-story-card button{display:block;margin:25px 0 0 auto;min-width:170px;padding:12px 22px;background:#304b3e;color:#f1ece0;border:1px solid #68816b;border-radius:4px;cursor:pointer}
+.ashen-story-card button{display:block;margin:25px 0 0 auto;min-width:170px;padding:12px 22px;background:transparent;color:#f5ddaf;border:12px solid transparent;border-image-source:url('../assets/ui/buttons-v121/selected.webp');border-image-slice:60 105 60 105 fill;border-image-width:12px 16px;border-image-repeat:stretch;border-radius:0;font:700 13px/1.1 Georgia,serif;text-shadow:0 2px 3px #000;cursor:pointer}
 .ashen-story-card button:focus-visible{outline:2px solid #e6d5aa;outline-offset:3px}
 .ashen-story-archive-item{margin:12px 0;padding:15px;border:1px solid #4b524e;background:rgba(0,0,0,.15)}
 .ashen-story-archive-item h4{margin:6px 0}
+
+.ashen-story-card button:hover{border-image-source:url('../assets/ui/buttons-v121/hover.webp')}
+.ashen-story-card{font-family:var(--ashen-ui-font,Georgia),Georgia,serif}
