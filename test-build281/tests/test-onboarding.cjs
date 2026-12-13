@@ -1,26 +1,30 @@
-/* ASHEN interactive onboarding V2: structural guard.
-   Run: node test-build281/tests/test-onboarding.cjs */
+/* ASHEN V3 — guided first visits, free play within unlocked modules.
+   Run from repo root: node test-build281/tests/test-onboarding.cjs */
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const game=fs.readFileSync(path.join(root,'js/game.js'),'utf8');
 const css=fs.readFileSync(path.join(root,'css/tutorial.css'),'utf8');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-function must(v,reason){if(!v)throw Error('ASHEN onboarding: '+reason)}
-must(html.includes('tutorial.css?v=281-tour-v2'),'Brak aktualnego stylu samouczka');
-must(html.includes('game.js?v=281-tour-v2'),'Brak nowego cache busta');
-must(game.includes("state.tutorial={step:'character'}"),'Tworzenie postaci musi uruchamiać tutorial');
-must(game.includes('function showTutorialOverlay()'),'Brak automatycznej nakładki');
-must(game.includes('requestAnimationFrame(showTutorialOverlay);'),'Nakładka musi uruchamiać się przy renderze');
-must(game.includes('ashen-tour-shade')&&game.includes('ashen-tour-ring'),'Brak przyciemnienia i podświetlenia');
-must(game.includes('ashen-tour-dialog'),'Brak wskazówek kontekstowych');
-must(game.includes('target.scrollIntoView'),'Wskazówki mają przewijać do elementu');
-must(game.includes("state.tutorial.step='waiting'"),'Wyprawa musi przesuwać tutorial');
-must(game.includes("state.tutorial.step='loot'"),'Powrót musi przesuwać tutorial');
-must(game.includes("if(action==='skip'||action==='done')"),'Brak pomijania');
-must(game.includes("if(!current||typeof current!=='object'||!state.storyIntroSeen)return null"),'Nie zmuszaj dawnych kont do tutorialu');
-must(game.includes("if(state.tutorial?.step==='mission'&&l.id!=='ruins')return;"),'Pierwsza wyprawa kieruje do Ruin');
-must(!game.includes('ashen-tutorial-banner ashen-frame-panel'),'Stary pasek nie został usunięty');
-must(css.includes('.ashen-tour-shade')&&css.includes('.ashen-tour-ring'),'Brak stylów prowadzenia');
-must(game.includes('ASHEN_COMIC_MIN_READ_MS=7500'),'Zabezpieczenie prologu zniknęło');
+const assert=(ok,what)=>{if(!ok)throw Error('ASHEN onboarding V3: '+what)};
 new Function(game);
-console.log('OK: automatyczne prowadzenie po ekranie, wyprawa i możliwość pominięcia.');
+assert(html.includes('tutorial.css?v=281-progressive-v3'),'stale tutorial CSS');
+assert(html.includes('game.js?v=281-progressive-v3'),'stale game JS');
+assert(game.includes('function tutorialPageAllowed(target)'),'missing access gate');
+assert(game.includes("['character','inventory','missions'].includes(target)"),'existing screens must stay open');
+assert(game.includes("['arena','chronicle'].includes(target)"),'unlock arenas and chronicle after first expedition');
+assert(game.includes("state.tutorial.openCombat=true"),'first expedition unlock must persist');
+assert(game.includes("state.tutorial.fullUnlocked=true"),'first won arena must unlock remaining tabs');
+assert(game.includes("if(typeof tutorialPageAllowed==='function'&&!tutorialPageAllowed(next))return;"),'programmatic navigation must honor gate');
+assert(game.includes("disabled aria-disabled"),'locked tabs must visibly disable');
+assert(game.includes("ashenTourDeferred=null;setPage(b.dataset.page)"),'navigation must allow deferred tutorials');
+assert(game.includes("if(action==='later')"),'player must be able to postpone guide');
+assert(game.includes("if(action==='skip')"),'player must be able to skip all onboarding');
+assert(game.includes('TUTORIAL_PAGE_GUIDES'),'new tabs must get contextual tips');
+assert(game.includes("guide:'+page"),'generic guides must have independent IDs');
+assert(game.includes("intro:inventory")&&game.includes("intro:missions"),'visiting early tabs still triggers explanations');
+assert(game.includes("if(tutorialActive()&&!state.tutorial.firstMissionStarted)"),'first mission progress even out of order');
+assert(game.includes("if(tutorialActive()&&state.tutorial.firstMissionStarted&&!state.tutorial.firstMissionCompleted)"),'first mission completion only once');
+assert(css.includes('.ashen-tutorial-locked'),'missing locked menu style');
+assert(css.includes('.ashen-tour-later'),'missing postpone control style');
+assert(!game.includes('ashen-tutorial-banner ashen-frame-panel'),'old full-width tutorial still present');
+console.log('OK: staged navigation, first-visit tips and free activity repetition.');
