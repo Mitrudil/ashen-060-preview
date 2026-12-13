@@ -3617,7 +3617,9 @@ function showStoryPending(){
  const overlay=document.createElement('div');
  overlay.className='ashen-story-overlay';
  overlay.setAttribute('role','presentation');
- overlay.innerHTML=`<section class="ashen-story-card" role="dialog" aria-modal="true" aria-labelledby="ashen-story-title"><span class="ashen-story-kicker">ASHEN · Akt ${scene.act} · ${scene.source==='ostoja'?'Życie w Ostoi':'Nowe odkrycie'}</span><h2 id="ashen-story-title">${escape(scene.title)}</h2><p>${escape(scene.text)}</p><button type="button" data-story-milestone-close>Wróć do gry</button></section>`;
+ const paragraphs=(Array.isArray(scene.paragraphs)&&scene.paragraphs.length?scene.paragraphs:[scene.text]).map(line=>`<p>${escape(line)}</p>`).join('');
+ const unlockNote=scene.unlockLabel?`<div class="ashen-story-unlock" role="status">${escape(scene.unlockLabel)}</div>`:'';
+ overlay.innerHTML=`<section class="ashen-story-card ${scene.source==='ostoja'?'ashen-story-card-ostoja':''}" role="dialog" aria-modal="true" aria-labelledby="ashen-story-title"><span class="ashen-story-kicker">ASHEN · Akt ${scene.act} · ${scene.source==='ostoja'?'Życie w Ostoi':'Nowe odkrycie'}</span><h2 id="ashen-story-title">${escape(scene.title)}</h2><div class="ashen-story-paragraphs">${paragraphs}</div>${unlockNote}<button type="button" data-story-milestone-close>${scene.source==='ostoja'?'Poznaj to miejsce':'Wróć do gry'}</button></section>`;
  document.body.appendChild(overlay);
  const button=overlay.querySelector('[data-story-milestone-close]');
  button.focus();
