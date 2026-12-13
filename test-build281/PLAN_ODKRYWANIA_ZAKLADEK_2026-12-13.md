@@ -56,3 +56,10 @@ Stan: 13 grudnia 2026. **Zatwierdzono odblokowywanie zaplecza Ostoi po pierwszym
 - To **kolejność zapoznawania się z systemami**, a nie zniesienie wymagań mechanik: pierwsze zwierzę od poziomu 1 (kot), pierwszy pojazd od poziomu 5 (rower). Wyższe gatunki i pojazdy zachowują dotychczasowe progi.
 - Dwa krótkie teksty w `ashen-story-milestones.js` są robocze i docelowo mogą zostać zastąpione scenami graficznymi.
 - Wdrożenie tylko na gałęzi `feature/tutorial-odkrywanie-v4`, bez publikacji.
+
+## Zatwierdzony ciąg kolejnych zakładek — 13 grudnia 2026
+- **Wariant A: Strefa Anomalii → PvP → Frakcje → Ekspedycje**, po Transport i Towarzysze.
+- Każde miejsce ma własny, jednorazowy wpis fabularny uruchamiany przy pierwszej wizycie. Czytanie sceny otwiera kolejny moduł; wcześniej znane moduły pozostają dostępne. Nie wymuszamy natychmiastowego przejścia całego samouczka.
+- Odkrycie zakładki nie zmienia mechanicznych warunków dostępu do zawartości (rezonator i regiony, walka online, członkostwo we frakcji, ekspedycje), nie przyznaje zasobów ani nie zmienia balansu.
+- Robocze sceny mają identyfikatory: `odkrycie_anomalii`, `odkrycie_pvp`, `odkrycie_frakcji`, `odkrycie_ekspedycji`. Do późniejszego zastąpienia grafiką fabularną/komiksem.
+- Podgląd offline nie umożliwi rzeczywistych walk PvP ani działań frakcji i ekspedycji. Te wymagają osobnego testu z Supabase. Nie publikować wersji na `main` bez kontroli w przeglądarce.
