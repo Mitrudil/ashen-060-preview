@@ -2058,6 +2058,7 @@ function startArenaFight(number){
  }
  state.xp+=xp;state.scrap+=scrap;state.credits+=credits;
  if(firstWin)storyUnlockFromArena(number);
+ if(firstWin&&number===1&&state.tutorial&&state.tutorial.step!=='done')state.tutorial.fullUnlocked=true;
  state.battles++;if(result.won)state.wins++;
  if(result.won)gainCompanionXp(firstWin?Math.min(20,5+Math.floor(number/4)):Math.max(1,Math.floor(Math.min(20,5+Math.floor(number/4))*.25)));
  const levels=result.won?levelUp():0;
