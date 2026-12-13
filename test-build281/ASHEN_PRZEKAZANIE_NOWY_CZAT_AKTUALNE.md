@@ -143,3 +143,11 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Użytkownik zaakceptował wygenerowaną grafikę hełmu przemysłowego z ciemną przemysłową skorupą, przecieraną żółtą farbą, metalowymi wzmocnieniami i mocowaniem lampy, odpowiedź **„ok”**.
 - Grafika jest w aktualnej rozmowie, lecz **jeszcze nie została dodana do repozytorium i nie została podpięta do gry**. W audycie `AUDYT_BRAKUJACYCH_GRAFIK_EKWIPUNKU_2026-12-13.md` wszystkie 14 brakujących grafik ubioru (3 głowy, 4 koszulki, 3 spodnie, 4 buty) mają już przygotowane projekty; `base-09-06` Spodnie wyprawowe nie mają jednoznacznego, odrębnego potwierdzenia, lecz użytkownik kazał kontynuować.
 - **Kolejna ważna faza**: zebrać zatwierdzone obrazy z rozmowy, skontrolować format i jednolite nazewnictwo, zapisać obrazy do repozytorium na gałęzi testowej i dopiero podpiąć grafiki do katalogu według decyzji użytkownika. Nie twierdzić, że obrazy już są w grze. Broni nie generować bez zmiany decyzji użytkownika.
+
+## 13 grudnia 2026 — PAKIET 14 GRAFIK GOTOWY (pliki w rozmowie, NIE na GitHubie)
+- Przygotowano w bieżącym czacie `ASHEN_Ekwipunek_14_grafik_V1.zip`: 14 ilustracji z czatu, prawidłowo przemianowane na identyfikatory `base-XX-YY.webp`, zapisane w WebP **512×512** do folderów `test-build281/assets/items/{shirts,pants,boots,head}`. ZIP testowany, zawiera `manifest.json`, `README_WDROZENIE.md`, `PODGLAD_14_GRAFIK.html` i bezpieczny skrypt `PUBLIKUJ_NA_GITHUB_TEST.ps1` (wymaga Git na komputerze i zalogowania).
+- Szczegółowa lista ID, ścieżek i statusów jest w repozytorium: `test-build281/PAKIET_GRAFIK_14_2026-12-13.md`.
+- 13 grafik zatwierdzonych w rozmowie; `base-09-06` (Spodnie wyprawowe) nie ma osobnego jednoznacznego zatwierdzenia — do weryfikacji.
+- **Na GitHubie są w tej chwili zapisane tylko dokumenty, NIE nowe pliki .webp**. Paczka do pobrania jest w rozmowie. Nie mówić, że obrazy już są w repozytorium lub w grze.
+- Te 14 pozycji należą do diagnostycznego katalogu 100 pozycji, **nie są jeszcze aktywne** w mechanice ekwipunku. Nie zastępować działających legacy przedmiotów ani nie zmieniać mapowania bez nowego zadania i testów.
+- Następne kroki: opcjonalnie opublikować 14 grafik na gałęzi testowej skryptem z ZIP; potem osobny etap integracji ID katalogu i sprawdzenia na stronie testowej. Nigdy nie publikować na main bez decyzji.
