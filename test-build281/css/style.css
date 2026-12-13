@@ -7054,3 +7054,14 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .creation-panel .creation-gender-grid .ashen-hero-choice-portrait[hidden]{display:none}
 .creation-panel .creation-gender-grid .gender-card>.tag,.creation-panel .creation-gender-grid .gender-card>strong,.creation-panel .creation-gender-grid .gender-card>small{z-index:1;position:relative;max-width:62%}
 @media(max-width:720px){.creation-panel .creation-gender-grid .gender-card{min-height:122px}.creation-panel .creation-gender-grid .ashen-hero-choice-portrait{width:37%}}
+
+
+/* Kronika V1 — prosty układ archiwum, bez nowych dekoracji CSS zastępujących assety. */
+.ashen-chronicle{display:grid;gap:14px}
+.ashen-chronicle .panel{padding:22px}
+.ashen-chronicle .panel h2,.ashen-chronicle .panel h3{margin:8px 0 12px;color:#edcfa5}
+.ashen-chronicle .panel p{line-height:1.55}
+.ashen-chronicle-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.ashen-chronicle-steps>div{border:1px solid #554b3b;border-radius:10px;padding:14px;background:#131a1f}
+.ashen-chronicle-steps strong{color:#eacb9d}
+@media(max-width:760px){.ashen-chronicle-steps{grid-template-columns:1fr}.ashen-chronicle .panel{padding:15px}}
