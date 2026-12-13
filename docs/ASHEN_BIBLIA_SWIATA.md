@@ -275,18 +275,18 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 **STAN:** zatwierdzono związek zaginięcia z zagrożeniem osady oraz oficjalny cel i skład wyprawy; ukryty cel Karela istnieje, lecz jego treść pozostaje do decyzji. Szczegóły dalszej historii są robocze. Niniejsze ustalenia nie stanowią potwierdzenia wdrożenia do gry.
 
 
-## XIII. Karel: niejednoznaczna tajemnica i jej konsekwencje — KIERUNEK ZATWIERDZONY 2026-12-12
+## XIII. Karel: „Dług za wodę” — RDZEŃ FABUŁY ZATWIERDZONY 2026-12-13
 
-**ZATWIERDZONE:** Karel ukrywa niejednoznaczną moralnie tajemnicę, której poznanie zmienia ocenę bohatera; nie jest tylko niewinną ofiarą ani prostym zdrajcą. Historia ma wiązać jego zaginięcie, osobistą więź z jednym z trzech pochodzeń oraz zagrożenie osady. Gracz uzyskuje możliwość osobistego osądu Karela, lecz pozostaje w jednej wspólnej kampanii. **Konkretna przeszłość, sprawcy, szczegóły i dialogi poniżej — ROBOCZE, do zatwierdzenia.**
+**ZATWIERDZONE:** Karel ukrywa niejednoznaczną moralnie tajemnicę, której poznanie zmienia ocenę bohatera; nie jest tylko niewinną ofiarą ani prostym zdrajcą. Historia ma wiązać jego zaginięcie, osobistą więź z jednym z trzech pochodzeń oraz zagrożenie osady. Gracz uzyskuje możliwość osobistego osądu Karela, lecz pozostaje w jednej wspólnej kampanii. **Rdzeń przeszłości i świadomy udział Karela w pierwszym etapie sabotażu — ZATWIERDZONE 2026-12-13. Szczegółowa chronologia, tożsamość sprawców, dialogi i finały — NADAL ROBOCZE.**
 
-### XIII.1. Robocza przeszłość „Dług za wodę”
+### XIII.1. „Dług za wodę” — przeszłość i wina Karela ZATWIERDZONE
 - Kilka lat przed prologiem Karel pracował przy szlakach dostaw wody i znał przejścia techniczne/przepompownie. W okresie epidemii pilnie potrzebował lekarstw dla bliskiej osoby; wymienił mapy i kody starej infrastruktury na leki. Tych samych danych później używano do szantażu osad poprzez kontrolę ujęć wody.
 - Karel rozpoznał skutki, zerwał kontakt z organizatorami i zamieszkał w Ostoi. Nie jest wyszkolonym agentem projektu przedwojennego ani znawcą prawdziwej przyczyny Upadku.
 - Dawni wspólnicy odnajdują go. Podsuwają plan **kontrolowanej** awarii w Ostoi jako argument do zawarcia układu zaopatrzeniowego. Karel świadomie pomaga w przygotowaniu pierwszego etapu, łudząc się, że nie będzie ofiar.
 - Dowiaduje się, że celem jest trwałe podporządkowanie osady, wycofuje się, zabiera dokumenty oraz zmienia trasę, by ukryć się przy starej stacji pomp. Jego zniknięcie i awaria mają tę samą przyczynę, ale pozostaje winny konkretnego czynu.
 - **Transport 18** jest roboczym śladem sieci dawnych dostaw/infrastruktury, nie ujawnia jeszcze natury Anomalii ani przyczyny Upadku. Możliwy związek tej sieci z Żelaznym Prawem rozwijamy stopniowo dopiero w Akcie II; nie robić bez dowodów z Karela najwyższego organizatora wszystkich wydarzeń.
 
-### XIII.2. Kolejność ujawnienia — ROBOCZA
+### XIII.2. Kolejność ujawnienia — ROBOCZA (rdzeń tajemnicy zatwierdzony)
 1. Prolog: Karel znika po zgłoszeniu problemu z wodą; zostaje osobisty przedmiot i znak 18.
 2. Początek Aktu I: odnaleziony zapis dowodzi, że Karel znał zakazaną trasę wcześniej niż twierdził.
 3. Środek Aktu I: schemat przepompowni z jego adnotacjami i relacja najemnika sugerują dobrowolny udział w awarii.
@@ -794,6 +794,11 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 
 ## XXXIV. Decyzja nr 2: wyprawa zaopatrzeniowa i drugi cel Karela — ZATWIERDZONE 2026-12-13
 - **OBOWIĄZUJĄCE:** Karel wyrusza z niewielką ekipą po części do przepompowni Ostoi i informacje o zapasowym ujęciu wody. Jest to **oficjalny cel znany mieszkańcom osady**.
-- **OBOWIĄZUJĄCE:** Karel ma również **ukryty drugi cel**; nie ujawnia go przy pożegnaniu. Dokładna treść tego celu, związek z przeszłością Karela, posterunkiem, Transportem 18 lub sabotażem pozostają do decyzji użytkownika. Nie wolno automatycznie uznawać roboczego „Długu za wodę” za ostateczny kanon.
+- **OBOWIĄZUJĄCE:** Karel ma również **ukryty drugi cel**; nie ujawnia go przy pożegnaniu. Zatwierdzony rdzeń drugiego celu wiąże go z dawną współpracą Karela, początkowym sabotażem Ostoi i próbą naprawienia winy. Dokładne działania w trakcie podróży oraz powiązania z posterunkiem i Transportem 18 nadal wymagają decyzji.
 - **NIEAKTUALNE:** oficjalna misja rozpoznawcza do starego posterunku jako powód wyruszenia. Sam posterunek nadal może odegrać rolę we wskazówkach i późniejszym śledztwie.
 - **Zastosowanie:** dialogi komiksu mają na początku pokazywać wiarygodną wyprawę zaopatrzeniową i jedynie sugerować, że Karel ukrywa coś jeszcze. Nie dodawać spoilerów wyjaśniających jego winę w prologu.
+
+## XXXV. Decyzja nr 3: „Dług za wodę” — ZATWIERDZONY RDZEŃ KANONU (2026-12-13)
+- **ZATWIERDZONE PRZEZ UŻYTKOWNIKA:** Karel w przeszłości przekazał mapy i kody infrastruktury wodnej w zamian za lekarstwa dla bliskiej osoby; dawni wspólnicy wykorzystali informacje do kontroli osad. Karel **świadomie pomaga przy pierwszym etapie sabotażu Ostoi**, wierząc, że awaria będzie kontrolowana i nie spowoduje ofiar. Gdy odkrywa prawdziwy plan trwałego podporządkowania osady, próbuje powstrzymać wspólników i naprawić swój błąd.
+- **NIEAKTUALNE:** wariant, w którym Karel nie bierze świadomie udziału w bieżącym sabotażu. Jego moralna odpowiedzialność jest kanoniczna.
+- **NADAL DO DECYZJI:** dokładna postać ukrytego celu w trakcie zaopatrzeniowej wyprawy; sprawcy, losy członków ekipy, szczegółowa kolejność odkryć, miejsce konfrontacji i trzy robocze epilogi. Nie ujawniać winy Karela w komiksowym prologu.
