@@ -14,7 +14,9 @@
       ],
       "text": "OSTOJA. DZISIAJ, O ŚWICIE.",
       "kind": "caption",
-      "fontSize": 23
+      "fontSize": 29,
+      "fontFamily": "Noto Sans Bold",
+      "alignment": "optical-center"
     },
     {
       "id": "pump",
@@ -26,7 +28,9 @@
       ],
       "text": "Pompa znów\nnie działa.",
       "kind": "bubble",
-      "fontSize": 20
+      "fontSize": 24,
+      "fontFamily": "Noto Sans SemiBold",
+      "alignment": "optical-center"
     },
     {
       "id": "nera",
@@ -38,7 +42,9 @@
       ],
       "text": "Karel nie wrócił\nz północy.",
       "kind": "bubble",
-      "fontSize": 21
+      "fontSize": 19,
+      "fontFamily": "Noto Sans SemiBold",
+      "alignment": "optical-center"
     },
     {
       "id": "boran",
@@ -48,9 +54,11 @@
         386,
         610
       ],
-      "text": "Znalazłem jego\nostatni ślad.",
+      "text": "Znalazłem ślad\njego wozu.",
       "kind": "bubble",
-      "fontSize": 21
+      "fontSize": 25,
+      "fontFamily": "Noto Sans SemiBold",
+      "alignment": "optical-center"
     },
     {
       "id": "hero",
@@ -60,9 +68,11 @@
         1102,
         606
       ],
-      "text": "Gdzie mam\ngo szukać?",
+      "text": "Dokąd\nprowadzi?",
       "kind": "bubble",
-      "fontSize": 21
+      "fontSize": 28,
+      "fontFamily": "Noto Sans SemiBold",
+      "alignment": "optical-center"
     },
     {
       "id": "road",
@@ -74,7 +84,9 @@
       ],
       "text": "PÓŁNOCNY SZLAK.",
       "kind": "caption",
-      "fontSize": 25
+      "fontSize": 29,
+      "fontFamily": "Noto Sans Bold",
+      "alignment": "optical-center"
     },
     {
       "id": "road_narration",
@@ -84,9 +96,11 @@
         1632,
         903
       ],
-      "text": "TAM URYWA SIĘ TROP KARELA.",
+      "text": "ŚLAD URYWA SIĘ PRZY POSTERUNKU.",
       "kind": "caption",
-      "fontSize": 21
+      "fontSize": 20,
+      "fontFamily": "Noto Sans Bold",
+      "alignment": "optical-center"
     }
   ]
 }

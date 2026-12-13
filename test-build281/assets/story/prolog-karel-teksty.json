@@ -16,7 +16,9 @@
       "text": "OSTOJA. DZIEŃ WCZEŚNIEJ.",
       "kind": "caption",
       "size": 22,
-      "fontSize": 21
+      "fontSize": 22,
+      "fontFamily": "Noto Sans Bold",
+      "alignment": "optical-center"
     },
     {
       "id": "boran_warning",
@@ -29,7 +31,9 @@
       "text": "Omijaj stary\nposterunek, Karel.",
       "kind": "bubble",
       "size": 21,
-      "fontSize": 21
+      "fontSize": 19,
+      "fontFamily": "Noto Sans SemiBold",
+      "alignment": "optical-center"
     },
     {
       "id": "karel_question",
@@ -39,10 +43,12 @@
         995,
         234
       ],
-      "text": "Czego mi nie\nmówisz?",
+      "text": "Co tam\njest?",
       "kind": "bubble",
       "size": 18,
-      "fontSize": 21
+      "fontSize": 28,
+      "fontFamily": "Noto Sans SemiBold",
+      "alignment": "optical-center"
     },
     {
       "id": "caption_workshop",
@@ -55,7 +61,9 @@
       "text": "WARSZTAT BORANA",
       "kind": "caption",
       "size": 23,
-      "fontSize": 23
+      "fontSize": 28,
+      "fontFamily": "Noto Sans Bold",
+      "alignment": "optical-center"
     },
     {
       "id": "caption_preparations",
@@ -68,7 +76,9 @@
       "text": "OSTATNIE PRZYGOTOWANIA",
       "kind": "caption",
       "size": 18,
-      "fontSize": 18
+      "fontSize": 15,
+      "fontFamily": "Noto Sans Bold",
+      "alignment": "optical-center"
     },
     {
       "id": "karel_flashlight",
@@ -78,10 +88,12 @@
         735,
         446
       ],
-      "text": "Wezmę latarkę.\nWrócę przed nocą.",
+      "text": "Sprawdzę szlak.\nWrócę przed nocą.",
       "kind": "bubble",
       "size": 19,
-      "fontSize": 21
+      "fontSize": 20,
+      "fontFamily": "Noto Sans SemiBold",
+      "alignment": "optical-center"
     },
     {
       "id": "karel_promise",
@@ -91,10 +103,12 @@
         1252,
         430
       ],
-      "text": "Wrócę, Nera.",
+      "text": "Obiecuję, Nera.",
       "kind": "bubble",
       "size": 22,
-      "fontSize": 20
+      "fontSize": 15,
+      "fontFamily": "Noto Sans SemiBold",
+      "alignment": "optical-center"
     },
     {
       "id": "nera_caution",
@@ -104,10 +118,12 @@
         1248,
         561
       ],
-      "text": "Uważaj.\nZnikają ludzie.",
+      "text": "Uważaj.\nLudzie znikają.",
       "kind": "bubble",
       "size": 18,
-      "fontSize": 18
+      "fontSize": 19,
+      "fontFamily": "Noto Sans SemiBold",
+      "alignment": "optical-center"
     },
     {
       "id": "caption_departure",
@@ -120,7 +136,9 @@
       "text": "KAREL RUSZA NA PÓŁNOC.",
       "kind": "caption",
       "size": 24,
-      "fontSize": 24
+      "fontSize": 28,
+      "fontFamily": "Noto Sans Bold",
+      "alignment": "optical-center"
     },
     {
       "id": "caption_missing",
@@ -130,10 +148,12 @@
         1617,
         895
       ],
-      "text": "NIE WRÓCIŁ.",
+      "text": "NIKT GO NIE WIDZIAŁ.",
       "kind": "caption",
       "size": 28,
-      "fontSize": 28
+      "fontSize": 19,
+      "fontFamily": "Noto Sans Bold",
+      "alignment": "optical-center"
     }
   ]
 }
