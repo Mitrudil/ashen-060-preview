@@ -3588,7 +3588,11 @@ const OSTOJA_UNLOCK_SEQUENCE=Object.freeze([
  {page:'storage',scene:'ostoja_storage',required:'arena_1'},
  {page:'bunker',scene:'ostoja_bunker',required:'ostoja_storage'},
  {page:'workshop',scene:'ostoja_workshop',required:'ostoja_bunker'},
- {page:'merchants',scene:'ostoja_merchants',required:'ostoja_workshop'}
+ {page:'merchants',scene:'ostoja_merchants',required:'ostoja_workshop'},
+ // Osobne odkrycia kolejnych systemów: kolejność poznawania nie zmienia
+ // poziomów odblokowania zwierząt ani kosztów/poziomów pojazdów.
+ {page:'transport',scene:'ostoja_transport',required:'ostoja_merchants'},
+ {page:'companion',scene:'ostoja_companion',required:'ostoja_transport'}
 ]);
 function storyUnlockOstojaOnVisit(){
  const step=OSTOJA_UNLOCK_SEQUENCE.find(entry=>entry.page===page);
