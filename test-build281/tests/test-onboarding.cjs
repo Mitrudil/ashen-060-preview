@@ -9,8 +9,8 @@ const storyCss=fs.readFileSync(path.join(root,'css/story-milestones.css'),'utf8'
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const assert=(ok,what)=>{if(!ok)throw Error('ASHEN onboarding V4: '+what)};
 new Function(game);new Function(milestoneCode);
-assert(html.includes('tutorial.css?v=281-progressive-v5'),'stale tutorial CSS');
-assert(html.includes('game.js?v=281-ostoja-v2'),'stale game JS');
+assert(html.includes('tutorial.css?v=281-progressive-v6'),'stale tutorial CSS');
+assert(html.includes('game.js?v=281-ostoja-v3'),'stale game JS');
 assert(html.includes('ashen-story-milestones.js?v=281-ostoja-v2'),'stale story data');
 assert(game.includes("if(['character','inventory','missions'].includes(target))return true"),'known tabs should stay open');
 assert(game.includes("if(target==='arena')return tutorialBasicUnlocked();"),'arena should depend on first expedition');
@@ -19,7 +19,7 @@ assert(game.includes("if(ostoja)return !!storySceneData().read[ostoja.required]"
 assert(game.includes("if(state.tutorial?.fullUnlocked||state.tutorial?.step==='done')return true"),'old test saves should keep access');
 assert(game.includes("if(typeof tutorialPageAllowed==='function'&&!tutorialPageAllowed(next))return"),'navigation gate');
 assert(game.includes('function storyUnlockOstojaOnVisit()'),'must start stories at first visit');
-assert(game.includes('if(!x.read[step.required]||x.unlocked[step.scene]'),'must not replay stories');
+assert(game.includes("x.unlocked[step.scene]||!window.ASHEN_STORY_MILESTONES"),'must not replay stories');
 assert(game.includes('state.missionOutcomePending=true;\n storyUnlockFirstMission();'),'first expedition advances story on any outcome');
 assert(game.includes('current.read[id]=true'),'remember story reading');
 assert(game.includes("if(action==='skip')"),'allow skipping module instructions');
@@ -54,7 +54,7 @@ assert(at('arena').tutorialPageAllowed('arena'),'arena failed to unlock');
 assert(!at('arena').tutorialPageAllowed('chronicle'),'chronicle unlocked too early');
 assert(at('arena').storyUnlockFromArena(1),'first arena victory missing');
 assert(at('chronicle').tutorialPageAllowed('chronicle'),'chronicle failed to unlock');
-assert(!at('storage').tutorialPageAllowed('storage'),'magazine unlocked before reading arena scene');
+assert(at('storage').tutorialPageAllowed('storage'),'magazine must open immediately after first arena victory');
 state.storyScenes.read.arena_1=true;
 const stages=[['storage','ostoja_storage','bunker'],['bunker','ostoja_bunker','workshop'],['workshop','ostoja_workshop','merchants'],['merchants','ostoja_merchants',null]];
 for(const [page,id,next] of stages){
