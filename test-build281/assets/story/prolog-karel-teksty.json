@@ -16,7 +16,7 @@
       "text": "OSTOJA. DZIEŃ WCZEŚNIEJ.",
       "kind": "caption",
       "size": 22,
-      "fontSize": 18
+      "fontSize": 21
     },
     {
       "id": "boran_warning",
@@ -29,7 +29,7 @@
       "text": "Omijaj stary\nposterunek, Karel.",
       "kind": "bubble",
       "size": 21,
-      "fontSize": 19
+      "fontSize": 21
     },
     {
       "id": "karel_question",
@@ -42,7 +42,7 @@
       "text": "Czego mi nie\nmówisz?",
       "kind": "bubble",
       "size": 18,
-      "fontSize": 18
+      "fontSize": 21
     },
     {
       "id": "caption_workshop",
@@ -68,7 +68,7 @@
       "text": "OSTATNIE PRZYGOTOWANIA",
       "kind": "caption",
       "size": 18,
-      "fontSize": 16
+      "fontSize": 18
     },
     {
       "id": "karel_flashlight",
@@ -81,7 +81,7 @@
       "text": "Wezmę latarkę.\nWrócę przed nocą.",
       "kind": "bubble",
       "size": 19,
-      "fontSize": 19
+      "fontSize": 21
     },
     {
       "id": "karel_promise",
@@ -94,20 +94,20 @@
       "text": "Wrócę, Nera.",
       "kind": "bubble",
       "size": 22,
-      "fontSize": 19
+      "fontSize": 20
     },
     {
       "id": "nera_caution",
       "box": [
-        1091,
-        505,
-        1236,
-        568
+        1084,
+        489,
+        1248,
+        561
       ],
       "text": "Uważaj.\nZnikają ludzie.",
       "kind": "bubble",
       "size": 18,
-      "fontSize": 17
+      "fontSize": 18
     },
     {
       "id": "caption_departure",

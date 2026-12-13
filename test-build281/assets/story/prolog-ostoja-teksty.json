@@ -26,7 +26,7 @@
       ],
       "text": "Pompa znów\nnie działa.",
       "kind": "bubble",
-      "fontSize": 19
+      "fontSize": 20
     },
     {
       "id": "nera",
@@ -38,7 +38,7 @@
       ],
       "text": "Karel nie wrócił\nz północy.",
       "kind": "bubble",
-      "fontSize": 19
+      "fontSize": 21
     },
     {
       "id": "boran",
@@ -50,7 +50,7 @@
       ],
       "text": "Znalazłem jego\nostatni ślad.",
       "kind": "bubble",
-      "fontSize": 19
+      "fontSize": 21
     },
     {
       "id": "hero",
@@ -62,7 +62,7 @@
       ],
       "text": "Gdzie mam\ngo szukać?",
       "kind": "bubble",
-      "fontSize": 20
+      "fontSize": 21
     },
     {
       "id": "road",
@@ -86,7 +86,7 @@
       ],
       "text": "TAM URYWA SIĘ TROP KARELA.",
       "kind": "caption",
-      "fontSize": 20
+      "fontSize": 21
     }
   ]
 }
