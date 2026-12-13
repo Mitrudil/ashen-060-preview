@@ -661,3 +661,12 @@
 - **DALSZA UWAGA:** bohater z planszy demonstracyjnej nie może automatycznie stać się jedyną twarzą wszystkich graczy, ponieważ wygląd postaci ma być personalizowany.
 - **ŹRÓDŁO:** szczegóły w `docs/ASHEN_BIBLIA_SWIATA.md` XVIII.4.
 - **STAN:** tylko dokumentacja i reguły przyszłej produkcji komiksów. Bez zmian Build 281, grafik repozytorium i danych.
+
+
+### 2026-12-13 — DWA STAŁE WYGLĄDY PROTAGONISTY (ZATWIERDZONE, NADPISUJE WCZEŚNIEJSZĄ PERSONALIZACJĘ)
+- **OSTATECZNY KIERUNEK UŻYTKOWNIKA:** tylko dwa warianty graficzne głównego bohatera, **kobieta i mężczyzna**. Twarz, włosy i podstawowy wygląd każdej wersji są stałe w komiksach i portretach. **Nie wdrażać kreatora wyglądu ani wielu opcji kosmetycznych.**
+- Wybory nowej postaci mają dotyczyć **wariantu kobieta/mężczyzna**, jednego z **trzech pochodzeń** i jednego z istniejących **trzech archetypów/specjalizacji**; pochodzenie i specjalizacja NIE zmieniają wyglądu, nie potrzeba oddzielnych kompletów ilustracji.
+- **WZORCE:** mężczyzna z pierwszej zatwierdzonej strony „Prolog — Powrót” (młodszy, krótkie owłosienie twarzy, nie pełna broda); wygląd kobiety do jednorazowego zaprojektowania i zatwierdzenia, odrębny od Nery. Karel, Nera, Boran zachowują własne niezmienne referencje.
+- **ZACHOWANA ZASADA:** generowanie pustych dymków i nanoszenie napisów prawdziwą czcionką z polskimi znakami, w osobnej warstwie; kontrola ortografii i interpunkcji.
+- **UWAGA O ZASTĄPIENIU:** wszystkie wcześniejsze propozycje personalizacji rysów/twarzy/fryzur, indywidualnie generowanych portretów i wymogu ukrywania twarzy w komiksie są **nieaktualne**. Priorytetem rozgrywka, nie kreator RPG.
+- **BIBLIA:** `docs/ASHEN_BIBLIA_SWIATA.md` XVIII.5. **Status:** dokumentacja, bez zmian Build 281, kodu, grafik, save'ów i Supabase; brak testów runtime.
