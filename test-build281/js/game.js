@@ -3378,7 +3378,7 @@ function finish(){
   if(result.won)gainCompanionXp(({ruins:12,hospital:23,outpost:35}[loc.id]||12));
  let levels=levelUp();const story=storyForExpedition(loc.id);state.reports.unshift({equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date().toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels});
  state.reports=state.reports.slice(0,30);state.mission=null;state.missionOutcomePending=true;
- if(tutorialActive()&&state.tutorial.firstMissionStarted&&!state.tutorial.firstMissionCompleted){state.tutorial.firstMissionCompleted=true;state.tutorial.step='loot';state.tutorial.openCombat=true;ashenTourDeferred=null;ashenTourWaitAcknowledged=false;}
+ if(tutorialActive()&&state.tutorial.step==='waiting'&&state.tutorial.firstMissionStarted&&!state.tutorial.firstMissionCompleted){state.tutorial.firstMissionCompleted=true;state.tutorial.step='loot';state.tutorial.openCombat=true;ashenTourDeferred=null;ashenTourWaitAcknowledged=false;}
  message=''; // Pełny raport wyprawy jest już wyświetlany na ekranie Wypraw.
  save()
 }
