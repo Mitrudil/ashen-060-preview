@@ -735,3 +735,10 @@
 - **KOD `fad1ed1`:** menu „Kronika” zaraz po „Postaci”; nowy identyfikator widoku i ekran archiwum. Sekcje Zadania/Wybory/Archiwum; przeczytany prolog „Ostatni spokojny wieczór” jest dostępny do powtórnego czytania tylko dla postaci z `storyOrigin` i `storyIntroSeen`. Brak losowania/nagród/modyfikacji zapisu przy przeglądaniu. Zadania i Wybory na razie nie mają pełnej mechaniki.
 - **CSS `fa39c74`**, **odświeżanie plików `927605a`**. Ikona Kroniki tymczasowo używa istniejącego assetu wiadomości, NIE jest to finalna ikona. Kolejny etap: zadania fabularne, stan wyborów i docelowa spójna assetowa ramka Kroniki.
 - **TESTY:** `new Function(game.js)` PASS po ponownym pobraniu. Nie zweryfikowano działania w przeglądarce, cache GitHub Pages, wyglądu na mobile ani Supabase. Obecny Build 281 bez resetu zapisów i zmian balansu.
+
+
+### 2026-12-13 — aktualizator V2: czysty portret kobiety, bez białej kreski
+- **Powód:** pionowa biała linia z poprzedniego wycięcia portretu kobiety widoczna przy wyborze płci. Użytkownik zaakceptował nową ilustrację i polecił publikację.
+- **KOD:** commit `c865fee` — `game.js` dodaje znacznik cache do żeńskiego `ashen-hero-f.webp`; `index.html` commit `73c306c` wymusza odświeżenie game.js.
+- **PRZYGOTOWANO DO INSTALACJI:** `ASHEN_Podmiana_Portretu_Kobiety_V2.zip` z nowym portretem 1108×1420 WebP i gotowym aktualizatorem PowerShell/CMD. Skrypt podmienia i commituje WYŁĄCZNIE `test-build281/assets/characters/ashen-hero-f.webp`, nie rusza męskiego portretu i nie dotyka zapisów ani balansu.
+- **STAN:** grafika jeszcze nieopublikowana w repo. Weryfikacja poprawności ZIP i hashów przygotowanych danych wykonana; rzeczywiste uruchomienie skryptu na Windows i wyświetlanie w przeglądarce do sprawdzenia po zwrotnym komunikacie aktualizatora.
