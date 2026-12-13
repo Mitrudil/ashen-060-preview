@@ -3542,7 +3542,7 @@ function showAttributeConfirm(key){
 const ASHEN_COMIC_ASSET_VERSION='comic-typografia-v6';
 let ashenChronicleComicStep=null;
 let ashenCinemaTransitioning=false;
-const ASHEN_COMIC_MIN_READ_MS=7500;
+const ASHEN_COMIC_MIN_READ_MS=0; // Gracz sam wybiera tempo czytania komiksu.
 let ashenComicFirstShownAt=0;
 const ASHEN_COMIC_SCENES={
  ostoja:{art:'prolog-ostoja-powrot.webp',lettering:'prolog-ostoja-teksty.png',alt:'Powrót do Ostoi. Osadzie brakuje wody; Nera informuje o zaginięciu Karela, a Boran pokazuje jego zdjęcie.'},
@@ -3650,6 +3650,16 @@ function showStoryPending(){
   current.read[id]=true;
   current.pending=current.pending.filter(v=>v!==id);
   overlay.remove();
+  // Po pierwszym tropie pokazujemy obowiązkowo ostatni krok 7/7:
+  // raport z widocznymi łupami, bez konieczności ręcznego zamknięcia okna.
+  if(id==='mission_first'&&state.tutorial&&state.tutorial.step!=='done'&&state.tutorial.step!=='explore'&&!state.tutorial.basicFinished){
+   state.tutorial.step='loot';
+   state.tutorial.firstMissionCompleted=true;
+   state.tutorial.firstMissionStarted=true;
+   state.missionOutcomePending=true;
+   page='missions';
+   ashenTourDeferred=null;
+  }
   save();
   render();
   setTimeout(showStoryPending,0);
@@ -3733,7 +3743,7 @@ function tutorialGuide(){
  // Nie wolno ich chować pod flagą ogólnego wprowadzenia do Wypraw.
  if(core&&page===core.page&&!state.tutorial.basicFinished&&(
    (step==='mission'&&!state.tutorial.firstMissionStarted)||
-   (step==='loot'&&state.missionOutcomePending&&!!storySceneData().read.mission_first)||
+   (step==='loot'&&!!storySceneData().read.mission_first)||
    !state.tutorial.guides?.[page]
  ))return {id:step,...core};
  // A player may enter an unlocked section before finishing earlier tips.
@@ -6015,10 +6025,7 @@ requestAnimationFrame(()=>{
  showTutorialOverlay();
 });
 const cinema=document.querySelector('[data-ashen-cinema]');if(cinema){cinema.addEventListener('cancel',event=>event.preventDefault());try{cinema.showModal()}catch(error){cinema.setAttribute('open','');console.warn('ASHEN: modal prologu fallback',error)}
- const next=cinema.querySelector('[data-action="story-intro-next"],[data-action="story-archive-next"]');
- if(next){const remain=ASHEN_COMIC_MIN_READ_MS-(Date.now()-ashenComicFirstShownAt);
-  if(remain>0){next.disabled=true;next.textContent='Następna plansza · czytaj spokojnie';setTimeout(()=>{if(next.isConnected){next.disabled=false;next.textContent='Następna plansza'}},remain)}
- }
+ // Bez sztucznej blokady przycisku „Następna plansza”.
 }
 if(page==='inventory'){
  // V122: tylko zwykle akcje Ekwipunku dostaja grafiki V121. Przyciski ikon i nazwy
@@ -6426,7 +6433,13 @@ if(b.dataset.mailFolder){mailFolder=b.dataset.mailFolder;mailOpenedId=null;mailC
  startArenaFight(firstNumber);return;
 }if(b.dataset.arenaReport){arenaReportOpen=Number(b.dataset.arenaReport);message='';render();return;}if(b.dataset.arenaReportClose!==undefined){arenaReportOpen=null;render();showStoryPending();return;}if(b.hasAttribute('data-mission-archive-toggle')){missionArchiveVisible=!missionArchiveVisible;if(!missionArchiveVisible)missionArchiveItem=-1;render();return;}
 if(b.hasAttribute('data-mission-archive-item')){const i=Number(b.dataset.missionArchiveItem);if(Number.isInteger(i)&&i>=0&&i<state.reports.length){missionArchiveItem=missionArchiveItem===i?-1:i;render();}return;}
-if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report'){missionExpand.report=!missionExpand.report;render()}return;}if(b.dataset.action==='mission-dismiss-result'){state.missionOutcomePending=false;save();render();return;}if(b.dataset.companionTestStage){const [id,n]=b.dataset.companionTestStage.split(':');companionTestStage(id,n);return}if(b.dataset.companionTestSelect){companionTestSelect(b.dataset.companionTestSelect);return}if(b.dataset.vehicleTestSelect){vehicleTestSelect(b.dataset.vehicleTestSelect);return}if(b.dataset.vehicleTestUnlock){testUnlockVehicle(b.dataset.vehicleTestUnlock);return}if(b.dataset.vehicleStage){const [id,n]=b.dataset.vehicleStage.split(':');selectVehicleStage(id,n);return}if(b.dataset.vehicleModule){upgradeVehicleModule(b.dataset.vehicleModule);return}if(b.dataset.companion){chooseCompanion(b.dataset.companion);return}if(b.hasAttribute('data-companion-upgrade')){upgradeCompanion();return}if(b.dataset.vehicle){acquireVehicle(b.dataset.vehicle);return}if(b.hasAttribute('data-vehicle-upgrade')){upgradeVehicle();return}if(b.hasAttribute('data-bunker-floor')){const floor=Number(b.dataset.bunkerFloor);if(floor===1||floor===2){activeBunkerFloor=floor;message='';render()}return}if(b.dataset.bunkerRoom&&BUNKER_ROOMS[b.dataset.bunkerRoom]){activeBunkerRoom=b.dataset.bunkerRoom;message='';render();return;}if(b.dataset.roomTestLevel){if(!b.closest('.ashen-281-v8-bunker-lab'))return;const [id,level]=b.dataset.roomTestLevel.split(':');if(!BUNKER_ROOMS[id]||![1,2,3,4,5].includes(Number(level)))return;roomTestSet(id,Number(level));return}if(b.dataset.roomUpgrade){roomUpgrade(b.dataset.roomUpgrade);return}if(b.dataset.roomDowngrade){return}if(b.dataset.action==='hideout-reset'){if(confirm('Przywrócić początkowe wyposażenie i oświetlenie kryjówki?')){state.hideout=hideoutDefault();message='Przywrócono podstawowy wygląd schronu.';save();render()}return}if(b.dataset.page){if(!state.created||state.storyOrigin&&!state.storyIntroSeen||!tutorialPageAllowed(b.dataset.page))return;arenaReportOpen=null;ashenTourDeferred=null;setPage(b.dataset.page);if(b.dataset.workshopSelect)workshopUid=b.dataset.workshopSelect;message='';render();
+if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report'){missionExpand.report=!missionExpand.report;render()}return;}if(b.dataset.action==='mission-dismiss-result'){
+ // Nie pozwól, aby zamknięcie raportu przypadkowo ukryło finałowy krok 7/7.
+ if(state.tutorial?.step==='loot'&&!state.tutorial.basicFinished){
+  ashenTourDeferred=null;save();render();return;
+ }
+ state.missionOutcomePending=false;save();render();return;
+}if(b.dataset.companionTestStage){const [id,n]=b.dataset.companionTestStage.split(':');companionTestStage(id,n);return}if(b.dataset.companionTestSelect){companionTestSelect(b.dataset.companionTestSelect);return}if(b.dataset.vehicleTestSelect){vehicleTestSelect(b.dataset.vehicleTestSelect);return}if(b.dataset.vehicleTestUnlock){testUnlockVehicle(b.dataset.vehicleTestUnlock);return}if(b.dataset.vehicleStage){const [id,n]=b.dataset.vehicleStage.split(':');selectVehicleStage(id,n);return}if(b.dataset.vehicleModule){upgradeVehicleModule(b.dataset.vehicleModule);return}if(b.dataset.companion){chooseCompanion(b.dataset.companion);return}if(b.hasAttribute('data-companion-upgrade')){upgradeCompanion();return}if(b.dataset.vehicle){acquireVehicle(b.dataset.vehicle);return}if(b.hasAttribute('data-vehicle-upgrade')){upgradeVehicle();return}if(b.hasAttribute('data-bunker-floor')){const floor=Number(b.dataset.bunkerFloor);if(floor===1||floor===2){activeBunkerFloor=floor;message='';render()}return}if(b.dataset.bunkerRoom&&BUNKER_ROOMS[b.dataset.bunkerRoom]){activeBunkerRoom=b.dataset.bunkerRoom;message='';render();return;}if(b.dataset.roomTestLevel){if(!b.closest('.ashen-281-v8-bunker-lab'))return;const [id,level]=b.dataset.roomTestLevel.split(':');if(!BUNKER_ROOMS[id]||![1,2,3,4,5].includes(Number(level)))return;roomTestSet(id,Number(level));return}if(b.dataset.roomUpgrade){roomUpgrade(b.dataset.roomUpgrade);return}if(b.dataset.roomDowngrade){return}if(b.dataset.action==='hideout-reset'){if(confirm('Przywrócić początkowe wyposażenie i oświetlenie kryjówki?')){state.hideout=hideoutDefault();message='Przywrócono podstawowy wygląd schronu.';save();render()}return}if(b.dataset.page){if(!state.created||state.storyOrigin&&!state.storyIntroSeen||!tutorialPageAllowed(b.dataset.page))return;arenaReportOpen=null;ashenTourDeferred=null;setPage(b.dataset.page);if(b.dataset.workshopSelect)workshopUid=b.dataset.workshopSelect;message='';render();
  if(page==='expeditions')void window.ASHEN_EXPEDITIONS?.refresh?.();
  if(page==='clans')void window.ASHEN_CLANS?.refresh?.();
  if(page==='messages'||page==='pvp')void window.ASHEN_ONLINE?.refresh?.();
