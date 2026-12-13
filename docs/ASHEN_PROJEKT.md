@@ -699,3 +699,11 @@
 - **Kierunek, nie konkretne liczby:** baza powinna być oddzielona od przedmiotów, prefiksów, sufiksów, artefaktów i setów; wzory, wielkości %, zaokrąglanie i konkretny przydział atrybutów ustalić podczas balansu.
 - Obecne startowe +2/+1 z commitu dfef6e9 są rozwiązaniem **tymczasowym**, do przebudowy bez sztucznego utrzymywania; nie nakładać automatycznie procentów na stare premie.
 - **SZCZEGÓŁY:** Biblia świata rozdział XXI. **STAN:** wyłącznie dokumentacja; bez zmian Build 281, kodu, save'ów i Supabase.
+
+
+### 2026-12-13 — pierwsze wejście fabularne i kartoteka pochodzenia (KOD WDROŻONY, TESTY PRZEGLĄDARKOWE OTWARTE)
+- **KOD commit f5f0c3e:** Postać pokazuje dodatkowe pole „Pochodzenie”, niezależne od archetypu. Dla nowej postaci po utworzeniu wyświetla się krótki wstęp „Ostatni spokojny wieczór” w trzech wersjach zależnych od Wychowanka Szlaków / Dziecka Bastionu / Ucznia Złomiarza.
+- **ZAPIS:** flaga `storyIntroSeen`, nowa postać `false`, zamknięcie prologu po „Przejdź do rozgrywki” ustawia `true`; stare profile bez pola ustawiają `true` i nie uruchamiają prologu automatycznie. Stare profile bez pochodzenia: „Nie wybrano”.
+- **ZAKRES:** prototyp tekstowy w istniejącej Postaci, bez nowych ilustracji i Kroniki; nie zmienia balansu, istniejących nagród ani walk. W przyszłości zastąpić docelowym prologiem komiksowym i katalogiem scen.
+- **WERYFIKACJA:** odczyt kodu z repo oraz sprawdzenie składni JavaScript = PASS. Nie testowano jeszcze w przeglądarce ani chmurze. Po uruchomieniu sprawdzić nową postać, trzy pochodzenia, odświeżanie, stary profil i brak czarnego ekranu.
+- **BIBLIA:** rozdział XXII; brak zmian w Supabase i assetach.
