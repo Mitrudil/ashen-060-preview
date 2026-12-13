@@ -237,7 +237,7 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 - **Wychowanek Szlaków:** Karel kiedyś uratował bohatera podczas ataku na karawanę; więź przyjaźni i wspólnej drogi.
 - **Dziecko Bastionu:** Karel nauczył bohatera patrolowania i krytycznego podejścia do rozkazów; więź ucznia i mentora.
 - **Uczeń Złomiarza:** Karel dostarczał warsztatowi części i wspierał pierwsze naprawy bohatera; więź oparta na zaufaniu i wzajemnej pomocy.
-- **Nera pozostaje w osadzie** i bada zaginięcie; nie znika zamiast Karela. **Boran** zna powiązania transportu 18. Kontakty pochodzenia Tala/Radan/Iwa są odrębne od zaginionego.
+- **ZATWIERDZONE (decyzja nr 17):** Nera prowadzi sprawę zaginięcia z Ostoi i organizuje **ostrożny zwiad na północnym szlaku** (w tym sprawdzenie porzuconego wozu); nie wysyła od razu dużej grupy ratunkowej. **Boran** pozostaje w Ostoi i organizuje zabezpieczenie dopływu wody oraz awaryjne prace przy przepompowni; zna też powiązania transportu 18. Kontakty pochodzenia Tala/Radan/Iwa są odrębne od zaginionego.
 
 ### XII.2. Zagrożenie: przepompownia Ostoi — CEL I SKŁAD WYPRAWY ZATWIERDZONE 2026-12-13
 
@@ -250,13 +250,13 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 ### XII.3. Roboczy przebieg prologu — zmiany wobec rozdziału XI
 
 1. **Po scenie pochodzenia** gracz ma krótką znajomą rozmowę z Karelem, który szykuje się na szlak. Dialog indywidualny, ale to samo wspólne zaginięcie.
-2. **Pusta brama (scena robocza, zgodna z decyzją nr 16):** Dagan i Ors wracają pieszo do Ostoi bez Karela i porwanego Terena, pozostawiwszy wóz na szlaku. **Dagan przekazuje Nerze i Boranowi znane fakty, lecz obawia się zasadzki i sprzeciwia natychmiastowemu, nieprzygotowanemu powrotowi. Ors domaga się pilnej wyprawy ratunkowej.** Boran obawia się także o wodę; Nera później odnajduje porzucony wóz. Konkretne dialogi i decyzja o wysłaniu ratunku pozostają robocze.
+2. **Pusta brama (scena robocza, zgodna z decyzją nr 16):** Dagan i Ors wracają pieszo do Ostoi bez Karela i porwanego Terena, pozostawiwszy wóz na szlaku. **Dagan przekazuje Nerze i Boranowi znane fakty, lecz obawia się zasadzki i sprzeciwia natychmiastowemu, nieprzygotowanemu powrotowi. Ors domaga się pilnej wyprawy ratunkowej.** **ZATWIERDZONE (decyzja nr 17):** Nera nie wysyła natychmiast dużej ekspedycji, tylko organizuje ostrożny zwiad w kierunku pozostawionego wozu; Boran zostaje w Ostoi, by zabezpieczyć wodę i nadzorować awaryjne naprawy. Gracz dołącza do poszukiwań; Nera później odnajduje porzucony wóz. Konkretne dialogi i szczegóły organizacji zwiadu pozostają robocze.
 3. **Nocny radiowy sygnał** z hasłami posterunku i transportu 18, bez zdradzenia przyczyny Upadku.
 4. **Przygotowanie:** Postać / dowolny archetyp Tropiciel/Strażnik/Technik / wyposażenie.
 5. **Pierwsze Ruiny osiedla**, pierwsze Starcie i osobny, gwarantowany trop do śledztwa. Porażka nie zamyka opowieści. Łupy i blokady wypraw pozostają zgodne z mechaniką.
 6. **Ranny szabrownik** i pierwszy wybór: pomoc, odzyskanie skradzionych zapasów lub wymiana za informacje. Konsekwencja powraca w przyszłości; każda gałąź pozwala dotrzeć do głównego tropu.
 7. **Powrót:** metalowa tabliczka „18” i osobista rzecz Karela; Boran ujawnia, że zna numer transportu. Ślady wskazują sabotaż przepompowni. Koniec prologu w chwili ujawnienia **wspólnej stawki**, a nie natychmiastowego poznania całej tajemnicy.
-8. **Akt I:** zadania w dwóch połączonych liniach: (a) odnalezienie Karela / sprawdzenie tropów i (b) zabezpieczenie dopływu wody / osady. Obie prowadzą do tego samego pierwszego większego konfliktu; postęp głównego aktu nie zależy od konkretnych losowych przedmiotów.
+8. **Akt I (zgodnie z decyzją nr 17):** Nera uruchamia ostrożny zwiad na północnym szlaku, do którego dołącza bohater; Boran kieruje awaryjnymi pracami nad zabezpieczeniem wody. Zadania biegną w dwóch połączonych liniach: (a) odnalezienie Karela / sprawdzenie tropów i (b) zabezpieczenie dopływu wody / osady. Obie prowadzą do tego samego pierwszego większego konfliktu; postęp głównego aktu nie zależy od konkretnych losowych przedmiotów.
 
 ### XII.4. Przykładowe dialogi, nie kanon
 
@@ -881,5 +881,12 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - **OBOWIĄZUJĄCE (wariant A):** Po powrocie pieszo **Dagan** opowiada Nerze i Boranowi o zniknięciu Karela, widzianych uzbrojonych obcych i pozostawionym wozie. Jako wieloletni przyjaciel Karela chce ratunku, lecz obawia się kolejnej zasadzki i nalega na rozważne przygotowanie wyprawy. **Ors** zdecydowanie domaga się **natychmiastowej wyprawy ratunkowej** po Karelu i Terenie. Powstaje napięcie między ostrożnością Dagana a pilnością Orsa.
 - **STAN WIEDZY BEZ ZMIANY:** Żaden z nich nie zna prawdziwych zamiarów Karela ani okoliczności porwania Terena; nie przesądzać w zeznaniach zdrady lub dobrowolnego odejścia. Nie zakładać, że Nera/Boran zatwierdzili od razu ratunek.
 - **NIEAKTUALNE KONKURENCYJNE WERSJE:** Dagan i Ors wspólnie domagają się natychmiastowego ratunku, konfliktując się wyłącznie z Boranem; Ors sam składa pierwsze zeznanie, bo Dagan odmawia rozmowy. Nie traktować ich jako kanonu.
-- **NADAL OTWARTE:** szczegółowe słowa obu powracających, reakcja Nery i Borana, decyzja i termin działania ratunkowego oraz integracja z zadaniami Q01–Q06 i komiksem.
+- **ZATWIERDZONA DECYZJA NERY I BORANA (nr 17):** Nera organizuje ostrożny zwiad na północnym szlaku zamiast dużej natychmiastowej wyprawy ratunkowej; Boran zabezpiecza dopływ wody w Ostoi. **NADAL OTWARTE:** szczegółowe dialogi, trasa i uczestnicy zwiadu, termin ewentualnego większego ratunku oraz integracja z Q01–Q06 i komiksem.
 - **STATUS:** wyłącznie dokumentacja; bez zmian działającego buildu, ilustracji, komiksu, save'ów i Supabase.
+
+## XLIX. Decyzja nr 17: zwiad Nery i zabezpieczenie wody przez Borana — ZATWIERDZONE 2026-12-13
+- **OBOWIĄZUJĄCE (wariant A):** Po wysłuchaniu Dagana i Orsa **Nera organizuje ostrożny zwiad na północnym szlaku**, by obejrzeć pozostawiony wóz i zebrać ślady zaginięcia Karela i Terena. **Nie wysyła od razu dużej uzbrojonej wyprawy ratunkowej**, aby nie narażać kolejnych mieszkańców na zasadzkę. Bohater dołącza do poszukiwań. **Boran pozostaje w Ostoi i organizuje awaryjne prace zabezpieczające dostawy wody** oraz działania przy przepompowni.
+- **CIĄGŁOŚĆ:** Nera później odnajduje opuszczony wóz na północnym szlaku. Dagan nadal opowiada się za ostrożnością, Ors za pilnym ratunkiem. Podział zadań Nery i Borana nie oznacza, że kryzys wodny zostaje automatycznie rozwiązany ani że los Terena jest znany mieszkańcom.
+- **ODRZUCONE WERSJE:** natychmiastowa pełna uzbrojona wyprawa Nery jako pierwszy krok; odłożenie poszukiwań do zakończenia napraw przepompowni. Nie przedstawiać ich jako równorzędnych scenariuszy.
+- **NADAL ROBOCZE:** dialogi Nery, Borana, Dagana i Orsa; liczebność/trasa zwiadu, rola gracza w konkretnym zadaniu, zawartość wozu, harmonogram i zakres awaryjnych napraw. Dawne robocze Q01–Q06 i plansze komiksu wymagają dopasowania, bez automatycznego zatwierdzenia ich scen.
+- **STATUS:** wyłącznie dokumentacja; bez zmian komiksu, buildu gry, grafik, save'ów i Supabase.
