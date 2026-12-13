@@ -3386,8 +3386,9 @@ function finish(){
   state.tutorial.firstMissionStarted=true;
   if(!state.tutorial.guides||typeof state.tutorial.guides!=='object')state.tutorial.guides={};
   state.tutorial.guides.missions=true;
-  state.tutorial.basicFinished=true;
-  state.tutorial.step='explore';
+  // Po pierwszym tropie wyjaśnij jeszcze raport i łupy (krok 7/7).
+  // Nie zamykaj automatycznie tego kroku przed odczytaniem sceny.
+  state.tutorial.step='loot';
   ashenTourDeferred=null;ashenTourWaitAcknowledged=false;
  }
  message=''; // Pełny raport wyprawy jest już wyświetlany na ekranie Wypraw.
@@ -3631,7 +3632,9 @@ function showStoryPending(){
  if(arenaReportOpen!==null||ashenChronicleComicStep!==null||!state.created||!state.storyIntroSeen||document.querySelector('.ashen-story-overlay'))return;
  storyUnlockOstojaOnVisit();
  const x=storySceneData(),id=x.pending[0],scene=window.ASHEN_STORY_MILESTONES?.[id];
- if(!scene||state.missionOutcomePending||state.mission)return;
+ // Pierwszy trop ma się pojawić po powrocie z wyprawy, przed ręcznym
+ // zamknięciem raportu. Pozostałe sceny nie zasłaniają raportu.
+ if(!scene||state.mission||(state.missionOutcomePending&&id!=='mission_first'))return;
  if(document.querySelector('[data-ashen-cinema], .ashen-item-modal, .arena-report-overlay'))return;
  const overlay=document.createElement('div');
  overlay.className='ashen-story-overlay';
@@ -3681,7 +3684,7 @@ const TUTORIAL_TOUR={
  equipment:{page:'inventory',target:'[data-slot="right"],.inventory-premium-stage',title:'4 / 7 · Poznaj swój sprzęt',detail:'Kliknij przedmiot, aby obejrzeć jego statystyki. Zwróć uwagę na jakość, wymagania i ewentualne premie. Później poznasz też zestawy oraz gniazda artefaktów. Podczas trwającej zwykłej wyprawy wyposażenia nie można zmieniać.',next:'Przejdź do Wypraw'},
  mission:{page:'missions',target:'[data-mission="ruins"]',title:'5 / 7 · Pierwszy krok poza Ostoję',detail:'Ruiny osiedla to pierwszy teren zwykłych wypraw. Wybierz podświetlony przycisk wyprawy, aby rozpocząć prawdziwe poszukiwanie zasobów i przedmiotów. Możesz też pominąć instrukcję i wybrać własne tempo gry.',action:true},
  waiting:{page:'missions',target:'.mission-active-strip, .mission-screen',title:'6 / 7 · Wyprawa już trwa',detail:'Wyprawy wymagają czasu i rozstrzygają się automatycznie. W czasie oczekiwania możesz przeglądać poznane już zakładki. Po powrocie otrzymasz wynik i ewentualne łupy bez osobnego przycisku odbioru.',next:'Rozumiem'},
- loot:{page:'missions',target:'#mission-result-now,.mission-screen',title:'7 / 7 · Powrót z Pustkowi',detail:'Obejrzyj raport: pokazuje rezultat wyprawy, zdobyte doświadczenie i nagrody. Nie musisz znaleźć konkretnego przedmiotu, aby kontynuować grę. Za chwilę sprawdzisz, czy warto zmienić wyposażenie.',next:'Sprawdź Ekwipunek'},
+ loot:{page:'missions',target:'#mission-result-now .mission-result-columns > div:last-child, #mission-result-now',title:'7 / 7 · Raport i zdobyte łupy',detail:'To wynik pierwszej wyprawy. W raporcie znajdziesz zdobyte doświadczenie i przedmioty — jeśli udało się je zdobyć. Nagrody są przyznawane automatycznie. Możesz teraz wrócić do Ekwipunku, ruszyć na kolejną wyprawę albo spróbować Starć.',next:'Zakończ wprowadzenie'},
  'loot-inventory':{page:'inventory',target:'.inventory-premium-layout, .inventory-premium-stage',title:'7 / 7 · Teraz decydujesz Ty',detail:'Porównaj łupy z tym, co już nosisz. Możesz dalej chodzić na wyprawy, rozwijać atrybuty albo wybrać nowo dostępną zakładkę Starcia czy Kronika. Każdą nową część gry poznasz w osobnym, krótkim wprowadzeniu.',next:'Rozpocznij odkrywanie'}
 };
 function tutorialActive(){return !!(state.tutorial&&typeof state.tutorial==='object'&&state.tutorial.step!=='done'&&state.storyIntroSeen)}
@@ -3718,7 +3721,7 @@ function tutorialGuide(){
  const step=tutorialStage(),core=TUTORIAL_TOUR[step];
  // Starszy zapis mógł zatrzymać instrukcję przed zakończeniem pierwszej
  // wyprawy. Odzyskaj stan z niezależnego, zapisanego kamienia milowego.
- if(storySceneData().unlocked.mission_first&&['mission','waiting','loot','loot-inventory'].includes(step)){
+ if(storySceneData().unlocked.mission_first&&!state.tutorial.firstMissionCompleted&&['mission','waiting','loot','loot-inventory'].includes(step)){
   state.tutorial.firstMissionCompleted=true;
   state.tutorial.basicFinished=true;
   state.tutorial.step='explore';
@@ -3726,7 +3729,13 @@ function tutorialGuide(){
   state.tutorial.guides.missions=true;
   save();
  }
- if(core&&page===core.page&&!state.tutorial.basicFinished&&!state.tutorial.guides?.[page])return {id:step,...core};
+ // Kroki 5 i 7 należą do jednorazowej ścieżki pierwszej wyprawy.
+ // Nie wolno ich chować pod flagą ogólnego wprowadzenia do Wypraw.
+ if(core&&page===core.page&&!state.tutorial.basicFinished&&(
+   (step==='mission'&&!state.tutorial.firstMissionStarted)||
+   (step==='loot'&&state.missionOutcomePending&&!!storySceneData().read.mission_first)||
+   !state.tutorial.guides?.[page]
+ ))return {id:step,...core};
  // A player may enter an unlocked section before finishing earlier tips.
  // In that case, explain the new screen on entry without forcing the old sequence.
  if(page==='inventory'&&!state.tutorial.guides?.inventory&&step!=='inventory'&&step!=='equipment'&&step!=='loot-inventory'){
@@ -3774,7 +3783,7 @@ function tutorialAction(action){
  if(action==='wait'&&step==='waiting'){ashenTourWaitAcknowledged=true;ashenTourDeferred='waiting';removeTutorialOverlay();return;}
  if(action!=='next')return;
  if(guide.module){completeModule();return;}
- const next={character:'attributes',attributes:'inventory',inventory:'equipment',equipment:'mission',loot:'loot-inventory'};
+ const next={character:'attributes',attributes:'inventory',inventory:'equipment',equipment:'mission'};
  if(step==='equipment'){
   if(!t.guides||typeof t.guides!=='object')t.guides={};
   t.guides.inventory=true;
@@ -3783,8 +3792,16 @@ function tutorialAction(action){
   t.step=next[step];
   ashenTourDeferred=null;
   setPage(TUTORIAL_TOUR[t.step].page);
+ }else if(step==='loot'){
+  // Jedyny finał 7/7: raport i łupy. Po jego przeczytaniu gracz sam
+  // wybiera Ekwipunek, Starcia lub kolejną Wyprawę.
+  t.basicFinished=true;t.openCombat=true;t.step='explore';
+  if(!t.guides||typeof t.guides!=='object')t.guides={};
+  t.guides.missions=true;
+  ashenTourDeferred=null;
  }else if(step==='loot-inventory'){
-  t.basicFinished=true;t.openCombat=true;t.step='explore';ashenTourDeferred=null;
+  // Obsługa starych zapisów z podwójnym krokiem 7/7.
+  t.basicFinished=true;t.step='explore';ashenTourDeferred=null;
  }else return;
  removeTutorialOverlay();save();render();
 }
@@ -5992,8 +6009,9 @@ requestAnimationFrame(()=>{
    report.scrollTop=0;
   }
  }
- // First allow the player to read the mission report. The story follows after closing it.
- if(!state.missionOutcomePending&&!state.mission)showStoryPending();
+ // Pierwszy trop po powrocie z wyprawy: scena przed raportem i krokiem 7/7.
+ // Nie wymagaj kliknięcia „Zamknij raport”.
+ if(!state.mission&&(!state.missionOutcomePending||storySceneData().pending[0]==='mission_first'))showStoryPending();
  showTutorialOverlay();
 });
 const cinema=document.querySelector('[data-ashen-cinema]');if(cinema){cinema.addEventListener('cancel',event=>event.preventDefault());try{cinema.showModal()}catch(error){cinema.setAttribute('open','');console.warn('ASHEN: modal prologu fallback',error)}
