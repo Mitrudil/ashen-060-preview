@@ -84,3 +84,8 @@ Stan: 13 grudnia 2026. **Zatwierdzono odblokowywanie zaplecza Ostoi po pierwszym
 - Po scenie **ponownie 6/7** z informacją, że raport jest gotowy. Gracz ma czas przeczytać tekst i dopiero jego własne kliknięcie „Dalej do raportu” przełącza na 7/7.
 - 7/7 wyjaśnia raport i łupy, koniec wprowadzenia jest ręczny. Wcześniejsze zakładki nadal dostępne.
 - Podgląd `index-samouczek-v9.html`, nowy JS `281-guide-sequence-v4`. Testy kodu zaliczone; pełna weryfikacja wizualna jeszcze nie.
+
+## Potwierdzenie użytkownika — V9 działa (13 grudnia 2026)
+- Użytkownik przetestował podgląd V9 w przeglądarce i potwierdził: **„ok, działa”** po poprawce powrotu do 6/7 po scenie oraz ręcznego przejścia do 7/7. Ten odcinek jest **zaakceptowany**; nie poprawiać go ponownie bez nowego zgłoszenia.
+- Nadal **tylko wersja robocza** w gałęzi `feature/tutorial-odkrywanie-v4`; nie scalono do `main`, pełne testy online / mobile jeszcze do zrobienia.
+- Kolejny etap: dopracowanie pozostałych scen/całego przepływu lub planowanie graficznych scen (zamiast obecnych tekstowych); przed modyfikacją sprawdzić aktualny stan repozytorium i decyzje.
