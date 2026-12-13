@@ -896,12 +896,19 @@
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** po pieszym powrocie do Ostoi **Dagan** składa Nerze i Boranowi relację z tego, co sam wie o zniknięciu Karela i uzbrojonych obcych. Ze względu na możliwą zasadzkę chce działać ostrożnie i przygotować poszukiwania. **Ors** domaga się natychmiastowego zorganizowania wyprawy ratunkowej. Ich stanowiska są sprzeczne mimo wspólnego celu uratowania zaginionych.
 - **NIEAKTUALNE WARIANTY:** obaj zgodnie żądają natychmiastowej wyprawy, a spór jest tylko z Boranem; Ors jako jedyny od razu składa zeznanie, bo Dagan milczy. Nie prezentować tych alternatyw jako aktualnej fabuły.
 - **CIĄGŁOŚĆ:** Dagan i Ors nie znają prawdziwej historii sabotażu ani sposobu, w jaki Teren został uprowadzony. Nera później znajduje wóz na północnym szlaku. Zatwierdzono konflikt postaw, **nie** konkretny rezultat głosowania lub rozpoczęcie misji ratunkowej.
-- **ZATWIERDZONE (decyzja nr 17):** Nera zamiast natychmiastowej dużej wyprawy ratunkowej organizuje zwiad na północnym szlaku, a Boran organizuje zabezpieczenie dopływu wody i naprawy w Ostoi. Bohater dołącza do poszukiwań. **OTWARTE:** forma pierwszego zadania, dokładne dialogi, termin ewentualnego większego ratunku i późniejsza kolejność odkryć.
+- **ZATWIERDZONE (decyzja nr 17):** Nera zamiast natychmiastowej dużej wyprawy ratunkowej organizuje zwiad na północnym szlaku, a Boran organizuje zabezpieczenie dopływu wody i naprawy w Ostoi. Bohater dołącza do poszukiwań. **ZATWIERDZONE (decyzja nr 18):** pierwszy zwiad to Nera, gracz i Ors; Dagan zostaje w Ostoi. **OTWARTE:** forma pierwszego zadania, znaleziska, dokładne dialogi, termin większego ratunku i późniejsza kolejność odkryć.
 - **STAN:** tylko dokumentacja; bez zmian gry, komiksu, grafik, save'ów i Supabase.
 
 ### 2026-12-13 — DECYZJA NR 17: ZWIAD NERY, WODA BORANA
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** **Nera** organizuje **ostrożny zwiad na północnym szlaku**, aby zbadać pozostawiony przez Dagana i Orsa wóz oraz tropy zaginionych Karela i Terena. Nie wysyła natychmiast dużej uzbrojonej grupy, bo istnieje ryzyko zasadzki. **Gracz dołącza do poszukiwań**. **Boran** pozostaje w Ostoi, zabezpiecza dostawy wody i organizuje awaryjne prace przy przepompowni.
 - **CIĄGŁOŚĆ:** Dagan zaleca ostrożność, Ors domaga się pilnej akcji; Nera wybiera etap zwiadowczy. Nera później odnajduje wóz. Dagan i Ors nie znają sekretu Karela, Teren nadal jest porwany, a zagrożenie wodne nie jest automatycznie rozwiązane.
 - **WYCOFANE KONKURENCYJNE WERSJE:** natychmiastowa pełnoskalowa wyprawa ratunkowa Nery; odsunięcie wszelkich poszukiwań do czasu zakończenia napraw wody.
-- **OTWARTE:** szczegóły pierwszej misji, kto konkretnie idzie na zwiad, dialogi i reakcje mieszkańców, ślady przy wozie oraz kolejność ujawnienia tropów. Q01–Q06 i komiks wymagają dostosowania przed publikacją.
+- **ZATWIERDZONY SKŁAD (decyzja nr 18):** Nera, gracz i Ors idą na pierwszy zwiad; Dagan zostaje w Ostoi. **OTWARTE:** szczegóły misji, dialogi i reakcje mieszkańców, ślady przy wozie oraz kolejność ujawnienia tropów. Q01–Q06 i komiks wymagają dostosowania przed publikacją.
 - **STAN:** tylko dokumentacja; bez zmian kodu gry, grafiki, komiksu, zapisów ani Supabase.
+
+### 2026-12-13 — DECYZJA NR 18: NERA, GRACZ I ORS W PIERWSZYM ZWIADZIE
+- **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** na pierwszy ostrożny zwiad na północnym szlaku wychodzą **Nera, postać gracza i Ors**. Nera prowadzi poszukiwania, Ors wspiera je jako ochroniarz i uczestnik poprzedniej wyprawy znający teren, a gracz towarzyszy im w śledztwie. Nera podczas poszukiwań odnajduje porzucony wóz.
+- **DAGAN POZOSTAJE W OSTOI:** odpoczywa po powrocie i może przekazać dodatkowe informacje Boranowi; nie uczestniczy w pierwszym zwiadzie. Boran kontynuuje zabezpieczanie wody i awaryjne prace przy przepompowni.
+- **WYCOFANE KONKURENCYJNE WERSJE:** pierwszy zwiad Nera + gracz + Dagan lub Nera + gracz bez trzeciej osoby. Nie wprowadzać ich do bieżącego kanonu.
+- **NADAL OTWARTE:** dokładne ślady i przedmioty przy wozie, dalszy przebieg zwiadu, dialogi i forma zadania, sposób przejścia do ratowania Terena. Bez niezatwierdzonego rozstrzygania tych scen.
+- **STAN:** tylko dokumentacja; bez zmian działającego buildu, komiksu, assetów, zapisów ani Supabase.
