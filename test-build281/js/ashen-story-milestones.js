@@ -26,6 +26,26 @@ root.ASHEN_STORY_MILESTONES=Object.freeze({
     paragraphs:Object.freeze(["Przy drodze przez Ostoję pojawiają się towary, których trudno szukać w zrujnowanych budynkach. Każdy przedmiot ma jednak swoją cenę.","Nie wszystko trzeba zdobywać w walce. Czasem rozsądniej wymienić zapasy na coś potrzebnego przed kolejną drogą.","Poznajesz Handlarzy. Możesz przeglądać ich oferty i porównywać ceny, ale niczego nie musisz kupować od razu."]),unlockLabel:"Odkryto Handlarzy",
     text:'Kiedy poznasz możliwości Warsztatu, pora rozejrzeć się za tym, czego nie udało się znaleźć na szlaku. Handlarze oferują różne towary za zasoby. To ty zdecydujesz, czy lepiej kupić potrzebny przedmiot, czy ruszyć po niego na kolejną wyprawę.'
   }),
+  ostoja_transport:Object.freeze({
+    id:'ostoja_transport',title:'Ostoja · Droga przed tobą',act:1,source:'ostoja',page:'transport',
+    paragraphs:Object.freeze([
+      'Za bramami Ostoi droga prowadzi przez ruiny i puste szlaki. Nie każdą trasę da się pokonać równie szybko.',
+      'W garażu sprawdzisz dostępne środki transportu. Na początku wyruszasz pieszo; kolejne pojazdy wymagają odpowiedniego poziomu postaci oraz zasobów.',
+      'Poznajesz Transport. Możesz planować podróże i wrócić do garażu, kiedy będziesz gotowy na nowy pojazd.'
+    ]),
+    unlockLabel:'Odkryto Transport',
+    text:'Po poznaniu Handlarzy odkrywasz Garaż i Transport. Początkowo podróżujesz pieszo, a pierwszy pojazd wymaga poziomu 5.'
+  }),
+  ostoja_companion:Object.freeze({
+    id:'ostoja_companion',title:'Ostoja · Nie tylko samotna droga',act:1,source:'ostoja',page:'companion',
+    paragraphs:Object.freeze([
+      'Nie wszystkie istoty spotkane na Pustkowiach muszą być zagrożeniem. Niektóre można oswoić i zabrać w dalszą drogę.',
+      'W Legowisku poznajesz towarzyszy, ich zdolności oraz zasady rozwoju. Dostępność poszczególnych gatunków zależy od poziomu postaci.',
+      'Poznajesz Towarzyszy. Od teraz możesz wybrać dostępnego pomocnika i rozwijać go podczas rozgrywki.'
+    ]),
+    unlockLabel:'Odkryto Towarzyszy',
+    text:'Po wizycie w garażu poznajesz Towarzyszy Pustkowi i ich rozwój. Dostępność zwierząt nadal zależy od poziomu postaci.'
+  }),
   arena_1:Object.freeze({
     id:'arena_1',title:'Pusta brama · Początek poszukiwań',act:1,source:'arena',stage:1,
     text:'Po pierwszym starciu na północnym szlaku Nera zatrzymuje grupę. Ors rozpoznaje drogę, którą wracali z Daganem do Ostoi. Karel i Teren nadal nie dają znaku życia. W oddali, za pękniętym wiaduktem, widać opuszczony wóz. Trzeba sprawdzić, co zostało przy nim po powrocie ocalałych.'
