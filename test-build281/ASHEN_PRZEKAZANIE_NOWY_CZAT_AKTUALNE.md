@@ -1,0 +1,60 @@
+# ASHEN — AKTUALNE PRZEKAZANIE DO NOWEGO CZATU
+Ostatnia aktualizacja: 13 grudnia 2026. **Przeczytać w pierwszej kolejności przed kontynuowaniem ASHEN.**
+
+## Gdzie jest prawdziwy stan projektu
+- Repozytorium: https://github.com/Mitrudil/ashen-060-preview
+- **Działający Build 281:** https://mitrudil.github.io/ashen-060-preview/test-build281/ — nie był aktualizowany przez prace nad samouczkiem.
+- **Gałąź samouczka:** `feature/tutorial-odkrywanie-v4` (zmiany NIE są scalone z `main`).
+- **Draft PR #1:** https://github.com/Mitrudil/ashen-060-preview/pull/1
+- **Najnowszy podgląd offline V8:** https://raw.githack.com/Mitrudil/ashen-060-preview/feature/tutorial-odkrywanie-v4/test-build281/index-samouczek-v8.html
+- Plik źródłowy podglądu: `test-build281/index-samouczek-v8.html`.
+- Dokument historycznych decyzji, testów i poprawek: `test-build281/PLAN_ODKRYWANIA_ZAKLADEK_2026-12-13.md`.
+- Kod: `test-build281/js/game.js`, `js/ashen-story-milestones.js`, `css/tutorial.css`, `css/story-milestones.css`, `index.html`.
+- Testy: `test-build281/tests/test-onboarding.cjs` i `test-story-milestones.cjs`.
+
+## Najważniejsza zasada współpracy
+**Użytkownik uważa zachowanie pełnego kontekstu między czatami za jeden z najwyższych priorytetów.**
+Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować ten plik oraz plan, podawać dokładne ścieżki, gałąź, stan testów i rzeczy pozostające do zrobienia. **Nie polegać wyłącznie na pamięci rozmowy.** W nowym czacie najpierw odczytać bieżące pliki z GitHub, a nie odtwarzać stan na podstawie domysłów. Nie deklarować wdrożenia na produkcji bez potwierdzenia.
+
+## Zatwierdzona filozofia wprowadzenia
+- ASHEN — Kroniki Upadku: mroczne postapo, grafiki i ramki zgodne z istniejącymi assetami. Nie zastępować zaakceptowanych graficznych przycisków/ramek zwykłym CSS.
+- Bardziej fabularny początek; po nim przede wszystkim swobodna rozgrywka, bez wymuszenia długich dialogów.
+- Samouczek prowadzi gracza **po faktycznym UI**, podświetla realny przycisk i krótko go wyjaśnia.
+- Pominięcie instrukcji danej zakładki nie jest pominięciem fabuły ani odblokowaniem wszystkiego. Zakładki już poznane pozostają dostępne; gracz może ponawiać Wyprawy i rozwijać ekwipunek.
+- Początkowa fabuła: prolog komiksowy w Ostoi, zaginiony Karel, ślad na północnym szlaku, postacie Nera i Boran. Zwykła pierwsza wyprawa rozwija historię **niezależnie od zwycięstwa czy porażki**.
+- Raport zwykłej wyprawy i nagrody są automatyczne; nie dodawać osobnego odbioru łupu.
+- Tekstowe sceny odblokowywania są **tymczasowe**: użytkownik chce później ilustrowane sceny/komiks, a nie długie okna tekstowe. Nie poświęcać teraz czasu na ich dopieszczanie.
+- Wygląd samej małej ramki przewodnika z ciemnym jednolitym wnętrzem został przez użytkownika oceniony jako niemal idealny (podgląd V3); zachować ten wariant.
+
+## Ustalony przebieg
+1. Prolog komiksowy „Powrót do Ostoi” → Postać i Ekwipunek.
+2. Pierwsza Wyprawa: kroki 5/7 (kliknięcie podświetlonej wyprawy), 6/7 (czas oczekiwania), wydarzenie „Północny szlak — Pierwszy trop” po jej zakończeniu bez zamykania raportu, 7/7 (raport z łupami). **Uwaga: w V7 użytkownik wciąż nie widział 7/7; ostatnia korekta jest dopiero w V8 i NIE ZOSTAŁA WIZUALNIE POTWIERDZONA.**
+3. Po pierwszej wyprawie odblokowują się Starcia i Wiadomości (Wiadomości: komunikacja graczy, powiadomienia PvP, raporty ekspedycji frakcyjnych; raporty zwykłych wypraw pozostają w Wyprawach).
+4. Samouczek Starć prowadzi do realnego przycisku pierwszej walki; pierwsze zwycięstwo odblokowuje Kronikę i Magazyn.
+5. Kolejno, **w wolnym tempie gracza, z osobnym wydarzeniem na pierwszej wizycie**: Magazyn → Kryjówka → Warsztat → Handlarze → Transport → Towarzysze → Strefa Anomalii → PvP → Frakcje → Ekspedycje.
+6. Następna zakładka staje się dostępna po przeczytaniu poprzedniego wydarzenia, z wyjątkiem Magazynu, który wymaga samego pierwszego zwycięstwa. Otwieranie zakładek nie nadaje przedmiotów/zwierząt/pojazdów ani nie pomija mechanicznych warunków.
+7. Zwierzęta: pierwszy gatunek (kot) poziom 1, kolejne poziomy według `COMPANION_UNLOCK_LEVEL`; pojazdy: pierwszy zakup (rower) poziom 5, kolejne według `VEHICLES`. Ekran może być poznany przed wymaganym poziomem; prawdziwe zakup/odblokowanie zależą od zasad mechaniki.
+8. Online PvP, Frakcje i Ekspedycje wymagają osobnego sprawdzenia po podłączeniu Supabase. Podgląd offline celowo nie łączy się z Supabase. Nie zmieniać zasad walk frakcyjnych i ekspedycji.
+9. Inne nieobjęte samouczkiem ekrany, np. Gracze/Narzędzia testowe, wymagają osobnej decyzji; nie odblokowywać wszystkiego na ślepo.
+
+## Przebyte iteracje i uwagi użytkownika
+- V1: teksty nakładały się na graficzne poziome belki, po wyprawie powtórki instrukcji, blokada Magazynu.
+- V2: nadal nieczytelne okna.
+- V3: poprawna mała ramka samouczka, użytkownik uznał ją za w zasadzie idealną. Raport wyprawy miał problem z przewijaniem do dołu.
+- V4: poprawki raportu (do początku), jednorazowego Ekwipunku, przycisku Starcia, wcześniejszych Wiadomości.
+- V5: Transport → Towarzysze.
+- V6: Anomalie → PvP → Frakcje → Ekspedycje.
+- V7: numeracja 1/7–6/7, **brak 7/7**, komiks wymuszał 7,5 s czekania.
+- **V8 (obecna najnowsza, NIEZATWIERDZONA WIZUALNIE):** usunięto przymusowe 7,5 s czekania na „Następna plansza”; po kliknięciu zamknięcia sceny `mission_first` gra wymusza ostatni krok `loot` z raportem, niezależnie od wcześniejszego zamknięcia raportu. Testy automatyczne i kontrola składni JS przeszły. Użytkownik nie przesłał jeszcze zrzutu V8.
+
+## Co trzeba zrobić jako pierwsze w następnym czacie
+1. **Poprosić jedynie o potwierdzenie podglądu V8**, jeśli jeszcze nie zostało udzielone, lub przeanalizować zrzut testowy. Dokładnie: brak oczekiwania na planszę prologu oraz pojawienie się kroku 7/7 po pierwszej Wyprawie. Nie prosić o ponowne streszczanie projektu.
+2. W razie błędu poprawić na gałęzi `feature/tutorial-odkrywanie-v4`, zachowując produkcyjne `main` bez zmian. Testować na nowej postaci w podglądzie offline.
+3. Po stabilnym samouczku rozważyć ilustrowane sceny odblokowań, pełny test przeglądarkowy (również mobile) i dopiero osobną decyzję o publikacji.
+4. Przed kolejnymi dużymi zmianami ponownie aktualizować ten dokument. Nie obiecywać testu wizualnego, którego nie można wykonać samodzielnie.
+
+## Dostępność i publikacja
+- `feature/tutorial-odkrywanie-v4` NIE jest źródłem produkcyjnych GitHub Pages; produkcja idzie z `main`. Podglądy używają raw.githack i mogą być buforowane, dlatego powstają osobne pliki V1–V8.
+- Użytkownik nie widzi trybu Work w swoim interfejsie ChatGPT. Nie odsyłać go w kółko do Work; pracujemy w zwykłym czacie i przygotowujemy bezpieczne linki podglądu.
+- Użytkownik lubi zatwierdzać decyzje przez klikalne warianty A/B/C z przyciskiem; ograniczyć ręczne pisanie odpowiedzi.
+- Historia starszych implementacji może zawierać błędy: ponownie sprawdzać rzeczywisty kod i uruchamiać testy przed deklaracją sukcesu.
