@@ -1,30 +1,75 @@
-/* ASHEN V3 — guided first visits, free play within unlocked modules.
-   Run from repo root: node test-build281/tests/test-onboarding.cjs */
+/* ASHEN V4 — fabularne odkrywanie zakładek; uruchom:
+   node test-build281/tests/test-onboarding.cjs */
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const game=fs.readFileSync(path.join(root,'js/game.js'),'utf8');
+const milestoneCode=fs.readFileSync(path.join(root,'js/ashen-story-milestones.js'),'utf8');
 const css=fs.readFileSync(path.join(root,'css/tutorial.css'),'utf8');
+const storyCss=fs.readFileSync(path.join(root,'css/story-milestones.css'),'utf8');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const assert=(ok,what)=>{if(!ok)throw Error('ASHEN onboarding V3: '+what)};
-new Function(game);
-assert(html.includes('tutorial.css?v=281-progressive-v3'),'stale tutorial CSS');
-assert(html.includes('game.js?v=281-progressive-v3'),'stale game JS');
-assert(game.includes('function tutorialPageAllowed(target)'),'missing access gate');
-assert(game.includes("['character','inventory','missions'].includes(target)"),'existing screens must stay open');
-assert(game.includes("['arena','chronicle'].includes(target)"),'unlock arenas and chronicle after first expedition');
-assert(game.includes("state.tutorial.openCombat=true"),'first expedition unlock must persist');
-assert(game.includes("state.tutorial.fullUnlocked=true"),'first won arena must unlock remaining tabs');
-assert(game.includes("if(typeof tutorialPageAllowed==='function'&&!tutorialPageAllowed(next))return;"),'programmatic navigation must honor gate');
-assert(game.includes("disabled aria-disabled"),'locked tabs must visibly disable');
-assert(game.includes("ashenTourDeferred=null;setPage(b.dataset.page)"),'navigation must allow deferred tutorials');
-assert(game.includes("if(action==='later')"),'player must be able to postpone guide');
-assert(game.includes("if(action==='skip')"),'player must be able to skip all onboarding');
-assert(game.includes('TUTORIAL_PAGE_GUIDES'),'new tabs must get contextual tips');
-assert(game.includes("guide:'+page"),'generic guides must have independent IDs');
-assert(game.includes("intro:inventory")&&game.includes("intro:missions"),'visiting early tabs still triggers explanations');
-assert(game.includes("if(tutorialActive()&&!state.tutorial.firstMissionStarted)"),'first mission progress even out of order');
-assert(game.includes("if(tutorialActive()&&state.tutorial.firstMissionStarted&&!state.tutorial.firstMissionCompleted)"),'first mission completion only once');
-assert(css.includes('.ashen-tutorial-locked'),'missing locked menu style');
-assert(css.includes('.ashen-tour-later'),'missing postpone control style');
-assert(!game.includes('ashen-tutorial-banner ashen-frame-panel'),'old full-width tutorial still present');
-console.log('OK: staged navigation, first-visit tips and free activity repetition.');
+const assert=(ok,what)=>{if(!ok)throw Error('ASHEN onboarding V4: '+what)};
+new Function(game);new Function(milestoneCode);
+assert(html.includes('tutorial.css?v=281-progressive-v5'),'stale tutorial CSS');
+assert(html.includes('game.js?v=281-ostoja-v2'),'stale game JS');
+assert(html.includes('ashen-story-milestones.js?v=281-ostoja-v2'),'stale story data');
+assert(game.includes("if(['character','inventory','missions'].includes(target))return true"),'known tabs should stay open');
+assert(game.includes("if(target==='arena')return tutorialBasicUnlocked();"),'arena should depend on first expedition');
+assert(game.includes("if(target==='chronicle')return !!storySceneData().unlocked.arena_1"),'chronicle should depend on first victory');
+assert(game.includes("if(ostoja)return !!storySceneData().read[ostoja.required]"),'Ostoja stages must depend on read story');
+assert(game.includes("if(state.tutorial?.fullUnlocked||state.tutorial?.step==='done')return true"),'old test saves should keep access');
+assert(game.includes("if(typeof tutorialPageAllowed==='function'&&!tutorialPageAllowed(next))return"),'navigation gate');
+assert(game.includes('function storyUnlockOstojaOnVisit()'),'must start stories at first visit');
+assert(game.includes('if(!x.read[step.required]||x.unlocked[step.scene]'),'must not replay stories');
+assert(game.includes('state.missionOutcomePending=true;\n storyUnlockFirstMission();'),'first expedition advances story on any outcome');
+assert(game.includes('current.read[id]=true'),'remember story reading');
+assert(game.includes("if(action==='skip')"),'allow skipping module instructions');
+assert(!game.includes('Wrócę później'),'old postpone button must stay removed');
+assert(!game.includes("if(action==='skip'){t.step='done'"),'skipping one tutorial must not skip everything');
+assert(css.includes("buttons-v121/normal.webp")&&css.includes("panel-metal.webp"),'approved tutorial assets');
+assert(storyCss.includes("buttons-v121/selected.webp")&&storyCss.includes('panel-metal.webp'),'approved story assets');
+for(const id of ['ostoja_storage','ostoja_bunker','ostoja_workshop','ostoja_merchants']){
+ assert(milestoneCode.includes("id:'"+id+"'"),'missing '+id);
+}
+// Execute the exact state functions taken from the current game — no copied alternative rules.
+const take=(start,end)=>{
+ const i=game.indexOf(start),j=game.indexOf(end,i);
+ assert(i>=0&&j>i,'missing code section '+start);
+ return game.slice(i,j);
+};
+const extracted=[
+ take('function storySceneData()','const OSTOJA_UNLOCK_SEQUENCE='),
+ take('const OSTOJA_UNLOCK_SEQUENCE=','function storyUnlockFirstMission()'),
+ take('function storyUnlockFirstMission()','function showStoryPending()'),
+ take('function tutorialBasicUnlocked()','function tutorialBanner()')
+].join('\n');
+const factory=new Function('state','page','window','save',milestoneCode+'\n'+extracted+'\nreturn {storySceneData,storyUnlockOstojaOnVisit,storyUnlockFirstMission,storyUnlockFromArena,tutorialPageAllowed};');
+const state={created:true,storyIntroSeen:true,tutorial:{step:'explore',fullUnlocked:false},storyScenes:{unlocked:{},read:{},pending:[]}},window={},saves=[];
+const at=page=>factory(state,page,window,()=>saves.push(JSON.stringify(state)));
+assert(at('character').tutorialPageAllowed('missions'),'start: missions not available');
+assert(!at('character').tutorialPageAllowed('arena'),'start: arena not locked');
+assert(!at('character').tutorialPageAllowed('storage'),'start: magazine not locked');
+assert(at('missions').storyUnlockFirstMission(),'first mission milestone missing');
+assert(!at('missions').storyUnlockFirstMission(),'first mission scene replayed');
+assert(at('arena').tutorialPageAllowed('arena'),'arena failed to unlock');
+assert(!at('arena').tutorialPageAllowed('chronicle'),'chronicle unlocked too early');
+assert(at('arena').storyUnlockFromArena(1),'first arena victory missing');
+assert(at('chronicle').tutorialPageAllowed('chronicle'),'chronicle failed to unlock');
+assert(!at('storage').tutorialPageAllowed('storage'),'magazine unlocked before reading arena scene');
+state.storyScenes.read.arena_1=true;
+const stages=[['storage','ostoja_storage','bunker'],['bunker','ostoja_bunker','workshop'],['workshop','ostoja_workshop','merchants'],['merchants','ostoja_merchants',null]];
+for(const [page,id,next] of stages){
+ assert(at(page).tutorialPageAllowed(page),'page should be visible: '+page);
+ assert(at(page).storyUnlockOstojaOnVisit(),'scene failed to start: '+id);
+ assert(!at(page).storyUnlockOstojaOnVisit(),'scene replayed: '+id);
+ assert(state.storyScenes.pending.includes(id),'scene not queued: '+id);
+ if(next)assert(!at(next).tutorialPageAllowed(next),'next page unlocked before reading '+id);
+ state.storyScenes.read[id]=true;
+ state.storyScenes.pending=state.storyScenes.pending.filter(v=>v!==id);
+ if(next)assert(at(next).tutorialPageAllowed(next),'next page failed after reading '+id);
+}
+assert(saves.length===4,'each scene must create one persistent unlock');
+const reloaded=JSON.parse(JSON.stringify(state));
+assert(factory(reloaded,'merchants',window,()=>{}).tutorialPageAllowed('merchants'),'lost access after JSON reload');
+const old={created:true,storyIntroSeen:true,tutorial:{step:'done'},storyScenes:{unlocked:{},read:{},pending:[]}};
+assert(factory(old,'merchants',window,()=>{}).tutorialPageAllowed('merchants'),'older test save lost access');
+console.log('OK: ASHEN V4 — staged exploration, 4 Ostoja scenes, independent skip, save and legacy profiles.');
