@@ -772,3 +772,10 @@
 - **CACHE commit `1212ebd`:** odświeżony plik game.js.
 - **ASSETY:** w przygotowanej paczce `ASHEN_Prolog_Dwie_Plansze_Aktualizator_V3.zip` 6 plików (dwa WebP + dwa przezroczyste PNG z polskimi napisami + dwa JSON UTF-8). Plansza II korzysta dokładnie z obrazu użytkownika `Postapokaliptyczna rozmowa przy mapie.webp`; napisy dopasowano do innych współrzędnych dymków. PowerShell publikuje tylko te 6 ścieżek z weryfikacją SHA256. Uniknięto przecinka po ostatnim wpisie, który wcześniej powodował ParserError. Podglądy obu plansz wyeksportowane lokalnie.
 - **STAN:** kod zapisany, obrazów V3 **jeszcze nie wgrano na GitHub**. Test statyczny składni JS PASS; brak uruchomienia PowerShell w Windows i testu przeglądarkowego. ZAKAZ deklarowania ukończenia wdrożenia do czasu sukcesu użytkownika i QA.
+
+
+### 2026-12-13 — PROLOG V5: PEŁNOEKRANOWE OKNO FABULARNE (TESTY PRZEGLĄDARKOWE OTWARTE)
+- **Decyzja:** użytkownik zatwierdził przebudowę prologu na obowiązkowe okno modalne z filmowym pojawianiem się plansz, zamiast treści osadzonej w zakładce Postać. Styl korzysta z istniejącego graficznego materiału `panel-metal.webp`; zachowujemy ilustracje i warstwy napisów V4.
+- **Kod:** render prologu dodany poza widokiem Postać; natywny `dialog.showModal()` blokuje interakcje tła, a `setPage` i obsługa menu dodatkowo blokują inne zakładki do ukończenia prologu. Escape nie zamyka okna. Przejście plansza 1 → 2 oraz dopiero po planszy 2 zakończenie flagą `storyIntroSeen`. Ponowny odczyt przez przycisk Kroniki otwiera okno bez zmiany zapisu postaci. Ograniczony ruch przy `prefers-reduced-motion`.
+- **Odrzucone:** prolog jako sekcja Postaci, możliwość omijania przez menu, dublowanie obu pełnych plansz w archiwum.
+- **Do zrobienia:** osobna korekta typografii i dialogów w przezroczystych PNG/JSON, test rozdzielczości i dostępności, sprawdzenie nowych profili i Kroniki. Kod nie został przetestowany na Windows ani w realnej przeglądarce.
