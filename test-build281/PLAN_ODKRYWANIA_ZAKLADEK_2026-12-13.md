@@ -11,13 +11,13 @@ Stan: 13 grudnia 2026. **Zatwierdzono indywidualne odblokowywanie zaplecza Ostoi
 
 ## Zatwierdzone 13 grudnia — WARIANT C
 - **Magazyn, Kryjówka, Warsztat i Handlarze odblokowują się osobno** poprzez własne krótkie wydarzenia fabularne w Ostoi.
+- **Zatwierdzona kolejność: Magazyn → Kryjówka → Warsztat → Handlarze.** Nie oznacza to jeszcze zatwierdzenia momentów ani warunków ich odblokowania.
 - Każde wydarzenie ma uzasadniać pojawienie się nowej funkcji; zakładka staje się dostępna po spełnieniu zatwierdzonego kamienia milowego.
 - Scena nie może powtarzać się po odświeżeniu; odkrycie ma zapisywać się w postępie postaci i być dostępne w Kronice.
 - Gracz może pominąć instrukcję korzystania z funkcji, ale nie omijać wymagań fabularnych; wcześniejsze zakładki pozostają dostępne.
 - Krótka narracja pierwszego rozdziału jest rozbudowana, później samouczki ograniczamy do minimum.
 
 ## Brak decyzji — nie wdrażać bez akceptacji
-- Dokładna kolejność czterech zakładek Ostoi.
 - Jakie *konkretne* wydarzenie otwiera każdą zakładkę i czy ma warunek wygranej, odbycia wyprawy lub tylko obejrzenia sceny.
 - Docelowe progi pozostałych systemów (Towarzysze, Transport, PvP, Frakcje, Ekspedycje, Anomalie).
 - Nie blokować istniejących postaci testowych według nieustalonych zasad.
