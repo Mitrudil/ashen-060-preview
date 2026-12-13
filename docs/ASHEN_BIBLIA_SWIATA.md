@@ -272,7 +272,7 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 - Dokładny scenariusz, miejsce Ostoi, nazwiska i osobowości Borana/Nery/Karela oraz tempo scen komiksowych.
 - Mechaniki samouczka i wybór źródeł informacji dostosować do aktualnego kodu po audycie; nie deklarować wdrożenia.
 
-**STAN:** zatwierdzono związek zaginięcia z zagrożeniem osady oraz oficjalny cel i skład wyprawy; ukryty cel Karela istnieje, lecz jego treść pozostaje do decyzji. Szczegóły dalszej historii są robocze. Niniejsze ustalenia nie stanowią potwierdzenia wdrożenia do gry.
+**STAN:** zatwierdzono związek zaginięcia z zagrożeniem osady, cel i skład wyprawy, świadomy wstępny sabotaż Karela oraz moment odkrycia prawdziwego planu wspólników (dopiero podczas wyprawy). Konkretny przebieg działań pozostaje do decyzji. Szczegóły dalszej historii są robocze. Niniejsze ustalenia nie stanowią potwierdzenia wdrożenia do gry.
 
 
 ## XIII. Karel: „Dług za wodę” — RDZEŃ FABUŁY ZATWIERDZONY 2026-12-13
@@ -283,7 +283,7 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 - Kilka lat przed prologiem Karel pracował przy szlakach dostaw wody i znał przejścia techniczne/przepompownie. W okresie epidemii pilnie potrzebował lekarstw dla bliskiej osoby; wymienił mapy i kody starej infrastruktury na leki. Tych samych danych później używano do szantażu osad poprzez kontrolę ujęć wody.
 - Karel rozpoznał skutki, zerwał kontakt z organizatorami i zamieszkał w Ostoi. Nie jest wyszkolonym agentem projektu przedwojennego ani znawcą prawdziwej przyczyny Upadku.
 - Dawni wspólnicy odnajdują go. Podsuwają plan **kontrolowanej** awarii w Ostoi jako argument do zawarcia układu zaopatrzeniowego. Karel świadomie pomaga w przygotowaniu pierwszego etapu, łudząc się, że nie będzie ofiar.
-- Dowiaduje się, że celem jest trwałe podporządkowanie osady, wycofuje się, zabiera dokumenty oraz zmienia trasę, by ukryć się przy starej stacji pomp. Jego zniknięcie i awaria mają tę samą przyczynę, ale pozostaje winny konkretnego czynu.
+- **Dopiero podczas wyprawy zaopatrzeniowej** dowiaduje się, że celem jest trwałe podporządkowanie osady; postanawia powstrzymać wspólników. Propozycja zabrania dokumentów, zmiany trasy oraz ukrycia się przy starej stacji pomp pozostaje roboczym sposobem realizacji tego planu. Jego zniknięcie i awaria mają tę samą przyczynę, ale pozostaje winny konkretnego czynu.
 - **Transport 18** jest roboczym śladem sieci dawnych dostaw/infrastruktury, nie ujawnia jeszcze natury Anomalii ani przyczyny Upadku. Możliwy związek tej sieci z Żelaznym Prawem rozwijamy stopniowo dopiero w Akcie II; nie robić bez dowodów z Karela najwyższego organizatora wszystkich wydarzeń.
 
 ### XIII.2. Kolejność ujawnienia — ROBOCZA (rdzeń tajemnicy zatwierdzony)
@@ -801,4 +801,10 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 ## XXXV. Decyzja nr 3: „Dług za wodę” — ZATWIERDZONY RDZEŃ KANONU (2026-12-13)
 - **ZATWIERDZONE PRZEZ UŻYTKOWNIKA:** Karel w przeszłości przekazał mapy i kody infrastruktury wodnej w zamian za lekarstwa dla bliskiej osoby; dawni wspólnicy wykorzystali informacje do kontroli osad. Karel **świadomie pomaga przy pierwszym etapie sabotażu Ostoi**, wierząc, że awaria będzie kontrolowana i nie spowoduje ofiar. Gdy odkrywa prawdziwy plan trwałego podporządkowania osady, próbuje powstrzymać wspólników i naprawić swój błąd.
 - **NIEAKTUALNE:** wariant, w którym Karel nie bierze świadomie udziału w bieżącym sabotażu. Jego moralna odpowiedzialność jest kanoniczna.
-- **NADAL DO DECYZJI:** dokładna postać ukrytego celu w trakcie zaopatrzeniowej wyprawy; sprawcy, losy członków ekipy, szczegółowa kolejność odkryć, miejsce konfrontacji i trzy robocze epilogi. Nie ujawniać winy Karela w komiksowym prologu.
+- **ZATWIERDZONA CHRONOLOGIA (decyzja nr 4):** Karel wyjeżdża nadal wierząc w kontrolowaną awarię; prawdziwy plan przejęcia Ostoi odkrywa **dopiero podczas wyprawy** i wtedy zmienia zamiary. **NADAL DO DECYZJI:** wcześniejszy ukryty zamiar, okoliczności odkrycia planu, sprawcy, losy członków ekipy, miejsce konfrontacji i trzy robocze epilogi. Nie ujawniać winy Karela w komiksowym prologu.
+
+## XXXVI. Decyzja nr 4: chwila zwrotu Karela — ZATWIERDZONE 2026-12-13
+- **OBOWIĄZUJĄCE:** Karel wyrusza z niewielką ekipą w oficjalnej misji zaopatrzeniowej; w tej chwili **wciąż wierzy**, że rozpoczęty za jego świadomą pomocą sabotaż Ostoi pozostanie kontrolowaną awarią bez poważnych ofiar.
+- **DOPIERO W TRAKCIE WYPRAWY** poznaje rzeczywisty plan dawnych wspólników: trwałe podporządkowanie Ostoi. **Wtedy** postanawia się im przeciwstawić i naprawić swój błąd.
+- **NIEAKTUALNE:** wariant, w którym Karel jeszcze przed pożegnaniem w Ostoi zna prawdziwy plan i jedzie już wyłącznie po dowody przeciw wspólnikom. Wcześniejszy ukryty cel istnieje, ale nie może polegać na powstrzymaniu znanego mu przed wyjazdem planu przejęcia osady.
+- **OTWARTE:** jaka wiadomość lub wydarzenie ujawni mu prawdę na szlaku, kto z ekipy jest świadkiem, jakie działania podejmie i co spotka jego towarzyszy. Nie ujawniać tych faktów w pierwszych dwóch planszach.
