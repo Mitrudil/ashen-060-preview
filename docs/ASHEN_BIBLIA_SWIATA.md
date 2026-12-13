@@ -239,11 +239,11 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 - **Uczeń Złomiarza:** Karel dostarczał warsztatowi części i wspierał pierwsze naprawy bohatera; więź oparta na zaufaniu i wzajemnej pomocy.
 - **Nera pozostaje w osadzie** i bada zaginięcie; nie znika zamiast Karela. **Boran** zna powiązania transportu 18. Kontakty pochodzenia Tala/Radan/Iwa są odrębne od zaginionego.
 
-### XII.2. Zagrożenie: przepompownia Ostoi — SKŁAD WYPRAWY ZATWIERDZONY 2026-12-13
+### XII.2. Zagrożenie: przepompownia Ostoi — CEL I SKŁAD WYPRAWY ZATWIERDZONE 2026-12-13
 
 **ZATWIERDZONE:** Karel wyrusza z **niewielką ekipą**, a nie samotnie. Towarzysze wyprawy mogą czekać poza kadrem na planszy pożegnania; ich niewidoczność nie oznacza samotnego wyjazdu. Nie ustalono jeszcze liczby członków, ich tożsamości ani losów poszczególnych osób. **Samotny wyjazd i jego alternatywna wersja fabularna są nieaktualne.**
 
-**ROBOCZY POWÓD WYPRAWY:** Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw. Ciśnienie spada, zapasy maleją. Ekipa Karela ma zdobyć części i informacje o zapasowym ujęciu. Ostatni meldunek: „Znaleźliśmy coś przy starej drodze. Wracamy inną trasą. Nie wysyłajcie nikogo za nami”. Następnie znika z grupą; odnajduje się pusty wóz. Odkryty później sabotaż wskazuje, że **awaria i zaginięcie nie są niezależnymi przypadkami**. Dokładni sprawcy, cel sabotażu, los Karela i źródło transportu osiemnaście pozostają tajemnicą do rozpisania i zatwierdzenia.
+**ZATWIERDZONY OFICJALNY POWÓD WYPRAWY:** Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw. Ciśnienie spada, zapasy maleją. Ekipa Karela wyrusza po **części do przepompowni i informacje o zapasowym ujęciu wody**. **Karel ma przy tym dodatkowy, ukrywany przed mieszkańcami cel — jego dokładna treść nie jest jeszcze zatwierdzona.** Wyprawa nie jest oficjalnie misją rozpoznania starego posterunku; ten motyw może pojawić się na dalszym etapie. **ROBOCZY PRZEBIEG ZAGINIĘCIA:** Ostatni meldunek: „Znaleźliśmy coś przy starej drodze. Wracamy inną trasą. Nie wysyłajcie nikogo za nami”. Następnie znika z grupą; odnajduje się pusty wóz. Odkryty później sabotaż wskazuje, że **awaria i zaginięcie nie są niezależnymi przypadkami**. Dokładni sprawcy, cel sabotażu, los Karela i źródło transportu osiemnaście pozostają tajemnicą do rozpisania i zatwierdzenia.
 
 **Ochrona mechanik:** niedobór wody jest dramaturgią prologu, **nie** nowym licznikiem realnych godzin, utratą postaci, podatkiem z zasobów ani automatycznym wyłączaniem funkcji osady. Pilność opowieści nie może powodować utraty postępu po nieobecności gracza. Zagrożenie ma być fabularnie wiarygodne i później rozwiązywalne.
 
@@ -272,7 +272,7 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 - Dokładny scenariusz, miejsce Ostoi, nazwiska i osobowości Borana/Nery/Karela oraz tempo scen komiksowych.
 - Mechaniki samouczka i wybór źródeł informacji dostosować do aktualnego kodu po audycie; nie deklarować wdrożenia.
 
-**STAN:** zatwierdzono typ motywacji; reszta to konkretna propozycja scenariusza, nadal do zatwierdzenia. Brak zmian Build 281, grafik, save'ów i Supabase.
+**STAN:** zatwierdzono związek zaginięcia z zagrożeniem osady oraz oficjalny cel i skład wyprawy; ukryty cel Karela istnieje, lecz jego treść pozostaje do decyzji. Szczegóły dalszej historii są robocze. Niniejsze ustalenia nie stanowią potwierdzenia wdrożenia do gry.
 
 
 ## XIII. Karel: niejednoznaczna tajemnica i jej konsekwencje — KIERUNEK ZATWIERDZONY 2026-12-12
@@ -789,4 +789,11 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 ## XXXIII. Jedno obowiązujące ustalenie: skład wyprawy Karela (2026-12-13)
 - **DECYZJA UŻYTKOWNIKA — ZATWIERDZONE:** wariant A. Karel opuszcza Ostoję z niewielką ekipą. Samotny wyjazd jest wersją odrzuconą i nie może służyć jako punkt wyjścia dla dialogów lub kolejnych zadań.
 - Retrospekcyjna plansza z samym Karelem pozostaje poprawna jako fragment pożegnania; członkowie ekipy nie muszą znajdować się w jej kadrze. Zespół i jego losy wymagają dalszego rozwinięcia.
-- **Otwarte, nie kanon:** szczegółowa motywacja wyjazdu (zaopatrzenie / weryfikacja posterunku), skład i losy ekipy, szczegóły „Długu za wodę”. Obowiązuje zatwierdzony kierunek: tajemnica Karela + zagrożenie społeczności.
+- **ZATWIERDZONY CEL OFICJALNY:** ekipa ma zdobyć części do przepompowni oraz informacje o zapasowym ujęciu wody. **ZATWIERDZONE:** Karel ukrywa dodatkowy cel; wyprawa nie jest oficjalnie rozpoznaniem posterunku. **Otwarte:** faktyczny ukryty zamiar Karela, liczebność i losy ekipy, szczegóły „Długu za wodę”. Obowiązuje zatwierdzony kierunek: tajemnica Karela + zagrożenie społeczności.
+
+
+## XXXIV. Decyzja nr 2: wyprawa zaopatrzeniowa i drugi cel Karela — ZATWIERDZONE 2026-12-13
+- **OBOWIĄZUJĄCE:** Karel wyrusza z niewielką ekipą po części do przepompowni Ostoi i informacje o zapasowym ujęciu wody. Jest to **oficjalny cel znany mieszkańcom osady**.
+- **OBOWIĄZUJĄCE:** Karel ma również **ukryty drugi cel**; nie ujawnia go przy pożegnaniu. Dokładna treść tego celu, związek z przeszłością Karela, posterunkiem, Transportem 18 lub sabotażem pozostają do decyzji użytkownika. Nie wolno automatycznie uznawać roboczego „Długu za wodę” za ostateczny kanon.
+- **NIEAKTUALNE:** oficjalna misja rozpoznawcza do starego posterunku jako powód wyruszenia. Sam posterunek nadal może odegrać rolę we wskazówkach i późniejszym śledztwie.
+- **Zastosowanie:** dialogi komiksu mają na początku pokazywać wiarygodną wyprawę zaopatrzeniową i jedynie sugerować, że Karel ukrywa coś jeszcze. Nie dodawać spoilerów wyjaśniających jego winę w prologu.
