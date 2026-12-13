@@ -105,3 +105,8 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Użytkownik zatwierdził ilustrację ciemnej, znoszonej koszulki pogranicznej z wysokim kołnierzem, wzmocnieniem jednego ramienia, podwiniętymi rękawami i skórzanymi detalami: **„ok, pasuje”**.
 - Grafika dostępna w bieżącym czacie, jeszcze **nie opublikowana w repozytorium i nie podłączona w grze**. Tym samym cztery brakujące ilustracje koszulek (`base-08-06` do `base-08-09`) mają zatwierdzone projekty.
 - Użytkownik wcześniej polecił kontynuować serię grafik automatycznie po akceptacji. Następna kategoria: spodnie; `base-09-06` — Spodnie wyprawowe. Styl: czytelny, realistyczny mroczny ASHEN, odmienny konstrukcyjnie od poprzednich, mniej szumu i kropek.
+
+## Spodnie szturmowe `base-09-08` — zaakceptowany drugi wariant
+- Użytkownik zgłosił, że pierwsza grafika Spodni szturmowych jest zbyt podobna do wcześniejszych spodni. Wygenerowano drugi wariant z wyraźnie inną sylwetką: ciemne spodnie z asymetrycznymi kieszeniami, pikowanymi wstawkami, prążkowanymi kolanami, skórzanymi panelami, detalami technicznymi i dyskretnym znakiem A. Użytkownik zatwierdził **„ok, te mogą być”**.
+- To **zaakceptowana grafika w rozmowie**, jeszcze nieopublikowana w repozytorium i niepodłączona do gry. Wcześniejszy projekt `base-09-06` Spodni wyprawowych pokazano, ale użytkownik nie zatwierdził go oddzielnym potwierdzeniem (powiedział tylko, by iść dalej).
+- Następny brakujący element: `base-09-09` **Spodnie z brezentu**. Powinny różnić się od poprzednich: prosty krój roboczy, gruby brezent, proste łaty, minimalna liczba kieszeni i klamer — bez opancerzonych kolan ani taktycznych modułów.
