@@ -100,3 +100,8 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Wygenerowano odzież z długimi rękawami, wytartą ciemno-brązową tkaniną aramidową, wzmocnionymi ramionami i panelami, bez postaci, na ciemnym tle. Użytkownik zatwierdził: **„dobra, niech zostanie”**.
 - Grafika znajduje się w bieżącym czacie; **nie została jeszcze opublikowana w repozytorium i nie została podłączona w grze**. Aktualnie zaakceptowane trzy ilustracje koszulek: `base-08-06`, `base-08-07`, `base-08-08`.
 - Następna brakująca grafika: `base-08-09` — Koszulka pograniczna. Wyraźnie odróżnić jej konstrukcję od poprzednich, zachowując styl ASHEN.
+
+## Zaakceptowana grafika `base-08-09` — Koszulka pograniczna
+- Użytkownik zatwierdził ilustrację ciemnej, znoszonej koszulki pogranicznej z wysokim kołnierzem, wzmocnieniem jednego ramienia, podwiniętymi rękawami i skórzanymi detalami: **„ok, pasuje”**.
+- Grafika dostępna w bieżącym czacie, jeszcze **nie opublikowana w repozytorium i nie podłączona w grze**. Tym samym cztery brakujące ilustracje koszulek (`base-08-06` do `base-08-09`) mają zatwierdzone projekty.
+- Użytkownik wcześniej polecił kontynuować serię grafik automatycznie po akceptacji. Następna kategoria: spodnie; `base-09-06` — Spodnie wyprawowe. Styl: czytelny, realistyczny mroczny ASHEN, odmienny konstrukcyjnie od poprzednich, mniej szumu i kropek.
