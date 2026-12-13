@@ -3523,15 +3523,15 @@ function showAttributeConfirm(key){
  try{dialog.showModal();}catch(e){dialog.remove();message='Nie można otworzyć potwierdzenia. Punkty nie zostały wydane.';render();}
 }
 // Komiks V1: puste dymki w grafice oraz osobna warstwa polskich napisów.
-const ASHEN_COMIC_ASSET_VERSION='comic-typografia-v4';
+const ASHEN_COMIC_ASSET_VERSION='comic-typografia-v5';
 let ashenChronicleComicStep=null;
 const ASHEN_COMIC_SCENES={
  ostoja:{art:'prolog-ostoja-powrot.webp',lettering:'prolog-ostoja-teksty.png',alt:'Powrót do Ostoi. Osadzie brakuje wody; Nera informuje o zaginięciu Karela, a Boran pokazuje jego zdjęcie.'},
  karel:{art:'prolog-karel-wyjazd.webp',lettering:'prolog-karel-teksty.png',alt:'Dzień wcześniej Boran ostrzega Karela przy mapie. Karel przygotowuje się, żegna z Nerą i odjeżdża północnym szlakiem.'}
 };
 const ASHEN_COMIC_TRANSCRIPTS={
- ostoja:'<p><strong>Narracja:</strong> Ostoja. Dzisiaj, o świcie.</p><p><strong>Mieszkaniec:</strong> Pompa znów nie działa.</p><p><strong>Nera:</strong> Karel nie wrócił z północy.</p><p><strong>Boran:</strong> Znalazłem jego ostatni ślad.</p><p><strong>Bohater:</strong> Gdzie mam go szukać?</p><p><strong>Narracja:</strong> Północny szlak. Tam urywa się trop Karela.</p>',
- karel:'<p><strong>Narracja:</strong> Ostoja. Dzień wcześniej.</p><p><strong>Boran:</strong> Omijaj stary posterunek, Karel.</p><p><strong>Karel:</strong> Czego mi nie mówisz?</p><p><strong>Karel:</strong> Wezmę latarkę. Wrócę przed nocą.</p><p><strong>Karel:</strong> Wrócę, Nera.</p><p><strong>Nera:</strong> Uważaj. Znikają ludzie.</p><p><strong>Narracja:</strong> Karel rusza na północ. Nie wrócił.</p>'
+ ostoja:'<p><strong>Narracja:</strong> Ostoja. Dzisiaj, o świcie.</p><p><strong>Mieszkaniec:</strong> Pompa znów nie działa.</p><p><strong>Nera:</strong> Karel nie wrócił z północy.</p><p><strong>Boran:</strong> Znalazłem ślad jego wozu.</p><p><strong>Bohater:</strong> Dokąd prowadzi?</p><p><strong>Narracja:</strong> Północny szlak. Ślad urywa się przy posterunku.</p>',
+ karel:'<p><strong>Narracja:</strong> Ostoja. Dzień wcześniej.</p><p><strong>Boran:</strong> Omijaj stary posterunek, Karel.</p><p><strong>Karel:</strong> Co tam jest?</p><p><strong>Karel:</strong> Sprawdzę szlak. Wrócę przed nocą.</p><p><strong>Karel:</strong> Obiecuję, Nera.</p><p><strong>Nera:</strong> Uważaj. Ludzie znikają.</p><p><strong>Narracja:</strong> Karel rusza na północ. Nikt go nie widział.</p>'
 };
 function ashenComicScene(scene='ostoja'){
  const data=ASHEN_COMIC_SCENES[scene]||ASHEN_COMIC_SCENES.ostoja;
