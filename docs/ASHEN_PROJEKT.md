@@ -670,3 +670,9 @@
 - **ZACHOWANA ZASADA:** generowanie pustych dymków i nanoszenie napisów prawdziwą czcionką z polskimi znakami, w osobnej warstwie; kontrola ortografii i interpunkcji.
 - **UWAGA O ZASTĄPIENIU:** wszystkie wcześniejsze propozycje personalizacji rysów/twarzy/fryzur, indywidualnie generowanych portretów i wymogu ukrywania twarzy w komiksie są **nieaktualne**. Priorytetem rozgrywka, nie kreator RPG.
 - **BIBLIA:** `docs/ASHEN_BIBLIA_SWIATA.md` XVIII.5. **Status:** dokumentacja, bez zmian Build 281, kodu, grafik, save'ów i Supabase; brak testów runtime.
+
+
+### 2026-12-13 — dwa wzorce bohatera ZATWIERDZONE
+- Użytkownik zaakceptował planszę porównawczą „ASHEN — BOHATEROWIE ŚWIATA”: finalny w obecnym etapie wygląd bohatera-mężczyzny i bohaterki-kobiety. Wcześniejsza propozycja dalszego różnicowania bohaterki względem Nery **odłożona** po wyraźnym „zostawmy tak”. Powtarzać zatwierdzone twarze oraz pozostałych NPC w następnych planszach.
+- Wybór wyglądu ogranicza się do kobieta/mężczyzna; pochodzenie i specjalizacja niezależne, bez kreatora kosmetycznego. Polskie napisy wykonywać osobno od grafiki.
+- **STAN:** akceptacja koncepcji graficznej i dokumentacja; bez wdrożenia grafik do repo, zmian kodu ani testów.
