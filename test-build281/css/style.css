@@ -7072,3 +7072,16 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-chronicle-quest h3{margin:8px 0;font:700 19px/1.2 Georgia,serif;color:#eacb9d}
 .ashen-chronicle-quest p{line-height:1.55}
 @media(max-width:850px){.ashen-chronicle-quest-list{grid-template-columns:1fr}}
+
+
+/* ASHEN Komiks V1. Prawdziwy tekst w osobnej przezroczystej warstwie PNG. */
+.ashen-comic-stage{position:relative;width:100%;aspect-ratio:1672/941;overflow:hidden;background:#101316;border:1px solid #73573d;border-radius:4px;margin:12px 0}
+.ashen-comic-art,.ashen-comic-lettering{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ashen-comic-lettering{pointer-events:none}
+.ashen-comic-fallback{display:none}
+.ashen-comic-missing{display:none}
+.ashen-comic-missing + .ashen-comic-fallback{display:block}
+.ashen-story-intro .ashen-comic-transcript,.ashen-chronicle .ashen-comic-transcript{margin:12px 0 16px}
+.ashen-comic-transcript summary{cursor:pointer;color:#efc99b;font-weight:700}
+.ashen-comic-transcript p{margin:8px 0}
+@media(max-width:720px){.ashen-comic-stage{border-radius:0}.ashen-comic-transcript{font-size:14px}}
