@@ -1,18 +1,26 @@
-/* ASHEN onboarding smoke test. Run: node test-build281/tests/test-onboarding.cjs */
+/* ASHEN interactive onboarding V2: structural guard.
+   Run: node test-build281/tests/test-onboarding.cjs */
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const game=fs.readFileSync(path.join(root,'js/game.js'),'utf8');
+const css=fs.readFileSync(path.join(root,'css/tutorial.css'),'utf8');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-function must(v,what){if(!v)throw Error('ASHEN onboarding: '+what)}
-must(html.includes('tutorial.css'),'Missing tutorial style');
-must(game.includes("state.tutorial={step:'character'}"),'New character must start onboarding');
-must(game.includes("state.tutorial.step='waiting'"),'First mission must advance onboarding');
-must(game.includes("state.tutorial.step='loot'"),'Mission completion must advance onboarding');
-must(game.includes("if(action==='skip'||action==='done')"),'Tester must be able to skip');
-must(game.includes("if(!current||typeof current!=='object'||!state.storyIntroSeen)return null"),'Old profiles and prologue must not be forced through tutorial');
-must(game.includes('Zakończ samouczek'),'Tutorial completion control not found');
-must(game.includes('ASHEN_COMIC_MIN_READ_MS=7500'),'Comic reading guard missing');
-must(!game.includes("classList.add('ashen-story-cinema-leaving');setTimeout"),'Auto-paced comic transition still in place');
-must(game.includes('data-tutorial-action'),'No tutorial controls');
+function must(v,reason){if(!v)throw Error('ASHEN onboarding: '+reason)}
+must(html.includes('tutorial.css?v=281-tour-v2'),'Brak aktualnego stylu samouczka');
+must(html.includes('game.js?v=281-tour-v2'),'Brak nowego cache busta');
+must(game.includes("state.tutorial={step:'character'}"),'Tworzenie postaci musi uruchamiać tutorial');
+must(game.includes('function showTutorialOverlay()'),'Brak automatycznej nakładki');
+must(game.includes('requestAnimationFrame(showTutorialOverlay);'),'Nakładka musi uruchamiać się przy renderze');
+must(game.includes('ashen-tour-shade')&&game.includes('ashen-tour-ring'),'Brak przyciemnienia i podświetlenia');
+must(game.includes('ashen-tour-dialog'),'Brak wskazówek kontekstowych');
+must(game.includes('target.scrollIntoView'),'Wskazówki mają przewijać do elementu');
+must(game.includes("state.tutorial.step='waiting'"),'Wyprawa musi przesuwać tutorial');
+must(game.includes("state.tutorial.step='loot'"),'Powrót musi przesuwać tutorial');
+must(game.includes("if(action==='skip'||action==='done')"),'Brak pomijania');
+must(game.includes("if(!current||typeof current!=='object'||!state.storyIntroSeen)return null"),'Nie zmuszaj dawnych kont do tutorialu');
+must(game.includes("if(state.tutorial?.step==='mission'&&l.id!=='ruins')return;"),'Pierwsza wyprawa kieruje do Ruin');
+must(!game.includes('ashen-tutorial-banner ashen-frame-panel'),'Stary pasek nie został usunięty');
+must(css.includes('.ashen-tour-shade')&&css.includes('.ashen-tour-ring'),'Brak stylów prowadzenia');
+must(game.includes('ASHEN_COMIC_MIN_READ_MS=7500'),'Zabezpieczenie prologu zniknęło');
 new Function(game);
-console.log('OK: onboarding and manual comic navigation structural checks passed.');
+console.log('OK: automatyczne prowadzenie po ekranie, wyprawa i możliwość pominięcia.');
