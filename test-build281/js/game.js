@@ -3379,7 +3379,17 @@ function finish(){
  let levels=levelUp();const story=storyForExpedition(loc.id);state.reports.unshift({equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date().toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels});
  state.reports=state.reports.slice(0,30);state.mission=null;state.missionOutcomePending=true;
  storyUnlockFirstMission(); // Pierwszy powrót: także przy porażce; jednorazowy wpis fabularny.
- if(tutorialActive()&&state.tutorial.step==='waiting'&&state.tutorial.firstMissionStarted&&!state.tutorial.firstMissionCompleted){state.tutorial.firstMissionCompleted=true;state.tutorial.step='loot';state.tutorial.openCombat=true;ashenTourDeferred=null;ashenTourWaitAcknowledged=false;}
+ // Fabuła i dostęp do Starć nie zależą od samouczka. Zakończenie pierwszej
+ // wyprawy zamyka jego wprowadzenie bez powtórek po zmianie zakładki.
+ if(state.tutorial&&state.tutorial.step!=='done'&&!state.tutorial.firstMissionCompleted){
+  state.tutorial.firstMissionCompleted=true;
+  state.tutorial.firstMissionStarted=true;
+  if(!state.tutorial.guides||typeof state.tutorial.guides!=='object')state.tutorial.guides={};
+  state.tutorial.guides.missions=true;
+  state.tutorial.basicFinished=true;
+  state.tutorial.step='explore';
+  ashenTourDeferred=null;ashenTourWaitAcknowledged=false;
+ }
  message=''; // Pełny raport wyprawy jest już wyświetlany na ekranie Wypraw.
  save()
 }
@@ -3584,7 +3594,7 @@ function storyUnlockOstojaOnVisit(){
  const step=OSTOJA_UNLOCK_SEQUENCE.find(entry=>entry.page===page);
  if(!step||!state.created||!state.storyIntroSeen)return false;
  const x=storySceneData();
- if(!x.read[step.required]||x.unlocked[step.scene]||!window.ASHEN_STORY_MILESTONES?.[step.scene])return false;
+ if(!(step.page==='storage'?x.unlocked.arena_1:x.read[step.required])||x.unlocked[step.scene]||!window.ASHEN_STORY_MILESTONES?.[step.scene])return false;
  x.unlocked[step.scene]=true;
  if(!x.pending.includes(step.scene))x.pending.push(step.scene);
  save();
@@ -3681,7 +3691,12 @@ function tutorialPageAllowed(target){
  if(target==='arena')return tutorialBasicUnlocked();
  if(target==='chronicle')return !!storySceneData().unlocked.arena_1;
  const ostoja=OSTOJA_UNLOCK_SEQUENCE.find(entry=>entry.page===target);
- if(ostoja)return !!storySceneData().read[ostoja.required];
+ if(ostoja){
+  const progress=storySceneData();
+  // Magazyn jest dostępny bez czytania sceny Starć: wystarczy zwycięstwo.
+  // Każdą następną lokację odkrywa obejrzenie sceny poprzedniej.
+  return ostoja.page==='storage'?!!progress.unlocked.arena_1:!!progress.read[ostoja.required];
+ }
  // Pozostałe moduły czekają na osobne, zatwierdzone warunki fabularne.
  return false;
 }
@@ -3690,7 +3705,17 @@ function removeTutorialOverlay(){document.getElementById('ashen-tour-root')?.rem
 function tutorialGuide(){
  if(!tutorialActive()||!state.created)return null;
  const step=tutorialStage(),core=TUTORIAL_TOUR[step];
- if(core&&page===core.page&&!state.tutorial.basicFinished)return {id:step,...core};
+ // Starszy zapis mógł zatrzymać instrukcję przed zakończeniem pierwszej
+ // wyprawy. Odzyskaj stan z niezależnego, zapisanego kamienia milowego.
+ if(storySceneData().unlocked.mission_first&&['mission','waiting','loot','loot-inventory'].includes(step)){
+  state.tutorial.firstMissionCompleted=true;
+  state.tutorial.basicFinished=true;
+  state.tutorial.step='explore';
+  if(!state.tutorial.guides||typeof state.tutorial.guides!=='object')state.tutorial.guides={};
+  state.tutorial.guides.missions=true;
+  save();
+ }
+ if(core&&page===core.page&&!state.tutorial.basicFinished&&!state.tutorial.guides?.[page])return {id:step,...core};
  // A player may enter an unlocked section before finishing earlier tips.
  // In that case, explain the new screen on entry without forcing the old sequence.
  if(page==='inventory'&&!state.tutorial.guides?.inventory&&step!=='inventory'&&step!=='equipment'&&step!=='loot-inventory')
