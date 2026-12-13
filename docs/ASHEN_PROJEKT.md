@@ -779,3 +779,10 @@
 - **Kod:** render prologu dodany poza widokiem Postać; natywny `dialog.showModal()` blokuje interakcje tła, a `setPage` i obsługa menu dodatkowo blokują inne zakładki do ukończenia prologu. Escape nie zamyka okna. Przejście plansza 1 → 2 oraz dopiero po planszy 2 zakończenie flagą `storyIntroSeen`. Ponowny odczyt przez przycisk Kroniki otwiera okno bez zmiany zapisu postaci. Ograniczony ruch przy `prefers-reduced-motion`.
 - **Odrzucone:** prolog jako sekcja Postaci, możliwość omijania przez menu, dublowanie obu pełnych plansz w archiwum.
 - **Do zrobienia:** osobna korekta typografii i dialogów w przezroczystych PNG/JSON, test rozdzielczości i dostępności, sprawdzenie nowych profili i Kroniki. Kod nie został przetestowany na Windows ani w realnej przeglądarce.
+
+
+### 2026-12-13 — PROLOG V5: TYPOGRAFIA I DIALOGI (PACZKA DO PUBLIKACJI)
+- Przygotowano osobne przezroczyste warstwy PNG z wyśrodkowanym tekstem na podstawie zapisanych prostokątów dymków JSON. Fonty Noto Sans Semibold/Bold obsługują polskie znaki; wielkość dopasowywana indywidualnie do każdego pola. Sprawdzono lokalne podglądy obu plansz bez zmiany ilustracji.
+- Drobne korekty dialogów: Boran znajduje ślad wozu, bohater pyta, dokąd prowadzi, a powtarzające się „Nie wrócił” zastąpiono „Nikt go nie widział”. Warstwa tekstowa gry i transkrypcje są ujednolicone.
+- Pliki PNG/JSON: `ASHEN_Prolog_Napisy_V5.zip`, samodzielny aktualizator PowerShell publikujący 4 pliki. **Jeszcze nieopublikowane przez użytkownika**; kod używa cache key `comic-typografia-v5`, na starych grafikach zobaczymy teksty V4 do czasu aktualizacji.
+- Weryfikacja: kontrola archiwum ZIP PASS, ręczny podgląd wygenerowanych kompozytów PASS, kontrola składni JS PASS; nadal bez testów end-to-end na Windows i w przeglądarce.
