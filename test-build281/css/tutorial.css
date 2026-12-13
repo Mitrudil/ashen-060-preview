@@ -19,3 +19,7 @@
 .ashen-nav-button.ashen-tutorial-locked:hover{filter:grayscale(.8);transform:none}
 .ashen-nav-button.ashen-tutorial-locked .ashen-nav-text::after{content:' · zamknięte';font-size:.77em;opacity:.8}
 .ashen-tour-later{background:#24302a!important;color:#d9d4c6!important;border-color:#586c5a!important}
+
+.ashen-tour-controls button:hover{border-image-source:url('../assets/ui/buttons-v121/hover.webp');filter:brightness(1.09)}
+.ashen-tour-controls button:active{border-image-source:url('../assets/ui/buttons-v121/pressed.webp')}
+.ashen-tour-dialog{font-family:var(--ashen-ui-font,Georgia),Georgia,serif}
