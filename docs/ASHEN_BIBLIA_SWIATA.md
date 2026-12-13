@@ -712,3 +712,11 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - **UWAGA:** nowe pliki portretów **nie zostały jeszcze dodane do repozytorium i nie są wyświetlane przez GitHub Pages**. Nie deklarować ich wdrożenia w grze do czasu udanej publikacji i przepięcia UI.
 - **DALSZA PRACA:** umieścić oba pliki w assetach repo, dodać obrazy do kart wyboru płci, zweryfikować jakość i wersję mobilną, a docelowo zapewnić spójność sylwetek w Postaci/Ekwipunku.
 - **TESTY:** aktualizacja tekstowa wymaga sprawdzenia w przeglądarce; do tej pory testowano tylko kod statycznie.
+
+
+## XXV. Dwa portrety w kreatorze — przygotowany interfejs, publikacja assetów oczekuje (2026-12-13)
+- **Kod game.js commit fa42ed6:** w wyborze płci dodano znaczniki dwóch zatwierdzonych portretów pod docelowymi ścieżkami `test-build281/assets/characters/ashen-hero-m.webp` i `ashen-hero-f.webp`. Przy nieobecnym pliku obraz jest ukrywany, a karta pozostaje funkcjonalna, bez pękniętej ikonki.
+- **CSS commit 07ff069:** przygotowano układ kart pod portrety i obsługę mobilną. **HTML commit ab742df:** tokeny cache odświeżone dla game.js i style.css.
+- Portrety faktycznie wycięte z wcześniej zatwierdzonej planszy bez generowania nowych twarzy. Dołączono pełnej jakości pliki 381×495 i 386×495 WebP w gotowej paczce `ASHEN_portrety_do_repo.zip`, zawierającej **dokładnie docelowe ścieżki repo**.
+- **UWAGA ISTOTNA:** przy tym podejściu nie udało się jeszcze przesłać binarnych plików WebP na GitHub. Nie deklarować ich wyświetlania na GitHub Pages przed osobną publikacją. Do czasu wgrania odpowiednich obrazów interfejs pokazuje czytelne karty kobiety/mężczyzny bez zdjęć.
+- **STATYCZNA KONTROLA:** ponowne pobranie z GitHub, parsowanie game.js PASS, odwołania do plików i reguły CSS są obecne; przeglądarka i assety repo nieprzetestowane. Najbliższy etap: opublikować dwa oryginalne obrazy, a następnie przetestować wygląd i wybory.
