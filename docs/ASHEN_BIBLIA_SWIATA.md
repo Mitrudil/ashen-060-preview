@@ -616,3 +616,10 @@ Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw.
 - **KOMIKSY:** dwie ewentualne wersje kadrów pokazujących protagonistę (żeńska/męska), pozostałe tła i dialogi mogą współdzielić materiał; odpowiednio utrzymywać płeć gramatyczną w prawdziwej warstwie tekstowej. Puste dymki w grafice i dodawana później **prawdziwa polska czcionka** — wcześniejsza zasada bez zmian.
 - **AKTUALIZACJA DOTYCHCZASOWYCH ZAPISÓW:** wcześniejsze sugestie, aby nie zamrażać wyglądu bohatera i wprowadzić personalizację twarzy albo wyłącznie kadry bez twarzy, **zostały zastąpione** tą decyzją. Perspektywa od tyłu może być stosowana artystycznie, ale nie jest potrzebna do ukrywania wyglądu.
 - **Stan wdrożenia:** decyzja projektowa i dokumentacja; nie zmieniono istniejącego UI tworzenia postaci, kodu, save'ów, Supabase ani assetów. W przyszłości sprawdzić, czy istnieje już techniczne pole wyboru wariantu i jak je bezpiecznie zapisać.
+
+
+### XVIII.6. Dwa portrety gracza — WYGLĄD ZATWIERDZONY 2026-12-13
+- Użytkownik zaakceptował bez dalszych poprawek ostatnią planszę porównawczą „ASHEN — BOHATEROWIE ŚWIATA” zawierającą męskiego bohatera, żeńską bohaterkę oraz Nerę, Borana i Karela. **Oba warianty bohatera pozostają w takim wyglądzie jak na tej grafice.** Wcześniejsza sugestia dodatkowego odróżniania rysów bohaterki i Nery jest odłożona/nieaktywna: użytkownik polecił „zostawmy tak”.
+- Ta plansza jest wzorcem **referencyjnym**, nie gotowym zaimplementowanym kreatorem postaci; szczegóły wyglądu trzeba odtwarzać na podstawie zaakceptowanego obrazu, nie losowo. Wyłącznie dwie stałe wersje: kobieta i mężczyzna.
+- Rozmowy/komiksy nadal mają zachować ustalone twarze NPC i stosować puste dymki z osobną, poprawną polską typografią. Nie rozbudowywać opcji wyglądu; priorytet to gra i fabuła.
+- **STAN:** zatwierdzenie wyglądu w dokumentacji; nie dodano obrazów do repozytorium i nie zmieniono Build 281.
