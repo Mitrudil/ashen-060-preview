@@ -67,3 +67,8 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Testy `test-onboarding.cjs`, `test-story-milestones.cjs` oraz składnia obu plików JS: **zaliczone**. **Test wizualny V9 jeszcze nieprzeprowadzony.**
 - Najbliższe zadanie: zweryfikować nową postacią V9 sekwencję 5/7 → 6/7 → automatyczna scena → ponownie 6/7 → kliknięcie → 7/7. Nie wracać do starego planu bez tego kroku.
 - Działający Build 281 na `main` nadal bez zmian.
+
+## Potwierdzenie użytkownika — V9 działa (13 grudnia 2026)
+- Użytkownik przetestował podgląd V9 w przeglądarce i potwierdził: **„ok, działa”** po poprawce powrotu do 6/7 po scenie oraz ręcznego przejścia do 7/7. Ten odcinek jest **zaakceptowany**; nie poprawiać go ponownie bez nowego zgłoszenia.
+- Nadal **tylko wersja robocza** w gałęzi `feature/tutorial-odkrywanie-v4`; nie scalono do `main`, pełne testy online / mobile jeszcze do zrobienia.
+- Kolejny etap: dopracowanie pozostałych scen/całego przepływu lub planowanie graficznych scen (zamiast obecnych tekstowych); przed modyfikacją sprawdzić aktualny stan repozytorium i decyzje.
