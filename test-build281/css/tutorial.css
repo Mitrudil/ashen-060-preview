@@ -13,3 +13,9 @@
 .ashen-tour-task{font-weight:750;color:#c9aa76;line-height:1.35;font-size:13px;margin-right:auto}
 .ashen-tour-controls button:focus-visible{outline:2px solid #f3cb83;outline-offset:3px}
 @media(max-width:720px){.ashen-tour-dialog{padding:14px 16px}.ashen-tour-dialog p{font-size:14px}}
+
+/* Zakładki odkrywane stopniowo; odblokowanie bez zabierania dostępu do znanych ekranów. */
+.ashen-nav-button.ashen-tutorial-locked{opacity:.42;filter:grayscale(.8);cursor:not-allowed}
+.ashen-nav-button.ashen-tutorial-locked:hover{filter:grayscale(.8);transform:none}
+.ashen-nav-button.ashen-tutorial-locked .ashen-nav-text::after{content:' · zamknięte';font-size:.77em;opacity:.8}
+.ashen-tour-later{background:#24302a!important;color:#d9d4c6!important;border-color:#586c5a!important}
