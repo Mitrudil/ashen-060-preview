@@ -124,3 +124,7 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Spośród dwóch nowych grafik Butów zwiadu użytkownik wybrał **drugą**: „te drugie”. Przyjęty wariant ma niższy profil niż Buty hutnicze, sznurowanie, tekstylne panele i mocno zużyte ciemne wykończenie.
 - To **grafika zaakceptowana w rozmowie**, jeszcze nieopublikowana w repozytorium i niepodłączona do gry. Nie zastępować jej pierwszą wersją z tej pary.
 - Następne w kolejności `base-10-09` — Buty szturmowe; zaprojektować odmienną sylwetkę zamiast kopii Butów zwiadu i hutniczych.
+
+## Buty szturmowe `base-10-09` — ZATWIERDZONE
+- Użytkownik zatwierdził ilustrację ciemnych ciężkich butów szturmowych z czerwonymi akcentami, zapięciami, grubą podeszwą i wzmocnieniami, odpowiedź **„ok”**. Ilustracja jest w aktualnym czacie, jeszcze **nie opublikowana w repozytorium i nie podłączona w grze**.
+- Zakończono wizualne projekty czterech brakujących pozycji butów `base-10-06` do `base-10-09` (wybrane wersje w bieżącym czacie; uważać na częste powtarzanie motywów). Kolejne braki to trzy nakrycia głowy: `base-06-07` Hełm przemysłowy, `base-06-08` Czapka szturmowa, `base-06-09` Maska popiołowa. Wcześniejsze próby hełmu przemysłowego zostały odrzucone przez generator, można rozpocząć od Czapki szturmowej.
