@@ -28,3 +28,10 @@ Stan: 13 grudnia 2026. **Zatwierdzono odblokowywanie zaplecza Ostoi po pierwszym
 - Wcześniejsze zakładki pozostają dostępne. Nowe sceny nie blokują standardowych aktywności bardziej niż to konieczne.
 - Wyjątki: istniejący profil testowy / migracja zapisu wymagają osobnego sprawdzenia.
 - Bramki czterech zakładek wdrożono na gałęzi testowej; nie publikować bez sprawdzenia nowego profilu, historii i migracji istniejących postaci.
+
+## Weryfikacja robocza — 13 grudnia 2026
+- Wykonano test automatu stanów na funkcjach wyodrębnionych **bez zmian** z aktualnej gałęzi GitHub: początek bez Starć; zakończenie pierwszej wyprawy otwiera Starcia; pierwsze zwycięstwo odblokowuje Kronikę; każde z czterech miejsc Ostoi odblokowuje się po odczytaniu poprzedniej sceny.
+- Zweryfikowano jednorazowe dodanie każdej sceny, jej kolejkę oraz zapis stanu; 4 zdarzenia Ostoi zapisują stan oddzielnie.
+- Sprawdzono składnię całego `js/game.js` oraz `js/ashen-story-milestones.js` kompilatorem JavaScript — bez błędów składni.
+- Sprawdzono w kodzie bezwarunkowe wywołanie odkrycia po ukończeniu pierwszej wyprawy (zwycięstwo i porażka) oraz zachowanie wcześniejszego pełnego dostępu w profilach testowych.
+- **To nie jest test E2E w przeglądarce.** Nie potwierdzono jeszcze prawidłowej widoczności okien na mobile, współpracy z rzeczywistym zapisem Supabase, przewijania ani kompletnego przejścia nową postacią. Nie publikować na `main` przed tym testem.
