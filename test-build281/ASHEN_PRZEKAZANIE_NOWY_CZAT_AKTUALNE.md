@@ -119,3 +119,8 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Użytkownik odpowiedział **„ok”** po grafice `base-10-06` Trzewiki skórzane, co w zwyczajowym sposobie pracy oznacza akceptację i przejście dalej. Obraz w bieżącym czacie; **nie został jeszcze opublikowany ani podpięty do gry**.
 - Dwie następne próby `base-10-07` Buty hutnicze nie powiodły się koncepcyjnie: generator stworzył niemal kopie wcześniejszych wojskowych sznurowanych butów z oznaczeniem A, zamiast wyróżniającego się obuwia przemysłowego. **Nie uznawać ich za zatwierdzone.**
 - Docelowe Buty hutnicze powinny różnić się konstrukcją od skórzanych trzewików: ciężkie przemysłowe obuwie z osłoną śródstopia, metalowymi noskami, prostszym zapięciem, bez powtarzanych wojskowych sznurowadeł i logotypu A. Nie dodawać niemal identycznych duplikatów.
+
+## Buty zwiadu `base-10-08` — wybór użytkownika
+- Spośród dwóch nowych grafik Butów zwiadu użytkownik wybrał **drugą**: „te drugie”. Przyjęty wariant ma niższy profil niż Buty hutnicze, sznurowanie, tekstylne panele i mocno zużyte ciemne wykończenie.
+- To **grafika zaakceptowana w rozmowie**, jeszcze nieopublikowana w repozytorium i niepodłączona do gry. Nie zastępować jej pierwszą wersją z tej pary.
+- Następne w kolejności `base-10-09` — Buty szturmowe; zaprojektować odmienną sylwetkę zamiast kopii Butów zwiadu i hutniczych.
