@@ -596,3 +596,12 @@ Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw.
 - Następny temat do rozwinięcia: prologowe pożegnanie Karela i jego wyjazd po części do przepompowni, późniejsze odkrycie pustego wozu lub nocny sygnał — **konkretna następna plansza nadal robocza**.
 - Scenariusz i poprawne kwestie dialogowe przygotować tekstowo przed docelowym składem. Sama grafika nie jest zatwierdzeniem dialogu ani implementacją systemu.
 - **STAN:** zatwierdzone reguły produkcyjne, bez zmian kodu gry, zapisów ani baz. Karty postaci oraz pliki komiksów do ostatecznej publikacji jeszcze wymagają przygotowania/porównania.
+
+
+### XVIII.4. Korekta po porównaniu plansz — TOŻSAMOŚĆ BOHATERA I KARELA (2026-12-13)
+- **Uwaga użytkownika:** postać mężczyzny w planszy „Pożegnanie przed wyprawą” otrzymała wyraźnie pełniejszą brodę i zmienione rysy w stosunku do bohatera pierwszego komiksu „Prolog — Powrót”. To błąd spójności i/lub czytelności obsady — **nie powtarzać**.
+- **WZORZEC BOHATERA KOMIKSU DEMONSTRACYJNEGO = PIERWSZA ZAAKCEPTOWANA PLANSZA „PROLOG — POWRÓT”**: ciemne potargane włosy średniej długości, **krótki zarost (bez pełnej brody)**, młodsza twarz, charakterystyczne blizny/rysy i ciemny ubiór podróżny. Zachować identyczną budowę twarzy, linię szczęki, nos i fryzurę przy zmianie kąta kamery.
+- **WZORZEC KARELA = ODRĘBNA OSOBA ZE ZDJĘCIA W PIERWSZEJ PLANSZY**: dojrzalszy, dłuższe ciemne włosy, pełniejsza broda, własne rysy; nigdy nie używać tej twarzy jako „bohatera” na innym kadrze. Scena wyjazdu Karela musi jednoznacznie komunikować, kto jest kim — np. przez podpisy w osobnej warstwie tekstu, odmienną odzież, rekwizyt i wcześniej ustalone portrety.
+- Przy kolejnych ilustracjach: **przed generacją przypisać KAŻDĄ widoczną postać do konkretnej referencji i imienia** (bohater/Karel/Nera/Boran). Po generacji porównać twarz z jej referencją, a nie tylko ogólny styl. Nie „naprawiać” postaci przez losowe ponowne wymyślanie rysów.
+- **Wygląd demonstracyjnego bohatera nie stanowi narzuconego wyglądu wszystkich postaci graczy**; przy wdrożeniu personalizacji potrzebny osobny plan perspektyw bez twarzy lub wariantów. Trzy pochodzenia nie zmieniają tożsamości danej postaci.
+- **NIE TWIERDZIĆ**, że druga plansza jest docelowo spójna obsadowo, dopóki nie zweryfikujemy przypisania mężczyzny: tożsamość należy jednoznacznie potwierdzić przy następnej korekcie sceny.
