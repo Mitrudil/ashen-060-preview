@@ -652,3 +652,25 @@ Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw.
 
 ### XIX.3. Status
 To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieniono gry, grafik, save'ów, Supabase ani Build 281. Ostatnie „OK” użytkownika upoważnia do kontynuacji rozplanowania pierwszego wejścia; nie stanowi osobnej akceptacji ewentualnego resetu lub zmiany balansu.
+
+
+## XX. Swoboda przebudowy mechanik i pierwsze wdrożenie pochodzeń — 2026-12-13
+
+### XX.1. ZASADA ZATWIERDZONA PRZEZ UŻYTKOWNIKA — NADRZĘDNA
+- **Nie traktować dotychczasowych bonusów i mechanik jako nietykalnych.** Balans gry **nie jest jeszcze opracowany**; obecne wartości są próbne, zmienialne. W razie potrzeby należy przeprojektować mechanikę, usunąć zbędny stary kod i później dostosować resztę, zamiast sztucznie podporządkowywać nowe pomysły historycznym ograniczeniom.
+- Użytkownik wprost polecił, by podczas kolejnych prac **wprowadzać potrzebne zmiany**, a nie odkładać je pod pretekstem zachowania wcześniejszych premii. Zmiany balansu są dozwolone także później. Ograniczenia bezpieczeństwa danych/uniknięcie czarnego ekranu nadal wymagają technicznej ostrożności i testów, ale nie blokują docelowego projektu.
+- Najpierw jakość rozgrywki, mechanik i graficzna spójność; dopiero na końcu ostateczne wartości atrybutów, kosztów i nagród.
+
+### XX.2. WDROŻONE DO KODU, COMMIT dfef6e9 — TWORZENIE POSTACI (NIEPRZETESTOWANE W PRZEGLĄDARCE)
+- W `test-build281/js/game.js` dotychczasowe `state.origin` pozostaje identyfikatorem **specjalizacji** (`scout/fighter/tech`), co oddziela mechanikę walki od fabuły.
+- Dodano niezależny wybór `state.storyOrigin`: `roads` (Wychowanek Szlaków), `bastion` (Dziecko Bastionu), `scrapper` (Uczeń Złomiarza). W nowej postaci jest wymagany, dla istniejących zapisów bez pola pozostaje `null` (nie wymuszać losowej przeszłości).
+- W formularzu tworzenia postaci dodano wybór pochodzenia i zmieniono etykietę dawnego „Archetypu” na „Specjalizacja”, a nazwy wyświetlane na Tropiciel/Tropicielka, Strażnik/Strażniczka, Technik/Techniczka.
+- **NOWE PREMIE ROBOCZE — ZMIENIALNE W PRZYSZŁOŚCI:** Tropiciel (`scout`) **+2 Percepcji, +1 Zręczności**; Strażnik (`fighter`) **+2 Wytrzymałości, +1 Siły**; Technik (`tech`) **+2 Inteligencji, +1 Zręczności**. Suma trzech punktów na specjalizację to wygodny start, nie zatwierdzony balans. Nie przeliczano już istniejących postaci.
+- Dodano obsługę zdarzenia zmiany pochodzenia i kontrolę przy tworzeniu, że wybrano jedno z trzech. Postęp fabularny/prolog nie jest jeszcze podłączony.
+- Potwierdzono ponownym odczytem pliku z GitHub: **syntaktyczny test `new Function(game.js)` = PASS**. Nie przeprowadzono uruchomienia gry na GitHub Pages, odczytu chmury ani testu funkcjonalnego.
+
+### XX.3. Co dalej w implementacji
+- Pokazywać nowe pochodzenie fabularne w kartotece postaci, a po dodaniu Kroniki również tam.
+- Nadal trzeba podłączyć **dwa zatwierdzone portrety** niezależnie od specjalizacji. Obecne silnikowe grafiki `scout/fighter/tech` są jeszcze stare — żadnego zgłoszenia, że wygląd już wdrożono.
+- Dodać strukturę scen prologu i zapis prostych flag wyborów; dopiero później komiksy z polską typografią poza generatorem.
+- Przed kolejnymi zmianami sprawdzić w przeglądarce: 2×3×3 kombinacji, zapis/odświeżenie, profile, brak czarnego ekranu, stare postacie, nagrody i premie startowe naliczane tylko raz.
