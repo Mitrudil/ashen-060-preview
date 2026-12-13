@@ -674,3 +674,14 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - Nadal trzeba podłączyć **dwa zatwierdzone portrety** niezależnie od specjalizacji. Obecne silnikowe grafiki `scout/fighter/tech` są jeszcze stare — żadnego zgłoszenia, że wygląd już wdrożono.
 - Dodać strukturę scen prologu i zapis prostych flag wyborów; dopiero później komiksy z polską typografią poza generatorem.
 - Przed kolejnymi zmianami sprawdzić w przeglądarce: 2×3×3 kombinacji, zapis/odświeżenie, profile, brak czarnego ekranu, stare postacie, nagrody i premie startowe naliczane tylko raz.
+
+
+## XXI. Skalowanie premii specjalizacji — KIERUNEK ZATWIERDZONY 2026-12-13, BEZ ZMIANY BALANSU
+
+**UŻYTKOWNIK:** jednorazowe premie +1/+2 do atrybutów tracą znaczenie na poziomach 10–20. Docelowo specjalizacje powinny dostawać **procentowe premie skalowane wraz z bazą atrybutu rozwijaną przez trening**, tak aby znaczenie wyboru nie zanikało z czasem. To wskazówka do późniejszego balansu, nie prośba o natychmiastowe ustalanie liczb.
+
+- **KIERUNEK DO PRAC BALANSOWYCH:** premię procentową liczyć od bazowej wartości atrybutu / treningu postaci, a nie automatycznie od całkowitej wartości zawierającej bonusy przedmiotów, artefaktów i zestawów. Powód: nie tworzyć nadmiernego mnożenia premii ekwipunku przez specjalizację. Ostateczny wzór i definicja bazy pozostają do ustalenia.
+- Specjalizacje: Tropiciel (wstępnie Percepcja / Zręczność), Strażnik (Wytrzymałość / Siła), Technik (Inteligencja i drugi atrybut do ustalenia). To przykładowe kierunki, **nie zatwierdzony przydział statystyk**.
+- **OTWARTE:** konkretne procenty, zaokrąglanie do pełnych liczb, łączenie z treningiem, resetem/rozdawaniem punktów, wpływ na PvE/PvP, ograniczenia i testy na poziomach 1/10/20/40+.
+- **WAŻNE:** obecne w kodzie `game.js` startowe +2/+1 są **tymczasowe**. Nie przedstawiać ich jako końcowego balansu, nie wymuszać ich zachowania. Ostateczna implementacja zastąpi stare premie zgodnie z najnowszym uzgodnieniem; nie mnożyć dwóch systemów bez świadomej decyzji.
+- **STAN:** tylko dokumentacja; zero zmian w kodzie, zapisach, assetach i bazie.
