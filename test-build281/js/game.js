@@ -973,7 +973,7 @@ let inventoryStatusFilter='all';
 let inventoryPreSelectionView=null; // V44: poprzednie filtry do przywrócenia po przeglądzie zaznaczonych
 let bulkRarityThreshold='0'; // V45: wybrana jakość musi przetrwać render i pokazywać faktyczny próg
 try{const previousPage=localStorage.getItem(PAGE_KEY);if(PAGE_IDS.has(previousPage))page=previousPage}catch{}
-function setPage(next){if(state?.created&&state.storyOrigin&&!state.storyIntroSeen&&next!=='character')next='character';page=PAGE_IDS.has(next)?next:'character';window.ASHEN_ONLINE?.onPageChanged?.(page);try{localStorage.setItem(PAGE_KEY,page)}catch{}}let bulkSelected=new Set();const $=id=>document.getElementById(id),item=id=>items.find(x=>x.id===id),rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setPage(next){if(state?.created&&state.storyOrigin&&!state.storyIntroSeen&&next!=='character')next='character';if(typeof tutorialPageAllowed==='function'&&!tutorialPageAllowed(next))return;page=PAGE_IDS.has(next)?next:'character';window.ASHEN_ONLINE?.onPageChanged?.(page);try{localStorage.setItem(PAGE_KEY,page)}catch{}}let bulkSelected=new Set();const $=id=>document.getElementById(id),item=id=>items.find(x=>x.id===id),rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){
  // Najpierw zapis autorytatywny. Niepowodzenie drugiej, opcjonalnej kopii
  // nie moze uniewaznic sukcesu zapisu postaci ani zatrzymac renderowania.
@@ -3377,7 +3377,7 @@ function finish(){
   if(result.won)gainCompanionXp(({ruins:12,hospital:23,outpost:35}[loc.id]||12));
  let levels=levelUp();const story=storyForExpedition(loc.id);state.reports.unshift({equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date().toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels});
  state.reports=state.reports.slice(0,30);state.mission=null;state.missionOutcomePending=true;
- if(state.tutorial?.step==='waiting'){state.tutorial.step='loot';ashenTourWaitAcknowledged=false;}
+ if(state.tutorial?.step==='waiting'){state.tutorial.step='loot';state.tutorial.openCombat=true;ashenTourDeferred=null;ashenTourWaitAcknowledged=false;}
  message=''; // Pełny raport wyprawy jest już wyświetlany na ekranie Wypraw.
  save()
 }
@@ -3427,7 +3427,8 @@ function nav(){
  return NAV_MENU_ITEMS.map(([k,label,icon,theme])=>{
   const badge=k==='messages'&&unread?`<span class="ashen-nav-badge" aria-label="${unread} nieprzeczytanych wiadomości">${unread}</span>`:'';
   const itemLabel=k==='messages'&&unread?`${label} (${unread})`:label;
-  return `<button data-page="${k}" data-nav="${theme}" class="ashen-nav-button ${page===k?'active':''}" aria-current="${page===k?'page':'false'}"><span class="ashen-nav-icon" aria-hidden="true"><img src="./assets/emblems-v26/${icon}.webp" alt="" decoding="async"></span><span class="ashen-nav-text">${escape(itemLabel)}</span>${badge}</button>`;
+  const locked=!tutorialPageAllowed(k);
+  return `<button data-page="${k}" data-nav="${theme}" class="ashen-nav-button ${page===k?'active':''} ${locked?'ashen-tutorial-locked':''}" ${locked?'disabled aria-disabled="true" title="Odblokujesz po wprowadzeniu do gry"':''} aria-current="${page===k?'page':'false'}"><span class="ashen-nav-icon" aria-hidden="true"><img src="./assets/emblems-v26/${icon}.webp" alt="" decoding="async"></span><span class="ashen-nav-text">${escape(itemLabel)}</span>${badge}</button>`;
  }).join('')
 }
 function home(){return `<div class="hero"><div class="sub">SEKTOR 17 · ROK 2197</div><h1>Witaj na Pustkowiach, ${escape(state.name)}</h1><p class="muted">Świat po Czarnym Świcie nie wybacza błędów. Przeszukuj ruiny, walcz o przetrwanie i zbieraj wyposażenie.</p><button class="primary" data-page="missions">Wyrusz na wyprawę →</button></div><div class="grid">${card('Postać',`<div class="value">Poziom ${state.level}</div>${bar('Doświadczenie',state.xp,xpNeed(),'gold')}`)}${card('Zasoby',`<div class="value">${state.scrap} złomu</div><p>Energia: bez limitu (testy)</p>`)}${card('Przetrwanie',`<div class="value">${state.wins}/${state.battles}</div><p>Wygrane walki / wszystkie walki</p>`)}</div><div class="divider"></div>${card('Sygnał z radiostacji',`<p>Na północ od schronu wykryto aktywność. Pierwsza wyprawa do ruin osiedla jest dostępna już teraz.</p><button data-page="missions">Sprawdź lokacje</button>`)}`}
@@ -3601,49 +3602,100 @@ function showStoryPending(){
   setTimeout(showStoryPending,0);
  },{once:true});
 }
-/* Guided onboarding: fullscreen spotlight and contextual popovers.
-   No separate quest system. Mission action remains a real game button. */
+/* Progressive onboarding. The player can use any unlocked tab at any time.
+   The coachmark for a new tab appears on first visit, not in a forced sequence. */
+let ashenTourDeferred=null;
 let ashenTourWaitAcknowledged=false;
 let ashenTourScrollBound=false;
-function tutorialStage(){
- const current=state.tutorial;
- if(!current||typeof current!=='object'||!state.storyIntroSeen)return null;
- return ['character','attributes','inventory','equipment','mission','waiting','loot','loot-inventory'].includes(current.step)?current.step:null;
-}
-function tutorialBanner(){return ''} // Legacy top banner intentionally removed.
-const TUTORIAL_TOUR={
- character:{page:'character',target:'.ashen-281-v9-identity',title:'1 / 7 · Twoja postać',detail:'To Twoja karta postaci. Tutaj sprawdzisz poziom, doświadczenie i podstawowe informacje. Rozejrzyj się — zaraz pokażę Ci rozwój atrybutów.',next:'Dalej'},
- attributes:{page:'character',target:'.ashen-281-v9-attribute-map, .ashen-281-attribute-map, .character-info-panel',title:'2 / 7 · Rozwijaj atrybuty',detail:'Atrybuty wpływają na możliwości postaci. Możesz sprawdzać opisy przy ikonkach „i” i wydawać zdobyte punkty. Teraz zobaczmy wyposażenie.',next:'Dalej'},
- inventory:{page:'inventory',target:'.inventory-premium-stage .paperdoll, .inventory-premium-stage',title:'3 / 7 · Ekwipunek',detail:'Widzisz miejsca na broń, pancerz i akcesoria. Nóż i kurtkę masz już założone na starcie; nie musisz ich zakładać ponownie.',next:'Dalej'},
- equipment:{page:'inventory',target:'[data-slot="right"],.inventory-premium-stage',title:'4 / 7 · Sprawdź przedmiot',detail:'Klikając ikonę albo nazwę wyposażonego przedmiotu, zobaczysz jego statystyki. Po zdobyciu nowego sprzętu możesz go tutaj założyć. Przejdźmy do pierwszej wyprawy.',next:'Przejdź do Wypraw'},
- mission:{page:'missions',target:'[data-mission="ruins"]',title:'5 / 7 · Twoja pierwsza wyprawa',detail:'Kliknij podświetlony przycisk „Wyrusz na wyprawę” przy Ruinach osiedla. To prawdziwa czynność w grze — po jej wykonaniu samouczek sam przejdzie dalej.',action:true},
- waiting:{page:'missions',target:'.mission-active-strip, .mission-screen',title:'6 / 7 · Wyprawa trwa',detail:'Wyprawa zakończy się po upływie jej zwykłego czasu. Możesz już swobodnie korzystać z gry; po powrocie pokażę Ci raport i łupy.',next:'Rozumiem'},
- loot:{page:'missions',target:'#mission-result-now,.mission-screen',title:'7 / 7 · Raport z wyprawy',detail:'Wyprawa się zakończyła. Sprawdź wynik i otrzymane łupy. Teraz przejdziemy do Ekwipunku, żeby zobaczyć, co udało się zdobyć.',next:'Otwórz Ekwipunek'},
- 'loot-inventory':{page:'inventory',target:'.inventory-premium-layout, .inventory-premium-stage',title:'7 / 7 · Pierwsze znaleziska',detail:'Przejrzyj swoje przedmioty. Kliknij nowy przedmiot, sprawdź jego parametry i użyj „Załóż”, jeśli pasuje do postaci. Brak nowego przedmiotu nie blokuje samouczka.',next:'Zakończ samouczek'}
+const TUTORIAL_CORE_STEPS=['character','attributes','inventory','equipment','mission','waiting','loot','loot-inventory'];
+const TUTORIAL_PAGE_GUIDES={
+ arena:{target:'.arena-progress-stats, .arena-note, .arena-progress, .section',title:'Starcia · Pierwsze wejście',detail:'Starcia są pojedynkami z kolejnymi przeciwnikami. Pokonuj etapy po kolei, zdobywaj doświadczenie i odczytuj raporty walk. Pierwsze zwycięstwo w wyznaczonym etapie może odkryć fragment historii.'},
+ chronicle:{target:'.ashen-chronicle, .section',title:'Kronika · Twoja historia',detail:'Tutaj możesz ponownie przeczytać prolog i odkryte wydarzenia. Kronika nie wymaga osobnego wykonywania zadań i nie daje nagród za samo czytanie.'},
+ companion:{target:'.section',title:'Towarzysze',detail:'Możesz rozwijać pomocników i korzystać z ich premii. Sprawdź wymagany poziom i wybierz towarzysza pasującego do swojego stylu gry.'},
+ transport:{target:'.section',title:'Transport',detail:'Transport pomaga w wyprawach i można go ulepszać. Przyjrzyj się dostępnym pojazdom i ich modułom.'},
+ zone:{target:'.section',title:'Strefa Anomalii',detail:'Anomalie mają własne regiony, opowieści i artefakty. Zwróć uwagę na ograniczenia Rezonatora i poziom zagrożenia.'},
+ pvp:{target:'.section',title:'PvP',detail:'Tutaj zmierzysz się z innymi ocalałymi. Możesz obejrzeć przeciwników i raporty, zanim zdecydujesz się na walkę.'},
+ clans:{target:'.section',title:'Frakcje',detail:'Frakcje łączą graczy, pozwalają współpracować i organizować ekspedycje. Nie musisz dołączać do frakcji, aby ukończyć główną historię.'},
+ expeditions:{target:'.section',title:'Ekspedycje',detail:'Ekspedycje to zespołowe walki z bossami i dodatkowe wątki świata ASHEN. Są opcjonalne wobec głównej fabuły.'},
+ bunker:{target:'.section',title:'Kryjówka',detail:'Rozwijaj pomieszczenia kryjówki, aby uzyskać premie i nowe możliwości swojej postaci.'},
+ workshop:{target:'.section',title:'Warsztat',detail:'W warsztacie możesz zajmować się ulepszeniami i sprawdzać wymagania materiałowe.'},
+ storage:{target:'.section',title:'Magazyn',detail:'Tutaj kontrolujesz zapasy i zgromadzone przedmioty. Zwracaj uwagę na materiały wykorzystywane do rozwoju.'},
+ merchants:{target:'.section',title:'Handlarze',detail:'Handlarze oferują różne towary. Przed zakupem sprawdź ich właściwości i cenę.'},
+ messages:{target:'.section',title:'Wiadomości',detail:'Skrzynka przechowuje wiadomości od innych graczy oraz raporty i informacje o wydarzeniach.'},
+ players:{target:'.section',title:'Gracze',detail:'Tutaj możesz przeglądać innych ocalałych i ich profile.'},
+ reports:{target:'.section',title:'Raporty',detail:'Raporty pozwalają sprawdzić wyniki aktywności, jeśli są dostępne w danej wersji gry.'},
+ laboratory:{target:'.section',title:'Narzędzia testowe',detail:'To narzędzia deweloperskie. Nie są częścią normalnego samouczka gracza.'}
 };
-function removeTutorialOverlay(){
- document.getElementById('ashen-tour-root')?.remove();
+const TUTORIAL_TOUR={
+ character:{page:'character',target:'.ashen-281-v9-identity',title:'1 / 7 · Twoja postać',detail:'To Twoja karta postaci. Sprawdzisz tutaj poziom, doświadczenie i podstawowe informacje. Zaraz pokażę Ci rozwój atrybutów.',next:'Dalej'},
+ attributes:{page:'character',target:'.ashen-281-v9-attribute-map, .ashen-281-attribute-map, .character-info-panel',title:'2 / 7 · Rozwijaj atrybuty',detail:'Atrybuty wpływają na możliwości postaci. Sprawdź opisy przy ikonkach „i” i wydawaj zdobyte punkty. Teraz zobaczmy wyposażenie.',next:'Przejdź do Ekwipunku'},
+ inventory:{page:'inventory',target:'.inventory-premium-stage .paperdoll, .inventory-premium-stage',title:'3 / 7 · Ekwipunek',detail:'Widzisz miejsca na broń, pancerz i akcesoria. Nóż i kurtkę masz już założone.',next:'Dalej'},
+ equipment:{page:'inventory',target:'[data-slot="right"],.inventory-premium-stage',title:'4 / 7 · Sprawdź przedmiot',detail:'Klikając ikonę albo nazwę wyposażonego przedmiotu, zobaczysz jego statystyki. Możesz też tu wracać i zmieniać ekwipunek, kiedy zechcesz.',next:'Przejdź do Wypraw'},
+ mission:{page:'missions',target:'[data-mission="ruins"]',title:'5 / 7 · Pierwsza wyprawa',detail:'Kliknij podświetlone „Wyrusz na wyprawę” przy Ruinach osiedla. To prawdziwa czynność. Potem możesz swobodnie korzystać z poznanych zakładek.',action:true},
+ waiting:{page:'missions',target:'.mission-active-strip, .mission-screen',title:'6 / 7 · Wyprawa trwa',detail:'Wyprawa zakończy się po upływie zwykłego czasu. Możesz powtarzać wyprawy później i korzystać z poznanych zakładek. Po powrocie sprawdzimy łupy.',next:'Gram dalej'},
+ loot:{page:'missions',target:'#mission-result-now,.mission-screen',title:'7 / 7 · Raport z wyprawy',detail:'Sprawdź wynik i otrzymane przedmioty. Potem przejdziemy do Ekwipunku. Nie musisz zdobyć konkretnego przedmiotu, by iść dalej.',next:'Otwórz Ekwipunek'},
+ 'loot-inventory':{page:'inventory',target:'.inventory-premium-layout, .inventory-premium-stage',title:'7 / 7 · Zdobyte wyposażenie',detail:'Przejrzyj zdobyte przedmioty. Możesz założyć coś nowego lub wrócić na wyprawę po kolejne łupy. Starcia i Kronika będą dostępne w menu.',next:'Rozumiem'}
+};
+function tutorialActive(){return !!(state.tutorial&&typeof state.tutorial==='object'&&state.tutorial.step!=='done'&&state.storyIntroSeen)}
+function tutorialStage(){
+ if(!tutorialActive())return null;
+ return TUTORIAL_CORE_STEPS.includes(state.tutorial.step)?state.tutorial.step:null;
+}
+function tutorialBasicUnlocked(){
+ const t=state.tutorial;
+ if(!t||t.step==='done'||!state.storyIntroSeen)return true;
+ return !!t.basicFinished||!!t.openCombat||['loot','loot-inventory'].includes(t.step);
+}
+function tutorialPageAllowed(target){
+ if(!state?.created||!state.tutorial||state.tutorial.step==='done'||!state.storyIntroSeen)return true;
+ if(['character','inventory','missions'].includes(target))return true;
+ if(['arena','chronicle'].includes(target))return tutorialBasicUnlocked();
+ return !!state.tutorial.fullUnlocked;
+}
+function tutorialBanner(){return ''}
+function removeTutorialOverlay(){document.getElementById('ashen-tour-root')?.remove()}
+function tutorialGuide(){
+ if(!tutorialActive()||!state.created)return null;
+ const step=tutorialStage(),core=TUTORIAL_TOUR[step];
+ if(core&&page===core.page&&!state.tutorial.basicFinished)return {id:step,...core};
+ const guide=TUTORIAL_PAGE_GUIDES[page];
+ if(guide&&!state.tutorial.guides?.[page]&&tutorialPageAllowed(page))return {id:'guide:'+page,page,...guide,next:'Rozumiem',module:true};
+ return null;
 }
 function tutorialAction(action){
- if(!state.tutorial||!tutorialStage())return;
- const step=state.tutorial.step;
- if(action==='skip'||action==='done'){state.tutorial.step='done';ashenTourWaitAcknowledged=false;removeTutorialOverlay();save();render();return;}
+ if(!tutorialActive())return;
+ const t=state.tutorial,step=tutorialStage(),guide=tutorialGuide();
+ if(action==='skip'){t.step='done';t.basicFinished=true;t.fullUnlocked=true;ashenTourDeferred=null;removeTutorialOverlay();save();render();return;}
+ if(action==='later'){
+  ashenTourDeferred=guide?.id||step;
+  removeTutorialOverlay();
+  return;
+ }
+ if(action==='wait'&&step==='waiting'){ashenTourWaitAcknowledged=true;ashenTourDeferred='waiting';removeTutorialOverlay();return;}
+ if(action!=='next')return;
+ if(guide?.module){
+  if(!t.guides||typeof t.guides!=='object')t.guides={};
+  t.guides[page]=true;ashenTourDeferred=null;removeTutorialOverlay();save();render();return;
+ }
  const next={character:'attributes',attributes:'inventory',inventory:'equipment',equipment:'mission',loot:'loot-inventory'};
- if(action==='next'&&next[step]){
-  state.tutorial.step=next[step];
-  setPage(TUTORIAL_TOUR[next[step]].page);
- }else if(action==='next'&&step==='loot-inventory'){state.tutorial.step='done';}
- else if(action==='wait'&&step==='waiting'){ashenTourWaitAcknowledged=true;removeTutorialOverlay();return;}
- else if(action==='goto'){setPage(TUTORIAL_TOUR[step]?.page||'character');}
- else return;
+ if(next[step]){
+  t.step=next[step];
+  ashenTourDeferred=null;
+  setPage(TUTORIAL_TOUR[t.step].page);
+ }else if(step==='loot-inventory'){
+  t.basicFinished=true;
+  t.openCombat=true;
+  t.step='explore';
+  ashenTourDeferred=null;
+ }else return;
  removeTutorialOverlay();save();render();
 }
 function tutorialPosition(){
  const root=document.getElementById('ashen-tour-root');
  if(!root)return;
- const step=tutorialStage(),cfg=TUTORIAL_TOUR[step];
- if(!cfg||page!==cfg.page)return;
- const target=document.querySelector(cfg.target);
+ const guide=tutorialGuide();
+ if(!guide)return;
+ const target=document.querySelector(guide.target);
  if(!target)return;
  const rect=target.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight,pad=8;
  const x=Math.max(8,Math.min(vw-8,rect.left-pad)),y=Math.max(8,Math.min(vh-8,rect.top-pad));
@@ -3651,34 +3703,36 @@ function tutorialPosition(){
  const shade=root.querySelectorAll('.ashen-tour-shade');
  const box=(el,l,t,w,h)=>{el.style.left=l+'px';el.style.top=t+'px';el.style.width=Math.max(0,w)+'px';el.style.height=Math.max(0,h)+'px'};
  box(shade[0],0,0,vw,y);box(shade[1],0,y,x,bottom-y);box(shade[2],right,y,vw-right,bottom-y);box(shade[3],0,bottom,vw,vh-bottom);
- const ring=root.querySelector('.ashen-tour-ring');
- box(ring,x,y,right-x,bottom-y);
- const card=root.querySelector('.ashen-tour-dialog');
- const w=Math.min(410,vw-28),h=card.offsetHeight||180;
+ box(root.querySelector('.ashen-tour-ring'),x,y,right-x,bottom-y);
+ const card=root.querySelector('.ashen-tour-dialog'),w=Math.min(410,vw-28),h=card.offsetHeight||180;
  let left=right+18,top=y;
- if(left+w>vw-12){left=Math.max(12,x-w-18);}
+ if(left+w>vw-12)left=Math.max(12,x-w-18);
  if(left+w>vw-12||left<12)left=Math.max(12,Math.min(vw-w-12,x));
  if(top+h>vh-12)top=Math.max(12,vh-h-12);
  if(top<12)top=12;
- if(vw<720){left=Math.max(12,Math.round((vw-w)/2));top=Math.max(12,vh-h-14);}
+ if(vw<720){left=Math.max(12,Math.round((vw-w)/2));top=Math.max(12,vh-h-14)}
  card.style.left=left+'px';card.style.top=top+'px';card.style.width=w+'px';
 }
 function showTutorialOverlay(){
  removeTutorialOverlay();
- const step=tutorialStage(),cfg=TUTORIAL_TOUR[step];
- if(!cfg||!state.created||!state.storyIntroSeen||document.querySelector('[data-ashen-cinema]')||document.querySelector('.ashen-story-overlay')||document.querySelector('.arena-report-overlay')||document.querySelector('.ashen-item-modal'))return;
- if(step==='waiting'&&ashenTourWaitAcknowledged)return;
- if(page!==cfg.page){setPage(cfg.page);render();return;}
- const target=document.querySelector(cfg.target);
+ const guide=tutorialGuide();
+ if(!guide||ashenTourDeferred===guide.id||document.querySelector('[data-ashen-cinema]')||document.querySelector('.ashen-story-overlay')||document.querySelector('.arena-report-overlay')||document.querySelector('.ashen-item-modal'))return;
+ const target=document.querySelector(guide.target);
  if(!target)return;
- const root=document.createElement('div');
- root.id='ashen-tour-root';
- root.innerHTML=`<div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-ring"></div><section class="ashen-tour-dialog" role="dialog" aria-modal="true" aria-label="Samouczek ASHEN"><span class="ashen-tour-kicker">ASHEN · PIERWSZE KROKI</span><h3>${escape(cfg.title)}</h3><p>${escape(cfg.detail)}</p><div class="ashen-tour-controls">${cfg.action?'<span class="ashen-tour-task">Wykonaj podświetloną czynność</span>':`<button type="button" class="ashen-tour-next" data-tour-action="${step==='waiting'?'wait':'next'}">${escape(cfg.next)}</button>`}<button type="button" class="ashen-tour-skip" data-tour-action="skip">Pomiń samouczek</button></div></section>`;
+ const root=document.createElement('div');root.id='ashen-tour-root';
+ const realAction=!!guide.action;
+ root.innerHTML=`<div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-ring"></div><section class="ashen-tour-dialog" role="dialog" aria-modal="${realAction?'false':'true'}" aria-label="Samouczek ASHEN"><span class="ashen-tour-kicker">ASHEN · PIERWSZE KROKI</span><h3>${escape(guide.title)}</h3><p>${escape(guide.detail)}</p><div class="ashen-tour-controls">${realAction?'<span class="ashen-tour-task">Kliknij wskazany przycisk</span>':`<button type="button" class="ashen-tour-next" data-tour-action="${guide.id==='waiting'?'wait':'next'}">${escape(guide.next)}</button>`}<button type="button" class="ashen-tour-later" data-tour-action="later">Wrócę później</button><button type="button" class="ashen-tour-skip" data-tour-action="skip">Pomiń samouczek</button></div></section>`;
  document.body.appendChild(root);
  const bounds=target.getBoundingClientRect();
  if(bounds.top<85||bounds.bottom>window.innerHeight-110)target.scrollIntoView({behavior:'auto',block:'center'});
  requestAnimationFrame(tutorialPosition);
  root.addEventListener('click',event=>{const btn=event.target.closest('[data-tour-action]');if(btn)tutorialAction(btn.dataset.tourAction)});
+ if(realAction){
+  // Let the player click only the indicated real mission button through the spotlight.
+  root.querySelector('.ashen-tour-ring').style.pointerEvents='none';
+  const holes=root.querySelectorAll('.ashen-tour-shade');
+  if(holes.length===4)holes.forEach(el=>el.style.pointerEvents='auto');
+ }
  if(!ashenTourScrollBound){
   ashenTourScrollBound=true;
   window.addEventListener('resize',tutorialPosition,{passive:true});
@@ -6231,12 +6285,12 @@ if(b.dataset.mailFolder){mailFolder=b.dataset.mailFolder;mailOpenedId=null;mailC
  render();return;
 }if(b.dataset.ashen060Artifact){item060ChosenArtifact=b.dataset.ashen060Artifact;render();return}if(b.hasAttribute('data-item-close')){openItemDetail=null;itemCompareSlot=null;render();return}if(b.dataset.itemCompareSlot){if(openItemDetail?.kind==='owned'){const inst=instance(openItemDetail.id);if(inst&&itemEquipSlots(inst).includes(b.dataset.itemCompareSlot)){itemCompareSlot=b.dataset.itemCompareSlot;item060ChosenArtifact=null;render();}}return}if(b.dataset.itemOpen){openItemDetail={kind:'owned',id:b.dataset.itemOpen};itemCompareSlot=null;item060ChosenArtifact=null;render();return}if(b.dataset.itemCatalog){openItemDetail={kind:'catalog',id:b.dataset.itemCatalog};itemCompareSlot=null;item060ChosenArtifact=null;render();return}if(b.dataset.wlabStress){weaponStressRun();return}if(b.dataset.wlabStressCopy){weaponStressCopy();return}if(b.dataset.wlabCandidate){weaponCandidateRun();return}if(b.dataset.wlabCandidateCopy){weaponCandidateCopy();return}if(b.dataset.wlabNormal){weaponNormalRun();return}if(b.dataset.wlabNormalCopy){weaponNormalCopy();return}if(b.dataset.wlabKits){weaponKitRun();return}if(b.dataset.wlabKitsCopy){weaponKitCopy();return}if(b.dataset.wlabBalance){weaponBalanceRun();return}if(b.dataset.wlabBalanceCopy){weaponBalanceCopy();return}if(b.dataset.wlabPreset){weaponLabPreset(b.dataset.wlabPreset);return}if(b.dataset.weaponLabRun){weaponLabReadControls();weaponLabRun();return;}if(b.dataset.combatLabRun){const selected=$('combat-lab-enemy')?.value;const count=Number($('combat-lab-count')?.value);const rounds=Number($('combat-lab-rounds')?.value);if([10,15,20].includes(rounds))combatLabRounds=rounds;if(COMBAT_LAB_FOES[selected])combatLabEnemy=selected;if([10,100,1000].includes(count))combatLabCount=count;combatLabRun();return;}if(b.dataset.arenaTestToggle){arenaTestMode=!arenaTestMode;arenaReportOpen=null;arenaTestReport=null;message='';render();return;}if(b.dataset.arenaChapter){arenaChapter=Number(b.dataset.arenaChapter);arenaSelected=(arenaChapter-1)*10+1;message='';render();return;}if(b.dataset.arenaSelect){arenaSelected=Number(b.dataset.arenaSelect);arenaChapter=Math.ceil(arenaSelected/10);message='';render();return;}if(b.dataset.arenaFight){startArenaFight(Number(b.dataset.arenaFight));return;}if(b.dataset.arenaReport){arenaReportOpen=Number(b.dataset.arenaReport);message='';render();return;}if(b.dataset.arenaReportClose!==undefined){arenaReportOpen=null;render();showStoryPending();return;}if(b.hasAttribute('data-mission-archive-toggle')){missionArchiveVisible=!missionArchiveVisible;if(!missionArchiveVisible)missionArchiveItem=-1;render();return;}
 if(b.hasAttribute('data-mission-archive-item')){const i=Number(b.dataset.missionArchiveItem);if(Number.isInteger(i)&&i>=0&&i<state.reports.length){missionArchiveItem=missionArchiveItem===i?-1:i;render();}return;}
-if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report'){missionExpand.report=!missionExpand.report;render()}return;}if(b.dataset.action==='mission-dismiss-result'){state.missionOutcomePending=false;save();render();return;}if(b.dataset.companionTestStage){const [id,n]=b.dataset.companionTestStage.split(':');companionTestStage(id,n);return}if(b.dataset.companionTestSelect){companionTestSelect(b.dataset.companionTestSelect);return}if(b.dataset.vehicleTestSelect){vehicleTestSelect(b.dataset.vehicleTestSelect);return}if(b.dataset.vehicleTestUnlock){testUnlockVehicle(b.dataset.vehicleTestUnlock);return}if(b.dataset.vehicleStage){const [id,n]=b.dataset.vehicleStage.split(':');selectVehicleStage(id,n);return}if(b.dataset.vehicleModule){upgradeVehicleModule(b.dataset.vehicleModule);return}if(b.dataset.companion){chooseCompanion(b.dataset.companion);return}if(b.hasAttribute('data-companion-upgrade')){upgradeCompanion();return}if(b.dataset.vehicle){acquireVehicle(b.dataset.vehicle);return}if(b.hasAttribute('data-vehicle-upgrade')){upgradeVehicle();return}if(b.hasAttribute('data-bunker-floor')){const floor=Number(b.dataset.bunkerFloor);if(floor===1||floor===2){activeBunkerFloor=floor;message='';render()}return}if(b.dataset.bunkerRoom&&BUNKER_ROOMS[b.dataset.bunkerRoom]){activeBunkerRoom=b.dataset.bunkerRoom;message='';render();return;}if(b.dataset.roomTestLevel){if(!b.closest('.ashen-281-v8-bunker-lab'))return;const [id,level]=b.dataset.roomTestLevel.split(':');if(!BUNKER_ROOMS[id]||![1,2,3,4,5].includes(Number(level)))return;roomTestSet(id,Number(level));return}if(b.dataset.roomUpgrade){roomUpgrade(b.dataset.roomUpgrade);return}if(b.dataset.roomDowngrade){return}if(b.dataset.action==='hideout-reset'){if(confirm('Przywrócić początkowe wyposażenie i oświetlenie kryjówki?')){state.hideout=hideoutDefault();message='Przywrócono podstawowy wygląd schronu.';save();render()}return}if(b.dataset.page){if(!state.created||state.storyOrigin&&!state.storyIntroSeen)return;arenaReportOpen=null;setPage(b.dataset.page);if(b.dataset.workshopSelect)workshopUid=b.dataset.workshopSelect;message='';render();
+if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report'){missionExpand.report=!missionExpand.report;render()}return;}if(b.dataset.action==='mission-dismiss-result'){state.missionOutcomePending=false;save();render();return;}if(b.dataset.companionTestStage){const [id,n]=b.dataset.companionTestStage.split(':');companionTestStage(id,n);return}if(b.dataset.companionTestSelect){companionTestSelect(b.dataset.companionTestSelect);return}if(b.dataset.vehicleTestSelect){vehicleTestSelect(b.dataset.vehicleTestSelect);return}if(b.dataset.vehicleTestUnlock){testUnlockVehicle(b.dataset.vehicleTestUnlock);return}if(b.dataset.vehicleStage){const [id,n]=b.dataset.vehicleStage.split(':');selectVehicleStage(id,n);return}if(b.dataset.vehicleModule){upgradeVehicleModule(b.dataset.vehicleModule);return}if(b.dataset.companion){chooseCompanion(b.dataset.companion);return}if(b.hasAttribute('data-companion-upgrade')){upgradeCompanion();return}if(b.dataset.vehicle){acquireVehicle(b.dataset.vehicle);return}if(b.hasAttribute('data-vehicle-upgrade')){upgradeVehicle();return}if(b.hasAttribute('data-bunker-floor')){const floor=Number(b.dataset.bunkerFloor);if(floor===1||floor===2){activeBunkerFloor=floor;message='';render()}return}if(b.dataset.bunkerRoom&&BUNKER_ROOMS[b.dataset.bunkerRoom]){activeBunkerRoom=b.dataset.bunkerRoom;message='';render();return;}if(b.dataset.roomTestLevel){if(!b.closest('.ashen-281-v8-bunker-lab'))return;const [id,level]=b.dataset.roomTestLevel.split(':');if(!BUNKER_ROOMS[id]||![1,2,3,4,5].includes(Number(level)))return;roomTestSet(id,Number(level));return}if(b.dataset.roomUpgrade){roomUpgrade(b.dataset.roomUpgrade);return}if(b.dataset.roomDowngrade){return}if(b.dataset.action==='hideout-reset'){if(confirm('Przywrócić początkowe wyposażenie i oświetlenie kryjówki?')){state.hideout=hideoutDefault();message='Przywrócono podstawowy wygląd schronu.';save();render()}return}if(b.dataset.page){if(!state.created||state.storyOrigin&&!state.storyIntroSeen||!tutorialPageAllowed(b.dataset.page))return;arenaReportOpen=null;ashenTourDeferred=null;setPage(b.dataset.page);if(b.dataset.workshopSelect)workshopUid=b.dataset.workshopSelect;message='';render();
  if(page==='expeditions')void window.ASHEN_EXPEDITIONS?.refresh?.();
  if(page==='clans')void window.ASHEN_CLANS?.refresh?.();
  if(page==='messages'||page==='pvp')void window.ASHEN_ONLINE?.refresh?.();
  if(page==='players')void window.ASHEN_PLAYERS?.refresh?.();
- return}if(b.dataset.action==='story-archive-open'){if(!state.storyIntroSeen)return;ashenComicFirstShownAt=0;ashenChronicleComicStep=0;render();return}if(b.dataset.action==='story-archive-next'){if(ashenChronicleComicStep!==null&&ashenComicFirstShownAt&&Date.now()-ashenComicFirstShownAt>=ASHEN_COMIC_MIN_READ_MS){ashenChronicleComicStep=1;render()}return}if(b.dataset.action==='story-archive-close'){ashenChronicleComicStep=null;render();return}if(b.dataset.action==='story-intro-prev'){if(!state.created||state.storyIntroSeen&&ashenChronicleComicStep===null)return;if(ashenChronicleComicStep!==null)ashenChronicleComicStep=0;else{state.storyIntroStep=0;save()}render();return}if(b.dataset.action==='story-intro-next'){if(!state.created||state.storyIntroSeen||!state.storyOrigin||Number(state.storyIntroStep)!==0||!ashenComicFirstShownAt||Date.now()-ashenComicFirstShownAt<ASHEN_COMIC_MIN_READ_MS)return;state.storyIntroStep=1;save();render();return}if(b.dataset.action==='story-intro-dismiss'){if(!state.created||Number(state.storyIntroStep)!==1)return;state.storyIntroSeen=true;state.storyIntroStep=0;setPage('character');save();render();return}if(b.dataset.action==='create'){let n=$('hero-name')?.value.trim();if(!n||n.length<2||n.length>24){message='Podaj imię od 2 do 24 znaków.';render();return}state.name=n;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(!state.storyOrigin){message='Wybierz pochodzenie postaci.';render();return}state.created=true;state.storyIntroSeen=false;state.storyIntroStep=0;state.tutorial={step:'character'};let bonus=origins[state.origin]?.bonus||{};for(const [k,v] of Object.entries(bonus))state.attrs[k]+=v;message='Witaj na Pustkowiach, '+n+'!';setPage('character');save();render();return}if(b.hasAttribute('data-workshop-help-open')){workshopHelpOpen=true;render();return}if(b.hasAttribute('data-workshop-help-close')){workshopHelpOpen=false;render();return}if(b.dataset.workshopSelect){workshopUid=b.dataset.workshopSelect;render();return}if(b.dataset.workshopUpgrade){applyUpgrade(b.dataset.workshopUpgrade);return}if(b.dataset.action==='workshop-test'){grantWorkshopTest();return}if(b.dataset.action==='faction-test-pack'){grantFactionTestPack();return}if(b.dataset.attr){showAttributeConfirm(b.dataset.attr);return}if(b.dataset.mission){let l=locations.find(x=>x.id===b.dataset.mission);if(!l||state.mission)return;if(state.tutorial?.step==='mission'&&l.id!=='ruins')return;/* Testy: energia nie jest zużywana */if(state.tutorial?.step==='mission')state.tutorial.step='waiting';state.missionOutcomePending=false;state.mission={id:l.id,started:Date.now(),durationMs:travelSeconds(l)*1000,ends:Date.now()+travelSeconds(l)*1000,exploration:explorationStats(),equipmentSnapshot:zone255MissionSnapshot()};message='';save();render();return}if(b.dataset.lock){const inst=instance(b.dataset.lock);if(inst){inst.locked=!inst.locked;message=inst.locked?'Przedmiot zabezpieczony.':'Zdjęto zabezpieczenie.';save();render()}return}
+ return}if(b.dataset.action==='story-archive-open'){if(!state.storyIntroSeen)return;ashenComicFirstShownAt=0;ashenChronicleComicStep=0;render();return}if(b.dataset.action==='story-archive-next'){if(ashenChronicleComicStep!==null&&ashenComicFirstShownAt&&Date.now()-ashenComicFirstShownAt>=ASHEN_COMIC_MIN_READ_MS){ashenChronicleComicStep=1;render()}return}if(b.dataset.action==='story-archive-close'){ashenChronicleComicStep=null;render();return}if(b.dataset.action==='story-intro-prev'){if(!state.created||state.storyIntroSeen&&ashenChronicleComicStep===null)return;if(ashenChronicleComicStep!==null)ashenChronicleComicStep=0;else{state.storyIntroStep=0;save()}render();return}if(b.dataset.action==='story-intro-next'){if(!state.created||state.storyIntroSeen||!state.storyOrigin||Number(state.storyIntroStep)!==0||!ashenComicFirstShownAt||Date.now()-ashenComicFirstShownAt<ASHEN_COMIC_MIN_READ_MS)return;state.storyIntroStep=1;save();render();return}if(b.dataset.action==='story-intro-dismiss'){if(!state.created||Number(state.storyIntroStep)!==1)return;state.storyIntroSeen=true;state.storyIntroStep=0;ashenTourDeferred=null;setPage('character');save();render();return}if(b.dataset.action==='create'){let n=$('hero-name')?.value.trim();if(!n||n.length<2||n.length>24){message='Podaj imię od 2 do 24 znaków.';render();return}state.name=n;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(!state.storyOrigin){message='Wybierz pochodzenie postaci.';render();return}state.created=true;state.storyIntroSeen=false;state.storyIntroStep=0;state.tutorial={step:'character',basicFinished:false,fullUnlocked:false,openCombat:false,guides:{}};let bonus=origins[state.origin]?.bonus||{};for(const [k,v] of Object.entries(bonus))state.attrs[k]+=v;message='Witaj na Pustkowiach, '+n+'!';setPage('character');save();render();return}if(b.hasAttribute('data-workshop-help-open')){workshopHelpOpen=true;render();return}if(b.hasAttribute('data-workshop-help-close')){workshopHelpOpen=false;render();return}if(b.dataset.workshopSelect){workshopUid=b.dataset.workshopSelect;render();return}if(b.dataset.workshopUpgrade){applyUpgrade(b.dataset.workshopUpgrade);return}if(b.dataset.action==='workshop-test'){grantWorkshopTest();return}if(b.dataset.action==='faction-test-pack'){grantFactionTestPack();return}if(b.dataset.attr){showAttributeConfirm(b.dataset.attr);return}if(b.dataset.mission){let l=locations.find(x=>x.id===b.dataset.mission);if(!l||state.mission)return;if(state.tutorial?.step==='mission'&&l.id!=='ruins')return;/* Testy: energia nie jest zużywana */if(state.tutorial?.step==='mission'){state.tutorial.step='waiting';state.tutorial.openCombat=true;ashenTourDeferred=null;}state.missionOutcomePending=false;state.mission={id:l.id,started:Date.now(),durationMs:travelSeconds(l)*1000,ends:Date.now()+travelSeconds(l)*1000,exploration:explorationStats(),equipmentSnapshot:zone255MissionSnapshot()};message='';save();render();return}if(b.dataset.lock){const inst=instance(b.dataset.lock);if(inst){inst.locked=!inst.locked;message=inst.locked?'Przedmiot zabezpieczony.':'Zdjęto zabezpieczenie.';save();render()}return}
 
 
 
