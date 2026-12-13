@@ -2,7 +2,7 @@
 #ashen-tour-root{position:fixed;inset:0;z-index:2147482000;pointer-events:none}
 .ashen-tour-shade{position:fixed;background:rgba(0,0,0,.79);pointer-events:auto}
 .ashen-tour-ring{position:fixed;border:2px solid #d5ab62;box-shadow:0 0 0 3px rgba(201,150,76,.18),0 0 28px rgba(243,172,78,.68);border-radius:6px;pointer-events:none}
-.ashen-tour-dialog{position:fixed;box-sizing:border-box;pointer-events:auto;max-height:calc(100dvh - 24px);overflow:auto;padding:21px 23px;color:#e7dbc8;background:#111719 url('../assets/ui-281/panel-metal.webp') center / 420px auto repeat;border:2px solid #8e6e45;border-radius:8px;box-shadow:inset 0 0 0 3px #241b14,0 13px 55px #000}
+.ashen-tour-dialog{position:fixed;box-sizing:border-box;pointer-events:auto;max-height:calc(100dvh - 24px);overflow:auto;padding:21px 23px;color:#e7dbc8;background:linear-gradient(155deg,rgba(13,16,15,.94),rgba(17,18,16,.96)),url('../assets/ui-281/panel-metal.webp') center / cover no-repeat;border:2px solid #98784c;border-radius:8px;box-shadow:inset 0 0 0 3px #241b14,0 13px 55px #000}
 .ashen-tour-kicker{display:block;color:#deb57d;font-size:12px;letter-spacing:.14em;font-weight:800}
 .ashen-tour-dialog h3{margin:8px 0 12px;color:#f0d6aa;font-size:clamp(19px,2.1vw,25px);line-height:1.2}
 .ashen-tour-dialog p{color:#e1dbcd;font-size:15px;line-height:1.6;margin:0 0 17px}
@@ -22,3 +22,11 @@
 .ashen-tour-controls button:hover{border-image-source:url('../assets/ui/buttons-v121/hover.webp');filter:brightness(1.09)}
 .ashen-tour-controls button:active{border-image-source:url('../assets/ui/buttons-v121/pressed.webp')}
 .ashen-tour-dialog{font-family:var(--ashen-ui-font,Georgia),Georgia,serif}
+
+/* V6: niezależna typografia bez poziomych belek grafiki przechodzących przez napisy. */
+.ashen-tour-dialog{isolation:isolate;min-width:0;max-width:calc(100vw - 24px);background-clip:padding-box;box-shadow:inset 0 0 0 3px #241b14,0 13px 55px #000}
+.ashen-tour-dialog h3{margin:11px 0 17px;line-height:1.32;font-size:clamp(19px,2vw,24px);overflow-wrap:break-word}
+.ashen-tour-dialog p{line-height:1.65;margin:0 0 22px;overflow-wrap:break-word}
+.ashen-tour-controls{padding-top:12px;border-top:1px solid rgba(187,151,92,.42);gap:8px}
+.ashen-tour-controls button{white-space:normal}
+@media(max-width:720px){.ashen-tour-dialog h3{font-size:19px}.ashen-tour-controls button{flex:1 1 120px}.ashen-tour-dialog p{font-size:14px}}
