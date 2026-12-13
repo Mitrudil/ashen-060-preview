@@ -1,0 +1,21 @@
+/* ASHEN Build 281 · Filmowy prolog V5. Grafika ramy i przycisków: istniejący panel-metal.webp. */
+.ashen-story-cinema{position:fixed;inset:0;margin:auto;padding:0;border:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:rgba(7,9,10,.98);color:#e8d7be;overflow:auto;z-index:2147483600;animation:ashen-cinema-in .65s ease-out both}
+.ashen-story-cinema::backdrop{background:rgba(0,0,0,.95)}
+body:has(.ashen-story-cinema[open]){overflow:hidden}
+.ashen-story-cinema-frame{box-sizing:border-box;width:min(1540px,calc(100% - 28px));min-height:min(100%,900px);margin:max(8px,2vh) auto;padding:clamp(12px,2.1vw,25px);border:12px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 30 fill / 12px / 0 stretch;background:#111719;box-shadow:0 10px 60px #000}
+.ashen-story-cinema-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#c39b69;font-size:clamp(10px,1.1vw,13px);letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+.ashen-story-cinema h2{color:#edd3ae;text-shadow:0 2px 3px #000;font-size:clamp(19px,2.1vw,31px);margin:7px 0 15px;line-height:1.15}
+.ashen-story-cinema-image{max-width:100%;margin:auto}
+.ashen-story-cinema .ashen-comic-stage{max-width:100%;width:100%;margin:0;border:1px solid #6f563c;box-shadow:0 8px 26px #000;aspect-ratio:1672/941}
+.ashen-story-cinema .ashen-comic-stage img{width:100%;height:100%;object-fit:contain}
+.ashen-story-cinema-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding-top:12px}
+.ashen-story-cinema-buttons{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-left:auto}
+.ashen-story-cinema button{font:800 clamp(12px,1.15vw,16px)/1.2 inherit;cursor:pointer;min-height:44px;padding:12px 23px;color:#f5dec3;border:8px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 25 fill / 8px / 0 stretch;background:linear-gradient(180deg,#513d28,#2a2018);text-shadow:0 1px 2px #000;transition:filter .15s ease,transform .15s ease}
+.ashen-story-cinema .ashen-story-cinema-primary{background:linear-gradient(#78502b,#4c2b17);color:#ffe8b9}
+.ashen-story-cinema button:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.ashen-story-cinema button:focus-visible{outline:2px solid #f3c27b;outline-offset:3px}
+.ashen-story-cinema .ashen-comic-transcript{margin:0;max-width:620px;font-size:13px;color:#d4be9e}
+.ashen-story-cinema .ashen-comic-transcript summary{cursor:pointer;color:#deb786}
+@keyframes ashen-cinema-in{from{opacity:0;transform:scale(1.014)}to{opacity:1;transform:scale(1)}}
+@media(max-width:700px){.ashen-story-cinema-frame{width:calc(100% - 12px);padding:8px;border-width:7px;margin:6px auto}.ashen-story-cinema-bottom{display:block}.ashen-story-cinema-buttons{margin-top:12px;justify-content:stretch}.ashen-story-cinema-buttons button{flex:1;padding:10px 7px}.ashen-story-cinema h2{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.ashen-story-cinema{animation:none}.ashen-story-cinema button{transition:none}}
