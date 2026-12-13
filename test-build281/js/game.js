@@ -3385,10 +3385,9 @@ function finish(){
   state.tutorial.firstMissionCompleted=true;
   state.tutorial.firstMissionStarted=true;
   if(!state.tutorial.guides||typeof state.tutorial.guides!=='object')state.tutorial.guides={};
-  state.tutorial.guides.missions=true;
-  // Po pierwszym tropie wyjaśnij jeszcze raport i łupy (krok 7/7).
-  // Nie zamykaj automatycznie tego kroku przed odczytaniem sceny.
-  state.tutorial.step='loot';
+  // Zostaw 6/7. Pierwszy trop sam zasłoni samouczek na moment,
+  // a po scenie to użytkownik przełączy 6/7 na 7/7.
+  state.tutorial.step='waiting';
   ashenTourDeferred=null;ashenTourWaitAcknowledged=false;
  }
  message=''; // Pełny raport wyprawy jest już wyświetlany na ekranie Wypraw.
@@ -3650,15 +3649,16 @@ function showStoryPending(){
   current.read[id]=true;
   current.pending=current.pending.filter(v=>v!==id);
   overlay.remove();
-  // Po pierwszym tropie pokazujemy obowiązkowo ostatni krok 7/7:
-  // raport z widocznymi łupami, bez konieczności ręcznego zamknięcia okna.
+  // Scena fabularna tylko przerywa krok 6/7, nie przełącza go na 7/7.
+  // Po zamknięciu wróć do 6/7; gracz musi sam nacisnąć „Dalej do raportu”.
   if(id==='mission_first'&&state.tutorial&&state.tutorial.step!=='done'&&state.tutorial.step!=='explore'&&!state.tutorial.basicFinished){
-   state.tutorial.step='loot';
+   state.tutorial.step='waiting';
    state.tutorial.firstMissionCompleted=true;
    state.tutorial.firstMissionStarted=true;
    state.missionOutcomePending=true;
    page='missions';
    ashenTourDeferred=null;
+   ashenTourWaitAcknowledged=false;
   }
   save();
   render();
@@ -3743,9 +3743,18 @@ function tutorialGuide(){
  // Nie wolno ich chować pod flagą ogólnego wprowadzenia do Wypraw.
  if(core&&page===core.page&&!state.tutorial.basicFinished&&(
    (step==='mission'&&!state.tutorial.firstMissionStarted)||
+   (step==='waiting'&&state.tutorial.firstMissionStarted)||
    (step==='loot'&&!!storySceneData().read.mission_first)||
    !state.tutorial.guides?.[page]
- ))return {id:step,...core};
+ )){
+  // Ten sam numer kroku po scenie, ale opis już dotyczy zakończonej wyprawy.
+  if(step==='waiting'&&storySceneData().read.mission_first&&state.missionOutcomePending){
+   return {id:step,...core,title:'6 / 7 · Wyprawa zakończona',
+    detail:'Wróciłeś z pierwszej wyprawy i odkryłeś trop związany z Karelem. Raport jest już gotowy. Kiedy przeczytasz ten komunikat, przejdź dalej — w ostatnim kroku zobaczysz wynik i zdobyte łupy.',
+    next:'Dalej do raportu'};
+  }
+  return {id:step,...core};
+ }
  // A player may enter an unlocked section before finishing earlier tips.
  // In that case, explain the new screen on entry without forcing the old sequence.
  if(page==='inventory'&&!state.tutorial.guides?.inventory&&step!=='inventory'&&step!=='equipment'&&step!=='loot-inventory'){
@@ -3790,7 +3799,18 @@ function tutorialAction(action){
   if(TUTORIAL_TOUR[upcoming])setPage(TUTORIAL_TOUR[upcoming].page);
   removeTutorialOverlay();save();render();return;
  }
- if(action==='wait'&&step==='waiting'){ashenTourWaitAcknowledged=true;ashenTourDeferred='waiting';removeTutorialOverlay();return;}
+ if(action==='wait'&&step==='waiting'){
+  // Przed końcem wyprawy przycisk tylko zamyka wyjaśnienie czasu.
+  // Dopiero PO obejrzeniu sceny fabularnej przechodzi do 7/7.
+  if(storySceneData().read.mission_first&&state.missionOutcomePending){
+   t.step='loot';
+   ashenTourWaitAcknowledged=false;ashenTourDeferred=null;
+   removeTutorialOverlay();save();render();
+  }else{
+   ashenTourWaitAcknowledged=true;ashenTourDeferred='waiting';removeTutorialOverlay();
+  }
+  return;
+ }
  if(action!=='next')return;
  if(guide.module){completeModule();return;}
  const next={character:'attributes',attributes:'inventory',inventory:'equipment',equipment:'mission'};
@@ -3843,7 +3863,7 @@ function tutorialPosition(){
 function showTutorialOverlay(){
  removeTutorialOverlay();
  const guide=tutorialGuide();
- if(!guide||(guide.id==='waiting'&&ashenTourWaitAcknowledged)||ashenTourDeferred===guide.id||document.querySelector('[data-ashen-cinema]')||document.querySelector('.ashen-story-overlay')||document.querySelector('.arena-report-overlay')||document.querySelector('.ashen-item-modal'))return;
+ if(!guide||(guide.id==='waiting'&&ashenTourWaitAcknowledged&&!storySceneData().read.mission_first)||ashenTourDeferred===guide.id||document.querySelector('[data-ashen-cinema]')||document.querySelector('.ashen-story-overlay')||document.querySelector('.arena-report-overlay')||document.querySelector('.ashen-item-modal'))return;
  const target=document.querySelector(guide.target);
  if(!target)return;
  const root=document.createElement('div');root.id='ashen-tour-root';
