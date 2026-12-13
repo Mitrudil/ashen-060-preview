@@ -602,7 +602,7 @@
 
 ### 2026-12-12 — motywacja prologu: zaginiony bliski + zagrożona osada (ZATWIERDZONY KIERUNEK)
 - **ZATWIERDZONE:** początek ASHEN łączy osobiste zaginięcie ważnej postaci z zagrożeniem dla osady, a zdarzenia są fabularnie powiązane. Trzy pochodzenia pozostają osobne, ale wszystkie prowadzą do jednego kanonu świata. Nie narzucać graczowi relacji rodzinnej lub romantycznej ani jednego archetypu bojowego.
-- **ZATWIERDZONE (kierunek, uzupełniony decyzją 2026-12-13):** zwiadowca **Karel** jest bliskim znajomym bohatera na sposób zależny od pochodzenia i znika po wyjeździe **z niewielką ekipą**, nigdy jako samotny podróżnik. **ROBOCZE:** wyjazd po części do przepompowni. W Ostoi spada dopływ wody i pojawiają się ślady sabotażu. Nera/Boran badają powiązania transportu 18. Wraz z prologiem są to pomysły fabularne, nie potwierdzone fakty kanoniczne.
+- **ZATWIERDZONE (kierunek, uzupełniony decyzją 2026-12-13):** zwiadowca **Karel** jest bliskim znajomym bohatera na sposób zależny od pochodzenia i znika po wyjeździe **z niewielką ekipą**, nigdy jako samotny podróżnik. **ZATWIERDZONE (2026-12-13):** oficjalny cel wyjazdu to zdobycie części do przepompowni i informacji o zapasowym ujęciu wody; Karel ukrywa dodatkowy cel, którego treść wymaga osobnego zatwierdzenia. **ROBOCZE:** szczegóły awarii, sabotażu i powiązań Transportu 18. Nie przedstawiać oficjalnej wyprawy jako misji rozpoznania posterunku.
 - **SZCZEGÓŁOWY SCENARIUSZ:** `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XII. Nie używać rzeczywistego licznika czasu ani kary za nieobecność gracza do wymuszania ratowania osady; istniejące pierwsze Starcie, Wyprawy, RNG łupów, zapisy i chmura bez zmian.
 - **OTWARTE:** los Karela, sprawcy sabotażu, cel przejęcia infrastruktury, tempo odkrywania dokumentów, fabularny finał Aktu I oraz wszystkie dialogi i finalne nazwy.
 - **STAN:** aktualizacja dokumentacji koncepcyjnej wyłącznie; brak wdrożenia do Build 281 i brak testów runtime.
@@ -797,5 +797,12 @@
 
 ### 2026-12-13 — ROZSTRZYGNIĘCIE KANONU: KAREL WYRUSZA Z NIEWIELKĄ EKIPĄ
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** Karel nie jedzie sam, lecz z niewielką ekipą. Na planszy pożegnania pozostali mogą czekać poza kadrem; nie trzeba regenerować ilustracji. Wariant samotnego wyjazdu **odrzucony jako nieaktualny**.
-- Wyjazd po części i informacje o wodzie, wątek posterunku, losy poszczególnych członków oraz szczegóły moralnej tajemnicy Karela pozostają robocze, bez automatycznego zatwierdzenia ich wraz z wyborem wariantu A.
+- Skład wyprawy jest zatwierdzony; **oficjalny cel zaopatrzeniowy i ukryty drugi cel Karela zostały zatwierdzone osobną decyzją nr 2**. Nadal robocze pozostają konkretna treść sekretu, rola posterunku, losy członków i szczegóły „Długu za wodę”.
 - Aktualizacja wyłącznie dokumentacyjna; **bez zmian kodu gry, assetów, zapisów ani Supabase**. Historyczne commity pozostają dostępnym archiwum, a obowiązujący kanon podaje jednoznacznie rozdział XII.2 i najnowsza decyzja.
+
+
+### 2026-12-13 — DECYZJA NR 2: OFICJALNIE ZAOPATRZENIE, NIEJAWNIE DRUGI CEL
+- **UŻYTKOWNIK ZATWIERDZIŁ WARIANT A:** Karel i niewielka ekipa wyruszają zdobyć części do przepompowni oraz informacje o zapasowym ujęciu. To publiczny, wiarygodny cel wyprawy.
+- **DODATKOWO ZATWIERDZONE:** Karel ma ukryty drugi cel, którego treści **jeszcze nie rozstrzygnięto**. Nie przyjmować bez osobnej zgody roboczego szczegółowego scenariusza „Dług za wodę” ani udziału Karela w sabotażu jako faktu.
+- **WYCOFANA ALTERNATYWA:** od początku oficjalnie misja zwiadowcza do starego posterunku; posterunek pozostaje możliwym tropem później.
+- **STAN:** wyłącznie dokumentacja; bez zmian Build 281, dialogów w grze, grafik, zapisów lub Supabase. Obowiązujące ustalenie zapisano też w Biblii świata, rozdział XII.2.
