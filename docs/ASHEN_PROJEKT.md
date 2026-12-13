@@ -786,3 +786,10 @@
 - Drobne korekty dialogów: Boran znajduje ślad wozu, bohater pyta, dokąd prowadzi, a powtarzające się „Nie wrócił” zastąpiono „Nikt go nie widział”. Warstwa tekstowa gry i transkrypcje są ujednolicone.
 - Pliki PNG/JSON: `ASHEN_Prolog_Napisy_V5.zip`, samodzielny aktualizator PowerShell publikujący 4 pliki. **Jeszcze nieopublikowane przez użytkownika**; kod używa cache key `comic-typografia-v5`, na starych grafikach zobaczymy teksty V4 do czasu aktualizacji.
 - Weryfikacja: kontrola archiwum ZIP PASS, ręczny podgląd wygenerowanych kompozytów PASS, kontrola składni JS PASS; nadal bez testów end-to-end na Windows i w przeglądarce.
+
+
+### 2026-12-13 — PROLOG V6: QA I NAPRAWA RAMKI, PRZEJŚCIA, TYPOGRAFII
+- **Zgłoszenie użytkownika po V5:** rozciągnięta i rozmazana metalowa ramka (błąd `border-image` z `fill`), niedostatecznie wyśrodkowane napisy oraz przejście do planszy 2 postrzegane jako niemal automatyczne i zbyt szybkie.
+- **Poprawka w repo:** ramka ze stałą linią metalu i powtarzalną teksturą `panel-metal.webp` w jej rzeczywistych proporcjach zamiast rozciągania na powierzchnię; przyciski wykorzystują tę samą powtarzalną teksturę. Rozmiar planszy ograniczono do dostępnej wysokości okna. Przejście planszy 1 → 2 wykonuje się wyłącznie po kliknięciu, z blokadą podwójnego uruchomienia i animacją wygaszania ok. 550 ms; nie ma timera samodzielnie przewijającego sceny.
+- **Nowe napisy:** `ASHEN_Prolog_Poprawki_V6.zip` zawiera 2 PNG + 2 edytowalne JSON oraz aktualizator. Podpis „Ślad urywa się przy posterunku” podzielono na dwie linie; skorygowano przesunięcia optyczne i marginesy w dymkach. Bez zmian ilustracji, danych gracza, mechanik lub Supabase. Warstwy V6 są **przygotowane lokalnie i jeszcze NIE potwierdzono publikacji**.
+- **Testy:** `new Function(game.js)` PASS, kontrola ZIP PASS, kompozyty dwóch plansz obejrzane lokalnie. Odtworzenie błędu automatycznego przejścia i ostateczny test w przeglądarce nadal otwarte; nie deklarować, że błąd jest definitywnie naprawiony bez QA.
