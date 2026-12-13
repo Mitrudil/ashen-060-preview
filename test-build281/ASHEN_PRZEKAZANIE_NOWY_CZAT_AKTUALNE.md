@@ -138,3 +138,8 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 - Użytkownik zaakceptował grafikę maski popiołowej: ciężka, zużyta maska filtracyjna z dwoma okrągłymi filtrami, ciemnym wizjerem, poszarpanym kapturem, zabrudzeniami i przygaszonymi czerwonymi detalami; odpowiedź: **„ok”**.
 - Grafika w aktualnej rozmowie, **jeszcze nie wrzucona do repozytorium i nie podłączona do gry**. Nie mylić z nieudanymi wcześniejszymi próbami, które zwracały kolejne czapki.
 - Kolejny brakujący element głowy: `base-06-07` **Hełm przemysłowy**, projekt o wyraźnie innej formie — twarda skorupa hełmu roboczego z użytkowymi wzmocnieniami, nie czapka i nie maska.
+
+## Hełm przemysłowy `base-06-07` — ZATWIERDZONY
+- Użytkownik zaakceptował wygenerowaną grafikę hełmu przemysłowego z ciemną przemysłową skorupą, przecieraną żółtą farbą, metalowymi wzmocnieniami i mocowaniem lampy, odpowiedź **„ok”**.
+- Grafika jest w aktualnej rozmowie, lecz **jeszcze nie została dodana do repozytorium i nie została podpięta do gry**. W audycie `AUDYT_BRAKUJACYCH_GRAFIK_EKWIPUNKU_2026-12-13.md` wszystkie 14 brakujących grafik ubioru (3 głowy, 4 koszulki, 3 spodnie, 4 buty) mają już przygotowane projekty; `base-09-06` Spodnie wyprawowe nie mają jednoznacznego, odrębnego potwierdzenia, lecz użytkownik kazał kontynuować.
+- **Kolejna ważna faza**: zebrać zatwierdzone obrazy z rozmowy, skontrolować format i jednolite nazewnictwo, zapisać obrazy do repozytorium na gałęzi testowej i dopiero podpiąć grafiki do katalogu według decyzji użytkownika. Nie twierdzić, że obrazy już są w grze. Broni nie generować bez zmiany decyzji użytkownika.
