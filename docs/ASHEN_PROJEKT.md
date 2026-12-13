@@ -844,11 +844,18 @@
 - **WARIANT C ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** pozostali uczestnicy wyprawy wracają do Ostoi, ale **Karel i jeden porwany świadek nie wracają**. Powracający nie znają pełnego sekretu. Ich dokładna relacja jeszcze nie została uzgodniona.
 - **WYCOFANE KONKURENCYJNE WERSJE:** rozproszenie i nieustalone losy pozostałych jako główny wariant; śmierć wszystkich pozostałych.
 - **KOREKTA SPÓJNOŚCI:** dawne teksty o zaginięciu całej grupy są nieaktualne. Roboczy wątek pustego wozu można zachować po wyjaśnieniu sposobu jego odnalezienia. Nie zakładać, że ludzie wrócili pieszo albo z wozem. Teksty prologu i Q01–Q06 będą wymagać dostosowania przed publikacją.
-- **ZATWIERDZONE (decyzja nr 9):** cztery osoby w wyprawie — Karel, jeden porwany świadek i dwóch wracających do Ostoi. **OTWARTE:** role i imiona trzech towarzyszy, wiedza powracających, okoliczności zajścia na szlaku, losy wozu oraz kolejność ujawnienia informacji.
+- **ZATWIERDZONE (decyzja nr 9):** cztery osoby w wyprawie — Karel, jeden porwany świadek i dwóch wracających do Ostoi. **ZATWIERDZONA RELACJA (decyzja nr 10):** Karel oddala się na północnym szlaku, następnie dwóch powracających dostrzega obcych i traci z nim kontakt. Nie wiedzą, co się stało. **OTWARTE:** imiona/role towarzyszy, szczegóły zajścia, losy wozu i kolejność ujawnienia informacji.
 - **STAN:** tylko dokumentacja; bez zmian kodu gry, assetów, zapisów ani Supabase.
 
 ### 2026-12-13 — DECYZJA NR 9: CZTERY OSOBY W WYPRAWIE KARELA
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** wyprawa liczy **dokładnie cztery osoby łącznie**: Karel, jeden członek ekipy będący częściowym świadkiem tajnego spotkania i porwany przez dawnych wspólników Karela oraz **dwóch członków wyprawy wracających do Ostoi**.
 - **WYCOFANE KONKURENCYJNE WERSJE:** pięć osób oraz sześć lub więcej osób; nie podnosić liczebności bez osobnego zatwierdzenia.
-- **NADAL DO DECYZJI:** imiona/role członków ekipy, opowieść dwóch powracających, sposób ich powrotu, co stało się z wozem i dalszy los uprowadzonego świadka.
+- **ZATWIERDZONE DECYZJĄ NR 10:** dwaj powracający widzieli obcych uzbrojonych ludzi po oddaleniu się Karela na północnym szlaku i utracili z nim kontakt; nie wiedzą, czy uciekł, został schwytany czy odszedł dobrowolnie. **NADAL DO DECYZJI:** imiona/role członków ekipy, dokładne dialogi, sposób powrotu, los wozu i dalszy los uprowadzonego świadka.
 - **STAN:** tylko uporządkowanie dokumentacji; kod, grafiki, zapis i Supabase bez zmian.
+
+### 2026-12-13 — DECYZJA NR 10: RELACJA DWÓCH POWRACAJĄCYCH
+- **UŻYTKOWNIK ZATWIERDZIŁ WARIANT A:** na północnym szlaku Karel oddala się, mówiąc, że musi załatwić pewną sprawę. Dwaj członkowie wyprawy widzą obcych, uzbrojonych ludzi i tracą z nim kontakt. Wracają do Ostoi, **nie wiedząc, czy Karel uciekł, został schwytany, czy dobrowolnie odszedł z obcymi**.
+- Powracający **nie znają sekretnego układu ani udziału Karela w sabotażu**. Jeden inny uczestnik wyprawy posiada częściową wiedzę, lecz jest uprowadzony i przetrzymywany przez dawnych wspólników Karela.
+- **NIEAKTUALNE KONKURENCYJNE WERSJE:** pewność powracających, że Karel dobrowolnie poszedł z obcymi; przekonanie o porwaniu obu zaginionych po zaobserwowanym ataku jako kanoniczne zeznanie.
+- **OTWARTE:** imiona i role członków, szczegółowe zeznania i moment ich przekazania, sytuacja porwania świadka, sposób powrotu, pusty wóz i dalszy los Karela.
+- **STATUS:** dokumentacja; bez zmian kodu/komiksu. Q01–Q06 muszą zostać zharmonizowane z tymi faktami przed wdrożeniem.
