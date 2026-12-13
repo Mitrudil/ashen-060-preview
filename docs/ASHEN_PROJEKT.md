@@ -608,13 +608,13 @@
 - **STAN:** aktualizacja dokumentacji koncepcyjnej wyłącznie; brak wdrożenia do Build 281 i brak testów runtime.
 
 
-### 2026-12-12 — Karel ukrywa niejednoznaczną tajemnicę (ZATWIERDZONY KIERUNEK, SZCZEGÓŁY ROBOCZE)
+### 2026-12-12/13 — Karel i „Dług za wodę” (RDZEŃ FABUŁY ZATWIERDZONY, SCENY ROBOCZE)
 - **ZATWIERDZONE:** Karel nie jest wyłącznie porwanym ani prostym zdrajcą; jego przeszłość i własne decyzje mają budzić uzasadnione wątpliwości moralne. Gracz poznaje je stopniowo i sam rozstrzyga osobisty stosunek do niego; wspólny kanon i finał rozdziałów nie ulegają rozszczepieniu.
-- **PROPOZYCJA „DŁUG ZA WODĘ” (NIEZATWIERDZONA):** Karel kilka lat wcześniej przekazał mapy i kody pomp w zamian za lekarstwa dla bliskiego; dane wykorzystano do wymuszania kontroli nad osadami. W Ostoi znów zgadza się na pozornie kontrolowaną awarię, a potem odkrywa plan trwałego podporządkowania osady, kradnie dowody i znika. W Akcie I gracz stopniowo znajduje ślady jego winy, spotyka go w starej stacji pomp, zabezpiecza osadę i decyduje o osobistym losie Karela.
+- **ZATWIERDZONE DECYZJĄ NR 3: „DŁUG ZA WODĘ” — rdzeń przeszłości, świadomy początkowy sabotaż i próba naprawienia winy:** Karel kilka lat wcześniej przekazał mapy i kody pomp w zamian za lekarstwa dla bliskiego; dane wykorzystano do wymuszania kontroli nad osadami. W Ostoi znów zgadza się na pozornie kontrolowaną awarię, a potem odkrywa plan trwałego podporządkowania osady, kradnie dowody i znika. W Akcie I gracz stopniowo znajduje ślady jego winy, spotyka go w starej stacji pomp, zabezpiecza osadę i decyduje o osobistym losie Karela.
 - **TRZY ROBOCZE EPILOGI:** druga szansa pod kontrolą mieszkańców / jawne zeznania i osąd / pozwolenie Karelowi odejść po przekazaniu dowodów. Wszystkie pozostawiają dostęp do wspólnej kampanii i możliwe późniejsze spotkania NPC; nie dawać odmiennej stałej przewagi bojowej.
 - **SPÓJNOŚĆ:** trzy pochodzenia bohatera pozwalają na inne dialogi, lecz nie zmieniają prawdy o Karelu. Akt II „Żelazne Prawo” rozwija sieć szlaków/konwojów bez przedwczesnego Skażenia; nie ujawniać tajemnicy przyczyny Upadku. Bez real-time odliczania zapasu wody lub losowej blokady wątku.
 - **DOKUMENT:** pełny projekt i przykładowa scena „Stara stacja pomp” w `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XIII.
-- **OTWARTE:** szczegóły jego przeszłości, organizatorzy sabotażu, ocalała załoga, nazwa osady i postaci, ostateczna forma wyboru, relacje z frakcjami. **Nie wdrożono** do gry, nie zmieniono builda, grafik, save'ów ani Supabase.
+- **OTWARTE:** szczegółowa chronologia jego działań, organizatorzy sabotażu, losy ekipy, ostateczna forma wyboru i epilogów, relacje z frakcjami. Rdzeń przeszłości i świadoma odpowiedzialność Karela są już zatwierdzone. **Nie wdrożono** do gry, nie zmieniono builda, grafik, save'ów ani Supabase.
 
 
 ### 2026-12-12 — Akt I „Prawo Popiołu”: pięć rozdziałów narracyjnych (SCENARIUSZ ROBOCZY)
@@ -803,6 +803,13 @@
 
 ### 2026-12-13 — DECYZJA NR 2: OFICJALNIE ZAOPATRZENIE, NIEJAWNIE DRUGI CEL
 - **UŻYTKOWNIK ZATWIERDZIŁ WARIANT A:** Karel i niewielka ekipa wyruszają zdobyć części do przepompowni oraz informacje o zapasowym ujęciu. To publiczny, wiarygodny cel wyprawy.
-- **DODATKOWO ZATWIERDZONE:** Karel ma ukryty drugi cel, którego treści **jeszcze nie rozstrzygnięto**. Nie przyjmować bez osobnej zgody roboczego szczegółowego scenariusza „Dług za wodę” ani udziału Karela w sabotażu jako faktu.
+- **ZATWIERDZONE DECYZJĄ NR 3:** ukryty drugi cel Karela jest związany z jego dawną współpracą przy infrastrukturze wodnej, świadomym udziałem w pierwszym etapie sabotażu Ostoi i późniejszą próbą naprawienia winy. **Nadal do decyzji:** konkretne działania podczas wyprawy i powiązania z posterunkiem / Transportem 18. Nie zdradzać sekretu w prologu.
 - **WYCOFANA ALTERNATYWA:** od początku oficjalnie misja zwiadowcza do starego posterunku; posterunek pozostaje możliwym tropem później.
 - **STAN:** wyłącznie dokumentacja; bez zmian Build 281, dialogów w grze, grafik, zapisów lub Supabase. Obowiązujące ustalenie zapisano też w Biblii świata, rozdział XII.2.
+
+### 2026-12-13 — DECYZJA NR 3: „DŁUG ZA WODĘ” OBOWIĄZUJĄCYM KANONEM
+- **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** Karel kiedyś przekazał mapy/kody infrastruktury wodnej za lekarstwa dla bliskiej osoby, a dawni wspólnicy wykorzystali je do kontrolowania osad. Karel świadomie pomaga w **początkowym sabotażu** systemu wody Ostoi, wierząc, że awaria będzie kontrolowana; po odkryciu planu trwałego przejęcia osady próbuje powstrzymać sprawców i naprawić winę.
+- **ODRZUCONY WARIANT:** Karel niewinny bieżącego sabotażu. Nie przywracać go jako alternatywnej obowiązującej fabuły.
+- **BEZ ZMIANY:** oficjalna zaopatrzeniowa wyprawa z niewielką ekipą, prawda odsłaniana stopniowo, wspólna historia Aktu I.
+- **NADAL ROBOCZE:** dokładny ukryty cel w trakcie wyprawy, organizatorzy, losy ekipy, konkretne sceny i końcowy wybór gracza. Zatwierdzenie rdzenia nie oznacza zatwierdzenia wszystkich wersji dialogów i epilogów.
+- **STAN:** tylko dokumentacja, bez zmian gry i Supabase.
