@@ -610,7 +610,7 @@
 
 ### 2026-12-12/13 — Karel i „Dług za wodę” (RDZEŃ FABUŁY ZATWIERDZONY, SCENY ROBOCZE)
 - **ZATWIERDZONE:** Karel nie jest wyłącznie porwanym ani prostym zdrajcą; jego przeszłość i własne decyzje mają budzić uzasadnione wątpliwości moralne. Gracz poznaje je stopniowo i sam rozstrzyga osobisty stosunek do niego; wspólny kanon i finał rozdziałów nie ulegają rozszczepieniu.
-- **ZATWIERDZONE DECYZJĄ NR 3: „DŁUG ZA WODĘ” — rdzeń przeszłości, świadomy początkowy sabotaż i próba naprawienia winy:** Karel kilka lat wcześniej przekazał mapy i kody pomp w zamian za lekarstwa dla bliskiego; dane wykorzystano do wymuszania kontroli nad osadami. W Ostoi znów zgadza się na pozornie kontrolowaną awarię, a potem odkrywa plan trwałego podporządkowania osady, kradnie dowody i znika. W Akcie I gracz stopniowo znajduje ślady jego winy, spotyka go w starej stacji pomp, zabezpiecza osadę i decyduje o osobistym losie Karela.
+- **ZATWIERDZONE DECYZJĄ NR 3: „DŁUG ZA WODĘ” — rdzeń przeszłości, świadomy początkowy sabotaż i próba naprawienia winy:** Karel kilka lat wcześniej przekazał mapy i kody pomp w zamian za lekarstwa dla bliskiego; dane wykorzystano do wymuszania kontroli nad osadami. W Ostoi znów zgadza się na pozornie kontrolowaną awarię, **wyjeżdża nadal wierząc w jej ograniczony charakter**, a **dopiero podczas wyprawy** odkrywa plan trwałego podporządkowania osady i postanawia powstrzymać wspólników. Robocze pozostają pozyskanie dowodów i sposób zaginięcia. W Akcie I gracz stopniowo znajduje ślady jego winy, spotyka go w starej stacji pomp, zabezpiecza osadę i decyduje o osobistym losie Karela.
 - **TRZY ROBOCZE EPILOGI:** druga szansa pod kontrolą mieszkańców / jawne zeznania i osąd / pozwolenie Karelowi odejść po przekazaniu dowodów. Wszystkie pozostawiają dostęp do wspólnej kampanii i możliwe późniejsze spotkania NPC; nie dawać odmiennej stałej przewagi bojowej.
 - **SPÓJNOŚĆ:** trzy pochodzenia bohatera pozwalają na inne dialogi, lecz nie zmieniają prawdy o Karelu. Akt II „Żelazne Prawo” rozwija sieć szlaków/konwojów bez przedwczesnego Skażenia; nie ujawniać tajemnicy przyczyny Upadku. Bez real-time odliczania zapasu wody lub losowej blokady wątku.
 - **DOKUMENT:** pełny projekt i przykładowa scena „Stara stacja pomp” w `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XIII.
@@ -811,5 +811,12 @@
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** Karel kiedyś przekazał mapy/kody infrastruktury wodnej za lekarstwa dla bliskiej osoby, a dawni wspólnicy wykorzystali je do kontrolowania osad. Karel świadomie pomaga w **początkowym sabotażu** systemu wody Ostoi, wierząc, że awaria będzie kontrolowana; po odkryciu planu trwałego przejęcia osady próbuje powstrzymać sprawców i naprawić winę.
 - **ODRZUCONY WARIANT:** Karel niewinny bieżącego sabotażu. Nie przywracać go jako alternatywnej obowiązującej fabuły.
 - **BEZ ZMIANY:** oficjalna zaopatrzeniowa wyprawa z niewielką ekipą, prawda odsłaniana stopniowo, wspólna historia Aktu I.
-- **NADAL ROBOCZE:** dokładny ukryty cel w trakcie wyprawy, organizatorzy, losy ekipy, konkretne sceny i końcowy wybór gracza. Zatwierdzenie rdzenia nie oznacza zatwierdzenia wszystkich wersji dialogów i epilogów.
+- **ZATWIERDZONA CHRONOLOGIA (decyzja nr 4):** Karel poznaje prawdę i zmienia stronę dopiero podczas wyprawy. **NADAL ROBOCZE:** dokładny początkowy ukryty cel, sposób odkrycia oszustwa, organizatorzy, losy ekipy, konkretne sceny i końcowy wybór gracza. Zatwierdzenie rdzenia nie oznacza zatwierdzenia wszystkich wersji dialogów i epilogów.
 - **STAN:** tylko dokumentacja, bez zmian gry i Supabase.
+
+### 2026-12-13 — DECYZJA NR 4: ZWROT KARELA NASTĘPUJE PODCZAS WYPRAWY
+- **WARIANT B ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** przed wyjazdem Karel nadal wierzy dawnym wspólnikom, że awaria wodna Ostoi będzie kontrolowana. Wyrusza z niewielką ekipą oficjalnie po części i informacje o zapasowym ujęciu wody; ma już własny ukryty cel, lecz nie jest nim jeszcze powstrzymanie znanego mu planu przejęcia osady.
+- **DOPIERO NA SZLAKU** poznaje zamiar trwałego podporządkowania Ostoi. Wtedy postanawia zdradzić dawnych wspólników, przeszkodzić im i naprawić szkody po własnym sabotażu.
+- **ODRZUCONE:** Karel wiedział o prawdziwym planie jeszcze przed opuszczeniem Ostoi. Nie przywracać tej chronologii w komiksie ani w zadaniach.
+- **DO DECYZJI:** co ujawnia prawdę w trakcie wyprawy, czy i kto z ekipy poznaje sekret Karela, jej losy oraz konkretne działania po zwrocie.
+- **STAN:** aktualizacja wyłącznie dokumentacyjna; kod gry, grafiki, zapisy i Supabase bez zmian.
