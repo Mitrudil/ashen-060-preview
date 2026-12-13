@@ -694,3 +694,12 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - Nowy znacznik `storyIntroSeen`: świeża postać zaczyna od `false`; przycisk „Przejdź do rozgrywki” ustawia `true` i zapisuje w dotychczasowym save. Starsze zapisane profile bez tego pola otrzymują `true`, więc prolog **nie wyskakuje w istniejących postaciach**.
 - Obecne panele i sprzęt, grafiki oraz premie bez zmian. Panel początkowy używa istniejących podstawowych komponentów strony, **nie pretenduje do gotowego projektu graficznego Kroniki ani komiksu**. W przyszłości zastąpimy go docelowym assetowym UI i prawdziwymi komiksowymi scenami z osobną polską typografią.
 - **WERYFIKACJA:** ponowne pobranie z GitHub, `new Function(game.js)` PASS i obecność wymaganych fragmentów kodu; **bez testów przeglądarkowych, zapisów online ani wizualnego QA**. Aktualny prolog jest uproszczonym prototypem i nie ujawnia losu Karela ani tajemnicy jego współpracy.
+
+
+## XXIII. Kompaktowy ekran tworzenia postaci — 2026-12-13
+- Po zrzutach ekranu od użytkownika naprawiono **wyświetlanie ekranów Pochodzenie / Specjalizacja**. Wspólny dawny CSS `.origin-card` wymuszał `min-height:560px` także na tekstowych kartach pochodzenia bez ilustracji, co tworzyło duże puste powierzchnie.
+- **Kod game.js commit 302e624:** osobne klasy gridów `creation-story-origin-grid`, `creation-specialization-grid`, bez trzech ilustracji specjalizacji uzależnionych od `origin` i płci. Specjalizacja to wybór mechaniczny; wygląd bohatera wybiera się wyłącznie w sekcji kobieta/mężczyzna. Zatwierdzonych dwóch portretów nadal nie zaimplementowano jako osobnych assetów.
+- **CSS commit a068bb0:** dla obu typów tekstowych kart wymuszona zwarta wysokość i czytelna typografia bez ingerencji w inne typy kart.
+- **HTML commit 0f1dc27:** zmieniono tokeny cache plików `game.js` i `style.css`, by aktualizacje były widoczne po przeładowaniu.
+- **Testy statyczne:** ponowny odczyt game.js, `new Function` PASS; klasy widoczne; usunięto stare obrazy z kart specjalizacji, kontrola liczby nawiasów CSS zgodna. **Brak testu runtime w przeglądarce**; konieczny test ekranów 1920px/telefon, przełączania płci/pochodzeń, przewijania i tworzenia.
+- Późniejsze zadanie: w sekcji wyboru płci pokazać dwa zatwierdzone portrety po przeniesieniu tych assetów do repo; nie generować losowych zamienników.
