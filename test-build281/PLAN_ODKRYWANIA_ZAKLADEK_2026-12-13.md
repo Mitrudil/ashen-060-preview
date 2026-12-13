@@ -50,3 +50,9 @@ Stan: 13 grudnia 2026. **Zatwierdzono odblokowywanie zaplecza Ostoi po pierwszym
 - **Wiadomości:** nowa decyzja robocza po analizie zawartości — udostępnij zakładkę po pierwszej zakończonej wyprawie. Są w niej wiadomości prywatne, powiadomienia PvP i raporty **ekspedycji frakcyjnych**, nie raporty zwykłych wypraw. W podglądzie offline pokaż wyjaśnienie zamiast pustego ekranu ładowania online.
 - Pozostałe moduły po Handlarzach wymagają przyszłego projektu warunków odblokowania. Nie znosić blokad samowolnie.
 - Podgląd: `test-build281/index-samouczek-v4.html` na gałęzi `feature/tutorial-odkrywanie-v4` (offline). Testy statyczne i automatu stanów przeszły; test wizualny tej wersji w przeglądarce nadal przed nami.
+
+## Zatwierdzona kolejność kolejnych systemów (13 grudnia 2026)
+- **Transport → Towarzysze** (wybrany wariant B). W podglądzie po odkryciu Handlarzy gracz może w dowolnym momencie wejść do Transportu; przeczytanie jego krótkiej sceny odblokowuje Towarzyszy. Wcześniejsze miejsca pozostają dostępne. Nie potrzeba dodatkowego Starcia, poziomu ani wymuszonej sekwencji.
+- To **kolejność zapoznawania się z systemami**, a nie zniesienie wymagań mechanik: pierwsze zwierzę od poziomu 1 (kot), pierwszy pojazd od poziomu 5 (rower). Wyższe gatunki i pojazdy zachowują dotychczasowe progi.
+- Dwa krótkie teksty w `ashen-story-milestones.js` są robocze i docelowo mogą zostać zastąpione scenami graficznymi.
+- Wdrożenie tylko na gałęzi `feature/tutorial-odkrywanie-v4`, bez publikacji.
