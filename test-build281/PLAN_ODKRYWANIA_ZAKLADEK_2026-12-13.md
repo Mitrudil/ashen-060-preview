@@ -1,5 +1,5 @@
-# ASHEN — odkrywanie zakładek zgodnie z fabułą (PROJEKT DO ZATWIERDZENIA)
-Stan: 13 grudnia 2026. **Ten plik nie zatwierdza nowych bramek i nie zmienia mechanik.**
+# ASHEN — odkrywanie zakładek zgodnie z fabułą (USTALENIA I OTWARTE DECYZJE)
+Stan: 13 grudnia 2026. **Zatwierdzono indywidualne odblokowywanie zaplecza Ostoi, ale nie kolejność ani warunki konkretnych etapów. Zmiana dokumentacyjna, bez wdrażania arbitralnych progów w kodzie.**
 
 ## Zatwierdzone
 - Prolog i początek gry są bardziej fabularne niż dalsza rozgrywka.
@@ -9,15 +9,18 @@ Stan: 13 grudnia 2026. **Ten plik nie zatwierdza nowych bramek i nie zmienia mec
 - Pierwsze zwycięstwo w Starciach odkrywa wydarzenie fabularne i Kronikę.
 - Kolejne wydarzenia główne nie powinny zmuszać do obowiązkowego czytania; zapisywać je w Kronice.
 
-## Zaproponowana dalsza kolejność (niezatwierdzona)
-**Wariant 1 — Ostoja po Starciach:** po pierwszym zwycięstwie udostępnić pakiet codziennych funkcji: Magazyn, Kryjówka, Warsztat, Handlarze; przy osiąganiu poziomów stopniowo Towarzysze i Transport. PvP, Frakcje, Ekspedycje i Anomalie odsłaniać dopiero przez fabularne lub mechaniczne osiągnięcia.
-**Wariant 2 — Ostoja przed Starciami:** po pierwszej wyprawie udostępnić Magazyn, Kryjówkę, Warsztat i Handlarzy równolegle do Starć, zachowując Kronikę i systemy walki/grup jako kolejne odkrycia.
-**Wariant 3 — drobne kroki:** każdą zakładkę otwierać osobnym tropem lub kamieniem milowym. Najbardziej fabularny wariant, lecz ryzyko sztucznego wydłużenia wprowadzenia.
+## Zatwierdzone 13 grudnia — WARIANT C
+- **Magazyn, Kryjówka, Warsztat i Handlarze odblokowują się osobno** poprzez własne krótkie wydarzenia fabularne w Ostoi.
+- Każde wydarzenie ma uzasadniać pojawienie się nowej funkcji; zakładka staje się dostępna po spełnieniu zatwierdzonego kamienia milowego.
+- Scena nie może powtarzać się po odświeżeniu; odkrycie ma zapisywać się w postępie postaci i być dostępne w Kronice.
+- Gracz może pominąć instrukcję korzystania z funkcji, ale nie omijać wymagań fabularnych; wcześniejsze zakładki pozostają dostępne.
+- Krótka narracja pierwszego rozdziału jest rozbudowana, później samouczki ograniczamy do minimum.
 
-## Brak decyzji
-- Czy po pierwszym Starciu odblokować cały pakiet podstawowych usług Ostoi czy dopiero później?
-- Czy samouczek funkcji pomocniczej ma mieć krótki fabularny dialog, czy tylko podświetlany opis UI?
-- Nie ustalono zatwierdzonych poziomów ani tropów odblokowania wszystkich systemów. Nie wpisywać progów na oko.
+## Brak decyzji — nie wdrażać bez akceptacji
+- Dokładna kolejność czterech zakładek Ostoi.
+- Jakie *konkretne* wydarzenie otwiera każdą zakładkę i czy ma warunek wygranej, odbycia wyprawy lub tylko obejrzenia sceny.
+- Docelowe progi pozostałych systemów (Towarzysze, Transport, PvP, Frakcje, Ekspedycje, Anomalie).
+- Nie blokować istniejących postaci testowych według nieustalonych zasad.
 
 ## Wymagania implementacyjne
 - Rozróżnić flagi: postęp fabuły, dostępność zakładki, obejrzany/pominięty samouczek, poziom postaci i właściwe warunki danej mechaniki.
