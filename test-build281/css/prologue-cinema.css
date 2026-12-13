@@ -19,3 +19,38 @@ body:has(.ashen-story-cinema[open]){overflow:hidden}
 @keyframes ashen-cinema-in{from{opacity:0;transform:scale(1.014)}to{opacity:1;transform:scale(1)}}
 @media(max-width:700px){.ashen-story-cinema-frame{width:calc(100% - 12px);padding:8px;border-width:7px;margin:6px auto}.ashen-story-cinema-bottom{display:block}.ashen-story-cinema-buttons{margin-top:12px;justify-content:stretch}.ashen-story-cinema-buttons button{flex:1;padding:10px 7px}.ashen-story-cinema h2{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.ashen-story-cinema{animation:none}.ashen-story-cinema button{transition:none}}
+
+/* ASHEN V6: sharp non-stretched framing. Never stretch whole panel-metal across border-image. */
+.ashen-story-cinema-frame{
+  position:relative;isolation:isolate;
+  border:2px solid #977144;
+  border-radius:9px;
+  background:#101416;
+  box-shadow:inset 0 0 0 2px #24170d,inset 0 0 0 5px #55402a,0 16px 70px #000;
+  max-width:1540px;
+}
+.ashen-story-cinema-frame::before{
+  content:'';position:absolute;inset:5px;pointer-events:none;z-index:-1;
+  background-image:url('../assets/ui-281/panel-metal.webp');
+  background-size:420px auto;background-repeat:repeat;
+  opacity:.17;border-radius:4px;
+}
+.ashen-story-cinema-frame::after{
+  content:'';position:absolute;inset:8px;pointer-events:none;
+  border:1px solid #6c4a2d;border-radius:3px;
+  box-shadow:inset 0 0 0 1px #110c09;
+}
+.ashen-story-cinema .ashen-story-cinema-primary,
+.ashen-story-cinema .ashen-story-cinema-secondary{
+  border:1px solid #a47743;
+  border-radius:5px;
+  background:#31251a url('../assets/ui-281/panel-metal.webp') center / 360px auto repeat;
+  box-shadow:inset 0 0 0 2px #21170d,inset 0 1px 5px #b88a4a,0 3px 8px #000;
+}
+.ashen-story-cinema .ashen-story-cinema-primary{background-color:#5e3b1a}
+.ashen-story-cinema-leaving .ashen-story-cinema-image{animation:ashen-cinema-leave .55s ease-in both}
+@keyframes ashen-cinema-leave{to{opacity:0;transform:scale(.987)}}
+.ashen-story-cinema .ashen-comic-stage{max-height:calc(100dvh - 185px);width:min(100%,calc((100dvh - 185px) * 1672 / 941));margin:0 auto}
+.ashen-story-cinema .ashen-comic-lettering{image-rendering:auto}
+@media(max-height:730px){.ashen-story-cinema .ashen-comic-stage{max-height:calc(100dvh - 155px)}}
+@media(prefers-reduced-motion:reduce){.ashen-story-cinema-leaving .ashen-story-cinema-image{animation:none}}
