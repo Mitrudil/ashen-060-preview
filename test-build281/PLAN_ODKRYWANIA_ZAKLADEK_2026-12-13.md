@@ -63,3 +63,11 @@ Stan: 13 grudnia 2026. **Zatwierdzono odblokowywanie zaplecza Ostoi po pierwszym
 - Odkrycie zakładki nie zmienia mechanicznych warunków dostępu do zawartości (rezonator i regiony, walka online, członkostwo we frakcji, ekspedycje), nie przyznaje zasobów ani nie zmienia balansu.
 - Robocze sceny mają identyfikatory: `odkrycie_anomalii`, `odkrycie_pvp`, `odkrycie_frakcji`, `odkrycie_ekspedycji`. Do późniejszego zastąpienia grafiką fabularną/komiksem.
 - Podgląd offline nie umożliwi rzeczywistych walk PvP ani działań frakcji i ekspedycji. Te wymagają osobnego testu z Supabase. Nie publikować wersji na `main` bez kontroli w przeglądarce.
+
+## Poprawka sekwencji pierwszej wyprawy — podgląd V7
+- Zgłoszenie wizualne: po kroku 4/7 gracz nie widział 5/7, potem pojawiało się 6/7; pierwszy trop pojawiał się dopiero po ręcznym zamknięciu raportu.
+- Naprawa: 5/7 (kliknięcie podświetlonej pierwszej Wyprawy) jest pokazywane niezależnie od wcześniejszej flagi `guides.missions`, jeśli wyprawa nie została jeszcze uruchomiona.
+- 6/7 opisuje wyprawę w toku. Po pierwszym rozstrzygnięciu (wynik dowolny) scena `mission_first` pokazuje się **bez wymagania** zamknięcia raportu.
+- 7/7 pojawia się po scenie i wskazuje część raportu z przedmiotami. Potwierdzenie kończy samouczek wprowadzający; usunięto wymuszony, podwójnie numerowany krok 7/7 w Ekwipunku. Gracz nadal może wrócić do Ekwipunku sam.
+- Zatwierdzony wygląd obramowania pozostał nietknięty. Nowy podgląd: `test-build281/index-samouczek-v7.html`.
+- Kontrole automatyczne i składnia JavaScript poprawne; przejście V7 nową postacią w przeglądarce wymaga jeszcze potwierdzenia.
