@@ -239,9 +239,11 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 - **Uczeń Złomiarza:** Karel dostarczał warsztatowi części i wspierał pierwsze naprawy bohatera; więź oparta na zaufaniu i wzajemnej pomocy.
 - **Nera pozostaje w osadzie** i bada zaginięcie; nie znika zamiast Karela. **Boran** zna powiązania transportu 18. Kontakty pochodzenia Tala/Radan/Iwa są odrębne od zaginionego.
 
-### XII.2. Robocze zagrożenie: przepompownia Ostoi
+### XII.2. Zagrożenie: przepompownia Ostoi — SKŁAD WYPRAWY ZATWIERDZONY 2026-12-13
 
-Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw. Ciśnienie spada, zapasy maleją. Karel rusza wraz z niewielką ekipą po części i informacje o zapasowym ujęciu. Ostatni meldunek: „Znaleźliśmy coś przy starej drodze. Wracamy inną trasą. Nie wysyłajcie nikogo za nami”. Następnie znika z grupą; odnajduje się pusty wóz. Odkryty później sabotaż wskazuje, że **awaria i zaginięcie nie są niezależnymi przypadkami**. Dokładni sprawcy, cel sabotażu, los Karela i źródło transportu osiemnaście pozostają tajemnicą do rozpisania i zatwierdzenia.
+**ZATWIERDZONE:** Karel wyrusza z **niewielką ekipą**, a nie samotnie. Towarzysze wyprawy mogą czekać poza kadrem na planszy pożegnania; ich niewidoczność nie oznacza samotnego wyjazdu. Nie ustalono jeszcze liczby członków, ich tożsamości ani losów poszczególnych osób. **Samotny wyjazd i jego alternatywna wersja fabularna są nieaktualne.**
+
+**ROBOCZY POWÓD WYPRAWY:** Ostoja od lat korzysta ze starego systemu pompowania wody, który wymaga napraw. Ciśnienie spada, zapasy maleją. Ekipa Karela ma zdobyć części i informacje o zapasowym ujęciu. Ostatni meldunek: „Znaleźliśmy coś przy starej drodze. Wracamy inną trasą. Nie wysyłajcie nikogo za nami”. Następnie znika z grupą; odnajduje się pusty wóz. Odkryty później sabotaż wskazuje, że **awaria i zaginięcie nie są niezależnymi przypadkami**. Dokładni sprawcy, cel sabotażu, los Karela i źródło transportu osiemnaście pozostają tajemnicą do rozpisania i zatwierdzenia.
 
 **Ochrona mechanik:** niedobór wody jest dramaturgią prologu, **nie** nowym licznikiem realnych godzin, utratą postaci, podatkiem z zasobów ani automatycznym wyłączaniem funkcji osady. Pilność opowieści nie może powodować utraty postępu po nieobecności gracza. Zagrożenie ma być fabularnie wiarygodne i później rozwiązywalne.
 
@@ -771,7 +773,7 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 
 
 ## XXXI. Prolog Ostoi — obowiązujące ustalenia po akceptacji V5 (2026-12-13)
-- **Kanon fabularny:** gracz poznaje Ostoję o świcie, awarię pompy i kryzys wodny; Nera informuje o zaginięciu Karela, Boran znajduje ślad wozu na północnym szlaku. Następnie retrospekcja pokazuje wydarzenia dnia poprzedniego w warsztacie Borana: ostrzeżenie przed starym posterunkiem, rozmowę z Karelem, przygotowanie do drogi, pożegnanie z Nerą i odjazd. Los Karela pozostaje tajemnicą; pierwszym tropem jest północny szlak / stary posterunek.
+- **Kanon fabularny:** gracz poznaje Ostoję o świcie, awarię pompy i kryzys wodny; Nera informuje o zaginięciu Karela, Boran znajduje ślad wozu na północnym szlaku. Następnie retrospekcja pokazuje wydarzenia dnia poprzedniego w warsztacie Borana: ostrzeżenie przed starym posterunkiem, rozmowę z Karelem, przygotowanie do drogi, pożegnanie z Nerą i odjazd **Karela z niewielką ekipą** (pozostali mogą być poza kadrem). Los Karela pozostaje tajemnicą; pierwszym tropem jest północny szlak / stary posterunek.
 - **Zachować zaakceptowane ilustracje:** pierwsza plansza „Powrót do Ostoi”; druga plansza „Ostatni wyjazd Karela” — poprawiona anatomia i proporcje ramion. Starsza grafika Karela z krótkimi rękami jest odrzucona. Nie generować ponownie scen tylko z powodu zmian napisów.
 - **Tekst i oprawa:** polskie napisy są osobną przezroczystą warstwą PNG na ilustracjach z pustymi dymkami; to pozwala poprawiać font, wyśrodkowanie i dialogi niezależnie od obrazu. Po uwagach użytkownika do V4 przyjęto bardziej czytelną typografię oraz korektę krótkich, naturalnych dialogów; napisy V5 są w paczce aktualizatora i oczekują na potwierdzenie publikacji.
 - **Interakcja:** pierwszy prolog jest obowiązkową, osobną pełnoekranową sceną, a nie częścią Postaci. Dwie plansze z łagodnymi filmowymi przejściami, oprawą graficzną ASHEN, blokadą innych zakładek do zakończenia i przyciskiem „Rozpocznij grę” dopiero po planszy 2. Późniejsze odtwarzanie przez Kronikę bez ponownego naliczania nagród i bez zmiany fabuły. Odrzucono obchodzenie prologu poprzez menu.
@@ -782,3 +784,9 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - Użytkownik odrzucił rozmazaną, nienaturalnie rozciągniętą ramkę komiksu oraz zbyt szybkie, niemal automatyczne przejście między planszami; napisy nadal wymagały lepszego centrowania. Zachować zatwierdzone sceny i postacie, poprawić jedynie oprawę oraz osobną warstwę tekstów.
 - **Docelowy efekt:** ostra, nierozciągnięta metalowa ramka w stylu ASHEN, proporcjonalnie wyświetlone ilustracje, dialogi i podpisy z czytelnymi marginesami; przejście między planszami tylko za wyraźną interakcją gracza, z łagodną animacją. Nie stosować samoczynnego przewijania komiksu.
 - **Status:** kod V6 w GitHub, warstwy PNG/JSON V6 przygotowane do publikacji przez użytkownika; weryfikacja końcowa w przeglądarce otwarta.
+
+
+## XXXIII. Jedno obowiązujące ustalenie: skład wyprawy Karela (2026-12-13)
+- **DECYZJA UŻYTKOWNIKA — ZATWIERDZONE:** wariant A. Karel opuszcza Ostoję z niewielką ekipą. Samotny wyjazd jest wersją odrzuconą i nie może służyć jako punkt wyjścia dla dialogów lub kolejnych zadań.
+- Retrospekcyjna plansza z samym Karelem pozostaje poprawna jako fragment pożegnania; członkowie ekipy nie muszą znajdować się w jej kadrze. Zespół i jego losy wymagają dalszego rozwinięcia.
+- **Otwarte, nie kanon:** szczegółowa motywacja wyjazdu (zaopatrzenie / weryfikacja posterunku), skład i losy ekipy, szczegóły „Długu za wodę”. Obowiązuje zatwierdzony kierunek: tajemnica Karela + zagrożenie społeczności.
