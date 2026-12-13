@@ -46,6 +46,46 @@ root.ASHEN_STORY_MILESTONES=Object.freeze({
     unlockLabel:'Odkryto Towarzyszy',
     text:'Po wizycie w garażu poznajesz Towarzyszy Pustkowi i ich rozwój. Dostępność zwierząt nadal zależy od poziomu postaci.'
   }),
+  odkrycie_anomalii:Object.freeze({
+    id:'odkrycie_anomalii',title:'Pustkowia · Sygnał z Anomalii',act:1,source:'discovery',page:'zone',
+    paragraphs:Object.freeze([
+      'Po poznaniu towarzyszy dostrzegasz, że nie wszystkie zagrożenia Pustkowi można wyjaśnić zwykłą walką lub brakiem zapasów.',
+      'Strefa Anomalii prowadzi do odrębnych regionów i historii. Rezonator pomaga rozpocząć poszukiwania, a odkryte artefakty mogą służyć do rozwijania wyposażenia.',
+      'Poznajesz Strefę Anomalii. Możesz do niej wrócić później — nie musisz natychmiast rozpoczynać wyprawy.'
+    ]),
+    unlockLabel:'Odkryto Strefę Anomalii',
+    text:'Po poznaniu Towarzyszy odkrywasz Strefę Anomalii, Rezonator oraz możliwość zdobywania artefaktów.'
+  }),
+  odkrycie_pvp:Object.freeze({
+    id:'odkrycie_pvp',title:'Pustkowia · Inni ocalali',act:1,source:'discovery',page:'pvp',
+    paragraphs:Object.freeze([
+      'Na szlakach żyją także inni ocalali. Nie wszyscy szukają porozumienia — niektórzy mierzą siły w bezpośrednich starciach.',
+      'W PvP sprawdzisz przeciwników i wyniki walk. Rozgrywka z prawdziwymi graczami wymaga połączenia z kontem online.',
+      'Poznajesz PvP. Nie musisz od razu walczyć ani rezygnować z dotychczasowych wypraw.'
+    ]),
+    unlockLabel:'Odkryto PvP',
+    text:'Po Strefie Anomalii poznajesz system PvP. Do walk online wymagane jest połączenie z kontem.'
+  }),
+  odkrycie_frakcji:Object.freeze({
+    id:'odkrycie_frakcji',title:'Pustkowia · Siła wspólnoty',act:1,source:'discovery',page:'clans',
+    paragraphs:Object.freeze([
+      'Samotny ocalony może zajść daleko, lecz nie wszystkie wyzwania warto podejmować bez wsparcia.',
+      'Frakcje pozwalają jednoczyć graczy. Członkostwo otwiera drogę do współpracy i wspólnych wypraw, lecz nie jest warunkiem poznawania głównej historii.',
+      'Poznajesz Frakcje. Decyzję o dołączeniu do innych możesz podjąć we własnym tempie.'
+    ]),
+    unlockLabel:'Odkryto Frakcje',
+    text:'Po odkryciu PvP poznajesz Frakcje, grupy graczy i wspólne cele.'
+  }),
+  odkrycie_ekspedycji:Object.freeze({
+    id:'odkrycie_ekspedycji',title:'Pustkowia · Wspólny cel',act:1,source:'discovery',page:'expeditions',
+    paragraphs:Object.freeze([
+      'Niektórych przeciwników nie da się bezpiecznie pokonać w pojedynkę. Wtedy potrzebni są inni członkowie frakcji.',
+      'Ekspedycje pozwalają wspólnie mierzyć się z potężnymi zagrożeniami. Uczestnicy przygotowują wyposażenie, a wynik pojawia się o wyznaczonej godzinie.',
+      'Poznajesz Ekspedycje. Udział wymaga spełnienia warunków frakcyjnych i dostępnego połączenia online.'
+    ]),
+    unlockLabel:'Odkryto Ekspedycje',
+    text:'Po poznaniu Frakcji odkrywasz Ekspedycje. Udział zależy od członkostwa i istniejących reguł gry.'
+  }),
   arena_1:Object.freeze({
     id:'arena_1',title:'Pusta brama · Początek poszukiwań',act:1,source:'arena',stage:1,
     text:'Po pierwszym starciu na północnym szlaku Nera zatrzymuje grupę. Ors rozpoznaje drogę, którą wracali z Daganem do Ostoi. Karel i Teren nadal nie dają znaku życia. W oddali, za pękniętym wiaduktem, widać opuszczony wóz. Trzeba sprawdzić, co zostało przy nim po powrocie ocalałych.'
