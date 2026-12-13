@@ -714,3 +714,11 @@
 - **KOD:** game.js `302e624` — oddzielne klasy sekcji pochodzenie/specjalizacja; usunięto grafiki 3 archetypów z sekcji specjalizacji, ponieważ wygląd mamy mieć wyłącznie kobieta/mężczyzna. CSS `a068bb0` — tekstowe karty zwarte, bez pustych 560px. HTML `0f1dc27` — zmienione wersje cache `game.js` i `style.css`.
 - **ZAKRES:** tylko wygląd kreatora, bez zmian premii, zapisów, fabuły, walk, Supabase; dwie zaakceptowane sylwetki nadal wymagają osobnych plików graficznych i podłączenia.
 - **WERYFIKACJA:** pobrany kod i składnia JS PASS, klasy CSS obecne i liczba nawiasów CSS się zgadza. **Brak testu w przeglądarce / wizualnego QA / incognito.** Sprawdzić nową postać, zaznaczanie pochodzenia i specjalizacji, mobile, brak czarnego ekranu.
+
+
+### 2026-12-13 — opisy kreatora bez tymczasowych liczb, portrety przygotowane (CZĘŚCIOWE WDROŻENIE)
+- **Kod:** game.js commit `08a9b84` — usunięto z interfejsu tworzenia postaci opisy roboczych premii startowych +1/+2 oraz uwagę „Balans tych premii dopracujemy później”. Wewnętrzne premie niezmienione; przyszłe % od bazy treningu pozostają do ustalenia.
+- **Odświeżanie:** index.html commit `27d89fb` — nowy token wersji game.js.
+- **Przygotowano wizualnie dwa pliki portretowe** przez kadrowanie zaakceptowanej planszy „ASHEN — BOHATEROWIE ŚWIATA” (mężczyzna, kobieta); wyeksportowano dwa obrazy WebP i ZIP. **Nie dodano tych binarnych assetów do GitHub Pages**, toteż wybór płci nadal nie pokazuje ich w grze.
+- **Do zrobienia:** opublikować pliki portretów do repozytorium, zintegrować widok płci, przetestować przełączanie i wyrównanie kadrów, łącznie z mobile. Nie przedstawiać tego etapu jako w całości zakończonego.
+- **Stan testów:** brak testów runtime; bez ingerencji w Supabase i istniejące profile.
