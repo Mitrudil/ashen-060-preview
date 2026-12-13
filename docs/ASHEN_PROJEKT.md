@@ -910,19 +910,26 @@
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** na pierwszy ostrożny zwiad na północnym szlaku wychodzą **Nera, postać gracza i Ors**. Nera prowadzi poszukiwania, Ors wspiera je jako ochroniarz i uczestnik poprzedniej wyprawy znający teren, a gracz towarzyszy im w śledztwie. Nera podczas poszukiwań odnajduje porzucony wóz.
 - **DAGAN POZOSTAJE W OSTOI:** odpoczywa po powrocie i może przekazać dodatkowe informacje Boranowi; nie uczestniczy w pierwszym zwiadzie. Boran kontynuuje zabezpieczanie wody i awaryjne prace przy przepompowni.
 - **WYCOFANE KONKURENCYJNE WERSJE:** pierwszy zwiad Nera + gracz + Dagan lub Nera + gracz bez trzeciej osoby. Nie wprowadzać ich do bieżącego kanonu.
-- **ZATWIERDZONE (decyzja nr 19):** ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu oraz nierozpoznany znak na metalowym elemencie. **ZATWIERDZONE (decyzja nr 20):** znak należy do organizacji kontrolującej wodę powiązanej z dawnymi wspólnikami Karela. **NADAL OTWARTE:** nazwa organizacji, wygląd znaku, dalszy przebieg zwiadu, dialogi i forma zadania, sposób przejścia do ratowania Terena. Bez niezatwierdzonego rozstrzygania tych scen.
+- **ZATWIERDZONE (decyzja nr 19):** ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu oraz nierozpoznany znak na metalowym elemencie. **ZATWIERDZONE (decyzja nr 20):** znak należy do organizacji kontrolującej wodę powiązanej z dawnymi wspólnikami Karela. **ZATWIERDZONA NAZWA (decyzja nr 21): Straż Źródeł. NADAL OTWARTE:** wygląd znaku, dalszy przebieg zwiadu, dialogi i forma zadania, sposób przejścia do ratowania Terena. Bez niezatwierdzonego rozstrzygania tych scen.
 - **STAN:** tylko dokumentacja; bez zmian działającego buildu, komiksu, assetów, zapisów ani Supabase.
 
 ### 2026-12-13 — DECYZJA NR 19: ŚLADY WALKI I TAJEMNICZY ZNAK PRZY WOZIE
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** zwiad **Nera + gracz + Ors** odkrywa przy pozostawionym na północnym szlaku wozie **ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu oraz charakterystyczny nieznany znak na metalowym elemencie**. Nera nie rozpoznaje symbolu; Ors podejrzewa, że obcy mogli kogoś zabrać. **Nie ma jeszcze dowodu, kto walczył lub co stało się z Karelem**.
 - **CIĄGŁOŚĆ:** Dagan i Ors wcześniej porzucili wóz, wracając pieszo do Ostoi. Nie widzieli na pewno porwania Terena, nie wiedzą o dawnych wspólnikach Karela; ich wiedza pozostaje ograniczona. Obecność śladów nie może być retroaktywnie przypisana do zeznań powracających.
 - **WYCOFANE KONKURENCYJNE WERSJE:** brak śladów walki i zniknięta skrzynia narzędziowa jako główne znalezisko; znaleziony przy wozie uszkodzony nadajnik i urwana wiadomość jako główne znalezisko. Wątek radiowy/Transportu 18 pozostaje osobnym roboczym elementem i nie jest przez to skasowany.
-- **ZATWIERDZONE (decyzja nr 20):** znak należy do organizacji kontrolującej wodę związanej z dawnymi wspólnikami Karela. **OTWARTE:** pochodzenie łusek i ciężkiego pojazdu, nazwa i wygląd symbolu, dalszy trop, nowe dialogi oraz sceny komiksu. Starsze wersje dialogów Nery mówiące, że „nie było śladów”, muszą zostać zastąpione przed implementacją.
+- **ZATWIERDZONE (decyzja nr 20):** znak należy do organizacji kontrolującej wodę związanej z dawnymi wspólnikami Karela. **ZATWIERDZONA NAZWA (decyzja nr 21): Straż Źródeł. OTWARTE:** pochodzenie łusek i ciężkiego pojazdu, wygląd symbolu, dalszy trop, nowe dialogi oraz sceny komiksu. Starsze wersje dialogów Nery mówiące, że „nie było śladów”, muszą zostać zastąpione przed implementacją.
 - **STAN:** tylko dokumentacja; bez zmian gry, komiksu, grafik, zapisów ani Supabase.
 
 ### 2026-12-13 — DECYZJA NR 20: ZNAK ORGANIZACJI KONTROLUJĄCEJ WODĘ
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** znak odnaleziony przez Nerę, gracza i Orsa przy porzuconym wozie **należy do organizacji kontrolującej wodę**, powiązanej z **dawnymi wspólnikami Karela**. To ludzie odpowiedzialni za sabotaż przepompowni i próbę podporządkowania Ostoi. Znak może powracać jako trop w kolejnych lokacjach.
 - **PERSPEKTYWA BOHATERÓW:** podczas pierwszego zwiadu Nera, Ors i gracz **nie znają jeszcze znaczenia symbolu** ani jego związku z Karelem. Nie wolno ujawnić spisku w pierwszym znalezisku; wiedza autora i gracza nie jest tożsama z wiedzą bohatera.
 - **WYCOFANE KONKURENCYJNE WERSJE:** symbol dawnej jednostki transportowej jako główne znaczenie; osobisty znak pojedynczego najemnika/dowódcy. Transport 18 nadal stanowi odrębny, roboczy wątek fabularny.
-- **DO DECYZJI:** nazwa organizacji, forma symbolu, jak i kiedy bohaterowie poznają jego znaczenie, konkretni członkowie oraz dalszy trop po wozie.
+- **ZATWIERDZONA NAZWA (decyzja nr 21): Straż Źródeł. DO DECYZJI:** forma symbolu, jak i kiedy bohaterowie poznają jego znaczenie, konkretni członkowie oraz dalszy trop po wozie.
 - **STAN:** tylko dokumentacja; bez zmian buildu gry, komiksu, grafik, save'ów i Supabase.
+
+### 2026-12-13 — DECYZJA NR 21: STRAŻ ŹRÓDEŁ
+- **WARIANT B ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** organizacja powiązana z dawnymi wspólnikami Karela, kontrolująca wodę i odpowiedzialna za sabotaż Ostoi nazywa się **Straż Źródeł**. Publiczna nazwa sugeruje ochronę ujęć i dostaw, ale organizacja w rzeczywistości monopolizuje dostęp do wody i wykorzystuje zależność osad do ich podporządkowania.
+- **ZNACZENIE ZNAKU:** insygnium znalezione przy porzuconym wozie należy do **Straży Źródeł**. Nera, Ors i gracz nie znają jeszcze jego znaczenia na etapie pierwszego zwiadu; nie zdradzać związku z Karelem przed właściwym odkryciem.
+- **WYCOFANE KONKURENCYJNE NAZWY:** „Żelazny Przepływ” i „Syndykat Studni”. Nie traktować ich jako alternatywnego aktywnego kanonu.
+- **NADAL DO DECYZJI:** wygląd symbolu, struktura grupy, przywódcy, sposób ujawnienia nazwy podczas śledztwa i dalsze sceny Aktu I.
+- **STAN:** tylko dokumentacja; bez zmian kodu gry, assetów, komiksu, zapisów ani Supabase.
