@@ -114,3 +114,8 @@ Przed przejściem do nowego czatu lub po istotnej zmianie trzeba aktualizować t
 ## Spodnie z brezentu `base-09-09` — ZATWIERDZONE
 - Użytkownik jednoznacznie zaakceptował grafikę Spodni z brezentu: **„akceptujemy”**. Proste, zniszczone brązowo-oliwkowe spodnie robocze z grubego brezentu, naszywanymi łatami i bez taktycznego opancerzenia, na ciemnym tle. Jest to **finalny wybór ilustracji**, ale nie oznacza jeszcze podłączenia grafiki do gry ani publikacji pliku na GitHubie. Obraz znajduje się w bieżącym czacie.
 - Następne niezilustrowane pozycje z audytu (po odłożonej broni): buty `base-10-06` Trzewiki skórzane, `base-10-07` Buty hutnicze, `base-10-08` Buty zwiadu, `base-10-09` Buty szturmowe; trzy grafiki głowy do późniejszego powrotu.
+
+## Buty — stan po Trzewikach skórzanych (`base-10-06`)
+- Użytkownik odpowiedział **„ok”** po grafice `base-10-06` Trzewiki skórzane, co w zwyczajowym sposobie pracy oznacza akceptację i przejście dalej. Obraz w bieżącym czacie; **nie został jeszcze opublikowany ani podpięty do gry**.
+- Dwie następne próby `base-10-07` Buty hutnicze nie powiodły się koncepcyjnie: generator stworzył niemal kopie wcześniejszych wojskowych sznurowanych butów z oznaczeniem A, zamiast wyróżniającego się obuwia przemysłowego. **Nie uznawać ich za zatwierdzone.**
+- Docelowe Buty hutnicze powinny różnić się konstrukcją od skórzanych trzewików: ciężkie przemysłowe obuwie z osłoną śródstopia, metalowymi noskami, prostszym zapięciem, bez powtarzanych wojskowych sznurowadeł i logotypu A. Nie dodawać niemal identycznych duplikatów.
