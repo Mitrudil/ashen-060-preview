@@ -811,19 +811,25 @@
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** Karel kiedyś przekazał mapy/kody infrastruktury wodnej za lekarstwa dla bliskiej osoby, a dawni wspólnicy wykorzystali je do kontrolowania osad. Karel świadomie pomaga w **początkowym sabotażu** systemu wody Ostoi, wierząc, że awaria będzie kontrolowana; po odkryciu planu trwałego przejęcia osady próbuje powstrzymać sprawców i naprawić winę.
 - **ODRZUCONY WARIANT:** Karel niewinny bieżącego sabotażu. Nie przywracać go jako alternatywnej obowiązującej fabuły.
 - **BEZ ZMIANY:** oficjalna zaopatrzeniowa wyprawa z niewielką ekipą, prawda odsłaniana stopniowo, wspólna historia Aktu I.
-- **ZATWIERDZONA CHRONOLOGIA (decyzja nr 4):** Karel poznaje prawdę i zmienia stronę dopiero podczas wyprawy. **ZATWIERDZONE DECYZJĄ NR 5:** pierwotny ukryty cel to tajne spotkanie z dawnymi wspólnikami; na nim wychodzi na jaw plan przejęcia Ostoi. **NADAL ROBOCZE:** przebieg i lokalizacja spotkania, organizatorzy, wiedza i losy ekipy, konkretne sceny i końcowy wybór gracza. Zatwierdzenie rdzenia nie oznacza zatwierdzenia wszystkich wersji dialogów i epilogów.
+- **ZATWIERDZONA CHRONOLOGIA (decyzja nr 4):** Karel poznaje prawdę i zmienia stronę dopiero podczas wyprawy. **ZATWIERDZONE DECYZJĄ NR 5:** pierwotny ukryty cel to tajne spotkanie z dawnymi wspólnikami; na nim wychodzi na jaw plan przejęcia Ostoi. **ZATWIERDZONE (decyzja nr 6):** dokładnie jeden członek ekipy przypadkowo odkrywa część tajemnicy, bez poznania całej prawdy. **NADAL ROBOCZE:** tożsamość i los świadka, przebieg i lokalizacja spotkania, organizatorzy, losy pozostałych członków, konkretne sceny i końcowy wybór gracza. Zatwierdzenie rdzenia nie oznacza zatwierdzenia wszystkich wersji dialogów i epilogów.
 - **STAN:** tylko dokumentacja, bez zmian gry i Supabase.
 
 ### 2026-12-13 — DECYZJA NR 4: ZWROT KARELA NASTĘPUJE PODCZAS WYPRAWY
 - **WARIANT B ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** przed wyjazdem Karel nadal wierzy dawnym wspólnikom, że awaria wodna Ostoi będzie kontrolowana. Wyrusza z niewielką ekipą oficjalnie po części i informacje o zapasowym ujęciu wody; ma już własny ukryty cel, lecz nie jest nim jeszcze powstrzymanie znanego mu planu przejęcia osady.
 - **DOPIERO NA SZLAKU** poznaje zamiar trwałego podporządkowania Ostoi. Wtedy postanawia zdradzić dawnych wspólników, przeszkodzić im i naprawić szkody po własnym sabotażu.
 - **ODRZUCONE:** Karel wiedział o prawdziwym planie jeszcze przed opuszczeniem Ostoi. Nie przywracać tej chronologii w komiksie ani w zadaniach.
-- **ROZSTRZYGNIĘTE DECYZJĄ NR 5:** prawdę Karel poznaje podczas tajnego spotkania z dawnymi wspólnikami. **DO DECYZJI:** czy i kto z ekipy poznaje jego sekret, losy towarzyszy oraz konkretne działania po zmianie strony.
+- **ROZSTRZYGNIĘTE DECYZJĄ NR 5:** prawdę Karel poznaje podczas tajnego spotkania z dawnymi wspólnikami. **ZATWIERDZONE (decyzja nr 6):** jeden członek ekipy przypadkowo poznaje część sekretu Karela, nie pełną prawdę. **DO DECYZJI:** jego tożsamość i los, losy pozostałych towarzyszy oraz konkretne działania po zmianie strony.
 - **STAN:** aktualizacja wyłącznie dokumentacyjna; kod gry, grafiki, zapisy i Supabase bez zmian.
 
 ### 2026-12-13 — DECYZJA NR 5: TAJNE SPOTKANIE Z DAWNYMI WSPÓLNIKAMI
 - **UŻYTKOWNIK ZATWIERDZIŁ WARIANT A:** Oficjalnie zaopatrzeniowa wyprawa Karela z niewielką ekipą ma ukryty drugi cel: Karel planuje **tajne spotkanie z dawnymi wspólnikami**. Chce przekazać informacje potrzebne do dokończenia pozornie kontrolowanej awarii i liczy na nowe dostawy wody oraz części dla Ostoi.
 - **ZWROT:** na tym spotkaniu odkrywa prawdziwy plan trwałego podporządkowania osady i dopiero wtedy decyduje się zdradzić wspólników, by naprawić winę.
 - **WYCOFANA ALTERNATYWA:** samodzielna manipulacja infrastrukturą na szlaku jako pierwotny tajny cel. Nie przywracać jej w scenariuszu jako równorzędnej wersji.
-- **OTWARTE:** miejsce spotkania, świadkowie z ekipy, losy towarzyszy, dokładny przebieg zdobywania dowodów i późniejszego starcia. Wczesny komiks ma nie zdradzać tajemnicy.
+- **ZATWIERDZONE (decyzja nr 6):** jeden niepełny świadek w ekipie. **OTWARTE:** miejsce spotkania, tożsamość i los świadka, losy pozostałych towarzyszy, dokładny przebieg zdobywania dowodów i późniejszego starcia. Wczesny komiks ma nie zdradzać tajemnicy.
 - **STAN:** zmiana tylko dokumentacji, bez publikacji nowych dialogów, grafik lub zmian zapisów gry.
+
+### 2026-12-13 — DECYZJA NR 6: JEDEN CZŁONEK EKIPY JEST NIEPEŁNYM ŚWIADKIEM
+- **UŻYTKOWNIK ZATWIERDZIŁ WARIANT A:** dokładnie jeden uczestnik wyprawy Karela przypadkiem widzi tajne spotkanie lub słyszy jego fragment. Wie, że Karel ukrywa część działań, ale **nie poznaje pełnej prawdy** o sabotażu. Jego częściowa wiedza może później stać się tropem w śledztwie Aktu I.
+- **NIEAKTUALNE KONKURENCYJNE WERSJE:** nikt z ekipy nie odkrywa niczego; cała ekipa zostaje wtajemniczona. Nie przywracać tych wersji w nowych scenach.
+- **OTWARTE:** imię i rola świadka, treść usłyszanego fragmentu, przeżycie/los świadka, los innych członków ekipy, kiedy informacja dociera do gracza. Brak automatycznego założenia, że świadek przeżył lub zginął.
+- **STAN:** tylko dokumentacja. Żadnych zmian builda, grafik, save'ów ani Supabase.
