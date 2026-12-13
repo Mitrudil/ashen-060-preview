@@ -602,7 +602,7 @@
 
 ### 2026-12-12 — motywacja prologu: zaginiony bliski + zagrożona osada (ZATWIERDZONY KIERUNEK)
 - **ZATWIERDZONE:** początek ASHEN łączy osobiste zaginięcie ważnej postaci z zagrożeniem dla osady, a zdarzenia są fabularnie powiązane. Trzy pochodzenia pozostają osobne, ale wszystkie prowadzą do jednego kanonu świata. Nie narzucać graczowi relacji rodzinnej lub romantycznej ani jednego archetypu bojowego.
-- **ZATWIERDZONE (kierunek, uzupełniony decyzją 2026-12-13):** zwiadowca **Karel** jest bliskim znajomym bohatera na sposób zależny od pochodzenia i znika po wyjeździe **z niewielką ekipą**, nigdy jako samotny podróżnik. **ZATWIERDZONE (2026-12-13):** oficjalny cel wyjazdu to zdobycie części do przepompowni i informacji o zapasowym ujęciu wody; Karel ukrywa dodatkowy cel, którego treść wymaga osobnego zatwierdzenia. **ROBOCZE:** szczegóły awarii, sabotażu i powiązań Transportu 18. Nie przedstawiać oficjalnej wyprawy jako misji rozpoznania posterunku.
+- **ZATWIERDZONE (kierunek, uzupełniony decyzją 2026-12-13):** zwiadowca **Karel** jest bliskim znajomym bohatera na sposób zależny od pochodzenia i znika po wyjeździe **z niewielką ekipą**, nigdy jako samotny podróżnik. **ZATWIERDZONE (2026-12-13):** oficjalny cel wyjazdu to zdobycie części do przepompowni i informacji o zapasowym ujęciu wody; Karel ukrywa **zatwierdzony cel: tajne spotkanie z dawnymi wspólnikami podczas wyprawy**. Zamierza przekazać im informacje potrzebne do zakończenia pozornie kontrolowanej awarii i liczy na dostawy wody i części dla osady; dopiero na spotkaniu poznaje prawdziwy plan przejęcia Ostoi. **ROBOCZE:** szczegóły awarii, sabotażu i powiązań Transportu 18. Nie przedstawiać oficjalnej wyprawy jako misji rozpoznania posterunku.
 - **SZCZEGÓŁOWY SCENARIUSZ:** `docs/ASHEN_BIBLIA_SWIATA.md` rozdział XII. Nie używać rzeczywistego licznika czasu ani kary za nieobecność gracza do wymuszania ratowania osady; istniejące pierwsze Starcie, Wyprawy, RNG łupów, zapisy i chmura bez zmian.
 - **OTWARTE:** los Karela, sprawcy sabotażu, cel przejęcia infrastruktury, tempo odkrywania dokumentów, fabularny finał Aktu I oraz wszystkie dialogi i finalne nazwy.
 - **STAN:** aktualizacja dokumentacji koncepcyjnej wyłącznie; brak wdrożenia do Build 281 i brak testów runtime.
@@ -797,13 +797,13 @@
 
 ### 2026-12-13 — ROZSTRZYGNIĘCIE KANONU: KAREL WYRUSZA Z NIEWIELKĄ EKIPĄ
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** Karel nie jedzie sam, lecz z niewielką ekipą. Na planszy pożegnania pozostali mogą czekać poza kadrem; nie trzeba regenerować ilustracji. Wariant samotnego wyjazdu **odrzucony jako nieaktualny**.
-- Skład wyprawy jest zatwierdzony; **oficjalny cel zaopatrzeniowy i ukryty drugi cel Karela zostały zatwierdzone osobną decyzją nr 2**. Nadal robocze pozostają konkretna treść sekretu, rola posterunku, losy członków i szczegóły „Długu za wodę”.
+- Skład wyprawy jest zatwierdzony; **oficjalny cel zaopatrzeniowy i ukryty drugi cel Karela zostały zatwierdzone osobną decyzją nr 2**. Pierwotny sekret (tajne spotkanie) i rdzeń „Długu za wodę” są zatwierdzone; nadal robocze pozostają miejsce spotkania, rola posterunku i losy członków ekipy.
 - Aktualizacja wyłącznie dokumentacyjna; **bez zmian kodu gry, assetów, zapisów ani Supabase**. Historyczne commity pozostają dostępnym archiwum, a obowiązujący kanon podaje jednoznacznie rozdział XII.2 i najnowsza decyzja.
 
 
 ### 2026-12-13 — DECYZJA NR 2: OFICJALNIE ZAOPATRZENIE, NIEJAWNIE DRUGI CEL
 - **UŻYTKOWNIK ZATWIERDZIŁ WARIANT A:** Karel i niewielka ekipa wyruszają zdobyć części do przepompowni oraz informacje o zapasowym ujęciu. To publiczny, wiarygodny cel wyprawy.
-- **ZATWIERDZONE DECYZJĄ NR 3:** ukryty drugi cel Karela jest związany z jego dawną współpracą przy infrastrukturze wodnej, świadomym udziałem w pierwszym etapie sabotażu Ostoi i późniejszą próbą naprawienia winy. **Nadal do decyzji:** konkretne działania podczas wyprawy i powiązania z posterunkiem / Transportem 18. Nie zdradzać sekretu w prologu.
+- **ZATWIERDZONE DECYZJĄ NR 3:** ukryty drugi cel Karela jest związany z jego dawną współpracą przy infrastrukturze wodnej, świadomym udziałem w pierwszym etapie sabotażu Ostoi i późniejszą próbą naprawienia winy. **ZATWIERDZONE DECYZJĄ NR 5:** tajne spotkanie z dawnymi wspólnikami, na którym Karel poznaje rzeczywisty plan przejęcia Ostoi. **Nadal do decyzji:** dokładny przebieg i miejsce spotkania, świadkowie oraz powiązania z posterunkiem / Transportem 18. Nie zdradzać sekretu w prologu.
 - **WYCOFANA ALTERNATYWA:** od początku oficjalnie misja zwiadowcza do starego posterunku; posterunek pozostaje możliwym tropem później.
 - **STAN:** wyłącznie dokumentacja; bez zmian Build 281, dialogów w grze, grafik, zapisów lub Supabase. Obowiązujące ustalenie zapisano też w Biblii świata, rozdział XII.2.
 
@@ -811,12 +811,19 @@
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** Karel kiedyś przekazał mapy/kody infrastruktury wodnej za lekarstwa dla bliskiej osoby, a dawni wspólnicy wykorzystali je do kontrolowania osad. Karel świadomie pomaga w **początkowym sabotażu** systemu wody Ostoi, wierząc, że awaria będzie kontrolowana; po odkryciu planu trwałego przejęcia osady próbuje powstrzymać sprawców i naprawić winę.
 - **ODRZUCONY WARIANT:** Karel niewinny bieżącego sabotażu. Nie przywracać go jako alternatywnej obowiązującej fabuły.
 - **BEZ ZMIANY:** oficjalna zaopatrzeniowa wyprawa z niewielką ekipą, prawda odsłaniana stopniowo, wspólna historia Aktu I.
-- **ZATWIERDZONA CHRONOLOGIA (decyzja nr 4):** Karel poznaje prawdę i zmienia stronę dopiero podczas wyprawy. **NADAL ROBOCZE:** dokładny początkowy ukryty cel, sposób odkrycia oszustwa, organizatorzy, losy ekipy, konkretne sceny i końcowy wybór gracza. Zatwierdzenie rdzenia nie oznacza zatwierdzenia wszystkich wersji dialogów i epilogów.
+- **ZATWIERDZONA CHRONOLOGIA (decyzja nr 4):** Karel poznaje prawdę i zmienia stronę dopiero podczas wyprawy. **ZATWIERDZONE DECYZJĄ NR 5:** pierwotny ukryty cel to tajne spotkanie z dawnymi wspólnikami; na nim wychodzi na jaw plan przejęcia Ostoi. **NADAL ROBOCZE:** przebieg i lokalizacja spotkania, organizatorzy, wiedza i losy ekipy, konkretne sceny i końcowy wybór gracza. Zatwierdzenie rdzenia nie oznacza zatwierdzenia wszystkich wersji dialogów i epilogów.
 - **STAN:** tylko dokumentacja, bez zmian gry i Supabase.
 
 ### 2026-12-13 — DECYZJA NR 4: ZWROT KARELA NASTĘPUJE PODCZAS WYPRAWY
 - **WARIANT B ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** przed wyjazdem Karel nadal wierzy dawnym wspólnikom, że awaria wodna Ostoi będzie kontrolowana. Wyrusza z niewielką ekipą oficjalnie po części i informacje o zapasowym ujęciu wody; ma już własny ukryty cel, lecz nie jest nim jeszcze powstrzymanie znanego mu planu przejęcia osady.
 - **DOPIERO NA SZLAKU** poznaje zamiar trwałego podporządkowania Ostoi. Wtedy postanawia zdradzić dawnych wspólników, przeszkodzić im i naprawić szkody po własnym sabotażu.
 - **ODRZUCONE:** Karel wiedział o prawdziwym planie jeszcze przed opuszczeniem Ostoi. Nie przywracać tej chronologii w komiksie ani w zadaniach.
-- **DO DECYZJI:** co ujawnia prawdę w trakcie wyprawy, czy i kto z ekipy poznaje sekret Karela, jej losy oraz konkretne działania po zwrocie.
+- **ROZSTRZYGNIĘTE DECYZJĄ NR 5:** prawdę Karel poznaje podczas tajnego spotkania z dawnymi wspólnikami. **DO DECYZJI:** czy i kto z ekipy poznaje jego sekret, losy towarzyszy oraz konkretne działania po zmianie strony.
 - **STAN:** aktualizacja wyłącznie dokumentacyjna; kod gry, grafiki, zapisy i Supabase bez zmian.
+
+### 2026-12-13 — DECYZJA NR 5: TAJNE SPOTKANIE Z DAWNYMI WSPÓLNIKAMI
+- **UŻYTKOWNIK ZATWIERDZIŁ WARIANT A:** Oficjalnie zaopatrzeniowa wyprawa Karela z niewielką ekipą ma ukryty drugi cel: Karel planuje **tajne spotkanie z dawnymi wspólnikami**. Chce przekazać informacje potrzebne do dokończenia pozornie kontrolowanej awarii i liczy na nowe dostawy wody oraz części dla Ostoi.
+- **ZWROT:** na tym spotkaniu odkrywa prawdziwy plan trwałego podporządkowania osady i dopiero wtedy decyduje się zdradzić wspólników, by naprawić winę.
+- **WYCOFANA ALTERNATYWA:** samodzielna manipulacja infrastrukturą na szlaku jako pierwotny tajny cel. Nie przywracać jej w scenariuszu jako równorzędnej wersji.
+- **OTWARTE:** miejsce spotkania, świadkowie z ekipy, losy towarzyszy, dokładny przebieg zdobywania dowodów i późniejszego starcia. Wczesny komiks ma nie zdradzać tajemnicy.
+- **STAN:** zmiana tylko dokumentacji, bez publikacji nowych dialogów, grafik lub zmian zapisów gry.
