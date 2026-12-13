@@ -2,6 +2,10 @@
 (function(root){
 'use strict';
 root.ASHEN_STORY_MILESTONES=Object.freeze({
+  mission_first:Object.freeze({
+    id:'mission_first',title:'Północny szlak · Pierwszy trop',act:1,source:'mission',
+    text:'Po pierwszej wyprawie wracasz do Ostoi. Nadal nie wiadomo, gdzie zaginął Karel, lecz dalszych odpowiedzi trzeba szukać na północnym szlaku. Przed Tobą niebezpieczna droga i pierwsze Starcia.'
+  }),
   arena_1:Object.freeze({
     id:'arena_1',title:'Pusta brama · Początek poszukiwań',act:1,source:'arena',stage:1,
     text:'Po pierwszym starciu na północnym szlaku Nera zatrzymuje grupę. Ors rozpoznaje drogę, którą wracali z Daganem do Ostoi. Karel i Teren nadal nie dają znaku życia. W oddali, za pękniętym wiaduktem, widać opuszczony wóz. Trzeba sprawdzić, co zostało przy nim po powrocie ocalałych.'
