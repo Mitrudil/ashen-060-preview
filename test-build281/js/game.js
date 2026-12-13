@@ -2058,7 +2058,7 @@ function startArenaFight(number){
  }
  state.xp+=xp;state.scrap+=scrap;state.credits+=credits;
  if(firstWin)storyUnlockFromArena(number);
- if(firstWin&&number===1&&state.tutorial&&state.tutorial.step!=='done')state.tutorial.fullUnlocked=true;
+ // Zwycięstwo w Starciu 1 otwiera Kronikę przez zapisany kamień milowy, nie cały świat.
  state.battles++;if(result.won)state.wins++;
  if(result.won)gainCompanionXp(firstWin?Math.min(20,5+Math.floor(number/4)):Math.max(1,Math.floor(Math.min(20,5+Math.floor(number/4))*.25)));
  const levels=result.won?levelUp():0;
@@ -3378,6 +3378,7 @@ function finish(){
   if(result.won)gainCompanionXp(({ruins:12,hospital:23,outpost:35}[loc.id]||12));
  let levels=levelUp();const story=storyForExpedition(loc.id);state.reports.unshift({equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date().toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels});
  state.reports=state.reports.slice(0,30);state.mission=null;state.missionOutcomePending=true;
+ storyUnlockFirstMission(); // Pierwszy powrót: także przy porażce; jednorazowy wpis fabularny.
  if(tutorialActive()&&state.tutorial.step==='waiting'&&state.tutorial.firstMissionStarted&&!state.tutorial.firstMissionCompleted){state.tutorial.firstMissionCompleted=true;state.tutorial.step='loot';state.tutorial.openCombat=true;ashenTourDeferred=null;ashenTourWaitAcknowledged=false;}
  message=''; // Pełny raport wyprawy jest już wyświetlany na ekranie Wypraw.
  save()
@@ -3573,6 +3574,15 @@ function storySceneData(){
  x.pending=x.pending.filter(id=>Object.hasOwn(window.ASHEN_STORY_MILESTONES||{},id)&&x.unlocked[id]&&!x.read[id]);
  return x;
 }
+function storyUnlockFirstMission(){
+ const id='mission_first',scene=window.ASHEN_STORY_MILESTONES?.[id];
+ if(!scene)return false;
+ const x=storySceneData();
+ if(x.unlocked[id])return false;
+ x.unlocked[id]=true;
+ if(!x.pending.includes(id))x.pending.push(id);
+ return true;
+}
 function storyUnlockFromArena(number){
  const id='arena_'+number,scene=window.ASHEN_STORY_MILESTONES?.[id];
  if(!scene)return false;
@@ -3641,15 +3651,16 @@ function tutorialStage(){
  return TUTORIAL_CORE_STEPS.includes(state.tutorial.step)?state.tutorial.step:null;
 }
 function tutorialBasicUnlocked(){
- const t=state.tutorial;
- if(!t||t.step==='done'||!state.storyIntroSeen)return true;
- return !!t.basicFinished||!!t.openCombat||['loot','loot-inventory'].includes(t.step);
+ return !!storySceneData().unlocked.mission_first;
 }
 function tutorialPageAllowed(target){
- if(!state?.created||!state.tutorial||state.tutorial.step==='done'||!state.storyIntroSeen)return true;
+ if(!state?.created||!state.storyIntroSeen)return true;
  if(['character','inventory','missions'].includes(target))return true;
- if(['arena','chronicle'].includes(target))return tutorialBasicUnlocked();
- return !!state.tutorial.fullUnlocked;
+ if(target==='arena')return tutorialBasicUnlocked();
+ if(target==='chronicle')return !!storySceneData().unlocked.arena_1;
+ // Kolejne etapy odkrywania wymagają zatwierdzonego planu fabularnego;
+ // dotychczasowe konta testowe mogą mieć już odblokowany system.
+ return !!state.tutorial?.fullUnlocked;
 }
 function tutorialBanner(){return ''}
 function removeTutorialOverlay(){document.getElementById('ashen-tour-root')?.remove()}
@@ -3674,8 +3685,6 @@ function tutorialAction(action){
  const completeModule=()=>{
   if(!t.guides||typeof t.guides!=='object')t.guides={};
   t.guides[page]=true;
-  // After first visiting Starcia, the player may explore the remaining menu freely.
-  if(page==='arena')t.fullUnlocked=true;
   ashenTourDeferred=null;removeTutorialOverlay();save();render();
  };
  if(action==='skip'){
@@ -3688,7 +3697,7 @@ function tutorialAction(action){
   if(['inventory','equipment'].includes(step)){t.guides={...(t.guides||{}),inventory:true};}
   if(['mission','waiting','loot','loot-inventory'].includes(step)){t.guides={...(t.guides||{}),missions:true};}
   t.step=upcoming;
-  if(upcoming==='explore'){t.basicFinished=true;t.openCombat=true;}
+  if(upcoming==='explore'){t.basicFinished=true;}
   ashenTourDeferred=null;
   if(TUTORIAL_TOUR[upcoming])setPage(TUTORIAL_TOUR[upcoming].page);
   removeTutorialOverlay();save();render();return;
@@ -6306,7 +6315,7 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(page==='clans')void window.ASHEN_CLANS?.refresh?.();
  if(page==='messages'||page==='pvp')void window.ASHEN_ONLINE?.refresh?.();
  if(page==='players')void window.ASHEN_PLAYERS?.refresh?.();
- return}if(b.dataset.action==='story-archive-open'){if(!state.storyIntroSeen)return;ashenComicFirstShownAt=0;ashenChronicleComicStep=0;render();return}if(b.dataset.action==='story-archive-next'){if(ashenChronicleComicStep!==null&&ashenComicFirstShownAt&&Date.now()-ashenComicFirstShownAt>=ASHEN_COMIC_MIN_READ_MS){ashenChronicleComicStep=1;render()}return}if(b.dataset.action==='story-archive-close'){ashenChronicleComicStep=null;render();return}if(b.dataset.action==='story-intro-prev'){if(!state.created||state.storyIntroSeen&&ashenChronicleComicStep===null)return;if(ashenChronicleComicStep!==null)ashenChronicleComicStep=0;else{state.storyIntroStep=0;save()}render();return}if(b.dataset.action==='story-intro-next'){if(!state.created||state.storyIntroSeen||!state.storyOrigin||Number(state.storyIntroStep)!==0||!ashenComicFirstShownAt||Date.now()-ashenComicFirstShownAt<ASHEN_COMIC_MIN_READ_MS)return;state.storyIntroStep=1;save();render();return}if(b.dataset.action==='story-intro-dismiss'){if(!state.created||Number(state.storyIntroStep)!==1)return;state.storyIntroSeen=true;state.storyIntroStep=0;ashenTourDeferred=null;setPage('character');save();render();return}if(b.dataset.action==='create'){let n=$('hero-name')?.value.trim();if(!n||n.length<2||n.length>24){message='Podaj imię od 2 do 24 znaków.';render();return}state.name=n;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(!state.storyOrigin){message='Wybierz pochodzenie postaci.';render();return}state.created=true;state.storyIntroSeen=false;state.storyIntroStep=0;state.tutorial={step:'character',basicFinished:false,fullUnlocked:false,openCombat:false,guides:{}};let bonus=origins[state.origin]?.bonus||{};for(const [k,v] of Object.entries(bonus))state.attrs[k]+=v;message='Witaj na Pustkowiach, '+n+'!';setPage('character');save();render();return}if(b.hasAttribute('data-workshop-help-open')){workshopHelpOpen=true;render();return}if(b.hasAttribute('data-workshop-help-close')){workshopHelpOpen=false;render();return}if(b.dataset.workshopSelect){workshopUid=b.dataset.workshopSelect;render();return}if(b.dataset.workshopUpgrade){applyUpgrade(b.dataset.workshopUpgrade);return}if(b.dataset.action==='workshop-test'){grantWorkshopTest();return}if(b.dataset.action==='faction-test-pack'){grantFactionTestPack();return}if(b.dataset.attr){showAttributeConfirm(b.dataset.attr);return}if(b.dataset.mission){let l=locations.find(x=>x.id===b.dataset.mission);if(!l||state.mission)return;if(state.tutorial?.step==='mission'&&l.id!=='ruins')return;/* Testy: energia nie jest zużywana */if(tutorialActive()&&!state.tutorial.firstMissionStarted){state.tutorial.firstMissionStarted=true;state.tutorial.step='waiting';state.tutorial.openCombat=true;ashenTourDeferred=null;}state.missionOutcomePending=false;state.mission={id:l.id,started:Date.now(),durationMs:travelSeconds(l)*1000,ends:Date.now()+travelSeconds(l)*1000,exploration:explorationStats(),equipmentSnapshot:zone255MissionSnapshot()};message='';save();render();return}if(b.dataset.lock){const inst=instance(b.dataset.lock);if(inst){inst.locked=!inst.locked;message=inst.locked?'Przedmiot zabezpieczony.':'Zdjęto zabezpieczenie.';save();render()}return}
+ return}if(b.dataset.action==='story-archive-open'){if(!state.storyIntroSeen)return;ashenComicFirstShownAt=0;ashenChronicleComicStep=0;render();return}if(b.dataset.action==='story-archive-next'){if(ashenChronicleComicStep!==null&&ashenComicFirstShownAt&&Date.now()-ashenComicFirstShownAt>=ASHEN_COMIC_MIN_READ_MS){ashenChronicleComicStep=1;render()}return}if(b.dataset.action==='story-archive-close'){ashenChronicleComicStep=null;render();return}if(b.dataset.action==='story-intro-prev'){if(!state.created||state.storyIntroSeen&&ashenChronicleComicStep===null)return;if(ashenChronicleComicStep!==null)ashenChronicleComicStep=0;else{state.storyIntroStep=0;save()}render();return}if(b.dataset.action==='story-intro-next'){if(!state.created||state.storyIntroSeen||!state.storyOrigin||Number(state.storyIntroStep)!==0||!ashenComicFirstShownAt||Date.now()-ashenComicFirstShownAt<ASHEN_COMIC_MIN_READ_MS)return;state.storyIntroStep=1;save();render();return}if(b.dataset.action==='story-intro-dismiss'){if(!state.created||Number(state.storyIntroStep)!==1)return;state.storyIntroSeen=true;state.storyIntroStep=0;ashenTourDeferred=null;setPage('character');save();render();return}if(b.dataset.action==='create'){let n=$('hero-name')?.value.trim();if(!n||n.length<2||n.length>24){message='Podaj imię od 2 do 24 znaków.';render();return}state.name=n;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(!state.storyOrigin){message='Wybierz pochodzenie postaci.';render();return}state.created=true;state.storyIntroSeen=false;state.storyIntroStep=0;state.tutorial={step:'character',basicFinished:false,fullUnlocked:false,openCombat:false,guides:{}};let bonus=origins[state.origin]?.bonus||{};for(const [k,v] of Object.entries(bonus))state.attrs[k]+=v;message='Witaj na Pustkowiach, '+n+'!';setPage('character');save();render();return}if(b.hasAttribute('data-workshop-help-open')){workshopHelpOpen=true;render();return}if(b.hasAttribute('data-workshop-help-close')){workshopHelpOpen=false;render();return}if(b.dataset.workshopSelect){workshopUid=b.dataset.workshopSelect;render();return}if(b.dataset.workshopUpgrade){applyUpgrade(b.dataset.workshopUpgrade);return}if(b.dataset.action==='workshop-test'){grantWorkshopTest();return}if(b.dataset.action==='faction-test-pack'){grantFactionTestPack();return}if(b.dataset.attr){showAttributeConfirm(b.dataset.attr);return}if(b.dataset.mission){let l=locations.find(x=>x.id===b.dataset.mission);if(!l||state.mission)return;if(state.tutorial?.step==='mission'&&l.id!=='ruins')return;/* Testy: energia nie jest zużywana */if(tutorialActive()&&!state.tutorial.firstMissionStarted){state.tutorial.firstMissionStarted=true;state.tutorial.step='waiting';ashenTourDeferred=null;}state.missionOutcomePending=false;state.mission={id:l.id,started:Date.now(),durationMs:travelSeconds(l)*1000,ends:Date.now()+travelSeconds(l)*1000,exploration:explorationStats(),equipmentSnapshot:zone255MissionSnapshot()};message='';save();render();return}if(b.dataset.lock){const inst=instance(b.dataset.lock);if(inst){inst.locked=!inst.locked;message=inst.locked?'Przedmiot zabezpieczony.':'Zdjęto zabezpieczenie.';save();render()}return}
 
 
 
