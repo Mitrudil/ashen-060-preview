@@ -676,3 +676,11 @@
 - Użytkownik zaakceptował planszę porównawczą „ASHEN — BOHATEROWIE ŚWIATA”: finalny w obecnym etapie wygląd bohatera-mężczyzny i bohaterki-kobiety. Wcześniejsza propozycja dalszego różnicowania bohaterki względem Nery **odłożona** po wyraźnym „zostawmy tak”. Powtarzać zatwierdzone twarze oraz pozostałych NPC w następnych planszach.
 - Wybór wyglądu ogranicza się do kobieta/mężczyzna; pochodzenie i specjalizacja niezależne, bez kreatora kosmetycznego. Polskie napisy wykonywać osobno od grafiki.
 - **STAN:** akceptacja koncepcji graficznej i dokumentacja; bez wdrożenia grafik do repo, zmian kodu ani testów.
+
+
+### 2026-12-13 — audyt tworzenia postaci: rozdzielenie pochodzenia i specjalizacji (BEZ ZMIANY GRY)
+- **POTWIERDZONE BEZPOŚREDNIO W game.js Build 281:** formularz ma już gender (male/female) i origin (scout/fighter/tech), lecz to drugie pole reprezentuje **archetyp bojowy**, bonusy oraz wariant graficzny, NIE nowe pochodzenie fabularne. Aktualna grafika characterAssetBase zależy od obu pól (6 wariantów). Ekran zawiera ponadto rękę dominującą, która realnie wpływa na mechanikę (100%/80%).
+- **WNIOSKI DLA PRZYSZŁEGO WDROŻENIA:** zachować state.origin i istniejące premie scout (+2 dex, +1 per), fighter (+2 str, +1 end), tech (+2 int, +1 per); dodać **osobne** storyOrigin dla Wychowanka Szlaków / Dziecka Bastionu / Ucznia Złomiarza. Nie mylić istniejącego Zwiadowcy/Wojownika/Technika z fabularnym pochodzeniem i uzgodnić nazwy wyświetlane Tropiciel/Strażnik/Technik. W przyszłości podłączyć tylko 2 stałe sylwetki według płci, gdy zatwierdzone assety będą faktycznie dostępne w repo.
+- **RYZYKO:** wrzucenie roads/bastion/scrapper do state.origin spowoduje normalizeOrigin => scout i rozjazd danych; samowolne usunięcie wyboru dominującej ręki zmieni mechanikę walki. Wcześniejsze profile i premie wymagają ochrony przed resetem/dwukrotnym naliczeniem.
+- **SZCZEGÓŁOWA SPECYFIKACJA:** docs/ASHEN_BIBLIA_SWIATA.md rozdział XIX z kolejnością wdrożenia i matrycą testów 2×3×3.
+- **STATUS:** wyłącznie dokumentacja i analiza aktualnego kodu; bez zmian Build 281, assetów, zapisów i Supabase; brak testów runtime.
