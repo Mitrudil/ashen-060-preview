@@ -728,3 +728,10 @@
 - **KOD commit fa42ed6:** karty mężczyzny i kobiety wskazują odpowiednio na `assets/characters/ashen-hero-m.webp` oraz `ashen-hero-f.webp`; gdy obrazu jeszcze nie ma, `onerror` ukrywa pusty obraz zamiast pokazywać broken-image. **CSS commit 07ff069:** układ kart z portretami i mobile. **HTML commit ab742df:** odświeżenie cache obu plików.
 - **ASSETY:** kompletna paczka `ASHEN_portrety_do_repo.zip` zawiera zatwierdzone wycinki pełnej jakości umieszczone we właściwych ścieżkach. **Pliki nie zostały przesłane do repozytorium i nie są obecnie widoczne na GitHub Pages.** Publikacja binarnych WebP oraz test w przeglądarce pozostają otwarte.
 - **KONTROLA:** parsowanie pobranego game.js PASS; CSS ma zgodne nawiasy i jest odniesiony do elementów gry, HTML cache jest świeży. Nie przeprowadzono testu runtime, Supabase bez zmian.
+
+
+### 2026-12-13 — SUKCES PUBLIKACJI PORTRETÓW + KRONIKA V1 (KOD WDROŻONY, TESTY RUNTIME OTWARTE)
+- **POTWIERDZENIE REPO:** użytkownik uruchomił aktualizator PowerShell, zgłosił sukces. Przez GitHub API odczytano bazę64 obu binarnych obrazów `ashen-hero-m.webp` i `ashen-hero-f.webp`; istnieją w docelowych ścieżkach i nie są LFS pointerami. Odpada wcześniejszy blocker publikacji assetów.
+- **KOD `fad1ed1`:** menu „Kronika” zaraz po „Postaci”; nowy identyfikator widoku i ekran archiwum. Sekcje Zadania/Wybory/Archiwum; przeczytany prolog „Ostatni spokojny wieczór” jest dostępny do powtórnego czytania tylko dla postaci z `storyOrigin` i `storyIntroSeen`. Brak losowania/nagród/modyfikacji zapisu przy przeglądaniu. Zadania i Wybory na razie nie mają pełnej mechaniki.
+- **CSS `fa39c74`**, **odświeżanie plików `927605a`**. Ikona Kroniki tymczasowo używa istniejącego assetu wiadomości, NIE jest to finalna ikona. Kolejny etap: zadania fabularne, stan wyborów i docelowa spójna assetowa ramka Kroniki.
+- **TESTY:** `new Function(game.js)` PASS po ponownym pobraniu. Nie zweryfikowano działania w przeglądarce, cache GitHub Pages, wyglądu na mobile ani Supabase. Obecny Build 281 bez resetu zapisów i zmian balansu.
