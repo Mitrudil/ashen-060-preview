@@ -71,3 +71,9 @@ Stan: 13 grudnia 2026. **Zatwierdzono odblokowywanie zaplecza Ostoi po pierwszym
 - 7/7 pojawia się po scenie i wskazuje część raportu z przedmiotami. Potwierdzenie kończy samouczek wprowadzający; usunięto wymuszony, podwójnie numerowany krok 7/7 w Ekwipunku. Gracz nadal może wrócić do Ekwipunku sam.
 - Zatwierdzony wygląd obramowania pozostał nietknięty. Nowy podgląd: `test-build281/index-samouczek-v7.html`.
 - Kontrole automatyczne i składnia JavaScript poprawne; przejście V7 nową postacią w przeglądarce wymaga jeszcze potwierdzenia.
+
+## Poprawki po zrzucie V7 — podgląd V8
+- Prolog: usunięto przymusowe 7,5 s czekania na „Następna plansza”; czas lektury wybiera gracz. Dotyczy też ponownego odczytywania komiksu w Kronice.
+- Pierwsza wyprawa: po scenie `mission_first` samouczek ustawia wyraźnie `step='loot'`, pozostawia otwarty raport i wraca na stronę Wypraw, aby wyświetlić końcowe **7/7**. Nie trzeba ręcznie zamykać raportu.
+- Próba wcześniejszego zamknięcia raportu podczas nieukończonego kroku 7/7 nie usuwa raportu; gracz może zamiast tego wybrać „Zakończ wprowadzenie” lub „Pomiń samouczek”.
+- Testy samouczka, fabuły i składni JS zaliczone; podgląd `index-samouczek-v8.html`, bez publikacji na `main`. Efekt wizualny nadal wymaga potwierdzenia na nowej postaci.
