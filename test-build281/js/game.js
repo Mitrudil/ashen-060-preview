@@ -3574,6 +3574,22 @@ function storySceneData(){
  x.pending=x.pending.filter(id=>Object.hasOwn(window.ASHEN_STORY_MILESTONES||{},id)&&x.unlocked[id]&&!x.read[id]);
  return x;
 }
+const OSTOJA_UNLOCK_SEQUENCE=Object.freeze([
+ {page:'storage',scene:'ostoja_storage',required:'arena_1'},
+ {page:'bunker',scene:'ostoja_bunker',required:'ostoja_storage'},
+ {page:'workshop',scene:'ostoja_workshop',required:'ostoja_bunker'},
+ {page:'merchants',scene:'ostoja_merchants',required:'ostoja_workshop'}
+]);
+function storyUnlockOstojaOnVisit(){
+ const step=OSTOJA_UNLOCK_SEQUENCE.find(entry=>entry.page===page);
+ if(!step||!state.created||!state.storyIntroSeen)return false;
+ const x=storySceneData();
+ if(!x.read[step.required]||x.unlocked[step.scene]||!window.ASHEN_STORY_MILESTONES?.[step.scene])return false;
+ x.unlocked[step.scene]=true;
+ if(!x.pending.includes(step.scene))x.pending.push(step.scene);
+ save();
+ return true;
+}
 function storyUnlockFirstMission(){
  const id='mission_first',scene=window.ASHEN_STORY_MILESTONES?.[id];
  if(!scene)return false;
@@ -3594,13 +3610,14 @@ function storyUnlockFromArena(number){
 }
 function showStoryPending(){
  if(arenaReportOpen!==null||ashenChronicleComicStep!==null||!state.created||!state.storyIntroSeen||document.querySelector('.ashen-story-overlay'))return;
+ storyUnlockOstojaOnVisit();
  const x=storySceneData(),id=x.pending[0],scene=window.ASHEN_STORY_MILESTONES?.[id];
  if(!scene||state.missionOutcomePending||state.mission)return;
  if(document.querySelector('[data-ashen-cinema], .ashen-item-modal, .arena-report-overlay'))return;
  const overlay=document.createElement('div');
  overlay.className='ashen-story-overlay';
  overlay.setAttribute('role','presentation');
- overlay.innerHTML=`<section class="ashen-story-card" role="dialog" aria-modal="true" aria-labelledby="ashen-story-title"><span class="ashen-story-kicker">ASHEN · Akt ${scene.act} · Nowe odkrycie</span><h2 id="ashen-story-title">${escape(scene.title)}</h2><p>${escape(scene.text)}</p><button type="button" data-story-milestone-close>Wróć do gry</button></section>`;
+ overlay.innerHTML=`<section class="ashen-story-card" role="dialog" aria-modal="true" aria-labelledby="ashen-story-title"><span class="ashen-story-kicker">ASHEN · Akt ${scene.act} · ${scene.source==='ostoja'?'Życie w Ostoi':'Nowe odkrycie'}</span><h2 id="ashen-story-title">${escape(scene.title)}</h2><p>${escape(scene.text)}</p><button type="button" data-story-milestone-close>Wróć do gry</button></section>`;
  document.body.appendChild(overlay);
  const button=overlay.querySelector('[data-story-milestone-close]');
  button.focus();
@@ -3659,9 +3676,12 @@ function tutorialPageAllowed(target){
  if(['character','inventory','missions'].includes(target))return true;
  if(target==='arena')return tutorialBasicUnlocked();
  if(target==='chronicle')return !!storySceneData().unlocked.arena_1;
- // Kolejne etapy odkrywania wymagają zatwierdzonego planu fabularnego;
- // dotychczasowe konta testowe mogą mieć już odblokowany system.
- return !!state.tutorial?.fullUnlocked;
+ // Zachowujemy istniejące profile testowe, które już odblokowały grę.
+ if(state.tutorial?.fullUnlocked||state.tutorial?.step==='done')return true;
+ const ostoja=OSTOJA_UNLOCK_SEQUENCE.find(entry=>entry.page===target);
+ if(ostoja)return !!storySceneData().read[ostoja.required];
+ // Pozostałe moduły czekają na osobne, zatwierdzone warunki fabularne.
+ return false;
 }
 function tutorialBanner(){return ''}
 function removeTutorialOverlay(){document.getElementById('ashen-tour-root')?.remove()}
