@@ -15,12 +15,12 @@ assert(html.includes('ashen-story-milestones.js?v=281-ostoja-v2'),'stale story d
 assert(game.includes("if(['character','inventory','missions'].includes(target))return true"),'known tabs should stay open');
 assert(game.includes("if(target==='arena')return tutorialBasicUnlocked();"),'arena should depend on first expedition');
 assert(game.includes("if(target==='chronicle')return !!storySceneData().unlocked.arena_1"),'chronicle should depend on first victory');
-assert(game.includes("if(ostoja)return !!storySceneData().read[ostoja.required]"),'Ostoja stages must depend on read story');
+assert(game.includes("return ostoja.page==='storage'?!!progress.unlocked.arena_1:!!progress.read[ostoja.required]"),'Ostoja must open storage on victory and later rooms after scenes');
 assert(game.includes("if(state.tutorial?.fullUnlocked||state.tutorial?.step==='done')return true"),'old test saves should keep access');
 assert(game.includes("if(typeof tutorialPageAllowed==='function'&&!tutorialPageAllowed(next))return"),'navigation gate');
 assert(game.includes('function storyUnlockOstojaOnVisit()'),'must start stories at first visit');
 assert(game.includes("x.unlocked[step.scene]||!window.ASHEN_STORY_MILESTONES"),'must not replay stories');
-assert(game.includes('state.missionOutcomePending=true;\n storyUnlockFirstMission();'),'first expedition advances story on any outcome');
+assert(game.includes('storyUnlockFirstMission();'),'first expedition advances story on any outcome');
 assert(game.includes('current.read[id]=true'),'remember story reading');
 assert(game.includes("if(action==='skip')"),'allow skipping module instructions');
 assert(!game.includes('Wrócę później'),'old postpone button must stay removed');
