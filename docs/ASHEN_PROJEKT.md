@@ -707,3 +707,10 @@
 - **ZAKRES:** prototyp tekstowy w istniejącej Postaci, bez nowych ilustracji i Kroniki; nie zmienia balansu, istniejących nagród ani walk. W przyszłości zastąpić docelowym prologiem komiksowym i katalogiem scen.
 - **WERYFIKACJA:** odczyt kodu z repo oraz sprawdzenie składni JavaScript = PASS. Nie testowano jeszcze w przeglądarce ani chmurze. Po uruchomieniu sprawdzić nową postać, trzy pochodzenia, odświeżanie, stary profil i brak czarnego ekranu.
 - **BIBLIA:** rozdział XXII; brak zmian w Supabase i assetach.
+
+
+### 2026-12-13 — naprawa ogromnych pustych kart tworzenia postaci
+- **ZGŁOSZENIE:** zrzuty kreatora: pochodzenia mają olbrzymie puste pola, a specjalizacja nadal pokazuje trzy nieaktualne sylwetki. Przyczyną pustych pól jest globalne `.origin-card {min-height:560px}`.
+- **KOD:** game.js `302e624` — oddzielne klasy sekcji pochodzenie/specjalizacja; usunięto grafiki 3 archetypów z sekcji specjalizacji, ponieważ wygląd mamy mieć wyłącznie kobieta/mężczyzna. CSS `a068bb0` — tekstowe karty zwarte, bez pustych 560px. HTML `0f1dc27` — zmienione wersje cache `game.js` i `style.css`.
+- **ZAKRES:** tylko wygląd kreatora, bez zmian premii, zapisów, fabuły, walk, Supabase; dwie zaakceptowane sylwetki nadal wymagają osobnych plików graficznych i podłączenia.
+- **WERYFIKACJA:** pobrany kod i składnia JS PASS, klasy CSS obecne i liczba nawiasów CSS się zgadza. **Brak testu w przeglądarce / wizualnego QA / incognito.** Sprawdzić nową postać, zaznaczanie pochodzenia i specjalizacji, mobile, brak czarnego ekranu.
