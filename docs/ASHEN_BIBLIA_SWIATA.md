@@ -703,3 +703,12 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - **HTML commit 0f1dc27:** zmieniono tokeny cache plików `game.js` i `style.css`, by aktualizacje były widoczne po przeładowaniu.
 - **Testy statyczne:** ponowny odczyt game.js, `new Function` PASS; klasy widoczne; usunięto stare obrazy z kart specjalizacji, kontrola liczby nawiasów CSS zgodna. **Brak testu runtime w przeglądarce**; konieczny test ekranów 1920px/telefon, przełączania płci/pochodzeń, przewijania i tworzenia.
 - Późniejsze zadanie: w sekcji wyboru płci pokazać dwa zatwierdzone portrety po przeniesieniu tych assetów do repo; nie generować losowych zamienników.
+
+
+## XXIV. Dopracowanie kreatora i portrety wycięte z zatwierdzonego wzorca — 2026-12-13
+- **KOD commit 08a9b84:** poprawiono opisy specjalizacji i ekran startowy, usuwając robocze liczby +1/+2 i uwagę, że balans jest do zrobienia. Robocze wartości premii pozostają wewnątrz mechaniki; decyzja o przyszłych premiach procentowych nadal aktualna.
+- **CACHE commit 27d89fb:** podmieniono znacznik wersji `game.js` w `test-build281/index.html`.
+- **PORTRETY:** przygotowano dwa wycinki z jednej zaakceptowanej planszy porównawczej „ASHEN — BOHATEROWIE ŚWIATA”, zachowując dokładnie zaakceptowane twarze. Pliki lokalne `ashen_bohater_mezczyzna.webp` i `ashen_bohater_kobieta.webp`, do pobrania także jako `ashen_portrety_zatwierdzone.zip`.
+- **UWAGA:** nowe pliki portretów **nie zostały jeszcze dodane do repozytorium i nie są wyświetlane przez GitHub Pages**. Nie deklarować ich wdrożenia w grze do czasu udanej publikacji i przepięcia UI.
+- **DALSZA PRACA:** umieścić oba pliki w assetach repo, dodać obrazy do kart wyboru płci, zweryfikować jakość i wersję mobilną, a docelowo zapewnić spójność sylwetek w Postaci/Ekwipunku.
+- **TESTY:** aktualizacja tekstowa wymaga sprawdzenia w przeglądarce; do tej pory testowano tylko kod statycznie.
