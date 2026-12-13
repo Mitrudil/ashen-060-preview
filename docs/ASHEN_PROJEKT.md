@@ -956,7 +956,7 @@
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** fabuła jest odkrywana wraz z postępem w istniejących trybach: **główny wątek solo przez Starcia, Wyprawy i Anomalie**, a **dodatkowy wątek przez Ekspedycje frakcyjne**. Krótkie sceny, tropy i odkrycia uruchamiane są przez kamienie milowe w tych aktywnościach; **bez osobnego obowiązkowego systemu misji fabularnych / questowej zakładki**.
 - **SPÓJNOŚĆ Z WCZEŚNIEJSZYM PROJEKTEM:** robocze A1-Q01–Q10 i projekt „Kroniki” z sekcjami „Zadanie / Wybory / Odkrycia” **nie są specyfikacją osobnego systemu questów**. Zawarte tam sceny wolno ponownie wykorzystać jako krótkie fabularne wydarzenia w istniejących trybach. Zachować dotychczasowe działanie i nagrody trybów, bez wymogu konkretnego losowego łupu lub ponownego przejścia już zaliczonej aktywności.
 - **DO WDROŻENIA W PRZYSZŁOŚCI:** niewielkie progi/wyzwalacze fabularne powiązane z istniejącym postępem, krótka prezentacja odkryć i dostęp do już przeczytanej historii. Wykorzystać zatwierdzony Dziennik odkryć, bez dublowania systemów, jeśli to możliwe. Bez dodatkowego odliczania real-time i bez kar za nieobecność.
-- **POZOSTAŁE OTWARTE ROZSTRZYGNIĘCIA:** sposób zaliczania kamienia milowego (jednorazowy etap vs powtarzalny grind), prezentacja scen, powiązanie z zapisami już istniejących profili ; **zatwierdzono jednorazowe automatyczne premie fabularne (wariant B)**, lecz ich konkretne wartości pozostają otwarte.
+- **POZOSTAŁE OTWARTE ROZSTRZYGNIĘCIA:** sposób zaliczania kamienia milowego (jednorazowy etap vs powtarzalny grind), powiązanie z zapisami już istniejących profili; **automatyczna prezentacja ważnych scen w oknach zatwierdzona**; **zatwierdzono jednorazowe automatyczne premie fabularne (wariant B)**, lecz ich konkretne wartości pozostają otwarte.
 - **STAN:** tylko dokumentacja; bez zmian kodu gry, mechanik, grafik, komiksu, zapisów ani Supabase.
 
 ### 2026-12-13 — DECYZJA MECHANICZNA: GŁÓWNA FABUŁA SOLO, EKSPEDYCJE FRAKCYJNE OPCJONALNE
@@ -964,7 +964,7 @@
 - **EKSPEDYCJE FRAKCYJNE:** zachowują własnych bossów, osobny dodatkowy wątek tego samego świata, nagrody i znaczenie społecznościowe. Można odkrywać ich historię niezależnie od głównej osi; nie blokują kontynuowania historii przez samotnego gracza.
 - **DOPRECYZOWANIE POPRZEDNIEJ DECYZJI:** integracja fabuły z czterema istniejącymi aktywnościami oznacza dwa rodzaje treści: **główną solo** i **opcjonalną frakcyjną**; nie oznacza obowiązku wykonania wszystkich czterech aktywności przez jedną postać.
 - **WYCOFANE KONKURENCYJNE WERSJE:** wymagane członkostwo we frakcji w wyższych aktach lub obowiązkowa alternatywna bramka solo/ekspedycja. Nie dodawać takiego przymusu na późniejszym etapie bez świadomej zmiany tej decyzji.
-- **DO DALSZYCH DECYZJI:** **zatwierdzono** jednorazowe, gwarantowane, automatyczne premie za ważne kamienie milowe; do decyzji pozostają wysokość/rodzaj premii oraz sposób prezentacji scen. Nie zaimplementowano tego w grze.
+- **ZATWIERDZONE:** jednorazowe, gwarantowane, automatyczne premie za ważne kamienie milowe oraz **automatyczne okna z krótkimi scenami na ważnych etapach** (decyzja o prezentacji). **OTWARTE:** wysokość/rodzaj premii, wygląd okna i zasady wyzwalania. Nie zaimplementowano tego w grze.
 - **STAN:** tylko dokumentacja; bez zmian kodu gry, mechanik, assetów, zapisów ani Supabase.
 
 ### 2026-12-13 — DECYZJA MECHANICZNA: JEDNORAZOWE PREMIE ZA POSTĘP FABULARNY
@@ -973,3 +973,10 @@
 - **WARUNKI IMPLEMENTACYJNE:** flagi kamieni milowych i wypłaty mają działać raz na postać, bez wielokrotnego naliczania po powtórnych walkach, ponownym wejściu do Dziennika czy ponownej synchronizacji zapisu. Nie zmieniać standardowego lootowania ani nie opierać nagród fabularnych na RNG.
 - **DO USTALENIA PÓŹNIEJ:** lista kamieni milowych i kwoty premii (balans), formy komunikatu o automatycznym otrzymaniu nagrody, zgodność z istniejącymi postaciami. Nie tworzyć nowych przedmiotów unikalnych ani walut tylko z powodu historii.
 - **STAN:** tylko dokumentacja; brak zmian w kodzie gry, komiksie, grafikach, zapisach i Supabase.
+
+### 2026-12-13 — DECYZJA MECHANICZNA: AUTOMATYCZNE OKNA FABULARNE
+- **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** po osiągnięciu **ważnego etapu fabularnego** w Starciach, Wyprawach lub Anomaliach automatycznie otwiera się **krótkie okno ze sceną/ilustracją**. Gracz zamyka okno i wraca do rozgrywki. Analogiczne ważne odkrycia poboczne mogą towarzyszyć Ekspedycjom frakcyjnym. Nie otwierać okien po każdym powtórzeniu aktywności ani w trakcie automatycznej walki.
+- **NAGRODY:** jednorazowe premie fabularne pozostają **automatyczne i niezależne od kliknięcia okna**. Powtórne wyświetlenie lub czytanie sceny w Dzienniku odkryć nie może powodować duplikacji wypłaty. Zachować możliwość ponownego czytania wcześniej poznanej historii.
+- **WYCOFANE WERSJE:** tylko dyskretne powiadomienia z opcjonalnym późniejszym odczytaniem (B); mieszanka powiadomień i okien tylko dla wybranych finałów (C). Wariant A oznacza okno na ważnym kamieniu milowym, nie nowy osobny system misji.
+- **DO DOPRACOWANIA:** zasady jednorazowego wyzwalania, istniejące profile i już zaliczone etapy, kolejka scen, wzornictwo okien, techniczne zapisy „wyświetlono/odczytano”. Brak decyzji o dokładnych progach.
+- **STAN:** tylko dokumentacja; bez zmian kodu gry, UI, komiksu, assetów, zapisów ani Supabase.
