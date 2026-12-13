@@ -14,9 +14,13 @@
       ],
       "text": "OSTOJA. DZISIAJ, O ŚWICIE.",
       "kind": "caption",
-      "fontSize": 29,
+      "fontSize": 27,
       "fontFamily": "Noto Sans Bold",
-      "alignment": "optical-center"
+      "alignment": "center-with-insets",
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
     },
     {
       "id": "pump",
@@ -28,9 +32,13 @@
       ],
       "text": "Pompa znów\nnie działa.",
       "kind": "bubble",
-      "fontSize": 24,
+      "fontSize": 23,
       "fontFamily": "Noto Sans SemiBold",
-      "alignment": "optical-center"
+      "alignment": "center-with-insets",
+      "adjustment": {
+        "x": -7,
+        "y": 1
+      }
     },
     {
       "id": "nera",
@@ -42,9 +50,13 @@
       ],
       "text": "Karel nie wrócił\nz północy.",
       "kind": "bubble",
-      "fontSize": 19,
+      "fontSize": 18,
       "fontFamily": "Noto Sans SemiBold",
-      "alignment": "optical-center"
+      "alignment": "center-with-insets",
+      "adjustment": {
+        "x": -2,
+        "y": -4
+      }
     },
     {
       "id": "boran",
@@ -56,9 +68,13 @@
       ],
       "text": "Znalazłem ślad\njego wozu.",
       "kind": "bubble",
-      "fontSize": 25,
+      "fontSize": 24,
       "fontFamily": "Noto Sans SemiBold",
-      "alignment": "optical-center"
+      "alignment": "center-with-insets",
+      "adjustment": {
+        "x": -3,
+        "y": -3
+      }
     },
     {
       "id": "hero",
@@ -70,9 +86,13 @@
       ],
       "text": "Dokąd\nprowadzi?",
       "kind": "bubble",
-      "fontSize": 28,
+      "fontSize": 27,
       "fontFamily": "Noto Sans SemiBold",
-      "alignment": "optical-center"
+      "alignment": "center-with-insets",
+      "adjustment": {
+        "x": -6,
+        "y": -8
+      }
     },
     {
       "id": "road",
@@ -84,9 +104,13 @@
       ],
       "text": "PÓŁNOCNY SZLAK.",
       "kind": "caption",
-      "fontSize": 29,
+      "fontSize": 28,
       "fontFamily": "Noto Sans Bold",
-      "alignment": "optical-center"
+      "alignment": "center-with-insets",
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
     },
     {
       "id": "road_narration",
@@ -96,11 +120,15 @@
         1632,
         903
       ],
-      "text": "ŚLAD URYWA SIĘ PRZY POSTERUNKU.",
+      "text": "ŚLAD URYWA SIĘ\nPRZY POSTERUNKU.",
       "kind": "caption",
-      "fontSize": 20,
+      "fontSize": 24,
       "fontFamily": "Noto Sans Bold",
-      "alignment": "optical-center"
+      "alignment": "center-with-insets",
+      "adjustment": {
+        "x": 0,
+        "y": -1
+      }
     }
   ]
 }
