@@ -319,7 +319,7 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 
 ### XIII.6. Spójność mechanik i rzeczy do ustalenia
 - Brak zegara rzeczywistego dla deficytu wody i brak kary za przerwę w grze. Progres przez fabularne etapy, nie RNG pojedynczego łupu; utrzymać istniejące pierwsze Starcia i Wyprawy bez cichej podmiany.
-- **ZATWIERDZONE (decyzja nr 20):** tajemniczy znak przy wozie należy do organizacji kontrolującej wodę, powiązanej z dawnymi wspólnikami Karela i sabotażem Ostoi. **ZATWIERDZONA NAZWA (decyzja nr 21): Straż Źródeł.** Nadal trzeba ustalić wygląd symbolu, osobę, dla której Karel potrzebował lekarstw, wiedzę powracających, pochodzenie dowodów i procedurę osądu Karela.
+- **ZATWIERDZONE (decyzja nr 20):** tajemniczy znak przy wozie należy do organizacji kontrolującej wodę, powiązanej z dawnymi wspólnikami Karela i sabotażem Ostoi. **ZATWIERDZONA NAZWA (decyzja nr 21): Straż Źródeł.** **ZATWIERDZONE (nr 22):** symbol w formie geometrycznej pieczęci wodociągów, z kroplą wpisaną w układ rur/siatki. **ZATWIERDZONE (nr 23):** Boran częściowo rozpoznaje znak po powrocie zwiadu. Nadal trzeba ustalić osobę, dla której Karel potrzebował lekarstw, wiedzę powracających, pochodzenie dowodów i procedurę osądu Karela.
 - Do decyzji: czy gracz może obronić Karela publicznie, czy tajemnica ma pozostać między nim a bohaterem, oraz jak mocno Karel wróci w Akcie II.
 - **STAN:** zatwierdzony kierunek niejednoznacznej tajemnicy; opis konkretnego oszustwa/sabotażu i trzy epilogi są propozycją. Żadnego wdrożenia w Build 281, grafik, save'ów ani Supabase.
 
@@ -916,5 +916,16 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - **OBOWIĄZUJĄCE (wariant B):** organizacja kontrolująca wodę i powiązana z dawnymi wspólnikami Karela nosi oficjalnie nazwę **Straż Źródeł**. Pod pozorem ochrony ujęć, instalacji i dostaw wody grupa monopolizuje dostęp do tego zasobu, stosując presję, szantaż i sabotaż; jej plan wobec Ostoi to trwałe podporządkowanie osady.
 - **KANON SYMBOLU:** znak odnaleziony przez Nerę, gracza i Orsa przy opuszczonym wozie jest znakiem **Straży Źródeł**. Bohaterowie podczas pierwszego zwiadu nie rozpoznają organizacji ani jej związku z Karelem. To powiązanie ma być odkrywane stopniowo.
 - **WYCOFANE NAZWY:** „Żelazny Przepływ” i „Syndykat Studni” jako alternatywne nazwy tej organizacji. Nie stosować ich jako bieżących oznaczeń ani przypadkowych odłamów bez osobnej decyzji.
-- **OTWARTE:** projekt graficzny symbolu, wewnętrzna struktura, przywódcy, konkretne posterunki, sposób i moment identyfikacji znaku przez bohaterów oraz fabularna rola Transportu 18. Nazwa nie zatwierdza jeszcze szczegółowego wyglądu insygniów.
+- **ZATWIERDZONE (nr 22–23):** pieczęć wodociągów z kroplą jako motyw symbolu i częściowe rozpoznanie przez Borana po powrocie zwiadu. **OTWARTE:** finalna grafika, wewnętrzna struktura, przywódcy, posterunki, moment pełnej identyfikacji znaku i fabularna rola Transportu 18.
 - **STATUS:** wyłącznie dokumentacja; bez zmian działającej gry, komiksu, grafik, save'ów i Supabase.
+
+## LIV. Decyzja nr 22: pieczęć wodociągów Straży Źródeł — ZATWIERDZONE 2026-12-13
+- **WARIANT C:** symbol Straży Źródeł to **pieczęć wodociągów** — prosty geometryczny znak dawnej administracji technicznej, **kropla wpisana w układ rur lub technicznej siatki**. Ma wyglądać na instytucjonalny, nie na godło rabusiów; być czytelny na pojazdach, wyposażeniu i infrastrukturze.
+- **ODRZUCONE:** kropla w żelaznej tarczy; kropla w celowniku. Dokładna grafika jeszcze niezatwierdzona.
+
+## LV. Decyzja nr 23: Boran częściowo rozpoznaje znak — ZATWIERDZONE 2026-12-13
+- **WARIANT A:** **po powrocie zwiadu** Nera pokazuje Boranowi znak. Boran kojarzy go częściowo z dawnymi instalacjami wodnymi, transportami części i pogłoskami o ludziach przejmujących ujęcia. Nie zna pełnej struktury Straży Źródeł ani związku Karela z organizacją; nie ujawnia graczowi pełnego spisku.
+- **CIĄGŁOŚĆ:** Nera, gracz i Ors nie rozpoznali znaku przy wozie. Częściowe rozpoznanie Borana w Ostoi nie jest dowodem winy Karela.
+- **ODRZUCONE:** rozpoznanie jako pierwsza przez Nerę na podstawie dokumentu, przez Dagana na podstawie cystern lub brak jakiegokolwiek rozpoznania przez dłuższy czas.
+- **OTWARTE:** dialog Borana, pełne wyjaśnienie znaczenia znaku, moment ujawnienia nazwy graczowi i następny trop.
+- **STATUS:** wyłącznie dokumentacja; bez zmian gry, komiksu, grafik, save'ów i Supabase.
