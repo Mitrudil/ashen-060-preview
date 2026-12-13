@@ -10,8 +10,8 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const assert=(ok,what)=>{if(!ok)throw Error('ASHEN onboarding V4: '+what)};
 new Function(game);new Function(milestoneCode);
 assert(html.includes('tutorial.css?v=281-progressive-v7'),'stale tutorial CSS');
-assert(html.includes('game.js?v=281-ostoja-v5'),'stale game JS');
-assert(html.includes('ashen-story-milestones.js?v=281-ostoja-v2'),'stale story data');
+assert(html.includes('game.js?v=281-ostoja-v6'),'stale game JS');
+assert(html.includes('ashen-story-milestones.js?v=281-ostoja-v3'),'stale story data');
 assert(game.includes("if(['character','inventory','missions'].includes(target))return true"),'known tabs should stay open');
 assert(game.includes("if(target==='arena')return tutorialBasicUnlocked();"),'arena should depend on first expedition');
 assert(game.includes("if(target==='messages')return !!storySceneData().unlocked.mission_first"),'messages should unlock after first completed mission');
@@ -35,7 +35,7 @@ assert(css.includes("buttons-v121/normal.webp")&&css.includes("panel-metal.webp"
 assert(css.includes(".ashen-tour-dialog::before")&&css.includes("background:linear-gradient(155deg,#151b1b"),'solid legible interior must cover decorative metal beams');
 assert(game.includes("card.style.width=w+'px'; // Ustal szerokość przed pomiarem wysokości"),'must measure guide height after width is set');
 assert(storyCss.includes("buttons-v121/selected.webp")&&storyCss.includes('panel-metal.webp'),'approved story assets');
-for(const id of ['ostoja_storage','ostoja_bunker','ostoja_workshop','ostoja_merchants']){
+for(const id of ['ostoja_storage','ostoja_bunker','ostoja_workshop','ostoja_merchants','ostoja_transport','ostoja_companion']){
  assert(milestoneCode.includes("id:'"+id+"'"),'missing '+id);
 }
 // Execute the exact state functions taken from the current game — no copied alternative rules.
@@ -64,7 +64,7 @@ assert(at('arena').storyUnlockFromArena(1),'first arena victory missing');
 assert(at('chronicle').tutorialPageAllowed('chronicle'),'chronicle failed to unlock');
 assert(at('storage').tutorialPageAllowed('storage'),'magazine must open immediately after first arena victory');
 state.storyScenes.read.arena_1=true;
-const stages=[['storage','ostoja_storage','bunker'],['bunker','ostoja_bunker','workshop'],['workshop','ostoja_workshop','merchants'],['merchants','ostoja_merchants',null]];
+const stages=[['storage','ostoja_storage','bunker'],['bunker','ostoja_bunker','workshop'],['workshop','ostoja_workshop','merchants'],['merchants','ostoja_merchants','transport'],['transport','ostoja_transport','companion'],['companion','ostoja_companion',null]];
 for(const [page,id,next] of stages){
  assert(at(page).tutorialPageAllowed(page),'page should be visible: '+page);
  assert(at(page).storyUnlockOstojaOnVisit(),'scene failed to start: '+id);
@@ -75,9 +75,9 @@ for(const [page,id,next] of stages){
  state.storyScenes.pending=state.storyScenes.pending.filter(v=>v!==id);
  if(next)assert(at(next).tutorialPageAllowed(next),'next page failed after reading '+id);
 }
-assert(saves.length===4,'each scene must create one persistent unlock');
+assert(saves.length===6,'each scene must create one persistent unlock');
 const reloaded=JSON.parse(JSON.stringify(state));
 assert(factory(reloaded,'merchants',window,()=>{}).tutorialPageAllowed('merchants'),'lost access after JSON reload');
 const old={created:true,storyIntroSeen:true,tutorial:{step:'done'},storyScenes:{unlocked:{},read:{},pending:[]}};
 assert(factory(old,'merchants',window,()=>{}).tutorialPageAllowed('merchants'),'older test save lost access');
-console.log('OK: ASHEN V4 — staged exploration, 4 Ostoja scenes, independent skip, save and legacy profiles.');
+console.log('OK: ASHEN V4 — staged exploration, 6 sequential scenes, independent skip, save and legacy profiles.');
