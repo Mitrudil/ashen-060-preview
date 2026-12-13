@@ -250,7 +250,7 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 ### XII.3. Roboczy przebieg prologu — zmiany wobec rozdziału XI
 
 1. **Po scenie pochodzenia** gracz ma krótką znajomą rozmowę z Karelem, który szykuje się na szlak. Dialog indywidualny, ale to samo wspólne zaginięcie.
-2. **Pusta brama (scena robocza):** członkowie wyprawy wracają do Ostoi bez Karela i uprowadzonego świadka. Nera bada zaginięcia, Boran obawia się o wodę. **Wracają pieszo po pomoc, zostawiając wóz na szlaku; Nera później odnajduje opuszczony pojazd.** Szczegółowa scena poszukiwań pozostaje robocza.
+2. **Pusta brama (scena robocza, zgodna z decyzją nr 16):** Dagan i Ors wracają pieszo do Ostoi bez Karela i porwanego Terena, pozostawiwszy wóz na szlaku. **Dagan przekazuje Nerze i Boranowi znane fakty, lecz obawia się zasadzki i sprzeciwia natychmiastowemu, nieprzygotowanemu powrotowi. Ors domaga się pilnej wyprawy ratunkowej.** Boran obawia się także o wodę; Nera później odnajduje porzucony wóz. Konkretne dialogi i decyzja o wysłaniu ratunku pozostają robocze.
 3. **Nocny radiowy sygnał** z hasłami posterunku i transportu 18, bez zdradzenia przyczyny Upadku.
 4. **Przygotowanie:** Postać / dowolny archetyp Tropiciel/Strażnik/Technik / wyposażenie.
 5. **Pierwsze Ruiny osiedla**, pierwsze Starcie i osobny, gwarantowany trop do śledztwa. Porażka nie zamyka opowieści. Łupy i blokady wypraw pozostają zgodne z mechaniką.
@@ -868,7 +868,7 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 ## XLVI. Decyzja nr 14: trzy kontrastujące osobowości — ZATWIERDZONE 2026-12-13
 - **WARIANT A ZATWIERDZONY PRZEZ UŻYTKOWNIKA:** **Dagan**, kierowca, jest starszy i doświadczony, szorstki, praktyczny; zmaga się z poczuciem winy, że pozostawił Karela i Terena na szlaku. **Ors**, ochroniarz, jest zdyscyplinowany, małomówny i podejrzliwy wobec obcych; po powrocie do Ostoi naciska na jak najszybsze wznowienie poszukiwań. **Teren**, porwany technik, jest młody, inteligentny, ciekawski i zadaje wiele pytań; dociekliwość prowadzi go do odkrycia fragmentu tajnego spotkania Karela.
 - **ODRZUCONA KONKURENCYJNA CHARAKTERYSTYKA:** Dagan jako kierowca skrywający własne błędy zamiast motywowany poczuciem winy, Ors jako impulsywny ochroniarz z góry pewny zdrady Karela oraz Teren jako starszy, ostrożny technik. Nie traktować tego zestawu jako kanonu.
-- **ZATWIERDZONE RELACJE Z KARELEM (decyzja nr 15):** Dagan jest wieloletnim przyjacielem; Ors szanuje Karela jako dowódcę, lecz po powrocie zaczyna mieć wątpliwości; Teren widzi w nim mentora i starszego brata, a odkrycie sekretu jest dla niego bolesne. **NADAL OTWARTE:** dokładne wieki, twarze, stroje, relacje z pozostałymi mieszkańcami, szczegóły zeznań Dagana/Orsa i zakres wiedzy Terena. Nie dopisywać bez nowej decyzji.
+- **ZATWIERDZONE RELACJE Z KARELEM (decyzja nr 15):** Dagan jest wieloletnim przyjacielem; Ors szanuje Karela jako dowódcę, lecz po powrocie zaczyna mieć wątpliwości; Teren widzi w nim mentora i starszego brata, a odkrycie sekretu jest dla niego bolesne. **ZATWIERDZONA REAKCJA (decyzja nr 16):** Dagan w Ostoi przedstawia znane fakty, ale ostrzega przed zasadzką i chce ostrożnie planować ratunek; Ors domaga się natychmiastowej wyprawy. **NADAL OTWARTE:** dokładne wieki, twarze, stroje, relacje z pozostałymi mieszkańcami, pełne dialogi zeznań i zakres wiedzy Terena. Nie dopisywać bez nowej decyzji.
 - **STATUS:** wyłącznie dokumentacja; bez zmian działającego buildu, komiksu, grafik, save'ów i Supabase.
 
 ## XLVII. Decyzja nr 15: więzi Dagana, Orsa i Terena z Karelem — ZATWIERDZONE 2026-12-13
@@ -876,3 +876,10 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - **ODRZUCONE KONKURENCYJNE RELACJE:** wszyscy trzej od początku mają silne powody, by nie ufać Karelowi; nie przedstawiać Dagana jako osoby już wcześniej otwarcie skonfliktowanej, Orsa jako przekonanego o zdradzie ani Terena jako wyłącznie zawodowego współpracownika.
 - **OTWARTE:** konkretne sceny i dialogi ukazujące te więzi, pozostałe relacje społeczne, wiek i wygląd trójki. Nie wyciągać z osobistych odczuć postaci nowych faktów o przebiegu porwania ani o winie Karela.
 - **STATUS:** zatwierdzone w dokumentacji; bez zmian działającego buildu, komiksu, grafik, save'ów i Supabase.
+
+## XLVIII. Decyzja nr 16: spór po powrocie do Ostoi — ZATWIERDZONE 2026-12-13
+- **OBOWIĄZUJĄCE (wariant A):** Po powrocie pieszo **Dagan** opowiada Nerze i Boranowi o zniknięciu Karela, widzianych uzbrojonych obcych i pozostawionym wozie. Jako wieloletni przyjaciel Karela chce ratunku, lecz obawia się kolejnej zasadzki i nalega na rozważne przygotowanie wyprawy. **Ors** zdecydowanie domaga się **natychmiastowej wyprawy ratunkowej** po Karelu i Terenie. Powstaje napięcie między ostrożnością Dagana a pilnością Orsa.
+- **STAN WIEDZY BEZ ZMIANY:** Żaden z nich nie zna prawdziwych zamiarów Karela ani okoliczności porwania Terena; nie przesądzać w zeznaniach zdrady lub dobrowolnego odejścia. Nie zakładać, że Nera/Boran zatwierdzili od razu ratunek.
+- **NIEAKTUALNE KONKURENCYJNE WERSJE:** Dagan i Ors wspólnie domagają się natychmiastowego ratunku, konfliktując się wyłącznie z Boranem; Ors sam składa pierwsze zeznanie, bo Dagan odmawia rozmowy. Nie traktować ich jako kanonu.
+- **NADAL OTWARTE:** szczegółowe słowa obu powracających, reakcja Nery i Borana, decyzja i termin działania ratunkowego oraz integracja z zadaniami Q01–Q06 i komiksem.
+- **STATUS:** wyłącznie dokumentacja; bez zmian działającego buildu, ilustracji, komiksu, save'ów i Supabase.
