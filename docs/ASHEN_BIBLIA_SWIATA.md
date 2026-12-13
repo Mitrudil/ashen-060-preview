@@ -319,7 +319,7 @@ Nie obiecywać darmowych rzadkich przedmiotów, bezterminowej przewagi bojowej c
 
 ### XIII.6. Spójność mechanik i rzeczy do ustalenia
 - Brak zegara rzeczywistego dla deficytu wody i brak kary za przerwę w grze. Progres przez fabularne etapy, nie RNG pojedynczego łupu; utrzymać istniejące pierwsze Starcia i Wyprawy bez cichej podmiany.
-- Ustalić nazwę grupy kontrolującej wodę, kim była osoba, dla której Karel potrzebował lekarstw, co wiedzą ludzie, którzy wrócili z wyprawy, jak pozyskał dowody i jak rada Ostoi wydaje wyroki.
+- **ZATWIERDZONE (decyzja nr 20):** tajemniczy znak przy wozie należy do organizacji kontrolującej wodę, powiązanej z dawnymi wspólnikami Karela i sabotażem Ostoi. Nadal trzeba ustalić nazwę i wygląd symbolu, osobę, dla której Karel potrzebował lekarstw, wiedzę powracających, pochodzenie dowodów i procedurę osądu Karela.
 - Do decyzji: czy gracz może obronić Karela publicznie, czy tajemnica ma pozostać między nim a bohaterem, oraz jak mocno Karel wróci w Akcie II.
 - **STAN:** zatwierdzony kierunek niejednoznacznej tajemnicy; opis konkretnego oszustwa/sabotażu i trzy epilogi są propozycją. Żadnego wdrożenia w Build 281, grafik, save'ów ani Supabase.
 
@@ -895,12 +895,19 @@ To **audyt aktualnego kodu i specyfikacja do wdrożenia**, nie patch. Nie zmieni
 - **OBOWIĄZUJĄCE (wariant A):** pierwszy ostrożny zwiad na północnym szlaku tworzą dokładnie **Nera, postać gracza i Ors**. **Nera** prowadzi zwiad i śledztwo, **Ors** zapewnia ochronę i zna rejon zaginięcia Karela i Terena, **gracz** bierze udział w poszukiwaniach. W czasie poszukiwań Nera odnajduje porzucony wóz.
 - **DAGAN ZOSTAJE W OSTOI:** ze względu na stan po powrocie i potrzebę przekazania informacji Boranowi; nie uczestniczy w pierwszym zwiadzie. **Boran** nadal zajmuje się dostawami wody i awaryjnymi naprawami.
 - **ODRZUCONE WERSJE:** Nera + gracz + Dagan oraz Nera + gracz bez innych uczestników jako pierwszy zwiad. Nie przedstawiać tych składów jako alternatywnego aktywnego kanonu.
-- **ZATWIERDZONE (decyzja nr 19):** ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu i nieznany znak na metalowym elemencie. **OTWARTE:** znaczenie znaku, do kogo należą łuski i pojazd, trasa i etapy zwiadu, dialogi i ewentualne starcie, późniejszy termin akcji ratunkowej.
+- **ZATWIERDZONE (decyzja nr 19):** ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu i nieznany znak na metalowym elemencie. **ZATWIERDZONE (decyzja nr 20):** znak należy do organizacji kontrolującej wodę, powiązanej z dawnymi wspólnikami Karela. **OTWARTE:** nazwa organizacji, wygląd symbolu, właściciel łusek i ciężkiego pojazdu, trasa i etapy zwiadu, dialogi, ewentualne starcie i późniejsza akcja ratunkowa.
 - **STATUS:** dokumentacja, bez zmian kodu gry, komiksu, grafik, save'ów i Supabase.
 
 ## LI. Decyzja nr 19: ślady szamotaniny i tajemniczy znak przy wozie — ZATWIERDZONE 2026-12-13
 - **OBOWIĄZUJĄCE (wariant A):** pierwszy zwiad **Nery, postaci gracza i Orsa** znajduje przy porzuconym na północnym szlaku wozie: **ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu oraz charakterystyczny, nieznany znak na metalowym elemencie**. Nera nie potrafi rozpoznać znaku; Ors **podejrzewa**, że uzbrojeni obcy mogli stąd kogoś zabrać. Podejrzenie nie jest dowodem ani pewnością, co stało się z Karelem lub Terenem.
-- **CIĄGŁOŚĆ:** wóz pozostawili **Dagan i Ors**, wracając pieszo do Ostoi. Ślady nie oznaczają, że Dagan lub Ors widzieli walkę albo porwanie; nie znają sekretu Karela ani losu Terena. Nie ustalono tożsamości przeciwników, znaczenia symbolu, właściciela ciężkiego pojazdu ani tego, kto brał udział w szamotaninie.
+- **CIĄGŁOŚĆ:** wóz pozostawili **Dagan i Ors**, wracając pieszo do Ostoi. Ślady nie oznaczają, że Dagan lub Ors widzieli walkę albo porwanie; nie znają sekretu Karela ani losu Terena. **ZATWIERDZONE (decyzja nr 20):** znak jest oznaczeniem organizacji kontrolującej wodę, związanej z dawnymi wspólnikami Karela. Nie ustalono tożsamości konkretnych napastników, właściciela ciężkiego pojazdu ani uczestników szamotaniny.
 - **ODRZUCONE WERSJE:** pojazd bez śladów walki, z brakującą skrzynią narzędziową jako głównym odkryciem; uszkodzony nadajnik z urwaną wiadomością jako główne odkrycie wozu. Dalszy niezależny wątek radiowy lub Transportu 18 nie jest automatycznie usunięty, ale **nie jest zatwierdzonym znaleziskiem tej sceny**.
-- **DO DALSZEJ DECYZJI:** czym jest znak, czy stanowi ślad konkretnej organizacji, i jaki trop prowadzi dalej. Dialogi, przedmioty i inscenizacja zwiadu wymagają późniejszego dopracowania. Starsze szkice zaprzeczające śladom szamotaniny są nieaktualne.
+- **ZATWIERDZONE (decyzja nr 20):** znak należy do grupy kontrolującej wodę, powiązanej z dawnymi wspólnikami Karela; zwiad nie zna tej prawdy. **DO DALSZEJ DECYZJI:** nazwa organizacji, konkretny wygląd symbolu i sposób późniejszego rozszyfrowania oraz dalszy trop. Dialogi, przedmioty i inscenizacja zwiadu wymagają późniejszego dopracowania. Starsze szkice zaprzeczające śladom szamotaniny są nieaktualne.
 - **STATUS:** wyłącznie dokumentacja; bez zmian działającego buildu, komiksu, grafik, save'ów i Supabase.
+
+## LII. Decyzja nr 20: znak organizacji kontrolującej wodę — ZATWIERDZONE 2026-12-13
+- **OBOWIĄZUJĄCE (wariant A):** charakterystyczny znak na metalowym elemencie przy porzuconym wozie to **symbol organizacji kontrolującej dostęp do wody**. Organizacja jest związana z **dawnymi wspólnikami Karela**, sabotażem infrastruktury Ostoi i próbą trwałego podporządkowania osady.
+- **TAJEMNICA DLA BOHATERÓW:** Nera, Ors i postać gracza **nie znają na etapie pierwszego zwiadu znaczenia symbolu ani jego powiązania z Karelem**. Znak jest tropem, który może powtarzać się w dalszym śledztwie; nie stanowi na tym etapie dla bohaterów dowodu winy Karela.
+- **ODRZUCONE WERSJE:** znak jako wyłącznie oznaczenie starej jednostki transportowej / Transportu 18; znak jako osobiste godło jednego najemnika lub dowódcy. Wątek Transportu 18 pozostaje osobny i nie jest usunięty.
+- **OTWARTE:** nazwa, struktura i szczegóły organizacji, wygląd znaku, moment rozpoznania symbolu przez bohaterów, tożsamość ludzi przy wozie, pochodzenie odcisku pojazdu i dalszy trop. Nie projektować grafiki ani scen bez dodatkowego uzgodnienia.
+- **STATUS:** wyłącznie dokumentacja; bez zmian gry, komiksu, grafik, save'ów i Supabase.
