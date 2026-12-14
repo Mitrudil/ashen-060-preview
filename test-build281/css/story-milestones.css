@@ -19,3 +19,42 @@
 .ashen-story-paragraphs p:last-child{margin-bottom:0}
 .ashen-story-unlock{margin-top:22px;border-top:1px solid #736143;padding:13px 0 2px;color:#dfc28c;font:700 13px/1.35 Georgia,serif;letter-spacing:.07em;text-transform:uppercase}
 @media(max-width:640px){.ashen-story-overlay{padding:10px}.ashen-story-card-ostoja{max-height:calc(100dvh - 20px);padding:20px 17px}.ashen-story-paragraphs p{font-size:15px;line-height:1.55}.ashen-story-card button{min-width:145px}}
+
+/* Kronika: ten sam graficzny metal i przyciski co w innych zakładkach. */
+.ashen-premium-shell .ashen-chronicle{gap:14px}
+.ashen-premium-shell .ashen-chronicle-heading{padding:5px 4px 2px}
+.ashen-premium-shell .ashen-chronicle-heading h2{margin:5px 0 6px;font:700 27px/1.2 Georgia,serif;color:#edcfa5}
+.ashen-premium-shell .ashen-chronicle-heading p{margin:0 0 5px}
+.ashen-premium-shell .ashen-chronicle-frame,
+.ashen-premium-shell .ashen-chronicle-entry{
+ box-sizing:border-box;min-width:0;border:solid transparent;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:48 69 48 69 fill;border-image-repeat:stretch;
+ border-radius:0;background:transparent;
+}
+.ashen-premium-shell .ashen-chronicle-frame{
+ border-width:12px 15px;border-image-width:12px 15px;
+ padding:13px 15px 15px;
+}
+.ashen-premium-shell .ashen-chronicle-frame h3{
+ margin:0 0 12px;color:#edcfa5;font:700 20px/1.25 Georgia,serif;
+}
+.ashen-premium-shell .ashen-chronicle-frame p{line-height:1.65;color:#d9d4c8;overflow-wrap:anywhere}
+.ashen-premium-shell .ashen-chronicle-prologue p{margin:10px 0}
+.ashen-premium-shell .ashen-chronicle-prologue button{margin:3px 0 8px}
+.ashen-premium-shell .ashen-chronicle-archive-head{
+ display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.ashen-premium-shell .ashen-chronicle-entry{
+ border-width:8px 11px;border-image-width:8px 11px;
+ padding:10px 13px;margin:9px 0;background-color:#12191c;
+}
+.ashen-premium-shell .ashen-chronicle-entry:last-child{margin-bottom:0}
+.ashen-premium-shell .ashen-chronicle-entry h4{
+ margin:6px 0 8px;color:#f0dfc4;font:700 17px/1.35 Georgia,serif;
+}
+.ashen-premium-shell .ashen-chronicle-entry p{margin:0;font-size:14px}
+@media(max-width:700px){
+ .ashen-premium-shell .ashen-chronicle-frame{border-width:10px 12px;border-image-width:10px 12px;padding:10px}
+ .ashen-premium-shell .ashen-chronicle-entry{padding:8px}
+}
