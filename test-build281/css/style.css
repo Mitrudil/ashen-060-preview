@@ -7085,3 +7085,12 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-comic-transcript summary{cursor:pointer;color:#efc99b;font-weight:700}
 .ashen-comic-transcript p{margin:8px 0}
 @media(max-width:720px){.ashen-comic-stage{border-radius:0}.ashen-comic-transcript{font-size:14px}}
+
+/* Wspólny podgląd przedmiotu — pozycja graficznego przycisku zamknięcia. */
+.ashen-premium-shell .ashen-item-modal button.ashen-item-close.ashen-graphic-inventory-button{
+ position:absolute;right:14px;top:12px;
+ width:48px;min-width:48px;min-height:44px;
+ padding:2px 3px!important;border-width:9px 10px!important;
+ border-image-width:9px 10px!important;font-size:17px!important;
+}
+.ashen-premium-shell .ashen-item-modal h2{margin-right:58px}
