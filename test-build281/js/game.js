@@ -4429,7 +4429,7 @@ function itemComparePanel(inst){
  const attrNames={str:'Siła',dex:'Zręczność',end:'Wytrzymałość',per:'Percepcja',int:'Inteligencja',cha:'Charyzma'};
  for(const [key,label] of Object.entries(attrNames))stats.push([label,Number(before.attributes[key]||0),Number(after.attributes[key]||0)]);
  const rows=stats.map(([label,a,b])=>`<tr><th scope="row">${label}</th><td>${itemCompareNum(a)}</td><td>${itemCompareNum(b)}</td><td>${itemCompareDelta(a,b)}</td></tr>`).join('');
- return `<section class="ashen-item-compare ashen-v47-compare" aria-label="Porównanie wyposażenia przed założeniem"><h3>⚖ Porównanie przed założeniem</h3>${slots.length>1?`<div class="ashen-compare-targets" role="group" aria-label="Wybierz slot do porównania">${slots.map(slot=>`<button type="button" data-item-compare-slot="${slot}" class="${slot===target?'primary':''}">${escape(slotLabels[slot])}</button>`).join('')}</div>`:''}<div class="ashen-v47-swap"><div><small>Slot</small><strong>${escape(slotLabels[target])}</strong></div><div><small>Zastąpi</small><strong>${replaced&&replaced.uid!==inst.uid?ashenV74RichItemName(replaced):'Puste miejsce'}</strong></div></div>${removed.length?`<div class="ashen-compare-warning">⚠ Zdejmiesz także: ${escape(removed.join('; '))}</div>`:''}${itemCompareVerdict(before,after)}<details class="ashen-v46-compare-details"><summary>Pełna tabela statystyk (${stats.length})</summary><div class="ashen-compare-table-wrap"><table class="ashen-compare-table"><thead><tr><th>Parametr</th><th>Teraz</th><th>Po zmianie</th><th>Różnica</th></tr></thead><tbody>${rows}</tbody></table></div></details><details class="ashen-v46-compare-details ashen-v47-set-details"><summary>Wpływ na zestawy i rezonanse</summary>${itemCompareSets(before,after)}</details><details class="ashen-v46-compare-details"><summary>Jak liczone są wartości?</summary><p class="small muted ashen-v47-method">Podgląd nie zmienia wyposażenia. Bilans uwzględnia statystyki postaci, zestawy i rezonanse; obrażenia są szacunkiem przed trafieniem i pancerzem wroga. Efekty warunkowe mogą zależeć od przebiegu walki.</p></details></section>`;
+ return `<section class="ashen-item-compare ashen-v47-compare" aria-label="Porównanie wyposażenia przed założeniem"><h3>⚖ Porównanie przed założeniem</h3>${slots.length>1?`<div class="ashen-compare-targets" role="group" aria-label="Wybierz slot do porównania">${slots.map(slot=>`<button type="button" data-item-compare-slot="${slot}" aria-pressed="${slot===target}" class="${slot===target?'primary':''}">${escape(slotLabels[slot])}</button>`).join('')}</div>`:''}<div class="ashen-v47-swap"><div><small>Slot</small><strong>${escape(slotLabels[target])}</strong></div><div><small>Zastąpi</small><strong>${replaced&&replaced.uid!==inst.uid?ashenV74RichItemName(replaced):'Puste miejsce'}</strong></div></div>${removed.length?`<div class="ashen-compare-warning">⚠ Zdejmiesz także: ${escape(removed.join('; '))}</div>`:''}${itemCompareVerdict(before,after)}<details class="ashen-v46-compare-details"><summary>Pełna tabela statystyk (${stats.length})</summary><div class="ashen-compare-table-wrap"><table class="ashen-compare-table"><thead><tr><th>Parametr</th><th>Teraz</th><th>Po zmianie</th><th>Różnica</th></tr></thead><tbody>${rows}</tbody></table></div></details><details class="ashen-v46-compare-details ashen-v47-set-details"><summary>Wpływ na zestawy i rezonanse</summary>${itemCompareSets(before,after)}</details><details class="ashen-v46-compare-details"><summary>Jak liczone są wartości?</summary><p class="small muted ashen-v47-method">Podgląd nie zmienia wyposażenia. Bilans uwzględnia statystyki postaci, zestawy i rezonanse; obrażenia są szacunkiem przed trafieniem i pancerzem wroga. Efekty warunkowe mogą zależeć od przebiegu walki.</p></details></section>`;
 }
 // Podgląd wdrażanego systemu 0.6 bez przyznawania starym przedmiotom gniazd.
 let item060ChosenArtifact=null;
@@ -4600,6 +4600,16 @@ function artifactSocketVisuals(inst,large=false){
  const names=assigned.filter(x=>typeof x==='string'&&x.trim()).map(x=>`<span class="ashen-socket-name">${escape(x)}</span>`).join('');
  return `<section class="ashen-socket-showcase" aria-label="Osadzone artefakty"><strong class="ashen-socket-heading">◈ Artefakty <small>${assigned.filter(x=>typeof x==='string'&&x.trim()).length}/${capacity}</small></strong><div class="ashen-socket-icons">${icons}</div>${names?`<div class="ashen-socket-names">${names}</div>`:'<span class="small muted">Gniazda czekają na artefakty</span>'}</section>`;
 }
+// Wspólne akcje podglądu przedmiotu: porównanie nie wybiera ręki do założenia.
+function itemModalEquipActions(owned,defn,merchantPreview,wornSlot,previewSlot){
+ if(merchantPreview||!owned||defn.slot==='material')return '';
+ const locked=zone255EquipmentLocked();
+ const remove=wornSlot?'<button type="button" class="primary" data-unequip="'+escape(wornSlot)+'"'+(locked?' disabled':'')+'>Zdejmij</button>':'';
+ const equipButton=(slot,label,already=false)=>'<button type="button" class="primary" data-equip="'+escape(owned.uid)+'"'+(defn.slot==='hand1'?' data-hand="'+escape(slot)+'"':defn.slot==='extra'?' data-extra-slot="'+escape(slot)+'"':'')+((locked||already)?' disabled':'')+'>'+escape(label)+'</button>';
+ if(defn.slot==='hand1')return ['right','left'].map(slot=>equipButton(slot,(slot===wornSlot?'Założony · ':'Załóż · ')+slotLabels[slot],slot===wornSlot)).join('')+remove;
+ if(wornSlot)return remove;
+ return equipButton(previewSlot,defn.slot==='hand2'?'Załóż broń':'Załóż · '+(slotLabels[previewSlot]||'wybrany slot'));
+}
 function itemDetailContent(){if(!openItemDetail)return '';
  const merchantPreview=openItemDetail.kind==='merchant';
  const preview=merchantPreview?ashenMerchantPreviewInstance(openItemDetail.shop,openItemDetail.key):null;
@@ -4609,7 +4619,7 @@ function itemDetailContent(){if(!openItemDetail)return '';
  const o=owned?statsOf(owned):{...defn,rarity:'Zwykły',name:defn.name,bonus:defn.bonus||{}};
  const wornSlot=owned?Object.keys(state.equip).find(slot=>state.equip[slot]===owned.uid):null;
  const previewSlot=owned?(itemEquipSlots(owned).includes(itemCompareSlot)?itemCompareSlot:itemEquipDefaultSlot(owned)):null;
- const equipActions=merchantPreview||!owned||defn.slot==='material'?'':wornSlot?`<button class="primary" data-unequip="${wornSlot}" ${zone255EquipmentLocked()?'disabled':''}>Zdejmij</button>`:`<button class="primary" data-equip="${escape(owned.uid)}" ${zone255EquipmentLocked()?'disabled':''} ${defn.slot==='hand1'?`data-hand="${previewSlot}"`:''} ${defn.slot==='extra'?`data-extra-slot="${previewSlot}"`:''}>Załóż · ${escape(slotLabels[previewSlot]||'wybrany slot')}</button>`;
+ const equipActions=itemModalEquipActions(owned,defn,merchantPreview,wornSlot,previewSlot);
  const statRows=[
   [weaponSlot(o.slot)?'Obrażenia':o.slot==='material'?'Rodzaj':'Pancerz',weaponSlot(o.slot)?`${Number(o.min)||0}–${Number(o.max)||0}`:o.slot==='material'?'Surowiec':String(Number(o.armor)||0)],
   ['Rzadkość',escape(o.rarity||'Zwykły')],
@@ -6054,26 +6064,23 @@ requestAnimationFrame(()=>{
 const cinema=document.querySelector('[data-ashen-cinema]');if(cinema){cinema.addEventListener('cancel',event=>event.preventDefault());try{cinema.showModal()}catch(error){cinema.setAttribute('open','');console.warn('ASHEN: modal prologu fallback',error)}
  // Bez sztucznej blokady przycisku „Następna plansza”.
 }
-if(page==='inventory'){
- // V122: tylko zwykle akcje Ekwipunku dostaja grafiki V121. Przyciski ikon i nazwy
- // przedmiotow nie sa przyciskami akcji i celowo zachowuja swoj wyglad.
- const invSelectors=[
-  '.ashen-v95-preset-frame button',
-  '.inventory-controls-panel button',
-  '.inventory-premium-item .inventory-premium-actions button',
-  '.inventory-bulk-panel button',
-  '.inventory-summary-stack button',
-  '.ashen-item-modal .ashen-modal-equip-actions button',
-  '.inventory-premium-stage .paperdoll-title button'
- ];
- for(const button of document.querySelectorAll(invSelectors.join(','))){
-  if(button.matches('.item-view-icon,.item-view-name,.inventory-premium-name,.inventory-premium-icon'))continue;
-  button.classList.add('ashen-graphic-inventory-button');
-  if(button.matches('[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"]'))button.classList.add('ashen-graphic-inventory-danger');
-  if(button.matches('.primary,.chosen'))button.classList.add('ashen-graphic-inventory-selected');
- }
- inventoryApplySearch();
+// Wspólny podgląd przedmiotu ma ten sam skin V121 w każdej zakładce.
+const graphicActionSelectors=['.ashen-item-modal button'];
+if(page==='inventory')graphicActionSelectors.push(
+ '.ashen-v95-preset-frame button',
+ '.inventory-controls-panel button',
+ '.inventory-premium-item .inventory-premium-actions button',
+ '.inventory-bulk-panel button',
+ '.inventory-summary-stack button',
+ '.inventory-premium-stage .paperdoll-title button'
+);
+for(const button of document.querySelectorAll(graphicActionSelectors.join(','))){
+ if(button.matches('.item-view-icon,.item-view-name,.inventory-premium-name,.inventory-premium-icon'))continue;
+ button.classList.add('ashen-graphic-inventory-button');
+ if(button.matches('[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"]'))button.classList.add('ashen-graphic-inventory-danger');
+ if(button.matches('.primary,.chosen'))button.classList.add('ashen-graphic-inventory-selected');
 }
+if(page==='inventory')inventoryApplySearch();
 // V10.1: modal scroll-lock is determined by the ACTUAL overlay in the DOM,
 // not by a stale report flag restored from session storage.
 // This must run after innerHTML is replaced on every render, including initial load.
