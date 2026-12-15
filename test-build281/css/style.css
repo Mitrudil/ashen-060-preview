@@ -7113,3 +7113,11 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  width:100%;justify-content:flex-start;text-align:left;min-height:44px;
 }
 @media(max-width:600px){.ashen-premium-shell .inventory-premium-list .ashen-inventory-artifact-row{flex-wrap:wrap}.ashen-inventory-artifact-row>div:last-child{text-align:left}}
+
+/* Artefakty — wspólny podgląd przedmiotu, miejsce na indywidualne ilustracje. */
+.ashen-artifact-stock-placeholder{font:400 96px/1 Georgia,serif;color:#bba0d6;text-shadow:0 0 24px #9473bd80;text-align:center;padding:24px}
+.ashen-premium-shell .ashen-inventory-artifact-main button.item-view-name{color:#e4c9f1;white-space:normal;text-align:left}
+.ashen-premium-shell .ashen-inventory-artifact-main button.item-view-icon{background:transparent;border:0;box-shadow:none;color:#bba0d6;font-size:26px}
+.ashen-premium-shell .ashen-inventory-artifact-row>div:last-child .ashen-graphic-inventory-button{margin-top:5px}
+.ashen-artifact-stock-modal .ashen-compare-table th:first-child{text-transform:capitalize}
+.ashen-artifact-stock-modal .ashen-compare-table td:last-child{white-space:normal;min-width:100px}
