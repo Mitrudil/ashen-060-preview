@@ -5559,13 +5559,31 @@ function inventoryShowSelected(){
  }
  render();inventoryApplySearch();
 }
+function inventoryArtifactRows(){
+ if(!['all','artifacts-all'].includes(invFilter)||!['all','equipped','unequipped'].includes(inventoryStatusFilter))return [];
+ const stock=Array.isArray(state.artifactStock)?state.artifactStock:[];
+ const rows=stock.filter(x=>x&&x.name&&(inventoryStatusFilter==='all'||(inventoryStatusFilter==='equipped'?!!x.socketItemUid:!x.socketItemUid)));
+ const power=x=>window.AshenZone106Power?.tier(x.powerTier)||1;
+ const mode=state.inventorySort||'rarity-desc';
+ if(mode==='name')rows.sort((a,b)=>a.name.localeCompare(b.name,'pl'));
+ else if(mode==='newest')rows.reverse();
+ else if(mode==='equipped-first')rows.sort((a,b)=>Number(!!b.socketItemUid)-Number(!!a.socketItemUid));
+ else if(mode!=='oldest')rows.sort((a,b)=>(['rarity-asc','power-asc'].includes(mode)?1:-1)*(power(a)-power(b)));
+ return rows.map(x=>{
+  const name=artifactCatalogName(x.name)||x.name;
+  const family=(window.Ashen060Catalog?.artifact_effects||[]).find(e=>e.artifact===name)?.family||'';
+  const mounted=x.socketItemUid?instance(x.socketItemUid):null;
+  const status=x.socketItemUid?'Osadzony'+(mounted?' · '+(statsOf(mounted)?.name||''):''):artifactCatalogName(name)?'Gotowy do osadzenia':'Archiwalny · brak zgodnego efektu';
+  return `<article class="inventory-premium-item ashen-inventory-artifact-row" data-inventory-search-text="${escape((name+' artefakt '+family+' '+status).toLocaleLowerCase('pl-PL'))}"><div class="ashen-inventory-artifact-main"><span class="ashen-inventory-artifact-symbol" aria-hidden="true">✧</span><div><strong>${escape(name)}</strong><div class="small muted">Artefakt${family?' · '+escape(family):''}</div></div></div><div><strong>Moc ${power(x)}/6</strong><div class="small muted">${escape(status)}</div></div></article>`;
+ });
+}
 function inventoryApplySearch(){
  const list=document.querySelector('.inventory-premium-list');if(!list)return;
  const q=inventorySearchQuery.toLocaleLowerCase('pl-PL').trim();let count=0;
  const cards=list.querySelectorAll('.inventory-premium-item');
  cards.forEach(card=>{const show=!q||(card.dataset.inventorySearchText||'').includes(q);card.hidden=!show;if(show)count++});
  const badge=document.getElementById('ashen-v39-count');if(badge)badge.textContent=`Widoczne: ${count} / ${cards.length}`;
- const empty=document.getElementById('ashen-v39-empty-search');if(empty)empty.hidden=count>0;
+ const empty=document.getElementById('ashen-v39-empty-search');if(empty){empty.hidden=count>0;empty.textContent=cards.length?'Brak przedmiotów spełniających wybrane kryteria. Zmień filtr lub wyszukiwanie.':'Brak przedmiotów w wybranej kategorii.';}
  // V43: the live search must update bulk counters and the visible-selection action too.
  // Previously this only happened on a full render, so counters could refer to a different filter.
  const selected=bulkSelectedItems();
@@ -5590,6 +5608,7 @@ function inventory(){
  const categories=[['all','▣ Wszystko','all'],['sockets','◇ Z gniazdami','socketed'],['weapons','⚔ Broń','weapons-all'],['clothing','⬡ Odzież i pancerz','clothing-all'],['accessories','◈ Akcesoria','accessories-all'],['artifacts','✧ Artefakty','artifacts-all']];
  const filtersByGroup={all:[],sockets:[],weapons:[['weapons-all','Wszystkie bronie'],...Object.entries(WEAPON_CATEGORIES).map(([id,v])=>[id,v.name])],clothing:[['clothing-all','Cała odzież'],['shirt','Koszulki'],['pants','Spodnie'],['boots','Buty'],['outer','Kurtki / pancerze'],['head','Nakrycia głowy'],['hands','Rękawice / karwasze']],accessories:[['accessories-all','Wszystkie akcesoria']],artifacts:[['artifacts-all','Wszystkie artefakty']]};
  const filters=filtersByGroup[invGroup]||[];
+ const artifactRows=inventoryArtifactRows();
  const visible=inventorySortEntries(state.inventory.map(inst=>({inst,o:statsOf(inst)})).filter(x=>x.o&&(inventoryStatusFilter==='selected'||inventoryMatchesFilter(x.inst,invFilter))&&inventoryMatchesStatus(x.inst)));
  for(const uid of [...bulkSelected])if(!eligibleForBulk(instance(uid)))bulkSelected.delete(uid);
  const selectedForBulk=bulkSelectedItems();
@@ -5624,15 +5643,15 @@ function inventory(){
    </div>
    ${inventorySummaryPanels()}
  </div>
- <div class="small muted ashen-v35-inventory-note">Przedmioty z Wypraw trafiają do ekwipunku. Szczegóły zobaczysz, klikając nazwę lub ikonę przedmiotu.</div>
+ <div class="small muted ashen-v35-inventory-note">Przedmioty z Wypraw i artefakty ze Strefy Anomalii są widoczne w ekwipunku. Artefakty osadzasz w gniazdach wyposażenia.</div>
  <div class="inventory-controls-panel">
-   <div class="ashen-v39-searchbar"><label for="ashen-v39-search">Szukaj w przedmiotach</label><input id="ashen-v39-search" type="search" placeholder="Nazwa, prefiks, sufiks, rodzaj…" value="${escape(inventorySearchQuery)}" autocomplete="off" spellcheck="false"><span id="ashen-v39-count" aria-live="polite">${visible.length} przedmiotów w kategorii</span></div>
+   <div class="ashen-v39-searchbar"><label for="ashen-v39-search">Szukaj w przedmiotach</label><input id="ashen-v39-search" type="search" placeholder="Nazwa, prefiks, sufiks, rodzaj…" value="${escape(inventorySearchQuery)}" autocomplete="off" spellcheck="false"><span id="ashen-v39-count" aria-live="polite">${visible.length+artifactRows.length} przedmiotów w kategorii</span></div>
    <div class="inventory-group-nav">${categories.map(([id,label])=>`<button class="inventory-group-choice ${invGroup===id?'chosen':''}" data-inv-group="${id}">${label}</button>`).join('')}</div>${filters.length?`<div class="actions section inventory-filter-row">${filters.map(([id,n])=>`<button data-filter="${id}" class="${invFilter===id?'primary':''}">${n}</button>`).join('')}</div>`:''}
    <div class="ashen-v42-statusbar"><label for="ashen-v42-status">Pokaż przedmioty</label><select id="ashen-v42-status" class="input" data-inventory-status><option value="all" ${inventoryStatusFilter==='all'?'selected':''}>Wszystkie statusy</option><option value="available" ${inventoryStatusFilter==='available'?'selected':''}>Dostępne do sprzedaży / rozłożenia</option><option value="equipped" ${inventoryStatusFilter==='equipped'?'selected':''}>Tylko założone</option><option value="unequipped" ${inventoryStatusFilter==='unequipped'?'selected':''}>Tylko niezałożone</option><option value="locked" ${inventoryStatusFilter==='locked'?'selected':''}>Tylko zabezpieczone</option><option value="presets" ${inventoryStatusFilter==='presets'?'selected':''}>Używane w presetach</option><option value="selected" ${inventoryStatusFilter==='selected'?'selected':''}>Tylko zaznaczone do operacji</option></select><button type="button" class="ashen-v42-reset" data-inventory-status-reset ${inventoryStatusFilter==='all'?'disabled':''}>Wyczyść filtr</button><small>${inventoryStatusFilter==='selected'?'Pokazuje wszystkie zaznaczone, niezależnie od poprzedniej kategorii.':'Filtr łączy się z kategorią i wyszukiwarką; nie zmienia zapisów postaci.'}</small></div>
    <div class="ashen-inventory-sortbar inventory-sortbar-premium"><label for="ashen-inventory-sort">Sortowanie listy łupów</label><select id="ashen-inventory-sort" class="input" data-inventory-sort>${INVENTORY_SORTS.map(([id,label])=>`<option value="${id}" ${(state.inventorySort||'rarity-desc')===id?'selected':''}>${label}</option>`).join('')}</select><div class="small muted">Kolejność domyślna premiuje jakość, potem ulepszenia i moc bojową.</div></div>
    ${bulkUi}
  </div>
- <div class="inventory-premium-list">${visible.map(({inst,o})=>inventoryItemCard(inst,o)).join('')||`<div class="panel muted">${inventoryStatusFilter==='selected'?'Brak zaznaczonych przedmiotów. Wróć do filtrów, aby ponownie przeglądać zbrojownię.':'Brak przedmiotów w wybranej kategorii.'}</div>`}<p class="panel muted" id="ashen-v39-empty-search" hidden>Brak przedmiotów spełniających wybrane kryteria. Zmień filtr lub wyszukiwanie.</p></div>`)}
+ <div class="inventory-premium-list">${visible.map(({inst,o})=>inventoryItemCard(inst,o)).join('')}${artifactRows.join('')}<p class="panel muted" id="ashen-v39-empty-search" hidden>Brak przedmiotów spełniających wybrane kryteria. Zmień filtr lub wyszukiwanie.</p></div>`)}
 
 function specialLoot(r){const p=r?.special||{},s=r?.supplies||{};
  const rare=(p.cores||p.schematics)?`<div class="notice" style="margin-top:10px"><strong>Rzadkie znaleziska:</strong> ${[p.cores?`⚙ Rdzeń technologiczny × ${p.cores}`:'',p.schematics?`📜 Schemat przedwojenny × ${p.schematics}`:''].filter(Boolean).join(' · ')}</div>`:'';
@@ -6065,7 +6084,7 @@ const cinema=document.querySelector('[data-ashen-cinema]');if(cinema){cinema.add
  // Bez sztucznej blokady przycisku „Następna plansza”.
 }
 // Wspólny podgląd przedmiotu ma ten sam skin V121 w każdej zakładce.
-const graphicActionSelectors=['.ashen-item-modal button'];
+const graphicActionSelectors=['.ashen-item-modal button','.ashen-zone-239 button'];
 if(page==='inventory')graphicActionSelectors.push(
  '.ashen-v95-preset-frame button',
  '.inventory-controls-panel button',
