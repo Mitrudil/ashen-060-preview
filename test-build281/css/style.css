@@ -7094,3 +7094,22 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
  border-image-width:9px 10px!important;font-size:17px!important;
 }
 .ashen-premium-shell .ashen-item-modal h2{margin-right:58px}
+
+/* Artefakty 0.6: widok magazynu w Ekwipunku, bez kopiowania do zwykłych łupów. */
+.ashen-premium-shell .inventory-premium-list .ashen-inventory-artifact-row{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ box-sizing:border-box;min-width:0;padding:12px 16px;
+ border:solid transparent;border-width:9px 12px;border-radius:0;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:48 69 48 69 fill;border-image-width:9px 12px;
+ border-image-repeat:stretch;background:transparent;
+}
+.ashen-premium-shell .inventory-premium-list .ashen-inventory-artifact-row[hidden]{display:none!important}
+.ashen-inventory-artifact-main{display:flex;align-items:center;gap:12px;min-width:0}
+.ashen-inventory-artifact-main strong{color:#e4c9f1;overflow-wrap:anywhere}
+.ashen-inventory-artifact-symbol{color:#c2a0e0;font-size:26px;flex-shrink:0}
+.ashen-inventory-artifact-row>div:last-child{text-align:right}
+.ashen-premium-shell .ashen-zone-239 .ashen-zone-choices button.ashen-graphic-inventory-button{
+ width:100%;justify-content:flex-start;text-align:left;min-height:44px;
+}
+@media(max-width:600px){.ashen-premium-shell .inventory-premium-list .ashen-inventory-artifact-row{flex-wrap:wrap}.ashen-inventory-artifact-row>div:last-child{text-align:left}}
