@@ -15,3 +15,14 @@
 .ashen-artifact-img-large{width:100%;height:auto;max-height:360px;object-fit:contain;margin:auto}
 .ashen-artifact-img-family{width:24px;height:24px}
 .ashen-artifact-flavor{color:#c3bcae;font-style:italic;line-height:1.55}
+/* Socket selector: use existing game button artwork and compact specimen rows. */
+.ashen-socket-picker-panel{display:grid;gap:8px}
+.ashen-socket-picker-panel h3,.ashen-socket-picker-panel p{margin:0}
+.ashen-socket-picker-panel>button{justify-self:start}
+.ashen-socket-picker-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff14}
+.ashen-socket-picker-row:last-child{border-bottom:0}
+.ashen-socket-picker-row>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.ashen-socket-picker-row small{display:block;color:#aab8bc;line-height:1.4;margin-top:3px}
+.ashen-socket-picker-row>button{flex:none}
+.ashen-item-modal .ashen-socket-icons button.ashen-socket-open{display:inline-grid;place-items:center;min-width:0;min-height:0;width:46px;height:46px;padding:0;opacity:1;font-size:24px}
+@media(max-width:620px){.ashen-item-modal .ashen-socket-icons button.ashen-socket-open{width:40px;height:40px}.ashen-socket-picker-row{flex-wrap:wrap}}
