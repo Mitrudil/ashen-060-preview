@@ -4645,9 +4645,11 @@ function artifactSocketVisuals(inst,large=false){
   // Stable visual identity based on the saved artifact name; no extra assets or save migration.
   const sum=Array.from(name).reduce((n,c)=>((n*31+c.codePointAt(0))>>>0),0);
   const symbol=name?glyphs[sum%glyphs.length]:'◇';
-  const title=name?`Artefakt ${i+1}: ${name} — ${artifactSocketEffectText(name,inst)}`:`Gniazdo ${i+1}: puste`;
-  if(large&&!name)return `<button type="button" class="ashen-socket-symbol empty ashen-socket-open" data-artifact-picker-item="${escape(inst.uid)}" title="Osadź artefakt" aria-label="Osadź artefakt w wolnym gnieździe" ${zone255EquipmentLocked()?'disabled':''}>+</button>`;
-  return `<span class="ashen-socket-symbol ${name?'filled':'empty'}" title="${escape(title)}" aria-label="${escape(title)}" role="img" tabindex="0">${name?artifactArtMarkup(name,'socket',symbol):`<span aria-hidden="true">${symbol}</span>`}${name?`<span class="ashen-socket-tooltip"><strong>${escape(name)}</strong><span>${escape(artifactSocketEffectText(name,inst))}</span></span>`:""}</span>`;
+  const token=name&&(state.artifactStock||[]).find(x=>x.uid===inst.socketArtifactUids?.[i]&&x.socketItemUid===inst.uid);
+  const effect=name?(token?socketChoiceEffect(inst,token):artifactSocketEffectText(name,inst)):'';
+  const title=name?`Artefakt ${i+1}: ${name} — ${effect}`:`Gniazdo ${i+1}: puste`;
+  if(large&&!name)return `<button type="button" class="ashen-socket-symbol empty ashen-socket-open" data-artifact-picker-item="${escape(inst.uid)}" aria-label="Osadź artefakt w wolnym gnieździe" ${zone255EquipmentLocked()?'disabled':''}>+</button>`;
+  return `<span class="ashen-socket-symbol ${name?'filled':'empty'}" aria-label="${escape(title)}" role="img" tabindex="0">${name?artifactArtMarkup(name,'socket',symbol):`<span aria-hidden="true">${symbol}</span>`}${name?`<span class="ashen-mod-tooltip ashen-artifact-hover-tip"><span class="ashen-v51-tooltip-art ashen-v52-art-frame">${artifactArtMarkup(name,'tooltip',symbol)}</span><strong>${escape(name)}</strong><span>${escape(effect)}</span></span>`:""}</span>`;
  }).join('');
  if(!large)return `<span class="ashen-socket-line" aria-label="Gniazda artefaktów">${icons}</span>`;
  const names=assigned.filter(x=>typeof x==='string'&&x.trim()).map(x=>`<span class="ashen-socket-name">${escape(x)}</span>`).join('');
@@ -6705,7 +6707,7 @@ document.addEventListener('click',act);document.addEventListener('keydown',e=>{i
 // Build 281 V60: actual tooltip dimensions, viewport-aware vertical placement,
 // and touch/focus parity. Only presentation changes; no state/save mutations.
 function positionPremiumTooltip(target){
- const icon=target?.closest?.('.ashen-mod-icon');if(!icon)return;
+ const icon=target?.closest?.('.ashen-mod-icon, .ashen-socket-symbol.filled');if(!icon)return;
  const tip=icon.querySelector('.ashen-mod-tooltip');if(!tip)return;
  const rect=icon.getBoundingClientRect();
  const box=tip.getBoundingClientRect();
@@ -6725,14 +6727,14 @@ document.addEventListener('focusin',e=>positionPremiumTooltip(e.target));
 // A tap on a modifier shows its description; another tap outside dismisses it.
 document.addEventListener('pointerdown',e=>{
  if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;
- const icon=e.target.closest?.('.ashen-mod-icon');
+ const icon=e.target.closest?.('.ashen-mod-icon, .ashen-socket-symbol.filled');
  if(icon){icon.focus({preventScroll:true});positionPremiumTooltip(icon)}
- else if(document.activeElement?.matches?.('.ashen-mod-icon'))document.activeElement.blur();
+ else if(document.activeElement?.matches?.('.ashen-mod-icon, .ashen-socket-symbol.filled'))document.activeElement.blur();
 },true);
 // Keep visible tooltips anchored after scrolling/resizing (including inside modals).
 function repositionActiveModifierTooltip(){
- const focused=document.activeElement?.matches?.('.ashen-mod-icon')?document.activeElement:null;
- const hovered=window.matchMedia('(hover:hover) and (pointer:fine)').matches?document.querySelector('.ashen-mod-icon:hover'):null;
+ const focused=document.activeElement?.matches?.('.ashen-mod-icon, .ashen-socket-symbol.filled')?document.activeElement:null;
+ const hovered=window.matchMedia('(hover:hover) and (pointer:fine)').matches?document.querySelector('.ashen-mod-icon:hover, .ashen-socket-symbol.filled:hover'):null;
  const active=focused||hovered;
  if(active)positionPremiumTooltip(active);
 }

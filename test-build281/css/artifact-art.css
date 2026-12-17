@@ -26,3 +26,8 @@
 .ashen-socket-picker-row>button{flex:none}
 .ashen-item-modal .ashen-socket-icons button.ashen-socket-open{display:inline-grid;place-items:center;min-width:0;min-height:0;width:46px;height:46px;padding:0;opacity:1;font-size:24px}
 @media(max-width:620px){.ashen-item-modal .ashen-socket-icons button.ashen-socket-open{width:40px;height:40px}.ashen-socket-picker-row{flex-wrap:wrap}}
+/* Artifact hover cards use the existing affix tooltip layout and viewport positioning. */
+.ashen-socket-symbol.filled{cursor:help;overflow:visible}
+.ashen-socket-symbol.filled:hover .ashen-artifact-hover-tip,
+.ashen-socket-symbol.filled:focus .ashen-artifact-hover-tip{opacity:1;visibility:visible}
+.ashen-artifact-hover-tip .ashen-artifact-img-tooltip{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;aspect-ratio:1;border-radius:8px}
