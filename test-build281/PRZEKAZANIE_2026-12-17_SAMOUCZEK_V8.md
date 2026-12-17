@@ -1,0 +1,8 @@
+# ASHEN – samouczek V8 (17.12.2026)
+- Powrót do fabuły po artefaktach. Tester zaakceptował osadzanie i podgląd (V10/V11); osobne testy modułów rezonansu: 11 zaliczonych (progi, powtórzenia, sześć najmocniejszych, zdjęcie wyposażenia, UID, skalowanie, Szczęście), bez testu integracyjnego gry.
+- Naprawa: istniejący przycisk Pomiń samouczek faktycznie wyłącza CAŁE wprowadzenie, nie tylko bieżący ekran. Wszystkie zakładki testowej wersji dostępne, ale nie odblokowuje wpisów fabuły ani nie zmienia wymagań samych aktywności.
+- Podświetlenia przewodnika nie przechwytują kliknięć poza kartą; odblokowane zakładki są dostępne w dowolnym momencie. Nie wprowadzano przycisku Wrócę później.
+- Po pierwszej wyprawie dostępne Starcia, Wiadomości i Kronika (wcześniej Kronika błędnie czekała na pierwsze zwycięstwo w Starciach mimo tekstu kroku 7/7). Kolejność Ostoi bez zmian: Magazyn, Kryjówka, Warsztat, Handlarze, Transport, Towarzysze, Anomalie, PvP, Frakcje, Ekspedycje. Gracze po scenie PvP, Narzędzia testowe po scenie Ekspedycji. Wcześniej te dwie zakładki nie odblokowywały się normalną ścieżką.
+- 32 testy jednostkowe logiki na rzeczywistym kodzie; sprawdzenie składni całego game.js; brak testu wizualnego w przeglądarce. Nie zmieniano narracji ani balansu.
+- Standardowy URUCHOM_SYNCHRONIZACJE.cmd, Ctrl+F5, cache 281-progressive-v8-20261217. Osobny nowy profil do testu samouczka i osobny do pominięcia. Nie resetować dotychczasowych postaci.
+- Następny etap: po potwierdzeniu samouczka rozwijać wątek z porzuconym wozem i stacją pomp. V11: libfile_04fc9ebd1aa48191948c6e1b220832d5, pełna paczka V7: libfile_75b6fdf6eeac819188f90d96bd443ddd.

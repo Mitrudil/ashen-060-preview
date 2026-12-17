@@ -87,3 +87,6 @@
  #ashen-tour-root .ashen-tour-controls{justify-content:stretch;gap:6px}
  #ashen-tour-root .ashen-tour-controls button{flex:1 1 120px;min-width:0}
 }
+
+/* Podpowiedź nie blokuje nawigacji do poznanych ekranów. */
+#ashen-tour-root .ashen-tour-shade{pointer-events:none}

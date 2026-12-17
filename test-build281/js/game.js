@@ -3713,12 +3713,14 @@ function tutorialBasicUnlocked(){
 function tutorialPageAllowed(target){
  if(!state?.created||!state.storyIntroSeen)return true;
  if(['character','inventory','missions'].includes(target))return true;
- // Wiadomości poznajemy po pierwszym powrocie z Pustkowi.
- if(target==='messages')return !!storySceneData().unlocked.mission_first;
- // Stare profile, które wcześniej odblokowały całość, nie mogą utracić dostępu.
+ // Pomiń całe wprowadzenie lub zachowaj dostęp starych ukończonych profili.
  if(state.tutorial?.fullUnlocked||state.tutorial?.step==='done')return true;
+ // Wiadomości i Kronika są dostępne od pierwszego powrotu z Pustkowi.
+ if(target==='messages'||target==='chronicle')return tutorialBasicUnlocked();
  if(target==='arena')return tutorialBasicUnlocked();
- if(target==='chronicle')return !!storySceneData().unlocked.arena_1;
+ if(target==='players')return !!storySceneData().read.odkrycie_pvp;
+ // Narzędzia testowe w aktualnym buildzie są dostępne po odkryciu całego świata.
+ if(target==='laboratory')return !!storySceneData().read.odkrycie_ekspedycji;
  const ostoja=OSTOJA_UNLOCK_SEQUENCE.find(entry=>entry.page===target);
  if(ostoja){
   const progress=storySceneData();
@@ -3733,6 +3735,7 @@ function tutorialBanner(){return ''}
 function removeTutorialOverlay(){document.getElementById('ashen-tour-root')?.remove()}
 function tutorialGuide(){
  if(!tutorialActive()||!state.created)return null;
+ if(!state.tutorial.guides||typeof state.tutorial.guides!=='object'||Array.isArray(state.tutorial.guides))state.tutorial.guides={};
  const step=tutorialStage(),core=TUTORIAL_TOUR[step];
  // Starszy zapis mógł zatrzymać instrukcję przed zakończeniem pierwszej
  // wyprawy. Odzyskaj stan z niezależnego, zapisanego kamienia milowego.
@@ -3790,18 +3793,10 @@ function tutorialAction(action){
   ashenTourDeferred=null;removeTutorialOverlay();save();render();
  };
  if(action==='skip'){
-  if(guide.module){completeModule();return;}
-  // Skip only the currently introduced area, never every future tutorial.
-  const nextAfterSkip={character:'inventory',attributes:'inventory',inventory:'mission',equipment:'mission',mission:'explore',waiting:'explore',loot:'explore','loot-inventory':'explore'};
-  const upcoming=nextAfterSkip[step];
-  if(!upcoming)return;
-  if(['character','attributes'].includes(step)){t.guides={...(t.guides||{}),character:true};}
-  if(['inventory','equipment'].includes(step)){t.guides={...(t.guides||{}),inventory:true};}
-  if(['mission','waiting','loot','loot-inventory'].includes(step)){t.guides={...(t.guides||{}),missions:true};}
-  t.step=upcoming;
-  if(upcoming==='explore'){t.basicFinished=true;}
-  ashenTourDeferred=null;
-  if(TUTORIAL_TOUR[upcoming])setPage(TUTORIAL_TOUR[upcoming].page);
+  // Ten przycisk kończy całe wprowadzenie, a nie pojedynczą lekcję.
+  // Nie zmieniamy postępu historii ani wymagań samych aktywności.
+  t.step='done';t.basicFinished=true;t.fullUnlocked=true;t.openCombat=true;
+  ashenTourDeferred=null;ashenTourWaitAcknowledged=false;
   removeTutorialOverlay();save();render();return;
  }
  if(action==='wait'&&step==='waiting'){
@@ -3873,17 +3868,15 @@ function showTutorialOverlay(){
  if(!target)return;
  const root=document.createElement('div');root.id='ashen-tour-root';
  const realAction=!!guide.action;
- root.innerHTML=`<div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-ring"></div><section class="ashen-tour-dialog" role="dialog" aria-modal="${realAction?'false':'true'}" aria-label="Samouczek ASHEN"><span class="ashen-tour-kicker">ASHEN · PRZEWODNIK OCALAŁEGO</span><h3>${escape(guide.title)}</h3><p>${escape(guide.detail)}</p><div class="ashen-tour-controls">${realAction?'<span class="ashen-tour-task">Kliknij wskazany przycisk</span>':`<button type="button" class="ashen-tour-next" data-tour-action="${guide.id==='waiting'?'wait':'next'}">${escape(guide.next)}</button>`}<button type="button" class="ashen-tour-skip" data-tour-action="skip">Pomiń samouczek</button></div></section>`;
+ root.innerHTML=`<div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-shade"></div><div class="ashen-tour-ring"></div><section class="ashen-tour-dialog" role="dialog" aria-modal="false" aria-label="Samouczek ASHEN"><span class="ashen-tour-kicker">ASHEN · PRZEWODNIK OCALAŁEGO</span><h3>${escape(guide.title)}</h3><p>${escape(guide.detail)}</p><div class="ashen-tour-controls">${realAction?'<span class="ashen-tour-task">Kliknij wskazany przycisk</span>':`<button type="button" class="ashen-tour-next" data-tour-action="${guide.id==='waiting'?'wait':'next'}">${escape(guide.next)}</button>`}<button type="button" class="ashen-tour-skip" data-tour-action="skip">Pomiń samouczek</button></div></section>`;
  document.body.appendChild(root);
  const bounds=target.getBoundingClientRect();
  if(bounds.top<85||bounds.bottom>window.innerHeight-110)target.scrollIntoView({behavior:'auto',block:'center'});
  requestAnimationFrame(tutorialPosition);
  root.addEventListener('click',event=>{const btn=event.target.closest('[data-tour-action]');if(btn)tutorialAction(btn.dataset.tourAction)});
  if(realAction){
-  // Let the player click only the indicated real mission button through the spotlight.
+  // Podświetlenie kieruje uwagę na przycisk, ale nie odcina poznanych zakładek.
   root.querySelector('.ashen-tour-ring').style.pointerEvents='none';
-  const holes=root.querySelectorAll('.ashen-tour-shade');
-  if(holes.length===4)holes.forEach(el=>el.style.pointerEvents='auto');
  }
  if(!ashenTourScrollBound){
   ashenTourScrollBound=true;
