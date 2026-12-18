@@ -183,3 +183,33 @@
 .ashen-character-shell .ashen-281-combat::before {
  background:radial-gradient(ellipse at 70% 8%,rgba(180,180,180,.035),transparent 65%)!important;
 }
+
+/* V5: zachowujemy zaakceptowany grafit; tylko hierarchia jasnosci.
+   Stan rozdzialu pochodzi z istniejacego postepu, bez zmian mechaniki. */
+.ashen-premium-shell .arena-screen .arena-chapter-tab {
+ background-image:linear-gradient(180deg,rgba(5,6,8,.20),rgba(5,6,8,.33)),var(--ashen-panel-preview-v1)!important;
+ filter:none!important;
+}
+.ashen-premium-shell .arena-screen .arena-chapter-tab[data-chapter-state="locked"] {
+ background-image:linear-gradient(180deg,rgba(5,6,8,.40),rgba(5,6,8,.55)),var(--ashen-panel-preview-v1)!important;
+}
+.ashen-premium-shell .arena-screen .arena-chapter-tab:hover {
+ filter:brightness(1.09)!important;
+}
+.ashen-premium-shell .arena-screen .arena-chapter-tab.selected {
+ filter:brightness(1.08)!important;
+ box-shadow:0 0 15px rgba(196,126,55,.20)!important;
+}
+.ashen-premium-shell .arena-screen .arena-chapter-tab.selected:not([data-chapter-state="locked"]) {
+ background-image:linear-gradient(180deg,rgba(5,6,8,.13),rgba(5,6,8,.25)),var(--ashen-panel-preview-v1)!important;
+}
+.ashen-premium-shell .ashen-global-resources.is-compact .mission-resource {
+ background-image:linear-gradient(180deg,rgba(5,6,8,.16),rgba(5,6,8,.29)),var(--ashen-panel-preview-v1)!important;
+}
+/* Stonowana ciepla poswiata oznacza podsumowanie, nie osobny material. */
+.ashen-premium-shell .ashen-v94-combat-frame .inventory-damage-highlight {
+ background-image:linear-gradient(135deg,rgba(48,34,19,.25),rgba(5,6,8,.43) 85%),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
