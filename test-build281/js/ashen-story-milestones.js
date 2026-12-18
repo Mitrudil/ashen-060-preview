@@ -93,6 +93,26 @@ root.ASHEN_STORY_MILESTONES=Object.freeze({
   arena_2:Object.freeze({
     id:'arena_2',title:'Pieczęć wodociągów · Nieznany znak',act:1,source:'arena',stage:2,
     text:'Przy porzuconym wozie Nera i Ors znajdują ślady szamotaniny, kilka łusek, odcisk ciężkiego pojazdu i geometryczną pieczęć z kroplą wody na metalowym elemencie. Nera nie rozpoznaje znaku. Ors podejrzewa porwanie, ale nie ma dowodu, kto tutaj walczył. Po powrocie do Ostoi Boran kojarzy pieczęć z dawnymi wodociągami i opowieściami o przejmowaniu ujęć wody. Wskazuje opuszczoną stację pomp na północnym szlaku jako kolejny trop.'
+  }),
+  arena_3:Object.freeze({
+    id:'arena_3',title:"Stacja pomp · Woda, która nie płynie",act:1,source:'arena',stage:3,
+    text:"Po starciu z Rdzawym Rozbójnikiem docieracie do starej stacji pomp. W wilgotnej hali Ors zauważa, że część przewodów odłączono całkiem niedawno. Nera znajduje zachowany plan instalacji: awaryjny kanał serwisowy prowadzi w stronę dawnego szpitala. Ktoś znał tę sieć znacznie lepiej niż zwykli szabrownicy. Zaczynacie podejrzewać, że problemy z wodą w Ostoi i zaginięcie Karela mogą mieć wspólne źródło."
+  }),
+  arena_5:Object.freeze({
+    id:'arena_5',title:"Kanały · Ślad pod ziemią",act:1,source:'arena',stage:5,
+    text:"Za ruinami szpitala schodzicie do kanałów zaznaczonych na planie. Po starciu w podziemiach Nera odnajduje metalowe skrzynie po wymontowanych częściach wodociągów, oznaczone znakiem kropli. W jednej nadal tkwi wilgotna kartka z wykazem ładunków i numerem dawnego posterunku. — Nie zgubili tego przypadkiem — mówi Ors. Ktoś wywoził części z instalacji, a posterunek może pomóc ustalić, dokąd trafiały."
+  }),
+  arena_6:Object.freeze({
+    id:'arena_6',title:"Posterunek · Zapis przejazdu",act:1,source:'arena',stage:6,
+    text:"Na posterunku, po walce z dezerterem, przeszukujecie dawną wartownię. Wśród zawilgoconych kartek zachował się wykaz pojazdów. Jedna pozycja opisuje transport z częściami wodociągów, skierowany na złomowisko. Nera zatrzymuje palec na dopisanej odręcznie adnotacji: «Dwóch z Ostoi — przekazano dalej». Nie wiadomo, kto sporządził wpis ani co naprawdę widział. Po raz pierwszy dokument może dotyczyć samych zaginionych."
+  }),
+  arena_8:Object.freeze({
+    id:'arena_8',title:"Złomowisko · Cudzy handel",act:1,source:'arena',stage:8,
+    text:"Po starciu ze Snajperem Złomowiska dostrzegacie na placu stosy części, które mogły pochodzić ze stacji pomp. Ors rozpoznaje znak kropli na plombie jednego z ładunków. W budce wagowej Nera znajduje potwierdzenia odbioru wystawione przez ludzi Króla Złomowiska. Część papierów dotyczy wody, część przewozu sprzętu. Na jednym widnieje nazwa Ostoi. — Jeśli ktoś wie, kto był za tym handlem, to Król — stwierdza Nera."
+  }),
+  arena_10:Object.freeze({
+    id:'arena_10',title:"Nie wszystko było przypadkiem",act:1,source:'arena',stage:10,
+    text:"Po pokonaniu Króla Złomowiska znajdujecie w jego siedzibie zeszyt rozliczeń. Obok dostaw części wodociągowych widnieje nazwa «Straż Źródeł» i adres kolejnego punktu odbioru przy Północnej Bramie. Nera natrafia również na skrawek papieru z krótką notatką: «Wstrzymać następny transport. Teren wie». Pismo przypomina charakter pisma Karela, ale nie ma pewności, czy to on je zostawił. Po powrocie Boran długo milczy nad dokumentami. — Jeżeli chcemy wiedzieć, co naprawdę stało się z nimi i z wodą, musimy ruszyć dalej na Ziemie Bezprawia."
   })
 });
 })(window);

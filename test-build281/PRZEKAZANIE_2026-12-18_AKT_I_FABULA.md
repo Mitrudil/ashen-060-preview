@@ -1,0 +1,11 @@
+# ASHEN – Akt I, kontynuacja głównej fabuły (18.12.2026)
+- Kontynuacja od arena_2 (pieczęć wodociągów, porzucony wóz). Nowe sceny po pierwszym zwycięstwie w Starciu 3, 5, 6, 8 i 10, bez zmian przeciwników, nagród i balansu.
+  - 3: Stacja pomp · Woda, która nie płynie
+  - 5: Kanały · Ślad pod ziemią
+  - 6: Posterunek · Zapis przejazdu
+  - 8: Złomowisko · Cudzy handel
+  - 10: Nie wszystko było przypadkiem
+- Fabuła: niedawno odłączone przewody stacji pomp, szpital i kanał serwisowy, wykaz transportu części, zapisy posterunku, handel na złomowisku. Król: zeszyt wskazuje Straż Źródeł i Północną Bramę, notatka «Wstrzymać następny transport. Teren wie» być może zapisana przez Karela. Nie potwierdzamy jego losu ani winy; zgodnie z ustaleniami Karel początkowo pomagał w sabotażu, potem próbował odwrócić skutki. Szczegóły dalszej historii pozostają do rozwinięcia.
+- Starsze zapisy odzyskują sceny odpowiadające pokonanym etapom po otwarciu Kroniki, bez dodatkowych nagród i automatycznych starych okien. Sceny nowych zwycięstw pojawiają się po zamknięciu raportu Starcia; raport Wypraw nie blokuje ich na innych zakładkach.
+- 23 testy logiki, w tym progi / jednorazowe sceny / starszy profil / brak spoilerów. Składnia JS poprawna; brak testu w przeglądarce. Nie zmieniano samouczka.
+- Synchronizacja standardowa, Ctrl+F5, cache 281-story-act1-20261218. Kolejna praca: potwierdzenie tekstów i scen, następnie Akt II. V12 z 17.12.2026: libfile_40856741d65c8191a2108c50454c8766.

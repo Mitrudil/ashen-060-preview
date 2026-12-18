@@ -2063,7 +2063,7 @@ function startArenaFight(number){
  }
  state.xp+=xp;state.scrap+=scrap;state.credits+=credits;
  if(firstWin)storyUnlockFromArena(number);
- // Zwycięstwo w Starciu 1 otwiera Kronikę przez zapisany kamień milowy, nie cały świat.
+ // Zwycięstwa odkrywają kolejne wpisy Kroniki; nie odblokowują całego świata.
  state.battles++;if(result.won)state.wins++;
  if(result.won)gainCompanionXp(firstWin?Math.min(20,5+Math.floor(number/4)):Math.max(1,Math.floor(Math.min(20,5+Math.floor(number/4))*.25)));
  const levels=result.won?levelUp():0;
@@ -3638,7 +3638,7 @@ function showStoryPending(){
  const x=storySceneData(),id=x.pending[0],scene=window.ASHEN_STORY_MILESTONES?.[id];
  // Pierwszy trop ma się pojawić po powrocie z wyprawy, przed ręcznym
  // zamknięciem raportu. Pozostałe sceny nie zasłaniają raportu.
- if(!scene||state.mission||(state.missionOutcomePending&&id!=='mission_first'))return;
+ if(!scene||state.mission||(page==='missions'&&state.missionOutcomePending&&id!=='mission_first'))return;
  if(document.querySelector('[data-ashen-cinema], .ashen-item-modal, .arena-report-overlay'))return;
  const overlay=document.createElement('div');
  overlay.className='ashen-story-overlay';
@@ -3884,7 +3884,25 @@ function showTutorialOverlay(){
   window.addEventListener('scroll',tutorialPosition,{passive:true,capture:true});
  }
 }
+// Starsze profile mogły już zdobyć etapy przed dodaniem ich opowieści.
+function storyRecoverArenaDiscoveries(){
+ if(!state.created||!state.storyIntroSeen)return false;
+ const a=state.arena;
+ if(!a)return false;
+ const scenes=storySceneData();
+ let changed=false;
+ for(const scene of Object.values(window.ASHEN_STORY_MILESTONES||{})){
+  if(scene.source!=='arena'||!Number.isInteger(scene.stage)||scenes.unlocked[scene.id])continue;
+  if(Number(a.highest)>=scene.stage||Number(a.victories?.[scene.stage])>0){
+   // Odkrycie trafia do archiwum, bez wymuszania serii dawnych okien.
+   scenes.unlocked[scene.id]=true;changed=true;
+  }
+ }
+ if(changed)save();
+ return changed;
+}
 function chronicle(){
+ storyRecoverArenaDiscoveries();
  const chosen=normalizeStoryOrigin(state.storyOrigin);
  const introRead=!!(chosen&&state.storyIntroSeen);
  const scenes=storySceneData();
@@ -6154,7 +6172,7 @@ requestAnimationFrame(()=>{
  }
  // Pierwszy trop po powrocie z wyprawy: scena przed raportem i krokiem 7/7.
  // Nie wymagaj kliknięcia „Zamknij raport”.
- if(!state.mission&&(!state.missionOutcomePending||storySceneData().pending[0]==='mission_first'))showStoryPending();
+ if(!state.mission&&(page!=='missions'||!state.missionOutcomePending||storySceneData().pending[0]==='mission_first'))showStoryPending();
  showTutorialOverlay();
 });
 const cinema=document.querySelector('[data-ashen-cinema]');if(cinema){cinema.addEventListener('cancel',event=>event.preventDefault());try{cinema.showModal()}catch(error){cinema.setAttribute('open','');console.warn('ASHEN: modal prologu fallback',error)}
