@@ -113,6 +113,30 @@ root.ASHEN_STORY_MILESTONES=Object.freeze({
   arena_10:Object.freeze({
     id:'arena_10',title:"Nie wszystko było przypadkiem",act:1,source:'arena',stage:10,
     text:"Po pokonaniu Króla Złomowiska znajdujecie w jego siedzibie zeszyt rozliczeń. Obok dostaw części wodociągowych widnieje nazwa «Straż Źródeł» i adres kolejnego punktu odbioru przy Północnej Bramie. Nera natrafia również na skrawek papieru z krótką notatką: «Wstrzymać następny transport. Teren wie». Pismo przypomina charakter pisma Karela, ale nie ma pewności, czy to on je zostawił. Po powrocie Boran długo milczy nad dokumentami. — Jeżeli chcemy wiedzieć, co naprawdę stało się z nimi i z wodą, musimy ruszyć dalej na Ziemie Bezprawia."
+  }),
+  arena_11:Object.freeze({
+    id:'arena_11',title:"Północna Brama · Cena wody",act:2,source:'arena',stage:11,
+    text:"Za zniszczonym wiaduktem, gdzie Łamacz Szlaków wymuszał opłaty, docieracie do punktu skupu z zeszytu Króla. Handlarka wodą rozpoznaje pieczęć. «Straż Źródeł kupuje pompy i filtry, a potem sprzedaje wodę tym, którym wcześniej zabrakło dostaw. Kiedyś można było z nimi handlować, teraz nie ma wyboru». Na pytanie o dwóch ludzi z Ostoi wskazuje drogę, którą odsyła się konwoje na wschód."
+  }),
+  arena_13:Object.freeze({
+    id:'arena_13',title:"Konwój · Nazwisko na liście",act:2,source:'arena',stage:13,
+    text:"Po starciu z Łowcą Konwojów znajdujecie w jego kryjówce dokumenty zrabowane karawanom. W kopii wykazu dostaw ktoś wpisał: «Ostoja — porozumienie z Karelem». Nera czyta to kilka razy. «Przecież Karel nie brałby w tym udziału» — mówi. Ors nie odpowiada od razu. «Albo ktoś wpisał jego imię bez jego wiedzy. Albo nie wiemy o nim wszystkiego». Wykaz prowadzi do opuszczonej stacji, z której banda Czarnej Linii nadzoruje ruch karawan."
+  }),
+  arena_15:Object.freeze({
+    id:'arena_15',title:"Czarna Linia · Świadek z peronu",act:2,source:'arena',stage:15,
+    text:"Po pokonaniu Oka bez Granic możecie dotrzeć do dawnej poczekalni. Ukrywający się tam przewoźnik pamięta dwóch mężczyzn przywiezionych spod Ostoi. Jeden, technik, został zmuszony do pracy przy urządzeniach. Drugi kłócił się z ludźmi Straży Źródeł, zanim zabrano go w inne miejsce. Świadek nie zna ich imion, lecz opis odpowiada Terenowi i Karelowi. W zamian za ostrzeżenie o najbliższych patrolach wskazuje obozowisko zbrojnej bandy, która przejęła transporty."
+  }),
+  arena_17:Object.freeze({
+    id:'arena_17',title:"Spalona karawana · Nie tylko woda",act:2,source:'arena',stage:17,
+    text:"Między wrakami karawan, po starciu z Podpalaczem, trafiacie na ocalałe elementy przemysłowego wyposażenia. Nie wyglądają na części pomp używanych w Ostoi. Na ocalałej etykiecie widać oznaczenie placówki badawczej Sektora C. Ors przypomina sobie techniczne doświadczenie Terena. «Może właśnie dlatego go zabrali» — mówi. Nera zabiera etykietę jako dowód. Coraz trudniej wierzyć, że chodzi wyłącznie o zarobek na wodzie."
+  }),
+  arena_18:Object.freeze({
+    id:'arena_18',title:"Obozowisko · Wątpliwości Nery",act:2,source:'arena',stage:18,
+    text:"Po starciu z Kapitanem Zbrojnej Bandy znajdujecie w jego kwaterze korespondencję z ludźmi Egzekutora. Jeden z meldunków dotyczy człowieka z Ostoi: miał wykonać ustaloną część umowy, ale zażądał wstrzymania kolejnych działań. W odpowiedzi nakazano przekazać technika do Sektora C, a dowódcę zatrzymać osobno. Nera zaciska dłonie na kartce. «Jeśli to Karel, próbował coś przerwać. Ale dlaczego w ogóle się zgodził?» Potrzebujecie dowodu, którego nie da się już podważyć."
+  }),
+  arena_20:Object.freeze({
+    id:'arena_20',title:"Dług Ostoi · Zerwane porozumienie",act:2,source:'arena',stage:20,
+    text:"Po pokonaniu Egzekutora odkrywacie kopię umowy dotyczącej czasowego ograniczenia dostaw wody w zamian za umorzenie części długu Ostoi. Pod dokumentem widnieje podpis Karela. W załączonych meldunkach mowa już o trwałym przejęciu ujęcia i zatrzymaniu technika; tych decyzji Karel nie zatwierdził. Nera długo patrzy na podpis. «Zgodził się na coś, czego nie powinien był zrobić. Potem próbował to powstrzymać» — mówi w końcu. Ostatni zapis potwierdza, że Teren dotarł żywy do placówki w Sektorze C. O miejscu pobytu Karela nadal brak pewnych informacji. Następny trop prowadzi do Skażonej Strefy."
   })
 });
 })(window);
