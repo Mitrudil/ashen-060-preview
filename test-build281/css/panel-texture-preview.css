@@ -1,4 +1,4 @@
-/* ASHEN – PROBA TLA KAFELKOW V3 – zatwierdzona faktura V2, 2026-12-18
+/* ASHEN – PROBA TLA KAFELKOW V4 – zatwierdzona faktura V2, 2026-12-18
  * Wylaczalny wspolny arkusz ekranow ASHEN.
  * Istniejace ramki, przyciski, stany rzadkosci i ilustracje pozostaja.
  */
@@ -143,4 +143,43 @@
  border-image-source:url('../assets/ui-281/panel-metal.webp');
  border-image-slice:48 69 48 69;border-image-width:9px 11px;
  border-image-repeat:stretch;
+}
+
+/* V4: poprawki pozostalych starych powierzchni widocznych na zrzutach
+   tester281.177 i tester281.178: Starcia / Postac. */
+.ashen-premium-shell .arena-screen :is(.arena-progress,.arena-chapter-tab) {
+ background-image:var(--ashen-panel-preview-light),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+ border-image-slice:55 65 55 65!important;
+}
+.ashen-premium-shell .arena-screen .arena-stat-grid>div,
+.ashen-character-shell :is(.ashen-v81-luck-card,.ashen-281-combat-feature,.ashen-281-v13-combat-card,.ashen-281-combat-secondary>div,.ashen-281-combat-defense>div,.ashen-281-combat-detail) {
+ background-image:var(--ashen-panel-preview-light),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+/* Szczęście identyczne optycznie jak atrybuty, bez zmian klikalności.
+   Oryginalna rama z panel-metal.webp; obrzeże, nie środek. */
+.ashen-character-shell .ashen-v81-luck-card::after {
+ content:"";position:absolute;inset:0;pointer-events:none;
+ border:solid transparent;border-width:9px 11px;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:48 69 48 69;border-image-width:9px 11px;
+ border-image-repeat:stretch;
+}
+/* Zachowanie oryginalnego rantu kart siły bojowej wraz ze starym cieniem. */
+.ashen-character-shell .ashen-281-combat-feature::after,
+.ashen-character-shell .ashen-281-v13-combat-card::after {
+ border:solid transparent;border-width:8px 10px;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:48 69 48 69;border-image-width:8px 10px;
+ border-image-repeat:stretch;
+}
+/* Wygaszamy wyłącznie bursztynową poświatę na dużym tle siły bojowej,
+   nie zmieniamy kolorów liczb, medalionów i akcentów. */
+.ashen-character-shell .ashen-281-combat::before {
+ background:radial-gradient(ellipse at 70% 8%,rgba(180,180,180,.035),transparent 65%)!important;
 }
