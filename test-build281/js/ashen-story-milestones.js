@@ -137,6 +137,30 @@ root.ASHEN_STORY_MILESTONES=Object.freeze({
   arena_20:Object.freeze({
     id:'arena_20',title:"Dług Ostoi · Zerwane porozumienie",act:2,source:'arena',stage:20,
     text:"Po pokonaniu Egzekutora odkrywacie kopię umowy dotyczącej czasowego ograniczenia dostaw wody w zamian za umorzenie części długu Ostoi. Pod dokumentem widnieje podpis Karela. W załączonych meldunkach mowa już o trwałym przejęciu ujęcia i zatrzymaniu technika; tych decyzji Karel nie zatwierdził. Nera długo patrzy na podpis. «Zgodził się na coś, czego nie powinien był zrobić. Potem próbował to powstrzymać» — mówi w końcu. Ostatni zapis potwierdza, że Teren dotarł żywy do placówki w Sektorze C. O miejscu pobytu Karela nadal brak pewnych informacji. Następny trop prowadzi do Skażonej Strefy."
+  }),
+  arena_21:Object.freeze({
+    id:'arena_21',title:"Zielona granica · Cisza w eterze",act:3,source:'arena',stage:21,
+    text:"Na granicy Skażonej Strefy znajdujecie opuszczone obozowisko ludzi, którzy próbowali wydostać się z Sektora C. Wśród posłań i pustych manier stoją pojemniki z wodą opatrzone pieczęcią Straży Źródeł. Nera dostrzega wyryty w metalu znak używany przez Terena przy naprawach w Ostoi. Mógł przechodzić tędy albo pracować przy tym sprzęcie. Próbujecie wywołać go przez radiostację, ale w odpowiedzi słychać jedynie zakłócenia."
+  }),
+  arena_22:Object.freeze({
+    id:'arena_22',title:"Sektor C · Ambulatorium bez pacjentów",act:3,source:'arena',stage:22,
+    text:"Po pokonaniu Medyka z Sektora C przeszukujecie ambulatorium. Łóżka są puste, a na szybach od wewnątrz osadziła się zielonkawa warstwa. W zamkniętym pomieszczeniu gospodarczym ukrywa się dawna laborantka. Rozpoznaje Terena z opisu. «Naprawiał aparaturę. Gdy odmówił ponownego uruchomienia instalacji, odprowadzono go na stację kwarantanny». Ostrzega was przed szklarnią badawczą, przez którą prowadzi dalsza droga."
+  }),
+  arena_24:Object.freeze({
+    id:'arena_24',title:"Szklarnia · Granica eksperymentu",act:3,source:'arena',stage:24,
+    text:"W szklarni Doktora Zarodników, po zakończeniu starcia, widzicie nieczynne stanowiska badawcze i rozrośniętą tkankę wyrastającą spomiędzy urządzeń. Dawne oznaczenia mówią o próbach odzyskiwania czystej wody z zasobów Skażonej Strefy. Późniejsze notatki świadczą o tym, że badacze próbowali wykorzystać także energię anomalii. Nera wskazuje rząd nowszych urządzeń z pieczęcią Straży Źródeł. To nie zapomniany eksperyment sprzed Upadku: ktoś świadomie wznowił prace."
+  }),
+  arena_27:Object.freeze({
+    id:'arena_27',title:"Kwarantanna · Odnaleziony technik",act:3,source:'arena',stage:27,
+    text:"Po starciu z Dowódcą Kwarantanny odnajdujecie Terena w pomieszczeniu technicznym. Jest osłabiony, ale rozpoznaje Nerę i Orsa. «Karel chciał odwołać umowę, kiedy dowiedział się, do czego służą nowe transporty. Rozdzielili nas. Mnie kazali utrzymać w działaniu urządzenia, które nie powinny już pracować». Teren potwierdza, że Straż Źródeł zasilała przedsięwzięcie z przejętych osad. Nera postanawia odprowadzić go do bezpiecznego miejsca. Przed rozstaniem technik wskazuje komorę, z której wciąż dochodzą zakłócenia."
+  }),
+  arena_29:Object.freeze({
+    id:'arena_29',title:"Serce strefy · Obce rozkazy",act:3,source:'arena',stage:29,
+    text:"Za przejściem strzeżonym przez Tytana Kwarantanny odsłania się część starego centrum sterowania. Zasilanie zmienia się rytmicznie, choć nikt nie obsługuje stanowisk. Ors dostrzega na ekranie ślad połączenia z odległym obiektem: Martwym Sektorem. Ktoś nadal nadzoruje instalacje, nawet jeśli ludzie na miejscu dawno stracili nad nimi kontrolę. W głąb komory prowadzi ślad nienaturalnego rozrostu, który dławi dawne urządzenia."
+  }),
+  arena_30:Object.freeze({
+    id:'arena_30',title:"Matka Skażenia · Przerwana więź",act:3,source:'arena',stage:30,
+    text:"Po pokonaniu Matki Skażenia pulsujące światło w komorze przygasa. Z częściowo działającej konsoli odczytujecie ostatnie meldunki o stanie obiektu. Skażenie przestało być lokalnym problemem: zjawisko narastało wraz z kolejnymi próbami czerpania energii. W wykazie osób przekazanych do nadrzędnego kompleksu Ors odnajduje nazwisko Karela. Nie ma informacji, czy dotarł tam żywy. Teren, którego wcześniej udało się wyprowadzić ze strefy, potwierdza po powrocie, że Martwy Sektor był centrum całego przedsięwzięcia. Wasza następna droga prowadzi do jego zamkniętych bram."
   })
 });
 })(window);

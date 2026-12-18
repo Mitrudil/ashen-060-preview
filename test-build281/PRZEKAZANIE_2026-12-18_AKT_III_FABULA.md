@@ -1,0 +1,12 @@
+# ASHEN – Akt III, fabuła główna (18.12.2026)
+- Kontynuacja Aktu II i poszukiwań Terena w Sektorze C. V14: libfile_e8f8d3a5eb2881919837f8bc5cef925b.
+- Akt III Skażona Strefa: sceny po pierwszym zwycięstwie w Starciach 21, 22, 24, 27, 29, 30:
+  - 21: Zielona granica · Cisza w eterze
+  - 22: Sektor C · Ambulatorium bez pacjentów
+  - 24: Szklarnia · Granica eksperymentu
+  - 27: Kwarantanna · Odnaleziony technik
+  - 29: Serce strefy · Obce rozkazy
+  - 30: Matka Skażenia · Przerwana więź
+- Straż Źródeł wznowiła dawne badania odzyskiwania czystej wody i czerpania energii z anomalii. Dostawy z przejętych osad zaopatrywały przedsięwzięcie. Eksperyment wymknął się spod kontroli. Teren odnaleziony żywy w kwarantannie (27), wyprowadzony przez Nerę, potwierdza próbę zatrzymania przedsięwzięcia przez Karela. Pod koniec aktu pada informacja o przekazaniu Karela do nadrzędnego kompleksu Martwy Sektor; nie wiadomo, czy żyje.
+- Matka Skażenia jest skutkiem katastrofy badawczej, nie ostatecznym antagonistą. Akt IV: odkrywać centrum sterowania, status Karela, rolę dawnej infrastruktury i odpowiedzialność Straży Źródeł, pozostawiając rozwiązanie kluczowego zagrożenia na Akt V.
+- 22 testy logiki zaliczone; nie zmieniano game.js, przeciwników, balansu, nagród ani samouczka. Brak testu w przeglądarce. Standardowy URUCHOM_SYNCHRONIZACJE.cmd oraz Ctrl+F5, cache 281-story-act3-20261218.
