@@ -175,6 +175,8 @@ function describeSaveDifferences(a,b){
  function walk(x,y,path,depth){
   if(changes.length>=120)return;
   if(canonicalSave(x)===canonicalSave(y))return;
+  if(['arena.history','reports'].includes(path)&&Array.isArray(x)&&Array.isArray(y)){add(path+' [raporty różnią się, liczba: '+x.length+' / '+y.length+']');return}
+  if(typeof x==='number'&&typeof y==='number'){add(path+' ['+x+' / '+y+']');return}
   if(depth>7){add(path+' [różni się zawartość]');return}
   if(x===null||y===null||typeof x!=='object'||typeof y!=='object'||Array.isArray(x)!==Array.isArray(y)){add(path);return}
   if(Array.isArray(x)){
@@ -193,7 +195,7 @@ function describeSaveDifferences(a,b){
    }
    return;
   }
-  for(const key of new Set([...Object.keys(x),...Object.keys(y)])){
+  for(const key of new Set([...(depth?[]:['level','xp','credits','scrap','materials','equipment','inventory']),...Object.keys(x),...Object.keys(y)])){
    if(changes.length>=120)break;
    walk(x[key],y[key],path?path+'.'+key:key,depth+1);
   }
