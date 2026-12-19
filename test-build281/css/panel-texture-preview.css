@@ -215,9 +215,6 @@
 }
 
 /* V6 — wspólna faktura, z zachowaniem stanów i ilustracji */
-.ashen-character-shell .ashen-281-v13-secondary .ashen-281-v13-combat-card {
- border:0!important; box-shadow:none!important;
-}
 .ashen-character-shell .character-figure-panel .character-sidevisual .ashen-companion-art-file {
  min-height:0; min-width:0; height:100%; align-self:center;
 }
@@ -290,3 +287,68 @@
 }
 .ashen-premium-shell .ashen-mail-page .v6-categories button:focus-visible,
 .ashen-premium-shell .ashen-281-v20-family-summary button:focus-visible {outline:2px solid #efc783;outline-offset:1px}
+
+/* V7 — menu oraz kartoteka */
+.ashen-wide-shell .sidebar.ashen-main-sidebar {
+ background:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1) center/cover!important;
+}
+.ashen-wide-shell .sidebar.ashen-main-sidebar .nav .ashen-nav-button:not(.active) {
+ background:linear-gradient(115deg,#1213156b,#101113a6),var(--ashen-panel-preview-v1) center/cover!important;
+}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidecontent button.ashen-graphic-inventory-button {
+ width:100%; min-height:46px; text-align:center; line-height:1.2; text-wrap:balance;
+}
+.ashen-character-shell .ashen-281-v9-identity-name .ashen-281-v9-level,
+.ashen-character-shell .ashen-281-combat .ashen-combat-attack-count {
+ display:inline-flex; align-items:baseline; justify-content:center; gap:7px;
+ font:700 15px/1.2 Georgia,serif; letter-spacing:0; color:#e4c28f;
+ padding:0; border:0; background:none; box-shadow:none; white-space:nowrap;
+}
+.ashen-character-shell .ashen-281-v9-identity-name .ashen-281-v9-level strong,
+.ashen-character-shell .ashen-281-combat .ashen-combat-attack-count strong {
+ font:700 18px/1.2 Georgia,serif; color:#ffe3ae; font-variant-numeric:tabular-nums;
+}
+.ashen-character-shell .ashen-281-v9-identity-name .ashen-281-v9-level {
+ border-left:1px solid #ad895a80; padding-left:13px;
+}
+.ashen-character-shell .ashen-281-combat .ashen-combat-attack-count {
+ align-items:center; padding:4px 10px; border:solid transparent;
+ border-width:8px 11px; border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 stretch;
+ background:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1) center/cover;
+}
+/* Te same krawędzie i osie w obu rzędach. */
+.ashen-character-shell .ashen-281-combat {container-type:inline-size}
+.ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-top,.ashen-281-v13-secondary) {
+ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;
+}
+.ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-feature,.ashen-281-v13-combat-card) {
+ display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto;
+ align-items:center; align-content:center; justify-items:center; gap:5px;
+ padding:17px 16px; text-align:center; border-radius:9px; overflow:hidden;
+}
+.ashen-character-shell .ashen-281-v13-secondary .ashen-281-v13-combat-card {
+ border:1px solid #9a6b36; box-shadow:inset 0 0 20px #0009,0 5px 16px #0006;
+}
+.ashen-character-shell .ashen-281-v13-combat-card::after {
+ inset:0; border-radius:inherit; box-shadow:inset 0 1px 0 #f7c67c45;
+}
+.ashen-character-shell .ashen-281-v13-combat-card .ashen-281-v13-combat-copy {display:contents}
+.ashen-character-shell .ashen-281-v13-combat-card .ashen-281-v13-combat-medal {
+ position:absolute; left:15px; top:50%; transform:translateY(-50%); width:34px; height:34px;
+}
+.ashen-character-shell .ashen-281-v13-combat-medal svg {width:21px;height:21px}
+.ashen-character-shell .ashen-281-combat .ashen-281-v13-combat-copy>strong {margin:0;max-width:calc(100% - 78px)}
+.ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-label,.ashen-281-v13-combat-copy>span) {
+ display:grid;place-items:center;min-height:2.5em;line-height:1.25;text-wrap:balance;text-transform:uppercase;
+}
+.ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-feature,.ashen-281-v13-combat-copy)>small {
+ display:grid;place-items:center;min-height:2.8em;line-height:1.4;text-wrap:balance;max-width:100%;
+}
+.ashen-character-shell .ashen-281-combat-feature .ashen-281-combat-visual {bottom:10px;right:13px;font-size:26px;opacity:.13}
+.ashen-character-shell .ashen-281-combat-feature strong {font-size:clamp(22px,2.65cqi,36px);white-space:normal;overflow-wrap:anywhere;max-width:100%}
+@container(max-width:1020px){
+ .ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-top,.ashen-281-v13-secondary){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container(max-width:510px){
+ .ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-top,.ashen-281-v13-secondary){grid-template-columns:1fr}
+}
