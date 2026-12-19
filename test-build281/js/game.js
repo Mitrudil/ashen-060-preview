@@ -6538,7 +6538,7 @@ function zone244Reconcile(){
 function updateZoneResonator(){
  if(page!=='zone'||!window.AshenZone239)return;
  const panel=document.querySelector('[data-resonator-regenerating="1"]');
- if(!panel){if(document.querySelector('.ashen-zone-v103-regions')&&Date.now()%60000<1000)render();return;}
+ if(!panel){if(document.querySelector('.v10-zone-result details[open]'))return;if(document.querySelector('.ashen-zone-v103-regions')&&Date.now()%60000<1000)render();return;}
  const session=zone239Read(),r=window.AshenZone239.resonator(session);
  if(r.ready){render();return}
  if(r.active)return;
@@ -6581,7 +6581,13 @@ if(b.hasAttribute('data-zone-region')){try{
 if(b.hasAttribute('data-zone-start')){message='W Strefie wybierz region, a Rezonator wylosuje historię. Ręczny wybór historii jest w Laboratorium.';render();return}
 if(b.hasAttribute('data-zone-test-252')){try{zone252StartTest(document.getElementById('zone-252-test-story')?.value);page='zone';render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-test-251')){try{zone251StartTest();page='zone';render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-choice')){try{if(state.mission)throw Error('Nie można testować Strefy podczas wyprawy.');const session=zone239Read();zone254VerifySnapshot(session);window.AshenZone239.pick(session,Number(b.dataset.zoneChoice),session.startAttributes||attrs());if(session.status==='finished'&&session.rewardSystemVersion===244&&!session.testMode){const catalog=window.Ashen060Catalog?.artifact_effects||[];const names=[...new Set(catalog.map(x=>x.artifact).filter(Boolean))];window.AshenZone244Rewards.roll(session,{names});window.AshenZone244Rewards.enrich(session);}zone239Write(session);if(session.reward)zone244Claim(session);render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-choice')){try{if(state.mission)throw Error('Nie można testować Strefy podczas wyprawy.');const session=zone239Read();zone254VerifySnapshot(session);window.AshenZone239.pick(session,Number(b.dataset.zoneChoice),session.startAttributes||attrs());if(session.status==='finished'&&session.rewardSystemVersion===244&&!session.testMode){const catalog=window.Ashen060Catalog?.artifact_effects||[];const names=[...new Set(catalog.map(x=>x.artifact).filter(Boolean))];window.AshenZone244Rewards.roll(session,{names});window.AshenZone244Rewards.enrich(session);}zone239Write(session);if(session.reward)zone244Claim(session);render();
+ if(session.status==='finished'){
+  const result=document.querySelector('.v10-zone-result');
+  result?.focus({preventScroll:true});
+  result?.scrollIntoView({block:'start'});
+ }
+}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-fight')){try{
  if(state.mission)throw Error('Nie można walczyć w Strefie podczas wyprawy.');
  const session=zone239Read();if(session?.status!=='combat_pending')throw Error('Walka już została rozstrzygnięta.');zone254VerifySnapshot(session);

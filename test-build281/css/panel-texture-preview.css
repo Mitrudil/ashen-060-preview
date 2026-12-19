@@ -380,3 +380,14 @@
  .v8-inv-pages{gap:4px;font-size:.82rem}
  .v8-inv-pages span{order:-1;flex-basis:100%;text-align:center}
 }
+
+/* V10 — wynik nad wyborem regionu */
+.ashen-zone-239 .v10-zone-result{scroll-margin-top:16px;overflow-wrap:anywhere}
+.v10-zone-result h3{margin:5px 0 12px}
+.v10-zone-result .v10-outcome,.v10-zone-result .v10-totals{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.v10-zone-result .v10-outcome{justify-content:space-between;color:#efdbb5}
+.v10-zone-result .v10-totals{margin-top:12px;padding:12px 0;border-top:1px solid #81644185}
+.v10-zone-result .v10-totals span{white-space:nowrap}
+.v10-zone-result .v10-totals strong{color:#a1e2ae}
+.v10-zone-result .v10-totals small{color:#e2c18a}
+.v10-zone-result summary{cursor:pointer;color:#eac58b;margin-top:8px}

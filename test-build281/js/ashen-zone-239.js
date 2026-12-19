@@ -186,13 +186,39 @@ function setCombat(session,result){
  // Porażka krytyczna nie jest jeszcze zdefiniowana; etap 5 pozostaje możliwy po każdej porażce.
  return session;
 }
+// Display stored results only. Story signals and awarded artifacts are distinct.
+function anomalyResult(session){
+ const story=storyData(session),fight=session.combat,r=session.reward;
+ const combat=fight?`<span class="${fight.won?'good':'bad'}">Walka · ${fight.won?'Zwycięstwo':'Porażka'} — ${esc(fight.enemy||'Nieznany przeciwnik')}</span>`:'';
+ let outcome='',totals='';
+ if(session.testMode){
+  const signal=session.history?.[4]?.artifactSignal;
+  outcome=(signal?(signal.detected?'Wykryto ślad artefaktu':'Brak śladu artefaktu'):'Brak odczytu')+' · Próba bez nagród';
+ }else if(!r)outcome='Brak danych o nagrodach w tym zapisie';
+ else if(!session.rewardClaimed)outcome='Trwa zapisywanie nagród…';
+ else{
+  const tier=root.AshenZone106Power?.tier(r.powerTier)||Math.min(6,Math.max(1,Number(r.powerTier)||1));
+  outcome=r.artifactName?`<span class="good">Zdobyto artefakt · ${esc(r.artifactName)} · Moc ${tier}/6</span>`:'Nie znaleziono artefaktu';
+  const stages=r.lootVersion===246,first=stages&&r.firstCompletion===true;
+  const rewards=[['Złom',(Number(r.scrap)||0)+(stages?Number(r.stageScrap)||0:0)+(first?15:0)]];
+  if(stages)rewards.push(['PD',(Number(r.xp)||0)+(first?80:0)],['Części',(Number(r.materials?.czesci)||0)+(first?6:0)],['Elektronika',Number(r.materials?.elektronika)],['Medyczne',Number(r.materials?.medical)]);
+  totals=`<div class="v10-totals"><b>Łącznie</b>${rewards.filter(([,n])=>n>0).map(([label,n])=>`<span>${label} <strong>+${n}</strong></span>`).join('')}${first?'<small>Wliczono premię za pierwsze ukończenie</small>':''}</div>`;
+ }
+ const rounds=(fight?.lines||[]).map(line=>`<div class="report">${esc(line)}</div>`).join('');
+ return `<section class="panel v10-zone-result" tabindex="-1" aria-labelledby="zone-result-heading">
+  <div class="tag">${session.testMode?'Ostatnia próba':'Ostatnia historia'} · ${esc(story.region)}</div>
+  <h3 id="zone-result-heading">${esc(story.title)}</h3>
+  <div class="v10-outcome"><strong>${outcome}</strong>${combat}</div>${totals}
+  <details><summary>Przebieg i szczegóły</summary><p>${esc(ending(session).text)}</p>${root.AshenZone244Rewards?.receipt(session)||''}${rounds}</details>
+ </section>`;
+}
 function html(session,context={}){
  const test=context.trial===true;
  const trialButton=`<button type="button" class="ashen-graphic-inventory-button" data-zone-trial="1">${test?'Wróć do zwykłej gry':'Testuj wszystkie regiony'}</button>`;
  if(!session||session.status==='finished'&&context.showRegions){
   const done=session?.status==='finished';
-  const completed=done?`<details class="panel" ${session.regionTrial?'open':''}><summary>${session.regionTrial?'Ostatnia próba':'Ostatnia historia'}: ${esc(storyData(session).title)}</summary><p>${esc(ending(session).text)}</p>${root.AshenZone244Rewards?.receipt(session)||''}</details>`:'';
-  return `<section class="section ashen-zone-239"><div class="tag">STREFA ANOMALII · PIĘĆ ROZDZIAŁÓW</div><h2>◈ Rezonator</h2><div class="actions">${trialButton}</div>${test?'<p role="status"><strong>Tryb testowy · 5 regionów</strong> · Bez regeneracji, nagród i zapisu odkryć.</p>':'<p class="muted">Każdy region ma własny czas regeneracji (12 / 24 / 36 / 48 / 72 h). Możesz prowadzić tylko jedną historię naraz. Po jej zakończeniu możesz wybrać dowolny inny odblokowany i gotowy region. Dostęp do dalszych regionów wymaga postępu fabularnego.</p>'}${test&&session?.regionTrial?completed:''}${regionCards(context)}${test?'':completed}</section>`;
+  const completed=done&&(!test||session.regionTrial)?anomalyResult(session):'';
+  return `<section class="section ashen-zone-239"><div class="tag">STREFA ANOMALII · PIĘĆ ROZDZIAŁÓW</div><h2>◈ Rezonator</h2>${completed}<div class="actions">${trialButton}</div>${test?'<p role="status"><strong>Tryb testowy · 5 regionów</strong> · Bez regeneracji, nagród i zapisu odkryć.</p>':'<p class="muted">Każdy region ma własny czas regeneracji (12 / 24 / 36 / 48 / 72 h). Możesz prowadzić tylko jedną historię naraz. Po jej zakończeniu możesz wybrać dowolny inny odblokowany i gotowy region. Dostęp do dalszych regionów wymaga postępu fabularnego.</p>'}${regionCards(context)}</section>`;
  }
  const selectedStory=storyData(session),storyScenes=selectedStory.scenes;
  const n=session.status==='combat_pending'?3:Math.min(4,session.scene),scene=storyScenes[n],done=session.status==='finished';
