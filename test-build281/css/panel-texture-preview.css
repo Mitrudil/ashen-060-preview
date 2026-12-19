@@ -352,3 +352,31 @@
 @container(max-width:510px){
  .ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-top,.ashen-281-v13-secondary){grid-template-columns:1fr}
 }
+
+/* V8 */
+.v8-level{white-space:nowrap;align-self:center}
+.v8-mail-tools,.v8-inv-pages{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v8-inv-pages{justify-content:center;scroll-margin-top:12px;margin:12px 0;color:#eadac2;font-variant-numeric:tabular-nums}
+.v8-inv-pages button:disabled{opacity:.52}
+#ashen-set-info-dialog .ashen-281-v16-3-dialog{
+ box-sizing:border-box;border:solid transparent;border-width:11px 14px;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 stretch;
+ background:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1) center/cover,#202123;border-radius:0;scrollbar-color:#916b41 #18191a;overflow-wrap:anywhere}
+#ashen-set-info-dialog .ashen-281-v16-3-close{border:solid transparent;border-width:9px 13px;border-image:url('../assets/ui/buttons-v121/normal.webp') 60 105 60 105 fill / 9px 13px stretch;background:none;padding:3px 8px;cursor:pointer}
+#ashen-set-info-dialog .ashen-281-v16-set-details{border:0;box-shadow:none;background:none;padding:0}
+#ashen-set-info-dialog .ashen-281-v16-set-details>header{grid-template-columns:84px minmax(0,1fr);gap:16px}
+#ashen-set-info-dialog .ashen-281-v16-set-details>header>.ashen-281-v25-badge{width:84px!important;height:84px!important}
+#ashen-set-info-dialog .ashen-281-v16-bonus-row{background:#121416b5;padding:12px;gap:12px;grid-template-columns:58px repeat(3,minmax(0,1fr))}
+#ashen-set-info-dialog .v8-head{background:#382c1f;color:#f6d69d}
+#ashen-set-info-dialog .ashen-281-v16-row-label{display:none}
+#ashen-set-info-dialog .ashen-281-v16-info-effects .ashen-257-effect{color:#e1d8c8;background:#242527;border-color:#514c44;font-size:.78rem;white-space:normal}
+#ashen-set-info-dialog .v8-earned{margin-top:8px;display:flex;gap:5px;flex-wrap:wrap}
+#ashen-set-info-dialog .ashen-281-v19-tier:not(.is-current){color:#c4c3bf;filter:grayscale(1)}
+@media(max-width:740px){
+ #ashen-set-info-dialog .ashen-281-v16-bonus-row{grid-template-columns:1fr}
+ #ashen-set-info-dialog .v8-head{display:none}
+ #ashen-set-info-dialog .ashen-281-v16-row-label{display:block;color:#f6d69d}
+ #ashen-set-info-dialog .ashen-281-v16-3-dialog-heading{flex-wrap:wrap}
+ #ashen-set-info-dialog .ashen-281-v20-family-meta,#ashen-set-info-dialog .ashen-281-v19-tiers,#ashen-set-info-dialog .ashen-281-v20-family-catalog ul{grid-template-columns:1fr}
+ .v8-inv-pages{gap:4px;font-size:.82rem}
+ .v8-inv-pages span{order:-1;flex-basis:100%;text-align:center}
+}

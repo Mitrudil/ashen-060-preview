@@ -516,8 +516,8 @@ function mailControls(items,pages,total){
  const kinds=new Set(items.map(mailKind));
  const options=Object.entries(mailKinds).filter(([k])=>k==='all'||k===mailCategory||kinds.has(k)).map(([k,label])=>
   `<button type="button" class="ashen-mail-button ashen-mail-button-tab ${k===mailCategory?'primary':''}" aria-pressed="${k===mailCategory}" data-online-mail-kind="${k}">${label}</button>`).join('');
- const pager=pages<=1?'':`<div class="actions v6-pages"><button class="ashen-mail-button" data-online-mail-page="-1" ${mailPage===1?'disabled':''}>‹ Poprzednia</button><span aria-live="polite">Strona ${mailPage} z ${pages} · ${total}</span><button class="ashen-mail-button" data-online-mail-page="1" ${mailPage===pages?'disabled':''}>Następna ›</button></div>`;
- return `<div class="actions v6-categories" role="group" aria-label="Kategorie wiadomości">${options}</div>${pager}`;
+ const pager=pages<=1?'':`<div class="actions v6-pages"><button class="ashen-mail-button" data-online-mail-page="-1" ${mailPage===1?'disabled':''}>‹ Poprzednia</button><span aria-live="polite">${(mailPage-1)*20+1}–${Math.min(total,mailPage*20)} z ${total} wiadomości</span><button class="ashen-mail-button" data-online-mail-page="1" ${mailPage===pages?'disabled':''}>Następna ›</button></div>`;
+ return `<div class="v8-mail-tools"><div class="actions v6-categories" role="group" aria-label="Kategorie wiadomości">${options}</div>${pager}</div>`;
 }
 function mailItemsForFolder(){
  const uid=cloud()?.getSession()?.user?.id;

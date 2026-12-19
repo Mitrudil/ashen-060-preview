@@ -831,9 +831,9 @@ function anomalyReportPanel(r){
  return `<div class="ashen-anomaly-report ${e.kind==='hazard'?'hazard':'boon'}"><div class="ashen-anomaly-heading"><span>${escape(e.icon||'◈')} ZJAWISKO REZONANSU</span><strong>${escape(e.name||'Nieznana anomalia')}</strong></div><p>${escape(e.description||'')}</p>${e.protected?`<p class="good">◈ Ochrona zestawu ${escape(e.protection)} zneutralizowała negatywny efekt.</p>`:''}${mods.length?`<div class="ashen-anomaly-modifiers">${mods.map(v=>`<span>${escape(v)}</span>`).join('')}</div>`:''}</div>`;
 }
 function explorationReportPanel(r){
- const e=r?.exploration;
+ const e=r?.exploration; if(r?.won===false&&e)return '<div class="ashen-exploration-report">Eksploracja wymaga zwycięstwa. Test pominięto.</div>';
  if(!e)return '';
- const chances=(e.rarityWeights||[]).map((w,i)=>w?`${window.Ashen060Quality.NEW[i]} ${w}%`:null).filter(Boolean).join(' · ');
+ const chances=(e.rarityWeights||[]).map((w,i)=>w?`${window.Ashen060Quality.NEW[i]} ${expeditionPercentLabel(w)}`:null).filter(Boolean).join(' · ');
  // Starsze raporty nie zawieraja pol V84; nadal pokazuja historyczne wartosci.
  const baseLuck=Number.isFinite(Number(e.startLuck))&&e.startLuck!==undefined?Number(e.startLuck):Number(e.luck)||0;
  const finalLuck=Number(e.luck)||0;
@@ -842,7 +842,7 @@ function explorationReportPanel(r){
  const baseChance=Number.isFinite(Number(e.startChance))&&e.startChance!==undefined?Number(e.startChance):Number(e.chance)||0;
  const chanceChange=(Number(e.chance)||0)-baseChance;
  const chanceLabel=chanceChange?`${e.chance}% <small>(start ${baseChance}%)</small>`:`${e.chance}%`;
- return `<div class="ashen-exploration-report"><div class="ashen-explore-heading">⌖ WYNIK EKSPLORACJI</div><div class="ashen-explore-metrics"><span>Skuteczność <strong>${chanceLabel}</strong></span><span>Szczęście <strong>${luckLabel}</strong></span><span>Test <strong class="${e.success?'good':'bad'}">${e.success?(e.capped?'Udany · limit 3':'Udany'):'Nieudany'}</strong></span></div><p class="small ${e.success?'good':'muted'}">${e.success?(e.capped?'Test eksploracji udany, ale wyprawa miała już 3 przedmioty — limit nagród nie pozwolił dodać czwartego.':'Odnaleziono dodatkowy przedmiot dzięki eksploracji.'):'Nie znaleziono dodatkowego przedmiotu z testu eksploracji.'}</p><p class="small muted">Pula rzadkości podczas wyprawy: ${escape(chances)}</p></div>`;
+ return `<div class="ashen-exploration-report"><div class="ashen-explore-heading">⌖ WYNIK EKSPLORACJI</div><div class="ashen-explore-metrics"><span>Szansa eksploracji <strong>${chanceLabel}</strong></span><span>Szczęście <strong>${luckLabel}</strong></span><span>Test <strong class="${e.success?'good':'bad'}">${e.success?(e.capped?'Udany · limit 3':'Udany'):'Nieudany'}</strong></span></div><p class="small ${e.success?'good':'muted'}">${e.success?(e.capped?'Test eksploracji udany, ale wyprawa miała już 3 przedmioty — limit nagród nie pozwolił dodać czwartego.':'Odnaleziono dodatkowy przedmiot dzięki eksploracji.'):'Nie znaleziono dodatkowego przedmiotu z testu eksploracji.'}</p><p class="small muted">Pula rzadkości podczas wyprawy: ${escape(chances)}</p></div>`;
 }
 function rarityWeightsForExpedition(loc){
  const id=typeof loc==='string'?loc:loc?.id;
@@ -973,7 +973,20 @@ function pickLoot(loc,exploration=null,forcedCount=null){
 const PAGE_KEY='ashen-active-page';
 const PAGE_IDS=new Set(['character','companion','transport','missions','arena','pvp','messages','clans','expeditions','players','inventory','workshop','storage','merchants','reports','bunker','zone','laboratory','chronicle']);
 let page='character',message='',invFilter='all',invGroup='all',selectedUid=null,workshopUid=null;
-let inventorySearchQuery='';
+let inventorySearchQuery='',inventoryPage=1,inventoryCriteria='',inventoryPageIds=new Set();
+const INVENTORY_PAGE_SIZE=50;
+function inventoryWindow(items,artifacts){
+ const key=JSON.stringify([invGroup,invFilter,inventoryStatusFilter,inventorySearchQuery,state.inventorySort]);
+ if(key!==inventoryCriteria){inventoryCriteria=key;inventoryPage=1}
+ const total=items.length+artifacts.length,size=INVENTORY_PAGE_SIZE;
+ inventoryPage=Math.max(1,Math.min(inventoryPage,Math.ceil(total/size)));
+ const start=(inventoryPage-1)*size,end=Math.min(total,start+size);
+ const onPage=items.slice(start,end);
+ inventoryPageIds=new Set(onPage.map(x=>x.inst.uid));
+ const extras=artifacts.slice(Math.max(0,start-items.length),Math.max(0,end-items.length));
+ const pager=total<=size?'':`<nav class="v8-inv-pages" aria-label="Strony ekwipunku"><button class="ashen-graphic-inventory-button" data-inv-page="-1" ${start?'':'disabled'}>‹ Poprzednia</button><span aria-live="polite">${start+1}–${end} z ${total}</span><button class="ashen-graphic-inventory-button" data-inv-page="1" ${end===total?'disabled':''}>Następna ›</button></nav>`;
+ return {onPage,extras,pager,total};
+}
 let inventoryStatusFilter='all';
 let inventoryPreSelectionView=null; // V44: poprzednie filtry do przywrócenia po przeglądzie zaznaczonych
 let bulkRarityThreshold='0'; // V45: wybrana jakość musi przetrwać render i pokazywać faktyczny próg
@@ -1394,17 +1407,18 @@ function characterSetBonusInfo(r,category){
   const qualities=tier===1?Array(n).fill(0):characterSetQualitySample(n,tier===2?7:10);
   const result=evolutionSetFromQuality(r.id,category,qualities);
   if(!result)return '<span class="small muted">Brak danych</span>';
-  const effects=setEffectChips(result.effects);
+  const effects=setEffectChips(result.effects,'preview');
   const minimum=tier===1?'Zwykła jakość':`Suma jakości od ${Math.ceil((tier===2?7:10)*n/3)} pkt`;
   return `<div class="ashen-281-v16-tier-sample"><small>${escape(minimum)}</small><div class="ashen-281-v16-info-effects">${effects}</div></div>`;
  };
  const rows=counts.map(n=>`<div class="ashen-281-v16-bonus-row"><strong>${n}/${max}</strong><div><span class="ashen-281-v16-row-label">Synergia</span>${tierHtml(n,1)}</div><div><span class="ashen-281-v16-row-label">Wzmocnienie</span>${tierHtml(n,2)}</div><div><span class="ashen-281-v16-row-label">Mistrzostwo</span>${tierHtml(n,3)}</div></div>`).join('');
- const active=r.active?`Obecnie: ${r.count}/${max}, ${r.level===3?'Mistrzostwo':r.level===2?'Wzmocnienie':'Synergia'} aktywne.`:`Obecnie: ${r.count}/${max}; brak aktywnej premii.`;
+ const active=r.active?['','Synergia','Wzmocnienie','Mistrzostwo'][r.level]:'Brakuje '+(3-r.count)+(r.count===2?' elementu':' elementów')+' do aktywacji';
+ const current=r.active?setEngineEffects().active.find(x=>x.id===r.id&&x.category===category):null;
  return `<button type="button" class="ashen-281-v16-2-info-button" data-set-info-trigger="${escape(r.id)}" aria-label="Wszystkie premie zestawu ${escape(r.name)}" aria-expanded="false" title="Wszystkie premie tego zestawu"><span aria-hidden="true">i</span></button>
- <template class="ashen-281-v16-2-info-template"><div class="ashen-281-v16-set-details"><header>${characterSetBadge(r.id,category)}<div><strong>${escape(r.name)} — pełne premie</strong><small>${escape(cfg.description||'')} · ${clothing?'Odzież 3–6/6':'Akcesoria 3/3'}</small></div></header>
-  <p>${escape(active)} ${clothing?'Każda kolejna część zwiększa bazowy efekt.':'Efekty działają wyłącznie po założeniu wszystkich trzech akcesoriów.'}</p>
+ <template class="ashen-281-v16-2-info-template"><div class="ashen-281-v16-set-details"><header>${characterSetBadge(r.id,category)}<div><strong>Założono ${r.count}/${max} · ${escape(active)}</strong><small>${escape(cfg.description||'')} · ${clothing?'Odzież 3–6/6':'Akcesoria 3/3'}</small>${r.active?`<div class="v8-earned">${setEffectChips(current?.effects||r.effects)}</div>`:''}</div></header>
+  <p>${clothing?'Każda kolejna część zwiększa bazowy efekt.':'Efekty działają wyłącznie po założeniu wszystkich trzech akcesoriów.'}</p>
   <p class="ashen-281-v16-quality-rule"><b>Progi jakości:</b> Synergia — co najmniej ${clothing?'3 elementy':'3/3'}; Wzmocnienie — średnio od 2⅓ pkt jakości; Mistrzostwo — średnio od 3⅓ pkt jakości (skala 0–4).</p>
-  <div class="ashen-281-v16-bonus-table">${rows}</div>
+  <div class="ashen-281-v16-bonus-table"><div class="ashen-281-v16-bonus-row v8-head"><b>Części</b><b>Synergia</b><b>Wzmocnienie</b><b>Mistrzostwo</b></div>${rows}</div>
   ${family?`<div class="ashen-281-v16-extra"><div><b>Efekt Wzmocnienia:</b> ${escape(family.y)}</div><div><b>Zdolność Mistrzostwa:</b> ${escape(family.z)}</div></div>`:''}
   <p class="ashen-281-v16-footnote">Wartości dla minimalnej jakości osiągającej dany próg, obliczone przez silnik zestawów. Wyższa jakość może zwiększyć premie. To podgląd możliwych efektów, nie aktualne statystyki. Łączne bonusy mogą podlegać limitom; działanie Mistrzostwa zależy od trybu walki.</p>
   </div></template>`;
@@ -1432,7 +1446,7 @@ function closeCharacterSetInfo(){
  const overlay=document.getElementById('ashen-set-info-dialog');
  if(!overlay)return;
  overlay.remove();
- document.querySelectorAll('[data-set-info-trigger][aria-expanded="true"],[data-artifact-info-trigger][aria-expanded="true"],[data-artifact-family-info-trigger][aria-expanded="true"]').forEach(el=>el.setAttribute('aria-expanded','false'));
+ document.querySelectorAll('[data-set-info-trigger][aria-expanded="true"],[data-artifact-info-trigger][aria-expanded="true"],[data-artifact-family-info-trigger][aria-expanded="true"],[data-artifact-family-trigger][aria-expanded="true"]').forEach(el=>el.setAttribute('aria-expanded','false'));
  if(ashenSetInfoReturnFocus?.isConnected)ashenSetInfoReturnFocus.focus({preventScroll:true});
  ashenSetInfoReturnFocus=null;
 }
@@ -1454,7 +1468,7 @@ function showCharacterSetInfo(card,trigger){
  heading.className='ashen-281-v16-3-dialog-heading';
  const title=document.createElement('h2');
  title.id='ashen-set-info-dialog-title';
- title.textContent=trigger.hasAttribute('data-artifact-family-info-trigger')?('Rodzina artefaktów: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'')):trigger.hasAttribute('data-artifact-info-trigger')?'Twoje artefakty — źródła premii':'Premie zestawu: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'');
+ title.textContent=trigger.dataset.artifactFamilyTrigger?'Rezonans · '+trigger.dataset.artifactFamilyTrigger:trigger.hasAttribute('data-artifact-family-info-trigger')?('Rodzina artefaktów: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'')):trigger.hasAttribute('data-artifact-info-trigger')?'Twoje artefakty — źródła premii':'Premie zestawu: '+(card.querySelector('.ashen-281-v5-set-title strong')?.textContent||'');
  const close=document.createElement('button');
  close.type='button';
  close.className='ashen-281-v16-3-close';
@@ -1485,9 +1499,9 @@ document.addEventListener('keydown',event=>{
  }
 });
 document.addEventListener('click',event=>{
- const trigger=event.target.closest?.('[data-set-info-trigger],[data-artifact-info-trigger],[data-artifact-family-info-trigger]');
+ const trigger=event.target.closest?.('[data-set-info-trigger],[data-artifact-info-trigger],[data-artifact-family-info-trigger],[data-artifact-family-trigger]');
  if(!trigger)return;
- const card=trigger.closest('.ashen-281-v5-set-card,.ashen-281-v5-artifacts,.ashen-281-v22-family-card');
+ const card=trigger.closest('.ashen-281-v5-set-card,.ashen-281-v5-artifacts,.ashen-281-v22-family-card,.ashen-281-v20-family-card');
  if(!card)return;
  if(trigger.getAttribute('aria-expanded')==='true'){
   closeCharacterSetInfo();
@@ -3495,12 +3509,12 @@ function combatPanel(){
    <div class="ashen-281-v13-combat-card"><span class="ashen-281-v13-combat-medal"><svg class="ashen-281-v13-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l-4 3"/><path d="M15 2h7v7"/><path d="M22 2l-7 7"/></svg></span><div class="ashen-281-v13-combat-copy"><span>Inicjatywa</span><strong>${a.dex+1}–${a.dex+20}</strong><small>Wyższa wartość pomaga działać wcześniej</small></div></div>
    <div class="ashen-281-v13-combat-card"><span class="ashen-281-v13-combat-medal"><svg class="ashen-281-v13-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2l-8 12h6l-1 8 9-13h-6l1-7Z"/><path d="M2 5l3 2M19 18l3 2"/></svg></span><div class="ashen-281-v13-combat-copy"><span>Obrażenia krytyczne</span><strong>×1,60</strong><small>Mnożnik trafienia krytycznego w tym modelu</small></div></div>
   </div>
-  <details class="ashen-281-combat-detail"><summary><span>Rozwiń szczegóły ataków i broni</span><span class="ashen-281-combat-expand">▾</span></summary>
+  <details class="ashen-281-combat-detail"><summary><span>Szczegóły ataków i broni</span><span class="ashen-281-combat-expand">▾</span></summary>
    <div class="ashen-combat-scroll"><table class="ashen-combat-table"><thead><tr><th>Broń i ataki</th><th>Jedno trafienie</th><th>Seria</th><th>Celność</th><th>Krytyk</th></tr></thead><tbody>${attackRows}</tbody></table></div>
    ${mainStyle?`<div class="ashen-combat-specialization"><strong>${escape(mainStyle.label)}</strong><span>${escape(mainStyle.desc)}</span></div>`:''}
    <p class="ashen-combat-note">Każdy atak jest rozpatrywany osobno. Dodatkowe ataki oraz druga ręka mogą mieć obniżoną moc. Wartości odnoszą się do sekwencji PvE 0.6 — historyczne PvP może działać inaczej.</p>
   </details>
-  <details class="ashen-281-combat-detail"><summary><span>Rozwiń obronę i sposób liczenia statystyk</span><span class="ashen-281-combat-expand">▾</span></summary>
+  <details class="ashen-281-combat-detail"><summary><span>Obrona i sposób liczenia statystyk</span><span class="ashen-281-combat-expand">▾</span></summary>
    <div class="ashen-281-combat-defense">
     <div><span>Maksymalne PŻ</span><strong>${maxHp()}</strong></div><div><span>Pancerz łącznie</span><strong>${armor}</strong></div>
     <div><span>Uniki</span><strong>${fmt(dodge)} pkt</strong></div><div><span>Redukcja od pancerza</span><strong>do ${Math.min(60,Math.max(0,armor))}%</strong></div>
@@ -3572,7 +3586,7 @@ function storyPrologueIntro(){
  if(step!==0)ashenComicFirstShownAt=0;
  const scene=step===0?'ostoja':'karel';
  const heading=step===0?'Powrót do Ostoi':'Ostatni wyjazd Karela';
- return `<dialog class="ashen-story-cinema" aria-modal="true" aria-labelledby="ashen-cinema-title" data-ashen-cinema="1"><div class="ashen-story-cinema-frame"><div class="ashen-story-cinema-head"><span class="ashen-story-cinema-kicker">ASHEN · KRONIKI UPADKU · PROLOG</span><span class="ashen-story-cinema-counter">PLANSZA ${step+1} / 2 · ZMIANA TYLKO PRZYCISKIEM</span></div><h2 id="ashen-cinema-title">${heading}</h2><div class="ashen-story-cinema-image">${ashenComicScene(scene)}<div class="ashen-comic-fallback"><p>Nie można wczytać planszy. Użyj transkrypcji poniżej.</p></div></div><div class="ashen-story-cinema-bottom"><details class="ashen-comic-transcript"><summary>Dialogi w wersji tekstowej</summary>${ASHEN_COMIC_TRANSCRIPTS[scene]}</details><div class="ashen-story-cinema-buttons">${archive?'<button type="button" class="ashen-story-cinema-secondary" data-action="story-archive-close">Zamknij Kronikę</button>':''}${step===1?'<button type="button" class="ashen-story-cinema-secondary" data-action="story-intro-prev">Poprzednia plansza</button>':''}<button type="button" class="ashen-story-cinema-primary" data-action="${archive?(step===0?'story-archive-next':'story-archive-close'):(step===0?'story-intro-next':'story-intro-dismiss')}">${step===0?'Następna plansza':(archive?'Zamknij':'Rozpocznij grę')}</button></div></div></div></dialog>`;
+ return `<dialog class="ashen-story-cinema" aria-modal="true" aria-labelledby="ashen-cinema-title" data-ashen-cinema="1"><div class="ashen-story-cinema-frame"><div class="ashen-story-cinema-head"><span class="ashen-story-cinema-kicker">ASHEN · KRONIKI UPADKU · PROLOG</span><span class="ashen-story-cinema-counter">PLANSZA ${step+1} / 2 · ZMIANA TYLKO PRZYCISKIEM</span></div><h2 id="ashen-cinema-title">${heading}</h2><div class="ashen-story-cinema-image">${ashenComicScene(scene)}<div class="ashen-comic-fallback"><p>Nie można wczytać planszy. Użyj transkrypcji poniżej.</p></div></div><div class="ashen-story-cinema-bottom"><details class="ashen-comic-transcript"><summary>Dialogi w wersji tekstowej</summary>${ASHEN_COMIC_TRANSCRIPTS[scene]}</details><div class="ashen-story-cinema-buttons">${archive&&step===0?'<button type="button" class="ashen-story-cinema-secondary" data-action="story-archive-close">Wróć do Kroniki</button>':''}${step===1?'<button type="button" class="ashen-story-cinema-secondary" data-action="story-intro-prev">Poprzednia plansza</button>':''}<button type="button" class="ashen-story-cinema-primary" data-action="${archive?(step===0?'story-archive-next':'story-archive-close'):(step===0?'story-intro-next':'story-intro-dismiss')}">${step===0?'Następna plansza':(archive?'Wróć do Kroniki':'Rozpocznij grę')}</button></div></div></div></dialog>`;
 }
 // ASHEN Kronika V1: wyłącznie powtórny odczyt, bez wypłat nagród i mutacji postępu.
 const CHRONICLE_ORIGIN_SCENES={
@@ -3910,7 +3924,7 @@ function chronicle(){
  const archive=known.length?known.map(scene=>`<article class="ashen-story-archive-item ashen-chronicle-entry"><span class="tag">AKT ${scene.act} · ${scenes.read[scene.id]?'ODCZYTANO':'ODKRYTO'}</span><h4>${escape(scene.title)}</h4><p>${escape(scene.text)}</p></article>`).join(''):'<p class="small muted">Kolejne historie pojawią się po pierwszym ukończeniu wyznaczonych etapów Starć, Wypraw lub Anomalii.</p>';
  return section('Kronika',`<div class="ashen-chronicle"><div class="ashen-chronicle-heading"><span class="tag">ASHEN · KRONIKI UPADKU</span><h2>Twoja historia</h2><p class="small muted">Odkrycia są zapisywane podczas zwykłej rozgrywki.</p></div><div class="ashen-chronicle-frame ashen-chronicle-prologue"><h3>Prolog</h3>${introRead?`<span class="tag">PROLOG · PUSTA BRAMA</span><p>Powrót do Ostoi i ostatni wyjazd Karela.</p><button class="ashen-graphic-inventory-button" data-action="story-archive-open">Otwórz komiks prologu</button><p><strong>Pochodzenie:</strong> ${escape(storyOriginTitle(chosen))}</p><p>${escape(CHRONICLE_ORIGIN_SCENES[chosen])}</p>`:'<p class="small muted">Prolog nie został jeszcze odkryty w tej postaci.</p>'}</div><div class="ashen-chronicle-frame"><div class="ashen-chronicle-archive-head"><h3>Archiwum odkryć</h3><span class="tag">ODKRYCIA: ${known.length}</span></div>${archive}</div></div>`);
 }
-function character(){let a=attrs();const comp=companionId()?COMPANIONS[companionId()]:null;const vehicle=vehicleDef();const travelBonus=Math.round((1-vehicleTimeFactor())*100);return section('Postać',`<div class="character-screen-modern"><div class="character-top-grid"><div class="character-figure-panel"><div class="ashen-281-v9-portrait-caption"><span>OCALAŁY</span><span>ASHEN · KRONIKI UPADKU</span></div><div class="character-figure-frame"><img src="${characterFigure(state.origin,state.gender)}" alt="Pełna sylwetka postaci – ${originTitle(state.origin,state.gender)}"></div><div class="character-figure-caption">${originTitle(state.origin,state.gender)}</div><div class="character-sidecards"><div class="character-sidecard ashen-281-v13-sidecard ashen-281-v13-companion"><div class="character-sidevisual ${comp?'':'placeholder'}">${comp?companionVisual(state.companion):'<svg class="ashen-281-v13-empty-companion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="9" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="21" cy="9" r="2"/><path d="M12 12c-3 0-5 5-6 7-1 4 4 4 6 2 3-2 7 2 7-2 0-3-4-7-7-7Z"/></svg>'}</div><div class="character-sidecontent"><div class="tag">AKTYWNY TOWARZYSZ</div><h4>${comp?comp.name:'Brak towarzysza'}</h4><p class="small muted">${comp?comp.desc:`Nie wybrano towarzysza. ${state.level>=COMPANION_UNLOCK_LEVEL.cat?'Kot cieni jest dostępny od poziomu 1.':'Towarzysze odblokowują się wraz z poziomem.'}`}</p><p class="good small">${comp?companionBonus():'Sprawdź dostępne zwierzęta w zakładce Towarzysze.'}</p><button class="ashen-graphic-inventory-button" data-page="companion">${comp?'Zmień towarzysza':'Przejdź do towarzyszy'}</button></div></div><div class="character-sidecard ashen-281-v13-sidecard ashen-281-v13-transport"><div class="character-sidevisual transport">${vehicleArt(vehicle.id,vehicleStage())}</div><div class="character-sidecontent"><div class="tag">AKTUALNY TRANSPORT</div><h4>${vehicle.name}</h4><p class="small muted">Przyspieszenie wypraw: <strong>${travelBonus}%</strong>. Usprawnienie: ${vehicleStage()+1}/3.</p><p class="good small">Silnik skraca czas; ładowność zwiększa złom, a pancerz pomaga podczas zwykłych wypraw (nie w Starciach ani PvP).</p><button class="ashen-graphic-inventory-button" data-page="transport">Zarządzaj transportem</button></div></div></div></div><div class="character-info-panel"><div class="ashen-281-v9-identity" aria-label="Dane bohatera"><div class="ashen-281-v9-identity-main"><div class="ashen-281-v9-identity-seal ashen-281-v11-seal" aria-hidden="true"><img class="ashen-281-v11-seal-frame" src="./assets/ui-281/medalion.webp" alt=""><img class="ashen-281-v11-seal-symbol" src="./assets/ui-281/icons/${state.origin==='fighter'?'str':state.origin==='scout'?'dex':'int'}.webp" alt=""></div><div class="ashen-281-v9-identity-copy"><span class="ashen-281-v9-kicker">KARTOTEKA OCALAŁEGO · ${escape(originTitle(state.origin,state.gender))}</span><div class="ashen-281-v9-identity-name"><h3>${escape(state.name)}</h3><span class="ashen-281-v9-level">Poziom <strong>${state.level}</strong></span></div><p>Twoja droga przez Pustkowia. Rozwijaj atrybuty, kompletuj wyposażenie i zapisuj własną historię.</p></div><button type="button" class="ashen-281-v9-rename ashen-graphic-inventory-button" data-action="rename">Zmień imię</button></div><div class="ashen-281-v9-identity-lower"><div class="ashen-281-v9-xp"><div class="ashen-281-v9-xp-caption"><strong>DOŚWIADCZENIE</strong><span>${state.xp.toLocaleString('pl-PL')} / ${xpNeed().toLocaleString('pl-PL')} XP</span></div><div class="ashen-281-v9-xp-track" role="progressbar" aria-label="Postęp doświadczenia" aria-valuemin="0" aria-valuemax="${xpNeed()}" aria-valuenow="${Math.min(state.xp,xpNeed())}"><span style="width:${Math.max(0,Math.min(100,(state.xp/Math.max(1,xpNeed()))*100))}%"></span></div></div><div class="ashen-281-v9-identity-meta"><span class="ashen-281-v9-meta-item"><small>PŁEĆ POSTACI</small><strong>${genderLabel(state.gender)}</strong></span><span class="ashen-281-v9-meta-item"><small>POCHODZENIE</small><strong>${escape(storyOriginTitle(state.storyOrigin))}</strong></span><div class="ashen-281-v9-hand"><div><small>RĘKA DOMINUJĄCA</small><strong>${state.dominantHand==='left'?'Lewa':'Prawa'}</strong></div></div></div></div></div><section class="ashen-257-attributes ashen-281-attributes ashen-281-visual" aria-label="Atrybuty postaci"><div class="ashen-257-attributes-heading"><h3>Atrybuty postaci</h3><span class="ashen-281-guide">Dotknij +1, aby sprawdzić zmianę przed zatwierdzeniem.</span></div><div class="ashen-281-attribute-map"><svg class="ashen-281-branches" aria-hidden="true" focusable="false" preserveAspectRatio="none"><defs><filter id="ashen-281-line-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter></defs>${[1,2,3,4,5,6].map(i=>`<g class="ashen-281-branch" data-branch="${i}"><path class="ashen-281-branch-shadow" data-branch-shadow="${i}"/><path class="ashen-281-branch-tube" data-branch-tube="${i}"/><path class="ashen-281-branch-rail" data-branch-rail="${i}"/><path class="ashen-281-branch-halo" data-branch-halo="${i}"/><path class="ashen-281-branch-core" data-branch-core="${i}"/><circle class="ashen-281-branch-bolt" data-branch-bolt="${i}" r="5"/><circle class="ashen-281-branch-rivet" data-branch-rivet="${i}" r="2"/></g>`).join('')}</svg>${ashenV81LuckCard()}<div class="ashen-281-hub" aria-label="Poziom ${state.level}, punkty do rozdania ${state.points}"><span class="ashen-281-hub-label">POZIOM</span><strong class="ashen-281-hub-level">${state.level}</strong><span class="ashen-281-hub-points ashen-281-v14-counter" aria-label="Punkty do rozdania: ${state.points}"><span>PUNKTY DO ROZDANIA</span><strong>${state.points}</strong></span></div>${Object.entries(attrNames).map(([k,n],index)=>`<article class="ashen-281-node ashen-281-node-${index+1}" aria-label="${n}: ${a[k]}"><div class="ashen-281-node-head"><span class="ashen-281-node-icon" aria-hidden="true"><img src="./assets/ui-281/icons/${k}.webp" alt="" decoding="async"></span><div class="ashen-281-node-label"><span>${n.toLocaleUpperCase('pl-PL')}</span></div><strong class="ashen-281-node-value">${a[k]}</strong><button type="button" class="ashen-281-help-trigger ashen-281-v15-help" data-attr-help="${k}" aria-label="Opis atrybutu ${n}" aria-expanded="false">i</button></div><div class="ashen-281-node-foot"><div class="ashen-281-node-sources" aria-label="Wartość bazowa ${state.attrs[k]}, premia ${a[k]-state.attrs[k]}"><span class="ashen-281-source"><span>BAZA</span><strong>${state.attrs[k]}</strong></span><i aria-hidden="true"></i><span class="ashen-281-source"><span>PREMIA</span><strong class="${a[k]-state.attrs[k]>0?'positive':''}">${a[k]-state.attrs[k]>=0?'+':''}${a[k]-state.attrs[k]}</strong></span></div><button type="button" data-attr="${k}" aria-label="Rozwiń ${n} o 1 punkt" ${state.points<=0?'disabled':''}>+1</button></div></article>`).join('')}</div><div class="ashen-281-legend"><span>i</span>Atrybuty wpływają na walkę, skuteczność wyposażenia, wyprawy i rozwój postaci.</div></section></div></div>${combatPanel()}${characterBonusesOverviewPanel()}</div>`)}
+function character(){let a=attrs();const comp=companionId()?COMPANIONS[companionId()]:null;const vehicle=vehicleDef();const travelBonus=Math.round((1-vehicleTimeFactor())*100);return section('Postać',`<div class="character-screen-modern"><div class="character-top-grid"><div class="character-figure-panel"><div class="ashen-281-v9-portrait-caption"><span>OCALAŁY</span><span>ASHEN · KRONIKI UPADKU</span></div><div class="character-figure-frame"><img src="${characterFigure(state.origin,state.gender)}" alt="Pełna sylwetka postaci – ${originTitle(state.origin,state.gender)}"></div><div class="character-figure-caption">${originTitle(state.origin,state.gender)}</div><div class="character-sidecards"><div class="character-sidecard ashen-281-v13-sidecard ashen-281-v13-companion"><div class="character-sidevisual ${comp?'':'placeholder'}">${comp?companionVisual(state.companion):'<svg class="ashen-281-v13-empty-companion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="9" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="21" cy="9" r="2"/><path d="M12 12c-3 0-5 5-6 7-1 4 4 4 6 2 3-2 7 2 7-2 0-3-4-7-7-7Z"/></svg>'}</div><div class="character-sidecontent"><div class="tag">AKTYWNY TOWARZYSZ</div><h4>${comp?comp.name:'Brak towarzysza'}</h4><p class="small muted">${comp?comp.desc:`Nie wybrano towarzysza. ${state.level>=COMPANION_UNLOCK_LEVEL.cat?'Kot cieni jest dostępny od poziomu 1.':'Towarzysze odblokowują się wraz z poziomem.'}`}</p><p class="good small">${comp?companionBonus():'Sprawdź dostępne zwierzęta w zakładce Towarzysze.'}</p><button class="ashen-graphic-inventory-button" data-page="companion">${comp?'Zmień towarzysza':'Przejdź do towarzyszy'}</button></div></div><div class="character-sidecard ashen-281-v13-sidecard ashen-281-v13-transport"><div class="character-sidevisual transport">${vehicleArt(vehicle.id,vehicleStage())}</div><div class="character-sidecontent"><div class="tag">AKTUALNY TRANSPORT</div><h4>${vehicle.name}</h4><p class="small muted">Przyspieszenie wypraw: <strong>${travelBonus}%</strong>. Usprawnienie: ${vehicleStage()+1}/3.</p><p class="good small">Silnik skraca czas; ładowność zwiększa złom, a pancerz pomaga podczas zwykłych wypraw (nie w Starciach ani PvP).</p><button class="ashen-graphic-inventory-button" data-page="transport">Zarządzaj transportem</button></div></div></div></div><div class="character-info-panel"><div class="ashen-281-v9-identity" aria-label="Dane bohatera"><div class="ashen-281-v9-identity-main"><div class="ashen-281-v9-identity-seal ashen-281-v11-seal" aria-hidden="true"><img class="ashen-281-v11-seal-frame" src="./assets/ui-281/medalion.webp" alt=""><img class="ashen-281-v11-seal-symbol" src="./assets/ui-281/icons/${state.origin==='fighter'?'str':state.origin==='scout'?'dex':'int'}.webp" alt=""></div><div class="ashen-281-v9-identity-copy"><span class="ashen-281-v9-kicker">KARTOTEKA OCALAŁEGO · ${escape(originTitle(state.origin,state.gender))}</span><div class="ashen-281-v9-identity-name"><h3>${escape(state.name)}</h3></div><p>Twoja droga przez Pustkowia. Rozwijaj atrybuty, kompletuj wyposażenie i zapisuj własną historię.</p></div><button type="button" class="ashen-281-v9-rename ashen-graphic-inventory-button" data-action="rename">Zmień imię</button></div><div class="ashen-281-v9-identity-lower"><div class="ashen-281-v9-xp"><div class="ashen-281-v9-xp-caption"><strong>Poziom ${state.level} · Doświadczenie</strong><span>${state.xp.toLocaleString('pl-PL')} / ${xpNeed().toLocaleString('pl-PL')} XP</span></div><div class="ashen-281-v9-xp-track" role="progressbar" aria-label="Postęp doświadczenia" aria-valuemin="0" aria-valuemax="${xpNeed()}" aria-valuenow="${Math.min(state.xp,xpNeed())}"><span style="width:${Math.max(0,Math.min(100,(state.xp/Math.max(1,xpNeed()))*100))}%"></span></div></div><div class="ashen-281-v9-identity-meta"><span class="ashen-281-v9-meta-item"><small>PŁEĆ POSTACI</small><strong>${genderLabel(state.gender)}</strong></span><span class="ashen-281-v9-meta-item"><small>POCHODZENIE</small><strong>${escape(storyOriginTitle(state.storyOrigin))}</strong></span><div class="ashen-281-v9-hand"><div><small>RĘKA DOMINUJĄCA</small><strong>${state.dominantHand==='left'?'Lewa':'Prawa'}</strong></div></div></div></div></div><section class="ashen-257-attributes ashen-281-attributes ashen-281-visual" aria-label="Atrybuty postaci"><div class="ashen-257-attributes-heading"><h3>Atrybuty postaci</h3><span class="ashen-281-guide">Dotknij +1, aby sprawdzić zmianę przed zatwierdzeniem.</span></div><div class="ashen-281-attribute-map"><svg class="ashen-281-branches" aria-hidden="true" focusable="false" preserveAspectRatio="none"><defs><filter id="ashen-281-line-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter></defs>${[1,2,3,4,5,6].map(i=>`<g class="ashen-281-branch" data-branch="${i}"><path class="ashen-281-branch-shadow" data-branch-shadow="${i}"/><path class="ashen-281-branch-tube" data-branch-tube="${i}"/><path class="ashen-281-branch-rail" data-branch-rail="${i}"/><path class="ashen-281-branch-halo" data-branch-halo="${i}"/><path class="ashen-281-branch-core" data-branch-core="${i}"/><circle class="ashen-281-branch-bolt" data-branch-bolt="${i}" r="5"/><circle class="ashen-281-branch-rivet" data-branch-rivet="${i}" r="2"/></g>`).join('')}</svg>${ashenV81LuckCard()}<div class="ashen-281-hub" aria-label="Poziom ${state.level}, punkty do rozdania ${state.points}"><span class="ashen-281-hub-label">POZIOM</span><strong class="ashen-281-hub-level">${state.level}</strong><span class="ashen-281-hub-points ashen-281-v14-counter" aria-label="Punkty do rozdania: ${state.points}"><span>PUNKTY DO ROZDANIA</span><strong>${state.points}</strong></span></div>${Object.entries(attrNames).map(([k,n],index)=>`<article class="ashen-281-node ashen-281-node-${index+1}" aria-label="${n}: ${a[k]}"><div class="ashen-281-node-head"><span class="ashen-281-node-icon" aria-hidden="true"><img src="./assets/ui-281/icons/${k}.webp" alt="" decoding="async"></span><div class="ashen-281-node-label"><span>${n.toLocaleUpperCase('pl-PL')}</span></div><strong class="ashen-281-node-value">${a[k]}</strong><button type="button" class="ashen-281-help-trigger ashen-281-v15-help" data-attr-help="${k}" aria-label="Opis atrybutu ${n}" aria-expanded="false">i</button></div><div class="ashen-281-node-foot"><div class="ashen-281-node-sources" aria-label="Wartość bazowa ${state.attrs[k]}, premia ${a[k]-state.attrs[k]}"><span class="ashen-281-source"><span>BAZA</span><strong>${state.attrs[k]}</strong></span><i aria-hidden="true"></i><span class="ashen-281-source"><span>PREMIA</span><strong class="${a[k]-state.attrs[k]>0?'positive':''}">${a[k]-state.attrs[k]>=0?'+':''}${a[k]-state.attrs[k]}</strong></span></div><button type="button" data-attr="${k}" aria-label="Rozwiń ${n} o 1 punkt" ${state.points<=0?'disabled':''}>+1</button></div></article>`).join('')}</div><div class="ashen-281-legend"><span>i</span>Atrybuty wpływają na walkę, skuteczność wyposażenia, wyprawy i rozwój postaci.</div></section></div></div>${combatPanel()}${characterBonusesOverviewPanel()}</div>`)}
 function companionTrainingDetails(id){
  if(!COMPANIONS[id]||!isCompanionOwned(id))return '';
  const step=companionStage(id)+1;
@@ -4006,7 +4020,7 @@ function missionRewardSummary(r){
  const rare= Math.max(0,Number(special.cores)||0)+Math.max(0,Number(special.schematics)||0);
  const n= drops.length;
  const label=n===1?'przedmiot':n>=2&&n<=4?'przedmioty':'przedmiotów';
- return `<div class="mission-reward-summary" aria-label="Podsumowanie zdobyczy"><span class="${n?'earned':'empty'}">▣ ${n} ${label} ekwipunku</span><span>🥫 ${provisions} zapasów</span>${rare?`<span>◈ ${rare} rzadkich zasobów</span>`:''}${ratFinds.length?`<span>🐀 ${ratFinds.map(([k,v])=>`+${Math.floor(Number(v))} ${escape(materialLabels[k]||k)}`).join(' · ')} · Szczur kanałowy</span>`:''}${!r.won?'<span class="empty">↩ Bez gwarantowanego łupu</span>':''}</div>`;
+ return `<div class="mission-reward-summary" aria-label="Podsumowanie zdobyczy"><span class="${n?'earned':'empty'}">▣ ${n} ${label} ekwipunku</span>${provisions?`<span>🥫 Zapasy × ${provisions}</span>`:''}${rare?`<span>◈ ${rare} rzadkich zasobów</span>`:''}${ratFinds.length?`<span>🐀 ${ratFinds.map(([k,v])=>`+${Math.floor(Number(v))} ${escape(materialLabels[k]||k)}`).join(' · ')} · Szczur kanałowy</span>`:''}${!r.won?'<span class="empty">↩ Bez gwarantowanego łupu</span>':''}</div>`;
 }
 function missionStoryBody(r){
  const lost='Starcie kończy się odwrotem. Udało ci się przeżyć, lecz nie zdobyto gwarantowanego łupu z wyposażenia.';
@@ -4096,8 +4110,8 @@ function missions(){
  }).join('');
  return `<section class="section mission-screen ashen-v86-screen">
   ${missionInstantResult()}
-  <div class="ashen-v86-intro ashen-frame-major"><span class="ashen-v86-eyebrow">ASHEN / REJON OPERACYJNY</span><h2>WYPRAWY NA PUSTKOWIA</h2><p>Trzy kierunki. Jeden cel: wrócić z tym, co ocalało.</p></div>
-  <div class="ashen-v86-readout ashen-v127-readout"><span class="ashen-frame-mini ashen-v127-readout-box"><img src="./assets/emblems-v26/arena.webp" alt="" aria-hidden="true"><span class="ashen-v128-readout-copy"><b>SZANSA ZWYCIĘSTWA</b></span><strong>${stats.chance}%</strong></span><span class="ashen-frame-mini ashen-v127-readout-box"><img src="./assets/ui-281/icons/luck.webp" alt="" aria-hidden="true"><span class="ashen-v128-readout-copy"><b>SZCZĘŚCIE</b></span><strong>+${stats.rawLuck}</strong></span><span class="ashen-frame-mini ashen-v127-readout-box"><img src="./assets/emblems-v26/inventory.webp" alt="" aria-hidden="true"><span class="ashen-v128-readout-copy"><b>ŁUPY</b></span><strong>1–3</strong></span></div>
+  <div class="ashen-v86-intro ashen-frame-major"><span class="ashen-v86-eyebrow">ASHEN / REJON OPERACYJNY</span><h2>WYPRAWY NA PUSTKOWIA</h2><p>Po zwycięstwie udana eksploracja daje dodatkowy przedmiot. Możesz zdobyć do 3 przedmiotów na wyprawę.</p></div>
+  <div class="ashen-v86-readout ashen-v127-readout"><span class="ashen-frame-mini ashen-v127-readout-box"><img src="./assets/emblems-v26/arena.webp" alt="" aria-hidden="true"><span class="ashen-v128-readout-copy"><b>SZANSA EKSPLORACJI</b></span><strong title="Szansa na dodatkowy przedmiot po zwycięstwie, przed wpływem zjawisk. Limit wynosi 3 przedmioty.">${stats.chance}%</strong></span><span class="ashen-frame-mini ashen-v127-readout-box"><img src="./assets/ui-281/icons/luck.webp" alt="" aria-hidden="true"><span class="ashen-v128-readout-copy"><b>SZCZĘŚCIE</b></span><strong>+${stats.rawLuck}</strong></span><span class="ashen-frame-mini ashen-v127-readout-box"><img src="./assets/emblems-v26/inventory.webp" alt="" aria-hidden="true"><span class="ashen-v128-readout-copy"><b>ŁUPY</b></span><strong>1–3</strong></span></div>
   ${active?`<div class="mission-active-strip ashen-v86-active" role="status"><div class="mission-active-main"><div><span class="mission-active-label">⌛ TRWA WYPRAWA</span><strong>${escape(locations.find(l=>l.id===active.id)?.name||'Nieznana lokacja')}</strong></div><div class="mission-active-time">Pozostało <strong id="countdown">${Math.max(0,Math.ceil((active.ends-Date.now())/1000))} s</strong></div></div><div class="mission-active-track"><div id="mission-progress-fill" style="width:${Math.max(0,Math.min(100,100*(1-(active.ends-Date.now())/(active.durationMs||travelSeconds(locations.find(l=>l.id===active.id)||locations[0])*1000))))}%"></div></div></div>`:''}
   <div class="ashen-v86-sites">${cards}</div>
   <div class="ashen-v86-fineprint">Ekwipunek blokuje się na czas wyprawy. Szczęście zapisywane jest przy jej rozpoczęciu; łupy przyznawane są automatycznie po zwycięstwie.</div>
@@ -4794,10 +4808,11 @@ function inventoryMatchesStatus(inst,filter=inventoryStatusFilter){
  if(filter==='unequipped')return !equipped;
  return true;
 }
-function bulkSearchMatches(inst){
- const o=statsOf(inst),d=def(inst),rarityMeta=rarity(inst);
+function bulkSearchMatches(inst,stats){
  const q=inventorySearchQuery.toLocaleLowerCase('pl-PL').trim();
- return !q||`${o?.name||''} ${d?slotName(d.slot):''} ${rarityMeta?.name||''}`.toLocaleLowerCase('pl-PL').includes(q);
+ if(!q)return true;
+ const o=stats||statsOf(inst),d=def(inst),rarityMeta=rarity(inst);
+ return `${o?.name||''} ${d?slotName(d.slot):''} ${rarityMeta?.name||''}`.toLocaleLowerCase('pl-PL').includes(q);
 }
 function bulkRarityRank(inst){
  const name=String(rarity(inst)?.name||'').toLocaleLowerCase('pl-PL');
@@ -4818,7 +4833,7 @@ function selectBulkByRarity(maxRank){
  // V45: bezpieczne, automatyczne przejście do widoku wybranych przedmiotów.
  // Zachowujemy poprzednie filtry i wyszukiwanie do powrotu.
  if(bulkSelectedItems().length&&inventoryStatusFilter!=='selected'){inventoryShowSelected();return;}
- render();inventoryApplySearch();
+ render();
 }
 function disposeItem(uid,mode){
  if(zone255EquipmentLocked()){message="Magazyn i operacje na sprzęcie są zablokowane podczas aktywnej wyprawy lub historii Strefy.";render();return}
@@ -4841,7 +4856,7 @@ function disposeItem(uid,mode){
  save();render();
 }
 function eligibleForBulk(inst){return !!inst&&!!statsOf(inst)&&statsOf(inst).slot!=='material'&&!inst.locked&&!Object.values(state.equip).includes(inst.uid)&&!inventoryPresetReferences().has(inst.uid)}
-function bulkEligibleVisible(filter){return state.inventory.filter(inst=>eligibleForBulk(inst)&&(inventoryStatusFilter==='selected'||inventoryMatchesFilter(inst,filter))&&inventoryMatchesStatus(inst)&&bulkSearchMatches(inst))}
+function bulkEligibleVisible(filter){return state.inventory.filter(inst=>inventoryPageIds.has(inst.uid)&&eligibleForBulk(inst)&&(inventoryStatusFilter==='selected'||inventoryMatchesFilter(inst,filter))&&inventoryMatchesStatus(inst)&&bulkSearchMatches(inst))}
 function bulkSelectedItems(){return state.inventory.filter(inst=>bulkSelected.has(inst.uid)&&eligibleForBulk(inst))}
 function bulkSelectedQualitySummary(arr){
  const counts=new Map();
@@ -5217,7 +5232,7 @@ function inventoryCombatSummary(){
  const a=attrs(),attacks=heroAttacks(),main=attacks[0],mainWeapon=main?.weapon||statsOf({id:'knife',rarity:0});
  const attackRanges=attacks.map(at=>({...weaponDamageRange(a,at.weapon,at.power),weapon:at.weapon,hand:at.hand,power:at.power}));
  const range={low:attackRanges.reduce((sum,v)=>sum+v.low,0),high:attackRanges.reduce((sum,v)=>sum+v.high,0)};
- const accuracy=Math.round((main?weaponAccuracy(a,mainWeapon):6+(a.per||0)*1.3)+(companionId()==='hawk'?petPower('hawk'):0));
+ const accuracy=main?weaponAccuracy(a,mainWeapon):0;
  const crit=Math.round(clamp(.05+(a.per||0)*.005+((mainWeapon?.critPp)||0)/100+(setEngineEffects().effects.critChance||0)/100,0,.35)*100);
  const dodge=Math.round(3+(a.dex||0)*1.1+(companionId()==='boar'?(petPower('boar')||0):0)+(setEngineEffects().effects.dodge||0));
  return {range,attackRanges,accuracy,crit,dodge,armor:equippedArmorTotal(),hp:maxHp(),attacks:attacks.length,weapon:mainWeapon};
@@ -5229,7 +5244,7 @@ function inventorySummaryPanels(){
   ['PŻ maks.',combat.hp],
   ['Pancerz',combat.armor],
   ['Unik',combat.dodge],
-  ['Celność',combat.accuracy+'%'],
+  ['Celność broni',combat.accuracy.toFixed(1).replace('.',',')+' pkt'],
   ['Krytyk',combat.crit+'%'],
   ['Ataki / runda',combat.attacks]
  ].map(([label,val])=>`<div class="inventory-metric"><span>${label}</span><strong>${val}</strong></div>`).join('');
@@ -5654,7 +5669,7 @@ function inventoryShowSelected(){
   inventoryPreSelectionView={status:inventoryStatusFilter,group:invGroup,filter:invFilter,query:inventorySearchQuery};
   inventoryStatusFilter='selected';invGroup='all';invFilter='all';inventorySearchQuery='';
  }
- render();inventoryApplySearch();
+ render();
 }
 function inventoryArtifactRows(){
  if(!['all','artifacts-all'].includes(invFilter)||!['all','equipped','unequipped'].includes(inventoryStatusFilter))return [];
@@ -5671,42 +5686,25 @@ function inventoryArtifactRows(){
   const family=(window.Ashen060Catalog?.artifact_effects||[]).find(e=>e.artifact===name)?.family||'';
   const mounted=x.socketItemUid?instance(x.socketItemUid):null;
   const status=x.socketItemUid?'Osadzony'+(mounted?' · '+(statsOf(mounted)?.name||''):''):artifactCatalogName(name)?'Gotowy do osadzenia':'Archiwalny · brak zgodnego efektu';
-  return `<article class="inventory-premium-item ashen-inventory-artifact-row" data-inventory-search-text="${escape((name+' artefakt '+family+' '+status).toLocaleLowerCase('pl-PL'))}"><div class="ashen-inventory-artifact-main"><button type="button" class="item-view-icon ashen-inventory-artifact-symbol" data-artifact-stock-open="${escape(x.uid)}" aria-label="Podgląd: ${escape(name)}">${artifactArtMarkup(name)}</button><div><button type="button" class="item-view-name" data-artifact-stock-open="${escape(x.uid)}">${escape(name)}</button><div class="small muted">Artefakt${family?' · '+escape(family):''}</div></div></div><div><strong>Moc ${power(x)}/6</strong><div class="small muted">${escape(status)}</div><button type="button" class="ashen-graphic-inventory-button" data-artifact-stock-open="${escape(x.uid)}">Opis</button></div></article>`;
- });
-}
-function inventoryApplySearch(){
- const list=document.querySelector('.inventory-premium-list');if(!list)return;
- const q=inventorySearchQuery.toLocaleLowerCase('pl-PL').trim();let count=0;
- const cards=list.querySelectorAll('.inventory-premium-item');
- cards.forEach(card=>{const show=!q||(card.dataset.inventorySearchText||'').includes(q);card.hidden=!show;if(show)count++});
- const badge=document.getElementById('ashen-v39-count');if(badge)badge.textContent=`Widoczne: ${count} / ${cards.length}`;
- const empty=document.getElementById('ashen-v39-empty-search');if(empty){empty.hidden=count>0;empty.textContent=cards.length?'Brak przedmiotów spełniających wybrane kryteria. Zmień filtr lub wyszukiwanie.':'Brak przedmiotów w wybranej kategorii.';}
- // V43: the live search must update bulk counters and the visible-selection action too.
- // Previously this only happened on a full render, so counters could refer to a different filter.
- const selected=bulkSelectedItems();
- const inView=bulkEligibleVisible(invFilter);
- const inViewIds=new Set(inView.map(inst=>inst.uid));
- const selectedInView=selected.filter(inst=>inViewIds.has(inst.uid)).length;
- const allAvailable=state.inventory.filter(eligibleForBulk).length;
- const counter=document.getElementById('ashen-v43-bulk-count');
- if(counter)counter.textContent=`Zaznaczono łącznie: ${selected.length} · zaznaczone spośród dostępnych w widoku: ${selectedInView}/${inView.length} · dostępne do operacji w całym ekwipunku: ${allAvailable}`;
- const showSelected=document.querySelector('[data-action="bulk-show-selected"]');
- if(showSelected){showSelected.textContent=inventoryStatusFilter==='selected'?'Wróć do filtrów':`Pokaż zaznaczone (${selected.length})`;showSelected.disabled=inventoryStatusFilter!=='selected'&&selected.length===0;}
- const visibleButton=document.querySelector('[data-action="bulk-visible"]');
- if(visibleButton){const all=inView.length>0&&selectedInView===inView.length;visibleButton.textContent=`${all?'Odznacz widoczne':'Zaznacz widoczne'} (${inView.length})`;visibleButton.disabled=inView.length===0;}
- const hint=document.getElementById('ashen-v43-selection-outside');
- if(hint){const outside=selected.length-selectedInView;hint.textContent=outside>0?`${outside} zaznaczonych przedmiotów jest poza bieżącym widokiem. Operacja sprzedaży lub rozłożenia obejmie wszystkie ${selected.length} zaznaczone. Wybierz „Odznacz wszystkie”, aby wyczyścić wybór.`:'Operacja sprzedaży lub rozłożenia obejmuje wszystkie zaznaczone przedmioty.';}
+  if(!(name+' artefakt '+family+' '+status).toLocaleLowerCase('pl-PL').includes(inventorySearchQuery.trim().toLocaleLowerCase('pl-PL')))return null;
+  return ()=>`<article class="inventory-premium-item ashen-inventory-artifact-row" data-inventory-search-text="${escape((name+' artefakt '+family+' '+status).toLocaleLowerCase('pl-PL'))}"><div class="ashen-inventory-artifact-main"><button type="button" class="item-view-icon ashen-inventory-artifact-symbol" data-artifact-stock-open="${escape(x.uid)}" aria-label="Podgląd: ${escape(name)}">${artifactArtMarkup(name)}</button><div><button type="button" class="item-view-name" data-artifact-stock-open="${escape(x.uid)}">${escape(name)}</button><div class="small muted">Artefakt${family?' · '+escape(family):''}</div></div></div><div><strong>Moc ${power(x)}/6</strong><div class="small muted">${escape(status)}</div><button type="button" class="ashen-graphic-inventory-button" data-artifact-stock-open="${escape(x.uid)}">Opis</button></div></article>`;
+ }).filter(Boolean);
 }
 document.addEventListener('input',event=>{
- if(event.target?.id!=='ashen-v39-search')return;
- inventorySearchQuery=event.target.value;inventoryApplySearch();
+ if(event.target?.id!=='ashen-v39-search'||event.isComposing)return;
+ inventorySearchQuery=event.target.value;
+ const pos=event.target.selectionStart;
+ render();
+ const field=document.getElementById('ashen-v39-search');
+ if(field){field.focus({preventScroll:true});field.setSelectionRange(pos,pos)}
 });
 function inventory(){
  const categories=[['all','▣ Wszystko','all'],['sockets','◇ Z gniazdami','socketed'],['weapons','⚔ Broń','weapons-all'],['clothing','⬡ Odzież i pancerz','clothing-all'],['accessories','◈ Akcesoria','accessories-all'],['artifacts','✧ Artefakty','artifacts-all']];
  const filtersByGroup={all:[],sockets:[],weapons:[['weapons-all','Wszystkie bronie'],...Object.entries(WEAPON_CATEGORIES).map(([id,v])=>[id,v.name])],clothing:[['clothing-all','Cała odzież'],['shirt','Koszulki'],['pants','Spodnie'],['boots','Buty'],['outer','Kurtki / pancerze'],['head','Nakrycia głowy'],['hands','Rękawice / karwasze']],accessories:[['accessories-all','Wszystkie akcesoria']],artifacts:[['artifacts-all','Wszystkie artefakty']]};
  const filters=filtersByGroup[invGroup]||[];
  const artifactRows=inventoryArtifactRows();
- const visible=inventorySortEntries(state.inventory.map(inst=>({inst,o:statsOf(inst)})).filter(x=>x.o&&(inventoryStatusFilter==='selected'||inventoryMatchesFilter(x.inst,invFilter))&&inventoryMatchesStatus(x.inst)));
+ const visible=inventorySortEntries(state.inventory.map(inst=>({inst,o:statsOf(inst)})).filter(x=>x.o&&(inventoryStatusFilter==='selected'||inventoryMatchesFilter(x.inst,invFilter))&&inventoryMatchesStatus(x.inst)&&bulkSearchMatches(x.inst,x.o)));
+ const {onPage,extras,pager,total}=inventoryWindow(visible,artifactRows);
  for(const uid of [...bulkSelected])if(!eligibleForBulk(instance(uid)))bulkSelected.delete(uid);
  const selectedForBulk=bulkSelectedItems();
  const bulkSum=bulkTotals(selectedForBulk);
@@ -5716,9 +5714,9 @@ function inventory(){
  const selectedInView=selectedForBulk.filter(inst=>eligibleShownIds.has(inst.uid)).length;
  const selectedOutsideView=selectedForBulk.length-selectedInView;
  const availableAll=state.inventory.filter(eligibleForBulk).length;
- const bulkUi=`<details class="bulk-panel inventory-bulk-panel ashen-v40-bulk" ${selectedForBulk.length?'open':''}><summary class="ashen-v40-bulk-summary"><strong>▤ Operacje zbiorcze</strong><span id="ashen-v43-bulk-count" aria-live="polite">Zaznaczono łącznie: ${selectedForBulk.length} · zaznaczone spośród dostępnych w widoku: ${selectedInView}/${eligibleShown.length} · dostępne do operacji w całym ekwipunku: ${availableAll}</span></summary><div class="ashen-v40-bulk-body">
+ const bulkUi=`<details class="bulk-panel inventory-bulk-panel ashen-v40-bulk" ${selectedForBulk.length?'open':''}><summary class="ashen-v40-bulk-summary"><strong>▤ Operacje zbiorcze</strong><span id="ashen-v43-bulk-count" aria-live="polite">Zaznaczono ${selectedForBulk.length} · Na stronie ${selectedInView}/${eligibleShown.length} · Dostępne łącznie ${availableAll}</span></summary><div class="ashen-v40-bulk-body">
  <div class="ashen-v41-safe-selection"><label for="ashen-v41-rarity">Zaznacz łupy według jakości</label><select id="ashen-v41-rarity" class="input"><option value="0" ${bulkRarityThreshold==='0'?'selected':''}>Tylko zwykłe</option><option value="1" ${bulkRarityThreshold==='1'?'selected':''}>Zwykłe i ulepszone</option><option value="2" ${bulkRarityThreshold==='2'?'selected':''}>Do rzadkich włącznie</option><option value="3" ${bulkRarityThreshold==='3'?'selected':''}>Do epickich włącznie</option><option value="4" ${bulkRarityThreshold==='4'?'selected':''}>Do legendarnych włącznie</option></select><button type="button" data-action="bulk-rarity-select">Zaznacz do przeglądu</button><small>Dotyczy aktualnej kategorii i wyszukiwarki. Nie zaznacza założonych, zabezpieczonych ani zapisanych w presetach. Nic nie usuwa automatycznie.</small></div>
- <div class="actions"><button type="button" class="ashen-v44-selection-toggle" data-action="bulk-show-selected" ${selectedForBulk.length||inventoryStatusFilter==='selected'?'':'disabled'}>${inventoryStatusFilter==='selected'?'Wróć do filtrów':`Pokaż zaznaczone (${selectedForBulk.length})`}</button><button data-action="bulk-visible" ${eligibleShown.length?'':'disabled'}>${allShown?'Odznacz widoczne':'Zaznacz widoczne'} (${eligibleShown.length})</button><button data-action="bulk-all">Zaznacz wszystkie dostępne w zbrojowni</button><button data-action="bulk-clear">Odznacz wszystkie</button></div>
+ <div class="actions"><button type="button" class="ashen-v44-selection-toggle" data-action="bulk-show-selected" ${selectedForBulk.length||inventoryStatusFilter==='selected'?'':'disabled'}>${inventoryStatusFilter==='selected'?'Wróć do filtrów':`Pokaż zaznaczone (${selectedForBulk.length})`}</button><button data-action="bulk-visible" ${eligibleShown.length?'':'disabled'}>${allShown?'Odznacz na stronie':'Zaznacz wszystkie na stronie'} (${eligibleShown.length})</button><button data-action="bulk-all">Zaznacz wszystkie dostępne w zbrojowni</button><button data-action="bulk-clear">Odznacz wszystkie</button></div>
  <p class="small muted" id="ashen-v43-selection-outside" aria-live="polite">${selectedOutsideView>0?`${selectedOutsideView} zaznaczonych przedmiotów jest poza bieżącym widokiem. Operacja obejmie wszystkie ${selectedForBulk.length} zaznaczone. Użyj „Odznacz wszystkie”, aby wyczyścić wybór.`: 'Operacja obejmuje wszystkie zaznaczone przedmioty.'}</p>
  <p class="ashen-v45-selection-quality" aria-live="polite"><strong>Jakości faktycznie zaznaczonych:</strong> ${bulkSelectedQualitySummary(selectedForBulk)}</p>
  <div class="bulk-summary">Wartość zaznaczonych: <strong>${bulkSum.credits.toLocaleString('pl-PL')} kredytów</strong><br>Materiały z rozłożenia: <strong>${selectedForBulk.length?salvageLabel(bulkSum.mats):'—'}</strong></div>
@@ -5728,7 +5726,7 @@ function inventory(){
  <div class="inventory-premium-layout">
    <div class="inventory-premium-maincol">
      <div class="equip-stage section inventory-premium-stage ashen-v94-equip-frame">
-       <div class="paperdoll-wrap"><div class="paperdoll-title"><div><span class="tag">AKTYWNE WYPOSAŻENIE</span><h3 style="color:var(--gold);margin:4px 0 0">Wyposażenie postaci</h3><div class="small muted">Kliknij ikonę albo nazwę przedmiotu, aby zobaczyć jego parametry. Slot lewej ręki zostanie oznaczony jako zajęty, gdy korzystasz z broni dwuręcznej.</div></div><div class="small muted">Poziom ${state.level}</div></div>
+       <div class="paperdoll-wrap"><div class="paperdoll-title"><div><span class="tag">AKTYWNE WYPOSAŻENIE</span><h3 style="color:var(--gold);margin:4px 0 0">Wyposażenie postaci</h3><div class="small muted">Kliknij ikonę albo nazwę przedmiotu, aby zobaczyć jego parametry. Slot lewej ręki zostanie oznaczony jako zajęty, gdy korzystasz z broni dwuręcznej.</div></div><div class="small muted v8-level">Poziom ${state.level}</div></div>
          <div class="paperdoll">
            <div class="paperdoll-col paperdoll-left">${['head','shirt','right','hands','pants'].map(slot=>slotChip(slot,state.equip[slot])).join('')}</div>
            <div class="figure-stage"><div class="figure-halo"></div><img class="inventory-figure" src="${characterFigure(state.origin,state.gender)}" alt="Sylwetka postaci ${escape(state.name)}"><div class="figure-caption">${escape(state.name)} · ${originTitle(state.origin,state.gender)}</div></div>
@@ -5742,13 +5740,13 @@ function inventory(){
  ${artifactFamilyProgressPanel(false,true)}
  <div class="small muted ashen-v35-inventory-note">Przedmioty z Wypraw i artefakty ze Strefy Anomalii są widoczne w ekwipunku. Artefakty osadzasz w gniazdach wyposażenia.</div>
  <div class="inventory-controls-panel">
-   <div class="ashen-v39-searchbar"><label for="ashen-v39-search">Szukaj w przedmiotach</label><input id="ashen-v39-search" type="search" placeholder="Nazwa, prefiks, sufiks, rodzaj…" value="${escape(inventorySearchQuery)}" autocomplete="off" spellcheck="false"><span id="ashen-v39-count" aria-live="polite">${visible.length+artifactRows.length} przedmiotów w kategorii</span></div>
+   <div class="ashen-v39-searchbar"><label for="ashen-v39-search">Szukaj w przedmiotach</label><input id="ashen-v39-search" type="search" placeholder="Nazwa, prefiks, sufiks, rodzaj…" value="${escape(inventorySearchQuery)}" autocomplete="off" spellcheck="false"><span id="ashen-v39-count" aria-live="polite">Wyniki: ${total}</span></div>
    <div class="inventory-group-nav">${categories.map(([id,label])=>`<button class="inventory-group-choice ${invGroup===id?'chosen':''}" data-inv-group="${id}">${label}</button>`).join('')}</div>${filters.length?`<div class="actions section inventory-filter-row">${filters.map(([id,n])=>`<button data-filter="${id}" class="${invFilter===id?'primary':''}">${n}</button>`).join('')}</div>`:''}
    <div class="ashen-v42-statusbar"><label for="ashen-v42-status">Pokaż przedmioty</label><select id="ashen-v42-status" class="input" data-inventory-status><option value="all" ${inventoryStatusFilter==='all'?'selected':''}>Wszystkie statusy</option><option value="available" ${inventoryStatusFilter==='available'?'selected':''}>Dostępne do sprzedaży / rozłożenia</option><option value="equipped" ${inventoryStatusFilter==='equipped'?'selected':''}>Tylko założone</option><option value="unequipped" ${inventoryStatusFilter==='unequipped'?'selected':''}>Tylko niezałożone</option><option value="locked" ${inventoryStatusFilter==='locked'?'selected':''}>Tylko zabezpieczone</option><option value="presets" ${inventoryStatusFilter==='presets'?'selected':''}>Używane w presetach</option><option value="selected" ${inventoryStatusFilter==='selected'?'selected':''}>Tylko zaznaczone do operacji</option></select><button type="button" class="ashen-v42-reset" data-inventory-status-reset ${inventoryStatusFilter==='all'?'disabled':''}>Wyczyść filtr</button><small>${inventoryStatusFilter==='selected'?'Pokazuje wszystkie zaznaczone, niezależnie od poprzedniej kategorii.':'Filtr łączy się z kategorią i wyszukiwarką; nie zmienia zapisów postaci.'}</small></div>
    <div class="ashen-inventory-sortbar inventory-sortbar-premium"><label for="ashen-inventory-sort">Sortowanie listy łupów</label><select id="ashen-inventory-sort" class="input" data-inventory-sort>${INVENTORY_SORTS.map(([id,label])=>`<option value="${id}" ${(state.inventorySort||'rarity-desc')===id?'selected':''}>${label}</option>`).join('')}</select><div class="small muted">Kolejność domyślna premiuje jakość, potem ulepszenia i moc bojową.</div></div>
    ${bulkUi}
  </div>
- <div class="inventory-premium-list">${visible.map(({inst,o})=>inventoryItemCard(inst,o)).join('')}${artifactRows.join('')}<p class="panel muted" id="ashen-v39-empty-search" hidden>Brak przedmiotów spełniających wybrane kryteria. Zmień filtr lub wyszukiwanie.</p></div>`)}
+ ${pager}<div class="inventory-premium-list">${onPage.map(({inst,o})=>inventoryItemCard(inst,o)).join('')}${extras.map(draw=>draw()).join('')}<p class="panel muted" id="ashen-v39-empty-search" ${total?'hidden':''}>Brak przedmiotów spełniających wybrane kryteria. Zmień filtr lub wyszukiwanie.</p></div>${pager}`)}
 
 function specialLoot(r){const p=r?.special||{},s=r?.supplies||{};
  const rare=(p.cores||p.schematics)?`<div class="notice" style="margin-top:10px"><strong>Rzadkie znaleziska:</strong> ${[p.cores?`⚙ Rdzeń technologiczny × ${p.cores}`:'',p.schematics?`📜 Schemat przedwojenny × ${p.schematics}`:''].filter(Boolean).join(' · ')}</div>`:'';
@@ -6195,7 +6193,7 @@ for(const button of document.querySelectorAll(graphicActionSelectors.join(',')))
  if(button.matches('[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"]'))button.classList.add('ashen-graphic-inventory-danger');
  if(button.matches('.primary,.chosen'))button.classList.add('ashen-graphic-inventory-selected');
 }
-if(page==='inventory')inventoryApplySearch();
+
 // V10.1: modal scroll-lock is determined by the ACTUAL overlay in the DOM,
 // not by a stale report flag restored from session storage.
 // This must run after innerHTML is replaced on every render, including initial load.
@@ -6606,6 +6604,12 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
 
 if(b.dataset.action==='bulk-rarity-select'){selectBulkByRarity(document.getElementById('ashen-v41-rarity')?.value);return}
 if(b.dataset.action==='bulk-show-selected'){inventoryShowSelected();return}
+if(b.dataset.invPage){
+ inventoryPage+=Number(b.dataset.invPage);render();
+ const top=document.querySelector('.v8-inv-pages');
+ top?.scrollIntoView({block:'start'});
+ top?.querySelector('button:not(:disabled)')?.focus({preventScroll:true});return
+}
 if(b.dataset.action==='bulk-visible'){const arr=bulkEligibleVisible(invFilter);if(arr.length&&arr.every(x=>bulkSelected.has(x.uid)))arr.forEach(x=>bulkSelected.delete(x.uid));else arr.forEach(x=>bulkSelected.add(x.uid));render();return}
 if(b.dataset.action==='bulk-all'){state.inventory.filter(eligibleForBulk).forEach(x=>bulkSelected.add(x.uid));render();return}
 if(b.dataset.action==='bulk-clear'){bulkSelected.clear();render();return}
@@ -6621,7 +6625,7 @@ if(b.hasAttribute('data-preset-save')||b.hasAttribute('data-preset-load')||b.has
   if(action==='save')equipmentPresetSave(i);else if(action==='load')equipmentPresetLoad(i);else equipmentPresetClear(i);
  }catch(err){message=err.message;render()}return;
 }
-if(b.dataset.inventoryStatusReset!==undefined){inventoryStatusFilter='all';inventoryPreSelectionView=null;render();inventoryApplySearch();return}if(b.dataset.invGroup){const groups={all:'all',sockets:'socketed',weapons:'weapons-all',clothing:'clothing-all',accessories:'accessories-all',artifacts:'artifacts-all'};if(Object.prototype.hasOwnProperty.call(groups,b.dataset.invGroup)){invGroup=b.dataset.invGroup;invFilter=groups[invGroup];render()}return}if(b.dataset.filter){invFilter=b.dataset.filter;render();return}if(b.dataset.inspect){selectedUid=b.dataset.inspect;render();return}if(b.dataset.action==='close-inspect'){selectedUid=null;render();return}if(b.dataset.unequip){if(zone255EquipmentLocked()){message='Nie możesz zmieniać ekwipunku podczas wyprawy lub historii Strefy Anomalii.';render();return}let slot=b.dataset.unequip;if(slot in state.equip){state.equip[slot]=null;openItemDetail=null;message='Zdjęto przedmiot.';save();render()}return}
+if(b.dataset.inventoryStatusReset!==undefined){inventoryStatusFilter='all';inventoryPreSelectionView=null;render();return}if(b.dataset.invGroup){const groups={all:'all',sockets:'socketed',weapons:'weapons-all',clothing:'clothing-all',accessories:'accessories-all',artifacts:'artifacts-all'};if(Object.prototype.hasOwnProperty.call(groups,b.dataset.invGroup)){invGroup=b.dataset.invGroup;invFilter=groups[invGroup];render()}return}if(b.dataset.filter){invFilter=b.dataset.filter;render();return}if(b.dataset.inspect){selectedUid=b.dataset.inspect;render();return}if(b.dataset.action==='close-inspect'){selectedUid=null;render();return}if(b.dataset.unequip){if(zone255EquipmentLocked()){message='Nie możesz zmieniać ekwipunku podczas wyprawy lub historii Strefy Anomalii.';render();return}let slot=b.dataset.unequip;if(slot in state.equip){state.equip[slot]=null;openItemDetail=null;message='Zdjęto przedmiot.';save();render()}return}
 if(b.dataset.equip!==undefined){
  if(zone255EquipmentLocked()){message='Nie możesz zmieniać ekwipunku podczas wyprawy lub historii Strefy Anomalii.';render();return}
  // W razie niezgodnego przedmiotu nie kończymy bez wyjaśnienia.
@@ -6675,7 +6679,7 @@ document.addEventListener('click',e=>{
  else if(preset==='clear'){setPlanner.clothing=Array(6).fill('none');setPlanner.accessories=Array(3).fill('none')}
  saveSetPlan();setPlannerOpen=true;render();
 });
-document.addEventListener('change',e=>{if(e.target?.id==='ashen-v41-rarity'){if(['0','1','2','3','4'].includes(e.target.value))bulkRarityThreshold=e.target.value;return}if(e.target.closest?.('.weapon-lab-config')){weaponLabReadControls();return}if(e.target.dataset.inventoryStatus!==undefined){const valid=['all','available','equipped','unequipped','locked','presets','selected'];if(valid.includes(e.target.value)){if(e.target.value==='selected'){if(inventoryStatusFilter!=='selected')inventoryShowSelected();}else{inventoryStatusFilter=e.target.value;inventoryPreSelectionView=null;render();inventoryApplySearch();}}return}if(e.target.dataset.inventorySort!==undefined){if(INVENTORY_SORTS.some(([id])=>id===e.target.value)){state.inventorySort=e.target.value;save();render()}return}if(e.target.id==='ashen-import-file'){const file=e.target.files?.[0];if(file)importSaveFile(file);return}if(e.target.dataset.bulkUid){const uid=e.target.dataset.bulkUid;const inst=instance(uid);if(e.target.checked&&eligibleForBulk(inst))bulkSelected.add(uid);else bulkSelected.delete(uid);render();return}if(e.target.name==='dominantHand'){state.dominantHand=e.target.value;return}if(e.target.name==='gender'&&['male','female'].includes(e.target.value)){let n=$('hero-name')?.value;state.gender=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='storyOrigin'&&storyOrigins[e.target.value]){let n=$('hero-name')?.value;state.storyOrigin=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='origin'&&origins[e.target.value]){let n=$('hero-name')?.value;state.origin=e.target.value;render();if(n)$('hero-name').value=n}});window.ASHEN_FORCE_RENDER=render;
+document.addEventListener('change',e=>{if(e.target?.id==='ashen-v41-rarity'){if(['0','1','2','3','4'].includes(e.target.value))bulkRarityThreshold=e.target.value;return}if(e.target.closest?.('.weapon-lab-config')){weaponLabReadControls();return}if(e.target.dataset.inventoryStatus!==undefined){const valid=['all','available','equipped','unequipped','locked','presets','selected'];if(valid.includes(e.target.value)){if(e.target.value==='selected'){if(inventoryStatusFilter!=='selected')inventoryShowSelected();}else{inventoryStatusFilter=e.target.value;inventoryPreSelectionView=null;render();}}return}if(e.target.dataset.inventorySort!==undefined){if(INVENTORY_SORTS.some(([id])=>id===e.target.value)){state.inventorySort=e.target.value;save();render()}return}if(e.target.id==='ashen-import-file'){const file=e.target.files?.[0];if(file)importSaveFile(file);return}if(e.target.dataset.bulkUid){const uid=e.target.dataset.bulkUid;const inst=instance(uid);if(e.target.checked&&eligibleForBulk(inst))bulkSelected.add(uid);else bulkSelected.delete(uid);render();return}if(e.target.name==='dominantHand'){state.dominantHand=e.target.value;return}if(e.target.name==='gender'&&['male','female'].includes(e.target.value)){let n=$('hero-name')?.value;state.gender=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='storyOrigin'&&storyOrigins[e.target.value]){let n=$('hero-name')?.value;state.storyOrigin=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='origin'&&origins[e.target.value]){let n=$('hero-name')?.value;state.origin=e.target.value;render();if(n)$('hero-name').value=n}});window.ASHEN_FORCE_RENDER=render;
 // Background cloud-save completion must not rebuild inventory or an open item dialog.
 // Local actions and actual mission completion still use the normal render path.
 window.ASHEN_RENDER_AFTER_AUTOSAVE=()=>{
