@@ -81,10 +81,15 @@ async function refresh(){if(!auth()){factionMateIds.clear();factionMembershipChe
   void window.ASHEN_EXPEDITIONS?.autoGrantRewards?.();
  }catch(e){error='Nie można wczytać PvP online: '+msg(e)+'. Sprawdź, czy uruchomiono 003_online_pvp.sql w projekcie ASHEN.';}finally{busy=false;draw()}}
 function activeRaw(){const slot=cloud()?.currentSlot();if(!slot)return '';return localStorage.getItem(slot==='main'?'ashen-save-v010':'ashen-dev-slot-v021:'+slot)||''}
+function syncedOrIdle(raw){
+ if(raw===lastSynced)return true;
+ if(!raw||!lastSynced)return false;
+ try{return cloud()?.sameOrIdleTick?.(JSON.parse(raw),JSON.parse(lastSynced))===true}catch{return false}
+}
 async function publish(){
  if(!bound()||syncing||syncPaused||revisionConflict)return;
  const account=cloud().getSession().user.id,slot=cloud().currentSlot(),project=cloud().getProjectUrl(),current=activeRaw();
- if(!current||current===lastSynced)return;
+ if(!current||syncedOrIdle(current))return;
  syncing=true;syncMessage='Zapisywanie w chmurze…';
  try{
   const save=JSON.parse(current);if(!save?.created)return;
@@ -129,7 +134,7 @@ async function publish(){
  }catch(e){
   const conflict=/STALE_SAVE_REVISION|NIEPOTWIERDZONY_ZAPIS|Brak bazowej rewizji|Zapis w chmurze zmienił się|Rewizja została zmieniona/.test(String(e?.message||e));
   if(conflict)revisionConflict=true;
-  syncMessage=conflict?'Konflikt zapisu — pobierz postać z chmury':'Błąd synchronizacji';
+  syncMessage=conflict?'Konflikt zapisu — porównaj zapisy w Koncie online':'Błąd synchronizacji';
   error='Automatyczny zapis online: '+msg(e);
  }
  finally{
@@ -145,31 +150,54 @@ async function flushSync(){
  for(let i=0;i<4;i++){
   for(let j=0;syncing&&j<200;j++)await new Promise(r=>setTimeout(r,50));
   if(syncing||!bound()||cloud().getSession()?.user?.id!==who||cloud().currentSlot()!==slot)return false;
-  if(activeRaw()===lastSynced)return true;
+  if(syncedOrIdle(activeRaw()))return true;
   await publish();
-  if(activeRaw()===lastSynced&&bound())return true;
+  if(syncedOrIdle(activeRaw())&&bound())return true;
  }
  return false;
 }
 // V154: publikacja osobnych parametrów Ekspedycji, także bez zmian w zapisie.
 // Nigdy nie dopuszczaj do walki na starym profilu PvP.
 async function ensureExpeditionProfile(){
- if(!bound())await cloud()?.restoreIdenticalBinding?.();
- if(syncPaused)throw Error('Synchronizacja jest chwilowo wstrzymana przez inną operację. Spróbuj ponownie po jej zakończeniu.');
- if(revisionConflict)throw Error('Wykryto konflikt rewizji zapisu. Otwórz Konto online i porównaj zapisy — niczego nie nadpisuj.');
- if(!bound())throw Error('Nie udało się potwierdzić powiązania postaci z kontem online.');
- const account=cloud().getSession()?.user?.id,slot=cloud().currentSlot(),project=cloud().getProjectUrl();
+ const account=cloud()?.getSession()?.user?.id,slot=cloud()?.currentSlot(),project=cloud()?.getProjectUrl();
+ function checkContext(){
+  if(!account||!slot||!project||account!==cloud()?.getSession()?.user?.id||slot!==cloud()?.currentSlot()||project!==cloud()?.getProjectUrl())
+   throw Error('Zmieniono konto lub postać. Odśwież ekspedycje.');
+  if(syncPaused)throw Error('Synchronizacja jest chwilowo wstrzymana przez inną operację. Spróbuj ponownie po jej zakończeniu.');
+ }
+ async function verify(){
+  checkContext();
+  await cloud().restoreIdenticalBinding(true);
+  checkContext();
+  if(!bound()||revisionConflict)throw Error('Otwórz Konto online i porównaj zapisy.');
+ }
+ checkContext();
+ if(!bound()||revisionConflict)await verify();
  const ok=await flushSync();
- if(!ok||!bound()||account!==cloud().getSession()?.user?.id||slot!==cloud().currentSlot()||project!==cloud().getProjectUrl())
-  throw Error('Nie udało się potwierdzić zapisu postaci przed ekspedycją.');
+ checkContext();
+ if(revisionConflict)await verify();
+ else if(!ok||!bound())throw Error('Nie udało się potwierdzić zapisu postaci przed ekspedycją.');
+ for(let attempt=0;attempt<2;attempt++){
  const revision=cloud().getRevision();
  if(!Number.isSafeInteger(Number(revision))||revision===null)throw Error('Brak potwierdzonej rewizji zapisu.');
  const raw=activeRaw();if(!raw)throw Error('Brak lokalnej postaci.');
  const save=JSON.parse(raw),snapshot=window.ASHEN_GET_EXPEDITION_SNAPSHOT?.();
  if(!snapshot||save.name!==snapshot.name||Number(save.level)!==Number(snapshot.level))throw Error('Migawka ekspedycji jest niezgodna z bieżącą postacią.');
  window.Ashen060PvpContract.assertSnapshot(snapshot);
- await rpc('ashen_expedition_publish_profile',{p_snapshot:snapshot,p_revision:revision});
+ try{
+  await rpc('ashen_expedition_publish_profile',{p_snapshot:snapshot,p_revision:revision});
+ }catch(e){
+  checkContext();
+  if(!String(e?.message||e).includes('NIEAKTUALNA_REWIZJA_EKSPEDYCJI'))throw e;
+  revisionConflict=true;
+  if(attempt)throw Error('Rewizja ponownie się zmieniła. Otwórz Konto online i porównaj zapisy.');
+  await verify();
+  continue;
+ }
+ checkContext();
+ if(!bound()||cloud().getRevision()!==revision||!syncedOrIdle(activeRaw()))throw Error('Postać zmieniła się podczas synchronizacji. Spróbuj ponownie.');
  return true;
+ }
 }
 function scheduleSync(delay=1800){if(timer)clearTimeout(timer);if(syncPaused||revisionConflict)return;timer=setTimeout(()=>{timer=null;void publish()},delay)}
 async function pauseSync(){
@@ -179,8 +207,8 @@ async function pauseSync(){
  while(syncing)await new Promise(resolve=>setTimeout(resolve,50));
 }
 function resumeSync(){syncPaused=Math.max(0,syncPaused-1);if(!syncPaused&&bound())scheduleSync(200)}
-function localChanged(){if(!bound())return;const raw=activeRaw();if(raw===observed)return;observed=raw;if(raw===lastSynced)return;dirty=true;scheduleSync()}
-function bindingRestored(){revisionConflict=false;syncPaused=0;lastSynced=activeRaw();observed=lastSynced;syncMessage='Potwierdzono zapis w chmurze';draw()}
+function localChanged(){if(!bound())return;const raw=activeRaw();if(raw===observed)return;observed=raw;if(syncedOrIdle(raw))return;dirty=true;scheduleSync()}
+function bindingRestored(){revisionConflict=false;if(error.startsWith('Automatyczny zapis'))error='';lastSynced=activeRaw();observed=lastSynced;syncMessage='Potwierdzono zapis w chmurze';draw()}
 function published(){revisionConflict=false;syncPaused=0;lastSynced=activeRaw();observed=lastSynced;syncMessage='Zapis postaci i profil bojowy zatwierdzone razem';dirty=false;void refresh()}
 function authChanged(){mailPage=1;mailCategory="all";revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;pvpPage=0;pvpSearch='';pvpFilter='all';pvpLocalResults=[];pvpTotal=0;void refresh()}
 async function action(fn){if(busy)return;busy=true;error='';notice='';draw();try{await fn()}catch(e){error=msg(e)}finally{busy=false;draw()}}
@@ -319,7 +347,7 @@ function onlineSetDiagnostic(){
   return t;
  },{X:0,Y:0,Z:0});
  const rows=active.map(s=>`<li>${esc(s.id)} · ${esc(s.category)} · ${Math.max(0,Math.trunc(num(s.count)))} / 3 · jakość ${Math.max(0,Math.trunc(num(s.qualityPoints)))} · poziom ${esc(s.level)}</li>`).join('');
- const syncState=syncing?'Trwa synchronizacja':activeRaw()===lastSynced&&!!lastSynced?'Lokalny zapis przesłany':'Oczekuje na synchronizację';
+ const syncState=syncing?'Trwa synchronizacja':syncedOrIdle(activeRaw())&&!!lastSynced?'Lokalny zapis przesłany':'Oczekuje na synchronizację';
  return `<details class="panel" style="margin:12px 0"><summary><strong>Diagnostyka setów online</strong> · ${active.length} aktywnych rodzin · ${esc(syncState)}</summary>
  <p class="small muted">Migawka lokalnej postaci: silnik ${esc(snapshot.setEngineVersion||'nieznany')}. Aktywne rodziny z założonych elementów (nie z planera).</p>
  ${rows?`<ul class="small">${rows}</ul>`:'<p class="small muted">Brak aktywnych pełnych setów.</p>'}

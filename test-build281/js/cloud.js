@@ -41,25 +41,25 @@ function canonicalSave(value){
  if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonicalSave(value[k])).join(',')+'}';
  return JSON.stringify(value);
 }
-async function restoreIdenticalBinding(){
- if(tabBinding())return true;
+async function restoreIdenticalBinding(recheck=false){
+ if(!recheck&&tabBinding())return true;
  if(!client||!session||!config)throw Error('Zaloguj się do Konta online.');
- const user=session.user.id,project=config.url,slot=localId();
- const raw=localStorage.getItem(localKey());
- if(!raw)throw Error('Nie ma aktywnego lokalnego zapisu postaci.');
- let local;
- try{local=JSON.parse(raw)}catch{throw Error('Lokalny zapis postaci jest uszkodzony.');}
+ if(saveInFlight)throw Error('Trwa zapis postaci. Spróbuj ponownie po jego zakończeniu.');
+ const user=session.user.id,project=config.url,slot=localId(),before=getRevision();
+ const local=getSaveForUpload();
  const {data,error}=await client.from('ashen_cloud_saves').select('save_data,revision').eq('user_id',user).maybeSingle();
  if(error)throw error;
  if(!data)throw Error('Na koncie nie ma jeszcze zapisu postaci w chmurze.');
  if(session?.user?.id!==user||config?.url!==project||localId()!==slot)throw Error('Konto lub profil zmienił się w czasie weryfikacji.');
- if(canonicalSave(local)!==canonicalSave(data.save_data))
+ if(saveInFlight||getRevision()!==before)throw Error('Powiązanie zmieniło się podczas sprawdzania. Spróbuj ponownie.');
+ const current=getSaveForUpload();
+ if(!sameOrIdleTick(current,local)||!sameOrIdleTick(current,data.save_data))
   throw Error('Lokalna postać różni się od chmury. Nie nadpisano żadnego zapisu. Otwórz Konto online i porównaj zapisy przed dalszą synchronizacją.');
- const revision=Number(data.revision);
- if(!Number.isSafeInteger(revision)||revision<0)throw Error('Chmura nie zwróciła poprawnej rewizji zapisu.');
+ const revision=data.revision==null?NaN:Number(data.revision);
+ if(!Number.isSafeInteger(revision)||revision<0||(before!==null&&revision<before))throw Error('Chmura nie zwróciła poprawnej rewizji zapisu.');
  bindCurrent(revision);
  window.ASHEN_ONLINE?.bindingRestored?.();
- if(open)show('Potwierdzono identyczny zapis lokalny i chmurowy. Powiązanie tej karty przywrócone.');
+ if(open)show('Potwierdzono zgodność postaci. Powiązanie tej karty przywrócone.');
  return true;
 }
 function getRevision(){return tabBinding()?.revision??null}
@@ -69,7 +69,7 @@ function acceptRevision(expected,next,slot,account,project){
  if(!Number.isSafeInteger(next)||next<expected)return false;
  bindCurrent(next);return true;
 }
-function cloudCasFailure(e){const m=String(e?.message||e||'');if(/STALE_SAVE_REVISION|CLOUD_SAVE_BOOTSTRAP_REQUIRED|INVALID_REVISION/.test(m))return new Error('Zapis w chmurze zmienił się w innej karcie lub na serwerze. Automatyczna synchronizacja jest wstrzymana. Pobierz aktualną postać przed dalszą synchronizacją.');return e}
+function cloudCasFailure(e){const m=String(e?.message||e||'');if(/STALE_SAVE_REVISION|CLOUD_SAVE_BOOTSTRAP_REQUIRED|INVALID_REVISION/.test(m))return new Error('Zapis w chmurze zmienił się w innej karcie lub na serwerze. Automatyczna synchronizacja jest wstrzymana. Porównaj zapisy w Koncie online.');return e}
 async function saveCas(save,expected){
  if(!client||!session)throw Error('Najpierw się zaloguj.');
  if(!Number.isSafeInteger(expected)||expected<0)throw Error('Brak rewizji zapisu. Najpierw pobierz postać z chmury.');
@@ -213,6 +213,14 @@ function differsOnlyByLastRegen(local,remote){
  delete a.lastRegen;delete b.lastRegen;
  return canonicalSave(a)===canonicalSave(b);
 }
+// Only a full-energy clock may advance without a save. Never discard an energy change.
+function sameOrIdleTick(current,base){
+ if(!current||!base)return false;
+ if(canonicalSave(current)===canonicalSave(base))return true;
+ const now=current.lastRegen,prev=base.lastRegen;
+ return current.energy===100&&Number.isSafeInteger(prev)&&prev>0&&Number.isSafeInteger(now)&&
+  now>prev&&now<=Date.now()&&(now-prev)%45000===0&&differsOnlyByLastRegen(current,base);
+}
 async function reconnectNewerLocal(){
  if(!client||!session)throw Error('Najpierw zaloguj się do konta online.');
  const s=getSaveForUpload(),user=session.user.id,project=config?.url,slot=localId();
@@ -331,5 +339,5 @@ async function action(a){try{if(a==='close'){closePanel();return}if(a==='configu
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cloud-action]');if(b){e.preventDefault();void action(b.dataset.cloudAction)}else if(e.target.closest('[data-cloud-open]')){e.preventDefault();openPanel()}else if(e.target.id==='ashen-cloud-dialog'){closePanel()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)closePanel()});
 config=loadConfig();if(config){createClient();void authInit()}
-window.ASHEN_CLOUD={openPanel, getClient:()=>client, getSession:()=>session, getBoundSlot:()=>tabBinding()?.slot||null, getProjectUrl:()=>config?.url||null, currentSlot:localId,getRevision,acceptRevision,saveCas,restoreIdenticalBinding};
+window.ASHEN_CLOUD={openPanel, getClient:()=>client, getSession:()=>session, getBoundSlot:()=>tabBinding()?.slot||null, getProjectUrl:()=>config?.url||null, currentSlot:localId,getRevision,acceptRevision,saveCas,restoreIdenticalBinding,sameOrIdleTick};
 })();
