@@ -238,13 +238,23 @@ async function reconnectNewerLocal(){
   show('Porównano zapisy bez zmian w pamięci gry i na serwerze. Wynik poniżej.');
  }finally{working=false;paint()}
 }
-function assertComparison(){
+function assertComparison(expected=comparisonState){
  const c=comparisonState;
- if(!c||!session||c.user!==session.user.id||c.project!==config?.url||c.slot!==localId())
+ if(!c||c!==expected||!session||c.user!==session.user.id||c.project!==config?.url||c.slot!==localId())
   throw Error('Porównanie wygasło. Wykonaj je ponownie.');
  const current=getSaveForUpload();
- if(canonicalSave(current)!==canonicalSave(c.local))
-  throw Error('Lokalna postać zmieniła się od porównania. Wykonaj nowe porównanie.');
+ if(canonicalSave(current)!==canonicalSave(c.local)){
+  // regen() advances this clock even at full energy. Never accept other changes.
+  const prev=c.local.lastRegen, now=current.lastRegen;
+  if(Number.isSafeInteger(prev)&&Number.isSafeInteger(now)&&now>prev&&now<=Date.now()&&
+     (now-prev)%45000===0&&differsOnlyByLastRegen(current,c.local)){
+   c.local=current;
+  }else{
+   const fields=[...new Set([...Object.keys(current),...Object.keys(c.local)])]
+    .filter(k=>canonicalSave(current[k])!==canonicalSave(c.local[k]));
+   throw Error('Od porównania zmienił się lokalny zapis ('+fields.slice(0,6).join(', ')+'). Porównaj zapisy ponownie.');
+  }
+ }
  return c;
 }
 async function comparisonAction(action){
@@ -254,9 +264,10 @@ async function comparisonAction(action){
   if(!confirm('Jedyną różnicą jest czas ostatniej regeneracji (lastRegen). Przywrócić powiązanie z istniejącą rewizją chmury BEZ nadpisywania żadnego zapisu, a następnie odświeżyć wyłącznie profil bojowy?'))return;
   working=true;paint();
   try{
-   assertComparison();
+   assertComparison(c);
    const {data:latest,error}=await client.from('ashen_cloud_saves').select('save_data,revision').eq('user_id',c.user).single();
    if(error)throw error;
+   assertComparison(c);
    if(Number(latest.revision)!==c.revision||!differsOnlyByLastRegen(getSaveForUpload(),latest.save_data))
     throw Error('Stan zapisu zmienił się albo wykryto inną różnicę niż lastRegen. Nie wprowadzono zmian. Porównaj ponownie.');
    if(session?.user?.id!==c.user||config?.url!==c.project||localId()!==c.slot)
@@ -297,10 +308,11 @@ async function comparisonAction(action){
   if(!confirm('OSTATNIE POTWIERDZENIE: zastąpić chmurę lokalną postacią? Jeśli nie masz pobranego JSON, wybierz Anuluj.'))return;
   working=true;paint();
   try{
-   assertComparison();
+   assertComparison(c);
    const {data,error}=await client.from('ashen_cloud_saves').select('revision').eq('user_id',c.user).single();
    if(error)throw error;
    if(Number(data.revision)!==c.revision)throw Error('Zapis chmurowy zmienił się po porównaniu. Niczego nie nadpisano. Porównaj ponownie.');
+   assertComparison(c);
    const next=await saveCas(c.local,c.revision);
    if(session?.user?.id!==c.user||config?.url!==c.project||localId()!==c.slot)
     throw Error('Zmieniło się konto lub profil. Odśwież stan bez ponownego wysyłania.');
