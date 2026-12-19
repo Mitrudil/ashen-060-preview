@@ -6385,6 +6385,13 @@ function zone105Cooldowns(){
  }
  return cooldowns;
 }
+// V9: próby regionów mają osobny zapis na profilu. Zwykła historia ma pierwszeństwo.
+function zoneTrialKey(){return zone239StorageKey()+':region-trial-v9'}
+function zoneTrialEnabled(){return localStorage.getItem(zoneTrialKey())!==null}
+function zoneRefreshView(){
+ render();
+ document.querySelector('.ashen-zone-239')?.scrollIntoView({block:'start'});
+}
 function zone103Context(){
  const session=zone239Read();
  const cooldowns=zone105Cooldowns();
@@ -6393,11 +6400,20 @@ function zone103Context(){
   cooldowns[region]=Math.max(Number(cooldowns[region])||0,session.finishedAt+window.AshenZone239.regionCooldownMs(region));
   session.zone103Recorded=true;localStorage.setItem(zone239StorageKey(),JSON.stringify(session));save();
  }
+ const active=!!session&&session.status!=='finished';
+ const trial=active?session.regionTrial===true:zoneTrialEnabled();
+ if(trial)return {showRegions:true,trial:true,active,unlocked:window.AshenZone239.regions.map(()=>true),cooldowns:{}};
  return {showRegions:true,active:!!session&&session.status!=='finished',unlocked:window.AshenZone239.regions.map((_,i)=>zone103RegionUnlocked(i)),cooldowns};
 }
 function zone103Cooldowns(){return zone105Cooldowns();}
 function zone239StorageKey(){return KEY+':zone239:'+devActiveId()}
-function zone239Read(){try{const x=localStorage.getItem(zone239StorageKey());return x?JSON.parse(x):null}catch{return null}}
+function zone239Read(){
+ const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+ const normal=read(zone239StorageKey());
+ if(normal&&(normal.status!=='finished'||(normal.reward&&!normal.rewardClaimed)))return normal;
+ const trial=read(zoneTrialKey());
+ return trial?.regionTrial===true&&trial.testMode===true?trial:normal;
+}
 // Build 245: jednorazowe wejscie testowe Z NAGRODAMI po wprowadzeniu Build 244.
 // Oddzielne od zwyklego cooldownu i testowych powtorek bez nagrod.
 function zone245UnlockKey(){return zone239StorageKey()+':reward-test-unlock-245'}
@@ -6461,7 +6477,7 @@ function zone251StartTest(){
  try{zone239Write(window.AshenZone239.initial({story:'dom-pod-korzeniami',luck:Math.min(15,explorationStats().luck)}));}
  catch(err){localStorage.removeItem(key);throw err;}
 }
-function zone239Write(x){if(x&&x.status==='finished'&&!x.testMode&&Number.isFinite(x.finishedAt)){const region=window.AshenZone239.regionOfStory(x.story);if(!x.zone103Recorded){const cooldowns=zone105Cooldowns();cooldowns[region]=Math.max(Number(cooldowns[region])||0,x.finishedAt+window.AshenZone239.regionCooldownMs(region));x.zone103Recorded=true;save();}}if(x&&(x.status==='playing'||x.status==='combat_pending')&&!x.equipmentSnapshot)x.equipmentSnapshot=zone254Snapshot();if(x&&x.equipmentSnapshot&&!x.startAttributes)x.startAttributes=attrs();const key=zone239StorageKey();const str=JSON.stringify(x);localStorage.setItem(key,str);if(localStorage.getItem(key)!==str)throw Error('Nie udało się potwierdzić zapisu sceny Strefy.')}
+function zone239Write(x){if(x&&x.status==='finished'&&!x.testMode&&Number.isFinite(x.finishedAt)){const region=window.AshenZone239.regionOfStory(x.story);if(!x.zone103Recorded){const cooldowns=zone105Cooldowns();cooldowns[region]=Math.max(Number(cooldowns[region])||0,x.finishedAt+window.AshenZone239.regionCooldownMs(region));x.zone103Recorded=true;save();}}if(x&&(x.status==='playing'||x.status==='combat_pending')&&!x.equipmentSnapshot)x.equipmentSnapshot=zone254Snapshot();if(x&&x.equipmentSnapshot&&!x.startAttributes)x.startAttributes=attrs();const key=x?.regionTrial&&x.testMode?zoneTrialKey():zone239StorageKey();const str=JSON.stringify(x);localStorage.setItem(key,str);if(localStorage.getItem(key)!==str)throw Error('Nie udało się potwierdzić zapisu sceny Strefy.')}
 // Build 244: rozliczenie tylko raz. Idempotencja w tym samym zapisie co magazyn i zlom.
 // Po awarii pomiedzy zapisem wyniku a nadaniem nagrody mozna bezpiecznie wznowic.
 function zone244Claim(session){
@@ -6536,15 +6552,31 @@ function updateZoneResonator(){
 
 function act(e){if(ashenCinemaTransitioning)return;if(state.created&&state.storyOrigin&&!state.storyIntroSeen&&!e.target?.closest?.('[data-ashen-cinema]'))return;if(e.target?.matches?.('[data-companion-gallery-overlay]')||e.target?.closest?.('[data-companion-gallery-close]')){companionGalleryOpen=null;render();return;}const gallery=e.target?.closest?.('[data-companion-preview]');if(gallery){const id=gallery.dataset.companionPreview;if(COMPANIONS[id]){companionGalleryOpen=id;render();}return;}const mb=e.target.closest?.('[data-merchant-view],[data-merchant-art-preview],[data-merchant-art-reset],[data-merchant-buy],[data-merchant-select],[data-merchant-upgrade]');if(mb){if(mb.dataset.merchantView){const [id,key]=mb.dataset.merchantView.split(':');if(ashenMerchantPreviewInstance(id,key)){openItemDetail={kind:'merchant',shop:id,key};itemCompareSlot=null;render();}return;}if(mb.dataset.merchantArtPreview){const [id,lvl]=mb.dataset.merchantArtPreview.split(':');if(ASHEN_MERCHANTS[id]&&Number(lvl)>=1&&Number(lvl)<=5)ashenMerchantArtPreview[id]=Number(lvl);render();return;}if(mb.dataset.merchantArtReset){delete ashenMerchantArtPreview[mb.dataset.merchantArtReset];render();return;}if(mb.dataset.merchantSelect){if(ASHEN_MERCHANTS[mb.dataset.merchantSelect])ashenMerchantSelected=mb.dataset.merchantSelect;render();return;}if(mb.dataset.merchantUpgrade){ashenMerchantUpgrade(mb.dataset.merchantUpgrade);return;}if(mb.dataset.merchantBuy){const [id,key]=mb.dataset.merchantBuy.split(':');ashenMerchantBuy(id,key);return;}}
 if(zone255EquipmentLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-preset-save],[data-preset-clear],[data-lock],[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie jest zablokowane podczas aktywnej wyprawy, historii Strefy lub po potwierdzonym przyjęciu do ekspedycji klanowej.';render();return}if(e.target?.matches?.('[data-workshop-help-close-overlay]')){workshopHelpOpen=false;render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();showStoryPending();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.regionCooldownMs(window.AshenZone239.regionOfStory(previous.story)):null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:Math.min(15,explorationStats().luck)}));page='zone';render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-trial')){
+ try{
+  const current=zone239Read();
+  if(current&&current.status!=='finished'){
+   if(!current.regionTrial||!current.testMode)return;
+   if(!confirm('Przerwać próbę i wrócić do wyboru regionu?'))return;
+   localStorage.setItem(zoneTrialKey(),'true');
+  }else if(zoneTrialEnabled())localStorage.removeItem(zoneTrialKey());
+  else localStorage.setItem(zoneTrialKey(),'true');
+  message='';zoneRefreshView();
+ }catch(err){message=err.message;render()}
+ return
+}
 if(b.hasAttribute('data-zone-region')){try{
+ const trial=zoneTrialEnabled();
  const i=Number(b.dataset.zoneRegion),regions=window.AshenZone239.regions;
- if(!Number.isInteger(i)||i<0||i>=regions.length||!zone103RegionUnlocked(i))throw Error('Ten region jest zablokowany.');
+ if(!Number.isInteger(i)||i<0||i>=regions.length||(!trial&&!zone103RegionUnlocked(i)))throw Error('Ten region jest zablokowany.');
  if(state.mission)throw Error('Nie można wejść do Strefy podczas wyprawy.');
  const current=zone239Read();if(current&&current.status!=='finished')throw Error('Dokończ rozpoczętą historię.');
- const region=regions[i];if((Number(zone105Cooldowns()[region])||0)>Date.now())throw Error('Wybrany region nadal się regeneruje. Możesz wybrać inny gotowy region.');
+ const region=regions[i];if(!trial&&(Number(zone105Cooldowns()[region])||0)>Date.now())throw Error('Wybrany region nadal się regeneruje. Możesz wybrać inny gotowy region.');
  if(current?.reward&&!current.rewardClaimed)zone244Claim(current);
  const story=window.AshenZone239.randomStory(region);
- zone239Write(window.AshenZone239.initial({story,luck:Math.min(15,explorationStats().luck)}));render();
+ const session=window.AshenZone239.initial({story,testMode:trial,luck:Math.min(15,explorationStats().luck)});
+ if(trial)session.regionTrial=true;
+ zone239Write(session);message='';zoneRefreshView();
  }catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-start')){message='W Strefie wybierz region, a Rezonator wylosuje historię. Ręczny wybór historii jest w Laboratorium.';render();return}
 if(b.hasAttribute('data-zone-test-252')){try{zone252StartTest(document.getElementById('zone-252-test-story')?.value);page='zone';render()}catch(err){message=err.message;render()}return}
