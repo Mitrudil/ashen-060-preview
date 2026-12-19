@@ -1,10 +1,60 @@
 /* ASHEN · dyskretna scena fabularna po ważnym etapie */
 .ashen-story-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,11,.88)}
-.ashen-story-card{width:min(650px,100%);max-height:90vh;overflow:auto;background:linear-gradient(150deg,#1b2428,#111719 70%);border:1px solid #57605c;box-shadow:0 12px 55px rgba(0,0,0,.8),inset 0 0 0 2px #202a2c;padding:clamp(18px,4vw,36px);color:#e2ddd0}
+.ashen-story-card{width:min(650px,100%);max-height:90vh;overflow:auto;background:#111719 url('../assets/ui-281/panel-metal.webp') center / 420px auto repeat;border:2px solid #8e6e45;box-shadow:0 12px 55px rgba(0,0,0,.8),inset 0 0 0 2px #202a2c;padding:clamp(18px,4vw,36px);color:#e2ddd0}
 .ashen-story-card .ashen-story-kicker{display:block;color:#a49a80;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 .ashen-story-card h2{margin:12px 0 20px;font-size:clamp(22px,4vw,30px);color:#e3ddcf}
 .ashen-story-card p{line-height:1.75;color:#c9c7bc;font-size:16px}
-.ashen-story-card button{display:block;margin:25px 0 0 auto;min-width:170px;padding:12px 22px;background:#304b3e;color:#f1ece0;border:1px solid #68816b;border-radius:4px;cursor:pointer}
+.ashen-story-card button{display:block;margin:25px 0 0 auto;min-width:170px;padding:12px 22px;background:transparent;color:#f5ddaf;border:12px solid transparent;border-image-source:url('../assets/ui/buttons-v121/selected.webp');border-image-slice:60 105 60 105 fill;border-image-width:12px 16px;border-image-repeat:stretch;border-radius:0;font:700 13px/1.1 Georgia,serif;text-shadow:0 2px 3px #000;cursor:pointer}
 .ashen-story-card button:focus-visible{outline:2px solid #e6d5aa;outline-offset:3px}
 .ashen-story-archive-item{margin:12px 0;padding:15px;border:1px solid #4b524e;background:rgba(0,0,0,.15)}
 .ashen-story-archive-item h4{margin:6px 0}
+
+.ashen-story-card button:hover{border-image-source:url('../assets/ui/buttons-v121/hover.webp')}
+.ashen-story-card{font-family:var(--ashen-ui-font,Georgia),Georgia,serif}
+
+/* Ostoja: krótkie, czytelne wydarzenia na zatwierdzonym tle i przycisku. */
+.ashen-story-card-ostoja{width:min(610px,100%);border-image:none;border-radius:4px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 65px #000,inset 0 0 0 3px #241b14}
+.ashen-story-card-ostoja h2{color:#f0d6aa;line-height:1.2}
+.ashen-story-paragraphs p{margin:0 0 15px;line-height:1.65}
+.ashen-story-paragraphs p:last-child{margin-bottom:0}
+.ashen-story-unlock{margin-top:22px;border-top:1px solid #736143;padding:13px 0 2px;color:#dfc28c;font:700 13px/1.35 Georgia,serif;letter-spacing:.07em;text-transform:uppercase}
+@media(max-width:640px){.ashen-story-overlay{padding:10px}.ashen-story-card-ostoja{max-height:calc(100dvh - 20px);padding:20px 17px}.ashen-story-paragraphs p{font-size:15px;line-height:1.55}.ashen-story-card button{min-width:145px}}
+
+/* Kronika: ten sam graficzny metal i przyciski co w innych zakładkach. */
+.ashen-premium-shell .ashen-chronicle{gap:14px}
+.ashen-premium-shell .ashen-chronicle-heading{padding:5px 4px 2px}
+.ashen-premium-shell .ashen-chronicle-heading h2{margin:5px 0 6px;font:700 27px/1.2 Georgia,serif;color:#edcfa5}
+.ashen-premium-shell .ashen-chronicle-heading p{margin:0 0 5px}
+.ashen-premium-shell .ashen-chronicle-frame,
+.ashen-premium-shell .ashen-chronicle-entry{
+ box-sizing:border-box;min-width:0;border:solid transparent;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:48 69 48 69 fill;border-image-repeat:stretch;
+ border-radius:0;background:transparent;
+}
+.ashen-premium-shell .ashen-chronicle-frame{
+ border-width:12px 15px;border-image-width:12px 15px;
+ padding:13px 15px 15px;
+}
+.ashen-premium-shell .ashen-chronicle-frame h3{
+ margin:0 0 12px;color:#edcfa5;font:700 20px/1.25 Georgia,serif;
+}
+.ashen-premium-shell .ashen-chronicle-frame p{line-height:1.65;color:#d9d4c8;overflow-wrap:anywhere}
+.ashen-premium-shell .ashen-chronicle-prologue p{margin:10px 0}
+.ashen-premium-shell .ashen-chronicle-prologue button{margin:3px 0 8px}
+.ashen-premium-shell .ashen-chronicle-archive-head{
+ display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.ashen-premium-shell .ashen-chronicle-entry{
+ border-width:8px 11px;border-image-width:8px 11px;
+ padding:10px 13px;margin:9px 0;background-color:#12191c;
+}
+.ashen-premium-shell .ashen-chronicle-entry:last-child{margin-bottom:0}
+.ashen-premium-shell .ashen-chronicle-entry h4{
+ margin:6px 0 8px;color:#f0dfc4;font:700 17px/1.35 Georgia,serif;
+}
+.ashen-premium-shell .ashen-chronicle-entry p{margin:0;font-size:14px}
+@media(max-width:700px){
+ .ashen-premium-shell .ashen-chronicle-frame{border-width:10px 12px;border-image-width:10px 12px;padding:10px}
+ .ashen-premium-shell .ashen-chronicle-entry{padding:8px}
+}

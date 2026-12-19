@@ -136,7 +136,7 @@ async function publish(){
   syncing=false;
   const queued=dirty;dirty=false;
   if(bound()&&activeRaw()!==lastSynced&&(queued||syncMessage==='Błąd synchronizacji'))scheduleSync(syncMessage==='Błąd synchronizacji'?10000:1800);
-  draw();
+  if(typeof window.ASHEN_RENDER_AFTER_AUTOSAVE==='function')window.ASHEN_RENDER_AFTER_AUTOSAVE();else draw();
  }
 }
 async function flushSync(){
