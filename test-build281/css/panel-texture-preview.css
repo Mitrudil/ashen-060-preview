@@ -213,3 +213,80 @@
  background-position:center,center!important;
  background-repeat:no-repeat!important;
 }
+
+/* V6 — wspólna faktura, z zachowaniem stanów i ilustracji */
+.ashen-character-shell .ashen-281-v13-secondary .ashen-281-v13-combat-card {
+ border:0!important; box-shadow:none!important;
+}
+.ashen-character-shell .character-figure-panel .character-sidevisual .ashen-companion-art-file {
+ min-height:0; min-width:0; height:100%; align-self:center;
+}
+.ashen-character-shell .character-sidecontent button.ashen-graphic-inventory-button {
+ white-space:normal!important; padding:3px 4px!important; font-size:11px!important;
+}
+.ashen-character-shell .ashen-281-v5-group-head.ashen-281-v25-section:is(.is-clothing,.is-accessories),
+.ashen-premium-shell .ashen-chronicle .ashen-chronicle-entry,
+.ashen-premium-shell .ashen-mail-page .ashen-mail-tools,
+.ashen-premium-shell .ashen-mail-page .ashen-mail-entry:not(.unread):not(.active):not(:hover):not(:has(input:checked)),
+.ashen-premium-shell .ashen-v42-statusbar,
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v33-preset-group,
+.ashen-premium-shell .ashen-281-v20-family-card,
+.ashen-premium-shell .ashen-v86-screen :is(.ashen-v86-active,.ashen-mission-archive.ashen-frame-major,#mission-result-now) {
+ background-image:var(--v6-shade,var(--ashen-panel-preview-dark)),var(--ashen-panel-preview-v1)!important;
+ background-position:center!important; background-size:cover!important; background-repeat:no-repeat!important;
+}
+.ashen-premium-shell .ashen-chronicle .ashen-chronicle-entry,
+.ashen-premium-shell .ashen-281-v20-family-card {--v6-shade:linear-gradient(#05060830,#05060850)}
+.ashen-premium-shell .ashen-mail-entry:has(input:checked) {border-color:#d6ad70!important;background:#373027!important}
+.ashen-premium-shell .ashen-mail-entry.unread {border-left:3px solid #e8b966}
+.ashen-premium-shell .mail-row strong[data-mail-kind] {color:#fff!important}
+.ashen-premium-shell .mail-row strong[data-mail-kind=battle] {color:#e29a91!important}
+.ashen-premium-shell .mail-row strong[data-mail-kind=expedition] {color:#bca1e9!important}
+.ashen-premium-shell .mail-row strong[data-mail-kind=faction] {color:#80c8b2!important}
+.ashen-premium-shell .mail-row strong[data-mail-kind=system] {color:#d9b575!important}
+.ashen-mail-page :is(.v6-categories,.v6-pages) {display:flex;flex-wrap:wrap;align-items:center;margin:10px 0;gap:8px}
+.ashen-mail-page .v6-pages {justify-content:center;font-size:13px}
+.ashen-premium-shell .ashen-281-v19-resonance {container-type:inline-size;padding:22px 24px!important}
+.ashen-281-v19-resonance .ashen-281-v19-legend {background:none;border:0;padding:0;font-size:13px}
+.ashen-281-v19-legend h3 {margin:0 0 6px;color:#f5d6a4;font-size:20px}
+.ashen-281-v19-legend summary {cursor:pointer;color:#e5bc7e;margin-top:8px}
+.ashen-281-v19-resonance .ashen-281-v19-family-list {grid-template-columns:1fr;align-items:stretch}
+.ashen-281-v20-family-summary {height:100%;box-sizing:border-box}
+.ashen-281-v20-family-summary .ashen-281-v19-family-title {overflow-wrap:anywhere}
+@container (min-width:520px){.ashen-281-v19-resonance .ashen-281-v19-family-list {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:1040px){.ashen-281-v19-resonance .ashen-281-v19-family-list {grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ashen-premium-shell .inventory-controls-panel {container-type:inline-size}
+.ashen-premium-shell .inventory-group-nav {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@container (min-width:520px){.ashen-premium-shell .inventory-group-nav {grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@container (min-width:960px){.ashen-premium-shell .inventory-group-nav {grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile.is-worn>.ashen-preset-trigger {
+ box-shadow:none!important;outline:none!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile.is-worn>.ashen-preset-trigger:focus-visible {
+ outline:2px solid white!important;outline-offset:-6px!important;
+}
+.ashen-premium-shell .ashen-v86-screen :is(#mission-result-now,.ashen-mission-archive.ashen-frame-major)::before {
+ border-image-slice:48 69 48 69!important;
+}
+.ashen-v86-screen .v6-result-stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:25px;align-items:start}
+.v6-result-stats>:only-child {grid-column:1/-1}
+.ashen-v86-screen .ashen-damage-summary {background:#202124}
+.ashen-v86-screen .ashen-damage-header,.ashen-v86-screen .ashen-damage-table thead th {background:#373639}
+.ashen-v86-screen .ashen-damage-table tbody tr {background:#222326}
+.ashen-v86-screen .ashen-damage-table tbody tr:nth-child(even) {background:#2c2d30}
+@media(max-width:800px){.ashen-v86-screen .v6-result-stats {grid-template-columns:minmax(0,1fr)}}
+@media(min-width:701px){
+ @supports(grid-template-rows:subgrid){
+  .ashen-premium-shell .ashen-v86-screen .ashen-v86-sites>.ashen-v86-site.ashen-frame-panel {
+   display:grid!important;grid-template-columns:minmax(0,1fr);grid-row:span 7;grid-template-rows:subgrid;row-gap:0;
+  }
+  .ashen-premium-shell .ashen-v86-screen .ashen-v86-sites .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content {
+   display:grid!important;grid-template-columns:minmax(0,1fr);grid-row:span 6;grid-template-rows:subgrid;row-gap:0;
+  }
+ }
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button[data-online-mail-kind].primary:not(:disabled) {
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+}
+.ashen-premium-shell .ashen-mail-page .v6-categories button:focus-visible,
+.ashen-premium-shell .ashen-281-v20-family-summary button:focus-visible {outline:2px solid #efc783;outline-offset:1px}

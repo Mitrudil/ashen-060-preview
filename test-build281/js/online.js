@@ -182,7 +182,7 @@ function resumeSync(){syncPaused=Math.max(0,syncPaused-1);if(!syncPaused&&bound(
 function localChanged(){if(!bound())return;const raw=activeRaw();if(raw===observed)return;observed=raw;if(raw===lastSynced)return;dirty=true;scheduleSync()}
 function bindingRestored(){revisionConflict=false;syncPaused=0;lastSynced=activeRaw();observed=lastSynced;syncMessage='Potwierdzono zapis w chmurze';draw()}
 function published(){revisionConflict=false;syncPaused=0;lastSynced=activeRaw();observed=lastSynced;syncMessage='Zapis postaci i profil bojowy zatwierdzone razem';dirty=false;void refresh()}
-function authChanged(){revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;pvpPage=0;pvpSearch='';pvpFilter='all';pvpLocalResults=[];pvpTotal=0;void refresh()}
+function authChanged(){mailPage=1;mailCategory="all";revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;pvpPage=0;pvpSearch='';pvpFilter='all';pvpLocalResults=[];pvpTotal=0;void refresh()}
 async function action(fn){if(busy)return;busy=true;error='';notice='';draw();try{await fn()}catch(e){error=msg(e)}finally{busy=false;draw()}}
 function intro(){if(!auth())return '<p class="muted">Zaloguj się przez ☁ Konto online, aby korzystać z PvP między kontami.</p>';
  if(!bound())return '<p class="muted">W zakładce Konto online wybierz postać i opublikuj ją, aby korzystać z PvP.</p>';
@@ -496,6 +496,29 @@ function pvpHtml(){
  <section class="ashen-pvp139-section ashen-pvp139-metal"><div class="ashen-pvp139-section-head"><div><span class="tag">KRONIKA POJEDYNKÓW</span><h3>Raporty walk online <small>(${reports.length})</small></h3></div></div><div class="ashen-pvp139-reports">${onlineReports}</div></section></section>`;
 }
 
+let mailPage=1, mailCategory='all';
+const mailKinds={all:'Wszystkie',personal:'Gracze',battle:'PvP',expedition:'Ekspedycje',faction:'Frakcje',system:'System'};
+function mailKind(x){
+ if(x.refType==='expedition')return 'expedition';
+ if(x.kind==='clan'||x.kind==='faction')return 'faction';
+ return ['battle','personal','expedition'].includes(x.kind)?x.kind:'system';
+}
+function mailWindow(items=mailItemsForFolder()){
+ const matching=mailCategory==='all'?items:items.filter(x=>mailKind(x)===mailCategory);
+ const pages=Math.max(1,Math.ceil(matching.length/20));
+ mailPage=Math.min(pages,Math.max(1,mailPage));
+ const visible=matching.slice((mailPage-1)*20,mailPage*20);
+ const keys=new Set(visible.map(x=>x.key));
+ for(const key of mailSelected)if(!keys.has(key))mailSelected.delete(key);
+ return {visible,pages,total:matching.length};
+}
+function mailControls(items,pages,total){
+ const kinds=new Set(items.map(mailKind));
+ const options=Object.entries(mailKinds).filter(([k])=>k==='all'||k===mailCategory||kinds.has(k)).map(([k,label])=>
+  `<button type="button" class="ashen-mail-button ashen-mail-button-tab ${k===mailCategory?'primary':''}" aria-pressed="${k===mailCategory}" data-online-mail-kind="${k}">${label}</button>`).join('');
+ const pager=pages<=1?'':`<div class="actions v6-pages"><button class="ashen-mail-button" data-online-mail-page="-1" ${mailPage===1?'disabled':''}>‹ Poprzednia</button><span aria-live="polite">Strona ${mailPage} z ${pages} · ${total}</span><button class="ashen-mail-button" data-online-mail-page="1" ${mailPage===pages?'disabled':''}>Następna ›</button></div>`;
+ return `<div class="actions v6-categories" role="group" aria-label="Kategorie wiadomości">${options}</div>${pager}`;
+}
 function mailItemsForFolder(){
  const uid=cloud()?.getSession()?.user?.id;
  const mailItems=mail.filter(x=>mailFolder==='inbox'?(x.kind==='battle'&&(x.sender_id===uid||x.recipient_id===uid))||(x.kind!=='battle'&&x.recipient_id===uid):(x.kind!=='battle'&&x.sender_id===uid)).map(x=>({...x,refType:'mail',key:'mail:'+x.id}));
@@ -504,17 +527,17 @@ function mailItemsForFolder(){
 }
 function unreadCount(){const uid=cloud()?.getSession()?.user?.id;return mail.filter(x=>!x.is_read&&(x.recipient_id===uid||(x.kind==='battle'&&x.sender_id===uid))).length+expeditionNotices.filter(x=>!x.is_read).length}
 function mailHtml(){const uid=cloud()?.getSession()?.user?.id;
- const visible=mailItemsForFolder();
+ const items=mailItemsForFolder(),{visible,pages,total}=mailWindow(items);
  const unread=unreadCount();
- const opened=visible.find(x=>x.key===openedMail);
+ const opened=items.find(x=>x.key===openedMail);
  const allSelected=visible.length>0&&visible.every(x=>mailSelected.has(x.key));
  const selected=visible.filter(x=>mailSelected.has(x.key));
  const selectable=selected.length;
  const who=opened?.refType==='mail'&&opened?.kind==='personal'?(opened.sender_id===uid?opened.recipient_id:opened.sender_id):null;
- return `<section class="section ashen-mail-page" data-online-mail-view="1"><h2>✉ Wiadomości</h2><div class="actions"><button data-online-mail-folder="inbox" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='inbox'?'primary':''}">Odebrane (${unread} nowych)</button><button data-online-mail-folder="sent" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='sent'?'primary':''}">Wysłane</button><button class="ashen-mail-button ashen-mail-button-secondary" data-online-refresh="1" ${busy?'disabled':''}>↻ Odśwież</button></div>${error?`<div class="notice">⚠ ${esc(error)}</div>`:''}${notice?`<div class="notice">✓ ${esc(notice)}</div>`:''}${opened?`<div class="panel ashen-mail-detail"><span class="tag">${opened.refType==='expedition'?'RAPORT EKSPEDYCJI':opened.kind==='battle'?'POWIADOMIENIE O ATAKU':'WIADOMOŚĆ ONLINE'}</span><h3>${esc(opened.subject)}</h3><p class="muted small">${esc(opened.from_name)}${opened.to_name?' → '+esc(opened.to_name):''} · ${fmt(opened.created_at)}</p><p style="white-space:pre-wrap">${esc(opened.body)}</p>${opened.refType==='expedition'?`<div class="ashen-expedition-mail-report">${expeditionMailLoading?'<p class="muted">Wczytywanie pełnego raportu…</p>':expeditionMailError?`<p class="notice">${esc(expeditionMailError)}</p>`:expeditionMailReport?(window.ASHEN_EXPEDITIONS?.reportMarkup?.(expeditionMailReport)||'<p class="muted">Nie udało się przygotować raportu.</p>'):'<p class="muted">Otwórz wiadomość ponownie, aby wczytać raport.</p>'}</div>`:''}<div class="actions">${opened.refType==='expedition'?'':opened.battle_id?`<button class="ashen-mail-button ashen-mail-button-secondary" data-online-report="${opened.battle_id}">⚔ Pokaż raport walki</button>`:''}${who?`<button class="ashen-mail-button ashen-mail-button-secondary" data-online-profile="${esc(who)}">Profil gracza</button>`:''}<button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-back="1">Wróć do listy</button></div>${opened.refType==='mail'&&opened.kind==='personal'&&opened.sender_id!==uid?`<form id="ashen-mail-reply-form" class="ashen-mail-reply"><h4>↩ Odpowiedz: ${esc(opened.from_name)}</h4><textarea id="ashen-mail-reply-input" class="input" rows="4" maxlength="1500" placeholder="Treść odpowiedzi…" required>${esc(replyDraft)}</textarea><button type="submit" class="ashen-mail-button ashen-mail-button-primary primary" ${replyBusy?'disabled':''}>${replyBusy?'Wysyłanie…':'Wyślij odpowiedź'}</button></form>`:''}</div>`:`<div class="ashen-mail-tools"><label><input type="checkbox" data-online-mail-select-all="1" ${allSelected?'checked':''} ${!visible.length?'disabled':''}> Zaznacz wszystkie</label><span id="ashen-mail-selected-count">Zaznaczono: ${selectable}</span><div class="actions"><button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-read-selected="1" ${!selectable||mailFolder!=='inbox'||busy?'disabled':''}>✓ Oznacz jako przeczytane</button><button class="ashen-mail-button ashen-mail-button-danger" data-online-mail-delete-selected="1" ${!selectable||busy?'disabled':''}>🗑 Usuń zaznaczone</button></div></div><div class="ashen-mail-list">${visible.map(x=>`<div class="ashen-mail-entry ${x.is_read?'':'unread'}"><label class="ashen-mail-check"><input type="checkbox" data-online-mail-select="${esc(x.key)}" aria-label="Zaznacz wiadomość ${esc(x.subject)}" ${mailSelected.has(x.key)?'checked':''}></label><button type="button" class="mail-row ${x.is_read?'':'unread'}" data-online-mail-open="${esc(x.key)}"><strong>${x.refType==='expedition'?'☠ ':x.kind==='battle'?'⚔ ':''}${esc(x.subject)}</strong><span>${esc(x.from_name)}${x.refType==='mail'&&x.kind==='personal'?' → '+esc(x.to_name):''}</span><small>${fmt(x.created_at)}</small></button></div>`).join('')||'<p class="muted">Brak wiadomości.</p>'}</div>`}</section>`;
+ return `<section class="section ashen-mail-page" data-online-mail-view="1"><h2>✉ Wiadomości</h2><div class="actions"><button data-online-mail-folder="inbox" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='inbox'?'primary':''}">Odebrane (${unread} nowych)</button><button data-online-mail-folder="sent" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='sent'?'primary':''}">Wysłane</button><button class="ashen-mail-button ashen-mail-button-secondary" data-online-refresh="1" ${busy?'disabled':''}>↻ Odśwież</button></div>${error?`<div class="notice">⚠ ${esc(error)}</div>`:''}${notice?`<div class="notice">✓ ${esc(notice)}</div>`:''}${opened?`<div class="panel ashen-mail-detail"><span class="tag">${opened.refType==='expedition'?'RAPORT EKSPEDYCJI':opened.kind==='battle'?'POWIADOMIENIE O ATAKU':'WIADOMOŚĆ ONLINE'}</span><h3>${esc(opened.subject)}</h3><p class="muted small">${esc(opened.from_name)}${opened.to_name?' → '+esc(opened.to_name):''} · ${fmt(opened.created_at)}</p><p style="white-space:pre-wrap">${esc(opened.body)}</p>${opened.refType==='expedition'?`<div class="ashen-expedition-mail-report">${expeditionMailLoading?'<p class="muted">Wczytywanie pełnego raportu…</p>':expeditionMailError?`<p class="notice">${esc(expeditionMailError)}</p>`:expeditionMailReport?(window.ASHEN_EXPEDITIONS?.reportMarkup?.(expeditionMailReport)||'<p class="muted">Nie udało się przygotować raportu.</p>'):'<p class="muted">Otwórz wiadomość ponownie, aby wczytać raport.</p>'}</div>`:''}<div class="actions">${opened.refType==='expedition'?'':opened.battle_id?`<button class="ashen-mail-button ashen-mail-button-secondary" data-online-report="${opened.battle_id}">⚔ Pokaż raport walki</button>`:''}${who?`<button class="ashen-mail-button ashen-mail-button-secondary" data-online-profile="${esc(who)}">Profil gracza</button>`:''}<button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-back="1">Wróć do listy</button></div>${opened.refType==='mail'&&opened.kind==='personal'&&opened.sender_id!==uid?`<form id="ashen-mail-reply-form" class="ashen-mail-reply"><h4>↩ Odpowiedz: ${esc(opened.from_name)}</h4><textarea id="ashen-mail-reply-input" class="input" rows="4" maxlength="1500" placeholder="Treść odpowiedzi…" required>${esc(replyDraft)}</textarea><button type="submit" class="ashen-mail-button ashen-mail-button-primary primary" ${replyBusy?'disabled':''}>${replyBusy?'Wysyłanie…':'Wyślij odpowiedź'}</button></form>`:''}</div>`:`${mailControls(items,pages,total)}<div class="ashen-mail-tools"><label><input type="checkbox" data-online-mail-select-all="1" ${allSelected?'checked':''} ${!visible.length?'disabled':''}> Zaznacz wszystkie na stronie</label><span id="ashen-mail-selected-count">Zaznaczono: ${selectable}</span><div class="actions"><button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-read-selected="1" ${!selectable||mailFolder!=='inbox'||busy?'disabled':''}>✓ Oznacz jako przeczytane</button><button class="ashen-mail-button ashen-mail-button-danger" data-online-mail-delete-selected="1" ${!selectable||busy?'disabled':''}>🗑 Usuń zaznaczone</button></div></div><div class="ashen-mail-list">${visible.map(x=>`<div class="ashen-mail-entry ${x.is_read?'':'unread'}"><label class="ashen-mail-check"><input type="checkbox" data-online-mail-select="${esc(x.key)}" aria-label="Zaznacz wiadomość ${esc(x.subject)}" ${mailSelected.has(x.key)?'checked':''}></label><button type="button" class="mail-row ${x.is_read?'':'unread'}" data-online-mail-open="${esc(x.key)}"><strong data-mail-kind="${mailKind(x)}"><span class="v6-mail-icon" aria-hidden="true">${({expedition:'☠︎',battle:'⚔︎',personal:'✉︎',faction:'⚑',system:'◆'})[mailKind(x)]}</span> ${esc(x.subject)}</strong><span>${esc(x.from_name)}${x.refType==='mail'&&x.kind==='personal'?' → '+esc(x.to_name):''}</span><small>${fmt(x.created_at)}</small></button></div>`).join('')||'<p class="muted">Brak wiadomości.</p>'}</div>`}</section>`;
 }
 function updateMailSelectionUi(){
- const visible=mailItemsForFolder(),selected=visible.filter(x=>mailSelected.has(x.key));
+ const {visible}=mailWindow(),selected=visible.filter(x=>mailSelected.has(x.key));
  const count=document.getElementById('ashen-mail-selected-count');if(count)count.textContent='Zaznaczono: '+selected.length;
  for(const b of document.querySelectorAll('[data-online-mail-read-selected]'))b.disabled=!selected.length||mailFolder!=='inbox'||busy;
  for(const b of document.querySelectorAll('[data-online-mail-delete-selected]'))b.disabled=!selected.length||busy;
@@ -522,7 +545,7 @@ function updateMailSelectionUi(){
 }
 async function batchMail(action){
  if(busy)return;
- const selected=mailItemsForFolder().filter(x=>mailSelected.has(x.key));if(!selected.length)return;
+ const selected=mailWindow().visible.filter(x=>mailSelected.has(x.key));if(!selected.length)return;
  if(action==='delete'&&!confirm(`Usunąć ${selected.length} zaznaczonych wiadomości tylko ze swojej skrzynki?`))return;
  busy=true;error='';notice='';draw();
  try{
@@ -533,7 +556,7 @@ async function batchMail(action){
 }
 document.addEventListener('change',e=>{
  if(e.target.hasAttribute?.('data-online-mail-select')){const key=e.target.dataset.onlineMailSelect;if(e.target.checked)mailSelected.add(key);else mailSelected.delete(key);updateMailSelectionUi();return}
- if(e.target.hasAttribute?.('data-online-mail-select-all')){for(const item of mailItemsForFolder()){if(e.target.checked)mailSelected.add(item.key);else mailSelected.delete(item.key)}for(const el of document.querySelectorAll('[data-online-mail-select]'))el.checked=e.target.checked;updateMailSelectionUi()}
+ if(e.target.hasAttribute?.('data-online-mail-select-all')){for(const item of mailWindow().visible){if(e.target.checked)mailSelected.add(item.key);else mailSelected.delete(item.key)}for(const el of document.querySelectorAll('[data-online-mail-select]'))el.checked=e.target.checked;updateMailSelectionUi()}
 });
 document.addEventListener('submit',async e=>{
  if(e.target.matches?.('[data-pvp-search-form]')){
@@ -588,7 +611,11 @@ document.addEventListener('click',async e=>{
    const r=await rpc('ashen_online_attack',{p_defender:id});openedReport=r;openedBattleId=Number(String(r?.id||'').replace(/^online-/,''))||null;shareFeedback='';openedReportSide='attack';reportContext='pvp';reportMinimized=false;rememberOpenReport();notice='Walka zakończona. Raport trafił do obu kont.'
   });await refresh();return;
  }
- if(b.dataset.onlineMailFolder){mailFolder=b.dataset.onlineMailFolder;mailSelected.clear();openedMail=null;replyDraft='';expeditionMailReport=null;draw();return}
+ if(b.dataset.onlineMailFolder||b.dataset.onlineMailKind||b.dataset.onlineMailPage){
+  if(b.dataset.onlineMailFolder){mailFolder=b.dataset.onlineMailFolder;mailCategory='all'}
+  if(b.dataset.onlineMailKind)mailCategory=b.dataset.onlineMailKind;
+  mailPage=b.dataset.onlineMailPage?mailPage+Number(b.dataset.onlineMailPage):1;
+  mailSelected.clear();openedMail=null;replyDraft='';expeditionMailReport=null;draw();return}
  if(b.hasAttribute('data-online-mail-back')){openedMail=null;replyDraft='';expeditionMailReport=null;draw();return}
  if(b.hasAttribute('data-online-mail-read-selected')){void batchMail('read');return}
  if(b.hasAttribute('data-online-mail-delete-selected')){void batchMail('delete');return}
