@@ -54,7 +54,15 @@ function updatePrep(d){
 }
 document.addEventListener('change',e=>{
  const d=e.target.closest('dialog.v12-prep');if(d)updatePrep(d);
- const box=e.target.closest('.expedition-invite');if(box){const o=box.querySelector('output'),checks=[...box.querySelectorAll('input:checked')];o.textContent='Po przyjęciu zaproszeń · '+(+o.dataset.count+checks.length)+' osób · '+checks.reduce((n,x)=>n+Number(x.dataset.level),+o.dataset.levels)+'/'+o.dataset.cap+' poziomów'}
+ const box=e.target.closest('.expedition-invite');
+ if(box){
+  const o=box.querySelector('output'),checks=[...box.querySelectorAll('input:checked')];
+  const count=Number(o.dataset.count)+checks.length,total=checks.reduce((n,x)=>n+Number(x.dataset.level),Number(o.dataset.levels));
+  const exceeds=count>Number(o.dataset.seats)||total>Number(o.dataset.cap);
+  o.textContent=checks.length?`Po przyjęciu wszystkich zaproszeń · ${count}/${o.dataset.seats} osób · ${total}/${o.dataset.cap} poziomów${exceeds?' · Nie wszyscy zmieszczą się w drużynie.':''}`:'';
+  const send=box.querySelector('[data-expedition-invite-many]');
+  if(send)send.disabled=busy||!checks.length;
+ }
 });
 const SUPPORT_OPTIONS=[
  {id:'rations',name:'🥫 Prowiant',building:'kitchen',text:'+4% PŻ za poziom Kuchni',cost:{food:20,water:12}},
@@ -199,32 +207,47 @@ function eventActions(ex,role,members){
  const organizer=ex.created_by===user(),accepted=(ex.participants||[]).some(p=>p.user_id===user());
  const applications=ex.applications||[],myApplication=applications.find(x=>x.user_id===user());
  const count=(ex.participants||[]).length,levelSum=Number(ex.level_sum)||0,cap=Number(ex.max_levels)||20;
+ const seats=Number(ex.boss?.max_players)||5;
+ function reason(person){
+  if(count>=seats)return 'Brak wolnych miejsc w drużynie.';
+  const total=levelSum+Number(person?.level||0);
+  return total>cap?`Suma poziomów ${total}/${cap} · Limit przekroczony o ${total-cap}.`:'';
+ }
+ const warning=person=>reason(person)?`<small class="bad" style="display:block">${reason(person)}</small>`:'';
+ const me=members.find(m=>m.user_id===user())||myApplication;
  const pending=applications.filter(a=>a.kind==='application'),invited=applications.filter(a=>a.kind==='invitation');
  if(accepted&&!organizer)return '';
  if(Date.now()>=Date.parse(ex.starts_at)-300000||ex.early_ready)return '';
  let html='<div class="expedition-admission"><h4>'+(organizer?'Rekrutacja do składu':myApplication?.kind==='invitation'?'Zaproszenie od '+esc(ex.created_by_name):'Dołącz do drużyny')+'</h4>';
  if(!organizer){
-  const level=Number(members.find(m=>m.user_id===user())?.level);
+  const level=Number(me?.level);
   html+='<p>Po przyjęciu do składu pozostajesz w drużynie do rozstrzygnięcia ekspedycji.</p>';
-  if(level)html+='<p>Po dołączeniu · '+(count+1)+'/'+(ex.boss?.max_players||5)+' osób · '+(levelSum+level)+'/'+cap+' poziomów</p>';
+  if(reason(me))html+=warning(me);else if(level)html+='<p>Po dołączeniu · '+(count+1)+'/'+(ex.boss?.max_players||5)+' osób · '+(levelSum+level)+'/'+cap+' poziomów</p>';
  }
  if(organizer){
   html+=`<p class="small muted">Ty decydujesz o składzie tej ekspedycji. Możesz zatwierdzić zgłoszenia lub wysłać imienne zaproszenia.</p>`;
   const excluded=new Set([...(ex.participants||[]).map(p=>p.user_id),...applications.map(a=>a.user_id)]);
   const available=members.filter(m=>m.user_id!==user()&&!excluded.has(m.user_id));
-  html+=`<div class="expedition-recruit-list"><h5>Oczekujące kandydatury</h5>${pending.length?pending.map(a=>`<div class="clan-member"><div><strong>${esc(a.name)}</strong><p class="small muted">Poziom ${Number(a.level)||1} · Chce dołączyć</p></div><div class="actions"><button class="primary" data-expedition-decide="${ex.id}" data-user="${esc(a.user_id)}" data-action="accept" ${busy?'disabled':''}>Przyjmij</button><button data-expedition-decide="${ex.id}" data-user="${esc(a.user_id)}" data-action="reject" ${busy?'disabled':''}>Odrzuć</button></div></div>`).join(''):'<p class="small muted">Brak zgłoszeń.</p>'}</div>`;
-  html+=`<div class="expedition-invite"><strong>Zaproś członków frakcji</strong><p class="small muted">Wybierz graczy do zaproszenia. Zaproszeni sami zdecydują, czy dołączyć.</p><div class="expedition-invite-checklist">${available.map(m=>`<label class="expedition-invite-choice"><input type="checkbox" data-level="${Number(m.level)||0}" data-expedition-invite-check="${ex.id}" value="${esc(m.user_id)}" ${busy?'disabled':''}><span><strong>${esc(m.name)}</strong><small> · poziom ${Number(m.level)||1}</small></span></label>`).join('')||'<p class="small muted">Nie ma graczy do zaproszenia.</p>'}</div><output data-count="${count}" data-levels="${levelSum}" data-cap="${cap}"></output><button data-expedition-invite-many="${ex.id}" ${!available.length||busy?'disabled':''}>Wyślij zaznaczone zaproszenia</button></div>`;
-  if(invited.length)html+=`<p class="small muted">Oczekujące zaproszenia: ${invited.map(a=>`${esc(a.name)} (poziom ${Number(a.level)||1})`).join(', ')}</p>`;
- }else if(accepted){
+  html+=`<div class="expedition-recruit-list"><h5>Oczekujące kandydatury</h5>${pending.length?pending.map(a=>`<div class="clan-member"><div><strong>${esc(a.name)}</strong><p class="small muted">Poziom ${Number(a.level)||1} · Chce dołączyć</p>${warning(a)}</div><div class="actions"><button class="primary" data-expedition-decide="${ex.id}" data-user="${esc(a.user_id)}" data-action="accept" ${busy||reason(a)?'disabled':''}>Przyjmij</button><button data-expedition-decide="${ex.id}" data-user="${esc(a.user_id)}" data-action="reject" ${busy?'disabled':''}>Odrzuć</button></div></div>`).join(''):'<p class="small muted">Brak zgłoszeń.</p>'}</div>`;
+  if(available.length)html+=`<div class="expedition-invite"><strong>Zaproś członków frakcji</strong>
+  <div class="expedition-invite-checklist">${available.map(m=>`<label class="expedition-invite-choice">
+   <input type="checkbox" data-level="${Number(m.level)||0}" data-expedition-invite-check="${ex.id}" value="${esc(m.user_id)}" ${busy||reason(m)?'disabled':''}>
+   <span><strong ${reason(m)?'class="muted"':''}>${esc(m.name)}</strong><small> · poziom ${Number(m.level)||1}</small>${warning(m)}</span>
+  </label>`).join('')}</div>
+  <output aria-live="polite" data-count="${count}" data-levels="${levelSum}" data-cap="${cap}" data-seats="${seats}"></output>
+  ${available.some(m=>!reason(m))?`<button data-expedition-invite-many="${ex.id}" disabled>Wyślij zaznaczone zaproszenia</button>`:''}</div>`;
+  else if(!invited.length&&!pending.length)html+='<p class="small muted">Nie ma kolejnych graczy do zaproszenia.</p>';
+  if(invited.length)html+=`<h5>Oczekujące zaproszenia</h5>${invited.map(a=>`<p>${esc(a.name)} · poziom ${Number(a.level)||1}${warning(a)}</p>`).join('')}`;
+
 
  }else if(myApplication){
    if(myApplication.kind==='invitation'){
-    html+=`<div class="actions"><button class="primary" data-expedition-decide="${ex.id}" data-user="${esc(user())}" data-action="accept" ${busy?'disabled':''}>Przyjmij zaproszenie</button><button data-expedition-decide="${ex.id}" data-user="${esc(user())}" data-action="reject" ${busy?'disabled':''}>Odrzuć</button></div>`;
+    html+=`<div class="actions"><button class="primary" data-expedition-decide="${ex.id}" data-user="${esc(user())}" data-action="accept" ${busy||reason(me)?'disabled':''}>Przyjmij zaproszenie</button><button data-expedition-decide="${ex.id}" data-user="${esc(user())}" data-action="reject" ${busy?'disabled':''}>Odrzuć</button></div>`;
    }else{
     html+=`<p class="small muted">Twoja kandydatura oczekuje na decyzję organizatora.</p><button data-expedition-decide="${ex.id}" data-user="${esc(user())}" data-action="withdraw" ${busy?'disabled':''}>Wycofaj zgłoszenie</button>`;
    }
  }else{
-   html+=`<p class="small muted">Wyślij kandydaturę i poczekaj na akceptację organizatora.</p><button class="primary" data-expedition-apply="${ex.id}" ${busy||count>=Number(ex.boss?.max_players||5)?'disabled':''}>Zgłoś kandydaturę</button>`;
+   html+=`<p class="small muted">Wyślij kandydaturę i poczekaj na akceptację organizatora.</p><button class="primary" data-expedition-apply="${ex.id}" ${busy||reason(me)?'disabled':''}>Zgłoś kandydaturę</button>`;
  }
  return html+'</div>';
 }
@@ -252,7 +275,7 @@ function expeditionBlock(ex,role,members){
  <div class="expedition-timer"><strong>Automatyczny start:</strong> ${fmt(ex.starts_at)} · Pozostało około ${countdown}. ${ex.early_ready?`${(Number(ex.id)===19||(Number(ex.boss_id)>=7&&Number(ex.boss_id)<=12))?'Tryb testowy: organizator skrócił zbiórkę. Walka nastąpi o wskazanej godzinie, po pięciominutowej blokadzie sprzętu.':'Organizator potwierdził gotowość. Rozstrzygnięcie nastąpi o zaplanowanej pełnej godzinie.'}`:'Nie musisz być zalogowany w chwili rozpoczęcia, jeśli serwer ma aktualną migawkę bojową.'}</div>${freezeInfo}
  ${!isOrganizer?eventActions(ex,role,members):""}
 
- <div class="v12-roster">${(ex.participants||[]).map(p=>`<article>${mini(p)}<div><strong>${esc(p.name)}${p.user_id===user()?' · Ty':''}</strong><br>Poziom ${Number(p.level)||1} · ${p.user_id===ex.created_by?'Organizator':'Uczestnik'}</div></article>`).join('')}</div>
+ <div class="v12-roster">${(ex.participants||[]).map(p=>`<article>${mini(p.origin?p:members.find(m=>m.user_id===p.user_id)||p)}<div><strong>${esc(p.name)}${p.user_id===user()?' · Ty':''}</strong><br>Poziom ${Number(p.level)||1} · ${p.user_id===ex.created_by?'Organizator':'Uczestnik'}</div></article>`).join('')}</div>
  ${isOrganizer?eventActions(ex,role,members):''}${(boss?.enemies?.length||0)>1?tacticsHtml(ex,isOrganizer):'<p class="small muted">Pojedynczy przeciwnik — taktyka wyboru celu nie jest potrzebna.</p>'}<div class="actions">${isOrganizer?`<button class="primary" data-expedition-finish="${ex.id}" ${busy||count<1||ex.early_ready?'disabled':''}>${(Number(ex.id)===19||(Number(ex.boss_id)>=7&&Number(ex.boss_id)<=12))?'⚔ Skróć test do 7 minut':'⚔ Potwierdź gotowość drużyny'}</button>`:''}</div></div></div></div>`;
 }
 function html(){ensure();if(!active())return `<section class="section"><h2>☠ Ekspedycje</h2><div class="notice">Zaloguj się w ☁ Konto online, aby brać udział w ekspedycjach.</div></section>`;
