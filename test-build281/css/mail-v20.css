@@ -169,3 +169,51 @@
  .r204-hit .r204-blades{width:20px}
  .r20 .arena-round-card-body{padding:6px}
 }
+
+/* V20.5 • Czytelność raportów */
+.r204-hit .r204-tip{width:38px;height:34px;justify-content:center;flex:none;background:#100f0daa;border:1px solid #a87d424d;border-radius:4px}
+.r204-hit .r204-tip img{width:100%;height:100%;object-fit:contain}
+.r204-hit .r205-claw{width:25px;height:25px}
+.r204-hit .r204-tip:hover{border-color:#e3b46b}
+#r204-preview.r205-weapon img{width:min(170px,50vw);height:min(130px,32vh)}
+.r205-reward-values{margin-top:7px;line-height:1.55;color:#b4e8bd}
+.r205-compare,.r20 .expedition-summary-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.r205-compare>div{border:1px solid #665238;border-radius:6px;overflow:hidden}
+.r205-compare h5{margin:0;padding:7px 12px;background:#31291e;color:#ffe0ac;font-size:14px}
+.r205-start{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:8px 12px;align-items:center;font-size:13px;border-top:1px solid #e8c17820}
+.r205-start small{color:#d5c2a8}
+.r204-stats h4{margin:16px 0 8px}
+.r20 .expedition-summary-tables{margin-top:0}
+.r20 .expedition-summary-tables :is(th,td){padding:8px 6px;text-align:center;overflow-wrap:normal;white-space:nowrap;font-size:13px}
+.r20 .expedition-summary-tables :is(th,td):first-child{padding-left:12px;text-align:left;overflow-wrap:anywhere;white-space:normal;width:100%}
+.r20 .expedition-summary-tables th[colspan]{font-size:14px;color:#ffe0ac}
+@container(max-width:1060px){
+ .r20 .expedition-summary-tables{grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:815px){
+ .r205-compare{grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:540px){
+ .r205-start{grid-template-columns:minmax(0,1fr) auto;gap:2px}
+ .r205-start b{grid-column:1/-1}
+ .r204-hit .r204-tip{width:28px;height:28px}
+ .r204-hit>span{padding-left:36px}
+ .r20 .expedition-summary-tables :is(th,td),.r20 .expedition-summary-tables td:first-child{padding:3px;text-align:left;white-space:normal}
+ .r20 .expedition-summary-tables th[colspan]{display:block;padding:7px 10px}
+ .r20 .expedition-summary-tables thead tr:first-child{display:block}
+}
+@container(min-width:851px){
+ .r20 [data-size="small"]:has([data-count="1"]):not(:has(.is-enemies article+article)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .r20 [data-size="small"]:has([data-count="2"]):not(:has(.is-enemies article+article)){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-grid{grid-template-columns:repeat(auto-fit,minmax(0,1fr));display:flex;justify-content:space-evenly;gap:12px}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-member{flex:1;min-width:0;max-width:275px;flex-direction:column;text-align:center;border:0;padding:0;background:none!important}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-photo{width:100%;height:clamp(210px,25cqi,264px);padding:7px;box-sizing:border-box;border:7px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 fill stretch;border-radius:0}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-photo img{transform:none;object-fit:contain;object-position:center}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-member>div{width:100%;line-height:1.25}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-member strong{font-size:20px}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-member small{font-size:14px;margin:6px 0}
+ .r20 [data-size="medium"] .r204-member{flex-direction:column;text-align:center;gap:3px}
+ .r20 [data-size="medium"] .r204-photo{width:80px;height:78px}
+ .r20 [data-size="medium"] .r204-member>div{width:100%}
+}
+

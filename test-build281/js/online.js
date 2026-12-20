@@ -250,6 +250,17 @@ function mailSymbol(type,kind){
  const icon=kind==='battle'?'ui-281/icons/end':'emblems-v26/messages';
  return `<img src="./assets/${icon}.webp" alt="">`;
 }
+// Public reports do not load the inventory. Only resolve known artwork from saved names.
+const reportWeapons=[["karabin dalekiego zasięgu", "sniper"], ["pistolet maszynowy viper", "smg"], ["prototypowa broń szynowa", "rail"], ["dwuręczny tasak hutnika", "base-04-06"], ["samopał improwizowany", "base-01-05"], ["rewolwer wartowniczy", "revolver"], ["karabin maszynowy pk", "lmg"], ["łuk refleksyjny cień", "base-05-06"], ["wyrzutnia harpunów", "harpoon"], ["shuriken z odzysku", "base-05-04"], ["karabin zdobyczny", "rifle"], ["strzelba pustkowi", "shotgun"], ["toporek z odzysku", "hatchet"], ["pistolet pustynny", "deserteagle"], ["młot wyburzeniowy", "sledge"], ["maczeta terenowa", "machete"], ["kusza zwiadowcza", "crossbow"], ["tasak z pustkowi", "cleaver"], ["szabla eskortowa", "saber"], ["zardzewiały nóż", "knife"], ["karabinek warty", "carbine"], ["pistolet iglica", "base-01-06"], ["pistolet cerber", "base-01-07"], ["kastet stalowy", "base-03-05"], ["topór kolejowy", "base-04-04"], ["kosa z odzysku", "base-04-05"], ["młot kowalski", "hammer"], ["łuk bloczkowy", "base-05-05"], ["pistolet m-9", "pistol"], ["żelazna rura", "pipe"], ["miotacz żaru", "flame"], ["łom zbrojony", "crowbar"], ["nóż kukri", "base-03-07"]];
+const claw=`<svg viewBox="0 0 40 40" aria-hidden="true" class="r205-claw"><g stroke="#572516" fill="#ffb170" stroke-width="1">${[0,8,16].map(x=>`<path transform="translate(${x} 0)" d="M22 2Q3 14 1 36Q10 19 24 11L23 7Z"/>`).join('')}</g></svg>`;
+function attackGraphic(label,monster){
+ const text=' '+label.toLocaleLowerCase('pl').replace(/[(),.]/g,' ')+' ';
+ const match=reportWeapons.find(([name])=>text.includes(' '+name+' '));
+ if(match)return `<img loading="lazy" src="./assets/items/weapons/${match[1]}.webp" alt="">`;
+ if(monster&&/pazur|szczęk|kłami|ugryzie|ukąsze|rozszarp|mack|żądł|łapą/iu.test(label))return claw;
+ return blades;
+}
+
 // Keep unrecognized log lines verbatim. Only duels have an implicit target.
 function reportEvents(events,heroes,enemies,duel=false){
  if(!Array.isArray(events)||!events.length)return '<p>Brak zapisanych zdarzeń.</p>';
@@ -265,7 +276,7 @@ function reportEvents(events,heroes,enemies,duel=false){
   }
   const tone=hit[4]?'miss':hit[6]?'critical':ally?'dealt':'received';
   const label=hit[4]?hit[4][0].toUpperCase()+hit[4].slice(1):hit[3]+' obr.'+(hit[6]?' · Krytyczne':'');
-  return `<div class="r204-hit ${tone}"><b><span class="r204-tip" tabindex="0" role="button" aria-label="${esc(hit[2])}" data-hint="${esc(hit[2])}">${blades}</span>${esc(actor)}</b><span>${esc(target)}</span><strong>${esc(label)}</strong></div>`;
+  return `<div class="r204-hit ${tone}"><b><span class="r204-tip" tabindex="0" role="button" aria-label="${esc(hit[2])}" data-hint="${esc(hit[2])}">${attackGraphic(hit[2],enemy&&!duel)}</span>${esc(actor)}</b><span>${esc(target)}</span><strong>${esc(label)}</strong></div>`;
  });
  return (entries.some(x=>x.startsWith('<div'))?head:'')+entries.join('');
 }
@@ -279,10 +290,15 @@ function showHint(el){
  closeHint();
  const box=document.createElement('div');
  box.id='r204-preview';box.textContent=el.dataset.hint;
+ if(el.dataset.stats){
+  const stats=document.createElement('div');stats.className='r205-reward-values';
+  stats.textContent=el.dataset.stats;box.append(stats)
+ }
  const art=el.querySelector('img');
  if(art){const img=art.cloneNode();img.loading='eager';box.prepend(img)}
  (el.closest('dialog')||document.body).append(box);
  hintAnchor=el;
+ box.classList.toggle("r205-weapon",!!el.closest(".r204-hit"));
  const rect=el.getBoundingClientRect();hintTop=rect.top;const width=box.offsetWidth,height=box.offsetHeight;
  box.style.left=Math.max(10,Math.min(innerWidth-width-10,rect.left+rect.width/2-width/2))+'px';
  box.style.top=(rect.top>height+14?rect.top-height-8:Math.min(innerHeight-height-10,rect.bottom+8))+'px';
@@ -364,7 +380,7 @@ function renderReport(r,side='attack',isPublic=false){
  return `<div class="arena-report ashen-online-arena-report r20">
  ${reportHeader(isPublic?'PvP · Perspektywa atakującego':reverse?'PvP · Obrona':'PvP · Atak',result,names.join(' vs '),r.at,rnd.length,1)}
  ${testZBanner}<div class="arena-fighter-portraits"><div class="arena-fighter-portrait is-hero">${portrait(fighters[0])}<strong>${esc(names[0])}</strong><small>${roles[0]} · Poziom ${esc(fighters[0].level??'—')}</small></div><span class="arena-fighter-versus">${blades}<b>VS</b></span><div class="arena-fighter-portrait is-enemy">${portrait(fighters[1])}<strong>${esc(names[1])}</strong><small>${roles[1]} · Poziom ${esc(fighters[1].level??'—')}</small></div></div><div class="arena-final-hp"><div><span>${esc(names[0])} · PŻ po walce</span><strong>${hpLabel(hp[0],max[0])}</strong>${health(hp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ po walce</span><strong>${hpLabel(hp[1],max[1])}</strong>${health(hp[1],max[1],true)}</div></div><div class="ashen-damage-summary"><div class="ashen-damage-table-wrap"><table class="ashen-damage-table"><thead><tr><th>Parametr</th><th>${esc(names[0])}</th><th>${esc(names[1])}</th></tr></thead><tbody>${statrows}</tbody></table></div></div>
- <details class="r20-fold"><summary>Statystyki przed walką i uzbrojenie</summary><div class="arena-combat-table-wrap"><table class="arena-combat-table arena-comparison-expanded"><thead><tr><th>Parametr</th><th>${esc(names[0])}${isPublic?' (Atakujący)':' (Ty)'}</th><th>${esc(names[1])}</th></tr></thead><tbody>${table}</tbody></table></div><p class="arena-profile-explainer">Kolory pokazują porównanie zapisanych parametrów z chwili walki.</p><div class="arena-profile-weapons"><strong>${isPublic?'Uzbrojenie atakującego:':'Twoje uzbrojenie:'}</strong> ${arms(fighters[0])}<div><strong>${isPublic?'Uzbrojenie obrońcy:':'Uzbrojenie przeciwnika:'}</strong> ${arms(fighters[1])}</div></div></details>
+ <details class="r20-fold"><summary>Statystyki przed walką i uzbrojenie</summary><div class="arena-combat-table-wrap"><table class="arena-combat-table arena-comparison-expanded"><thead><tr><th>Parametr</th><th>${esc(names[0])}${isPublic?' (Atakujący)':' (Ty)'}</th><th>${esc(names[1])}</th></tr></thead><tbody>${table}</tbody></table></div><div class="arena-profile-weapons"><strong>${isPublic?'Uzbrojenie atakującego:':'Twoje uzbrojenie:'}</strong> ${arms(fighters[0])}<div><strong>${isPublic?'Uzbrojenie obrońcy:':'Uzbrojenie przeciwnika:'}</strong> ${arms(fighters[1])}</div></div></details>
  <section class="arena-round-review"><div class="arena-battle-section-title"><h4>Przebieg starcia</h4></div><div class="arena-rounds-list">${rounds||'<p class="muted">W tym raporcie nie zapisano przebiegu rund.</p>'}</div></section></div>`;
 }
 function reportDialog(){if(!openedReport||reportMinimized)return '';
