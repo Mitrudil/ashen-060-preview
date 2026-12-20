@@ -4044,6 +4044,17 @@ function storyRecoverArenaDiscoveries(){
  return changed;
 }
 const journalActs19=['Prawo Popiołu','Ziemie Bezprawia','Skażona Strefa','Martwy Sektor','Rdzeń Otchłani'];
+function journalUnread19(n){
+ const form=new Intl.PluralRules('pl').select(n);
+ return n+' '+(form==='one'?'nowy':form==='few'?'nowe':'nowych');
+}
+function journalSource19(scene){
+ if(scene.source==='arena')return 'Starcie nr '+scene.stage;
+ if(scene.id==='mission_first')return 'Pierwsza wyprawa';
+ const place={storage:'Magazynu',bunker:'Kryjówki',workshop:'Warsztatu',merchants:'Handlarzy',
+  transport:'Transportu',companion:'Towarzyszy',zone:'Strefy Anomalii',pvp:'PvP',clans:'Frakcji',expeditions:'Ekspedycji'}[scene.page];
+ return place?'Odkrycie '+place:'';
+}
 // Odczyt archiwalny nie może kończyć scen samouczka ani usuwać ich z kolejki.
 document.addEventListener('toggle',event=>{
  const entry=event.target;
@@ -4055,7 +4066,10 @@ document.addEventListener('toggle',event=>{
  (scenes.archiveRead??={})[id]=true;
  marker.remove();
  const act=entry.closest('.j19-act');
- if(!act.querySelector('.j19-entry .j19-new'))act.querySelector('summary .j19-new')?.remove();
+ const badge=act.querySelector(':scope > summary .j19-new');
+ const left=act.querySelectorAll('.j19-entry .j19-new').length;
+ if(badge&&left)badge.textContent=journalUnread19(left);
+ else badge?.remove();
  save();
 },true);
 function chronicle(){
@@ -4076,10 +4090,11 @@ function chronicle(){
   ${chosen&&state.storyIntroSeen?`<details class="j19-entry"><summary>Pochodzenie · ${escape(storyOriginTitle(chosen))}</summary><p>${escape(CHRONICLE_ORIGIN_SCENES[chosen])}</p></details>`:''}</div>`;
  const chapters=journalActs19.map((title,i)=>{
   const act=i+1,rows=known.filter(s=>s.act===act),total=catalog.filter(s=>s.act===act).length;
-  const banner=`${art(act)}<span class="j19-label"><small>Akt ${['I','II','III','IV','V'][i]}${rows.some(unread)?marker:''}</small><strong>${rows.length?title:'Nieodkryty'}</strong></span><span class="j19-count" aria-label="Odkrycia ${rows.length} z ${total}">${rows.length} / ${total}</span>`;
+  const count=rows.filter(unread).length;
+  const banner=`${art(act)}<span class="j19-label"><small>Akt ${['I','II','III','IV','V'][i]}${count?`<span class="j19-new">${journalUnread19(count)}</span>`:''}</small><strong>${rows.length?title:'Nieodkryty'}</strong></span><span class="j19-count" aria-label="Odkrycia ${rows.length} z ${total}">${rows.length} / ${total}</span>`;
   if(!rows.length)return `<div class="ashen-chronicle-frame j19-locked"><div class="j19-banner">${banner}</div></div>`;
   return `<details class="ashen-chronicle-frame j19-act"><summary class="j19-banner">${banner}</summary>
-   ${rows.map(s=>`<details class="j19-entry" data-discovery="${escape(s.id)}"><summary><span>${escape(s.title)}</span>${unread(s)?marker:''}</summary><p>${escape(s.text)}</p></details>`).join('')}
+   ${rows.map(s=>`<details class="j19-entry" data-discovery="${escape(s.id)}"><summary><span>${escape(s.title)}</span>${unread(s)?marker:''}</summary><p>${escape(s.text)}</p><small class="j19-source">${escape(journalSource19(s))}</small></details>`).join('')}
   </details>`;
  }).join('');
  return section('Kronika',`<div class="ashen-chronicle journal19">${intro}<div class="j19-heading"><h3>Archiwum odkryć</h3><span>${known.length} / ${catalog.length}</span></div>${chapters}</div>`);

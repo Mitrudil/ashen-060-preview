@@ -93,3 +93,13 @@
  .journal19 .j19-banner small{gap:6px;letter-spacing:1px}
  .journal19 .j19-locked .j19-banner{padding-right:25px}
 }
+
+.journal19 .j19-entry[data-discovery][open]{
+ background:rgba(9,10,12,.36);
+ box-shadow:inset 2px 0 #b18b54;
+ padding:3px clamp(12px,1.4vw,20px) 16px;
+}
+.journal19 .j19-entry[data-discovery][open] p{margin:4px 0 10px}
+.journal19 .j19-source{display:block;color:#ceb793;font-size:13px;line-height:1.5}
+.journal19 .j19-source:empty{display:none}
+.journal19 .j19-banner small{flex-wrap:wrap}
