@@ -92,3 +92,14 @@ dialog.ashen-281-confirm-dialog{border:solid transparent;border-width:11px 14px;
  .ashen-281-v22-family-card .ashen-281-v5-set-title{flex-wrap:wrap}
  .ashen-281-v22-family-card .ashen-281-v5-set-title>b{flex-basis:100%;display:flex;justify-content:space-between;align-items:center}
 }
+
+/* V18.4 */
+#ashen-set-info-dialog :is(.worn184,.rules184){margin-top:14px;color:#e5ded2;line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+#ashen-set-info-dialog :is(.piece184,.rules184)>summary{cursor:pointer;color:#f1ce99;padding:10px 4px;border-top:1px solid #a68b604d}
+#ashen-set-info-dialog :is(.piece184,.rules184)>summary:hover{color:#fff3dc}
+#ashen-set-info-dialog .piece184>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+#ashen-set-info-dialog .piece184>summary::before{content:'▸'}
+#ashen-set-info-dialog .piece184[open]>summary::before{content:'▾'}
+#ashen-set-info-dialog .piece184>div{padding:0 12px 10px 20px}
+#ashen-set-info-dialog .worn184>p{color:#b7dca8;margin:6px 0}
+#ashen-set-info-dialog .rules184>summary{font-weight:700}

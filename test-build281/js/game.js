@@ -1405,6 +1405,30 @@ function quality18(r){
  const goal=Math.ceil(r.count*(r.level===1?7:10)/3);
  return 'Jakość '+q+'/'+goal+' pkt · do '+(r.level===1?'Wzmocnienia':'Mistrzostwa')+' brakuje '+(goal-q)+' pkt';
 }
+function qualityScale184(r){
+ const schemas=new Set((r.members||[]).map(m=>rarity(m.inst).schema));
+ if(schemas.size!==1)return 'Każda część wnosi od 0 do 4 pkt jakości. Liczbę punktów znajdziesz obok nazwy przedmiotu.';
+ const api=window.Ashen060Quality;
+ return (schemas.has('ashen-v06')?api.NEW:api.LEGACY).map((name,i)=>name+' '+i+' pkt').join(' · ');
+}
+function wornSet184(r){
+ const members=r.members||[];
+ if(!members.length)return '';
+ let hint='';
+ if(r.active&&r.level<3){
+  const gap=Math.ceil(r.count*(r.level===1?7:10)/3)-r.qualityPoints;
+  const target=r.level===1?'Wzmocnienia':'Mistrzostwa';
+  const example=members.find(m=>evolutionQualityPoint(m.inst)+gap<=4);
+  if(example){
+   const q=evolutionQualityPoint(example.inst);
+   hint='Przykład drogi do '+target+' · '+escape(slotName(example.slot))+' · '+q+' → '+(q+gap)+' pkt jakości w tym samym zestawie.';
+  }else hint='Do '+target+' możesz dojść, wymieniając kilka części tego zestawu na lepsze.';
+ }
+ return '<div class="worn184"><b>Założone części · '+r.qualityPoints+' pkt jakości</b>'+members.map(({slot,inst})=>{
+  const q=evolutionQualityPoint(inst),o=statsOf(inst);
+  return '<details class="piece184"><summary><span>'+escape(slotName(slot))+' · <strong style="color:'+rarity(inst).color+'">'+escape(o.name)+'</strong></span><b>'+q+' pkt</b></summary><div>'+rarity(inst).name+' · Ulepszenie +'+(Number(inst.upgrade)||0)+' · '+escape(statDetails(o))+'</div></details>';
+ }).join('')+(hint?'<p>'+hint+'</p>':'')+'</div>';
+}
 function characterSetBonusInfo(r,category){
  const clothing=category==='clothing',cfg=SET_V05_DESIGN[category]?.[r.id];
  const family=EVOLUTION_V05_FAMILIES.find(x=>x.kind===(clothing?'Odzież':'Akcesoria')&&x.name===r.name);
@@ -1427,11 +1451,16 @@ function characterSetBonusInfo(r,category){
  const active=r.active?['','Synergia','Wzmocnienie','Mistrzostwo'][r.level]:'Brakuje '+(3-r.count)+(r.count===2?' elementu':' elementów')+' do aktywacji';
  return `<button type="button" class="ashen-281-v16-2-info-button" data-set-info-trigger="${escape(r.id)}" aria-label="Wszystkie premie zestawu ${escape(r.name)}" aria-expanded="false" title="Wszystkie premie tego zestawu"><span aria-hidden="true">i</span></button>
  <template class="ashen-281-v16-2-info-template"><div class="ashen-281-v16-set-details"><header>${characterSetBadge(r.id,category)}<div><strong>Założono ${r.count}/${max} · ${escape(active)}</strong><small>${escape(cfg.description||'')} · ${clothing?'Odzież 3–6/6':'Akcesoria 3/3'}</small>${r.active?`<div class="v8-earned">${setEffectChips(current?.effects||r.effects)}</div><p class="progress18">${quality18(r)}</p>`:''}</div></header>
-  <p>${clothing?'Każda kolejna część zwiększa bazowy efekt.':'Efekty działają wyłącznie po założeniu wszystkich trzech akcesoriów.'}</p>
-  <p class="ashen-281-v16-quality-rule">Tabela pokazuje minimalne premie dla każdego progu. Wyższa jakość części zwiększa premię również w obrębie progu.</p>
+  ${wornSet184(r)}
+  <details class="rules184"><summary>Jak działa jakość zestawu?</summary>
+  <p>${clothing?'Synergia działa od 3 części. Każda kolejna zwiększa bazową premię.':'Synergia wymaga 3 pasujących akcesoriów.'} O Wzmocnieniu i Mistrzostwie decyduje średnia jakość części. Tabela pokazuje wymaganą sumę punktów dla każdej liczby części.</p>
+  <p>${qualityScale184(r)}</p>
+  <p>Ulepszanie przedmiotu nie zmienia jego jakości. Premie mogą podlegać limitom. Działanie Mistrzostwa zależy od trybu walki.</p></details>
+  <details class="rules184"><summary>Progi i premie zestawu</summary>
+  <p>Tabela pokazuje minimalne premie. Wyższa jakość może zwiększyć premię w obrębie progu.</p>
   <div class="ashen-281-v16-bonus-table"><div class="ashen-281-v16-bonus-row v8-head"><b>Części</b><b>Synergia</b><b>Wzmocnienie</b><b>Mistrzostwo</b></div>${rows}</div>
   ${family?`<div class="ashen-281-v16-extra"><div><b>Efekt Wzmocnienia:</b> ${escape(family.y)}</div><div><b>Zdolność Mistrzostwa:</b> ${escape(family.z)}</div></div>`:''}
-  <p class="ashen-281-v16-footnote">Łączne bonusy mogą podlegać limitom; działanie Mistrzostwa zależy od trybu walki.</p>
+  </details>
   </div></template>`;
 }
 function characterSetOverviewCard(r,category){
@@ -1446,7 +1475,7 @@ function characterSetOverviewCard(r,category){
    <div class="ashen-281-v5-set-slots" aria-label="Założone części: ${r.count} z ${max}">${slots}</div>
    <p class="ashen-281-v5-set-status">${active?'✓':'◇'} ${escape(tier)}</p>
    ${active?`<div class="ashen-281-v5-effect-chips">${effect}</div><p class="ashen-281-v5-quality">${escape(quality18(r))}</p>`:
-     `<p class="ashen-281-v5-set-hint">${clothing?'Premia działa od 3 zgodnych części':'Premia działa wyłącznie przy 3/3'}.</p>`}
+     ''}
   </article>`;
 }
 // Build 281 V16.4: custom accessible overlay, WITHOUT native showModal() scroll locking.
@@ -1502,7 +1531,7 @@ document.addEventListener('keydown',event=>{
  if(!overlay)return;
  if(event.key==='Escape'){event.preventDefault();closeCharacterSetInfo();return;}
  if(event.key==='Tab'){
-  const controls=[...overlay.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),[tabindex]:not([tabindex="-1"])')];
+  const controls=[...overlay.querySelectorAll('summary,button:not(:disabled),a[href],input:not(:disabled),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);
   if(!controls.length)return;
   const first=controls[0],last=controls[controls.length-1];
   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
@@ -1597,12 +1626,12 @@ function artifactFamilyInfoCardsHtml(sources){
  const groups=artifactResonanceOfEquipped(sources);
  if(!groups.length)return '<p class="ashen-281-v5-empty">Brak używanych rodzin artefaktów w aktualnie założonym wyposażeniu.</p>';
  return `<div class="ashen-281-v5-set-grid">${groups.map(g=>{
-   const missing=Math.max(0,3-g.count);
-   const status=g.active===6?'Rezonans 6/6 aktywny':g.active===3?'Rezonans 3/6 aktywny':`Brakuje ${missing} ${missing===1?'artefaktu':'artefaktów'} do rezonansu`;
+   const missing=(g.count<3?3:6)-g.count;
+   const status=g.active===6?'Pełny rezonans 6/6':(g.active===3?'Rezonans 3/6 · brakuje ':'Brakuje ')+missing+(missing===1?' artefaktu':' artefaktów')+' do '+(g.active===3?'6/6':'rezonansu 3/6');
    const activeBonuses=g.active===6?g.cfg?.at6:g.active===3?g.cfg?.at3:null;
    const plan=window.Ashen248FamilyDesign?.[g.family];
    const familySources=sources.filter(src=>src.family===g.family);
-   return `<article class="ashen-281-v5-set-card ashen-281-v22-family-card ${g.active?'is-active':'is-inactive'}"><div class="ashen-281-v5-set-title"><span class="ashen-281-v5-set-badge ashen-281-v24-badge is-family" aria-hidden="true">${ashenFamilyBadge(g.family)}</span><div><strong>${escape(g.family)}</strong><small>Rodzina artefaktów</small></div><b>${g.count}/6 <small class="power183">Średnia moc ${g.averagePower.toLocaleString('pl-PL',{maximumFractionDigits:2})}/6</small></b><button type="button" class="ashen-281-v16-2-info-button" data-artifact-family-info-trigger aria-label="Szczegóły rodziny artefaktów ${escape(g.family)}" aria-expanded="false" title="Szczegóły tej rodziny"><span aria-hidden="true">i</span></button></div><div class="ashen-281-v5-set-slots" aria-label="Osadzone artefakty: ${g.count} z 6">${Array.from({length:6},(_,i)=>`<span class="${i<g.count?'is-owned':''}" aria-hidden="true"></span>`).join('')}</div><p class="ashen-281-v5-set-status">${g.active?'✓':'◇'} ${escape(status)}</p>${activeBonuses?`<div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(activeBonuses,'active',g.averagePower)}</div>`:'<p class="ashen-281-v5-set-hint">Rezonans działa od 3 egzemplarzy tej samej rodziny — również identycznych.</p>'}<template class="ashen-281-v16-2-info-template"><div class="ashen-281-v22-family-dialog"><header><div class="ashen-281-v22-family-mark ashen-281-v24-badge is-family">${ashenFamilyBadge(g.family)}</div><div><small>Osadzone ${g.count}/6</small><br><b>${escape(status)}</b></div></header>${plan?`<p class="ashen-281-v22-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v22-family-grid"><div class="ashen-281-v22-family-box ${g.active===3?'is-active':''}"><strong>Rezonans 3/6 ${g.active===3?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at3,g.active===3?'active':'potential',g.averagePower)}</div></div><div class="ashen-281-v22-family-box ${g.active===6?'is-active':''}"><strong>Rezonans 6/6 ${g.active===6?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at6,g.active===6?'active':'potential',g.averagePower)}</div></div></div><h4>Premie z osadzonych artefaktów</h4>${artifactEquippedListHtml(familySources,true)}<p class="ashen-281-v22-family-footnote">Do rezonansu liczy się sześć najmocniejszych artefaktów rodziny w założonym wyposażeniu, także identycznych. Ich średnia moc wpływa na premię. Próg 6/6 zastępuje 3/6. Rezonans działa tylko w lokalnych walkach PvE.</p></div></template></article>`;
+   return `<article class="ashen-281-v5-set-card ashen-281-v22-family-card ${g.active?'is-active':'is-inactive'}"><div class="ashen-281-v5-set-title"><span class="ashen-281-v5-set-badge ashen-281-v24-badge is-family" aria-hidden="true">${ashenFamilyBadge(g.family)}</span><div><strong>${escape(g.family)}</strong><small>Rodzina artefaktów</small></div><b>${g.count}/6 <small class="power183">Średnia moc ${g.averagePower.toLocaleString('pl-PL',{maximumFractionDigits:2})}/6</small></b><button type="button" class="ashen-281-v16-2-info-button" data-artifact-family-info-trigger aria-label="Szczegóły rodziny artefaktów ${escape(g.family)}" aria-expanded="false" title="Szczegóły tej rodziny"><span aria-hidden="true">i</span></button></div><div class="ashen-281-v5-set-slots" aria-label="Osadzone artefakty: ${g.count} z 6">${Array.from({length:6},(_,i)=>`<span class="${i<g.count?'is-owned':''}" aria-hidden="true"></span>`).join('')}</div><p class="ashen-281-v5-set-status">${g.active?'✓':'◇'} ${escape(status)}</p>${activeBonuses?`<div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(activeBonuses,'active',g.averagePower)}</div>`:''}<template class="ashen-281-v16-2-info-template"><div class="ashen-281-v22-family-dialog"><header><div class="ashen-281-v22-family-mark ashen-281-v24-badge is-family">${ashenFamilyBadge(g.family)}</div><div><small>Osadzone w wyposażeniu · ${g.total} · Średnia moc ${g.averagePower.toLocaleString("pl-PL",{maximumFractionDigits:2})}/6</small><br><b>${escape(status)}</b></div></header>${plan?`<p class="ashen-281-v22-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v22-family-grid"><div class="ashen-281-v22-family-box ${g.active===3?'is-active':''}"><strong>Rezonans 3/6 ${g.active===3?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at3,g.active===3?'active':'potential',g.averagePower)}</div></div><div class="ashen-281-v22-family-box ${g.active===6?'is-active':''}"><strong>Rezonans 6/6 ${g.active===6?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at6,g.active===6?'active':'potential',g.averagePower)}</div></div></div><h4>Premie z osadzonych artefaktów</h4>${artifactEquippedListHtml(familySources,true)}<details class="rules184"><summary>Jak działa rezonans?</summary><p>Liczy się do sześciu najmocniejszych artefaktów tej rodziny w założonym wyposażeniu. Możesz używać kilku identycznych. Im wyższa ich średnia moc, tym większa premia.</p><p>Rezonans 6/6 zastępuje premię 3/6. Rezonans działa tylko w lokalnych walkach PvE.</p></details></div></template></article>`;
  }).join('')}</div>`;
 }
 function characterBonusesOverviewPanel(){
