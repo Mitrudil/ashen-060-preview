@@ -83,7 +83,7 @@
 .journal19 .j19-entry summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 0;color:#eadac2;font-weight:600}
 .journal19 .j19-entry summary:after{margin-left:auto}
 .journal19 .j19-entry[open] summary,.journal19 summary:hover{color:#ffce80}
-.journal19 .j19-entry p{margin:0 0 18px;max-width:85ch;white-space:pre-line;font-size:15px}
+.journal19 .j19-entry p{margin:0 0 18px;max-width:max(85%,min(100%,85ch));white-space:pre-line;font-size:15px}
 .journal19 .j19-new{color:#c0e79a;font:bold 11px system-ui;letter-spacing:1px;text-transform:uppercase}
 @media(max-width:680px){
  .journal19 .j19-banner{gap:7px;min-height:98px;padding:10px}
