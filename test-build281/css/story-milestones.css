@@ -58,3 +58,38 @@
  .ashen-premium-shell .ashen-chronicle-frame{border-width:10px 12px;border-image-width:10px 12px;padding:10px}
  .ashen-premium-shell .ashen-chronicle-entry{padding:8px}
 }
+
+/* Kronika V19.1 */
+.ashen-premium-shell .journal19{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.ashen-premium-shell .journal19 .ashen-chronicle-frame{padding:0;min-width:0}
+.journal19 .j19-heading{display:flex;align-items:center;justify-content:space-between;margin:9px 5px 2px;color:#edcb96}
+.journal19 .j19-heading h3{margin:0;font:700 21px Georgia,serif}
+.journal19 summary{cursor:pointer;list-style:none}
+.journal19 summary::-webkit-details-marker{display:none}
+.journal19 summary:focus-visible{outline:2px solid #ffcd80;outline-offset:-3px}
+.journal19 .j19-banner{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;padding:12px clamp(14px,2vw,30px);box-sizing:border-box;min-height:110px;text-shadow:0 2px 6px #000;background:#100f0e;color:#ffe4b6}
+.journal19 .j19-cover .j19-banner{min-height:162px}
+.journal19 .j19-cover button{margin-top:12px}
+.journal19 .j19-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 51%;z-index:-2}
+.journal19 .j19-banner:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#090a0bd9,#0b0b0c88 28%,transparent 60%,transparent 78%,#08090ae8);z-index:-1}
+.journal19 .j19-banner small{display:flex;align-items:center;gap:12px;letter-spacing:2px;text-transform:uppercase;font:bold 12px system-ui;color:#efbc78}
+.journal19 .j19-banner strong{display:block;font:700 clamp(21px,2vw,30px)/1.15 Georgia,serif;margin-top:5px}
+.journal19 .j19-count{margin-left:auto;font:bold 17px Georgia,serif;white-space:nowrap}
+.journal19 .j19-locked .j19-art{filter:grayscale(.85) brightness(.31)}
+.journal19 .j19-locked .j19-banner{color:#c3b9aa;padding-right:clamp(38px,calc(2vw + 24px),54px)}
+.journal19 details>summary:after{content:'›';font:24px/1 Georgia;color:#e8bc78}
+.journal19 details[open]>summary:after{transform:rotate(90deg)}
+.journal19 .j19-entry{margin:0 clamp(10px,2vw,28px);border-top:1px solid #bb97673d;overflow-wrap:anywhere}
+.journal19 .j19-entry summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 0;color:#eadac2;font-weight:600}
+.journal19 .j19-entry summary:after{margin-left:auto}
+.journal19 .j19-entry[open] summary,.journal19 summary:hover{color:#ffce80}
+.journal19 .j19-entry p{margin:0 0 18px;max-width:85ch;white-space:pre-line;font-size:15px}
+.journal19 .j19-new{color:#c0e79a;font:bold 11px system-ui;letter-spacing:1px;text-transform:uppercase}
+@media(max-width:680px){
+ .journal19 .j19-banner{gap:7px;min-height:98px;padding:10px}
+ .journal19 .j19-banner:before{background:linear-gradient(90deg,#050708be,#08090a50 68%,#090909bf)}
+ .journal19 .j19-count{font-size:14px}
+ .journal19 .j19-heading h3{font-size:18px}
+ .journal19 .j19-banner small{gap:6px;letter-spacing:1px}
+ .journal19 .j19-locked .j19-banner{padding-right:25px}
+}
