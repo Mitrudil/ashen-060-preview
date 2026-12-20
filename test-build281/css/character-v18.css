@@ -61,3 +61,26 @@ dialog.ashen-281-confirm-dialog{border:solid transparent;border-width:11px 14px;
  .ashen-character-shell .ashen-281-v9-identity-main{flex-wrap:wrap}
  .ashen-character-shell .ashen-281-v9-identity-main .ashen-281-v9-identity-meta{flex:1 0 100%;justify-content:space-between;gap:10px}
 }
+/* V18.2 — kartoteka */
+.ashen-character-shell .ashen-281-v9-identity-meta small{
+ font:700 12px/1.35 system-ui,sans-serif;letter-spacing:.045em;color:#e3c39b
+}
+.ashen-character-shell .ashen-281-v9-identity-meta strong{
+ font:700 18px/1.3 Georgia,serif;color:#ffebc8
+}
+.ashen-character-shell .ashen-281-v9-identity .ashen-281-v9-kicker{
+ font-size:12px;letter-spacing:.09em
+}
+.ashen-character-shell .ashen-281-v9-identity .ashen-281-v9-xp-caption{
+ font-size:15px;line-height:1.35;color:#f5dcba
+}
+.ashen-character-shell .ashen-281-v9-identity .ashen-281-v9-xp-caption strong{letter-spacing:.03em}
+@container identity (min-width:641px){
+ .ashen-character-shell .ashen-281-v9-identity-main .ashen-281-v9-identity-meta{max-width:60%;gap:10px 24px}
+}
+@container identity (max-width:790px){
+ .ashen-character-shell .ashen-281-v9-identity-main .ashen-281-v9-identity-meta{gap:10px 14px}
+ .ashen-character-shell .ashen-281-v9-identity-meta strong{font-size:16px}
+ .ashen-character-shell .ashen-281-v9-identity-meta small{font-size:11px}
+ .ashen-character-shell .ashen-281-v9-identity .ashen-281-v9-xp-caption{font-size:14px}
+}
