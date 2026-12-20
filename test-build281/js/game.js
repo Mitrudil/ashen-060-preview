@@ -3570,40 +3570,46 @@ function characterPveStats(a,attacks){
   const scale=n=>Math.max(1,Math.floor(n*factor));
   return {low:scale(raw.low),high:scale(raw.high),base,acc,crit,weaponBonus:w.accuracy||0};
  }
- return {shot,initiative,critBonus:se.critDamagePct||0,extraHp:def.hp||0,
+ return {shot,tiers,initiative,critBonus:se.critDamagePct||0,extraHp:def.hp||0,
   defense:{...d,hp:d.hp+(def.hp||0),armor:d.armor+(def.armor||0),dodge:d.dodge+(def.dodge||0)}};
 }
+// Jeden podgląd lokalnego PvE 0.6 dla Postaci, Ekwipunku i zamiany sprzętu.
+function pveCombatSummary(){
+ const attributes=attrs(),sequence=heroAttacks({combat060:true});
+ const stats=characterPveStats(attributes,sequence),defense=stats.defense;
+ const attackRanges=sequence.map(x=>({...x,...stats.shot(x)}));
+ const range=attackRanges.reduce((sum,x)=>({low:sum.low+x.low,high:sum.high+x.high}),{low:0,high:0});
+ const main=attackRanges[0];
+ return {attributes,stats,defense,attackRanges,range,attacks:sequence.length,weapon:main?.weapon,
+  accuracy:main?main.acc+main.weaponBonus:0,crit:main?.crit??0,
+  hp:defense.hp,armor:defense.armor,dodge:defense.dodge};
+}
+function attackCountText(n){
+ return n+' '+(n===1?'atak':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'ataki':'ataków');
+}
 function combatPanel(){
- // Tylko prezentacja: te same obliczenia obrażeń, kolejności ataków i obrony
- // co w istniejącym modelu PvE 0.6. Bez zmiany balansu i danych postaci.
- const a=attrs(),attacks=heroAttacks({combat060:true}),stats=characterPveStats(a,attacks),d=stats.defense,init=stats.initiative;
+ const {attributes:a,attackRanges:attacks,stats,defense:d,range,accuracy:mainAcc}=pveCombatSummary(),init=stats.initiative;
  const armor=d.armor,dodge=d.dodge;
  const groups=[];
  for(const x of attacks){
   const last=groups[groups.length-1];
   if(last&&last.weapon===x.weapon&&last.hand===x.hand&&last.extra===!!x.extra&&last.power===x.power)last.count++;
-  else groups.push({weapon:x.weapon,hand:x.hand,extra:!!x.extra,power:x.power,count:1});
+  else groups.push({...x,extra:!!x.extra,count:1});
  }
- const summed=attacks.reduce((acc,x)=>{
-  const r=stats.shot(x);
-  acc.min+=r.low;acc.max+=r.high;
-  acc.lowest=Math.min(acc.lowest,r.low);acc.highest=Math.max(acc.highest,r.high);
-  return acc;
- },{min:0,max:0,lowest:Infinity,highest:0});
- const minHit=Number.isFinite(summed.lowest)?summed.lowest:0;
- const mainAcc=attacks.length?stats.shot(attacks[0]).acc+(attacks[0].weapon.accuracy||0):0;
+ const minHit=attacks.length?Math.min(...attacks.map(x=>x.low)):0;
+ const maxHit=Math.max(0,...attacks.map(x=>x.high));
  const mainStyle=attacks.length?WEAPON_STYLES[weaponStyle(attacks[0].weapon)]:null;
  const fmt=x=>Number(x).toFixed(1).replace('.',',');
  const attackRows=groups.map((x)=>{
-  const w=x.weapon,style=WEAPON_STYLES[weaponStyle(w)],range=stats.shot(x),{base,acc,crit,weaponBonus}=range;
+  const w=x.weapon,style=WEAPON_STYLES[weaponStyle(w)],range=x,{base,acc,crit,weaponBonus}=range;
   const parts=`Baza ${fmt(base)}${acc!==base?' · premie '+(acc>base?'+':'')+fmt(acc-base):''}${weaponBonus?' · broń '+(weaponBonus>0?'+':'')+fmt(weaponBonus):''}`;
-  return `<tr><td><strong>${escape(w.name)}</strong><small>${x.count} ${x.count===1?'atak':'ataków'} · ${x.hand==='right'?'prawa':'lewa'} ręka${x.extra?' · dodatkowe':''} · ${Math.round(x.power*100)}% mocy</small><small>${escape(style.label)}</small></td><td><strong>${range.low}–${range.high}</strong><small>za jeden atak</small></td><td><strong>${x.count}× (${range.low}–${range.high})</strong><small>${x.count*range.low}–${x.count*range.high} w serii</small></td><td>${fmt(acc+weaponBonus)} pkt<small>${parts}</small></td><td>${fmt(crit)}%</td></tr>`;
+  return `<tr><td><strong>${escape(w.name)}</strong><small>${attackCountText(x.count)} · ${x.hand==='right'?'prawa':'lewa'} ręka${x.extra?' · dodatkowe':''} · ${Math.round(x.power*100)}% mocy</small><small>${escape(style.label)}</small></td><td><strong>${range.low}–${range.high}</strong><small>za jeden atak</small></td><td><strong>${x.count}× (${range.low}–${range.high})</strong><small>${x.count*range.low}–${x.count*range.high} w serii</small></td><td>${fmt(acc+weaponBonus)} pkt<small>${parts}</small></td><td>${fmt(crit)}%</td></tr>`;
  }).join('');
  return `<section class="ashen-combat-panel ashen-281-combat" aria-label="Siła bojowa">
   <div class="ashen-combat-heading"><div><h3>Siła bojowa</h3></div><span class="ashen-combat-attack-count">Ataki na rundę <strong>${attacks.length}</strong></span></div>
   <div class="ashen-281-combat-top" aria-label="Szybkie podsumowanie walki">
-   <div class="ashen-281-combat-feature ashen-281-combat-feature-damage"><span class="ashen-281-combat-label">OBRAŻENIA SERII</span><strong>${summed.min}–${summed.max}</strong><small>Cała seria przed unikami i pancerzem wroga</small><i aria-hidden="true" class="combat18 c0"></i></div>
-   <div class="ashen-281-combat-feature"><span class="ashen-281-combat-label">JEDNO TRAFIENIE</span><strong>${minHit}–${summed.highest}</strong><small>Od najsłabszego do najsilniejszego ataku w serii</small><i aria-hidden="true" class="combat18 c1"></i></div>
+   <div class="ashen-281-combat-feature ashen-281-combat-feature-damage"><span class="ashen-281-combat-label">OBRAŻENIA SERII</span><strong>${range.low}–${range.high}</strong><small>Cała seria przed unikami i pancerzem wroga</small><i aria-hidden="true" class="combat18 c0"></i></div>
+   <div class="ashen-281-combat-feature"><span class="ashen-281-combat-label">JEDNO TRAFIENIE</span><strong>${minHit}–${maxHit}</strong><small>Od najsłabszego do najsilniejszego ataku w serii</small><i aria-hidden="true" class="combat18 c1"></i></div>
    <div class="ashen-281-combat-feature"><span class="ashen-281-combat-label">PUNKTY ŻYCIA</span><strong>${d.hp}</strong><small>Maksymalna liczba PŻ w walce</small><i aria-hidden="true" class="combat18 c2"></i></div>
    <div class="ashen-281-combat-feature"><span class="ashen-281-combat-label">PANCERZ</span><strong>${armor}</strong><small>Zmniejsza otrzymywane obrażenia</small><i aria-hidden="true" class="combat18 c3"></i></div>
   </div>
@@ -4541,7 +4547,7 @@ function itemCompareSnapshot(equip){
  const original=state.equip;
  try{
   state.equip=equip;
-  const attributes=attrs(),defense=heroDefense(),combat=inventoryCombatSummary();
+  const combat=pveCombatSummary(),{attributes,defense}=combat;
   const sets=setEngineEffects(),resonance=resonanceResults(),luck=luckBreakdown().total;
   return {attributes,defense,combat,sets,resonance,luck};
  }finally{state.equip=original;}
@@ -4586,6 +4592,13 @@ function itemCompareSets(a,b){
    labels.push(`<div class="ashen-compare-synergy"><strong>${label}: ${levels(was)} → ${levels(now)}</strong><span>${was.count} → ${now.count} części · ${effects.join(' · ')||'Bez zmiany premii liczbowych'}</span></div>`);
   }
  }
+ const firstTiers=a.combat.stats.tiers,lastTiers=b.combat.stats.tiers;
+ for(const family of new Set([...Object.keys(firstTiers),...Object.keys(lastTiers)])){
+  const prev=firstTiers[family]||0,next=lastTiers[family]||0;
+  if(prev===next)continue;
+  const tier=n=>n?n+'/6':'nieaktywny';
+  labels.push(`<div class="ashen-compare-synergy ${next>prev?'ashen-compare-gain':'ashen-compare-loss'}"><strong>Rezonans · ${escape(family)}</strong><span>${tier(prev)} → ${tier(next)}</span></div>`);
+ }
  const resonanceKey=x=>x.kind+':'+x.id;
  const r1=new Map(a.resonance.map(r=>[resonanceKey(r),r])),r2=new Map(b.resonance.map(r=>[resonanceKey(r),r]));
  for(const key of new Set([...r1.keys(),...r2.keys()])){
@@ -4607,18 +4620,9 @@ function itemCompareSets(a,b){
  }
  return `<div class="ashen-compare-set-changes"><h4>Wpływ na Synergię, Wzmocnienie, Mistrzostwo i rezonans</h4>${labels.join('')||'<p class="small muted">Bez zmian aktywacji zestawów i rezonansu.</p>'}${effects.length?`<details><summary>Łączne zmiany premii zestawów (${effects.length})</summary>${effects.join('')}</details>`:''}<p class="small muted">Premie zestawów i rezonansu są już zawarte w statystykach „Po zmianie” powyżej. Nie należy dodawać ich ponownie.</p></div>`;
 }
-function itemCompareVerdict(before,after){
- const deltas=[
-  ['✧ Szczęście',before.luck,after.luck],
-  ['PŻ',before.defense.hp,after.defense.hp],['Pancerz',before.defense.armor,after.defense.armor],
-  ['Unik',before.defense.dodge,after.defense.dodge],['Celność',before.defense.acc,after.defense.acc],
-  ['Ataki / rundę',before.combat.attacks,after.combat.attacks],
-  ['Obrażenia min. / rundę',before.combat.range.low,after.combat.range.low],
-  ['Obrażenia maks. / rundę',before.combat.range.high,after.combat.range.high],
-  ...Object.entries({str:'Siła',dex:'Zręczność',end:'Wytrzymałość',per:'Percepcja',int:'Inteligencja',cha:'Charyzma'}).map(([key,label])=>[label,before.attributes[key]||0,after.attributes[key]||0])
- ];
+function itemCompareVerdict(deltas){
  const gains=deltas.filter(x=>x[2]>x[1]+0.00001),losses=deltas.filter(x=>x[2]<x[1]-0.00001);
- const chips=(entries,positive)=>entries.map(([name,a,b])=>`<span class="ashen-v47-delta-chip ${positive?'is-gain':'is-loss'}">${escape(name)} <b>${b-a>0?'+':''}${itemCompareNum(Number((b-a).toFixed(2)))}</b></span>`).join('');
+ const chips=(entries,positive)=>entries.map(([name,a,b,unit])=>`<span class="ashen-v47-delta-chip ${positive?'is-gain':'is-loss'}">${escape(name)} <b>${b-a>0?'+':''}${itemCompareNum(Number((b-a).toFixed(2)))}${unit==='%'?' p.p.':''}</b></span>`).join('');
  const heading=gains.length&&losses.length?'Zyski i straty':gains.length?'Zyskujesz':losses.length?'Tracisz':'Bez zmian statystyk';
  return `<div class="ashen-compare-verdict ashen-v47-verdict"><strong>${heading}</strong>${gains.length?`<div class="ashen-v47-delta-group"><small>▲ Zyski</small><div class="ashen-v47-delta-row">${chips(gains,true)}</div></div>`:''}${losses.length?`<div class="ashen-v47-delta-group"><small>▼ Straty</small><div class="ashen-v47-delta-row">${chips(losses,false)}</div></div>`:''}${!gains.length&&!losses.length?'<p class="small muted">Brak zmian podstawowych parametrów.</p>':''}</div>`;
 }
@@ -4637,16 +4641,24 @@ function itemComparePanel(inst){
   ['✧ Szczęście',before.luck,after.luck],
   ['PŻ',before.defense.hp,after.defense.hp],
   ['Pancerz',before.defense.armor,after.defense.armor],
-  ['Unik',before.defense.dodge,after.defense.dodge],
-  ['Celność (profil)',before.defense.acc,after.defense.acc],
+  ['Uniki',before.defense.dodge,after.defense.dodge,' pkt'],
+  ['Celność broni głównej',before.combat.accuracy,after.combat.accuracy,' pkt'],
+  ['Szansa na krytyk broni głównej',before.combat.crit,after.combat.crit,'%'],
   ['Ataki na rundę',before.combat.attacks,after.combat.attacks],
   ['Obrażenia / runda min.',before.combat.range.low,after.combat.range.low],
   ['Obrażenia / runda maks.',before.combat.range.high,after.combat.range.high],
  ];
  const attrNames={str:'Siła',dex:'Zręczność',end:'Wytrzymałość',per:'Percepcja',int:'Inteligencja',cha:'Charyzma'};
  for(const [key,label] of Object.entries(attrNames))stats.push([label,Number(before.attributes[key]||0),Number(after.attributes[key]||0)]);
- const rows=stats.map(([label,a,b])=>`<tr><th scope="row">${label}</th><td>${itemCompareNum(a)}</td><td>${itemCompareNum(b)}</td><td>${itemCompareDelta(a,b)}</td></tr>`).join('');
- return `<section class="ashen-item-compare ashen-v47-compare" aria-label="Porównanie wyposażenia przed założeniem"><h3>⚖ Porównanie przed założeniem</h3>${slots.length>1?`<div class="ashen-compare-targets" role="group" aria-label="Wybierz slot do porównania">${slots.map(slot=>`<button type="button" data-item-compare-slot="${slot}" aria-pressed="${slot===target}" class="${slot===target?'primary':''}">${escape(slotLabels[slot])}</button>`).join('')}</div>`:''}<div class="ashen-v47-swap"><div><small>Slot</small><strong>${escape(slotLabels[target])}</strong></div><div><small>Zastąpi</small><strong>${replaced&&replaced.uid!==inst.uid?ashenV74RichItemName(replaced):'Puste miejsce'}</strong></div></div>${removed.length?`<div class="ashen-compare-warning">⚠ Zdejmiesz także: ${escape(removed.join('; '))}</div>`:''}${itemCompareVerdict(before,after)}<details class="ashen-v46-compare-details"><summary>Pełna tabela statystyk (${stats.length})</summary><div class="ashen-compare-table-wrap"><table class="ashen-compare-table"><thead><tr><th>Parametr</th><th>Teraz</th><th>Po zmianie</th><th>Różnica</th></tr></thead><tbody>${rows}</tbody></table></div></details><details class="ashen-v46-compare-details ashen-v47-set-details"><summary>Wpływ na zestawy i rezonanse</summary>${itemCompareSets(before,after)}</details><details class="ashen-v46-compare-details"><summary>Jak liczone są wartości?</summary><p class="small muted ashen-v47-method">Podgląd nie zmienia wyposażenia. Bilans uwzględnia statystyki postaci, zestawy i rezonanse; obrażenia są szacunkiem przed trafieniem i pancerzem wroga. Efekty warunkowe mogą zależeć od przebiegu walki.</p></details></section>`;
+  // Różnice odpowiadają dokładnie wartościom pokazanym graczowi.
+ for(const row of stats)if(row[3]){
+  row[1]=Number(row[1].toFixed(1));row[2]=Number(row[2].toFixed(1));
+ }
+ const rows=stats.map(([label,a,b,unit])=>{
+  const format=n=>unit?n.toFixed(1).replace('.',',')+unit:itemCompareNum(n);
+  return `<tr><th scope="row">${label}</th><td>${format(a)}</td><td>${format(b)}</td><td>${itemCompareDelta(a,b)}${unit==='%'?' p.p.':''}</td></tr>`;
+ }).join('');
+ return `<section class="ashen-item-compare ashen-v47-compare" aria-label="Porównanie wyposażenia przed założeniem"><h3>⚖ Porównanie przed założeniem</h3>${slots.length>1?`<div class="ashen-compare-targets" role="group" aria-label="Wybierz slot do porównania">${slots.map(slot=>`<button type="button" data-item-compare-slot="${slot}" aria-pressed="${slot===target}" class="${slot===target?'primary':''}">${escape(slotLabels[slot])}</button>`).join('')}</div>`:''}<div class="ashen-v47-swap"><div><small>Slot</small><strong>${escape(slotLabels[target])}</strong></div><div><small>Zastąpi</small><strong>${replaced&&replaced.uid!==inst.uid?ashenV74RichItemName(replaced):'Puste miejsce'}</strong></div></div>${removed.length?`<div class="ashen-compare-warning">⚠ Zdejmiesz także: ${escape(removed.join('; '))}</div>`:''}${itemCompareVerdict(stats)}<details class="ashen-v46-compare-details"><summary>Pełna tabela statystyk (${stats.length})</summary><div class="ashen-compare-table-wrap"><table class="ashen-compare-table"><thead><tr><th>Parametr</th><th>Teraz</th><th>Po zmianie</th><th>Różnica</th></tr></thead><tbody>${rows}</tbody></table></div></details><details class="ashen-v46-compare-details ashen-v47-set-details"><summary>Wpływ na zestawy i rezonanse</summary>${itemCompareSets(before,after)}</details><details class="ashen-v46-compare-details"><summary>Jak liczone są wartości?</summary><p class="small muted ashen-v47-method">Podgląd nie zmienia wyposażenia. Bilans uwzględnia statystyki postaci, zestawy i rezonanse; obrażenia są szacunkiem przed trafieniem i pancerzem wroga. Efekty warunkowe mogą zależeć od przebiegu walki.</p></details></section>`;
 }
 // Podgląd wdrażanego systemu 0.6 bez przyznawania starym przedmiotom gniazd.
 
@@ -4926,7 +4938,6 @@ function itemDetailContent(){if(!openItemDetail)return '';
   (merchantPreview||Number.isInteger(owned?.socketCapacity))&&['Gniazda artefaktów',!owned.socketCapacity?'Brak gniazd artefaktów':`${owned.socketCapacity} / 3`],
   weaponSlot(defn.slot)&&['Ręce',defn.slot==='hand1'?'Jedna':'Dwie'],
   weaponSlot(defn.slot)&&['Ataki bazowe PvE',String(Number(o.approvedPvEAttacks)||Number(o.baseAttacks)||1)],
-  o.combatV2&&['Model walki','ASHEN 0.5 · test bojowy']
  ].filter(Boolean).map(([label,val])=>`<div class="detail-stat ashen-v34-stat-card"><span>${label}</span><strong>${val}</strong></div>`).join('');
  const prefixMod=owned?findModifier(prefixDefs,owned.prefix):null;
  const suffixMod=owned?findModifier(suffixDefs,owned.suffix):null;
@@ -5434,38 +5445,22 @@ function inventorySortEntries(rows){
  });
 }
 
-function equippedArmorTotal(){
- const base=Object.entries(state.equip).filter(([slot])=>!['right','left'].includes(slot)).reduce((sum,[,uid])=>sum+(statsOf(instance(uid))?.armor||0),0);
- const setArmor=setEngineEffects().effects.armorPct||0;
- const a=attrs();
- const boar=companionId()==='boar'?(petPower('boar')||0):0;
- return base+Math.round(base*setArmor/100)+Math.floor((a.end||0)/4)+boar;
-}
-function inventoryCombatSummary(){
- const a=attrs(),attacks=heroAttacks(),main=attacks[0],mainWeapon=main?.weapon||statsOf({id:'knife',rarity:0});
- const attackRanges=attacks.map(at=>({...weaponDamageRange(a,at.weapon,at.power),weapon:at.weapon,hand:at.hand,power:at.power}));
- const range={low:attackRanges.reduce((sum,v)=>sum+v.low,0),high:attackRanges.reduce((sum,v)=>sum+v.high,0)};
- const accuracy=main?weaponAccuracy(a,mainWeapon):0;
- const crit=Math.round(clamp(.05+(a.per||0)*.005+((mainWeapon?.critPp)||0)/100+(setEngineEffects().effects.critChance||0)/100,0,.35)*100);
- const dodge=Math.round(3+(a.dex||0)*1.1+(companionId()==='boar'?(petPower('boar')||0):0)+(setEngineEffects().effects.dodge||0));
- return {range,attackRanges,accuracy,crit,dodge,armor:equippedArmorTotal(),hp:maxHp(),attacks:attacks.length,weapon:mainWeapon};
-}
 function inventorySummaryPanels(){
- const combat=inventoryCombatSummary();
+ const combat=pveCombatSummary();
  const activeSetCount=setEngineEffects().active.length;
  const lines=[
   ['PŻ maks.',combat.hp],
   ['Pancerz',combat.armor],
-  ['Unik',combat.dodge],
-  ['Celność broni',combat.accuracy.toFixed(1).replace('.',',')+' pkt'],
-  ['Krytyk',combat.crit+'%'],
+  ['Uniki',combat.dodge.toFixed(1).replace('.',',')+' pkt'],
+  ['Celność broni głównej',combat.accuracy.toFixed(1).replace('.',',')+' pkt'],
+  ['Krytyk',combat.crit.toFixed(1).replace('.',',')+'%'],
   ['Ataki / runda',combat.attacks]
  ].map(([label,val])=>`<div class="inventory-metric"><span>${label}</span><strong>${val}</strong></div>`).join('');
  return `<aside class="inventory-summary-stack ashen-v37-summary">
   <section class="inventory-summary-card inventory-overview-card ashen-v94-combat-frame">
    <div class="inventory-summary-head"><div><span class="tag">PODSUMOWANIE BOJOWE</span><h3>Stan ocalałego</h3></div><div class="inventory-rarity-chip">Broń główna: ${escape(combat.weapon?.name||'Nóż')}</div></div>
    <div class="inventory-metric-grid">${lines}</div>
-   <div class="inventory-damage-highlight"><span>Łączne obrażenia na rundę · ${combat.attacks} ${combat.attacks===1?'atak':'ataków'}</span><strong>${combat.range.low}–${combat.range.high}</strong><small>Zakres przed redukcją pancerza, trafieniami i krytykami. Uwzględnia obie ręce oraz ich mnożniki.</small><details class="ashen-damage-breakdown"><summary>Rozpisz obrażenia poszczególnych ataków</summary>${combat.attackRanges.map((at,i)=>`<div><span>Atak ${i+1} · ${escape(at.weapon.name)} · ${Math.round(at.power*100)}%</span><strong>${at.low}–${at.high}</strong></div>`).join('')}</details></div>
+   <div class="inventory-damage-highlight"><span>Łączne obrażenia na rundę · ${attackCountText(combat.attacks)}</span><strong>${combat.range.low}–${combat.range.high}</strong><small>Zakres przed redukcją pancerza, trafieniami i krytykami. Uwzględnia obie ręce oraz ich mnożniki.</small><details class="ashen-damage-breakdown"><summary>Rozpisz obrażenia poszczególnych ataków</summary>${combat.attackRanges.map((at,i)=>`<div><span>Atak ${i+1} · ${escape(at.weapon.name)} · ${Math.round(at.power*100)}%</span><strong>${at.low}–${at.high}</strong></div>`).join('')}</details></div>
    <div class="ashen-v37-set-status"><span>Aktywne zestawy: <strong>${activeSetCount}</strong></span><button type="button" data-page="character">Szczegóły premii w Postaci</button></div>
   </section>
  </aside>`;
@@ -5860,7 +5855,7 @@ function equipmentPresetLoad(i){
  }
  if(next.left&&next.right&&def(instance(next.right))?.slot==='hand2')throw Error('Nieprawidłowy zestaw: broń dwuręczna blokuje lewą rękę.');
  const previous=state.equip;
- try{state.equip=next;attrs();heroDefense();inventoryCombatSummary();save();message=`Założono zestaw: ${preset.name}.`;ashenPresetOpenIndex=null;render()}
+ try{state.equip=next;pveCombatSummary();save();message=`Założono zestaw: ${preset.name}.`;ashenPresetOpenIndex=null;render()}
  catch(err){state.equip=previous;throw err;}
 }
 function equipmentPresetClear(i){
@@ -6895,7 +6890,7 @@ if(b.dataset.equip!==undefined){
   state.equip=next;
   const equippedName=statsOf(inst)?.name||obj.name;
   // Natychmiast sprawdzamy obliczenia, żeby błąd nie uszkodził interfejsu.
-  attrs();heroDefense();inventoryCombatSummary();
+  pveCombatSummary();
   openItemDetail=null;message='Założono: '+equippedName;
   save();render();
  }catch(err){
