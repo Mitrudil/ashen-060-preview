@@ -195,6 +195,7 @@ function reportHtml(report){if(!report)return '<p class="muted">Nie znaleziono r
 const RARITY_NAMES=['Zwykły','Ulepszony','Rzadki','Epicki','Legendarny'];
 const BOSS_BADGE_NAMES={1:'Pogromca Złomowiska',2:'Łowca Kanałowego Pożeracza',3:'Zwycięzca Trzech Braci Rdzy',4:'Pogromca Bestii Theta',5:'Łowca Doktora Zarazy',6:'Strażnik Tajemnic B-9'};
 const BOSS_BADGE_IMAGES={1:'boss-01-scrapyard.webp',2:'boss-02-sewer.webp',3:'boss-03-rust-brothers.webp',4:'boss-04-theta.webp',5:'boss-05-plague.webp',6:'boss-06-bunker.webp'};
+window.ASHEN_BOSS_BADGES={names:BOSS_BADGE_NAMES,images:BOSS_BADGE_IMAGES};
 const UNIQUE_LOOT=new Set(['boss1_cleaver','boss1_hook','boss1_plate','boss2_fang','boss2_hide','boss2_eye','boss3_nailgun','boss3_plate','boss3_rifle']);
 function badgeHtml(b){const id=Number(b.boss_id);return `<div class="ashen-boss-badge"><span class="ashen-boss-badge-icon">${BOSS_BADGE_IMAGES[id]?`<img src="./assets/badges/${BOSS_BADGE_IMAGES[id]}" alt="Odznaka bossa" loading="lazy">`:'🏅'}</span><div><strong>${esc(BOSS_BADGE_NAMES[id]||b.boss_name||'Pogromca bossa')}</strong><small>${esc(b.boss_name||'Boss')} · ${fmt(b.earned_at)}</small></div></div>`}
 function badgesHtml(){return `<div class="panel expedition-panel ashen-boss-badges-panel"><div class="expedition-history-head"><h3>🏅 Odznaki pogromcy</h3><span class="tag">${badges.length} zdobyte</span></div><div class="ashen-boss-badge-grid">${badges.map(badgeHtml).join('')||'<p class="small muted">Nie masz jeszcze odznak. Pokonaj pierwszego bossa!</p>'}</div></div>`}

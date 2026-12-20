@@ -1,0 +1,62 @@
+/* Kolekcje */
+.section:has(>.u17)>h2 {display:none}
+.u17 summary,.u17-worn summary,.ashen-item-modal:has(.u17-worn) summary{cursor:pointer;color:#efc486;font-weight:650;padding:6px 0}
+.u17 .premium-hero details{max-width:76ch;line-height:1.55;color:#c2cacc}
+.ashen-premium-shell .u17.ashen-premium-screen .premium-choices .premium-choice.is-selected,
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row.u17-self,
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-tab.active{background-color:#392d1e!important;box-shadow:inset 0 0 0 2px #cba267,inset 0 0 30px #ad712425!important}
+.u17 [data-companion-preview]{cursor:zoom-in}
+.u17 [data-companion-preview]:focus-visible{outline:2px solid #efc486}
+.u17-meta,.u17-market,.u17-times{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.u17-meta{justify-content:space-between;color:#efddbd;font-size:14px}
+.u17-meta span{letter-spacing:.16em;color:#e5b668}
+.u17-effect{display:block;color:#abcfa2;line-height:1.4;margin:4px 0}
+.u17 progress{display:block;accent-color:#c99551;margin:4px 0;width:100%;height:7px}
+.u17 small,.u17-market span{color:#bdc6c8;line-height:1.5}
+.u17-times{gap:8px;margin:12px 0}
+.u17-times span{flex:1;background:#0d14179c;padding:9px 12px;color:#b8c2c8;font-size:13px}
+.u17-times b{display:block;color:#f7d8a4;font-size:18px;font-variant-numeric:tabular-nums}
+.ashen-premium-shell .u17.ashen-premium-screen .ashen-vehicle-module{display:flex;flex-direction:column;gap:7px}
+.u17 .ashen-vehicle-module button{margin-top:auto!important}
+.ashen-premium-shell .u17.ashen-premium-screen .premium-choice-body{min-width:0;gap:7px!important}
+.ashen-premium-shell .u17.ashen-premium-screen .premium-choice-body p{margin:0!important}
+.ashen-premium-shell .u17.ashen-premium-screen .premium-choice-body .premium-foot{margin-top:auto!important;padding-top:10px}
+.ashen-premium-shell .u17.ashen-premium-screen .premium-choice-image .bunker-soon-preview{display:grid!important;place-content:center!important;justify-items:center;gap:10px;width:100%!important;height:100%!important;transform:none!important;aspect-ratio:auto!important;background:radial-gradient(ellipse at 50% 100%,#39342b,#11191b 78%)!important}
+.ashen-premium-shell .u17.ashen-premium-screen .premium-choice-image .bunker-soon-preview span{position:static!important;transform:none!important;width:auto!important;height:auto!important;line-height:1.4!important;font:700 clamp(12px,1vw,16px)/1.4 Georgia,serif!important;letter-spacing:.1em!important;white-space:normal!important;text-align:center;padding:6px;max-width:100%;color:#e2c89b}
+.ashen-premium-shell .u17.ashen-premium-screen .premium-choice-image .bunker-soon-preview span.bunker-soon-lock{font-size:30px!important}
+.u17-art-test{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:15px}
+.u17-art-test img{display:block;object-fit:contain;aspect-ratio:16/9;width:100%}
+.u17-art-test select{width:100%}
+/* Handlarze */
+.u17-market{margin-top:14px;padding:12px 0;border-top:1px solid #bf955d4d;font-size:14px}
+.u17-market strong{color:#efc486}
+.u17-market span:last-child{flex-basis:100%}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer .ashen-merchant-offer-actions{display:grid;gap:5px;flex-shrink:0;align-items:center;min-width:132px}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer .ashen-merchant-offer-actions button{width:100%!important;white-space:normal!important;min-height:36px}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer .ashen-merchant-offer-title{white-space:normal!important;overflow-wrap:anywhere;font-size:15px!important}
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer :is(.ashen-merchant-thumb,.ashen-merchant-offer-image,.iconbox){width:66px!important;height:66px!important;flex:0 0 66px!important}
+.u17-worn{padding:10px 0}
+.ashen-item-modal:has(.u17-worn) .ashen-modal-equip-actions:has(>button:only-child[data-item-close]){display:none}
+.ashen-item-modal:has(.u17-worn){border:10px solid transparent!important;border-image:url('../assets/ui-281/panel-metal.webp') 30 / 10px stretch!important}
+/* Kartoteka */
+.ashen-player-compose[hidden]{display:none!important}
+.ashen-player-modal .ashen-profile-pvp-link{display:flex;gap:10px;flex-wrap:wrap}
+.ashen-player-modal .ashen-player-hero h3{margin:10px 0!important}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row>img{width:56px;height:63px}
+.u17-level{color:#eac689;white-space:nowrap;margin-left:auto}
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-action{margin-left:20px}
+body .ashen-player-modal-v7 button:not(.ashen-v143-badge),body .ashen-merchant-page .ashen-merchant-offer-actions button.ashen-merchant-view-button,body .ashen-companion-gallery-dialog button{
+ border:solid transparent!important;border-width:9px 13px!important;border-image:url('../assets/ui/buttons-v121/normal.webp') 60 105 60 105 fill / 9px 13px stretch!important;background:none!important;color:#f7dbad!important;font:700 14px Georgia,serif!important;padding:3px 8px!important;cursor:pointer}
+@media(min-width:1051px){
+ .ashen-premium-shell .u17.ashen-premium-screen:has(.premium-choices) .premium-active{grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;align-items:center!important}
+ .ashen-premium-shell .u17.ashen-premium-screen .premium-active .premium-active-picture{max-width:none!important;max-height:none!important}
+ .ashen-player-modal.ashen-player-modal-v7{width:min(780px,94vw)!important;max-width:94vw!important}
+}
+@media(max-width:720px){
+ .ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer .ashen-merchant-offer-actions{width:100%;grid-template-columns:repeat(auto-fit,minmax(116px,1fr))}
+ .ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ .ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-action{display:none}
+ .ashen-premium-shell .ashen-v142-screen .ashen-v142-row{gap:6px!important;padding:8px 2px!important}
+ .ashen-premium-shell .ashen-v142-screen .ashen-v142-row .ashen-player-data{overflow-wrap:anywhere}
+ .u17-times span{padding:6px}
+}
