@@ -103,3 +103,10 @@ dialog.ashen-281-confirm-dialog{border:solid transparent;border-width:11px 14px;
 #ashen-set-info-dialog .piece184>div{padding:0 12px 10px 20px}
 #ashen-set-info-dialog .worn184>p{color:#b7dca8;margin:6px 0}
 #ashen-set-info-dialog .rules184>summary{font-weight:700}
+
+#ashen-set-info-dialog .ashen-281-v16-3-dialog-heading{
+ position:sticky;top:0;z-index:6;background:#242527;padding-block:12px;
+ box-shadow:0 -16px #242527
+}
+#ashen-set-info-dialog .ashen-281-v16-3-dialog{scroll-padding-top:96px}
+#ashen-set-info-dialog .ashen-281-v16-3-dialog-content{padding-top:0}

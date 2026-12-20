@@ -52,5 +52,11 @@ function migrationPreview(items,upgradedPolicy){if(!['to_rare','to_common','bloc
  return items.map(item=>{const old=describe(item);if(old.schema==='ashen-v06')return {uid:item.uid||null,from:old.label,to:old.label,status:'modern_unchanged'};
  const target=map[old.index];return {uid:item.uid||null,from:old.label,to:target===null?null:NEW[target],status:target===null?'requires_decision':'preview_only',socketCapacity:item.socketCapacity??null};});
 }
-return Object.freeze({LEGACY,NEW,NEW_KEYS,MULTIPLIERS,DROP_POOLS,describe,rollQuality,createNewDrop,auditInventory,migrationPreview,validateModern});
+// Indeksy 0.5 występują również w nagrodach ekspedycji frakcyjnych.
+const legacyIndex06=Object.freeze([0,1,1,2,3]);
+function gearQuality(rarity){
+ if(!isIndex(rarity))throw Error('Nieprawidłowa jakość wyposażenia');
+ return {rarity,qualitySchema:'ashen-v06',quality:NEW_KEYS[rarity]};
+}
+return Object.freeze({gearQuality,legacyIndex06,LEGACY,NEW,NEW_KEYS,MULTIPLIERS,DROP_POOLS,describe,rollQuality,createNewDrop,auditInventory,migrationPreview,validateModern});
 });

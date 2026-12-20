@@ -192,7 +192,7 @@ function reportHtml(report){if(!report)return '<p class="muted">Nie znaleziono r
  <section class="arena-battle-finale"><div class="arena-battle-section-title"><span>03 / WYNIK</span><h4>Podsumowanie ekspedycji</h4></div><div class="arena-outcome-reason ${report.victory?'':'is-draw'}"><strong>${esc(outcome)}</strong><p>${esc(outcomeReason)}</p><div class="arena-final-hp"><div><span>Drużyna · PŻ po walce</span><strong>${(hpHero||[]).reduce((a,b)=>a+(Number(b)||0),0)} / ${(maxHero||[]).reduce((a,b)=>a+(Number(b)||0),0)}</strong>${hp((hpHero||[]).reduce((a,b)=>a+(Number(b)||0),0),(maxHero||[]).reduce((a,b)=>a+(Number(b)||0),0))}</div><div><span>Przeciwnicy · PŻ po walce</span><strong>${(hpEnemyArr||[]).reduce((a,b)=>a+(Number(b)||0),0)} / ${(maxEnemy||[]).reduce((a,b)=>a+(Number(b)||0),0)}</strong>${hpEnemy((hpEnemyArr||[]).reduce((a,b)=>a+(Number(b)||0),0),(maxEnemy||[]).reduce((a,b)=>a+(Number(b)||0),0))}</div></div></div></section>
  ${reportRewardsHtml(report)}</div>`;
 }
-const RARITY_NAMES=['Zwykły','Ulepszony','Rzadki','Epicki','Legendarny'];
+const RARITY_NAMES=window.Ashen060Quality.legacyIndex06.map(i=>window.Ashen060Quality.NEW[i]);
 const BOSS_BADGE_NAMES={1:'Pogromca Złomowiska',2:'Łowca Kanałowego Pożeracza',3:'Zwycięzca Trzech Braci Rdzy',4:'Pogromca Bestii Theta',5:'Łowca Doktora Zarazy',6:'Strażnik Tajemnic B-9'};
 const BOSS_BADGE_IMAGES={1:'boss-01-scrapyard.webp',2:'boss-02-sewer.webp',3:'boss-03-rust-brothers.webp',4:'boss-04-theta.webp',5:'boss-05-plague.webp',6:'boss-06-bunker.webp'};
 window.ASHEN_BOSS_BADGES={names:BOSS_BADGE_NAMES,images:BOSS_BADGE_IMAGES};

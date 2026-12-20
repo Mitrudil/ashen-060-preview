@@ -123,7 +123,7 @@ function devPanel(){
  return `<section class="dev-profile-panel"><div class="dev-profile-panel-head"><strong>Profile lokalne — laboratorium multiplayer</strong><span class="tag">0.2.1 · OFFLINE</span></div><p class="small muted">Docelowo masz do dyspozycji 5 slotów postaci. Każdy profil ma własny zapis, własny ekwipunek i niezależną historię. Główna postać nie jest resetowana.</p><div class="dev-profile-grid">${profiles.map(p=>devProfileCard(p,active)).join('')}${profiles.length<5?`<button type="button" class="dev-profile-add" data-dev-create="1"><span>＋</span><strong>Dodaj postać testową</strong><small>Wolny slot ${profiles.length+1}/5</small></button>`:''}</div>${pending?`<div class="notice" role="alert"><strong>Reset profilu: ${escape(pending.label)}</strong><p>Usunie postać, jej ekwipunek, statystyki i historię. Zachowamy lokalną kopię tego Testera, a następnie od razu otworzymy tworzenie nowej postaci.</p><div class="actions"><button type="button" class="primary" data-dev-reset-confirm="${escape(pending.id)}">Tak, zresetuj i otwórz Testera</button><button type="button" data-dev-reset-cancel="1">Anuluj</button></div></div>`:''}<p class="small muted">Przed zmianą urządzenia wyeksportuj zapisy każdej postaci osobno. Profile nie są synchronizowane między urządzeniami.</p></section>`;
 }
 
-const rarities=[{name:'Zwykły',color:'#b8bfc3',weight:58,mult:1},{name:'Ulepszony',color:'#8ac78b',weight:25,mult:1.14},{name:'Rzadki',color:'#77afe5',weight:12,mult:1.32},{name:'Epicki',color:'#c391e4',weight:4,mult:1.58},{name:'Legendarny',color:'#f2bb65',weight:1,mult:1.95}];
+const rarities=window.Ashen060Quality.NEW.map((name,i)=>({...window.Ashen060QualityBridge.resolve(window.Ashen060Quality.gearQuality(i),window.Ashen060Quality),weight:[58,25,12,4,1][i]}));
 const items=[
 {id:'knife',name:'Zardzewiały nóż',flavor:'Nóż wyciągnięty ze zgliszcz. Zardzewiały, ale nadal ostry.',slot:'weapon',min:8,max:13,bonus:{}},{id:'pistol',name:'Pistolet M-9',flavor:'Niezawodny, choć zużyty pistolet znaleziony na Pustkowiach.',slot:'weapon',min:12,max:18,bonus:{}},{id:'rifle',name:'Karabin zdobyczny',slot:'weapon',min:18,max:27,bonus:{per:2}},{id:'shotgun',name:'Strzelba pustkowi',slot:'weapon',min:25,max:38,bonus:{dex:-1}},
 {id:'pipe',name:'Żelazna rura',flavor:'Ciężka rura z resztek instalacji. Niepozorna, lecz skuteczna w zwarciu.',slot:'weapon',min:6,max:10,bonus:{}},{id:'revolver',name:'Rewolwer wartowniczy',flavor:'Rewolwer o masywnym bębnie, dawniej używany przez strażników.',slot:'weapon',min:19,max:28,bonus:{}},{id:'machete',name:'Maczeta terenowa',flavor:'Maczeta przystosowana do przecinania zarośli i walki na bliski dystans.',slot:'weapon',min:16,max:24,bonus:{}},{id:'smg',name:'Pistolet maszynowy Viper',flavor:'Kompaktowy pistolet maszynowy, ceniony za szybkostrzelność.',slot:'weapon',min:22,max:32,bonus:{}},{id:'crossbow',name:'Kusza zwiadowcza',slot:'weapon',min:18,max:28,bonus:{per:2}},{id:'carbine',name:'Karabinek warty',slot:'weapon',min:21,max:31,bonus:{per:1}},{id:'hammer',name:'Młot kowalski',slot:'weapon',min:21,max:33,bonus:{str:2,dex:-1}},{id:'sniper',name:'Karabin dalekiego zasięgu',slot:'weapon',min:29,max:44,bonus:{per:3}},{id:'flame',name:'Miotacz żaru',slot:'weapon',min:29,max:45,bonus:{int:2}},{id:'rail',name:'Prototypowa broń szynowa',slot:'weapon',min:27,max:42,bonus:{int:3}},{id:'cleaver',name:'Tasak z pustkowi',flavor:'Tasak z grubym ostrzem. Ślady po szlifowaniu zdradzają częste naprawy.',slot:'weapon',min:10,max:16,bonus:{}},
@@ -298,7 +298,7 @@ function normalizeEquip(){
 }
 
 const locations=[{id:'ruins',name:'Bliska wyprawa — Ruiny osiedla',level:1,time:5,cost:5,xp:[20,35],scrap:[12,25],enemies:[{name:'Zdziczały szabrownik',hp:45,atk:[5,10],acc:4,dodge:4,armor:1},{name:'Wygłodniały mutant',hp:52,atk:[6,11],acc:4,dodge:3,armor:0}],drops:[['pistol',.18],['jacket',.15],['goggles',.08],['pipe',.15],['coat',.11],['compass',.09],['leather',.08],['revolver',.06]]},{id:'hospital',name:'Średnia wyprawa — Stary szpital',level:4,time:10,cost:12,xp:[45,70],scrap:[25,48],enemies:[{name:'Skażony sanitariusz',hp:105,atk:[11,19],acc:7,dodge:6,armor:3},{name:'Mutant z oddziału B',hp:115,atk:[12,20],acc:6,dodge:5,armor:4}],drops:[['vest',.17],['rifle',.12],['bandana',.12],['machete',.13],['smg',.12],['hazmat',.1],['radio',.08],['crossbow',.08],['dustglasses',.07],['bracelet',.08]]},{id:'outpost',name:'Daleka wyprawa — Posterunek wojskowy',level:8,time:15,cost:25,xp:[90,130],scrap:[50,90],enemies:[{name:'Dezerter z posterunku',hp:180,atk:[19,28],acc:11,dodge:9,armor:9},{name:'Strażnik kompleksu',hp:200,atk:[18,30],acc:12,dodge:7,armor:11}],drops:[['military',.15],['shotgun',.11],['mask',.14],['carbine',.14],['hammer',.12],['sniper',.09],['flame',.06],['rail',.025],['riot',.13],['kevlar',.11],['exosuit',.07],['sentinel',.025],['goggles',.12],['badge',.08],['radio',.07],['cleaver',.08],['revolver',.08],['smg',.10],['deserteagle',.12]]}];
-const fresh=()=>({version:1,created:false,gender:'male',origin:'scout',storyOrigin:null,storyIntroSeen:false,storyIntroStep:0,storyScenes:{unlocked:{},read:{},pending:[]},tutorial:{step:'inactive'},dominantHand:'right',name:'Wędrowiec',level:1,xp:0,points:5,attrs:{str:5,dex:5,end:5,per:5,int:5,cha:5},hp:110,energy:100,lastRegen:Date.now(),scrap:0,credits:0,cores:0,schematics:0,workshopTestGranted:false,factionTestPackGranted:false,furniture:{bed:0,table:0,nightstand:0},rooms:{bedroom:1,storage:1,workshop:1},materials:{tkanina:0,skora:0,tworzywo:0,elektronika:0,czesci:0,food:0,water:0,medical:0},inventory:[{uid:'starter-knife',id:'knife',rarity:0},{uid:'starter-jacket',id:'jacket',rarity:0}],equip:{right:'starter-knife',left:null,shirt:null,pants:null,boots:null,outer:'starter-jacket',head:null,extra:null},mission:null,reports:[],arena:{highest:0,attempts:{},victories:{},losses:{},draws:{},history:[]},battles:0,wins:0,companion:null,companionLevels:{},ownedCompanions:[],companionExperience:{},vehicle:'foot',vehicleUpgrades:{},vehicleSelectedStages:{},ownedVehicles:[],vehicleModules:{}});let state;try{state=JSON.parse(localStorage.getItem(KEY))||fresh();if(state.version!==1)state=fresh()}catch{state=fresh()}if(state.created===undefined)state.created=true;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(state.storyIntroSeen===undefined)state.storyIntroSeen=!!state.created;if(state.storyIntroStep===undefined)state.storyIntroStep=0;if(!['left','right'].includes(state.dominantHand))state.dominantHand='right';// Migracja zapisów z v0.1.0–0.1.2; stare wyposażenie zachowuje podstawowe parametry.
+const fresh=()=>({version:1,created:false,gender:'male',origin:'scout',storyOrigin:null,storyIntroSeen:false,storyIntroStep:0,storyScenes:{unlocked:{},read:{},pending:[]},tutorial:{step:'inactive'},dominantHand:'right',name:'Wędrowiec',level:1,xp:0,points:5,attrs:{str:5,dex:5,end:5,per:5,int:5,cha:5},hp:110,energy:100,lastRegen:Date.now(),scrap:0,credits:0,cores:0,schematics:0,workshopTestGranted:false,factionTestPackGranted:false,furniture:{bed:0,table:0,nightstand:0},rooms:{bedroom:1,storage:1,workshop:1},materials:{tkanina:0,skora:0,tworzywo:0,elektronika:0,czesci:0,food:0,water:0,medical:0},inventory:[{uid:'starter-knife',id:'knife',...window.Ashen060Quality.gearQuality(0)},{uid:'starter-jacket',id:'jacket',...window.Ashen060Quality.gearQuality(0)}],equip:{right:'starter-knife',left:null,shirt:null,pants:null,boots:null,outer:'starter-jacket',head:null,extra:null},mission:null,reports:[],arena:{highest:0,attempts:{},victories:{},losses:{},draws:{},history:[]},battles:0,wins:0,companion:null,companionLevels:{},ownedCompanions:[],companionExperience:{},vehicle:'foot',vehicleUpgrades:{},vehicleSelectedStages:{},ownedVehicles:[],vehicleModules:{}});let state;try{state=JSON.parse(localStorage.getItem(KEY))||fresh();if(state.version!==1)state=fresh()}catch{state=fresh()}if(state.created===undefined)state.created=true;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(state.storyIntroSeen===undefined)state.storyIntroSeen=!!state.created;if(state.storyIntroStep===undefined)state.storyIntroStep=0;if(!['left','right'].includes(state.dominantHand))state.dominantHand='right';// Migracja zapisów z v0.1.0–0.1.2; stare wyposażenie zachowuje podstawowe parametry.
 if(!Array.isArray(state.inventory))state.inventory=[];
 if(state.inventory.some(x=>typeof x==='string')){
  let old=state.inventory;state.inventory=old.map((id,i)=>({uid:'legacy-'+i,id,rarity:0}));
@@ -309,6 +309,28 @@ if(state.inventory.some(x=>typeof x==='string')){
  }state.equip=eq;
 }
 const instance=uid=>state.inventory.find(x=>x.uid===uid),def=inst=>items.find(x=>x.id===inst?.id),rarity=inst=>window.Ashen060QualityBridge.resolve(inst,window.Ashen060Quality);
+// Jedyny punkt konwersji numerów jakości ze starych zapisów i nagród serwera.
+function modernGear185(inst){
+ if(inst.qualitySchema==='ashen-v06')return inst;
+ const rarity=window.Ashen060Quality.legacyIndex06[inst.rarity];
+ if(rarity===undefined)return inst;
+ return {...inst,...window.Ashen060Quality.gearQuality(rarity)};
+}
+function convertGear185(profile,backup=false){
+ const convert=inst=>{
+  const d=def(inst);
+  return d&&!d.artifact&&d.slot!=='material'?modernGear185(inst):inst;
+ };
+ const next=profile.inventory.map(convert);
+ if(next.every((x,i)=>x===profile.inventory[i]))return;
+ if(backup){
+  try{
+   const key=KEY+'-before-quality-185',raw=localStorage.getItem(KEY);
+   if(raw&&!localStorage.getItem(key))localStorage.setItem(key,raw);
+  }catch(error){console.warn('Nie udało się utworzyć kopii przed zmianą jakości',error);return;}
+ }
+ profile.inventory=next;
+}
 // Build 237: osobny magazyn. Pełne dane starych artefaktów trzymamy w legacyItem.
 // Dla niezgodnych nazw NIE wymyślamy nowych efektów.
 function artifactCatalogName(name){
@@ -443,6 +465,7 @@ const materialLabels={scrap:'Złom',tkanina:'Tkanina',skora:'Skóra',tworzywo:'C
 if(!state.materials||typeof state.materials!=='object')state.materials={};
 for(const key of materialKeys.slice(1))if(!Number.isFinite(state.materials[key])||state.materials[key]<0)state.materials[key]=0;
 for(const inst of state.inventory){if(typeof inst.locked!=='boolean')inst.locked=Number(inst.rarity)>=3}
+convertGear185(state,true);
 // Wariant B: dwa NIEZALEŻNE losowania. Rzadkość wpływa na szanse, nie narzuca dodatków.
 // Stabilne identyfikatory tekstowe pozwalają dodawać modyfikatory w kolejnych wersjach.
 const rangedIds=new Set(['pistol','revolver','smg','deserteagle','rifle','shotgun','crossbow','carbine','sniper','flame','rail','lmg','harpoon']);
@@ -497,7 +520,6 @@ function prefixLabel(mod,base){
  return form==='p'?pluralPrefix[mod.id]||mod.name:form==='f'?femininePrefix[mod.id]||mod.name:mod.name;
 }
 // Rzadkość jest częścią pełnej nazwy. Zwykły pozostaje bez dodatkowego przymiotnika.
-const rarityForms={f:['','Ulepszona','Rzadka','Epicka','Legendarna'],p:['','Ulepszone','Rzadkie','Epickie','Legendarne'],m:['','Ulepszony','Rzadki','Epicki','Legendarny']};
 function rarityPrefix(inst,d){const form=grammaticalForm(d);return window.Ashen060QualityBridge.prefix(inst,form,window.Ashen060Quality);}
 
 
@@ -578,7 +600,7 @@ const ASHEN_V71_SUFFIX_LUCK=Object.freeze([1,3,5,8,12]);
 function ashenV71QualityIndex(inst){
  const q=rarity(inst);
  // Stary zapis jakości 0.5 ma 'Ulepszony' między zwykłym a rzadkim.
- return q.schema==='ashen-v06'?Math.max(0,Math.min(4,q.index)):[0,0,1,2,3][Math.max(0,Math.min(4,q.index))];
+ return q.schema==='ashen-v06'?q.index:window.Ashen060Quality.legacyIndex06[q.index];
 }
 function ashenV71BaseLuck(inst){
  return inst&&Object.hasOwn(ASHEN_V71_LUCK_BASES,inst.id)?ASHEN_V71_BASE_LUCK[ashenV71QualityIndex(inst)]:0;
@@ -868,7 +890,8 @@ function expeditionRarityLabel(loc){
 function prepare060Award(inst){
  const d=item(inst?.id);
  if(!d||d.slot==='material'||d.artifact)return inst;
- return window.Ashen060Loot.prepareNewLoot(inst,window.Ashen060Bonuses);
+ const gear=modernGear185(inst);
+ return window.Ashen060Bonuses.createLootItem(gear,gear.quality);
 }
 // Wydanie 0.6: jedna pula wyposażenia. Nie wymagamy trybu offline,
 // osobnej kolekcji próbek ani dodatkowego przełącznika dla zalogowanej postaci.
@@ -1046,7 +1069,7 @@ const EVOL_X_STAT={armor_reinforced:'hpFlat',armor_plated:'armorFlat',armor_flex
  armor_tracker:'critChance',armor_iron:'damagePct',armor_warden:'hpFlat',armor_nomad:'mobility',
  accessory_technical:'armorPen',accessory_observant:'accuracy',accessory_persuasive:'saleCreditsPct',
  accessory_reflexive:'dodge',accessory_versatile:'hpFlat',armor_discovery:'luck',accessory_conquest:'luck'};
-function evolutionQualityPoint(inst){return Math.max(0,Math.min(4,Math.trunc(Number(inst?.rarity)||0)));}
+function evolutionQualityPoint(inst){return inst?ashenV71QualityIndex(inst):0;}
 function evolutionSetFromQuality(id,category,qualities){
  const n=qualities.length;if(n<3||(category==='accessories'&&n!==3))return null;
  const Q=qualities.reduce((x,y)=>x+y,0),x=(EVOL_X_BASE[id]||2)+Q+(category==='clothing'?2*(n-3):0);
@@ -1224,7 +1247,7 @@ function updateSetPlannerDisplay(){
 // To NIE jest silnik walki. Opisy efektów Y/Z pochodzą ze specyfikacji i NIE są wywoływane w fight().
 const EVOLUTION_V05_FAMILIES=[{"kind":"Odzież","name":"Wzmocniony","stat":"PŻ","formula":"PŻ maks. +20 + Q","y":"Osłona startowa: 10 + 2 × Q PŻ","z":"Drugi oddech: odzysk 10% maks. PŻ; raz na walkę"},{"kind":"Odzież","name":"Pancerny","stat":"Pancerz","formula":"Pancerz +3 + Q","y":"Redukcja fizyczna 3%","z":"Niezłomna płyta: 35% redukcji jednego trafienia; raz na walkę"},{"kind":"Odzież","name":"Elastyczny","stat":"Unik (pkt)","formula":"Unik +3 + Q pkt (1 pkt = 0,25 p.p.)","y":"Po uniku następny atak +8 celności","z":"Kontratak: następny atak +8% obrażeń; maks. 1/2 rundy"},{"kind":"Odzież","name":"Zwinny","stat":"Inicjatywa","formula":"Inicjatywa +2 + Q","y":"Pierwsze 2 rundy: +6 celności","z":"Pierwsze trafienie w walce: +12% obrażeń"},{"kind":"Odzież","name":"Lekki","stat":"Celność","formula":"Celność +2 + Q","y":"Po chybieniu: +6 celności dla następnego ataku","z":"Drugie i trzecie trafienie w każdej rundzie zadają o 4% więcej obrażeń."},{"kind":"Odzież","name":"Odporny","stat":"Ochrona krytyczna (pkt)","formula":"Ochrona krytyczna +2 + Q pkt (1 pkt = 0,5 p.p. redukcji premii krytyka)","y":"Po otrzymaniu krytyka: 3% redukcji obrażeń przez 1 rundę","z":"Raz na walkę: zmniejsz dodatkowe obrażenia jednego krytyka o 40%"},{"kind":"Odzież","name":"Tropicielski","stat":"Precyzja krytyczna (pkt)","formula":"Precyzja krytyczna +2 + Q pkt (1 pkt = 0,25 p.p. szansy na krytyk)","y":"Obrażenia krytyczne +8%","z":"Oznaczenie celu: następny krytyk +10% obrażeń; maks. raz / 3 rundy"},{"kind":"Odzież","name":"Żelazny","stat":"Siła uderzenia (pkt)","formula":"Siła uderzenia +2 + Q pkt (1 pkt = 0,25% obrażeń)","y":"Przebicie pancerza +4","z":"Miażdżący cios: +8% obrażeń przeciw pancerzowi; raz / 3 rundy"},{"kind":"Odzież","name":"Wartowniczy","stat":"Wytężenie (pkt)","formula":"Wytężenie +2 + Q pkt (1 pkt = 2 PŻ)","y":"Od rundy 5: 4% redukcji otrzymywanych obrażeń","z":"Ostatni bastion: osłona 15% maks. PŻ przy spadku poniżej 25%; raz na walkę"},{"kind":"Odzież","name":"Nomadyczny","stat":"Mobilność (pkt)","formula":"Mobilność +2 + Q pkt (1 pkt = 0,25 p.p. uniku i 0,25 celności)","y":"Po chybieniu: następny atak +6% obrażeń","z":"Instynkt: po utracie 20% maks. PŻ w jednej rundzie następne trafienie +10% obrażeń; raz / 3 rundy"},{"kind":"Akcesoria","name":"Techniczny","stat":"Analiza (pkt)","formula":"Analiza +2 + Q pkt (1 pkt = 1 przebicia pancerza)","y":"Inteligencja +3","z":"Skan: pierwsze 2 udane trafienia ignorują 8% pancerza"},{"kind":"Akcesoria","name":"Spostrzegawczy","stat":"Tropienie (pkt)","formula":"Tropienie +2 + Q pkt (1 pkt = 1 celności)","y":"Percepcja +3","z":"Oznaczenie: kolejne trafienie +8% obrażeń; maks. 1/rundę"},{"kind":"Akcesoria","name":"Przekonujący","stat":"Wpływy (pkt)","formula":"Wpływy +2 + Q pkt (1 pkt = 1% ceny sprzedaży)","y":"Charyzma +3","z":"Autorytet: +3 celności sojusznikom w Ekspedycji / solo +3 własnej celności"},{"kind":"Akcesoria","name":"Refleksyjny","stat":"Refleks (pkt)","formula":"Refleks +2 + Q pkt (1 pkt = 0,25 p.p. uniku)","y":"Zręczność +3","z":"Po uniku następny trafiony atak +4 przebicia; maks. 1/rundę"},{"kind":"Akcesoria","name":"Wszechstronny","stat":"Przetrwanie (pkt)","formula":"Przetrwanie +2 + Q pkt (1 pkt = 2 PŻ)","y":"Wytrzymałość +2","z":"Jeśli w jednej rundzie stracisz co najmniej 25% maksymalnych PŻ, otrzymasz osłonę równą 10% maksymalnych PŻ. Efekt działa raz na walkę."},{"kind":"Odzież","name":"Odkrywczy","stat":"Szczęście","formula":"Szczęście: za 3–6 części, na podstawie średniej jakości","y":"Wyższa jakość zwiększa premię","z":"Brak dodatkowego efektu walki"},{"kind":"Akcesoria","name":"Zdobywczy","stat":"Szczęście","formula":"Szczęście: +6 + 2 × suma jakości (tylko 3/3)","y":"Wyższa jakość zwiększa premię","z":"Brak dodatkowego efektu walki"}];
 const EVOLUTION_V05_KEY='ashen-evolution-lab-v0479';
-const EVOLUTION_V05_QUALITY=['Zwykły','Ulepszony','Rzadki','Epicki','Legendarny'];
+const EVOLUTION_V05_QUALITY=window.Ashen060Quality.NEW;
 const EVOLUTION_V05_CLASSES=['Biała 1R','Biała 2R','Palna 1R','Palna 2R','Dystansowa 2R','Technologiczna 2R'];
 let evolutionLabReport=null,evolutionLabOpen=false,evolutionLabRunning=false,evolutionLabStatus='';
 let evolutionLabClass=EVOLUTION_V05_CLASSES[0],evolutionLabFamily=0,evolutionLabN=3;
@@ -1406,10 +1429,8 @@ function quality18(r){
  return 'Jakość '+q+'/'+goal+' pkt · do '+(r.level===1?'Wzmocnienia':'Mistrzostwa')+' brakuje '+(goal-q)+' pkt';
 }
 function qualityScale184(r){
- const schemas=new Set((r.members||[]).map(m=>rarity(m.inst).schema));
- if(schemas.size!==1)return 'Każda część wnosi od 0 do 4 pkt jakości. Liczbę punktów znajdziesz obok nazwy przedmiotu.';
  const api=window.Ashen060Quality;
- return (schemas.has('ashen-v06')?api.NEW:api.LEGACY).map((name,i)=>name+' '+i+' pkt').join(' · ');
+ return api.NEW.map((name,i)=>name+' '+i+' pkt').join(' · ');
 }
 function wornSet184(r){
  const members=r.members||[];
@@ -1418,15 +1439,20 @@ function wornSet184(r){
  if(r.active&&r.level<3){
   const gap=Math.ceil(r.count*(r.level===1?7:10)/3)-r.qualityPoints;
   const target=r.level===1?'Wzmocnienia':'Mistrzostwa';
-  const example=members.find(m=>evolutionQualityPoint(m.inst)+gap<=4);
-  if(example){
-   const q=evolutionQualityPoint(example.inst);
-   hint='Przykład drogi do '+target+' · '+escape(slotName(example.slot))+' · '+q+' → '+(q+gap)+' pkt jakości w tym samym zestawie.';
-  }else hint='Do '+target+' możesz dojść, wymieniając kilka części tego zestawu na lepsze.';
+  let need=gap;
+  const swaps=[];
+  for(const {inst} of [...members].sort((a,b)=>a.inst.rarity-b.inst.rarity)){
+   const q=evolutionQualityPoint(inst),gain=Math.min(need,4-q);
+   if(!gain)continue;
+   swaps.push(escape(def(inst).name)+' → '+window.Ashen060Quality.NEW[q+gain]+' (+'+gain+' pkt)');
+   need-=gain;
+   if(!need)break;
+  }
+  if(!need&&swaps.length)hint='Do '+target+' wystarczy wymiana w obrębie zestawu. Przykład · '+swaps.join(' · ')+'.';
  }
  return '<div class="worn184"><b>Założone części · '+r.qualityPoints+' pkt jakości</b>'+members.map(({slot,inst})=>{
   const q=evolutionQualityPoint(inst),o=statsOf(inst);
-  return '<details class="piece184"><summary><span>'+escape(slotName(slot))+' · <strong style="color:'+rarity(inst).color+'">'+escape(o.name)+'</strong></span><b>'+q+' pkt</b></summary><div>'+rarity(inst).name+' · Ulepszenie +'+(Number(inst.upgrade)||0)+' · '+escape(statDetails(o))+'</div></details>';
+  return '<details class="piece184"><summary><span>'+escape(slotName(slot))+' · <strong style="color:'+rarity(inst).color+'">'+escape(o.name)+'</strong></span><b>'+q+' pkt</b></summary><div>'+rarity(inst).name+(inst.upgrade>0?' · Ulepszenie +'+inst.upgrade:'')+' · '+escape(statDetails(o))+'</div></details>';
  }).join('')+(hint?'<p>'+hint+'</p>':'')+'</div>';
 }
 function characterSetBonusInfo(r,category){
@@ -4929,13 +4955,13 @@ function bulkSearchMatches(inst,stats){
 }
 function bulkRarityRank(inst){
  const name=String(rarity(inst)?.name||'').toLocaleLowerCase('pl-PL');
- const names=['zwykły','ulepszony','rzadki','epicki','legendarny','mityczny'];
+ const names=window.Ashen060Quality.NEW.map(x=>x.toLocaleLowerCase('pl-PL'));
  const index=names.indexOf(name);
  return index>=0?index:99; // never silently include an unknown/new quality
 }
 function selectBulkByRarity(maxRank){
  const threshold=Number(maxRank);
- if(!Number.isInteger(threshold)||threshold<0||threshold>4)return;
+ if(!Number.isInteger(threshold)||threshold<0||threshold>3)return;
  bulkRarityThreshold=String(threshold);
  let added=0;
  state.inventory.forEach(inst=>{
@@ -5036,7 +5062,10 @@ function ashenMerchantRng(id,cycle,level){
 }
 function ashenMerchantOffer(id){
  const m=ashenMerchantState()[id],cycle=ashenMerchantCycle(id);
- if(m.cycle===cycle)return m;
+ if(m.cycle===cycle){
+  for(const offer of m.offers)if(offer.type==='equipment'&&offer.qualitySchema!=='ashen-v06')Object.assign(offer,modernGear185(offer));
+  return m;
+ }
  const rnd=ashenMerchantRng(id,cycle,m.level);
  const offers=[];
  if(id==='scrapper'){
@@ -5053,7 +5082,7 @@ function ashenMerchantOffer(id){
   for(let i=0;i<count&&catalog.length;i++){
    const d=catalog.splice(Math.floor(rnd()*catalog.length),1)[0];
    const qualityCap=id==='broker'?Math.min(3,Math.floor((m.level+1)/2)):Math.min(2,Math.floor(m.level/2));
-   const rarity=Math.floor(rnd()*(qualityCap+1));
+   const rarity=window.Ashen060Quality.legacyIndex06[Math.floor(rnd()*(qualityCap+1))];
    const isWeapon=['weapon','hand1','hand2'].includes(d.slot);
    const family=isWeapon?'weapon':d.slot==='extra'?'accessory':'clothing';
    // Używamy tylko istniejących rodzin modyfikatorów; nie tworzymy nowych bonusów.
@@ -5062,7 +5091,7 @@ function ashenMerchantOffer(id){
    const prefix=m.level>=3&&prefPool.length&&rnd()<(.13+m.level*.04)?prefPool[Math.floor(rnd()*prefPool.length)].id:null;
    const suffix=m.level>=4&&sufPool.length&&rnd()<(.10+m.level*.035)?sufPool[Math.floor(rnd()*sufPool.length)].id:null;
    const price=Math.round((id==='broker'?360:110)*(1+m.level*.45)*(1+rarity*1.35)*(prefix?1.4:1)*(suffix?1.4:1));
-   offers.push({key:'e'+i,type:'equipment',id:d.id,rarity,prefix,suffix,price,sold:false});
+   offers.push({key:'e'+i,type:'equipment',id:d.id,...window.Ashen060Quality.gearQuality(rarity),prefix,suffix,price,sold:false});
   }
  }
  if(id==='broker'&&m.level>=3)offers.push({key:'scheme',type:'scheme',quantity:1+m.level-3,price:700*m.level,sold:false});
@@ -5082,7 +5111,7 @@ function ashenMerchantPreviewInstance(id,key){
  if(!Object.prototype.hasOwnProperty.call(ASHEN_MERCHANTS,id))return null;
  const offer=ashenMerchantOffer(id).offers.find(x=>x.key===key);
  if(!offer||offer.type!=='equipment'||!items.some(x=>x.id===offer.id))return null;
- return {id:offer.id,rarity:Number(offer.rarity)||0,prefix:offer.prefix||undefined,suffix:offer.suffix||undefined,upgrade:0,locked:false,uid:'shop-preview-'+id+'-'+key};
+ return {id:offer.id,...window.Ashen060Quality.gearQuality(offer.rarity),prefix:offer.prefix||undefined,suffix:offer.suffix||undefined,upgrade:0,locked:false,uid:'shop-preview-'+id+'-'+key};
 }
 function ashenMerchantBuy(id,key){
  if(!Object.prototype.hasOwnProperty.call(ASHEN_MERCHANTS,id))return;
@@ -5101,7 +5130,7 @@ function ashenMerchantBuy(id,key){
  }else if(o.type==='scheme'){
   state.schematics=(Number(state.schematics)||0)+o.quantity;
  }else{
-  state.inventory.push({uid:'merchant-'+Date.now()+'-'+Math.floor(Math.random()*1e8),id:o.id,rarity:o.rarity,prefix:o.prefix||undefined,suffix:o.suffix||undefined,upgrade:0,locked:o.rarity>=3});
+  state.inventory.push({uid:'merchant-'+Date.now()+'-'+Math.floor(Math.random()*1e8),id:o.id,...window.Ashen060Quality.gearQuality(o.rarity),prefix:o.prefix||undefined,suffix:o.suffix||undefined,upgrade:0,locked:o.rarity>=3});
  }
  message='Transakcja zakończona. Towar trafił do '+(o.type==='equipment'?'Ekwipunku.':'Magazynu.');
  save();render();
@@ -5133,7 +5162,7 @@ function ashenMerchantView(){
  const shops=ashenMerchantState(),id=ashenMerchantSelected,cfg=ASHEN_MERCHANTS[id],m=ashenMerchantOffer(id);
  const tabs=Object.entries(ASHEN_MERCHANTS).map(([k,v])=>'<button type="button" class="ashen-merchant-tab '+(k===id?'active':'')+'" aria-pressed="'+(k===id)+'" data-merchant-select="'+k+'"><span>'+v.icon+' '+escape(v.name)+'</span><small>POZIOM '+shops[k].level+' / 5</small></button>').join('');
  const offers=m.offers.map(o=>{
-  const label=o.type==='material'?materialLabels[o.id]+' × '+o.quantity:o.type==='scheme'?'Schematy przedwojenne × '+o.quantity:(()=>{try{return statsOf({id:o.id,rarity:o.rarity,prefix:o.prefix,suffix:o.suffix,upgrade:0})?.name||item(o.id)?.name||o.id}catch{return item(o.id)?.name||o.id}})();
+  const label=o.type==='material'?materialLabels[o.id]+' × '+o.quantity:o.type==='scheme'?'Schematy przedwojenne × '+o.quantity:(()=>{try{return statsOf({id:o.id,...window.Ashen060Quality.gearQuality(o.rarity),prefix:o.prefix,suffix:o.suffix,upgrade:0})?.name||item(o.id)?.name||o.id}catch{return item(o.id)?.name||o.id}})();
   const materialArts={scrap:'scrap',czesci:'parts',tworzywo:'chemicals',elektronika:'electronics',tkanina:'fabric',skora:'leather',food:'food',water:'water',medical:'medical'};
   const art=o.type==='equipment'?itemArtUrl(item(o.id)):o.type==='scheme'?'./assets/storage-v3/schematics.webp':materialArts[o.id]?'./assets/storage-v3/'+materialArts[o.id]+'.webp':null;
   const preview=o.type==='equipment'?ashenMerchantPreviewInstance(id,o.key):null;
@@ -5669,7 +5698,7 @@ function zLabGenerate(id,qualities){
  const backup={inventory:structuredClone(state.inventory),equip:structuredClone(state.equip)};
  const generated=cfg.ids.map((itemId,i)=>{
   const base=item(itemId);if(!base)throw Error('Brak przedmiotu w katalogu: '+itemId);
-  return {uid:'zlab-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2),id:itemId,rarity:qualities[i],prefix:id,suffix:null,upgrade:0,locked:true,labGenerated:true};
+  return {uid:'zlab-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2),id:itemId,...window.Ashen060Quality.gearQuality(qualities[i]),prefix:id,suffix:null,upgrade:0,locked:true,labGenerated:true};
  });
  state.labSetBackup=backup;
  for(let i=0;i<3;i++){state.inventory.push(generated[i]);state.equip[cfg.slots[i]]=generated[i].uid}
@@ -5684,7 +5713,7 @@ function zLabRestore(){
  const b=state.labSetBackup;
  if(!Array.isArray(b.inventory)||!b.equip||typeof b.equip!=='object')throw Error('Kopia testowa jest nieprawidłowa — nie usunięto danych.');
  if(!confirm('Zakończyć test i przywrócić cały poprzedni ekwipunek oraz sloty? Zmiany ekwipunku wykonane podczas testu nie zostaną zachowane.'))return;
- state.inventory=b.inventory;state.equip=b.equip;delete state.labSetBackup;
+ state.inventory=b.inventory;convertGear185(state);state.equip=b.equip;delete state.labSetBackup;
  message='Przywrócono ekwipunek Testera sprzed eksperymentu.';save();render();
 }
 
@@ -5851,7 +5880,7 @@ function inventory(){
  const selectedOutsideView=selectedForBulk.length-selectedInView;
  const availableAll=state.inventory.filter(eligibleForBulk).length;
  const bulkUi=`<details class="bulk-panel inventory-bulk-panel ashen-v40-bulk" ${selectedForBulk.length?'open':''}><summary class="ashen-v40-bulk-summary"><strong>▤ Operacje zbiorcze</strong><span id="ashen-v43-bulk-count" aria-live="polite">Zaznaczono ${selectedForBulk.length} · Na stronie ${selectedInView}/${eligibleShown.length} · Dostępne łącznie ${availableAll}</span></summary><div class="ashen-v40-bulk-body">
- <div class="ashen-v41-safe-selection"><label for="ashen-v41-rarity">Zaznacz łupy według jakości</label><select id="ashen-v41-rarity" class="input"><option value="0" ${bulkRarityThreshold==='0'?'selected':''}>Tylko zwykłe</option><option value="1" ${bulkRarityThreshold==='1'?'selected':''}>Zwykłe i ulepszone</option><option value="2" ${bulkRarityThreshold==='2'?'selected':''}>Do rzadkich włącznie</option><option value="3" ${bulkRarityThreshold==='3'?'selected':''}>Do epickich włącznie</option><option value="4" ${bulkRarityThreshold==='4'?'selected':''}>Do legendarnych włącznie</option></select><button type="button" data-action="bulk-rarity-select">Zaznacz do przeglądu</button><small>Dotyczy aktualnej kategorii i wyszukiwarki. Nie zaznacza założonych, zabezpieczonych ani zapisanych w presetach. Nic nie usuwa automatycznie.</small></div>
+ <div class="ashen-v41-safe-selection"><label for="ashen-v41-rarity">Zaznacz łupy według jakości</label><select id="ashen-v41-rarity" class="input"><option value="0" ${bulkRarityThreshold==='0'?'selected':''}>Tylko zwykłe</option><option value="1" ${bulkRarityThreshold==='1'?'selected':''}>Do rzadkich włącznie</option><option value="2" ${bulkRarityThreshold==='2'?'selected':''}>Do epickich włącznie</option><option value="3" ${bulkRarityThreshold==='3'?'selected':''}>Do legendarnych włącznie</option></select><button type="button" data-action="bulk-rarity-select">Zaznacz do przeglądu</button><small>Dotyczy aktualnej kategorii i wyszukiwarki. Nie zaznacza założonych, zabezpieczonych ani zapisanych w presetach. Nic nie usuwa automatycznie.</small></div>
  <div class="actions"><button type="button" class="ashen-v44-selection-toggle" data-action="bulk-show-selected" ${selectedForBulk.length||inventoryStatusFilter==='selected'?'':'disabled'}>${inventoryStatusFilter==='selected'?'Wróć do filtrów':`Pokaż zaznaczone (${selectedForBulk.length})`}</button><button data-action="bulk-visible" ${eligibleShown.length?'':'disabled'}>${allShown?'Odznacz na stronie':'Zaznacz wszystkie na stronie'} (${eligibleShown.length})</button><button data-action="bulk-all">Zaznacz wszystkie dostępne w zbrojowni</button><button data-action="bulk-clear">Odznacz wszystkie</button></div>
  <p class="small muted" id="ashen-v43-selection-outside" aria-live="polite">${selectedOutsideView>0?`${selectedOutsideView} zaznaczonych przedmiotów jest poza bieżącym widokiem. Operacja obejmie wszystkie ${selectedForBulk.length} zaznaczone. Użyj „Odznacz wszystkie”, aby wyczyścić wybór.`: 'Operacja obejmuje wszystkie zaznaczone przedmioty.'}</p>
  <p class="ashen-v45-selection-quality" aria-live="polite"><strong>Jakości faktycznie zaznaczonych:</strong> ${bulkSelectedQualitySummary(selectedForBulk)}</p>
@@ -6104,6 +6133,7 @@ if(typeof state.factionTestPackGranted!=='boolean')state.factionTestPackGranted=
   if(!Number.isInteger(inst.upgrade)||inst.upgrade<0||inst.upgrade>5)inst.upgrade=0;
   if(typeof inst.locked!=='boolean')inst.locked=Number(inst.rarity)>=3;
  }
+ convertGear185(state);
  normalizeEquip();
  reconcileArtifactStock();
  bulkSelected.clear();selectedUid=null;workshopUid=null;
@@ -6221,7 +6251,7 @@ function pvpSnapshot(profileSave){
  // No mutations of player saves or equipment; the temporary state is always restored.
  const previous=state;
  try{
-  state=profileSave;
+  state={...profileSave};convertGear185(state);
   const a=attrs(), attacks=heroAttacks().map(x=>({hand:x.hand,power:x.power,weapon:{...x.weapon}}));
   const d=heroDefense();
   // Synchronizacja v0.4.8.3: sam opis aktywnych rodzin i efektów X/Y/Z.
@@ -6854,7 +6884,7 @@ document.addEventListener('click',e=>{
  else if(preset==='clear'){setPlanner.clothing=Array(6).fill('none');setPlanner.accessories=Array(3).fill('none')}
  saveSetPlan();setPlannerOpen=true;render();
 });
-document.addEventListener('change',e=>{if(e.target?.id==='ashen-v41-rarity'){if(['0','1','2','3','4'].includes(e.target.value))bulkRarityThreshold=e.target.value;return}if(e.target.closest?.('.weapon-lab-config')){weaponLabReadControls();return}if(e.target.dataset.inventoryStatus!==undefined){const valid=['all','available','equipped','unequipped','locked','presets','selected'];if(valid.includes(e.target.value)){if(e.target.value==='selected'){if(inventoryStatusFilter!=='selected')inventoryShowSelected();}else{inventoryStatusFilter=e.target.value;inventoryPreSelectionView=null;render();}}return}if(e.target.dataset.inventorySort!==undefined){if(INVENTORY_SORTS.some(([id])=>id===e.target.value)){state.inventorySort=e.target.value;save();render()}return}if(e.target.id==='ashen-import-file'){const file=e.target.files?.[0];if(file)importSaveFile(file);return}if(e.target.dataset.bulkUid){const uid=e.target.dataset.bulkUid;const inst=instance(uid);if(e.target.checked&&eligibleForBulk(inst))bulkSelected.add(uid);else bulkSelected.delete(uid);render();return}if(e.target.name==='dominantHand'){state.dominantHand=e.target.value;return}if(e.target.name==='gender'&&['male','female'].includes(e.target.value)){let n=$('hero-name')?.value;state.gender=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='storyOrigin'&&storyOrigins[e.target.value]){let n=$('hero-name')?.value;state.storyOrigin=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='origin'&&origins[e.target.value]){let n=$('hero-name')?.value;state.origin=e.target.value;render();if(n)$('hero-name').value=n}});window.ASHEN_FORCE_RENDER=render;
+document.addEventListener('change',e=>{if(e.target?.id==='ashen-v41-rarity'){if(['0','1','2','3'].includes(e.target.value))bulkRarityThreshold=e.target.value;return}if(e.target.closest?.('.weapon-lab-config')){weaponLabReadControls();return}if(e.target.dataset.inventoryStatus!==undefined){const valid=['all','available','equipped','unequipped','locked','presets','selected'];if(valid.includes(e.target.value)){if(e.target.value==='selected'){if(inventoryStatusFilter!=='selected')inventoryShowSelected();}else{inventoryStatusFilter=e.target.value;inventoryPreSelectionView=null;render();}}return}if(e.target.dataset.inventorySort!==undefined){if(INVENTORY_SORTS.some(([id])=>id===e.target.value)){state.inventorySort=e.target.value;save();render()}return}if(e.target.id==='ashen-import-file'){const file=e.target.files?.[0];if(file)importSaveFile(file);return}if(e.target.dataset.bulkUid){const uid=e.target.dataset.bulkUid;const inst=instance(uid);if(e.target.checked&&eligibleForBulk(inst))bulkSelected.add(uid);else bulkSelected.delete(uid);render();return}if(e.target.name==='dominantHand'){state.dominantHand=e.target.value;return}if(e.target.name==='gender'&&['male','female'].includes(e.target.value)){let n=$('hero-name')?.value;state.gender=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='storyOrigin'&&storyOrigins[e.target.value]){let n=$('hero-name')?.value;state.storyOrigin=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='origin'&&origins[e.target.value]){let n=$('hero-name')?.value;state.origin=e.target.value;render();if(n)$('hero-name').value=n}});window.ASHEN_FORCE_RENDER=render;
 // Background cloud-save completion must not rebuild inventory or an open item dialog.
 // Local actions and actual mission completion still use the normal render path.
 window.ASHEN_RENDER_AFTER_AUTOSAVE=()=>{
