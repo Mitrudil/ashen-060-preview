@@ -1222,7 +1222,7 @@ function updateSetPlannerDisplay(){
 
 // ASHEN v0.4.7.9 — izolowane laboratorium arytmetyki Ewolucji Setów 0.5.
 // To NIE jest silnik walki. Opisy efektów Y/Z pochodzą ze specyfikacji i NIE są wywoływane w fight().
-const EVOLUTION_V05_FAMILIES=[{"kind":"Odzież","name":"Wzmocniony","stat":"PŻ","formula":"PŻ maks. +20 + Q","y":"Osłona startowa: 10 + 2 × Q PŻ","z":"Drugi oddech: odzysk 10% maks. PŻ; raz na walkę"},{"kind":"Odzież","name":"Pancerny","stat":"Pancerz","formula":"Pancerz +3 + Q","y":"Redukcja fizyczna 3%","z":"Niezłomna płyta: 35% redukcji jednego trafienia; raz na walkę"},{"kind":"Odzież","name":"Elastyczny","stat":"Unik (pkt)","formula":"Unik +3 + Q pkt (1 pkt = 0,25 p.p.)","y":"Po uniku następny atak +8 celności","z":"Kontratak: następny atak +8% obrażeń; maks. 1/2 rundy"},{"kind":"Odzież","name":"Zwinny","stat":"Inicjatywa","formula":"Inicjatywa +2 + Q","y":"Pierwsze 2 rundy: +6 celności","z":"Pierwsze trafienie w walce: +12% obrażeń"},{"kind":"Odzież","name":"Lekki","stat":"Celność","formula":"Celność +2 + Q","y":"Po chybieniu: +6 celności dla następnego ataku","z":"Seria: 2. i następne trafienie w rundzie +4% obrażeń; maks. 2 razy/rundę"},{"kind":"Odzież","name":"Odporny","stat":"Ochrona krytyczna (pkt)","formula":"Ochrona krytyczna +2 + Q pkt (1 pkt = 0,5 p.p. redukcji premii krytyka)","y":"Po otrzymaniu krytyka: 3% redukcji obrażeń przez 1 rundę","z":"Raz na walkę: zmniejsz dodatkowe obrażenia jednego krytyka o 40%"},{"kind":"Odzież","name":"Tropicielski","stat":"Precyzja krytyczna (pkt)","formula":"Precyzja krytyczna +2 + Q pkt (1 pkt = 0,25 p.p. szansy na krytyk)","y":"Obrażenia krytyczne +8%","z":"Oznaczenie celu: następny krytyk +10% obrażeń; maks. raz / 3 rundy"},{"kind":"Odzież","name":"Żelazny","stat":"Siła uderzenia (pkt)","formula":"Siła uderzenia +2 + Q pkt (1 pkt = 0,25% obrażeń)","y":"Przebicie pancerza +4","z":"Miażdżący cios: +8% obrażeń przeciw pancerzowi; raz / 3 rundy"},{"kind":"Odzież","name":"Wartowniczy","stat":"Wytężenie (pkt)","formula":"Wytężenie +2 + Q pkt (1 pkt = 2 PŻ)","y":"Od rundy 5: 4% redukcji otrzymywanych obrażeń","z":"Ostatni bastion: osłona 15% maks. PŻ przy spadku poniżej 25%; raz na walkę"},{"kind":"Odzież","name":"Nomadyczny","stat":"Mobilność (pkt)","formula":"Mobilność +2 + Q pkt (1 pkt = 0,25 p.p. uniku i 0,25 celności)","y":"Po chybieniu: następny atak +6% obrażeń","z":"Instynkt: po utracie 20% maks. PŻ w jednej rundzie następne trafienie +10% obrażeń; raz / 3 rundy"},{"kind":"Akcesoria","name":"Techniczny","stat":"Analiza (pkt)","formula":"Analiza +2 + Q pkt (1 pkt = 1 przebicia pancerza)","y":"Inteligencja +3","z":"Skan: pierwsze 2 udane trafienia ignorują 8% pancerza"},{"kind":"Akcesoria","name":"Spostrzegawczy","stat":"Tropienie (pkt)","formula":"Tropienie +2 + Q pkt (1 pkt = 1 celności)","y":"Percepcja +3","z":"Oznaczenie: kolejne trafienie +8% obrażeń; maks. 1/rundę"},{"kind":"Akcesoria","name":"Przekonujący","stat":"Wpływy (pkt)","formula":"Wpływy +2 + Q pkt (1 pkt = 1% ceny sprzedaży)","y":"Charyzma +3","z":"Autorytet: +3 celności sojusznikom w Ekspedycji / solo +3 własnej celności"},{"kind":"Akcesoria","name":"Refleksyjny","stat":"Refleks (pkt)","formula":"Refleks +2 + Q pkt (1 pkt = 0,25 p.p. uniku)","y":"Zręczność +3","z":"Po uniku następny trafiony atak +4 przebicia; maks. 1/rundę"},{"kind":"Akcesoria","name":"Wszechstronny","stat":"Przetrwanie (pkt)","formula":"Przetrwanie +2 + Q pkt (1 pkt = 2 PŻ)","y":"Wytrzymałość +2","z":"Osłona 10% maks. PŻ po utracie >=25% maks. PŻ w 1 rundzie; raz na walkę"},{"kind":"Odzież","name":"Odkrywczy","stat":"Szczęście","formula":"Szczęście: za 3–6 części, na podstawie średniej jakości","y":"Wyższa jakość zwiększa premię","z":"Brak dodatkowego efektu walki"},{"kind":"Akcesoria","name":"Zdobywczy","stat":"Szczęście","formula":"Szczęście: +6 + 2 × suma jakości (tylko 3/3)","y":"Wyższa jakość zwiększa premię","z":"Brak dodatkowego efektu walki"}];
+const EVOLUTION_V05_FAMILIES=[{"kind":"Odzież","name":"Wzmocniony","stat":"PŻ","formula":"PŻ maks. +20 + Q","y":"Osłona startowa: 10 + 2 × Q PŻ","z":"Drugi oddech: odzysk 10% maks. PŻ; raz na walkę"},{"kind":"Odzież","name":"Pancerny","stat":"Pancerz","formula":"Pancerz +3 + Q","y":"Redukcja fizyczna 3%","z":"Niezłomna płyta: 35% redukcji jednego trafienia; raz na walkę"},{"kind":"Odzież","name":"Elastyczny","stat":"Unik (pkt)","formula":"Unik +3 + Q pkt (1 pkt = 0,25 p.p.)","y":"Po uniku następny atak +8 celności","z":"Kontratak: następny atak +8% obrażeń; maks. 1/2 rundy"},{"kind":"Odzież","name":"Zwinny","stat":"Inicjatywa","formula":"Inicjatywa +2 + Q","y":"Pierwsze 2 rundy: +6 celności","z":"Pierwsze trafienie w walce: +12% obrażeń"},{"kind":"Odzież","name":"Lekki","stat":"Celność","formula":"Celność +2 + Q","y":"Po chybieniu: +6 celności dla następnego ataku","z":"Drugie i trzecie trafienie w każdej rundzie zadają o 4% więcej obrażeń."},{"kind":"Odzież","name":"Odporny","stat":"Ochrona krytyczna (pkt)","formula":"Ochrona krytyczna +2 + Q pkt (1 pkt = 0,5 p.p. redukcji premii krytyka)","y":"Po otrzymaniu krytyka: 3% redukcji obrażeń przez 1 rundę","z":"Raz na walkę: zmniejsz dodatkowe obrażenia jednego krytyka o 40%"},{"kind":"Odzież","name":"Tropicielski","stat":"Precyzja krytyczna (pkt)","formula":"Precyzja krytyczna +2 + Q pkt (1 pkt = 0,25 p.p. szansy na krytyk)","y":"Obrażenia krytyczne +8%","z":"Oznaczenie celu: następny krytyk +10% obrażeń; maks. raz / 3 rundy"},{"kind":"Odzież","name":"Żelazny","stat":"Siła uderzenia (pkt)","formula":"Siła uderzenia +2 + Q pkt (1 pkt = 0,25% obrażeń)","y":"Przebicie pancerza +4","z":"Miażdżący cios: +8% obrażeń przeciw pancerzowi; raz / 3 rundy"},{"kind":"Odzież","name":"Wartowniczy","stat":"Wytężenie (pkt)","formula":"Wytężenie +2 + Q pkt (1 pkt = 2 PŻ)","y":"Od rundy 5: 4% redukcji otrzymywanych obrażeń","z":"Ostatni bastion: osłona 15% maks. PŻ przy spadku poniżej 25%; raz na walkę"},{"kind":"Odzież","name":"Nomadyczny","stat":"Mobilność (pkt)","formula":"Mobilność +2 + Q pkt (1 pkt = 0,25 p.p. uniku i 0,25 celności)","y":"Po chybieniu: następny atak +6% obrażeń","z":"Instynkt: po utracie 20% maks. PŻ w jednej rundzie następne trafienie +10% obrażeń; raz / 3 rundy"},{"kind":"Akcesoria","name":"Techniczny","stat":"Analiza (pkt)","formula":"Analiza +2 + Q pkt (1 pkt = 1 przebicia pancerza)","y":"Inteligencja +3","z":"Skan: pierwsze 2 udane trafienia ignorują 8% pancerza"},{"kind":"Akcesoria","name":"Spostrzegawczy","stat":"Tropienie (pkt)","formula":"Tropienie +2 + Q pkt (1 pkt = 1 celności)","y":"Percepcja +3","z":"Oznaczenie: kolejne trafienie +8% obrażeń; maks. 1/rundę"},{"kind":"Akcesoria","name":"Przekonujący","stat":"Wpływy (pkt)","formula":"Wpływy +2 + Q pkt (1 pkt = 1% ceny sprzedaży)","y":"Charyzma +3","z":"Autorytet: +3 celności sojusznikom w Ekspedycji / solo +3 własnej celności"},{"kind":"Akcesoria","name":"Refleksyjny","stat":"Refleks (pkt)","formula":"Refleks +2 + Q pkt (1 pkt = 0,25 p.p. uniku)","y":"Zręczność +3","z":"Po uniku następny trafiony atak +4 przebicia; maks. 1/rundę"},{"kind":"Akcesoria","name":"Wszechstronny","stat":"Przetrwanie (pkt)","formula":"Przetrwanie +2 + Q pkt (1 pkt = 2 PŻ)","y":"Wytrzymałość +2","z":"Jeśli w jednej rundzie stracisz co najmniej 25% maksymalnych PŻ, otrzymasz osłonę równą 10% maksymalnych PŻ. Efekt działa raz na walkę."},{"kind":"Odzież","name":"Odkrywczy","stat":"Szczęście","formula":"Szczęście: za 3–6 części, na podstawie średniej jakości","y":"Wyższa jakość zwiększa premię","z":"Brak dodatkowego efektu walki"},{"kind":"Akcesoria","name":"Zdobywczy","stat":"Szczęście","formula":"Szczęście: +6 + 2 × suma jakości (tylko 3/3)","y":"Wyższa jakość zwiększa premię","z":"Brak dodatkowego efektu walki"}];
 const EVOLUTION_V05_KEY='ashen-evolution-lab-v0479';
 const EVOLUTION_V05_QUALITY=['Zwykły','Ulepszony','Rzadki','Epicki','Legendarny'];
 const EVOLUTION_V05_CLASSES=['Biała 1R','Biała 2R','Palna 1R','Palna 2R','Dystansowa 2R','Technologiczna 2R'];
@@ -1410,17 +1410,21 @@ function characterSetBonusInfo(r,category){
  const family=EVOLUTION_V05_FAMILIES.find(x=>x.kind===(clothing?'Odzież':'Akcesoria')&&x.name===r.name);
  if(!cfg)return '';
  const max=clothing?6:3,counts=clothing?[3,4,5,6]:[3];
+ const current=r.active?setEngineEffects().active.find(x=>x.id===r.id&&x.category===category):null;
  const tierHtml=(n,tier)=>{
   const qualities=tier===1?Array(n).fill(0):characterSetQualitySample(n,tier===2?7:10);
   const result=evolutionSetFromQuality(r.id,category,qualities);
   if(!result)return '<span class="small muted">Brak danych</span>';
   const effects=setEffectChips(result.effects,'preview');
   const minimum=tier===1?'Zwykła jakość':`Suma jakości od ${Math.ceil((tier===2?7:10)*n/3)} pkt`;
-  return `<div class="ashen-281-v16-tier-sample${r.active&&r.count===n&&r.level===tier?' tier18':''}"><small>${escape(minimum)}</small><div class="ashen-281-v16-info-effects">${effects}</div></div>`;
+  if(r.active&&r.count===n&&r.level===tier){
+   const goal=tier===1?Math.ceil(7*n/3):tier===2?Math.ceil(10*n/3):4*n;
+   return `<div class="ashen-281-v16-tier-sample tier18"><b>Twoja premia · ${r.qualityPoints}/${goal} pkt jakości</b><div class="ashen-281-v16-info-effects">${setEffectChips(current?.effects||r.effects)}</div><small>Minimum dla progu</small><div class="ashen-281-v16-info-effects">${effects}</div></div>`;
+  }
+  return `<div class="ashen-281-v16-tier-sample"><small>${escape(minimum)}</small><div class="ashen-281-v16-info-effects">${effects}</div></div>`;
  };
  const rows=counts.map(n=>`<div class="ashen-281-v16-bonus-row"><strong>${n}/${max}</strong><div><span class="ashen-281-v16-row-label">Synergia</span>${tierHtml(n,1)}</div><div><span class="ashen-281-v16-row-label">Wzmocnienie</span>${tierHtml(n,2)}</div><div><span class="ashen-281-v16-row-label">Mistrzostwo</span>${tierHtml(n,3)}</div></div>`).join('');
  const active=r.active?['','Synergia','Wzmocnienie','Mistrzostwo'][r.level]:'Brakuje '+(3-r.count)+(r.count===2?' elementu':' elementów')+' do aktywacji';
- const current=r.active?setEngineEffects().active.find(x=>x.id===r.id&&x.category===category):null;
  return `<button type="button" class="ashen-281-v16-2-info-button" data-set-info-trigger="${escape(r.id)}" aria-label="Wszystkie premie zestawu ${escape(r.name)}" aria-expanded="false" title="Wszystkie premie tego zestawu"><span aria-hidden="true">i</span></button>
  <template class="ashen-281-v16-2-info-template"><div class="ashen-281-v16-set-details"><header>${characterSetBadge(r.id,category)}<div><strong>Założono ${r.count}/${max} · ${escape(active)}</strong><small>${escape(cfg.description||'')} · ${clothing?'Odzież 3–6/6':'Akcesoria 3/3'}</small>${r.active?`<div class="v8-earned">${setEffectChips(current?.effects||r.effects)}</div><p class="progress18">${quality18(r)}</p>`:''}</div></header>
   <p>${clothing?'Każda kolejna część zwiększa bazowy efekt.':'Efekty działają wyłącznie po założeniu wszystkich trzech akcesoriów.'}</p>
@@ -1442,7 +1446,7 @@ function characterSetOverviewCard(r,category){
    <div class="ashen-281-v5-set-slots" aria-label="Założone części: ${r.count} z ${max}">${slots}</div>
    <p class="ashen-281-v5-set-status">${active?'✓':'◇'} ${escape(tier)}</p>
    ${active?`<div class="ashen-281-v5-effect-chips">${effect}</div><p class="ashen-281-v5-quality">${escape(quality18(r))}</p>`:
-     `<p class="ashen-281-v5-set-hint">${clothing?'Premia działa od 3 zgodnych części':'Premia działa wyłącznie przy 3/3'}. Brakujące części nie zwiększają aktualnych statystyk.</p>`}
+     `<p class="ashen-281-v5-set-hint">${clothing?'Premia działa od 3 zgodnych części':'Premia działa wyłącznie przy 3/3'}.</p>`}
   </article>`;
 }
 // Build 281 V16.4: custom accessible overlay, WITHOUT native showModal() scroll locking.
@@ -1598,7 +1602,7 @@ function artifactFamilyInfoCardsHtml(sources){
    const activeBonuses=g.active===6?g.cfg?.at6:g.active===3?g.cfg?.at3:null;
    const plan=window.Ashen248FamilyDesign?.[g.family];
    const familySources=sources.filter(src=>src.family===g.family);
-   return `<article class="ashen-281-v5-set-card ashen-281-v22-family-card ${g.active?'is-active':'is-inactive'}"><div class="ashen-281-v5-set-title"><span class="ashen-281-v5-set-badge ashen-281-v24-badge is-family" aria-hidden="true">${ashenFamilyBadge(g.family)}</span><div><strong>${escape(g.family)}</strong><small>Rodzina artefaktów</small></div><b>${g.count}/6 · moc ${g.averagePower.toFixed(2).replace('.',',')}</b><button type="button" class="ashen-281-v16-2-info-button" data-artifact-family-info-trigger aria-label="Szczegóły rodziny artefaktów ${escape(g.family)}" aria-expanded="false" title="Szczegóły tej rodziny"><span aria-hidden="true">i</span></button></div><div class="ashen-281-v5-set-slots" aria-label="Osadzone artefakty: ${g.count} z 6">${Array.from({length:6},(_,i)=>`<span class="${i<g.count?'is-owned':''}" aria-hidden="true"></span>`).join('')}</div><p class="ashen-281-v5-set-status">${g.active?'✓':'◇'} ${escape(status)}</p>${activeBonuses?`<div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(activeBonuses,'active',g.averagePower)}</div>`:'<p class="ashen-281-v5-set-hint">Rezonans działa od 3 egzemplarzy tej samej rodziny — również identycznych.</p>'}<template class="ashen-281-v16-2-info-template"><div class="ashen-281-v22-family-dialog"><header><div class="ashen-281-v22-family-mark ashen-281-v24-badge is-family">${ashenFamilyBadge(g.family)}</div><div><small>Osadzone ${g.count}/6</small><br><b>${escape(status)}</b></div></header>${plan?`<p class="ashen-281-v22-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v22-family-grid"><div class="ashen-281-v22-family-box ${g.active===3?'is-active':''}"><strong>Rezonans 3/6 ${g.active===3?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at3,g.active===3?'active':'potential',g.averagePower)}</div></div><div class="ashen-281-v22-family-box ${g.active===6?'is-active':''}"><strong>Rezonans 6/6 ${g.active===6?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at6,g.active===6?'active':'potential',g.averagePower)}</div></div></div><h4>Premie z osadzonych artefaktów</h4>${artifactEquippedListHtml(familySources,true)}<p class="ashen-281-v22-family-footnote">Do rezonansu liczy się sześć najmocniejszych artefaktów rodziny w założonym wyposażeniu, także identycznych. Ich średnia moc wpływa na premię. Próg 6/6 zastępuje 3/6. Rezonans działa tylko w lokalnych walkach PvE.</p></div></template></article>`;
+   return `<article class="ashen-281-v5-set-card ashen-281-v22-family-card ${g.active?'is-active':'is-inactive'}"><div class="ashen-281-v5-set-title"><span class="ashen-281-v5-set-badge ashen-281-v24-badge is-family" aria-hidden="true">${ashenFamilyBadge(g.family)}</span><div><strong>${escape(g.family)}</strong><small>Rodzina artefaktów</small></div><b>${g.count}/6 <small class="power183">Średnia moc ${g.averagePower.toLocaleString('pl-PL',{maximumFractionDigits:2})}/6</small></b><button type="button" class="ashen-281-v16-2-info-button" data-artifact-family-info-trigger aria-label="Szczegóły rodziny artefaktów ${escape(g.family)}" aria-expanded="false" title="Szczegóły tej rodziny"><span aria-hidden="true">i</span></button></div><div class="ashen-281-v5-set-slots" aria-label="Osadzone artefakty: ${g.count} z 6">${Array.from({length:6},(_,i)=>`<span class="${i<g.count?'is-owned':''}" aria-hidden="true"></span>`).join('')}</div><p class="ashen-281-v5-set-status">${g.active?'✓':'◇'} ${escape(status)}</p>${activeBonuses?`<div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(activeBonuses,'active',g.averagePower)}</div>`:'<p class="ashen-281-v5-set-hint">Rezonans działa od 3 egzemplarzy tej samej rodziny — również identycznych.</p>'}<template class="ashen-281-v16-2-info-template"><div class="ashen-281-v22-family-dialog"><header><div class="ashen-281-v22-family-mark ashen-281-v24-badge is-family">${ashenFamilyBadge(g.family)}</div><div><small>Osadzone ${g.count}/6</small><br><b>${escape(status)}</b></div></header>${plan?`<p class="ashen-281-v22-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v22-family-grid"><div class="ashen-281-v22-family-box ${g.active===3?'is-active':''}"><strong>Rezonans 3/6 ${g.active===3?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at3,g.active===3?'active':'potential',g.averagePower)}</div></div><div class="ashen-281-v22-family-box ${g.active===6?'is-active':''}"><strong>Rezonans 6/6 ${g.active===6?'· aktywny':'· nieaktywny'}</strong><div class="ashen-281-v5-effect-chips">${artifactResonanceBonusChips(g.cfg?.at6,g.active===6?'active':'potential',g.averagePower)}</div></div></div><h4>Premie z osadzonych artefaktów</h4>${artifactEquippedListHtml(familySources,true)}<p class="ashen-281-v22-family-footnote">Do rezonansu liczy się sześć najmocniejszych artefaktów rodziny w założonym wyposażeniu, także identycznych. Ich średnia moc wpływa na premię. Próg 6/6 zastępuje 3/6. Rezonans działa tylko w lokalnych walkach PvE.</p></div></template></article>`;
  }).join('')}</div>`;
 }
 function characterBonusesOverviewPanel(){
@@ -1608,17 +1612,17 @@ function characterBonusesOverviewPanel(){
  const artNames={armor:'Pancerz',hp:'PŻ',accuracy:'Celność',dodge:'Unik',end:'Wytrzymałość'};
  const artEffects=Object.entries(artifact.totals).filter(([,v])=>Number(v)!==0).map(([k,v])=>`<span class="ashen-257-effect is-earned">${escape(artNames[k]||k)} ${v>0?'+':''}${v}</span>`).join('');
  return `<section class="ashen-281-v5-bonuses" aria-label="Premie wyposażenia i artefaktów">
-  <div class="ashen-281-v5-bonuses-head"><span class="ashen-281-v5-eyebrow">WYPOSAŻENIE OCALAŁEGO</span><h3>Premie i rezonans</h3><p>W jednym miejscu zobaczysz, które bonusy faktycznie działają, a do których brakuje elementów.</p></div>
+  <div class="ashen-281-v5-bonuses-head"><span class="ashen-281-v5-eyebrow">WYPOSAŻENIE OCALAŁEGO</span><h3>Premie i rezonans</h3></div>
   ${ashenSectionHeading('clothing','ZESTAWY ODZIEŻY','Synergia od 3/6 · kolejne elementy rozwijają premie')}
   <div class="ashen-281-v5-set-grid clothes18">${clothes.map(r=>characterSetOverviewCard(r,'clothing')).join('')||'<p class="ashen-281-v5-empty">Brak założonych elementów należących do zestawów odzieży.</p>'}</div>
 
   ${ashenSectionHeading('accessories','ZESTAWY AKCESORIÓW','Pełen zestaw wymagany: 3/3')}
   <div class="ashen-281-v5-set-grid">${accessories.map(r=>characterSetOverviewCard(r,'accessories')).join('')||'<p class="ashen-281-v5-empty">Brak założonych akcesoriów należących do zestawów.</p>'}</div>
 
-  <details class="ashen-281-v5-total"><summary>Łączne premie zestawów po limitach <span>Rozwiń</span></summary>
+  <details class="ashen-281-v5-total"><summary>Aktywne premie zestawów <span>Rozwiń</span></summary>
     <div class="ashen-281-v5-effect-chips">${effects.length?setEffectChips(current.effects):'<span class="small muted">Brak aktywnych premii.</span>'}</div>
-    <p>To rzeczywisty wynik aktualnego wyposażenia. Bonusy z brakujących części nie są naliczane.</p></details>
-  ${ashenSectionHeading('artifacts','OSADZONE ARTEFAKTY','Premie i szczegóły osadzonych artefaktów znajdziesz przy rodzinach')}
+    </details>
+  ${ashenSectionHeading('artifacts','OSADZONE ARTEFAKTY')}
   <div class="ashen-281-v5-artifacts ashen-281-v25-artifacts">
    ${artifactFamilyInfoCardsHtml(wornArtifacts)}
    ${artifact.warnings.map(x=>`<p class="small muted">${escape(x)}</p>`).join('')}
@@ -3491,10 +3495,33 @@ function characterFigure(id=state.origin,gender=state.gender){return `./assets/c
 function companionVisual(id){return companionArt(id)}
 
 // Podsumowanie siły bojowej — wartości wyliczane tymi samymi regułami co walka.
+// Fixed PvE values for both the character sheet and attribute previews.
+// Conditional bonuses (round, target, dodge, miss) are resolved only in fight().
+function characterPveStats(a,attacks){
+ const se=setEngineEffects().effects,pet=companionId(),d=heroDefense();
+ const engine=window.Ashen250PveResonance,sim=window.Ashen249Resonance;
+ const tiers=engine?.snapshot(state.artifactStock||[],Object.values(state.equip||{}),window.Ashen060Catalog?.artifact_effects||[],sim,state.inventory||[])||{};
+ const type=w=>weaponStyle(w)==='firearm'?(w.slot==='hand2'?'firearm2':'firearm1'):weaponStyle(w);
+ const def=engine?.defense(tiers,sim,[...new Set(attacks.map(x=>type(x.weapon)))])||{};
+ const initiative=a.dex+(se.initiative||0)+(se.master_armor_agile===1?6:0);
+ const hawk=pet==='hawk'?petPower('hawk'):0,wolf=pet==='wolf'?petPower('wolf'):0;
+ function shot(x){
+  const w=x.weapon,rp=engine?.weapon(tiers,sim,type(w))||{};
+  const tuned=rp.perception?{...a,per:a.per+rp.perception}:a;
+  const base=weaponAccuracy(a,w),acc=weaponAccuracy(tuned,w)+hawk+(se.accuracy||0)+(rp.accuracy||0);
+  const crit=clamp(5+tuned.per*.5+(w.critPp||0)+(se.critChance||0),0,35);
+  const factor=1+(se.damagePct||0)/100+(rp.damagePct||0)/100+wolf/100;
+  const raw=weaponDamageRange(tuned,w,x.power);
+  const scale=n=>Math.max(1,Math.floor(n*factor));
+  return {low:scale(raw.low),high:scale(raw.high),base,acc,crit,weaponBonus:w.accuracy||0};
+ }
+ return {shot,initiative,critBonus:se.critDamagePct||0,extraHp:def.hp||0,
+  defense:{...d,hp:d.hp+(def.hp||0),armor:d.armor+(def.armor||0),dodge:d.dodge+(def.dodge||0)}};
+}
 function combatPanel(){
  // Tylko prezentacja: te same obliczenia obrażeń, kolejności ataków i obrony
  // co w istniejącym modelu PvE 0.6. Bez zmiany balansu i danych postaci.
- const a=attrs(),attacks=heroAttacks({combat060:true}),d=heroDefense();
+ const a=attrs(),attacks=heroAttacks({combat060:true}),stats=characterPveStats(a,attacks),d=stats.defense,init=stats.initiative;
  const armor=d.armor,dodge=d.dodge;
  const groups=[];
  for(const x of attacks){
@@ -3503,48 +3530,48 @@ function combatPanel(){
   else groups.push({weapon:x.weapon,hand:x.hand,extra:!!x.extra,power:x.power,count:1});
  }
  const summed=attacks.reduce((acc,x)=>{
-  const r=weaponDamageRange(a,x.weapon,x.power);
+  const r=stats.shot(x);
   acc.min+=r.low;acc.max+=r.high;
   acc.lowest=Math.min(acc.lowest,r.low);acc.highest=Math.max(acc.highest,r.high);
   return acc;
  },{min:0,max:0,lowest:Infinity,highest:0});
  const minHit=Number.isFinite(summed.lowest)?summed.lowest:0;
- const mainAcc=attacks.length?weaponAccuracy(a,attacks[0].weapon):0;
+ const mainAcc=attacks.length?stats.shot(attacks[0]).acc+(attacks[0].weapon.accuracy||0):0;
  const mainStyle=attacks.length?WEAPON_STYLES[weaponStyle(attacks[0].weapon)]:null;
  const fmt=x=>Number(x).toFixed(1).replace('.',',');
  const attackRows=groups.map((x)=>{
-  const w=x.weapon,style=WEAPON_STYLES[weaponStyle(w)],range=weaponDamageRange(a,w,x.power),acc=weaponAccuracy(a,w);
-  const crit=Math.round(Math.min(.35,.05+a.per*.005+(w.critPp||0)/100)*1000)/10;
-  return `<tr><td><strong>${escape(w.name)}</strong><small>${x.count} ${x.count===1?'atak':'ataków'} · ${x.hand==='right'?'prawa':'lewa'} ręka${x.extra?' · dodatkowe':''} · ${Math.round(x.power*100)}% mocy</small><small>${escape(style.label)}</small></td><td><strong>${range.low}–${range.high}</strong><small>za jeden atak</small></td><td><strong>${x.count}× (${range.low}–${range.high})</strong><small>${x.count*range.low}–${x.count*range.high} w serii</small></td><td>${fmt(acc)} pkt<small>celność bazowa</small></td><td>${fmt(crit)}%</td></tr>`;
+  const w=x.weapon,style=WEAPON_STYLES[weaponStyle(w)],range=stats.shot(x),{base,acc,crit,weaponBonus}=range;
+  const parts=`Baza ${fmt(base)}${acc!==base?' · premie '+(acc>base?'+':'')+fmt(acc-base):''}${weaponBonus?' · broń '+(weaponBonus>0?'+':'')+fmt(weaponBonus):''}`;
+  return `<tr><td><strong>${escape(w.name)}</strong><small>${x.count} ${x.count===1?'atak':'ataków'} · ${x.hand==='right'?'prawa':'lewa'} ręka${x.extra?' · dodatkowe':''} · ${Math.round(x.power*100)}% mocy</small><small>${escape(style.label)}</small></td><td><strong>${range.low}–${range.high}</strong><small>za jeden atak</small></td><td><strong>${x.count}× (${range.low}–${range.high})</strong><small>${x.count*range.low}–${x.count*range.high} w serii</small></td><td>${fmt(acc+weaponBonus)} pkt<small>${parts}</small></td><td>${fmt(crit)}%</td></tr>`;
  }).join('');
  return `<section class="ashen-combat-panel ashen-281-combat" aria-label="Siła bojowa">
   <div class="ashen-combat-heading"><div><h3>Siła bojowa</h3></div><span class="ashen-combat-attack-count">Ataki na rundę <strong>${attacks.length}</strong></span></div>
   <div class="ashen-281-combat-top" aria-label="Szybkie podsumowanie walki">
    <div class="ashen-281-combat-feature ashen-281-combat-feature-damage"><span class="ashen-281-combat-label">OBRAŻENIA SERII</span><strong>${summed.min}–${summed.max}</strong><small>Cała seria przed unikami i pancerzem wroga</small><i aria-hidden="true" class="combat18 c0"></i></div>
    <div class="ashen-281-combat-feature"><span class="ashen-281-combat-label">JEDNO TRAFIENIE</span><strong>${minHit}–${summed.highest}</strong><small>Od najsłabszego do najsilniejszego ataku w serii</small><i aria-hidden="true" class="combat18 c1"></i></div>
-   <div class="ashen-281-combat-feature"><span class="ashen-281-combat-label">PUNKTY ŻYCIA</span><strong>${maxHp()}</strong><small>Maksymalna liczba PŻ w walce</small><i aria-hidden="true" class="combat18 c2"></i></div>
+   <div class="ashen-281-combat-feature"><span class="ashen-281-combat-label">PUNKTY ŻYCIA</span><strong>${d.hp}</strong><small>Maksymalna liczba PŻ w walce</small><i aria-hidden="true" class="combat18 c2"></i></div>
    <div class="ashen-281-combat-feature"><span class="ashen-281-combat-label">PANCERZ</span><strong>${armor}</strong><small>Zmniejsza otrzymywane obrażenia</small><i aria-hidden="true" class="combat18 c3"></i></div>
   </div>
   <div class="ashen-281-combat-secondary ashen-281-v13-secondary" aria-label="Pozostałe parametry walki">
    <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c4"></i><div class="ashen-281-v13-combat-copy"><span>Uniki</span><strong>${fmt(dodge)} pkt</strong><small>Zwiększają szansę na uniknięcie ataku</small></div></div>
-   <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c5"></i><div class="ashen-281-v13-combat-copy"><span>Celność broni głównej</span><strong>${fmt(mainAcc)} pkt</strong><small>Pomaga trafić przeciwnika mimo jego uników</small></div></div>
-   <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c6"></i><div class="ashen-281-v13-combat-copy"><span>Inicjatywa</span><strong>${a.dex+1}–${a.dex+20}</strong><small>Wyższa wartość pomaga działać wcześniej</small></div></div>
-   <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c7"></i><div class="ashen-281-v13-combat-copy"><span>Obrażenia krytyczne</span><strong>×1,60</strong><small>Mnożnik obrażeń przy trafieniu krytycznym</small></div></div>
+   <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c5"></i><div class="ashen-281-v13-combat-copy"><span>Celność broni głównej</span><strong>${fmt(mainAcc)} pkt</strong><small>Wpływa na szansę trafienia przeciwnika</small></div></div>
+   <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c6"></i><div class="ashen-281-v13-combat-copy"><span>Inicjatywa</span><strong>${init+1}–${init+20}</strong><small>Wyższa wartość pomaga działać wcześniej</small></div></div>
+   <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c7"></i><div class="ashen-281-v13-combat-copy"><span>Obrażenia krytyczne</span><strong>×${((attacks[0]?.weapon.combatV2&&attacks[0].weapon.labCritMultiplier||1.6)*(1+stats.critBonus/100)).toFixed(2).replace(".",",")}</strong><small>Mnożnik krytyczny broni głównej</small></div></div>
   </div>
   <details class="ashen-281-combat-detail"><summary><span>Szczegóły ataków i broni</span><span class="ashen-281-combat-expand">▾</span></summary>
    <div class="ashen-combat-scroll"><table class="ashen-combat-table"><thead><tr><th>Broń i ataki</th><th>Jedno trafienie</th><th>Seria</th><th>Celność</th><th>Krytyk</th></tr></thead><tbody>${attackRows}</tbody></table></div>
    ${mainStyle?`<div class="ashen-combat-specialization"><strong>${escape(mainStyle.label)}</strong><span>${escape(mainStyle.desc)}</span></div>`:''}
-   <p class="ashen-combat-note">Każdy atak jest rozpatrywany osobno. Dodatkowe ataki oraz druga ręka mogą mieć obniżoną moc. W PvP wartości mogą się różnić.</p>
+   <p class="ashen-combat-note">Statystyki uwzględniają stałe premie w PvE. Efekty zależne od przebiegu walki pojawiają się w trakcie starcia. W PvP wartości mogą się różnić.</p>
   </details>
   <details class="ashen-281-combat-detail"><summary><span>Obrona i sposób liczenia statystyk</span><span class="ashen-281-combat-expand">▾</span></summary>
    <div class="ashen-281-combat-defense">
-    <div><span>Maksymalne PŻ</span><strong>${maxHp()}</strong></div><div><span>Pancerz łącznie</span><strong>${armor}</strong></div>
-    <div><span>Uniki</span><strong>${fmt(dodge)} pkt</strong></div><div><span>Redukcja od pancerza</span><strong>do ${Math.min(60,Math.max(0,armor))}%</strong></div>
+    <div><span>Maksymalne PŻ</span><strong>${d.hp}</strong></div><div><span>Pancerz łącznie</span><strong>${armor}</strong></div>
+    <div><span>Uniki</span><strong>${fmt(dodge)} pkt</strong></div><div><span>Redukcja od pancerza</span><strong>${fmt17(100*armor/(100+armor))}%</strong></div>
     <div><span>Premia pancerza z zestawów</span><strong>+${d.setArmor}%</strong></div><div><span>Wytrzymałość</span><strong>${a.end}</strong></div>
    </div>
-   <p class="ashen-combat-note"><strong>Inicjatywa:</strong> gra losuje liczbę od 1 do 20 i dodaje Zręczność (${a.dex}). Dlatego Twój zakres to ${a.dex+1}–${a.dex+20}.</p>
-   <p class="ashen-combat-note"><strong>Celność:</strong> gra porównuje celność broni z unikami przeciwnika. Szansa trafienia wynosi od 15 do 95%.</p>
-   <p class="ashen-combat-note"><strong>Pancerz:</strong> ogranicza obrażenia, maksymalnie o 60%. Panel pokazuje wartości przed rozstrzygnięciem konkretnej walki.</p>
+   <p class="ashen-combat-note"><strong>Inicjatywa:</strong> gra losuje liczbę od 1 do 20 i dodaje Zręczność (${a.dex})${init!==a.dex?" oraz premię do inicjatywy ("+fmt17(init-a.dex)+")":""}. Dlatego Twój zakres to ${init+1}–${init+20}.</p>
+   <p class="ashen-combat-note"><strong>Celność:</strong> im wyższa celność, tym łatwiej trafić przeciwnika. W PvE po udanym rzucie na trafienie wróg może jeszcze wykonać unik.</p>
+   <p class="ashen-combat-note"><strong>Pancerz:</strong> zmniejsza obrażenia. Podana redukcja zakłada, że przeciwnik nie przebija pancerza.</p>
   </details>
  </section>`;
 }
@@ -3552,7 +3579,7 @@ function combatPanel(){
 const ATTRIBUTE_HELP={
  str:'Najważniejsza dla ciężkiej broni białej (obrażenia i celność); wspiera obrażenia lekkiej broni białej. Nie wzmacnia bezpośrednio broni palnej.',
  dex:'Zwiększa uniki o 1,1 pkt na punkt oraz inicjatywę (k20 + Zręczność). Decyduje o celności lekkiej broni białej, pomaga ciężkiej, palnej i dystansowej; zwiększa obrażenia broni białej i dystansowej niepalnej.',
- end:'Każdy punkt dodaje 10 maksymalnych punktów życia; co 4 punkty zwiększa pancerz o 1.',
+ end:'Każdy punkt Wytrzymałości zwiększa bazową liczbę PŻ o 10. Co 4 punkty zyskujesz 1 punkt pancerza.',
  per:'Kluczowa dla broni palnej i dystansowej: zwiększa ich celność i obrażenia. Daje też 0,5 punktu procentowego szansy na trafienie krytyczne na punkt (maks. 35%).',
  int:'Obecnie służy jako atrybut wyposażenia i premii; bez bezpośredniego wpływu na aktualną symulację walki. Rozwój zdolności technicznych jest planowany.',
  cha:'Obecnie służy jako atrybut wyposażenia i premii; bez bezpośredniego wpływu na aktualną symulację walki. Handel i rozmowy są planowane.',
@@ -3564,25 +3591,23 @@ const ATTRIBUTE_HELP={
 function attributePreview18(key){
  const a=attrs(),b={...a,[key]:a[key]+1},rows=[];
  const add=(name,x,y)=>{if(x!==y)rows.push('<div>'+name+' <b>'+x+' → '+y+'</b></div>')};
+ const shots=heroAttacks({combat060:true}),before=characterPveStats(a,shots),after=characterPveStats(b,shots);
  if(key==='end'){
-  add('Maksymalne PŻ',maxHp(),hpForEndurance(b.end));
-  const arm=heroDefense().armor;
+  add('Maksymalne PŻ',before.defense.hp,hpForEndurance(b.end)+before.extraHp);
+  const arm=before.defense.armor;
   add('Pancerz',fmt17(arm),fmt17(arm+Math.floor(b.end/4)-Math.floor(a.end/4)));
  }
  if(key==='dex'){
-  const d=heroDefense().dodge;
-  add('Uniki',fmt17(d),fmt17(d+1.1));
-  add('Inicjatywa',a.dex+1+'–'+(a.dex+20),b.dex+1+'–'+(b.dex+20));
+  add('Uniki',fmt17(before.defense.dodge),fmt17(before.defense.dodge+1.1));
+  const order=t=>t.initiative+1+'–'+(t.initiative+20);
+  add('Inicjatywa',order(before),order(after));
  }
- if(['str','dex','per'].includes(key)){
-  const shots=heroAttacks({combat060:true});
-  const range=t=>{let lo=0,hi=0;for(const x of shots){const r=weaponDamageRange(t,x.weapon,x.power);lo+=r.low;hi+=r.high}return lo+'–'+hi};
-  add('Obrażenia serii',range(a),range(b));
-  if(shots.length)add('Celność broni głównej',fmt17(weaponAccuracy(a,shots[0].weapon)),fmt17(weaponAccuracy(b,shots[0].weapon)));
-  if(key==='per'&&shots.length){
-   const crit=t=>fmt17(Math.min(35,5+t.per*.5+(shots[0].weapon.critPp||0)))+'%';
-   add('Szansa na krytyk broni głównej',crit(a),crit(b));
-  }
+ if(['str','dex','per'].includes(key)&&shots.length){
+  const range=t=>{let lo=0,hi=0;for(const x of shots){const r=t.shot(x);lo+=r.low;hi+=r.high}return lo+'–'+hi};
+  add('Obrażenia serii',range(before),range(after));
+  const main=before.shot(shots[0]),next=after.shot(shots[0]);
+  add('Celność broni głównej',fmt17(main.acc+main.weaponBonus),fmt17(next.acc+next.weaponBonus));
+  add('Szansa na krytyk broni głównej',fmt17(main.crit)+'%',fmt17(next.crit)+'%');
  }
  return rows.length?'<div class="gain18">'+rows.join('')+'</div>':'';
 }
@@ -3592,7 +3617,7 @@ function showAttributeConfirm(key){
  const name=attrNames[key],now=Number(state.attrs[key])||0,total=Number(attrs()[key])||now;
  const dialog=document.createElement('dialog');
  dialog.className='ashen-281-confirm-dialog';
- dialog.innerHTML=`<form method="dialog" class="ashen-281-confirm-body"><span class="ashen-281-modal-kicker">ROZWÓJ POSTACI</span><h3>Zwiększyć ${({str:'Siłę',dex:'Zręczność',end:'Wytrzymałość',int:'Inteligencję',per:'Percepcję',cha:'Charyzmę'})[key]||escape(name)} o 1?</h3><p class="ashen-281-modal-desc">Wydanie punktu jest trwałe. Premie z wyposażenia nie zmieniają kosztu.</p><div class="ashen-281-modal-change"><div><small>Baza atrybutu</small><strong>${now} → ${now+1}</strong></div><div><small>Wartość końcowa</small><strong>${total} → ${total+1}</strong></div><div><small>Punkty do rozdania</small><strong>${state.points} → ${state.points-1}</strong></div></div>${attributePreview18(key)}<p class="ashen-281-modal-help">${escape(ATTRIBUTE_HELP[key])}</p><div class="ashen-281-modal-actions"><button type="submit" value="cancel" class="ashen-281-cancel">Anuluj</button><button type="submit" value="approve" class="ashen-281-approve">Wydaj 1 punkt</button></div></form>`;
+ dialog.innerHTML=`<form method="dialog" class="ashen-281-confirm-body"><span class="ashen-281-modal-kicker">ROZWÓJ POSTACI</span><h3>Zwiększyć ${({str:'Siłę',dex:'Zręczność',end:'Wytrzymałość',int:'Inteligencję',per:'Percepcję',cha:'Charyzmę'})[key]||escape(name)} o 1?</h3><p class="ashen-281-modal-desc">Wydanie punktu jest trwałe.</p><div class="ashen-281-modal-change"><div><small>Baza atrybutu</small><strong>${now} → ${now+1}</strong></div><div><small>Wartość końcowa</small><strong>${total} → ${total+1}</strong></div><div><small>Punkty do rozdania</small><strong>${state.points} → ${state.points-1}</strong></div></div>${attributePreview18(key)}<p class="ashen-281-modal-help">${escape(ATTRIBUTE_HELP[key])}</p><div class="ashen-281-modal-actions"><button type="submit" value="cancel" class="ashen-281-cancel">Anuluj</button><button type="submit" value="approve" class="ashen-281-approve">Wydaj 1 punkt</button></div></form>`;
  document.body.appendChild(dialog);
  let handled=false;
  dialog.addEventListener('close',()=>{
@@ -6894,8 +6919,11 @@ function close281Help(){
 function position281Help(){
  if(!attrHelpPopup||!attrHelpTrigger?.isConnected){close281Help();return;}
  const r=attrHelpTrigger.getBoundingClientRect();
- const width=Math.min(560,Math.max(240,window.innerWidth-24));
- const left=Math.max(12,Math.min(window.innerWidth-width-12,r.left+r.width/2-width/2));
+ const viewport=document.documentElement.clientWidth;
+ const margin=viewport>=768?36:14;
+ const width=Math.min(560,viewport-2*margin);
+ const left=Math.max(margin,Math.min(viewport-width-margin,r.left+r.width/2-width/2));
+ attrHelpPopup.style.boxSizing='border-box';
  attrHelpPopup.style.width=width+'px';attrHelpPopup.style.left=left+'px';
  attrHelpPopup.style.top='12px';
  const height=attrHelpPopup.getBoundingClientRect().height;
@@ -6953,6 +6981,7 @@ document.addEventListener('focusout',e=>{
  if(e.target===attrHelpTrigger)close281Help();
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close281Help();},true);
+window.addEventListener('resize',()=>{if(attrHelpPopup)position281Help()});
 window.addEventListener('scroll',()=>{if(attrHelpPopup)close281Help();},{passive:true,capture:true});
 // Recompute SVG endpoints using real card geometry. This deliberately does not
 // hardcode a canvas image or percentage-positioned ornamental lines.

@@ -84,3 +84,11 @@ dialog.ashen-281-confirm-dialog{border:solid transparent;border-width:11px 14px;
  .ashen-character-shell .ashen-281-v9-identity-meta small{font-size:11px}
  .ashen-character-shell .ashen-281-v9-identity .ashen-281-v9-xp-caption{font-size:14px}
 }
+/* V18.3 */
+#ashen-set-info-dialog .tier18>b{color:#b4e29e;font-size:13px}
+#ashen-set-info-dialog .tier18 small{margin-top:5px}
+.ashen-281-v22-family-card .ashen-281-v5-set-title>b .power183{display:block;color:#e3c9a1;font:600 12px/1.35 system-ui;text-align:right;white-space:nowrap}
+@media(max-width:520px){
+ .ashen-281-v22-family-card .ashen-281-v5-set-title{flex-wrap:wrap}
+ .ashen-281-v22-family-card .ashen-281-v5-set-title>b{flex-basis:100%;display:flex;justify-content:space-between;align-items:center}
+}
