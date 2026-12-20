@@ -9,6 +9,7 @@ let pvpSearch='',pvpFilter='all',pvpPage=0,pvpTotal=0,pvpPagedServer=false,pvpLo
 const PVP_PAGE_SIZE=20;
 let timer=null,lastSynced='',syncing=false,dirty=false,observed='',syncMessage='',syncPaused=0,revisionConflict=false;
 let mailSelected=new Set(),replyDraft='',replyBusy=false;
+const expeditionRoundCounts=new Map();
 let expeditionMailReport=null,expeditionMailLoading=false,expeditionMailError='';
 let openedBattleId=null,shareBusy=false,shareFeedback='',shareTokenCache=new Map(),reportMinimized=false;
 let pvpZLabFamily='reinforced',pvpZLabReport=null,pvpZLabOpen=false;
@@ -210,7 +211,7 @@ function resumeSync(){syncPaused=Math.max(0,syncPaused-1);if(!syncPaused&&bound(
 function localChanged(){if(!bound())return;const raw=activeRaw();if(raw===observed)return;observed=raw;if(syncedOrIdle(raw))return;dirty=true;scheduleSync()}
 function bindingRestored(){revisionConflict=false;if(error.startsWith('Automatyczny zapis'))error='';lastSynced=activeRaw();observed=lastSynced;syncMessage='Potwierdzono zapis w chmurze';draw()}
 function published(){revisionConflict=false;syncPaused=0;lastSynced=activeRaw();observed=lastSynced;syncMessage='Zapis postaci i profil bojowy zatwierdzone razem';dirty=false;void refresh()}
-function authChanged(){mailRequest++;mailReward=null;expeditionMailReport=null;mailPage=1;mailCategory="all";revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;pvpPage=0;pvpSearch='';pvpFilter='all';pvpLocalResults=[];pvpTotal=0;void refresh()}
+function authChanged(){expeditionRoundCounts.clear();mailRequest++;mailReward=null;expeditionMailReport=null;mailPage=1;mailCategory="all";revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;pvpPage=0;pvpSearch='';pvpFilter='all';pvpLocalResults=[];pvpTotal=0;void refresh()}
 async function action(fn){if(busy)return;busy=true;error='';notice='';draw();try{await fn()}catch(e){error=msg(e)}finally{busy=false;draw()}}
 function intro(){if(!auth())return '<p class="muted">Zaloguj się przez ☁ Konto online, aby korzystać z PvP między kontami.</p>';
  if(!bound())return '<p class="muted">W zakładce Konto online wybierz postać i opublikuj ją, aby korzystać z PvP.</p>';
@@ -239,8 +240,9 @@ function health(value,max,enemy=false){
 }
 function hpLabel(value,max){if(value==null||max==null)return "—";return `${Math.max(0,Math.round(num(value)))} / ${Math.round(num(max))}`}
 function outcome(r){return r?.winner===0?'Zwycięstwo atakującego':r?.winner===1?'Zwycięstwo obrońcy':'Remis'}
+function roundLabel(count){return count+' '+(count===1?'runda':count%10>=2&&count%10<=4&&!(count%100>=12&&count%100<=14)?'rundy':'rund')}
 function reportHeader(kind,result,title,at,count,art){
- const meta=[at,count?count+' '+(count===1?'runda':count%10>=2&&count%10<=4&&!(count%100>=12&&count%100<=14)?'rundy':'rund'):''].filter(Boolean).join(' · ');
+ const meta=[at,count?roundLabel(count):''].filter(Boolean).join(' · ');
  return `<header class="r20-banner"><img src="./assets/chronicle19/${art}.webp" alt=""><small>${esc(kind)}</small><h3><span data-result="${esc(result)}">${esc(result)}</span>${result?' · ':''}${esc(title)}</h3>${esc(meta)}</header>`;
 }
 const blades=`<svg class="r204-blades" viewBox="0 0 64 64" aria-hidden="true">${[false,true].map(flip=>`<g transform="${flip?'translate(64 0) scale(-1 1)':''}" stroke="#120e08" stroke-width="2" stroke-linejoin="round"><path fill="#bf792f" d="M37 45L53 29 57 34 50 42 60 51 63 51 56 60 54 56 42 47 37 51 33 48Z"/><path fill="#ffdfa1" d="M44 44L8 16 2 3 17 7 52 36Z"/><path fill="#977656" stroke="none" d="M6 7L48 39 44 43 9 15Z"/><path stroke="#ffe8b5" d="M36 47L54 32M49 44L57 52"/></g>`).join('')}</svg>`;
@@ -364,7 +366,7 @@ function renderReport(r,side='attack',isPublic=false){
   const roundHp=order.map(i=>roundRaw[i]);
   // Server stores damage inflicted ON [attacker, defender], not dealt BY them.
   const dealt=[damageRaw[order[1]],damageRaw[order[0]]];
-  return `<details class="arena-round-card"><summary><span class="arena-round-number">RUNDA ${esc(x.number)}</span><span class="arena-round-damage">Zadane: ${esc(names[0])} ${reportNumber(dealt[0])} · ${esc(names[1])} ${reportNumber(dealt[1])} obr.</span><span class="arena-round-expand">Szczegóły</span></summary><div class="arena-round-card-body"><div class="arena-round-hp-grid"><div><span>${esc(names[0])} · PŻ</span><strong>${hpLabel(roundHp[0],max[0])}</strong>${health(roundHp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ</span><strong>${hpLabel(roundHp[1],max[1])}</strong>${health(roundHp[1],max[1],true)}</div></div><div class="arena-round-events">${reportEvents(x.events,[fighters[0]],[fighters[1]],true)}</div></div></details>`;
+  return `<details class="arena-round-card"><summary><span class="arena-round-number">RUNDA ${esc(x.number)}</span><span class="arena-round-damage">Zadane: ${esc(names[0])} ${reportNumber(dealt[0])} · ${esc(names[1])} ${reportNumber(dealt[1])} obr.</span><span class="arena-round-expand">Szczegóły</span></summary><div class="arena-round-card-body"><div class="arena-round-hp-grid"><div><span>${esc(names[0])} · PŻ po rundzie</span><strong>${hpLabel(roundHp[0],max[0])}</strong>${health(roundHp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ po rundzie</span><strong>${hpLabel(roundHp[1],max[1])}</strong>${health(roundHp[1],max[1],true)}</div></div><div class="arena-round-events">${reportEvents(x.events,[fighters[0]],[fighters[1]],true)}</div></div></details>`;
  }).join('');
  // Older server reports may omit counters. Damage per round is stored as damage TAKEN,
  // so reverse the side when deriving damage DEALT. Unknown hit counters remain '—'.
@@ -380,7 +382,7 @@ function renderReport(r,side='attack',isPublic=false){
  const criticalSummary=(t,i)=>countsReliable(t,i)&&counter(t,'critical')!==null?counter(t,'critical'):'—';
  const accuracy=(t,i)=>countsReliable(t,i)&&num(t.attempts)>0&&counter(t,'hits')!==null?`${Math.round(num(t.hits)/num(t.attempts)*100)}%`:'—';
  const percent=t=>num(t?.attempts)?`${Math.round(num(t.hits)/num(t.attempts)*100)}%`:'—';
- const statrows=[['Zadane obrażenia',recordedDamage[0],recordedDamage[1]],['Trafienia / próby',hitSummary(tot[0],0),hitSummary(tot[1],1)],['Skuteczność',accuracy(tot[0],0),accuracy(tot[1],1)],['Trafienia krytyczne',criticalSummary(tot[0],0),criticalSummary(tot[1],1)]].map(([k,l,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join('');
+ const statrows=[['Zadane obrażenia',recordedDamage[0],recordedDamage[1]],['Trafienia / próby',hitSummary(tot[0],0),hitSummary(tot[1],1)],['Odsetek trafień',accuracy(tot[0],0),accuracy(tot[1],1)],['Trafienia krytyczne',criticalSummary(tot[0],0),criticalSummary(tot[1],1)]].map(([k,l,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join('');
  return `<div class="arena-report ashen-online-arena-report r20">
  ${reportHeader(isPublic?'PvP · Perspektywa atakującego':reverse?'PvP · Obrona':'PvP · Atak',result,names.join(' vs '),r.at,rnd.length,1)}
  ${testZBanner}<div class="arena-fighter-portraits"><div class="arena-fighter-portrait is-hero">${portrait(fighters[0])}<strong>${esc(names[0])}</strong><small>${roles[0]} · Poziom ${esc(fighters[0].level??'—')}</small></div>${versusBadge}<div class="arena-fighter-portrait is-enemy">${portrait(fighters[1])}<strong>${esc(names[1])}</strong><small>${roles[1]} · Poziom ${esc(fighters[1].level??'—')}</small></div></div><div class="arena-final-hp"><div><span>${esc(names[0])} · PŻ po walce</span><strong>${hpLabel(hp[0],max[0])}</strong>${health(hp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ po walce</span><strong>${hpLabel(hp[1],max[1])}</strong>${health(hp[1],max[1],true)}</div></div><div class="ashen-damage-summary"><div class="ashen-damage-table-wrap"><table class="ashen-damage-table"><thead><tr><th>Parametr</th><th>${esc(names[0])}</th><th>${esc(names[1])}</th></tr></thead><tbody>${statrows}</tbody></table></div></div>
@@ -661,12 +663,15 @@ function battleResult(r,own){
  return [0,1,'0','1'].includes(r?.winner)?Number(r.winner)===own?'Zwycięstwo':'Porażka':'';
 }
 function mailRow(x,uid){
- const {type,name,result,subject}=mailInfo(x,uid),fresh=!x.is_read&&mailFolder==='inbox';
+ const {type,name,result,subject,r}=mailInfo(x,uid),fresh=!x.is_read&&mailFolder==='inbox';
+ const kind=mailKind(x);
+ const count=kind==='battle'||kind==='expedition'?Number(r?.rounds?.length||x.round_count||x.rounds_count||(Array.isArray(x.rounds)?x.rounds.length:x.rounds)||(kind==='expedition'&&expeditionRoundCounts.get(String(x.expedition_id)))):0;
+ const rounds=Number.isSafeInteger(count)&&count>0?roundLabel(count):'';
  return `<div class="ashen-mail-entry ${fresh?'unread':''}">
  <label class="ashen-mail-check"><input type="checkbox" data-online-mail-select="${esc(x.key)}" aria-label="Zaznacz ${esc(type+' '+name)}" ${mailSelected.has(x.key)?'checked':''}></label>
  <button type="button" class="mail-row" data-online-mail-open="${esc(x.key)}">
  <strong data-mail-kind="${mailKind(x)}">${mailSymbol(type,mailKind(x))}${esc(type)}</strong>
- <b>${esc(name)}${fresh?' <em>Nowa</em>':''}</b>
+ <b>${esc(name)}${fresh?' <em>Nowa</em>':''}${rounds?` <small class="mail-round-count">${rounds}</small>`:''}</b>
  <span data-result="${esc(result)}">${esc(result||subject)}</span><time>${mailDate(x.created_at)}</time></button></div>`;
 }
 const mailBack='<button class="ashen-mail-button" data-online-mail-back="1">‹ Wróć do listy</button>';
@@ -689,7 +694,7 @@ function mailHtml(){const uid=cloud()?.getSession()?.user?.id;
  const selected=visible.filter(x=>mailSelected.has(x.key));
  const selectable=selected.length;
  const who=opened?.refType==='mail'&&opened?.kind==='personal'?(opened.sender_id===uid?opened.recipient_id:opened.sender_id):null;
- return `<section class="section ashen-mail-page" data-online-mail-view="1"><h2>✉ Wiadomości</h2><div class="actions"><button data-online-mail-folder="inbox" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='inbox'?'primary':''}">Odebrane${unread?' ('+unread+')':''}</button><button data-online-mail-folder="sent" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='sent'?'primary':''}">Wysłane</button><button class="ashen-mail-button ashen-mail-button-secondary" data-online-refresh="1" ${busy?'disabled':''}>↻ Odśwież</button></div>${error?`<div class="notice">⚠ ${esc(error)}</div>`:''}${notice?`<div class="notice">✓ ${esc(notice)}</div>`:''}${opened?(opened.refType==="expedition"||opened.kind==="battle")?mailReport(opened,uid):`<div class="panel ashen-mail-detail"><span class="tag">WIADOMOŚĆ</span><h3>${esc(opened.subject)}</h3><p class="muted small">${esc(opened.from_name)}${opened.to_name?' → '+esc(opened.to_name):''} · ${fmt(opened.created_at)}</p><p style="white-space:pre-wrap">${esc(opened.body)}</p><div class="actions">${who?`<button class="ashen-mail-button ashen-mail-button-secondary" data-online-profile="${esc(who)}">Profil gracza</button>`:''}<button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-back="1">Wróć do listy</button></div>${opened.refType==='mail'&&opened.kind==='personal'&&opened.sender_id!==uid?`<form id="ashen-mail-reply-form" class="ashen-mail-reply"><h4>↩ Odpowiedz: ${esc(opened.from_name)}</h4><textarea id="ashen-mail-reply-input" class="input" rows="4" maxlength="1500" placeholder="Treść odpowiedzi…" required>${esc(replyDraft)}</textarea><button type="submit" class="ashen-mail-button ashen-mail-button-primary primary" ${replyBusy?'disabled':''}>${replyBusy?'Wysyłanie…':'Wyślij odpowiedź'}</button></form>`:''}</div>`:`${mailControls(items,pages,total)}<div class="ashen-mail-tools"><label><input type="checkbox" data-online-mail-select-all="1" ${allSelected?'checked':''} ${!visible.length?'disabled':''}> Zaznacz wszystkie na stronie</label><div class="mail20-selection" ${selectable?"":"hidden"}><span id="ashen-mail-selected-count">Zaznaczono: ${selectable}</span><div class="actions"><button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-read-selected="1" ${!selectable||mailFolder!=='inbox'||busy?'disabled':''}>✓ Oznacz jako przeczytane</button><button class="ashen-mail-button ashen-mail-button-danger" data-online-mail-delete-selected="1" ${!selectable||busy?'disabled':''}>🗑 Usuń zaznaczone</button></div></div></div><div class="ashen-mail-list">${visible.map(x=>mailRow(x,uid)).join('')||'<p class="muted">Brak wiadomości.</p>'}</div>`}</section>`;
+ return `<section class="section ashen-mail-page" data-online-mail-view="1"><h2>✉ Wiadomości</h2><div class="actions"><button data-online-mail-folder="inbox" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='inbox'?'primary':''}">Odebrane${unread?' ('+unread+')':''}</button><button data-online-mail-folder="sent" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='sent'?'primary':''}">Wysłane</button><button class="ashen-mail-button ashen-mail-button-secondary" data-online-refresh="1" ${busy?'disabled':''}>↻ Odśwież</button>${!opened&&mailFolder==='inbox'&&unread?`<button type="button" class="ashen-mail-button" data-online-mail-read-all title="Wszystkie strony i kategorie odebranych" ${busy?'disabled':''}>Oznacz wszystko jako przeczytane</button>`:''}</div>${error?`<div class="notice">⚠ ${esc(error)}</div>`:''}${notice?`<div class="notice">✓ ${esc(notice)}</div>`:''}${opened?(opened.refType==="expedition"||opened.kind==="battle")?mailReport(opened,uid):`<div class="panel ashen-mail-detail"><span class="tag">WIADOMOŚĆ</span><h3>${esc(opened.subject)}</h3><p class="muted small">${esc(opened.from_name)}${opened.to_name?' → '+esc(opened.to_name):''} · ${fmt(opened.created_at)}</p><p style="white-space:pre-wrap">${esc(opened.body)}</p><div class="actions">${who?`<button class="ashen-mail-button ashen-mail-button-secondary" data-online-profile="${esc(who)}">Profil gracza</button>`:''}<button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-back="1">Wróć do listy</button></div>${opened.refType==='mail'&&opened.kind==='personal'&&opened.sender_id!==uid?`<form id="ashen-mail-reply-form" class="ashen-mail-reply"><h4>↩ Odpowiedz: ${esc(opened.from_name)}</h4><textarea id="ashen-mail-reply-input" class="input" rows="4" maxlength="1500" placeholder="Treść odpowiedzi…" required>${esc(replyDraft)}</textarea><button type="submit" class="ashen-mail-button ashen-mail-button-primary primary" ${replyBusy?'disabled':''}>${replyBusy?'Wysyłanie…':'Wyślij odpowiedź'}</button></form>`:''}</div>`:`${mailControls(items,pages,total)}<div class="ashen-mail-tools"><label><input type="checkbox" data-online-mail-select-all="1" ${allSelected?'checked':''} ${!visible.length?'disabled':''}> Zaznacz wszystkie na stronie</label><div class="mail20-selection" ${selectable?"":"hidden"}><span id="ashen-mail-selected-count">Zaznaczono: ${selectable}</span><div class="actions"><button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-read-selected="1" ${!selectable||mailFolder!=='inbox'||busy?'disabled':''}>✓ Oznacz jako przeczytane</button><button class="ashen-mail-button ashen-mail-button-danger" data-online-mail-delete-selected="1" ${!selectable||busy?'disabled':''}>🗑 Usuń zaznaczone</button></div></div></div><div class="ashen-mail-list">${visible.map(x=>mailRow(x,uid)).join('')||'<p class="muted">Brak wiadomości.</p>'}</div>`}</section>`;
 }
 function updateMailSelectionUi(){
  const {visible}=mailWindow(),selected=visible.filter(x=>mailSelected.has(x.key));
@@ -700,16 +705,31 @@ function updateMailSelectionUi(){
  const all=document.querySelector('[data-online-mail-select-all]');if(all)all.indeterminate=selected.length>0&&selected.length<visible.length;
  if(all)all.checked=visible.length>0&&selected.length===visible.length;
 }
-async function batchMail(action){
- if(busy)return;
- const selected=mailWindow().visible.filter(x=>mailSelected.has(x.key));if(!selected.length)return;
+async function batchMail(action,allUnread=false){
+ if(busy||allUnread&&(action!=='read'||mailFolder!=='inbox'||openedMail))return;
+ const selected=allUnread?mailItemsForFolder().filter(x=>!x.is_read):mailWindow().visible.filter(x=>mailSelected.has(x.key));
+ if(!selected.length)return;
+ if(allUnread&&mailCategory!=='all'&&!confirm('Oznaczyć jako przeczytane wszystkie odebrane wiadomości ze wszystkich kategorii i stron?'))return;
+ const account=()=>cloud()?.getSession()?.user?.id,owner=account();if(!owner)return;
  if(action==='delete'&&!confirm(`Usunąć ${selected.length} zaznaczonych wiadomości tylko ze swojej skrzynki?`))return;
  busy=true;error='';notice='';draw();
  try{
-  await rpc('ashen_mail_batch',{p_mail_ids:selected.filter(x=>x.refType==='mail').map(x=>Number(x.id)),p_notice_ids:selected.filter(x=>x.refType==='expedition').map(x=>Number(x.id)),p_action:action});
-  mailSelected.clear();openedMail=null;notice=action==='delete'?'Usunięto wybrane wiadomości z Twojej skrzynki.':'Oznaczono wybrane wiadomości jako przeczytane.';
-  const [a,b]=await Promise.all([rpc('ashen_online_messages'),rpc('ashen_expedition_inbox')]);mail=a||[];expeditionNotices=b||[];
- }catch(e){error=msg(e)}finally{busy=false;draw()}
+  for(let i=0;i<selected.length;i+=20){
+   const part=selected.slice(i,i+20);
+   await rpc('ashen_mail_batch',{p_mail_ids:part.filter(x=>x.refType==='mail').map(x=>Number(x.id)),p_notice_ids:part.filter(x=>x.refType==='expedition').map(x=>Number(x.id)),p_action:action});
+   if(owner!==account())return;
+   if(action==='read'){
+    const keys=new Set(part.map(x=>x.key));
+    for(const x of mail)if(keys.has('mail:'+x.id))x.is_read=true;
+    for(const x of expeditionNotices)if(keys.has('expedition:'+x.id))x.is_read=true;
+   }
+  }
+  mailSelected.clear();
+  const [a,b]=await Promise.all([rpc('ashen_online_messages'),rpc('ashen_expedition_inbox')]);
+  if(owner!==account())return;
+  mail=a||[];expeditionNotices=b||[];
+  notice=action==='delete'?'Usunięto wybrane wiadomości z Twojej skrzynki.':allUnread?'Oznaczono wiadomości jako przeczytane.':'Oznaczono wybrane wiadomości jako przeczytane.';
+ }catch(e){if(owner===account())error=msg(e)}finally{busy=false;draw()}
 }
 document.addEventListener('change',e=>{
  if(e.target.hasAttribute?.('data-online-mail-select')){const key=e.target.dataset.onlineMailSelect;if(e.target.checked)mailSelected.add(key);else mailSelected.delete(key);updateMailSelectionUi();return}
@@ -778,6 +798,7 @@ document.addEventListener('click',async e=>{
   const row=Array.from(document.querySelectorAll('[data-online-mail-open]')).find(el=>el.dataset.onlineMailOpen===key);
   row?.focus({preventScroll:true});window.scrollTo(0,mailScroll);return
  }
+ if(b.hasAttribute('data-online-mail-read-all')){void batchMail('read',true);return}
  if(b.hasAttribute('data-online-mail-read-selected')){void batchMail('read');return}
  if(b.hasAttribute('data-online-mail-delete-selected')){void batchMail('delete');return}
  if(b.dataset.onlineMailOpen){
@@ -791,6 +812,7 @@ document.addEventListener('click',async e=>{
    void Promise.all([rpc('ashen_expedition_report',{p_id:m.expedition_id}),rpc('ashen_expedition_my_rewards').catch(()=>[])])
     .then(([result,rows])=>{if(stillOpen()){
      expeditionMailReport=result;
+     if(Array.isArray(result?.rounds)&&result.rounds.length)expeditionRoundCounts.set(String(m.expedition_id),result.rounds.length);
      mailReward=Array.isArray(rows)?rows.find(x=>String(x.expedition_id)===String(m.expedition_id)):null;
     }}).catch(err=>{if(stillOpen())expeditionMailError=msg(err)})
     .finally(()=>{if(stillOpen()){expeditionMailLoading=false;draw()}});

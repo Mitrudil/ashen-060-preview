@@ -232,3 +232,6 @@
  .r20 .expedition-versus-grid{column-gap:9cqi}
  .r20 .r206-foes>.arena-fighter-versus{position:absolute;width:7cqi;left:-8cqi;top:calc(38px + min(12.5cqi,132px));transform:translateY(-50%);margin:0}
 }
+
+.ashen-mail-page .mail-row .mail-round-count{display:inline-block;margin-left:6px;color:#cebea5;font:400 13px/1.4 system-ui}
+.ashen-mail-page button[data-online-mail-read-all]{max-width:100%;white-space:normal;height:auto;min-height:44px}
