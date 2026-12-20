@@ -1,0 +1,89 @@
+.ashen-mail-page{container-type:inline-size;min-width:0;scroll-margin-top:8px}
+.ashen-mail-page .ashen-mail-entry button.mail-row{display:grid;grid-template-columns:150px minmax(0,1.4fr) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:11px 14px;min-height:48px;white-space:normal;overflow-wrap:anywhere;font-size:15px}
+.ashen-mail-page .mail-row time{font-size:13px;color:#d4cbbd;font-weight:400}
+.ashen-mail-page .mail-row em{color:#c6e796;font:700 11px system-ui;text-transform:uppercase;margin-left:6px}
+.ashen-mail-page .mail-row [data-result]{font-size:14px}
+.ashen-mail-page .mail-row:hover{background:#eeb35e10}
+.mail20-selection:not([hidden]),.r20-own{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mail20-selection{margin-left:auto}
+.ashen-mail-page .actions{flex-wrap:wrap}
+.ashen-mail-page .mail20-detail .actions{margin:12px 0}
+.mail20-detail .actions button:first-child{margin-right:auto}
+.ashen-mail-page .ashen-mail-tools{margin:6px 0 12px}
+:is(.r20,.ashen-mail-page) [data-result="Zwycięstwo"]{color:#99e3b2}
+:is(.r20,.ashen-mail-page) [data-result="Porażka"]{color:#ffa093}
+:is(.r20,.ashen-mail-page) [data-result="Remis"]{color:#ffd283}
+.arena-report.r20{container-type:inline-size;min-width:0;overflow-wrap:anywhere}
+.r20-banner{position:relative;isolation:isolate;overflow:hidden;padding:22px clamp(14px,3cqi,34px);color:#e4ddce;font-size:14px;background:#141210;text-shadow:0 2px 6px #000}
+.r20-banner img,.r20-banner:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.r20-banner:after{content:'';background:linear-gradient(90deg,#090a0bf5,#100e0cd9 34%,#13100e18 85%);z-index:-1}
+.r20-banner small{color:#f3c686;text-transform:uppercase;letter-spacing:1.6px;font-weight:700}
+.r20 .r20-banner h3{margin:5px 0 8px;color:#ffe4b6;font:700 clamp(21px,3cqi,32px)/1.2 Georgia,serif}
+.r20-fold,.r20-own{border-block:1px solid #bf98554a;margin:12px 0;background:#100e0b42;padding:0 14px}
+.r20-fold>summary,.r20-loot summary{color:#f4d296;cursor:pointer;font-weight:700;padding:12px 0}
+.r20-fold[open]{padding-bottom:12px}
+.r20-own{color:#bce9bf;padding-block:12px}
+.r20-own strong{color:#ffdc9d}
+.r20-loot summary{padding:0}
+.r20-loot img{display:block;width:min(180px,100%);margin:8px auto}
+.r20-loot summary img{display:inline-block;width:36px;height:36px;object-fit:contain;vertical-align:middle;margin:0 8px 0 0}
+.r20-item{color:#dfdbd1}
+.r20 .expedition-versus-grid h4{text-align:center;margin:10px}
+.r20 .expedition-team-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.r20 .expedition-enemy-portrait{width:100%;height:auto;border:none;border-radius:0;background:none;margin:0}
+.ashen-premium-shell .arena-report.r20 .arena-fighter-portrait img,.arena-report.r20 .arena-fighter-portrait img{display:block;width:min(100%,230px)!important;height:clamp(145px,26cqi,246px)!important;object-fit:contain!important;object-position:center!important;border:solid transparent 7px;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 fill stretch;border-radius:0;margin:auto;box-sizing:border-box}
+.r20 .arena-fighter-portrait small,.r20 .arena-round-damage,.r20 .arena-round-events p{font-size:13px}
+.r20 .arena-fighter-portrait strong{font:700 18px Georgia,serif;color:#ffdda9}
+.r20 :is(.arena-combat-table-wrap,.ashen-damage-table-wrap){overflow:auto;min-width:0;max-width:100%}
+.r20 .ashen-damage-table thead th{background:#342a20;color:#ffdfab}
+.r20 .arena-round-events p{padding:8px 0;margin:0}
+.r20 .arena-round-events small{margin-left:14px;font-size:12px;color:#cabfad}
+.r20 .arena-round-events :is(.critical,.skill){color:#ffd484}
+.r20 .arena-round-events .miss{color:#afcde4}
+.r20 .arena-round-card[open] .arena-round-expand{font-size:0}
+.r20 .arena-round-card[open] .arena-round-expand:after{content:'Zwiń';font-size:13px}
+@container(max-width:720px){
+ .ashen-mail-page .ashen-mail-entry button.mail-row{grid-template-columns:minmax(0,1fr) auto;padding:10px 6px;gap:5px;font-size:14px}
+ .ashen-mail-page .mail-row b{grid-area:2/1/3/-1}
+ .ashen-mail-page .mail-row time{grid-area:1/2;font-size:12px}
+ .ashen-mail-page .mail-row [data-result]{grid-column:1/-1}
+ .ashen-mail-page .mail-row [data-result]:empty{display:none}
+ .r20 :is(.expedition-versus-grid,.expedition-summary-tables){grid-template-columns:minmax(0,1fr)}
+ .r20 .arena-fighter-portraits{grid-template-columns:minmax(0,1fr) 21px minmax(0,1fr);gap:4px}
+ .r20 .arena-fighter-versus{font-size:14px}
+ .r20 .arena-round-events small{display:block;margin:4px 0 0}
+ .r20-banner:after{background:#090a0bb0}
+ .r20 .arena-round-card>summary{display:flex;flex-wrap:wrap;height:auto}
+ .r20 .arena-round-damage{order:3;flex:1 0 100%;white-space:normal}
+ .r20 :is(.arena-round-hp-grid,.expedition-round-health){grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:360px){
+ .ashen-mail-page .ashen-mail-entry button.mail-row{grid-template-columns:1fr}
+ .ashen-mail-page .mail-row time{grid-area:auto}
+ .ashen-mail-page .ashen-mail-tools{padding:6px;gap:4px}
+ .r20 .arena-final-hp{grid-template-columns:minmax(0,1fr)}
+ .r20 .expedition-team-grid{grid-template-columns:1fr}
+}
+.arena-report.r20 .arena-fighter-portrait img{padding:9px}
+.r20 .is-enemies .arena-fighter-portrait:only-child img{width:min(100%,268px)!important}
+.r20-item[data-quality="1"]{color:#97caff}
+.r20-item[data-quality="2"]{color:#d9a8ff}
+.r20-item[data-quality="3"]{color:#ffca76}
+.r20-item[data-quality="4"]{color:#ff9a89}
+@container(max-width:540px){
+ .r20 .arena-comparison-expanded{min-width:0}
+ .r20 :is(.arena-comparison-expanded,.ashen-damage-table) :is(td,th){padding:8px 4px;white-space:normal;font-size:12px}
+ .r20 .arena-comparison-expanded th:first-child{width:42%}
+ .r20 .r20-fold{padding-inline:6px}
+ .r20 .expedition-summary-tables,.r20 .expedition-summary-tables>div{min-width:0}
+ .r20.expedition-report table.arena-combat-table{display:block;min-width:0}
+ .r20.expedition-report thead,.r20.expedition-report tbody{display:block}
+ .r20.expedition-report thead tr:has(th+th){display:none}
+ .r20.expedition-report tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px;border-top:1px solid #fff2}
+ .r20.expedition-report tbody td{padding:3px;border:none}
+ .r20.expedition-report tbody td:first-child,.r20.expedition-report tbody td[data-stat="Przedmiot"]{grid-column:1/-1}
+ .r20.expedition-report tbody td[data-stat]:before{display:block;content:attr(data-stat);color:#e6c590;font-size:11px}
+ .r20 .arena-round-card>summary{justify-content:space-between}
+}
+.ashen-premium-shell.r20-public{width:min(1060px,96%);margin:20px auto;padding:10px;display:block}
+.r20-public h1{font:700 22px Georgia,serif;color:#f6cb90}

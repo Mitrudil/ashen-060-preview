@@ -210,7 +210,7 @@ function resumeSync(){syncPaused=Math.max(0,syncPaused-1);if(!syncPaused&&bound(
 function localChanged(){if(!bound())return;const raw=activeRaw();if(raw===observed)return;observed=raw;if(syncedOrIdle(raw))return;dirty=true;scheduleSync()}
 function bindingRestored(){revisionConflict=false;if(error.startsWith('Automatyczny zapis'))error='';lastSynced=activeRaw();observed=lastSynced;syncMessage='Potwierdzono zapis w chmurze';draw()}
 function published(){revisionConflict=false;syncPaused=0;lastSynced=activeRaw();observed=lastSynced;syncMessage='Zapis postaci i profil bojowy zatwierdzone razem';dirty=false;void refresh()}
-function authChanged(){mailPage=1;mailCategory="all";revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;pvpPage=0;pvpSearch='';pvpFilter='all';pvpLocalResults=[];pvpTotal=0;void refresh()}
+function authChanged(){mailRequest++;mailReward=null;expeditionMailReport=null;mailPage=1;mailCategory="all";revisionConflict=false;syncPaused=0;dismissReport();lastSynced='';observed='';if(timer){clearTimeout(timer);timer=null}dirty=false;syncMessage='';opponents=[];reports=[];mail=[];expeditionNotices=[];openedReport=null;openedBattleId=null;shareFeedback='';openedMail=null;mailSelected.clear();replyDraft='';loaded=false;onlineTestZ=null;pvpPage=0;pvpSearch='';pvpFilter='all';pvpLocalResults=[];pvpTotal=0;void refresh()}
 async function action(fn){if(busy)return;busy=true;error='';notice='';draw();try{await fn()}catch(e){error=msg(e)}finally{busy=false;draw()}}
 function intro(){if(!auth())return '<p class="muted">Zaloguj się przez ☁ Konto online, aby korzystać z PvP między kontami.</p>';
  if(!bound())return '<p class="muted">W zakładce Konto online wybierz postać i opublikuj ją, aby korzystać z PvP.</p>';
@@ -233,11 +233,23 @@ const reportNumber=(v,decimals=0)=>{
  return rounded.toLocaleString('pl-PL',{useGrouping:false,maximumFractionDigits:decimals});
 };
 function health(value,max,enemy=false){
+ if(value==null||max==null)return '';
  const hp=Math.max(0,num(value)),limit=Math.max(1,num(max));
  return `<div class="arena-health-track" role="progressbar" aria-valuemin="0" aria-valuemax="${Math.round(limit)}" aria-valuenow="${Math.round(Math.min(hp,limit))}"><span class="${enemy?'is-enemy':'is-hero'}" style="width:${Math.max(0,Math.min(100,hp/limit*100))}%"></span></div>`;
 }
-function hpLabel(value,max){return `${Math.max(0,Math.round(num(value)))} / ${Math.round(num(max))}`}
+function hpLabel(value,max){if(value==null||max==null)return "—";return `${Math.max(0,Math.round(num(value)))} / ${Math.round(num(max))}`}
 function outcome(r){return r?.winner===0?'Zwycięstwo atakującego':r?.winner===1?'Zwycięstwo obrońcy':'Remis'}
+function reportHeader(kind,result,title,at,count,art){
+ const meta=[at,count?count+' '+(count===1?'runda':count%10>=2&&count%10<=4&&!(count%100>=12&&count%100<=14)?'rundy':'rund'):''].filter(Boolean).join(' · ');
+ return `<header class="r20-banner"><img src="./assets/chronicle19/${art}.webp" alt=""><small>${esc(kind)}</small><h3><span data-result="${esc(result)}">${esc(result)}</span>${result?' · ':''}${esc(title)}</h3>${esc(meta)}</header>`;
+}
+function reportEvent(line,team=''){
+ const text=String(line??'');
+ const tone=/krytycz/i.test(text)?'critical':/unik|pudł|chyb/i.test(text)?'miss':/mistrzostwo|osłona|zdolność/i.test(text)?'skill':'';
+ const hit=text.match(/^([^:]+): (.+\((?:prawa|lewa) ręka\))\s*—\s*(\d+)\s+obraże(?:ń|nia|nie)\.?$/u);
+ return `<p class="${team} ${tone}">${hit?`<b>${esc(hit[1])}</b> · <strong>${hit[3]} obr.</strong><small>${esc(hit[2])}</small>`:esc(text)}</p>`;
+}
+
 function renderReport(r,side='attack',isPublic=false){
  if(!r)return '<p>Nie znaleziono raportu.</p>';
  // A report always stores [attacker, defender]; display order depends on the viewer.
@@ -249,7 +261,7 @@ function renderReport(r,side='attack',isPublic=false){
  const max=order.map(i=>maxRaw[i]),hp=order.map(i=>hpRaw[i]),tot=order.map(i=>totRaw[i]);
  const rnd=Array.isArray(r.rounds)?r.rounds:[];
  const roles=reverse?['Obrońca','Atakujący']:['Atakujący','Obrońca'];
- const result=r.winner===null?'Remis':r.winner===order[0]?'Zwycięstwo':'Porażka';
+ const result=battleResult(r,order[0]);
  const testZBanner=(r.testZMode?.attacker||r.testZMode?.defender)?'<p class="notice"><strong>🧪 WALKA TESTOWA Z</strong> — premie Z włączone administracyjnie tylko do tego raportu; nie oznaczają prawdziwego poziomu zestawów.</p>':'';
  const rows=[['PŻ na początku',max[0],max[1]],['Pancerz',fighters[0].armor,fighters[1].armor],['Unik',fighters[0].dodge,fighters[1].dodge],['Celność',fighters[0].acc,fighters[1].acc],['Siła',fighters[0].attrs?.str,fighters[1].attrs?.str],['Zręczność',fighters[0].attrs?.dex,fighters[1].attrs?.dex],['Wytrzymałość',fighters[0].attrs?.end,fighters[1].attrs?.end],['Percepcja',fighters[0].attrs?.per,fighters[1].attrs?.per],['Inteligencja',fighters[0].attrs?.int,fighters[1].attrs?.int],['Charyzma',fighters[0].attrs?.cha,fighters[1].attrs?.cha]];
  const table=rows.map(([label,v1,v2],i)=>{
@@ -276,20 +288,21 @@ function renderReport(r,side='attack',isPublic=false){
    const key=JSON.stringify([name,hand,range]);
    if(groups.has(key))groups.get(key).count++;else groups.set(key,{name,hand,range,count:1});
   }
-  return [...groups.values()].map(x=>`${esc(x.name)} (${x.hand} ręka${esc(x.range)})${x.count>1?` · ${x.count} ataki/ rundę`:''}`).join(' · ')||'Brak danych o broni';
+  return [...groups.values()].map(x=>`${esc(x.name)} (${x.hand} ręka${esc(x.range)})${x.count>1?` · ${x.count}× na rundę`:''}`).join(' · ')||'Brak danych o broni';
  };
  const rounds=rnd.map(x=>{
   const roundRaw=Array.isArray(x.hp)?x.hp:[],damageRaw=Array.isArray(x.damage)?x.damage:[];
   const roundHp=order.map(i=>roundRaw[i]);
   // Server stores damage inflicted ON [attacker, defender], not dealt BY them.
   const dealt=[damageRaw[order[1]],damageRaw[order[0]]];
-  return `<details class="arena-round-card"><summary><span class="arena-round-number">RUNDA ${esc(x.number)}</span><span class="arena-round-damage">Zadane: ${esc(names[0])} ${num(dealt[0])} · ${esc(names[1])} ${num(dealt[1])} obr.</span><span class="arena-round-expand">Szczegóły</span></summary><div class="arena-round-card-body"><div class="arena-round-hp-grid"><div><span>${esc(names[0])} · PŻ</span><strong>${hpLabel(roundHp[0],max[0])}</strong>${health(roundHp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ</span><strong>${hpLabel(roundHp[1],max[1])}</strong>${health(roundHp[1],max[1],true)}</div></div><div class="arena-round-events">${(x.events||[]).map(e=>`<p>${esc(e)}</p>`).join('')||'<p>Brak zapisanych zdarzeń.</p>'}</div></div></details>`;
+  return `<details class="arena-round-card"><summary><span class="arena-round-number">RUNDA ${esc(x.number)}</span><span class="arena-round-damage">Zadane: ${esc(names[0])} ${reportNumber(dealt[0])} · ${esc(names[1])} ${reportNumber(dealt[1])} obr.</span><span class="arena-round-expand">Szczegóły</span></summary><div class="arena-round-card-body"><div class="arena-round-hp-grid"><div><span>${esc(names[0])} · PŻ</span><strong>${hpLabel(roundHp[0],max[0])}</strong>${health(roundHp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ</span><strong>${hpLabel(roundHp[1],max[1])}</strong>${health(roundHp[1],max[1],true)}</div></div><div class="arena-round-events">${(Array.isArray(x.events)?x.events:[]).map(e=>reportEvent(e)).join('')||'<p>Brak zapisanych zdarzeń.</p>'}</div></div></details>`;
  }).join('');
  // Older server reports may omit counters. Damage per round is stored as damage TAKEN,
  // so reverse the side when deriving damage DEALT. Unknown hit counters remain '—'.
  const roundDamage=order.map(i=>rnd.reduce((sum,row)=>sum+Math.max(0,num(Array.isArray(row.damage)?row.damage[1-i]:0)),0));
  const recordedDamage=order.map((i,j)=>{
   const d=tot[j]?.damage;
+  if(d==null&&(!rnd.length||rnd.some(row=>row.damage?.[1-i]==null)))return '—';
   return d===undefined||d===null||(num(d)===0&&roundDamage[j]>0)?roundDamage[j]:Math.max(0,num(d));
  });
  const counter=(t,k)=>t&&t[k]!==undefined&&t[k]!==null&&num(t[k])>=0?num(t[k]):null;
@@ -299,19 +312,20 @@ function renderReport(r,side='attack',isPublic=false){
  const accuracy=(t,i)=>countsReliable(t,i)&&num(t.attempts)>0&&counter(t,'hits')!==null?`${Math.round(num(t.hits)/num(t.attempts)*100)}%`:'—';
  const percent=t=>num(t?.attempts)?`${Math.round(num(t.hits)/num(t.attempts)*100)}%`:'—';
  const statrows=[['Zadane obrażenia',recordedDamage[0],recordedDamage[1]],['Trafienia / próby',hitSummary(tot[0],0),hitSummary(tot[1],1)],['Skuteczność',accuracy(tot[0],0),accuracy(tot[1],1)],['Trafienia krytyczne',criticalSummary(tot[0],0),criticalSummary(tot[1],1)]].map(([k,l,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join('');
- return `<div class="arena-report ashen-online-arena-report"><div class="arena-report-header"><div><span class="tag">RAPORT · PvP ONLINE</span><h3>${esc(result)}${isPublic?'':reverse?' w obronie':' w ataku'} — ${esc(names[0])} vs ${esc(names[1])}</h3><p class="small muted">${esc(r.at||'')} · ${rnd.length} ${rnd.length===1?'runda':rnd.length>=2&&rnd.length<=4?'rundy':'rund'}</p></div></div>
- ${testZBanner}<section class="arena-combat-profile"><div class="arena-battle-section-title"><span>01 / PORÓWNANIE</span><h4>Statystyki przed walką</h4></div><div class="arena-fighter-portraits"><div class="arena-fighter-portrait is-hero">${portrait(fighters[0])}<strong>${esc(names[0])}</strong><small>${roles[0]} · Poziom ${esc(fighters[0].level??'—')}</small></div><span class="arena-fighter-versus">VS</span><div class="arena-fighter-portrait is-enemy">${portrait(fighters[1])}<strong>${esc(names[1])}</strong><small>${roles[1]} · Poziom ${esc(fighters[1].level??'—')}</small></div></div><div class="arena-final-hp"><div><span>${esc(names[0])} · PŻ po walce</span><strong>${hpLabel(hp[0],max[0])}</strong>${health(hp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ po walce</span><strong>${hpLabel(hp[1],max[1])}</strong>${health(hp[1],max[1],true)}</div></div><div class="arena-combat-table-wrap"><table class="arena-combat-table arena-comparison-expanded"><thead><tr><th>Parametr</th><th>${esc(names[0])}${isPublic?' (Atakujący)':' (Ty)'}</th><th>${esc(names[1])}</th></tr></thead><tbody>${table}</tbody></table></div><p class="arena-profile-explainer">Kolory pokazują porównanie zapisanych parametrów z chwili walki.</p><div class="arena-profile-weapons"><strong>${isPublic?'Uzbrojenie atakującego:':'Twoje uzbrojenie:'}</strong> ${arms(fighters[0])}<div><strong>${isPublic?'Uzbrojenie obrońcy:':'Uzbrojenie przeciwnika:'}</strong> ${arms(fighters[1])}</div></div></section>
- <section class="arena-round-review"><div class="arena-battle-section-title"><span>02 / RUNDY</span><h4>Przebieg starcia</h4></div><div class="arena-rounds-list">${rounds||'<p class="muted">W tym raporcie nie zapisano przebiegu rund.</p>'}</div></section>
-
- <div class="ashen-damage-summary"><div class="ashen-damage-header"><strong>⚔ PODSUMOWANIE WALKI</strong><span>${rnd.length} ${rnd.length===1?'runda':rnd.length>=2&&rnd.length<=4?'rundy':'rund'}</span></div><div class="ashen-damage-table-wrap"><table class="ashen-damage-table"><thead><tr><th>Parametr</th><th>${isPublic?'Atakujący':'Twoja postać'}</th><th>${isPublic?'Obrońca':'Przeciwnik'}</th></tr></thead><tbody>${statrows}</tbody></table></div></div><div class="arena-report-reward"><strong>PvP online:</strong> bez nagród i bez utraty przedmiotów lub trwałego PŻ.</div></div>`;
+ return `<div class="arena-report ashen-online-arena-report r20">
+ ${reportHeader(isPublic?'PvP · Perspektywa atakującego':reverse?'PvP · Obrona':'PvP · Atak',result,names.join(' vs '),r.at,rnd.length,1)}
+ ${testZBanner}<div class="arena-fighter-portraits"><div class="arena-fighter-portrait is-hero">${portrait(fighters[0])}<strong>${esc(names[0])}</strong><small>${roles[0]} · Poziom ${esc(fighters[0].level??'—')}</small></div><span class="arena-fighter-versus">VS</span><div class="arena-fighter-portrait is-enemy">${portrait(fighters[1])}<strong>${esc(names[1])}</strong><small>${roles[1]} · Poziom ${esc(fighters[1].level??'—')}</small></div></div><div class="arena-final-hp"><div><span>${esc(names[0])} · PŻ po walce</span><strong>${hpLabel(hp[0],max[0])}</strong>${health(hp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ po walce</span><strong>${hpLabel(hp[1],max[1])}</strong>${health(hp[1],max[1],true)}</div></div><div class="ashen-damage-summary"><div class="ashen-damage-table-wrap"><table class="ashen-damage-table"><thead><tr><th>Parametr</th><th>${esc(names[0])}</th><th>${esc(names[1])}</th></tr></thead><tbody>${statrows}</tbody></table></div></div>
+ <details class="r20-fold"><summary>Statystyki przed walką i uzbrojenie</summary><div class="arena-combat-table-wrap"><table class="arena-combat-table arena-comparison-expanded"><thead><tr><th>Parametr</th><th>${esc(names[0])}${isPublic?' (Atakujący)':' (Ty)'}</th><th>${esc(names[1])}</th></tr></thead><tbody>${table}</tbody></table></div><p class="arena-profile-explainer">Kolory pokazują porównanie zapisanych parametrów z chwili walki.</p><div class="arena-profile-weapons"><strong>${isPublic?'Uzbrojenie atakującego:':'Twoje uzbrojenie:'}</strong> ${arms(fighters[0])}<div><strong>${isPublic?'Uzbrojenie obrońcy:':'Uzbrojenie przeciwnika:'}</strong> ${arms(fighters[1])}</div></div></details>
+ <section class="arena-round-review"><div class="arena-battle-section-title"><h4>Przebieg starcia</h4></div><div class="arena-rounds-list">${rounds||'<p class="muted">W tym raporcie nie zapisano przebiegu rund.</p>'}</div></section></div>`;
 }
 function reportDialog(){if(!openedReport||reportMinimized)return '';
  const shareControls=openedBattleId?`<button type="button" data-online-share-report="1" ${shareBusy?'disabled':''}>${shareBusy?'Przygotowywanie…':'🔗 Kopiuj link'}</button><button type="button" data-online-native-share="1" ${shareBusy?'disabled':''}>↗ Udostępnij</button>`:'';
  return `<div class="arena-report-overlay ashen-premium-shell" data-online-report-overlay="1"><div class="arena-report-dialog" role="dialog" aria-modal="true" aria-label="Raport PvP online"><div class="arena-report-dialog-toolbar"><span>⚔ RAPORT STARCIA · PvP ONLINE</span>${shareControls}<button type="button" data-online-minimize-report="1">— Schowaj</button><button type="button" data-online-close-report="1">✕ Zamknij</button></div>${shareFeedback?`<p class="small muted" style="padding:6px 16px" role="status">${esc(shareFeedback)}</p>`:''}<div class="arena-report-dialog-scroll">${renderReport(openedReport,openedReportSide)}</div></div></div>`;
 }
-async function shareCurrentReport(native=false){
- if(shareBusy||!openedBattleId)return;
- const bid=Number(openedBattleId);
+async function shareCurrentReport(native=false,button){
+ const inline=button?.closest('.mail20-detail');
+ const bid=Number(inline?mailItemsForFolder().find(x=>x.key===openedMail)?.battle_id:openedBattleId);
+ if(shareBusy||!bid)return;
  if(!Number.isSafeInteger(bid)||bid<1){shareFeedback='Nie udało się odczytać identyfikatora walki.';draw();return}
  shareBusy=true;shareFeedback='Tworzenie publicznego linku…';draw();
  try{
@@ -321,7 +335,7 @@ async function shareCurrentReport(native=false){
   if(native&&navigator.share){await navigator.share({title:'ASHEN — raport PvP',url:url.href});shareFeedback='Raport udostępniony.'}
   else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url.href);shareFeedback='Skopiowano link do raportu.'}
   else {shareFeedback='Skopiuj link z okna:';window.prompt('Link do raportu PvP:',url.href)}
- }catch(e){shareFeedback='Nie udało się udostępnić raportu: '+msg(e)+' (sprawdź SQL 026)'}
+ }catch(e){shareFeedback='Nie udało się udostępnić raportu: '+msg(e)}
  finally{shareBusy=false;draw()}
 }
 const ONLINE_Z_TEST_FAMILIES=[['armor_reinforced','Wzmocniony'],['armor_plated','Pancerny'],['armor_flexible','Elastyczny'],['armor_agile','Zwinny'],['armor_light','Lekki'],['armor_resistant','Odporny'],['armor_tracker','Tropicielski'],['armor_iron','Żelazny'],['armor_warden','Wartowniczy'],['armor_nomad','Nomadyczny'],['accessory_technical','Techniczny'],['accessory_observant','Spostrzegawczy'],['accessory_persuasive','Przekonujący'],['accessory_reflexive','Refleksyjny'],['accessory_versatile','Wszechstronny']];
@@ -532,6 +546,7 @@ function mailKind(x){
  return ['battle','personal','expedition'].includes(x.kind)?x.kind:'system';
 }
 function mailWindow(items=mailItemsForFolder()){
+ if(!items.some(x=>mailKind(x)===mailCategory))mailCategory='all';
  const matching=mailCategory==='all'?items:items.filter(x=>mailKind(x)===mailCategory);
  const pages=Math.max(1,Math.ceil(matching.length/20));
  mailPage=Math.min(pages,Math.max(1,mailPage));
@@ -550,10 +565,53 @@ function mailControls(items,pages,total){
 function mailItemsForFolder(){
  const uid=cloud()?.getSession()?.user?.id;
  const mailItems=mail.filter(x=>mailFolder==='inbox'?(x.kind==='battle'&&(x.sender_id===uid||x.recipient_id===uid))||(x.kind!=='battle'&&x.recipient_id===uid):(x.kind!=='battle'&&x.sender_id===uid)).map(x=>({...x,refType:'mail',key:'mail:'+x.id}));
- const notices=mailFolder==='inbox'?expeditionNotices.map(x=>({...x,refType:'expedition',key:'expedition:'+x.id,from_name:'Ekspedycja klanowa',to_name:'Ty'})):[];
+ const notices=mailFolder==='inbox'?expeditionNotices.map(x=>({...x,refType:'expedition',key:'expedition:'+x.id,from_name:'Ekspedycja frakcyjna',to_name:'Ty'})):[];
  return [...mailItems,...notices].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
 }
 function unreadCount(){const uid=cloud()?.getSession()?.user?.id;return mail.filter(x=>!x.is_read&&(x.recipient_id===uid||(x.kind==='battle'&&x.sender_id===uid))).length+expeditionNotices.filter(x=>!x.is_read).length}
+let mailScroll=0, mailRequest=0, mailReward=null;
+const mailDate=v=>new Date(v).toLocaleString('pl-PL',{timeZone:'Europe/Warsaw',dateStyle:'short',timeStyle:'short'});
+function mailInfo(x,uid){
+ const kind=mailKind(x),out=x.sender_id===uid;
+ if(kind==='battle'){
+  const item=x.battle_id!=null&&reports.find(b=>String(b.id)===String(x.battle_id));
+  const r=item?.report;
+  const side=['attack','defense'].includes(item?.side)?item.side:out?'attack':'defense';
+  const attack=side==='attack';
+  const name=attack?r?.defender?.name||x.to_name:r?.attacker?.name||x.from_name;
+  return {type:attack?'PvP · Atak':'PvP · Obrona',name:name||'Przeciwnik',r,side,result:battleResult(r,attack?0:1)};
+ }
+ if(kind==='expedition'){
+  const result=String(x.body||'').trim().match(/^(Zwycięstwo|Porażka|Remis)\b/i)?.[1];
+  return {type:'Ekspedycja',name:String(x.subject||'').replace(/^Ekspedycja:\s*/i,'')||'Ekspedycja frakcyjna',result:result?result[0].toUpperCase()+result.slice(1).toLowerCase():''};
+ }
+ return kind==='personal'?{type:'Prywatna',name:out?x.to_name:x.from_name,subject:x.subject}:{type:kind==='faction'?'Frakcja':'System',name:x.subject,subject:x.from_name};
+}
+function battleResult(r,own){
+ if(r?.winner===null)return 'Remis';
+ return [0,1,'0','1'].includes(r?.winner)?Number(r.winner)===own?'Zwycięstwo':'Porażka':'';
+}
+function mailRow(x,uid){
+ const {type,name,result,subject}=mailInfo(x,uid),fresh=!x.is_read&&mailFolder==='inbox';
+ return `<div class="ashen-mail-entry ${fresh?'unread':''}">
+ <label class="ashen-mail-check"><input type="checkbox" data-online-mail-select="${esc(x.key)}" aria-label="Zaznacz ${esc(type+' '+name)}" ${mailSelected.has(x.key)?'checked':''}></label>
+ <button type="button" class="mail-row" data-online-mail-open="${esc(x.key)}">
+ <strong data-mail-kind="${mailKind(x)}">${esc(type)}</strong>
+ <b>${esc(name)}${fresh?' <em>Nowa</em>':''}</b>
+ <span data-result="${esc(result)}">${esc(result||subject)}</span><time>${mailDate(x.created_at)}</time></button></div>`;
+}
+const mailBack='<button class="ashen-mail-button" data-online-mail-back="1">‹ Wróć do listy</button>';
+function mailReport(x,uid){
+ const {r,side,name,type}=mailInfo(x,uid),exp=x.refType==='expedition';
+ const share=!exp&&r&&x.battle_id?`<button class="ashen-mail-button" data-online-share-report="1" ${shareBusy?'disabled':''}>Kopiuj link</button><button class="ashen-mail-button" data-online-native-share="1" ${shareBusy?'disabled':''}>Udostępnij</button>`:'';
+ let body;
+ if(exp&&expeditionMailLoading)body='<p role="status">Wczytywanie raportu…</p>';
+ else if(exp&&expeditionMailReport)body=window.ASHEN_EXPEDITIONS?.reportMarkup?.(expeditionMailReport,mailReward);
+ else if(!exp&&r)body=renderReport(r,side);
+ if(!body)body=`<h3>${esc(type)} · ${esc(name)}</h3><p>${mailDate(x.created_at)}</p><p>${esc(exp?expeditionMailError||'Raport niedostępny.':'Brak raportu na liście pobranych walk. Odśwież skrzynkę.')}</p>${exp?`<button class="ashen-mail-button" data-online-mail-open="${esc(x.key)}">Spróbuj ponownie</button>`:''}`;
+ return `<div class="mail20-detail"><div class="actions">${mailBack}${share}</div>${share&&shareFeedback?`<p role="status">${esc(shareFeedback)}</p>`:''}${body}${body.length>800?mailBack:''}</div>`;
+}
+
 function mailHtml(){const uid=cloud()?.getSession()?.user?.id;
  const items=mailItemsForFolder(),{visible,pages,total}=mailWindow(items);
  const unread=unreadCount();
@@ -562,14 +620,16 @@ function mailHtml(){const uid=cloud()?.getSession()?.user?.id;
  const selected=visible.filter(x=>mailSelected.has(x.key));
  const selectable=selected.length;
  const who=opened?.refType==='mail'&&opened?.kind==='personal'?(opened.sender_id===uid?opened.recipient_id:opened.sender_id):null;
- return `<section class="section ashen-mail-page" data-online-mail-view="1"><h2>✉ Wiadomości</h2><div class="actions"><button data-online-mail-folder="inbox" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='inbox'?'primary':''}">Odebrane (${unread} nowych)</button><button data-online-mail-folder="sent" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='sent'?'primary':''}">Wysłane</button><button class="ashen-mail-button ashen-mail-button-secondary" data-online-refresh="1" ${busy?'disabled':''}>↻ Odśwież</button></div>${error?`<div class="notice">⚠ ${esc(error)}</div>`:''}${notice?`<div class="notice">✓ ${esc(notice)}</div>`:''}${opened?`<div class="panel ashen-mail-detail"><span class="tag">${opened.refType==='expedition'?'RAPORT EKSPEDYCJI':opened.kind==='battle'?'POWIADOMIENIE O ATAKU':'WIADOMOŚĆ ONLINE'}</span><h3>${esc(opened.subject)}</h3><p class="muted small">${esc(opened.from_name)}${opened.to_name?' → '+esc(opened.to_name):''} · ${fmt(opened.created_at)}</p><p style="white-space:pre-wrap">${esc(opened.body)}</p>${opened.refType==='expedition'?`<div class="ashen-expedition-mail-report">${expeditionMailLoading?'<p class="muted">Wczytywanie pełnego raportu…</p>':expeditionMailError?`<p class="notice">${esc(expeditionMailError)}</p>`:expeditionMailReport?(window.ASHEN_EXPEDITIONS?.reportMarkup?.(expeditionMailReport)||'<p class="muted">Nie udało się przygotować raportu.</p>'):'<p class="muted">Otwórz wiadomość ponownie, aby wczytać raport.</p>'}</div>`:''}<div class="actions">${opened.refType==='expedition'?'':opened.battle_id?`<button class="ashen-mail-button ashen-mail-button-secondary" data-online-report="${opened.battle_id}">⚔ Pokaż raport walki</button>`:''}${who?`<button class="ashen-mail-button ashen-mail-button-secondary" data-online-profile="${esc(who)}">Profil gracza</button>`:''}<button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-back="1">Wróć do listy</button></div>${opened.refType==='mail'&&opened.kind==='personal'&&opened.sender_id!==uid?`<form id="ashen-mail-reply-form" class="ashen-mail-reply"><h4>↩ Odpowiedz: ${esc(opened.from_name)}</h4><textarea id="ashen-mail-reply-input" class="input" rows="4" maxlength="1500" placeholder="Treść odpowiedzi…" required>${esc(replyDraft)}</textarea><button type="submit" class="ashen-mail-button ashen-mail-button-primary primary" ${replyBusy?'disabled':''}>${replyBusy?'Wysyłanie…':'Wyślij odpowiedź'}</button></form>`:''}</div>`:`${mailControls(items,pages,total)}<div class="ashen-mail-tools"><label><input type="checkbox" data-online-mail-select-all="1" ${allSelected?'checked':''} ${!visible.length?'disabled':''}> Zaznacz wszystkie na stronie</label><span id="ashen-mail-selected-count">Zaznaczono: ${selectable}</span><div class="actions"><button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-read-selected="1" ${!selectable||mailFolder!=='inbox'||busy?'disabled':''}>✓ Oznacz jako przeczytane</button><button class="ashen-mail-button ashen-mail-button-danger" data-online-mail-delete-selected="1" ${!selectable||busy?'disabled':''}>🗑 Usuń zaznaczone</button></div></div><div class="ashen-mail-list">${visible.map(x=>`<div class="ashen-mail-entry ${x.is_read?'':'unread'}"><label class="ashen-mail-check"><input type="checkbox" data-online-mail-select="${esc(x.key)}" aria-label="Zaznacz wiadomość ${esc(x.subject)}" ${mailSelected.has(x.key)?'checked':''}></label><button type="button" class="mail-row ${x.is_read?'':'unread'}" data-online-mail-open="${esc(x.key)}"><strong data-mail-kind="${mailKind(x)}"><span class="v6-mail-icon" aria-hidden="true">${({expedition:'☠︎',battle:'⚔︎',personal:'✉︎',faction:'⚑',system:'◆'})[mailKind(x)]}</span> ${esc(x.subject)}</strong><span>${esc(x.from_name)}${x.refType==='mail'&&x.kind==='personal'?' → '+esc(x.to_name):''}</span><small>${fmt(x.created_at)}</small></button></div>`).join('')||'<p class="muted">Brak wiadomości.</p>'}</div>`}</section>`;
+ return `<section class="section ashen-mail-page" data-online-mail-view="1"><h2>✉ Wiadomości</h2><div class="actions"><button data-online-mail-folder="inbox" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='inbox'?'primary':''}">Odebrane${unread?' ('+unread+')':''}</button><button data-online-mail-folder="sent" class="ashen-mail-button ashen-mail-button-tab ${mailFolder==='sent'?'primary':''}">Wysłane</button><button class="ashen-mail-button ashen-mail-button-secondary" data-online-refresh="1" ${busy?'disabled':''}>↻ Odśwież</button></div>${error?`<div class="notice">⚠ ${esc(error)}</div>`:''}${notice?`<div class="notice">✓ ${esc(notice)}</div>`:''}${opened?(opened.refType==="expedition"||opened.kind==="battle")?mailReport(opened,uid):`<div class="panel ashen-mail-detail"><span class="tag">WIADOMOŚĆ</span><h3>${esc(opened.subject)}</h3><p class="muted small">${esc(opened.from_name)}${opened.to_name?' → '+esc(opened.to_name):''} · ${fmt(opened.created_at)}</p><p style="white-space:pre-wrap">${esc(opened.body)}</p><div class="actions">${who?`<button class="ashen-mail-button ashen-mail-button-secondary" data-online-profile="${esc(who)}">Profil gracza</button>`:''}<button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-back="1">Wróć do listy</button></div>${opened.refType==='mail'&&opened.kind==='personal'&&opened.sender_id!==uid?`<form id="ashen-mail-reply-form" class="ashen-mail-reply"><h4>↩ Odpowiedz: ${esc(opened.from_name)}</h4><textarea id="ashen-mail-reply-input" class="input" rows="4" maxlength="1500" placeholder="Treść odpowiedzi…" required>${esc(replyDraft)}</textarea><button type="submit" class="ashen-mail-button ashen-mail-button-primary primary" ${replyBusy?'disabled':''}>${replyBusy?'Wysyłanie…':'Wyślij odpowiedź'}</button></form>`:''}</div>`:`${mailControls(items,pages,total)}<div class="ashen-mail-tools"><label><input type="checkbox" data-online-mail-select-all="1" ${allSelected?'checked':''} ${!visible.length?'disabled':''}> Zaznacz wszystkie na stronie</label><div class="mail20-selection" ${selectable?"":"hidden"}><span id="ashen-mail-selected-count">Zaznaczono: ${selectable}</span><div class="actions"><button class="ashen-mail-button ashen-mail-button-secondary" data-online-mail-read-selected="1" ${!selectable||mailFolder!=='inbox'||busy?'disabled':''}>✓ Oznacz jako przeczytane</button><button class="ashen-mail-button ashen-mail-button-danger" data-online-mail-delete-selected="1" ${!selectable||busy?'disabled':''}>🗑 Usuń zaznaczone</button></div></div></div><div class="ashen-mail-list">${visible.map(x=>mailRow(x,uid)).join('')||'<p class="muted">Brak wiadomości.</p>'}</div>`}</section>`;
 }
 function updateMailSelectionUi(){
  const {visible}=mailWindow(),selected=visible.filter(x=>mailSelected.has(x.key));
- const count=document.getElementById('ashen-mail-selected-count');if(count)count.textContent='Zaznaczono: '+selected.length;
+ const count=document.getElementById('ashen-mail-selected-count');if(count)count.parentElement.hidden=!selected.length;
+ if(count)count.textContent='Zaznaczono: '+selected.length;
  for(const b of document.querySelectorAll('[data-online-mail-read-selected]'))b.disabled=!selected.length||mailFolder!=='inbox'||busy;
  for(const b of document.querySelectorAll('[data-online-mail-delete-selected]'))b.disabled=!selected.length||busy;
- const all=document.querySelector('[data-online-mail-select-all]');if(all)all.checked=visible.length>0&&selected.length===visible.length;
+ const all=document.querySelector('[data-online-mail-select-all]');if(all)all.indeterminate=selected.length>0&&selected.length<visible.length;
+ if(all)all.checked=visible.length>0&&selected.length===visible.length;
 }
 async function batchMail(action){
  if(busy)return;
@@ -614,8 +674,8 @@ document.addEventListener('click',async e=>{
  if(b.hasAttribute('data-pvp-filter')){e.preventDefault();pvpFilter=b.dataset.pvpFilter;pvpPage=0;await updatePvpList();return}
  if(b.hasAttribute('data-pvp-page')){e.preventDefault();pvpPage=Math.max(0,pvpPage+(b.dataset.pvpPage==='next'?1:-1));await updatePvpList();return}
  if(b.hasAttribute('data-online-refresh')){e.preventDefault();await refresh();return}
- if(b.hasAttribute('data-online-share-report')){e.preventDefault();await shareCurrentReport(false);return}
- if(b.hasAttribute('data-online-native-share')){e.preventDefault();await shareCurrentReport(true);return}
+ if(b.hasAttribute('data-online-share-report')){e.preventDefault();await shareCurrentReport(false,b);return}
+ if(b.hasAttribute('data-online-native-share')){e.preventDefault();await shareCurrentReport(true,b);return}
  if(b.hasAttribute('data-online-close-report')){dismissReport();draw();return}
  if(b.hasAttribute('data-online-minimize-report')){reportMinimized=true;rememberOpenReport();draw();return}
  if(b.hasAttribute('data-online-resume-report')){reportMinimized=!reportMinimized;rememberOpenReport();draw();return}
@@ -644,20 +704,38 @@ document.addEventListener('click',async e=>{
   if(b.dataset.onlineMailKind)mailCategory=b.dataset.onlineMailKind;
   mailPage=b.dataset.onlineMailPage?mailPage+Number(b.dataset.onlineMailPage):1;
   mailSelected.clear();openedMail=null;replyDraft='';expeditionMailReport=null;draw();return}
- if(b.hasAttribute('data-online-mail-back')){openedMail=null;replyDraft='';expeditionMailReport=null;draw();return}
+ if(b.hasAttribute('data-online-mail-back')){
+  const key=openedMail;openedMail=null;replyDraft='';expeditionMailReport=null;shareFeedback='';draw();
+  const row=Array.from(document.querySelectorAll('[data-online-mail-open]')).find(el=>el.dataset.onlineMailOpen===key);
+  row?.focus({preventScroll:true});window.scrollTo(0,mailScroll);return
+ }
  if(b.hasAttribute('data-online-mail-read-selected')){void batchMail('read');return}
  if(b.hasAttribute('data-online-mail-delete-selected')){void batchMail('delete');return}
- if(b.dataset.onlineMailOpen){replyDraft='';openedMail=b.dataset.onlineMailOpen;expeditionMailReport=null;expeditionMailLoading=false;expeditionMailError='';
+ if(b.dataset.onlineMailOpen){
+  if(!openedMail)mailScroll=window.scrollY;
+  const request=++mailRequest;
+  mailReward=null;shareFeedback='';error='';notice='';replyDraft='';openedMail=b.dataset.onlineMailOpen;expeditionMailReport=null;expeditionMailLoading=false;expeditionMailError='';
   const [kind,id]=openedMail.split(':');const m=kind==='expedition'?expeditionNotices.find(x=>String(x.id)===id):mail.find(x=>String(x.id)===id);
-  if(kind==='expedition'&&m){const mailKey=openedMail;expeditionMailLoading=true;void rpc('ashen_expedition_report',{p_id:m.expedition_id}).then(result=>{if(openedMail===mailKey)expeditionMailReport=result}).catch(err=>{if(openedMail===mailKey)expeditionMailError=msg(err)}).finally(()=>{if(openedMail===mailKey){expeditionMailLoading=false;draw()}})}
+  if(kind==='expedition'&&m){
+   const mailKey=openedMail,stillOpen=()=>openedMail===mailKey&&request===mailRequest;
+   expeditionMailLoading=true;
+   void Promise.all([rpc('ashen_expedition_report',{p_id:m.expedition_id}),rpc('ashen_expedition_my_rewards').catch(()=>[])])
+    .then(([result,rows])=>{if(stillOpen()){
+     expeditionMailReport=result;
+     mailReward=Array.isArray(rows)?rows.find(x=>String(x.expedition_id)===String(m.expedition_id)):null;
+    }}).catch(err=>{if(stillOpen())expeditionMailError=msg(err)})
+    .finally(()=>{if(stillOpen()){expeditionMailLoading=false;draw()}});
+  }
+  draw();document.querySelector('[data-online-mail-view]')?.scrollIntoView({block:'start'});
   if(m&&!m.is_read&&(kind==='expedition'||m.recipient_id===cloud()?.getSession()?.user?.id||m.kind==='battle')){
-   try{await rpc(kind==='expedition'?'ashen_expedition_notice_read':'ashen_online_mark_read',{p_id:m.id});m.is_read=true}catch(e){error=msg(e)}
-  }draw();return}
+   try{await rpc(kind==='expedition'?'ashen_expedition_notice_read':'ashen_online_mark_read',{p_id:m.id});m.is_read=true}catch(e){if(request===mailRequest)error=msg(e)}
+   if(request===mailRequest&&openedMail===b.dataset.onlineMailOpen)draw();
+  }return}
  if(b.hasAttribute('data-online-profile')){window.ASHEN_OPEN_PLAYER?.(b.dataset.onlineProfile);return}
 });
 window.addEventListener('pagehide',rememberOpenReport);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openedReport&&!reportMinimized){reportMinimized=true;rememberOpenReport();draw()}});
-window.ASHEN_ONLINE={reportDialog,reportResumeButton,isReportOpen:()=>!!openedReport&&!reportMinimized,onPageChanged:onlinePageChanged,renderPublicReport:(r)=>renderReport(r,'attack',true),pvpHtml,pvpLaboratoryHtml,mailHtml,localChanged,published,authChanged,refresh,unreadCount,pauseSync,resumeSync,flushSync,ensureExpeditionProfile,bindingRestored};
+window.ASHEN_ONLINE={reportHeader,reportEvent,reportDialog,reportResumeButton,isReportOpen:()=>!!openedReport&&!reportMinimized,onPageChanged:onlinePageChanged,renderPublicReport:(r)=>renderReport(r,'attack',true),pvpHtml,pvpLaboratoryHtml,mailHtml,localChanged,published,authChanged,refresh,unreadCount,pauseSync,resumeSync,flushSync,ensureExpeditionProfile,bindingRestored};
 window.addEventListener('online',()=>{if(bound())scheduleSync(500);void refresh()});
 if(auth())void refresh();
 })();
