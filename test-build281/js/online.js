@@ -244,6 +244,7 @@ function reportHeader(kind,result,title,at,count,art){
  return `<header class="r20-banner"><img src="./assets/chronicle19/${art}.webp" alt=""><small>${esc(kind)}</small><h3><span data-result="${esc(result)}">${esc(result)}</span>${result?' · ':''}${esc(title)}</h3>${esc(meta)}</header>`;
 }
 const blades=`<svg class="r204-blades" viewBox="0 0 64 64" aria-hidden="true">${[false,true].map(flip=>`<g transform="${flip?'translate(64 0) scale(-1 1)':''}" stroke="#120e08" stroke-width="2" stroke-linejoin="round"><path fill="#bf792f" d="M37 45L53 29 57 34 50 42 60 51 63 51 56 60 54 56 42 47 37 51 33 48Z"/><path fill="#ffdfa1" d="M44 44L8 16 2 3 17 7 52 36Z"/><path fill="#977656" stroke="none" d="M6 7L48 39 44 43 9 15Z"/><path stroke="#ffe8b5" d="M36 47L54 32M49 44L57 52"/></g>`).join('')}</svg>`;
+const versusBadge=`<span class="arena-fighter-versus">${blades}<b>VS</b></span>`;
 function mailSymbol(type,kind){
  if(type==='PvP · Atak')return blades;
  if(kind==='expedition')return '<i class="r204-skull" aria-hidden="true"></i>';
@@ -300,8 +301,11 @@ function showHint(el){
  hintAnchor=el;
  box.classList.toggle("r205-weapon",!!el.closest(".r204-hit"));
  const rect=el.getBoundingClientRect();hintTop=rect.top;const width=box.offsetWidth,height=box.offsetHeight;
- box.style.left=Math.max(10,Math.min(innerWidth-width-10,rect.left+rect.width/2-width/2))+'px';
- box.style.top=(rect.top>height+14?rect.top-height-8:Math.min(innerHeight-height-10,rect.bottom+8))+'px';
+ const leftRoom=el.closest('.r204-hit')&&rect.left>=width+22;
+ const x=leftRoom?rect.left-width-12:rect.left+(rect.width-width)/2;
+ const y=leftRoom?rect.top+(rect.height-height)/2:rect.top>height+14?rect.top-height-8:rect.bottom+8;
+ box.style.left=Math.max(10,Math.min(innerWidth-width-10,x))+'px';
+ box.style.top=Math.max(10,Math.min(innerHeight-height-10,y))+'px';
 }
 document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')showHint(e.target.closest('.r204-tip'))});
 document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&hintAnchor&&!hintAnchor.contains(e.relatedTarget))closeHint()});
@@ -379,7 +383,7 @@ function renderReport(r,side='attack',isPublic=false){
  const statrows=[['Zadane obrażenia',recordedDamage[0],recordedDamage[1]],['Trafienia / próby',hitSummary(tot[0],0),hitSummary(tot[1],1)],['Skuteczność',accuracy(tot[0],0),accuracy(tot[1],1)],['Trafienia krytyczne',criticalSummary(tot[0],0),criticalSummary(tot[1],1)]].map(([k,l,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join('');
  return `<div class="arena-report ashen-online-arena-report r20">
  ${reportHeader(isPublic?'PvP · Perspektywa atakującego':reverse?'PvP · Obrona':'PvP · Atak',result,names.join(' vs '),r.at,rnd.length,1)}
- ${testZBanner}<div class="arena-fighter-portraits"><div class="arena-fighter-portrait is-hero">${portrait(fighters[0])}<strong>${esc(names[0])}</strong><small>${roles[0]} · Poziom ${esc(fighters[0].level??'—')}</small></div><span class="arena-fighter-versus">${blades}<b>VS</b></span><div class="arena-fighter-portrait is-enemy">${portrait(fighters[1])}<strong>${esc(names[1])}</strong><small>${roles[1]} · Poziom ${esc(fighters[1].level??'—')}</small></div></div><div class="arena-final-hp"><div><span>${esc(names[0])} · PŻ po walce</span><strong>${hpLabel(hp[0],max[0])}</strong>${health(hp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ po walce</span><strong>${hpLabel(hp[1],max[1])}</strong>${health(hp[1],max[1],true)}</div></div><div class="ashen-damage-summary"><div class="ashen-damage-table-wrap"><table class="ashen-damage-table"><thead><tr><th>Parametr</th><th>${esc(names[0])}</th><th>${esc(names[1])}</th></tr></thead><tbody>${statrows}</tbody></table></div></div>
+ ${testZBanner}<div class="arena-fighter-portraits"><div class="arena-fighter-portrait is-hero">${portrait(fighters[0])}<strong>${esc(names[0])}</strong><small>${roles[0]} · Poziom ${esc(fighters[0].level??'—')}</small></div>${versusBadge}<div class="arena-fighter-portrait is-enemy">${portrait(fighters[1])}<strong>${esc(names[1])}</strong><small>${roles[1]} · Poziom ${esc(fighters[1].level??'—')}</small></div></div><div class="arena-final-hp"><div><span>${esc(names[0])} · PŻ po walce</span><strong>${hpLabel(hp[0],max[0])}</strong>${health(hp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ po walce</span><strong>${hpLabel(hp[1],max[1])}</strong>${health(hp[1],max[1],true)}</div></div><div class="ashen-damage-summary"><div class="ashen-damage-table-wrap"><table class="ashen-damage-table"><thead><tr><th>Parametr</th><th>${esc(names[0])}</th><th>${esc(names[1])}</th></tr></thead><tbody>${statrows}</tbody></table></div></div>
  <details class="r20-fold"><summary>Statystyki przed walką i uzbrojenie</summary><div class="arena-combat-table-wrap"><table class="arena-combat-table arena-comparison-expanded"><thead><tr><th>Parametr</th><th>${esc(names[0])}${isPublic?' (Atakujący)':' (Ty)'}</th><th>${esc(names[1])}</th></tr></thead><tbody>${table}</tbody></table></div><div class="arena-profile-weapons"><strong>${isPublic?'Uzbrojenie atakującego:':'Twoje uzbrojenie:'}</strong> ${arms(fighters[0])}<div><strong>${isPublic?'Uzbrojenie obrońcy:':'Uzbrojenie przeciwnika:'}</strong> ${arms(fighters[1])}</div></div></details>
  <section class="arena-round-review"><div class="arena-battle-section-title"><h4>Przebieg starcia</h4></div><div class="arena-rounds-list">${rounds||'<p class="muted">W tym raporcie nie zapisano przebiegu rund.</p>'}</div></section></div>`;
 }
@@ -800,7 +804,7 @@ document.addEventListener('click',async e=>{
 });
 window.addEventListener('pagehide',rememberOpenReport);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openedReport&&!reportMinimized){reportMinimized=true;rememberOpenReport();draw()}});
-window.ASHEN_ONLINE={reportHeader,reportEvents,reportDialog,reportResumeButton,isReportOpen:()=>!!openedReport&&!reportMinimized,onPageChanged:onlinePageChanged,renderPublicReport:(r)=>renderReport(r,'attack',true),pvpHtml,pvpLaboratoryHtml,mailHtml,localChanged,published,authChanged,refresh,unreadCount,pauseSync,resumeSync,flushSync,ensureExpeditionProfile,bindingRestored};
+window.ASHEN_ONLINE={versusBadge,reportHeader,reportEvents,reportDialog,reportResumeButton,isReportOpen:()=>!!openedReport&&!reportMinimized,onPageChanged:onlinePageChanged,renderPublicReport:(r)=>renderReport(r,'attack',true),pvpHtml,pvpLaboratoryHtml,mailHtml,localChanged,published,authChanged,refresh,unreadCount,pauseSync,resumeSync,flushSync,ensureExpeditionProfile,bindingRestored};
 window.addEventListener('online',()=>{if(bound())scheduleSync(500);void refresh()});
 if(auth())void refresh();
 })();

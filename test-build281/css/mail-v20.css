@@ -217,3 +217,18 @@
  .r20 [data-size="medium"] .r204-member>div{width:100%}
 }
 
+
+/* V20.6 */
+.r20 .r206-foes{position:relative;min-width:0}
+.r20 .r206-foes>.arena-fighter-versus{margin:8px auto}
+.r20 .r206-enemy-hp{width:min(100%,264px);margin:0 auto;font-size:14px;font-weight:700;text-align:center}
+.r20 .r206-enemy-hp .arena-health-track{height:5px;margin:4px 0}
+.r20 .r206-enemy-hp .arena-health-track>span.is-enemy{background:linear-gradient(90deg,#975441,#e09c60)}
+.r20 .r204-hit .r204-tip img{filter:brightness(1.32)}
+.r20 .r206-dealt{color:#99e3b4}
+.r20 .r206-taken{color:#ffac91}
+.r20 .arena-round-damage>span{display:inline-block}
+@container(min-width:851px){
+ .r20 .expedition-versus-grid{column-gap:9cqi}
+ .r20 .r206-foes>.arena-fighter-versus{position:absolute;width:7cqi;left:-8cqi;top:calc(38px + min(12.5cqi,132px));transform:translateY(-50%);margin:0}
+}
