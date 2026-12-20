@@ -243,12 +243,61 @@ function reportHeader(kind,result,title,at,count,art){
  const meta=[at,count?count+' '+(count===1?'runda':count%10>=2&&count%10<=4&&!(count%100>=12&&count%100<=14)?'rundy':'rund'):''].filter(Boolean).join(' · ');
  return `<header class="r20-banner"><img src="./assets/chronicle19/${art}.webp" alt=""><small>${esc(kind)}</small><h3><span data-result="${esc(result)}">${esc(result)}</span>${result?' · ':''}${esc(title)}</h3>${esc(meta)}</header>`;
 }
-function reportEvent(line,team=''){
- const text=String(line??'');
- const tone=/krytycz/i.test(text)?'critical':/unik|pudł|chyb/i.test(text)?'miss':/mistrzostwo|osłona|zdolność/i.test(text)?'skill':'';
- const hit=text.match(/^([^:]+): (.+\((?:prawa|lewa) ręka\))\s*—\s*(\d+)\s+obraże(?:ń|nia|nie)\.?$/u);
- return `<p class="${team} ${tone}">${hit?`<b>${esc(hit[1])}</b> · <strong>${hit[3]} obr.</strong><small>${esc(hit[2])}</small>`:esc(text)}</p>`;
+const blades=`<svg class="r204-blades" viewBox="0 0 64 64" aria-hidden="true">${[false,true].map(flip=>`<g transform="${flip?'translate(64 0) scale(-1 1)':''}" stroke="#120e08" stroke-width="2" stroke-linejoin="round"><path fill="#bf792f" d="M37 45L53 29 57 34 50 42 60 51 63 51 56 60 54 56 42 47 37 51 33 48Z"/><path fill="#ffdfa1" d="M44 44L8 16 2 3 17 7 52 36Z"/><path fill="#977656" stroke="none" d="M6 7L48 39 44 43 9 15Z"/><path stroke="#ffe8b5" d="M36 47L54 32M49 44L57 52"/></g>`).join('')}</svg>`;
+function mailSymbol(type,kind){
+ if(type==='PvP · Atak')return blades;
+ if(kind==='expedition')return '<i class="r204-skull" aria-hidden="true"></i>';
+ const icon=kind==='battle'?'ui-281/icons/end':'emblems-v26/messages';
+ return `<img src="./assets/${icon}.webp" alt="">`;
 }
+// Keep unrecognized log lines verbatim. Only duels have an implicit target.
+function reportEvents(events,heroes,enemies,duel=false){
+ if(!Array.isArray(events)||!events.length)return '<p>Brak zapisanych zdarzeń.</p>';
+ const head='<div class="r204-hit r204-head"><span>Atakujący</span><span>Cel</span><span>Wynik</span></div>';
+ const entries=events.map(line=>{
+  const text=String(line??'');
+  const hit=text.match(/^(.+?): (.+?)\s+—\s+(?:(\d+) obraże(?:ń|nia|nie)|((?:pudło|unik|chybienie)))(?: w (.+?))?( \(KRYTYCZNE\))?\.?$/iu);
+  const actor=hit?.[1],ally=heroes.some(h=>h.name===actor),enemy=enemies.some(h=>h.name===actor);
+  const target=hit?.[5]||(duel&&ally!==enemy?(ally?enemies:heroes)[0]?.name:null);
+  if(!hit||!target||ally===enemy||!(ally?enemies:heroes).some(h=>h.name===target)){
+   const tone=/mistrzostwo|osłona|zdolność/i.test(text)?'skill':/krytycz/i.test(text)?'critical':/unik|pudł|chyb/i.test(text)?'miss':'';
+   return `<p class="${tone}">${esc(text)}</p>`;
+  }
+  const tone=hit[4]?'miss':hit[6]?'critical':ally?'dealt':'received';
+  const label=hit[4]?hit[4][0].toUpperCase()+hit[4].slice(1):hit[3]+' obr.'+(hit[6]?' · Krytyczne':'');
+  return `<div class="r204-hit ${tone}"><b><span class="r204-tip" tabindex="0" role="button" aria-label="${esc(hit[2])}" data-hint="${esc(hit[2])}">${blades}</span>${esc(actor)}</b><span>${esc(target)}</span><strong>${esc(label)}</strong></div>`;
+ });
+ return (entries.some(x=>x.startsWith('<div'))?head:'')+entries.join('');
+}
+let hintAnchor=null,hintTop=0;
+function closeHint(){
+ document.getElementById('r204-preview')?.remove();
+ hintAnchor=null;
+}
+function showHint(el){
+ if(!el||hintAnchor===el)return;
+ closeHint();
+ const box=document.createElement('div');
+ box.id='r204-preview';box.textContent=el.dataset.hint;
+ const art=el.querySelector('img');
+ if(art){const img=art.cloneNode();img.loading='eager';box.prepend(img)}
+ (el.closest('dialog')||document.body).append(box);
+ hintAnchor=el;
+ const rect=el.getBoundingClientRect();hintTop=rect.top;const width=box.offsetWidth,height=box.offsetHeight;
+ box.style.left=Math.max(10,Math.min(innerWidth-width-10,rect.left+rect.width/2-width/2))+'px';
+ box.style.top=(rect.top>height+14?rect.top-height-8:Math.min(innerHeight-height-10,rect.bottom+8))+'px';
+}
+document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')showHint(e.target.closest('.r204-tip'))});
+document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&hintAnchor&&!hintAnchor.contains(e.relatedTarget))closeHint()});
+document.addEventListener('focusin',e=>showHint(e.target.closest('.r204-tip')));
+document.addEventListener('focusout',closeHint);
+document.addEventListener('click',e=>{const el=e.target.closest('.r204-tip');if(el)showHint(el);else closeHint()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeHint();
+ if(['Enter',' '].includes(e.key)&&e.target.matches?.('.r204-tip')){e.preventDefault();showHint(e.target)}
+});
+window.addEventListener('scroll',()=>{if(hintAnchor&&Math.abs(hintAnchor.getBoundingClientRect().top-hintTop)>1)closeHint()},true);
+window.addEventListener('resize',closeHint);
 
 function renderReport(r,side='attack',isPublic=false){
  if(!r)return '<p>Nie znaleziono raportu.</p>';
@@ -295,7 +344,7 @@ function renderReport(r,side='attack',isPublic=false){
   const roundHp=order.map(i=>roundRaw[i]);
   // Server stores damage inflicted ON [attacker, defender], not dealt BY them.
   const dealt=[damageRaw[order[1]],damageRaw[order[0]]];
-  return `<details class="arena-round-card"><summary><span class="arena-round-number">RUNDA ${esc(x.number)}</span><span class="arena-round-damage">Zadane: ${esc(names[0])} ${reportNumber(dealt[0])} · ${esc(names[1])} ${reportNumber(dealt[1])} obr.</span><span class="arena-round-expand">Szczegóły</span></summary><div class="arena-round-card-body"><div class="arena-round-hp-grid"><div><span>${esc(names[0])} · PŻ</span><strong>${hpLabel(roundHp[0],max[0])}</strong>${health(roundHp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ</span><strong>${hpLabel(roundHp[1],max[1])}</strong>${health(roundHp[1],max[1],true)}</div></div><div class="arena-round-events">${(Array.isArray(x.events)?x.events:[]).map(e=>reportEvent(e)).join('')||'<p>Brak zapisanych zdarzeń.</p>'}</div></div></details>`;
+  return `<details class="arena-round-card"><summary><span class="arena-round-number">RUNDA ${esc(x.number)}</span><span class="arena-round-damage">Zadane: ${esc(names[0])} ${reportNumber(dealt[0])} · ${esc(names[1])} ${reportNumber(dealt[1])} obr.</span><span class="arena-round-expand">Szczegóły</span></summary><div class="arena-round-card-body"><div class="arena-round-hp-grid"><div><span>${esc(names[0])} · PŻ</span><strong>${hpLabel(roundHp[0],max[0])}</strong>${health(roundHp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ</span><strong>${hpLabel(roundHp[1],max[1])}</strong>${health(roundHp[1],max[1],true)}</div></div><div class="arena-round-events">${reportEvents(x.events,[fighters[0]],[fighters[1]],true)}</div></div></details>`;
  }).join('');
  // Older server reports may omit counters. Damage per round is stored as damage TAKEN,
  // so reverse the side when deriving damage DEALT. Unknown hit counters remain '—'.
@@ -314,7 +363,7 @@ function renderReport(r,side='attack',isPublic=false){
  const statrows=[['Zadane obrażenia',recordedDamage[0],recordedDamage[1]],['Trafienia / próby',hitSummary(tot[0],0),hitSummary(tot[1],1)],['Skuteczność',accuracy(tot[0],0),accuracy(tot[1],1)],['Trafienia krytyczne',criticalSummary(tot[0],0),criticalSummary(tot[1],1)]].map(([k,l,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join('');
  return `<div class="arena-report ashen-online-arena-report r20">
  ${reportHeader(isPublic?'PvP · Perspektywa atakującego':reverse?'PvP · Obrona':'PvP · Atak',result,names.join(' vs '),r.at,rnd.length,1)}
- ${testZBanner}<div class="arena-fighter-portraits"><div class="arena-fighter-portrait is-hero">${portrait(fighters[0])}<strong>${esc(names[0])}</strong><small>${roles[0]} · Poziom ${esc(fighters[0].level??'—')}</small></div><span class="arena-fighter-versus">VS</span><div class="arena-fighter-portrait is-enemy">${portrait(fighters[1])}<strong>${esc(names[1])}</strong><small>${roles[1]} · Poziom ${esc(fighters[1].level??'—')}</small></div></div><div class="arena-final-hp"><div><span>${esc(names[0])} · PŻ po walce</span><strong>${hpLabel(hp[0],max[0])}</strong>${health(hp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ po walce</span><strong>${hpLabel(hp[1],max[1])}</strong>${health(hp[1],max[1],true)}</div></div><div class="ashen-damage-summary"><div class="ashen-damage-table-wrap"><table class="ashen-damage-table"><thead><tr><th>Parametr</th><th>${esc(names[0])}</th><th>${esc(names[1])}</th></tr></thead><tbody>${statrows}</tbody></table></div></div>
+ ${testZBanner}<div class="arena-fighter-portraits"><div class="arena-fighter-portrait is-hero">${portrait(fighters[0])}<strong>${esc(names[0])}</strong><small>${roles[0]} · Poziom ${esc(fighters[0].level??'—')}</small></div><span class="arena-fighter-versus">${blades}<b>VS</b></span><div class="arena-fighter-portrait is-enemy">${portrait(fighters[1])}<strong>${esc(names[1])}</strong><small>${roles[1]} · Poziom ${esc(fighters[1].level??'—')}</small></div></div><div class="arena-final-hp"><div><span>${esc(names[0])} · PŻ po walce</span><strong>${hpLabel(hp[0],max[0])}</strong>${health(hp[0],max[0])}</div><div><span>${esc(names[1])} · PŻ po walce</span><strong>${hpLabel(hp[1],max[1])}</strong>${health(hp[1],max[1],true)}</div></div><div class="ashen-damage-summary"><div class="ashen-damage-table-wrap"><table class="ashen-damage-table"><thead><tr><th>Parametr</th><th>${esc(names[0])}</th><th>${esc(names[1])}</th></tr></thead><tbody>${statrows}</tbody></table></div></div>
  <details class="r20-fold"><summary>Statystyki przed walką i uzbrojenie</summary><div class="arena-combat-table-wrap"><table class="arena-combat-table arena-comparison-expanded"><thead><tr><th>Parametr</th><th>${esc(names[0])}${isPublic?' (Atakujący)':' (Ty)'}</th><th>${esc(names[1])}</th></tr></thead><tbody>${table}</tbody></table></div><p class="arena-profile-explainer">Kolory pokazują porównanie zapisanych parametrów z chwili walki.</p><div class="arena-profile-weapons"><strong>${isPublic?'Uzbrojenie atakującego:':'Twoje uzbrojenie:'}</strong> ${arms(fighters[0])}<div><strong>${isPublic?'Uzbrojenie obrońcy:':'Uzbrojenie przeciwnika:'}</strong> ${arms(fighters[1])}</div></div></details>
  <section class="arena-round-review"><div class="arena-battle-section-title"><h4>Przebieg starcia</h4></div><div class="arena-rounds-list">${rounds||'<p class="muted">W tym raporcie nie zapisano przebiegu rund.</p>'}</div></section></div>`;
 }
@@ -596,7 +645,7 @@ function mailRow(x,uid){
  return `<div class="ashen-mail-entry ${fresh?'unread':''}">
  <label class="ashen-mail-check"><input type="checkbox" data-online-mail-select="${esc(x.key)}" aria-label="Zaznacz ${esc(type+' '+name)}" ${mailSelected.has(x.key)?'checked':''}></label>
  <button type="button" class="mail-row" data-online-mail-open="${esc(x.key)}">
- <strong data-mail-kind="${mailKind(x)}">${esc(type)}</strong>
+ <strong data-mail-kind="${mailKind(x)}">${mailSymbol(type,mailKind(x))}${esc(type)}</strong>
  <b>${esc(name)}${fresh?' <em>Nowa</em>':''}</b>
  <span data-result="${esc(result)}">${esc(result||subject)}</span><time>${mailDate(x.created_at)}</time></button></div>`;
 }
@@ -735,7 +784,7 @@ document.addEventListener('click',async e=>{
 });
 window.addEventListener('pagehide',rememberOpenReport);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openedReport&&!reportMinimized){reportMinimized=true;rememberOpenReport();draw()}});
-window.ASHEN_ONLINE={reportHeader,reportEvent,reportDialog,reportResumeButton,isReportOpen:()=>!!openedReport&&!reportMinimized,onPageChanged:onlinePageChanged,renderPublicReport:(r)=>renderReport(r,'attack',true),pvpHtml,pvpLaboratoryHtml,mailHtml,localChanged,published,authChanged,refresh,unreadCount,pauseSync,resumeSync,flushSync,ensureExpeditionProfile,bindingRestored};
+window.ASHEN_ONLINE={reportHeader,reportEvents,reportDialog,reportResumeButton,isReportOpen:()=>!!openedReport&&!reportMinimized,onPageChanged:onlinePageChanged,renderPublicReport:(r)=>renderReport(r,'attack',true),pvpHtml,pvpLaboratoryHtml,mailHtml,localChanged,published,authChanged,refresh,unreadCount,pauseSync,resumeSync,flushSync,ensureExpeditionProfile,bindingRestored};
 window.addEventListener('online',()=>{if(bound())scheduleSync(500);void refresh()});
 if(auth())void refresh();
 })();
