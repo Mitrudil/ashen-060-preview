@@ -1468,8 +1468,8 @@ function characterSetBonusInfo(r,category){
   const effects=setEffectChips(result.effects,'preview');
   const minimum=tier===1?'Zwykła jakość':`Suma jakości od ${Math.ceil((tier===2?7:10)*n/3)} pkt`;
   if(r.active&&r.count===n&&r.level===tier){
-   const goal=tier===1?Math.ceil(7*n/3):tier===2?Math.ceil(10*n/3):4*n;
-   return `<div class="ashen-281-v16-tier-sample tier18"><b>Twoja premia · ${r.qualityPoints}/${goal} pkt jakości</b><div class="ashen-281-v16-info-effects">${setEffectChips(current?.effects||r.effects)}</div><small>Minimum dla progu</small><div class="ashen-281-v16-info-effects">${effects}</div></div>`;
+   const baseline=tier===1?'Premia przy zwykłej jakości':'Premia przy minimum '+qualities.reduce((sum,q)=>sum+q,0)+' pkt jakości';
+   return `<div class="ashen-281-v16-tier-sample tier18"><b>Aktualna premia · ${r.qualityPoints} pkt jakości</b><div class="ashen-281-v16-info-effects">${setEffectChips(current?.effects||r.effects)}</div><small>${baseline}</small><div class="ashen-281-v16-info-effects">${effects}</div></div>`;
   }
   return `<div class="ashen-281-v16-tier-sample"><small>${escape(minimum)}</small><div class="ashen-281-v16-info-effects">${effects}</div></div>`;
  };
@@ -1479,7 +1479,7 @@ function characterSetBonusInfo(r,category){
  <template class="ashen-281-v16-2-info-template"><div class="ashen-281-v16-set-details"><header>${characterSetBadge(r.id,category)}<div><strong>Założono ${r.count}/${max} · ${escape(active)}</strong><small>${escape(cfg.description||'')} · ${clothing?'Odzież 3–6/6':'Akcesoria 3/3'}</small>${r.active?`<div class="v8-earned">${setEffectChips(current?.effects||r.effects)}</div><p class="progress18">${quality18(r)}</p>`:''}</div></header>
   ${wornSet184(r)}
   <details class="rules184"><summary>Jak działa jakość zestawu?</summary>
-  <p>${clothing?'Synergia działa od 3 części. Każda kolejna zwiększa bazową premię.':'Synergia wymaga 3 pasujących akcesoriów.'} O Wzmocnieniu i Mistrzostwie decyduje średnia jakość części. Tabela pokazuje wymaganą sumę punktów dla każdej liczby części.</p>
+  <p>${clothing?'Synergia działa od 3 części. Każda kolejna zwiększa bazową premię. Suma punktów jakości wymagana do Wzmocnienia i Mistrzostwa zależy od liczby założonych części.':'Synergia wymaga 3 pasujących akcesoriów. O Wzmocnieniu i Mistrzostwie decyduje suma ich punktów jakości.'}</p>
   <p>${qualityScale184(r)}</p>
   <p>Ulepszanie przedmiotu nie zmienia jego jakości. Premie mogą podlegać limitom. Działanie Mistrzostwa zależy od trybu walki.</p></details>
   <details class="rules184"><summary>Progi i premie zestawu</summary>
