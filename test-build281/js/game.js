@@ -3582,13 +3582,16 @@ function pveCombatSummary(){
  const main=attackRanges[0];
  return {attributes,stats,defense,attackRanges,range,attacks:sequence.length,weapon:main?.weapon,
   accuracy:main?main.acc+main.weaponBonus:0,crit:main?.crit??0,
+  critMultiplier:(main?.weapon.combatV2&&main.weapon.labCritMultiplier||1.6)*(1+stats.critBonus/100),
   hp:defense.hp,armor:defense.armor,dodge:defense.dodge};
 }
 function attackCountText(n){
  return n+' '+(n===1?'atak':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'ataki':'ataków');
 }
+function critText(chance){return chance.toFixed(1).replace('.',',')+'%'}
+function multiplierText(n){return '×'+n.toFixed(2).replace('.',',')}
 function combatPanel(){
- const {attributes:a,attackRanges:attacks,stats,defense:d,range,accuracy:mainAcc}=pveCombatSummary(),init=stats.initiative;
+ const {attributes:a,attackRanges:attacks,stats,defense:d,range,accuracy:mainAcc,crit,critMultiplier}=pveCombatSummary(),init=stats.initiative;
  const armor=d.armor,dodge=d.dodge;
  const groups=[];
  for(const x of attacks){
@@ -3617,7 +3620,7 @@ function combatPanel(){
    <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c4"></i><div class="ashen-281-v13-combat-copy"><span>Uniki</span><strong>${fmt(dodge)} pkt</strong><small>Zwiększają szansę na uniknięcie ataku</small></div></div>
    <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c5"></i><div class="ashen-281-v13-combat-copy"><span>Celność broni głównej</span><strong>${fmt(mainAcc)} pkt</strong><small>Wpływa na szansę trafienia przeciwnika</small></div></div>
    <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c6"></i><div class="ashen-281-v13-combat-copy"><span>Inicjatywa</span><strong>${init+1}–${init+20}</strong><small>Wyższa wartość pomaga działać wcześniej</small></div></div>
-   <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c7"></i><div class="ashen-281-v13-combat-copy"><span>Obrażenia krytyczne</span><strong>×${((attacks[0]?.weapon.combatV2&&attacks[0].weapon.labCritMultiplier||1.6)*(1+stats.critBonus/100)).toFixed(2).replace(".",",")}</strong><small>Mnożnik krytyczny broni głównej</small></div></div>
+   <div class="ashen-281-v13-combat-card"><i aria-hidden="true" class="combat18 c7"></i><div class="ashen-281-v13-combat-copy"><span>Trafienia krytyczne</span><strong class="crit211-values"><span>${critText(crit)}</span><span>${multiplierText(critMultiplier)}</span></strong><small class="crit211-labels"><span>Szansa na krytyk</span><span>Obrażenia krytyczne</span></small></div></div>
   </div>
   <details class="ashen-281-combat-detail"><summary><span>Szczegóły ataków i broni</span><span class="ashen-281-combat-expand">▾</span></summary>
    <div class="ashen-combat-scroll"><table class="ashen-combat-table"><thead><tr><th>Broń i ataki</th><th>Jedno trafienie</th><th>Seria</th><th>Celność</th><th>Krytyk</th></tr></thead><tbody>${attackRows}</tbody></table></div>
@@ -4553,10 +4556,14 @@ function itemCompareSnapshot(equip){
  }finally{state.equip=original;}
 }
 function itemCompareNum(value){return Number.isInteger(value)?String(value):Number(value).toLocaleString('pl-PL',{maximumFractionDigits:1});}
-function itemCompareDelta(before,after){
+function comparisonChange(diff,unit){
+ const value=unit==='×'?diff.toFixed(2).replace('.',','):itemCompareNum(diff);
+ return (diff>0?'+':'')+value+(unit==='%'?' p.p.':'');
+}
+function itemCompareDelta(before,after,unit){
  const diff=Number((after-before).toFixed(2));
  const mode=diff>0?'gain':diff<0?'loss':'same';
- return `<strong class="ashen-compare-${mode}">${diff>0?'+':''}${itemCompareNum(diff)}</strong>`;
+ return `<strong class="ashen-compare-${mode}">${comparisonChange(diff,unit)}</strong>`;
 }
 // ASHEN 0.5.4 — premia zestawu i rezonansu jest opisana osobno od sumy statystyk.
 // W podsumowaniu nie dodajemy jej ponownie: tabela bazuje już na pełnym kalkulatorze postaci.
@@ -4622,7 +4629,7 @@ function itemCompareSets(a,b){
 }
 function itemCompareVerdict(deltas){
  const gains=deltas.filter(x=>x[2]>x[1]+0.00001),losses=deltas.filter(x=>x[2]<x[1]-0.00001);
- const chips=(entries,positive)=>entries.map(([name,a,b,unit])=>`<span class="ashen-v47-delta-chip ${positive?'is-gain':'is-loss'}">${escape(name)} <b>${b-a>0?'+':''}${itemCompareNum(Number((b-a).toFixed(2)))}${unit==='%'?' p.p.':''}</b></span>`).join('');
+ const chips=(entries,positive)=>entries.map(([name,a,b,unit])=>`<span class="ashen-v47-delta-chip ${positive?'is-gain':'is-loss'}">${escape(name)} <b>${comparisonChange(Number((b-a).toFixed(2)),unit)}</b></span>`).join('');
  const heading=gains.length&&losses.length?'Zyski i straty':gains.length?'Zyskujesz':losses.length?'Tracisz':'Bez zmian statystyk';
  return `<div class="ashen-compare-verdict ashen-v47-verdict"><strong>${heading}</strong>${gains.length?`<div class="ashen-v47-delta-group"><small>▲ Zyski</small><div class="ashen-v47-delta-row">${chips(gains,true)}</div></div>`:''}${losses.length?`<div class="ashen-v47-delta-group"><small>▼ Straty</small><div class="ashen-v47-delta-row">${chips(losses,false)}</div></div>`:''}${!gains.length&&!losses.length?'<p class="small muted">Brak zmian podstawowych parametrów.</p>':''}</div>`;
 }
@@ -4643,7 +4650,8 @@ function itemComparePanel(inst){
   ['Pancerz',before.defense.armor,after.defense.armor],
   ['Uniki',before.defense.dodge,after.defense.dodge,' pkt'],
   ['Celność broni głównej',before.combat.accuracy,after.combat.accuracy,' pkt'],
-  ['Szansa na krytyk broni głównej',before.combat.crit,after.combat.crit,'%'],
+  ['Szansa na krytyk',before.combat.crit,after.combat.crit,'%'],
+  ['Obrażenia krytyczne',before.combat.critMultiplier,after.combat.critMultiplier,'×'],
   ['Ataki na rundę',before.combat.attacks,after.combat.attacks],
   ['Obrażenia / runda min.',before.combat.range.low,after.combat.range.low],
   ['Obrażenia / runda maks.',before.combat.range.high,after.combat.range.high],
@@ -4652,11 +4660,12 @@ function itemComparePanel(inst){
  for(const [key,label] of Object.entries(attrNames))stats.push([label,Number(before.attributes[key]||0),Number(after.attributes[key]||0)]);
   // Różnice odpowiadają dokładnie wartościom pokazanym graczowi.
  for(const row of stats)if(row[3]){
-  row[1]=Number(row[1].toFixed(1));row[2]=Number(row[2].toFixed(1));
+  const precision=row[3]==='×'?2:1;
+  row[1]=Number(row[1].toFixed(precision));row[2]=Number(row[2].toFixed(precision));
  }
  const rows=stats.map(([label,a,b,unit])=>{
-  const format=n=>unit?n.toFixed(1).replace('.',',')+unit:itemCompareNum(n);
-  return `<tr><th scope="row">${label}</th><td>${format(a)}</td><td>${format(b)}</td><td>${itemCompareDelta(a,b)}${unit==='%'?' p.p.':''}</td></tr>`;
+  const format=n=>unit==='×'?multiplierText(n):unit?n.toFixed(1).replace('.',',')+unit:itemCompareNum(n);
+  return `<tr><th scope="row">${label}</th><td>${format(a)}</td><td>${format(b)}</td><td>${itemCompareDelta(a,b,unit)}</td></tr>`;
  }).join('');
  return `<section class="ashen-item-compare ashen-v47-compare" aria-label="Porównanie wyposażenia przed założeniem"><h3>⚖ Porównanie przed założeniem</h3>${slots.length>1?`<div class="ashen-compare-targets" role="group" aria-label="Wybierz slot do porównania">${slots.map(slot=>`<button type="button" data-item-compare-slot="${slot}" aria-pressed="${slot===target}" class="${slot===target?'primary':''}">${escape(slotLabels[slot])}</button>`).join('')}</div>`:''}<div class="ashen-v47-swap"><div><small>Slot</small><strong>${escape(slotLabels[target])}</strong></div><div><small>Zastąpi</small><strong>${replaced&&replaced.uid!==inst.uid?ashenV74RichItemName(replaced):'Puste miejsce'}</strong></div></div>${removed.length?`<div class="ashen-compare-warning">⚠ Zdejmiesz także: ${escape(removed.join('; '))}</div>`:''}${itemCompareVerdict(stats)}<details class="ashen-v46-compare-details"><summary>Pełna tabela statystyk (${stats.length})</summary><div class="ashen-compare-table-wrap"><table class="ashen-compare-table"><thead><tr><th>Parametr</th><th>Teraz</th><th>Po zmianie</th><th>Różnica</th></tr></thead><tbody>${rows}</tbody></table></div></details><details class="ashen-v46-compare-details ashen-v47-set-details"><summary>Wpływ na zestawy i rezonanse</summary>${itemCompareSets(before,after)}</details><details class="ashen-v46-compare-details"><summary>Jak liczone są wartości?</summary><p class="small muted ashen-v47-method">Podgląd nie zmienia wyposażenia. Bilans uwzględnia statystyki postaci, zestawy i rezonanse; obrażenia są szacunkiem przed trafieniem i pancerzem wroga. Efekty warunkowe mogą zależeć od przebiegu walki.</p></details></section>`;
 }
@@ -5453,8 +5462,9 @@ function inventorySummaryPanels(){
   ['Pancerz',combat.armor],
   ['Uniki',combat.dodge.toFixed(1).replace('.',',')+' pkt'],
   ['Celność broni głównej',combat.accuracy.toFixed(1).replace('.',',')+' pkt'],
-  ['Krytyk',combat.crit.toFixed(1).replace('.',',')+'%'],
-  ['Ataki / runda',combat.attacks]
+  ['Szansa na krytyk',critText(combat.crit)],
+  ['Obrażenia krytyczne',multiplierText(combat.critMultiplier)],
+  ['Ataki na rundę',combat.attacks]
  ].map(([label,val])=>`<div class="inventory-metric"><span>${label}</span><strong>${val}</strong></div>`).join('');
  return `<aside class="inventory-summary-stack ashen-v37-summary">
   <section class="inventory-summary-card inventory-overview-card ashen-v94-combat-frame">

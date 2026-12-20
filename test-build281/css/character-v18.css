@@ -110,3 +110,13 @@ dialog.ashen-281-confirm-dialog{border:solid transparent;border-width:11px 14px;
 }
 #ashen-set-info-dialog .ashen-281-v16-3-dialog{scroll-padding-top:96px}
 #ashen-set-info-dialog .ashen-281-v16-3-dialog-content{padding-top:0}
+
+.ashen-character-shell .ashen-281-combat .ashen-281-v13-combat-card:has(.crit211-values) .combat18{grid-row:1;width:40px;height:40px;justify-self:center}
+.ashen-character-shell .ashen-281-combat .ashen-281-v13-combat-copy>.crit211-values,
+.ashen-character-shell .ashen-281-combat .ashen-281-v13-combat-copy>.crit211-labels{display:grid!important;grid-column:1/-1!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;text-align:center;align-items:start}
+.ashen-character-shell .ashen-281-combat .ashen-281-v13-combat-copy>.crit211-values{grid-row:2!important;font-size:clamp(18px,2.1cqi,26px)!important}
+.inventory-overview-card .inventory-metric-grid>.inventory-metric:last-child:nth-child(odd){grid-column:1/-1}
+.ashen-character-shell .ashen-281-combat .ashen-281-v13-combat-card .crit211-values>span{font:inherit!important;color:#fff0ca!important;letter-spacing:normal!important;text-shadow:0 2px 3px #000}
+.ashen-character-shell .ashen-281-combat .ashen-281-v13-combat-card .crit211-labels>span{color:#e6d9c6!important;line-height:1.2}
+.inventory-overview-card .inventory-metric strong{white-space:nowrap}
+.inventory-overview-card .inventory-metric-grid>.inventory-metric:not(:last-child){display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;gap:4px;padding:8px 5px}
