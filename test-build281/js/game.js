@@ -4962,8 +4962,9 @@ function slotChip(slot,uid){
  const inst=instance(uid),o=statsOf(inst),empty=!o,label=slotLabels[slot];
  const blocked=slot==='left'&&state.equip.right&&def(instance(state.equip.right))?.slot==='hand2';
  const icon=empty?`<div class="iconbox slot slot-empty">${svgIcon(slotPlaceholder(slot),'#64717a')}</div>`:`<button class="item-view-icon equipped-item-trigger" data-item-open="${escape(inst.uid)}" aria-label="Otwórz opis: ${escape(o.name)}">${itemIcon(inst,'slot')}</button>`;
- const name=empty?(blocked?'<span class="mini blocked-hand-note" title="Slot zajmuje broń dwuręczna">Zajęta (broń dwuręczna)</span>':'<span class="mini">Puste miejsce</span>'):`<button class="item-view-name mini equipped-item-trigger" data-item-open="${escape(inst.uid)}" title="${escape(o.name)}">${ashenV74RichItemName(inst)}</button>${ashenV74LuckTag(inst)}${itemAffixBadges(o,def(inst),inst)}${artifactSocketVisuals(inst)}`;
- return `<div class="slot-anchor ${empty?'empty':''} ${blocked?'blocked-by-twohanded':''}" data-slot="${slot}"><div class="label">${label}</div>${icon}${name}</div>`
+ const name=empty?(blocked?'<span class="mini blocked-hand-note" title="Slot zajmuje broń dwuręczna">Zajęta (broń dwuręczna)</span>':'<span class="mini">Puste miejsce</span>'):`<button class="item-view-name mini equipped-item-trigger" data-item-open="${escape(inst.uid)}" title="${escape(o.name)}">${ashenV74RichItemName(inst)}</button>`;
+ const details=empty?'':`${ashenV74LuckTag(inst)}${itemAffixBadges(o,def(inst),inst)}${artifactSocketVisuals(inst)}`;
+ return `<div class="slot-anchor ${empty?'empty':''} ${blocked?'blocked-by-twohanded':''}" data-slot="${slot}"><div class="label">${label}</div>${icon}${name}${details?`<div class="gear213-details">${details}</div>`:''}</div>`
 }
 
 function equippedDetail(slot){const uid=state.equip[slot],inst=instance(uid),o=statsOf(inst),blocked=slot==='left'&&state.equip.right&&def(instance(state.equip.right))?.slot==='hand2'; return `<div class="eq-detail"><div>${o?itemIcon(inst):`<div class="iconbox">${svgIcon(slotPlaceholder(slot),'#64717a')}</div>`}</div><div class="grow"><div class="slotname">${slotLabels[slot]}</div>${o?`<button class="item-view-name" style="color:${rarity(inst).color}" data-item-open="${inst.uid}">${ashenV74RichItemName(inst)}</button>${ashenV74LuckTag(inst)}<div class="small muted">${statDetails(o)}${itemBonusSourceHtml(inst)}</div>${itemAffixBadges(o,def(inst),inst)}${affixDetails(o)}<div class="actions"><button data-unequip="${slot}" ${zone255EquipmentLocked()?'disabled':''}>Zdejmij</button></div>`:`<div class="muted">${blocked?'Zajęta przez broń dwuręczną.':'Brak przedmiotu.'}</div>`}</div></div>`}
@@ -5961,11 +5962,12 @@ function inventory(){
  <div class="inventory-premium-layout">
    <div class="inventory-premium-maincol">
      <div class="equip-stage section inventory-premium-stage ashen-v94-equip-frame">
-       <div class="paperdoll-wrap"><div class="paperdoll-title"><div><span class="tag">AKTYWNE WYPOSAŻENIE</span><h3 style="color:var(--gold);margin:4px 0 0">Wyposażenie postaci</h3><div class="small muted">Kliknij ikonę albo nazwę przedmiotu, aby zobaczyć jego parametry. Slot lewej ręki zostanie oznaczony jako zajęty, gdy korzystasz z broni dwuręcznej.</div></div><div class="small muted v8-level">Poziom ${state.level}</div></div>
+       <div class="paperdoll-wrap gear213"><div class="paperdoll-title"><h3>Wyposażenie postaci</h3><div class="small muted v8-level">Poziom ${state.level}</div></div>
          <div class="paperdoll">
-           <div class="paperdoll-col paperdoll-left">${['head','shirt','right','hands','pants'].map(slot=>slotChip(slot,state.equip[slot])).join('')}</div>
-           <div class="figure-stage"><div class="figure-halo"></div><img class="inventory-figure" src="${characterFigure(state.origin,state.gender)}" alt="Sylwetka postaci ${escape(state.name)}"><div class="figure-caption">${escape(state.name)} · ${originTitle(state.origin,state.gender)}</div></div>
-           <div class="paperdoll-col paperdoll-right">${['extra','extra2','extra3','outer','left','boots'].map(slot=>slotChip(slot,state.equip[slot])).join('')}</div>
+           <div class="paperdoll-col paperdoll-left">${['head','shirt','right','pants'].map(slot=>slotChip(slot,state.equip[slot])).join('')}</div>
+           <div class="figure-stage" data-origin="${normalizeOrigin(state.origin)}" data-gender="${normalizeGender(state.gender)}"><img class="inventory-figure" src="${characterFigure(state.origin,state.gender)}" alt="Sylwetka postaci ${escape(state.name)}"><div class="figure-caption"><strong>${escape(state.name)}</strong>${originTitle(state.origin,state.gender)}</div></div>
+           <div class="paperdoll-col paperdoll-right">${['hands','outer','left','boots'].map(slot=>slotChip(slot,state.equip[slot])).join('')}</div>
+           <div class="gear213-accessories">${['extra','extra2','extra3'].map(slot=>slotChip(slot,state.equip[slot])).join('')}</div>
          </div>
        </div>
      </div>
