@@ -48,3 +48,20 @@
  filter:hue-rotate(95deg) saturate(1.5) brightness(1.36) drop-shadow(0 0 5px #edac4899)!important}
 .ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile>button.ashen-preset-trigger[data-preset-preview]:focus-visible span{
  text-decoration:underline;text-underline-offset:3px}
+
+/* V21.3.3 — podgląd poza układem strony */
+.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame:has(.ashen-preset-tile){
+ padding:18px 18px 19px!important;overflow:visible!important}
+@media(max-width:700px){
+ .ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame:has(.ashen-preset-tile){padding:16px 13px 17px!important}
+}
+.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile>.ashen-preset-popover.ashen-v90-presets{
+ display:none!important;position:fixed!important;inset:auto!important;
+ top:var(--peek-y,10px)!important;left:var(--peek-x,10px)!important;
+ width:var(--peek-width,calc(100vw - 20px))!important;max-height:calc(100dvh - 20px)!important;
+ margin:0!important;transform:none!important;overflow:auto!important;overscroll-behavior:contain;
+ background-color:#101113!important;z-index:20!important}
+.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile:is(.is-open,.is-peeking)>.ashen-preset-popover.ashen-v90-presets{
+ display:block!important}
+.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile.is-peeking>.ashen-preset-popover.ashen-v90-presets{pointer-events:none!important}
+.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile.is-open>.ashen-preset-popover.ashen-v90-presets{pointer-events:auto!important}

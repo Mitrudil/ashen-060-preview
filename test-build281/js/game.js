@@ -5826,7 +5826,7 @@ function equipmentPresetCurrentlyWorn(preset){
 }
 function equipmentPresetPanel(){
  const slots=equipmentPresets();
- return `<section class="panel section ashen-presets-panel ashen-258-presets ashen-v95-preset-frame"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy ekwipunku</h3><details class="preset212-info"><summary aria-label="Jak używać zestawów?">i</summary><p>Najedź na numer, aby podejrzeć zestaw. Kliknij go lub dotknij, aby przypiąć podgląd i zarządzać zestawem. Wybierz przedmiot, aby zobaczyć jego parametry. Zielony numer oznacza założony zestaw.</p></details></div>
+ return `<section class="panel section ashen-presets-panel ashen-258-presets ashen-v95-preset-frame"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy ekwipunku</h3><details class="preset212-info"><summary aria-label="Jak używać zestawów?">i</summary><p>Zatrzymaj kursor na numerze, aby podejrzeć zestaw w oknie nad ekwipunkiem. Kliknij go lub dotknij, aby przypiąć podgląd i zarządzać zestawem. Wybierz przedmiot, aby zobaczyć jego parametry. Zielony numer oznacza założony zestaw.</p></details></div>
  <div class="ashen-presets-grid" role="group" aria-label="10 zestawów wyposażenia">${Array.from({length:EQUIPMENT_PRESET_COUNT},(_,i)=>{
  const preset=slots[i],name=preset?.name||`Zestaw ${i+1}`;
  const entries=preset?.equip?Object.entries(preset.equip).filter(([,uid])=>!!uid):[];
@@ -6419,6 +6419,7 @@ const arenaReportPosition=arenaReportScroll?{report:arenaReportOpen,inside:arena
 const showNewMissionReport=page==='missions'&&!!state.missionOutcomePending&&!document.getElementById('mission-result-now');
 sync();if(state.created&&state.storyOrigin&&!state.storyIntroSeen)page='character';if(state.created&&state.storyIntroSeen&&!tutorialPageAllowed(page))page='character';let views={character,chronicle,companion,transport,missions,arena,laboratory,zone:()=>window.AshenZone239?.html(zone244Reconcile(),zone103Context())||'<section class="section"><h2>Strefa Anomalii</h2><p>Moduł nie został wczytany.</p></section>',pvp:()=>window.ASHEN_ONLINE?.pvpHtml()||'<section class="section"><h2>PvP online</h2><p>Wczytywanie modułu PvP…</p></section>',messages:()=>window.ASHEN_ONLINE?.mailHtml()||section('Wiadomości',`<div class="panel"><h3>Skrzynka ocalałego</h3><p>Wiadomości graczy, powiadomienia PvP i raporty ekspedycji frakcyjnych pojawią się po połączeniu z kontem online.</p><p class="small muted">To lokalny podgląd samouczka. Raporty zwykłych wypraw znajdziesz w zakładce Wyprawy — tutaj nie są wysyłane.</p></div>`),clans:()=>window.ASHEN_CLANS?.html()||'<p>Wczytywanie klanów…</p>',players:()=>window.ASHEN_PLAYERS?.html()||'<p>Wczytywanie graczy…</p>',expeditions:()=>window.ASHEN_EXPEDITIONS?.html()||'<p>Wczytywanie ekspedycji…</p>',inventory,workshop,storage,merchants:ashenMerchantView,reports,bunker};$('app').innerHTML=`<div class="shell ashen-wide-shell ${page==='missions'?'ashen-missions-shell':''} ${page==='character'?'ashen-character-shell':''} ${page==='laboratory'?'ashen-laboratory-shell':''} ashen-premium-shell"><header class="header"><div><div class="brand">ASHEN</div><div class="sub">KRONIKI UPADKU <span class="ashen-build-tag">BUILD ${APP_BUILD_NUMBER}</span> <span class="ashen-engine-version">Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)}</span></div></div><div class="dev-profile-header"><small>TRYB LOKALNY + OPCJONALNY ZAPIS ONLINE</small><div class="ashen-cloud-header-actions">${window.ASHEN_ONLINE?.reportResumeButton?.()||''}<button type="button" data-cloud-open="1">☁ Konto online</button><button type="button" data-dev-panel="1">☷ Profil: ${escape(devCurrentLabel())}</button></div></div></header>${devPanelOpen?devPanel():''}<div class="layout"><aside class="sidebar ashen-main-sidebar"><div class="ashen-sidebar-profile"><div class="ashen-sidebar-kicker">SCHRON OCALAŁEGO</div><strong class="ashen-sidebar-name">${escape(state.name)}</strong><p class="muted ashen-sidebar-origin">Poziom ${state.level} · ${originTitle(state.origin,state.gender)}</p><div class="ashen-sidebar-strip"><span class="ashen-sidebar-pill energy">Energia: ∞</span></div></div><div class="ashen-sidebar-nav-head"><span class="ashen-sidebar-nav-label">NAWIGACJA</span><span class="ashen-sidebar-nav-line" aria-hidden="true"></span></div><nav class="nav">${state.created?nav():''}</nav></aside><main class="main">${state.created?resourceBar():''}${message&&!(page==='arena'&&arenaReportOpen!==null)&&!(page==='expeditions'&&window.ASHEN_EXPEDITIONS?.isReportOpen?.())?`<div class="notice" style="margin-bottom:12px">${escape(message)}</div>`:''}${state.created?views[page]():creation()}${itemDetailContent()}<div class="footer">ASHEN · Build ${APP_BUILD_NUMBER} · Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)} · 5 profili lokalnych · Opcjonalna chmura</div><input id="ashen-import-file" type="file" accept=".json,application/json" hidden aria-label="Plik zapisu gry JSON"></main></div></div>${window.ASHEN_PLAYERS?.dialog?.()||''}${window.ASHEN_ONLINE?.reportDialog?.()||''}${storyPrologueIntro()}`;
 requestAnimationFrame(()=>{
+ if(ashenPresetOpenIndex!==null)positionPresetPreview();
  // Nie przewijaj podczas ponownego renderu już otwartego raportu.
  if(showNewMissionReport){
   const report=document.getElementById('mission-result-now');
@@ -6989,6 +6990,7 @@ document.addEventListener('click',e=>{const summary=e.target.closest?.('.weapon-
 // V28: click-based preset previews, including touch and keyboard. Do not change equipment on preview.
 document.addEventListener('click',event=>{
  if(openItemDetail||event.target.closest?.('.preset212-info'))return;
+ clearPresetPeek();
  const opener=event.target.closest?.('[data-preset-preview]');
  const closer=event.target.closest?.('[data-preset-preview-close]');
  const tile=event.target.closest?.('.ashen-preset-tile');
@@ -7003,16 +7005,57 @@ document.addEventListener('click',event=>{
   el.querySelector('.ashen-preset-trigger')?.setAttribute('aria-expanded',String(opened));
   if(opened&&opener){const panel=el.querySelector('.ashen-preset-popover');if(panel)panel.scrollTop=0;}
  });
+ if(opener&&ashenPresetOpenIndex!==null)positionPresetPreview();
+ if(closer)tile?.querySelector('.ashen-preset-trigger')?.focus({preventScroll:true});
 },true);
-// V31: each new hover starts at the FIRST slot, not the last scroll location.
-document.addEventListener('mouseover',event=>{
- if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- const tile=event.target.closest?.('.ashen-preset-tile');
- if(!tile||tile.classList.contains('is-open')||tile.contains(event.relatedTarget))return;
- const panel=tile.querySelector('.ashen-preset-popover');if(panel)panel.scrollTop=0;
-},true);
+let presetPeekTimer;
+function clearPresetPeek(){
+ clearTimeout(presetPeekTimer);
+ const peek=document.querySelector('.ashen-preset-tile.is-peeking');
+ if(!peek)return;
+ peek.classList.remove('is-peeking');
+ peek.querySelector('.ashen-preset-popover').removeAttribute('inert');
+}
+function positionPresetPreview(){
+ const panel=document.querySelector('.ashen-preset-tile:is(.is-open,.is-peeking)>.ashen-preset-popover');
+ if(!panel)return;
+ const grid=panel.closest('.ashen-presets-grid').getBoundingClientRect();
+ const edge=10,view=document.documentElement.clientWidth,height=window.innerHeight;
+ const width=Math.min(grid.width,view-2*edge);
+ const left=Math.max(edge,Math.min(grid.left,view-width-edge));
+ panel.style.setProperty('--peek-width',width+'px');
+ panel.style.setProperty('--peek-x',left+'px');
+ const h=panel.offsetHeight;
+ const top=grid.bottom+8+h<=height-edge?grid.bottom+8:
+  grid.top-8-h>=edge?grid.top-8-h:(height-h)/2;
+ panel.style.setProperty('--peek-y',Math.max(edge,top)+'px');
+}
+document.addEventListener('pointerover',event=>{
+ const btn=event.target.closest?.('[data-preset-preview]');
+ if(!btn||btn.contains(event.relatedTarget)||event.pointerType!=='mouse'||openItemDetail||ashenPresetOpenIndex!==null)return;
+ clearPresetPeek();
+ presetPeekTimer=setTimeout(()=>{
+  if(!btn.isConnected||!btn.matches(':hover')||openItemDetail||ashenPresetOpenIndex!==null)return;
+  const tile=btn.closest('.ashen-preset-tile'),panel=tile.querySelector('.ashen-preset-popover');
+  panel.setAttribute('inert','');
+  tile.classList.add('is-peeking');
+  panel.scrollTop=0;
+  positionPresetPreview();
+ },140);
+});
+document.addEventListener('pointerout',event=>{
+ const btn=event.target.closest?.('[data-preset-preview]');
+ if(btn&&!btn.contains(event.relatedTarget))clearPresetPeek();
+});
+window.addEventListener('blur',clearPresetPeek);
+window.addEventListener('resize',positionPresetPreview);
+window.addEventListener('scroll',()=>{
+ if(ashenPresetOpenIndex===null)clearPresetPeek();
+},{passive:true});
 document.addEventListener('keydown',event=>{
- if(event.key!=='Escape'||openItemDetail||ashenPresetOpenIndex===null)return;
+ if(event.key!=='Escape'||openItemDetail)return;
+ clearPresetPeek();
+ if(ashenPresetOpenIndex===null)return;
  const index=ashenPresetOpenIndex;ashenPresetOpenIndex=null;
  document.querySelectorAll('.ashen-preset-tile').forEach(el=>{el.classList.remove('is-open');el.querySelector('.ashen-preset-trigger')?.setAttribute('aria-expanded','false')});
  document.querySelectorAll('.ashen-preset-trigger')[index]?.focus({preventScroll:true});
