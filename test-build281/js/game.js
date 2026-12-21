@@ -5822,7 +5822,8 @@ function equipmentPresetPanel(){
    const inst=instance(presetRows.get(slot));
    const slotName=escape(slotLabels[slot]||slot);
    if(!inst)return `<li class="preset212-missing"><small>${slotName}</small><span class="bad">Brak przedmiotu</span></li>`;
-   return `<li class="preset212-row"><button type="button" class="preset212-item item-view-icon" data-item-open="${escape(inst.uid)}" aria-label="${slotName} · ${escape(statsOf(inst).name)}">${itemIcon(inst)}<span><small>${slotName}</small><strong>${equipmentPresetItemName(inst)}</strong></span></button></li>`;
+   const bothHands=def(inst)?.slot==='hand2';
+   return `<li class="preset212-row"><button type="button" class="preset212-item item-view-icon" data-item-open="${escape(inst.uid)}" aria-label="${slotName} · ${escape(statsOf(inst).name)}${bothHands?' · Zajmuje obie ręce':''}">${itemIcon(inst)}<span><small>${slotName}</small><strong class="ashen-v29-item-name">${equipmentPresetItemName(inst)}</strong>${bothHands?'<small>Zajmuje obie ręce</small>':''}</span></button></li>`;
   }).join('');
   if(!rows)return '';
   return `<section class="ashen-v33-preset-group ashen-v33-group-${group.id}" aria-label="${group.title}"><h4 class="ashen-v33-group-label"><span aria-hidden="true">${group.icon}</span>${group.title}</h4><ul class="ashen-preset-items">${rows}</ul></section>`;
@@ -5834,7 +5835,7 @@ function equipmentPresetPanel(){
    ${preset?`<button type="button" data-preset-rename="${i}" ${zone255EquipmentLocked()?'disabled':''}>Zmień nazwę</button>`:''}
    <button type="button" class="ashen-v90-overwrite" data-preset-save="${i}" ${state.mission||zone255EquipmentLocked()?'disabled':''}>${preset?'Nadpisz':'Zapisz'}</button>
    <button type="button" class="ashen-v90-delete" data-preset-clear="${i}" ${!preset||zone255EquipmentLocked()?'disabled':''}>Usuń</button></div>
-   <div class="ashen-v90-counter">${preset?`${entries.length} zapisanych przedmiotów`:'Pusty zestaw'} <span class="ashen-v90-legend">Modyfikatory: <b>prefiks</b> / <em>sufiks</em></span></div>
+   <div class="ashen-v90-counter">${preset?`${entries.length} ${entries.length===1?'zapisany przedmiot':entries.length>=2&&entries.length<=4?'zapisane przedmioty':'zapisanych przedmiotów'}`:'Pusty zestaw'} <span class="ashen-v90-legend">Modyfikatory: <b>prefiks</b> / <em>sufiks</em></span></div>
    ${missing?`<p class="bad small">Brak ${missing} przedmiotów — nie można założyć zestawu.</p>`:''}
    ${preview?`<div class="ashen-v33-groups">${preview}</div>`:'<p class="small muted">Zapisz obecnie założony ekwipunek.</p>'}
   </div>

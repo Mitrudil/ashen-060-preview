@@ -2,8 +2,6 @@
 .ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile>button.ashen-preset-trigger[data-preset-preview]{
  display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px;height:76px!important;min-width:0!important;padding:4px!important}
 .ashen-preset-trigger small{display:block;color:inherit;font:600 13px/1.2 system-ui;max-width:95%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile.is-open>button.ashen-preset-trigger,
-.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile>button.ashen-preset-trigger[data-preset-preview]:focus-visible,
 .ashen-258-presets .preset212-item:focus-visible,.preset212-info summary:focus-visible{outline:2px solid #e8ba72!important;outline-offset:1px}
 .preset212-info{position:relative}
 .preset212-info summary{display:grid;place-items:center;cursor:pointer;width:22px;height:22px;font:italic bold 16px Georgia;color:#ffe4ad;border:1px solid #bd975d;border-radius:50%;background:#151412}
@@ -31,8 +29,6 @@
 .ashen-258-presets .ashen-258-preset-heading{flex-wrap:nowrap!important;z-index:15}
 .ashen-258-presets .ashen-258-preset-heading h3{margin:0!important}
 .ashen-258-presets .ashen-preset-trigger span{white-space:nowrap!important}
-.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile.is-worn>button.ashen-preset-trigger:is(:hover,:focus-visible),
-.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile.is-worn.is-open>button.ashen-preset-trigger{outline:2px solid #ec86fd!important;outline-offset:1px!important}
 @media(min-width:1450px){
  .ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v33-groups:has(.preset212-row){grid-template-columns:27fr 46fr 27fr!important}
  .ashen-258-presets .ashen-v90-presets .ashen-v33-preset-group.ashen-v33-group-clothing .ashen-preset-items:has(.preset212-row){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:9px!important}
@@ -43,3 +39,12 @@
  .ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile>button.ashen-preset-trigger[data-preset-preview]{border-width:7px 2px!important;padding:0!important}
  .ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile>button.ashen-preset-trigger[data-preset-preview] span{font-size:18px!important}
 }
+.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile>button.ashen-preset-trigger[data-preset-preview]{
+ outline:none!important}
+.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile:not(.is-worn):is(.is-open,:has(>button:focus-visible))>button.ashen-preset-trigger{
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+ filter:brightness(1.16) drop-shadow(0 0 5px #edac4866)!important}
+.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile.is-worn:is(.is-open,:has(>button:focus-visible))>button.ashen-preset-trigger{
+ filter:hue-rotate(95deg) saturate(1.5) brightness(1.36) drop-shadow(0 0 5px #edac4899)!important}
+.ashen-premium-shell .ashen-258-presets.ashen-v95-preset-frame .ashen-presets-grid .ashen-preset-tile>button.ashen-preset-trigger[data-preset-preview]:focus-visible span{
+ text-decoration:underline;text-underline-offset:3px}
