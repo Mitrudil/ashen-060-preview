@@ -4481,8 +4481,11 @@ function modifierMotif(mod,kind){
 function setTooltipHtml(hint){
  const fragments=String(hint).split(' · ');
  return `<span class="ashen-set-tooltip-hint">${fragments.map(piece=>{
-  const inactive=/NIEAKTYWNY|nieaktywny|brakuje|wymagane/i.test(piece);
-  return `<span class="ashen-259-tooltip-part ${inactive?'is-locked':'is-earned'}">${escape(piece)}</span>`;
+  const inactive=/nieaktywn|brakuje|wymagane/i.test(piece);
+  const content=inactive?escape(piece)
+   .replace(/ \(wymagana suma jakości (\d+) pkt \((brakuje \d+ pkt)\)\): /,'<span class="gear213-threshold">Próg $1 pkt · <b class="gear213-gap">$2</b></span>')
+   :escape(piece);
+  return `<span class="ashen-259-tooltip-part ${inactive?'is-locked':'is-earned'}">${content}</span>`;
  }).join('')}</span>`;
 }
 function modifierGlyph(kind,d,mod=null,setHint=''){

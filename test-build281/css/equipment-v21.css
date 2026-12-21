@@ -35,8 +35,9 @@
 .gear213 .equipped-item-trigger:hover{filter:brightness(1.23)}
 .gear213 .gear213-details{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:100%;margin-top:3px}
 .gear213 .gear213-details :is(.ashen-mod-badges,.ashen-socket-line,.ashen-v74-luck-tag){display:flex;gap:4px;margin:0!important}
-.gear213 .gear213-details .ashen-socket-line{padding-left:6px;border-left:1px solid #ad93605c}
-.gear213 .gear213-details .ashen-socket-line:first-child{padding:0;border:none}
+.gear213 .gear213-details .ashen-mod-badges + .ashen-socket-line{
+ padding-left:10px;margin-left:4px!important;border-left:1px solid #be9b60a6}
+.gear213 .gear213-details .ashen-socket-line{flex-wrap:nowrap}
 .gear213 .gear213-details .ashen-v74-luck-tag{order:1}
 @container(max-width:599px){
  .ashen-premium-shell .gear213 .paperdoll{--thumb:54px;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto repeat(4,auto) auto}
@@ -68,3 +69,15 @@
 }
 .ashen-premium-shell .gear213 .figure-stage[data-origin="fighter"][data-gender="female"] .inventory-figure{left:-10%;width:130%}
 .ashen-premium-shell .gear213 .figure-stage[data-origin="scout"][data-gender="female"] .inventory-figure{left:-11%;width:122%}
+
+.ashen-mod-tooltip .ashen-set-tooltip-hint .ashen-259-tooltip-part.is-locked{
+ color:#c1bdb5;font-weight:500;line-height:1.45;padding-top:5px}
+.ashen-mod-tooltip .ashen-259-tooltip-part .gear213-gap{color:#ffcb83;font-weight:750;white-space:nowrap}
+.ashen-premium-shell .gear213 .gear213-accessories .slot-anchor[data-slot]{
+ grid-template-rows:auto 1fr auto;align-content:start;align-items:start}
+.ashen-premium-shell .gear213 .gear213-accessories .slot-anchor .gear213-details{grid-row:3;align-self:end}
+@container(min-width:600px){
+ .gear213 .gear213-accessories{grid-template-rows:auto minmax(40px,auto) auto;row-gap:4px}
+ .ashen-premium-shell .gear213 .gear213-accessories .slot-anchor[data-slot]{grid-row:1/4;grid-template-rows:subgrid}
+}
+.ashen-mod-tooltip .ashen-259-tooltip-part .gear213-threshold{display:block;color:#dbceb9}
