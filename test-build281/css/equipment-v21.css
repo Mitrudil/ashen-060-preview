@@ -80,4 +80,8 @@
  .gear213 .gear213-accessories{grid-template-rows:auto minmax(40px,auto) auto;row-gap:4px}
  .ashen-premium-shell .gear213 .gear213-accessories .slot-anchor[data-slot]{grid-row:1/4;grid-template-rows:subgrid}
 }
-.ashen-mod-tooltip .ashen-259-tooltip-part .gear213-threshold{display:block;color:#dbceb9}
+.ashen-mod-tooltip .ashen-set-tooltip-hint{clear:both}
+.ashen-mod-tooltip .ashen-259-tooltip-part .gear213-row{display:block;color:inherit}
+.ashen-mod-tooltip .ashen-259-tooltip-part .gear213-row:first-child{font-weight:700}
+.ashen-mod-tooltip .ashen-259-tooltip-part:is(.is-title,.is-quality){color:#efdbb8}
+.ashen-mod-tooltip .ashen-259-tooltip-part.is-locked .gear213-row:first-child{color:#e1dcd5}

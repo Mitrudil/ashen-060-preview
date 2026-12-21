@@ -1124,9 +1124,12 @@ Object.assign(SET_V05_LABELS,{hpFlat:'PŻ',armorFlat:'Pancerz',initiative:'Inicj
 // Build 259: X/Y/Z to progi JAKOSCI zestawu, nie osobne sety.
 // Aktywnosc X wymaga 3 zgodnych czesci (dla akcesoriow dokladnie 3/3).
 // Y: 3 * suma jakosci >= 7 * liczba czesci, Z: >= 10 * liczba czesci.
+function setQualityGoal(count,level){
+ return Math.ceil((level===2?7:10)*Math.max(3,count)/3);
+}
 function setTierRequirements(set,level){
  const count=Number(set.count)||0,Q=Number(set.qualityPoints)||0;
- const needed=Math.ceil((level===2?7:10)*Math.max(3,count)/3);
+ const needed=setQualityGoal(count,level);
  const missing=Math.max(0,needed-Q);
  return `wymagana suma jakości ${needed} pkt (${missing?`brakuje ${missing} pkt`:'próg jakości osiągnięty'})`;
 }
@@ -1135,12 +1138,6 @@ function setTierSpec(set){
 }
 // Build 260: nazwy prezentacyjne progów; identyfikatory X/Y/Z pozostają w silniku.
 const SET_TIER_NAMES=Object.freeze({X:'Synergia',Y:'Wzmocnienie',Z:'Mistrzostwo'});
-function activeSetEffectText(set){
- const spec=setTierSpec(set);
- const y=set.level>=2?`Wzmocnienie aktywne: ${spec?.y||'premia jakości'}`:`Wzmocnienie nieaktywne (${setTierRequirements(set,2)}): ${spec?.y||'premia jakości'}`;
- const z=set.level===3?`Mistrzostwo aktywne: ${spec?.z||'zdolność mistrzostwa'}`:`Mistrzostwo nieaktywne (${setTierRequirements(set,3)}): ${spec?.z||'zdolność mistrzostwa'}`;
- return `Synergia aktywna: ${set.x} pkt · ${y} · ${z}`;
-}
 function setTierDisplayHtml(set){
  const spec=setTierSpec(set);
  const tier=(key,active,bonus,condition='')=>`<div class="ashen-259-tier ${active?'is-earned':'is-locked'}"><strong>${SET_TIER_NAMES[key]} · ${active?'AKTYWNE':'NIEAKTYWNE'}</strong><span>${escape(bonus)}</span>${!active?`<small>${escape(condition)}</small>`:''}</div>`;
@@ -4478,21 +4475,18 @@ function modifierMotif(mod,kind){
  if(b.int)return 'circuit';
  return kind==='prefix'?'shield':'spark';
 }
-function setTooltipHtml(hint){
- const fragments=String(hint).split(' · ');
- return `<span class="ashen-set-tooltip-hint">${fragments.map(piece=>{
-  const inactive=/nieaktywn|brakuje|wymagane/i.test(piece);
-  const content=inactive?escape(piece)
-   .replace(/ \(wymagana suma jakości (\d+) pkt \((brakuje \d+ pkt)\)\): /,'<span class="gear213-threshold">Próg $1 pkt · <b class="gear213-gap">$2</b></span>')
-   :escape(piece);
-  return `<span class="ashen-259-tooltip-part ${inactive?'is-locked':'is-earned'}">${content}</span>`;
- }).join('')}</span>`;
+function setTooltipHtml(rows){
+ return '<span class="ashen-set-tooltip-hint">'+rows.map(({tone,lines})=>
+  `<span class="ashen-259-tooltip-part ${tone}">`+lines.map(({text,gap})=>
+   `<span class="gear213-row">${escape(text)}${gap?` · <b class="gear213-gap">${escape(gap)}</b>`:''}</span>`
+  ).join('')+'</span>'
+ ).join('')+'</span>';
 }
 function modifierGlyph(kind,d,mod=null,setHint=''){
  const cat=categoryOf(d||{});
  const title=(kind==='prefix'?'Prefiks':'Sufiks')+(mod?': '+mod.name:'');
  const bonus=mod?modifierText(mod):'';
- const tip=(bonus?title+' — '+bonus:title)+(setHint?' | '+setHint:'');
+ const tip=(bonus?title+' — '+bonus:title)+(setHint?' | '+setHint.flatMap(row=>row.lines.map(line=>[line.text,line.gap].filter(Boolean).join(' · '))).join(' | '):'');
  return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" role="img" aria-label="${escape(tip)}">${ashenV52Glyph(mod,kind)}<span class="ashen-mod-tooltip"><span class="ashen-v51-tooltip-art ${(ASHEN_V58_ART[String(mod?.id||'')]||ASHEN_V57_ART[String(mod?.id||'')]||ASHEN_V56_ART[String(mod?.id||'')]||ASHEN_V55_ART[String(mod?.id||'')]||ASHEN_V54_ART[String(mod?.id||'')]||ASHEN_V53_ART[String(mod?.id||'')]||ASHEN_V52_ART[String(mod?.id||'')])?'ashen-v52-art-frame':''}">${ashenV52Glyph(mod,kind,'large')}</span><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
 }
 function itemAffixBadges(o,d,inst=null){
@@ -4857,18 +4851,41 @@ function artifactSocketEffectText(name,inst){
  const amount=String(row.value||'0');
  return `${label}: ${amount.startsWith('-')?'':'+'}${amount}${row.condition?' · Warunek: '+row.condition:''}`;
 }
+function activeSetTooltipRows(set){
+ const {id,category,count,qualityPoints:q,effects}=set;
+ const spec=setTierSpec(set);
+ // Tylko efekty Synergii, bez doliczania Wzmocnienia i Mistrzostwa.
+ const base=evolutionSetFromQuality(id,category,Array(count).fill(0));
+ const bonus=Object.keys(base.effects).map(key=>{
+  const label=SET_V05_LABELS[key]||key;
+  return label.replace(/ *%$/,'')+' +'+Math.round(effects[key])+(label.endsWith('%')?'%':'');
+ }).join(' · ');
+ const rows=[
+  {tone:'is-title',lines:[{text:`Zestaw ${set.name} · ${count}/${category==='clothing'?6:3}`}]},
+  {tone:'is-earned',lines:[{text:'Synergia aktywna · '+bonus}]},
+  {tone:'is-quality',lines:[{text:`Suma jakości · ${q} pkt`}]}
+ ];
+ for(const [level,title,description] of [[2,SET_TIER_NAMES.Y,spec?.y],[3,SET_TIER_NAMES.Z,spec?.z]]){
+  const goal=setQualityGoal(count,level),earned=set.level>=level;
+  const lines=[{text:title+(earned?' · aktywne':'')}];
+  if(!earned)lines.push({text:`${q}/${goal} pkt`,gap:`brakuje ${goal-q} pkt`});
+  if(description)lines.push({text:description});
+  rows.push({tone:earned?'is-earned':'is-locked',lines});
+ }
+ return rows;
+}
 function equippedSetBonusHint(inst){
- const id=setPrefixId(inst);
- if(id){const result=setResults().find(x=>x.id===id);if(!result)return '';
-  if(result.active){const active=setEngineEffects().active.find(x=>x.category==='clothing'&&x.id===id);return `Set ${SETS[id].name} (${result.count}/6) — ${active?activeSetEffectText(active):'aktywna premia zestawu'}`;}
-  return `NIEAKTYWNY — Set ${SETS[id].name} (${result.count}/6): potrzeba minimum 3 zgodnych elementów, aby aktywować Synergię.`;
- }
- const aid=accessorySetPrefixId(inst);
- if(aid){const result=accessorySetResults().find(x=>x.id===aid);if(!result)return '';
-  const active=setEngineEffects().active.find(x=>x.category==='accessories'&&x.id===aid);
-  return `Set akcesoriów ${ACCESSORY_SETS[aid].name} (${result.count}/3): ${active?activeSetEffectText(active):'NIEAKTYWNY — wymagane 3/3'}`;
- }
- return '';
+ const clothingId=setPrefixId(inst),id=clothingId||accessorySetPrefixId(inst);
+ if(!id)return '';
+ const category=clothingId?'clothing':'accessories';
+ const result=(clothingId?setResults():accessorySetResults()).find(x=>x.id===id);
+ if(!result)return '';
+ const active=setEngineEffects().active.find(x=>x.category===category&&x.id===id);
+ if(active)return activeSetTooltipRows(active);
+ const name=(clothingId?SETS:ACCESSORY_SETS)[id].name;
+ const missing=3-result.count;
+ return [{tone:'is-locked',lines:[{text:`Zestaw ${name} · ${result.count}/${clothingId?6:3}`},
+  {text:`Do Synergii brakuje ${missing} części.`}]}];
 }
 // Build 233: read-only icons for actual socket contents, never simulated artifact choices.
 function artifactSocketVisuals(inst,large=false){
