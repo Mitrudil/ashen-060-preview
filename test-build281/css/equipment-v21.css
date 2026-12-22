@@ -233,3 +233,19 @@
 .stats2171 .origin2171.prefix strong{color:#9ed6ff}
 .stats2171 .origin2171.suffix{border-color:#68c29a;background:#192625}
 .stats2171 .origin2171.suffix strong{color:#97e2bd}
+
+/* V21.8 · Gniazda w karcie przedmiotu */
+.item215 .sockets218{grid-column:1/-1;width:100%;min-width:0;text-align:left;border-top:1px solid #62533e;padding-top:10px}
+.item215 .sockets218 h3{margin:0;color:#e8c999;font-size:15px}
+.item215 .gem218{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:4px 9px;padding:10px 0}
+.item215 .gem218+.gem218{border-top:1px solid #ffffff20}
+.item215 .gem218 img{width:44px;height:44px;grid-row:1/3;object-fit:contain}
+.item215 .gem218 strong,.item215 .gem218 small{grid-column:2;overflow-wrap:anywhere;font-size:14px}
+.item215 .gem218 small{font-size:13px;color:#c5d6d5}
+.item215 .gem218 button{grid-column:2;justify-self:start;margin:0;font-size:12px}
+.item215 .empty218{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.item215 .empty218 button{margin:0;width:46px;min-height:44px;padding:0;font-size:22px}
+.item215 .stats2171 h3{margin:0 0 6px}
+.item215 .stats2171 .total2171{margin-bottom:10px}
+.item215 .stats2171 .total2171 .line2171{padding-block:4px}
+.item215 .stats2171 .origin2171 .line2171{padding-block:2px}

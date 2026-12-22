@@ -967,14 +967,14 @@ function itemStats2171(o,d,inst){
   (showOffsets&&mods.some(m=>m[key==='labPen'?'armorPen':key])?row(label,'0'+unit):'')).join('');
  const total=main+attrs(o.bonus)+bonus('Szczęście',luck)+combat(o,true)+
   (weapon&&o.labCritMultiplier?row('Obrażenia krytyczne','×'+o.labCritMultiplier.toFixed(2).replace('.',',')):'');
- const meta=[o.rarity,inst&&`Ulepszenie +${o.upgrade||0}`,inst&&!d.artifact&&(inst.socketCapacity?`Wolne gniazda ${socketFreeCount(inst)}/${inst.socketCapacity}`:'Brak gniazd artefaktów')].filter(Boolean);
+ const meta=[(!inst||!rarityPrefix(inst,d))&&o.rarity,o.upgrade>0&&`Ulepszenie +${o.upgrade}`].filter(Boolean);
  let sources='';
  if(inst&&(o.prefixName||o.suffixName)){
   const plain={...inst,prefix:null,suffix:null};
   const base=statsOf(plain);
   const baseValues=(o.armorPct?row('Pancerz bez modyfikatorów',base.armor):'')+
    (o.damagePct?row('Obrażenia bez modyfikatorów',`${base.min}–${base.max}`):'')+
-   (extra?row('Ataki bazowe w PvE',attacks):'')+
+   (weapon?row('Ataki bazowe w PvE',attacks)+row('Obrażenia krytyczne','×'+base.labCritMultiplier.toFixed(2).replace('.',',')):'')+
    attrs(base.bonus)+bonus('Szczęście',ashenV74ItemLuck(plain))+combat(base);
   if(baseValues)sources=`<div class="origin2171"><strong>${escape(d.name)}</strong><dl>${baseValues}</dl></div>`;
   for(const [kind,m,label,name] of [['prefix',findModifier(prefixDefs,inst.prefix),'Prefiks',o.prefixName],['suffix',findModifier(suffixDefs,inst.suffix),'Sufiks',o.suffixName]]){
@@ -985,7 +985,7 @@ function itemStats2171(o,d,inst){
    sources+=`<div class="origin2171 ${kind}"><strong>${modifierGlyph(kind,d,m,kind==='prefix'?equippedSetBonusHint(inst):'')}${label} · ${escape(name)}</strong>${values?`<dl>${values}</dl>`:'<small>Premia po skompletowaniu zestawu</small>'}</div>`;
   }
  }
- return `<section class="stats2171"><h3 class="ashen-v34-item-title">Statystyki przedmiotu</h3><dl class="total2171">${total}</dl><div class="meta2171">${meta.map(x=>escape(x)).join(' · ')}</div>${sources?`<h3 class="ashen-v34-item-title">Składniki premii</h3><p>Wartości powyżej uwzględniają już modyfikatory.</p>${sources}`:''}</section>`;
+ return `<section class="stats2171"><h3 class="ashen-v34-item-title">Łączne statystyki przedmiotu</h3><dl class="total2171">${total}</dl>${meta.length?`<div class="meta2171">${meta.map(x=>escape(x)).join(' · ')}</div>`:''}${sources?`<h3 class="ashen-v34-item-title">Składniki premii</h3>${sources}`:''}</section>`;
 }
 function statDetails(o){return `${weaponSlot(o.slot)?`Obrażenia ${o.min}–${o.max}${o.slot==='hand2'?' · obie ręce':''}`:o.slot==='material'?'Materiał':`Pancerz ${o.armor||0}`}${bonusText(o.bonus)?' · '+bonusText(o.bonus):''}${o.critPp?` · Krytyk +${o.critPp} p.p.`:''}${o.accuracy?` · Celność +${o.accuracy} pkt`:''}${o.extraAttacks?` · Osłabiony atak +${o.extraAttacks}`:''}${o.labPen?` · Przebicie pancerza ${o.labPen}`:''}`}
 function affixDetails(o){return (o.effects||[]).length?`<div class="small muted" style="margin-top:5px">${o.effects.map(x=>`<div>↳ ${escape(x.name)}: ${escape(x.description)}</div>`).join('')}</div>`:''}
@@ -4766,9 +4766,9 @@ function artifactFamilyProgressPanel(expanded=false,modal=false){
     return `<li class="${mounted?'is-socketed':has?'is-owned':'is-missing'}"><span aria-hidden="true">${has?artifactArtMarkup(name,'family'):mounted?'◆':'○'}</span><span>${escape(name)}</span><small>${mounted?'Osadzony':has?'W magazynie':'Nieodkryty'}</small></li>`;
    }).join('');
    const ratio=Math.min(100,count/6*100);
-   return `<article class="ashen-281-v20-family-card ${tier?'is-resonating':''}"><div class="ashen-281-v20-family-summary"><span class="ashen-281-v19-family-title"><strong>${escape(family)}</strong><small>${count>=6?'Rezonans 6/6 aktywny':count>=3?'Rezonans 3/6 aktywny':`Brakuje ${3-count} do rezonansu 3/6`}</small></span><span class="ashen-281-v19-family-quantity">${count}/6 <span>osadzonych</span></span><span class="ashen-281-v19-progress" role="meter" aria-label="Osadzone artefakty: ${count} z 6" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${count}"><span style="width:${ratio}%"></span><i class="threshold-3"></i></span><button type="button" class="ashen-281-v20-family-button ashen-graphic-inventory-button" data-artifact-family-trigger="${escape(family)}" data-artifact-family-title="${escape(family)}" aria-label="Szczegóły rodziny ${escape(family)}" aria-expanded="false">Szczegóły <span aria-hidden="true">›</span></button></div><template class="ashen-281-v20-family-template"><div class="ashen-281-v20-family-details"><div class="ashen-281-v20-family-meta"><div><strong>Osadzone w ekwipunku:</strong> ${count}/6</div><div><strong>W kolekcji:</strong> ${owned}/6</div><div><strong>Status:</strong> ${count>=6?'Rezonans 6/6 aktywny':count>=3?'Rezonans 3/6 aktywny':'Brak aktywnego rezonansu'}</div></div>${plan?`<p class="ashen-281-v20-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v19-tiers">${milestones}</div><section class="ashen-281-v20-family-catalog"><h3>Katalog rodziny · ${owned}/6 w kolekcji</h3><ul>${entries}</ul></section><p class="ashen-281-v20-family-note">Progi 3/6 i 6/6 nie sumują się. Rezonans liczy wszystkie egzemplarze tej samej rodziny w założonym wyposażeniu, także identyczne. Maksymalnie sześć najmocniejszych.</p></div></template></article>`;
+   return `<article class="ashen-281-v20-family-card ${tier?'is-resonating':''}"><div class="ashen-281-v20-family-summary"><span class="ashen-281-v19-family-title"><strong>${escape(family)}</strong><small>${count>=6?'Pełny rezonans':count>=3?`Aktywny · do pełnego brakuje ${6-count}`:`Do aktywacji brakuje ${3-count}`}</small></span><span class="ashen-281-v19-family-quantity">${count}/6 <span>osadzonych</span></span><span class="ashen-281-v19-progress" role="meter" aria-label="Osadzone artefakty: ${count} z 6" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${count}"><span style="width:${ratio}%"></span><i class="threshold-3"></i></span><button type="button" class="ashen-281-v20-family-button ashen-graphic-inventory-button" data-artifact-family-trigger="${escape(family)}" data-artifact-family-title="${escape(family)}" aria-label="Szczegóły rodziny ${escape(family)}" aria-expanded="false">Szczegóły <span aria-hidden="true">›</span></button></div><template class="ashen-281-v20-family-template"><div class="ashen-281-v20-family-details"><div class="ashen-281-v20-family-meta"><div><strong>Osadzone w ekwipunku:</strong> ${count}/6</div><div><strong>W kolekcji:</strong> ${owned}/6</div><div><strong>Status:</strong> ${count>=6?'Rezonans 6/6 aktywny':count>=3?'Rezonans 3/6 aktywny':'Brak aktywnego rezonansu'}</div></div>${plan?`<p class="ashen-281-v20-family-copy"><b>Specjalizacja:</b> ${escape(plan.specialization)} — ${escape(plan.description)}</p>`:''}<div class="ashen-281-v19-tiers">${milestones}</div><section class="ashen-281-v20-family-catalog"><h3>Katalog rodziny · ${owned}/6 w kolekcji</h3><ul>${entries}</ul></section><p class="ashen-281-v20-family-note">Progi 3/6 i 6/6 nie sumują się. Rezonans liczy wszystkie egzemplarze tej samej rodziny w założonym wyposażeniu, także identyczne. Maksymalnie sześć najmocniejszych.</p></div></template></article>`;
   }).join('');
-  return `<section class="ashen-281-v19-resonance ashen-v94-equip-frame"><div class="ashen-281-v19-legend"><h3>Rezonans artefaktów</h3><span>8 rodzin · 48 artefaktów · Progi 3/6 i 6/6 · Premie bojowe tylko w lokalnym PvE 0.6</span><details><summary>Zasady rezonansu</summary><p>Postęp liczy wszystkie osadzone egzemplarze w założonych przedmiotach, także identyczne; uwzględnia maksymalnie sześć najmocniejszych. Egzemplarze przechowywane tylko w magazynie nie zwiększają rezonansu.</p><p><b>Progi 3/6 i 6/6 nie sumują się.</b> Kliknij „Szczegóły”, aby otworzyć osobne okno danej rodziny.</p></details></div><div class="ashen-281-v19-family-list">${rows}</div></section>`;
+  return `<section class="ashen-281-v19-resonance ashen-v94-equip-frame"><div class="ashen-281-v19-legend"><h3>Rezonans artefaktów</h3><span>Progi 3/6 i 6/6 · Premie bojowe w lokalnym PvE</span><details><summary>Zasady rezonansu</summary><p>Postęp liczy wszystkie osadzone egzemplarze w założonych przedmiotach, także identyczne; uwzględnia maksymalnie sześć najmocniejszych. Egzemplarze przechowywane tylko w magazynie nie zwiększają rezonansu.</p><p><b>Progi 3/6 i 6/6 nie sumują się.</b> Kliknij „Szczegóły”, aby otworzyć osobne okno danej rodziny.</p></details></div><div class="ashen-281-v19-family-list">${rows}</div></section>`;
  }
  const html=families.map(family=>{
   const names=[...new Set(catalog.filter(x=>x.family===family).map(x=>x.artifact))];
@@ -4813,7 +4813,11 @@ function socketChoice(inst,a){
  const category=engine?.SLOT_CATEGORY?.[adapter?.categoryOfGameSlot(slot)];
  const row=name&&category?catalog?.artifact_effects?.find(e=>e.artifact===name&&e.slot_category===category):null;
  const stat=row&&engine?.STAT_KEYS?.[row.key];
- return stat?{name,family:row.family,stat_key:stat[0],operation:stat[1],value:Number(row.value),condition:row.condition||''}:null;
+ return stat?{name,family:row.family,stat_key:stat[0],operation:stat[1],value:Number(row.value),condition:artifactCondition218(row)}:null;
+}
+function artifactCondition218(effect){
+ if(effect.artifact==='Iskra Tempa'&&effect.slot_category==='broń')return 'Min. 2 ataki bazowe · nieaktywne w lokalnym PvE';
+ return effect.condition||'';
 }
 function socketChoiceEffect(inst,a){
  const x=socketChoice(inst,a);if(!x)return 'Brak zgodnego efektu';
@@ -4822,19 +4826,21 @@ function socketChoiceEffect(inst,a){
  const power=window.AshenZone106Power?.tier(a.powerTier)||1;
  const passive=!!passives?.PASSIVE?.[x.stat_key+'|'+x.operation]&&!x.condition;
  const value=passive?passives.scaled(x.value,power):Number(x.value);
+ if(passive&&x.stat_key==='accuracy')return 'Celność postaci +'+itemCompareNum(value)+' pkt';
  const unit=x.operation==='percent'||x.operation==='conditional'?'%':x.operation==='percentage_points'?' p.p.':'';
- return (labels[x.stat_key]||x.stat_key)+': '+(value>0?'+':'')+itemCompareNum(value)+unit+(x.condition?' · '+x.condition:passive?'':' · efekt katalogowy');
+ return (labels[x.stat_key]||x.stat_key)+' '+(value>0?'+':'')+itemCompareNum(value)+unit+(x.condition?' · '+x.condition:passive?'':' · efekt katalogowy');
 }
 function itemSocketPanel(inst){
- const d=def(inst);if(!d||d.slot==='material'||d.artifact)return '';
- const capacity=inst.socketCapacity, names=inst.socketedArtifacts||[], stock=state.artifactStock||[],locked=zone255EquipmentLocked();
- if(!Number.isInteger(capacity)||capacity<=0)return '';
+ const d=def(inst),capacity=inst.socketCapacity;
+ if(!d||d.slot==='material'||d.artifact||!Number.isInteger(capacity)||capacity<=0)return '';
+ const names=inst.socketedArtifacts||[],locked=zone255EquipmentLocked();
  const rows=names.map((name,i)=>{
-  const a=stock.find(x=>x.uid===inst.socketArtifactUids?.[i]&&x.socketItemUid===inst.uid);
-  return `<div class="ashen-socket-picker-row">${artifactArtMarkup(name,'small')}<div><strong>${escape(name)}</strong><small>${escape(a?socketChoiceEffect(inst,a):artifactSocketEffectText(name,inst))}</small></div><button type="button" data-socket-remove="${escape(inst.uid)}" data-socket-index="${i}" ${locked||!a?'disabled':''}>Wyjmij</button></div>`;
+  const token=(state.artifactStock||[]).find(x=>x.uid===inst.socketArtifactUids?.[i]&&x.socketItemUid===inst.uid);
+  const effect=token?socketChoiceEffect(inst,token):'Brak powiązanego artefaktu';
+  return `<div class="gem218">${artifactArtMarkup(name,'small')}<strong>${escape(name)}</strong><small>${escape(effect)}</small><button type="button" data-socket-remove="${escape(inst.uid)}" data-socket-index="${i}" aria-label="Wyjmij · ${escape(name)}" ${locked||!token?'disabled':''}>Wyjmij</button></div>`;
  }).join('');
- const free=socketFreeCount(inst);
- return `<section class="ashen-item-compare ashen-socket-picker-panel"><h3>Gniazda artefaktów · ${names.length}/${capacity}</h3>${rows}${free?'<button class="primary" type="button" data-artifact-picker-item="'+escape(inst.uid)+'" '+(locked?'disabled':'')+'>Osadź artefakt</button>':''}${locked?'<p class="small muted">Wyposażenie jest obecnie zablokowane.</p>':''}</section>`;
+ const empty=Array.from({length:socketFreeCount(inst)},(_,i)=>`<button type="button" data-artifact-picker-item="${escape(inst.uid)}" aria-label="Osadź artefakt · gniazdo ${names.length+i+1}" title="Osadź artefakt" ${locked?'disabled':''}>+</button>`).join('');
+ return `<section class="sockets218"><h3>Artefakty</h3>${rows}${empty?`<div class="empty218">${empty}</div>`:''}${locked?'<small>Wyposażenie zablokowane</small>':''}</section>`;
 }
 let socketPickerError='',socketPickerResetScroll=false;
 function socketPickerModal(detail){
@@ -4848,7 +4854,7 @@ function socketPickerModal(detail){
   const name=byItem?t.name:statsOf(i)?.name||def(i).name;
   const power=window.AshenZone106Power?.tier(t.powerTier)||1;
   const art=byItem?artifactArtMarkup(t.name,'small'):(itemArtUrl(def(i))?'<img class="ashen-artifact-img-small" src="'+escape(itemArtUrl(def(i)))+'" alt="">':'<span class="ashen-socket-symbol" aria-hidden="true">◇</span>');
-  const info=byItem?'Moc '+power+'/6':(equipped.has(i.uid)?'Założony · ':'Magazyn · ')+(slotLabels[socketTargetSlot(i)]||'Wyposażenie')+' · wolne gniazda: '+socketFreeCount(i);
+  const info=byItem?'Moc '+power+'/6':(equipped.has(i.uid)?'Założony · ':'Magazyn · ')+(slotLabels[socketTargetSlot(i)]||'Wyposażenie');
   return `<div class="ashen-socket-picker-row">${art}<div><strong>${escape(name)}</strong><small>${escape(info)}</small><small>${escape(socketChoiceEffect(i,t))}</small></div><button type="button" class="primary" data-socket-install="${escape(i.uid)}" data-socket-name="${escape(t.uid)}" ${locked?'disabled':''}>Osadź</button></div>`;
  }).join('');
  return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><h2 id="ashen-item-title">${title}</h2><p>${escape(subject||'Nie znaleziono przedmiotu lub artefaktu')}</p>${locked?'<p class="small muted">Wyposażenie jest obecnie zablokowane.</p>':''}${socketPickerError?'<p class="small" role="alert">'+escape(socketPickerError)+'</p>':''}<section class="ashen-item-compare ashen-socket-picker-panel">${rows||'<p class="small muted">'+(byItem?'Nie masz wolnych, zgodnych artefaktów w magazynie lub przedmiot nie ma wolnego gniazda.':'Nie masz zgodnych przedmiotów z wolnym gniazdem lub artefakt nie jest wolny.')+'</p>'}</section><div class="actions ashen-modal-equip-actions"><button type="button" data-artifact-picker-back>Wróć</button></div></div></div>`;
@@ -4872,7 +4878,7 @@ function artifactSocketEffectText(name,inst){
  const readable={armor:'Pancerz',hp:'PŻ',accuracy:'Celność',dodge:'Unik',endurance:'Wytrzymałość',agility:'Zręczność',perception:'Percepcja',intelligence:'Inteligencja',charisma:'Charyzma',penetration_points:'Przebicie pancerza',damage_reduction_pct:'Redukcja obrażeń',expedition_resources_pct:'Surowce z wypraw',extra_attacks:'Dodatkowe ataki'};
  const label=readable[row.key]||String(row.key).replaceAll('_',' ');
  const amount=String(row.value||'0');
- return `${label}: ${amount.startsWith('-')?'':'+'}${amount}${row.condition?' · Warunek: '+row.condition:''}`;
+ return `${label}: ${amount.startsWith('-')?'':'+'}${amount}${row.condition?' · '+artifactCondition218(row):''}`;
 }
 function activeSetTooltipRows(set){
  const {id,category,count,qualityPoints:q,effects}=set;
@@ -4911,7 +4917,7 @@ function equippedSetBonusHint(inst){
   {text:`Do Synergii brakuje ${missing} części.`}]}];
 }
 // Build 233: read-only icons for actual socket contents, never simulated artifact choices.
-function artifactSocketVisuals(inst,large=false){
+function artifactSocketVisuals(inst){
  if(!inst||!Number.isInteger(inst.socketCapacity)||inst.socketCapacity<=0)return '';
  const capacity=Math.min(3,Math.max(0,inst.socketCapacity));
  const assigned=Array.isArray(inst.socketedArtifacts)?inst.socketedArtifacts.slice(0,capacity):[];
@@ -4924,12 +4930,9 @@ function artifactSocketVisuals(inst,large=false){
   const token=name&&(state.artifactStock||[]).find(x=>x.uid===inst.socketArtifactUids?.[i]&&x.socketItemUid===inst.uid);
   const effect=name?(token?socketChoiceEffect(inst,token):artifactSocketEffectText(name,inst)):'';
   const title=name?`Artefakt ${i+1}: ${name} — ${effect}`:`Gniazdo ${i+1}: puste`;
-  if(large&&!name)return `<button type="button" class="ashen-socket-symbol empty ashen-socket-open" data-artifact-picker-item="${escape(inst.uid)}" aria-label="Osadź artefakt w wolnym gnieździe" ${zone255EquipmentLocked()?'disabled':''}>+</button>`;
   return `<span class="ashen-socket-symbol ${name?'filled':'empty'}" aria-label="${escape(title)}" role="img" tabindex="0">${name?artifactArtMarkup(name,'socket',symbol):`<span aria-hidden="true">${symbol}</span>`}${name?`<span class="ashen-mod-tooltip ashen-artifact-hover-tip"><span class="ashen-v51-tooltip-art ashen-v52-art-frame">${artifactArtMarkup(name,'tooltip',symbol)}</span><strong>${escape(name)}</strong><span>${escape(effect)}</span></span>`:""}</span>`;
  }).join('');
- if(!large)return `<span class="ashen-socket-line" aria-label="Gniazda artefaktów">${icons}</span>`;
- const names=assigned.filter(x=>typeof x==='string'&&x.trim()).map(x=>`<span class="ashen-socket-name">${escape(x)}</span>`).join('');
- return `<section class="ashen-socket-showcase" aria-label="Osadzone artefakty"><strong class="ashen-socket-heading">◈ Artefakty <small>${assigned.filter(x=>typeof x==='string'&&x.trim()).length}/${capacity}</small></strong><div class="ashen-socket-icons">${icons}</div>${names?`<div class="ashen-socket-names">${names}</div>`:'<span class="small muted">Gniazda czekają na artefakty</span>'}</section>`;
+ return `<span class="ashen-socket-line" aria-label="Gniazda artefaktów">${icons}</span>`;
 }
 // Wspólne akcje podglądu przedmiotu: porównanie nie wybiera ręki do założenia.
 function itemModalEquipActions(owned,defn,merchantPreview,wornSlot,previewSlot){
@@ -4962,7 +4965,7 @@ function artifactStockDetail(uid){
   const passive=!!window.Ashen235ArtifactPassives?.PASSIVE?.[key+'|'+op]&&!e.condition;
   const value=passive?window.Ashen235ArtifactPassives.scaled(e.value,power):Number(e.value);
   const unit=op==='percent'||op==='conditional'?'%':op==='percentage_points'?' p.p.':'';
-  return '<tr><th scope="row">'+escape(e.slot_category)+'</th><td>'+escape(labels[key]||e.key)+'</td><td class="good">'+(value>0?'+':'')+fmt(value)+unit+'</td><td>'+escape(e.condition|| (passive?'Premia stała':'Efekt katalogowy · testowy'))+'</td></tr>';
+  return '<tr><th scope="row">'+escape(e.slot_category)+'</th><td>'+escape(labels[key]||e.key)+'</td><td class="good">'+(value>0?'+':'')+fmt(value)+unit+'</td><td>'+escape(artifactCondition218(e)|| (passive?'Premia stała':'Efekt katalogowy · testowy'))+'</td></tr>';
  }).join('');
  const facts=[['Rodzina',family],['Moc',power+'/6'],['Status',a.socketItemUid?(worn?'Osadzony · aktywne wyposażenie':'Osadzony'):'Wolny'],['Źródło',a.zoneRewardId?'Strefa Anomalii':a.test?'Egzemplarz testowy':'Magazyn artefaktów']].map(([k,v])=>'<div class="detail-stat ashen-v34-stat-card"><span>'+escape(k)+'</span><strong>'+escape(v)+'</strong></div>').join('');
  const bonuses=arr=>Array.isArray(arr)?arr.map(v=>escape(v.stat)+' +'+escape(String(v.value))+escape(v.unit||'')).join(' · '):'Brak danych';
@@ -4986,7 +4989,7 @@ function itemDetailContent(){if(!openItemDetail)return '';
  const sets=owned&&!merchantPreview?itemSetPanel(owned)+accessorySetItemPanel(owned):'';
  const merchantOffer=merchantPreview?ashenMerchantOffer(openItemDetail.shop).offers.find(x=>x.key===openItemDetail.key):null;
  const merchantBuyPanel=merchantOffer?'<div class="ashen-merchant-modal-purchase"><span>Oferta: '+escape(ASHEN_MERCHANTS[openItemDetail.shop].name)+' · '+merchantOffer.price.toLocaleString('pl-PL')+' kr.<br><small>'+(merchantOffer.sold?'Wykupiono':state.credits>=merchantOffer.price?'Pozostanie '+fmt17(state.credits-merchantOffer.price)+' kr.':'Brakuje '+fmt17(merchantOffer.price-state.credits)+' kr.')+'</small></span><button type="button" data-merchant-buy="'+openItemDetail.shop+':'+openItemDetail.key+'" '+(merchantOffer.sold||state.credits<merchantOffer.price?'disabled':'')+'>'+(merchantOffer.sold?'Wykupiono':'Kup przedmiot')+'</button></div>':'';
- return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal item215" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><header class="heading215"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${owned?ashenV74RichItemName(owned):escape(o.name)}</h2></header><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${owned&&!merchantPreview?artifactSocketVisuals(owned,true):''}${itemDetailImage(defn)}</div>${defn.flavor?`<p class="ashen-v34-item-flavor">${escape(defn.flavor)}</p>`:''}</div><div class="ashen-item-facts">${facts}${sets}</div></div>${equipActions?`<div class="actions ashen-modal-equip-actions ashen-258-equip-first">${!wornSlot&&!merchantPreview&&owned&&itemEquipSlots(owned).length?'<button type="button" data-jump-compare>Porównaj</button>':''}${equipActions}</div>`:''}${merchantPreview&&owned?merchantEquipped17(owned):''}${merchantBuyPanel}${owned&&!merchantPreview?itemSocketPanel(owned):''}${owned&&!merchantPreview&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}<div class="actions ashen-modal-equip-actions">${owned&&!merchantPreview&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
+ return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal item215" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><header class="heading215"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${owned?ashenV74RichItemName(owned):escape(o.name)}</h2></header><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${itemDetailImage(defn)}</div>${defn.flavor?`<p class="ashen-v34-item-flavor">${escape(defn.flavor)}</p>`:''}${owned&&!merchantPreview?itemSocketPanel(owned):''}</div><div class="ashen-item-facts">${facts}${sets}</div></div>${equipActions?`<div class="actions ashen-modal-equip-actions ashen-258-equip-first">${!wornSlot&&!merchantPreview&&owned&&itemEquipSlots(owned).length?'<button type="button" data-jump-compare>Porównaj</button>':''}${equipActions}</div>`:''}${merchantPreview&&owned?merchantEquipped17(owned):''}${merchantBuyPanel}${owned&&!merchantPreview&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}<div class="actions ashen-modal-equip-actions">${owned&&!merchantPreview&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
 }
 function slotChip(slot,uid){
  const inst=instance(uid),o=statsOf(inst),empty=!o,label=slotLabels[slot];
@@ -5568,7 +5571,7 @@ function inventoryItemCard(inst,o){
       <div class="inventory-premium-copy">
          <div class="inventory-premium-badges"><span class="inventory-slot-chip">${escape(slotLabel)}</span><span class="inventory-rarity-chip" style="--rarity:${rarityMeta.color}">${escape(rarityMeta.name)}</span>${worn?'<span class="inventory-action-tag equipped">Założony</span>':''}${inst.locked?'<span class="inventory-action-tag locked">Zabezpieczony</span>':''}${presetNames.length?`<span class="inventory-action-tag ashen-v41-preset-guard" title="${escape(presetNames.join(', '))}">W zestawie</span>`:''}</div>
          <button class="item-view-name inventory-premium-name" data-item-open="${escape(inst.uid)}" style="color:${rarityMeta.color}">${ashenV74RichItemName(inst)}</button>
-         ${affixes||sockets||luck?`<div class="traits217">${affixes}${sockets}${sockets?`<small>Wolne ${socketFreeCount(inst)}/${inst.socketCapacity}</small>`:''}${luck}</div>`:''}
+         ${affixes||sockets||luck?`<div class="traits217">${affixes}${sockets}${luck}</div>`:''}
       </div>
       ${itemNumbers217(o)}
       <div class="ashen-v39-quick-actions"><button type="button" data-item-open="${escape(inst.uid)}">Opis</button>${quickAction}</div>
