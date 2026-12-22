@@ -5475,24 +5475,49 @@ function inventorySortEntries(rows){
  });
 }
 
+function inventoryAttackSeries(attacks){
+ const hands=new Map();
+ for(const hit of attacks){
+  if(!hands.has(hit.hand))hands.set(hit.hand,{weapon:hit.weapon,hits:[],low:0,high:0});
+  const group=hands.get(hit.hand);
+  group.hits.push(hit);
+  group.low+=hit.low;
+  group.high+=hit.high;
+ }
+ return Array.from(hands,([hand,{weapon,hits,low,high}],index)=>{
+  const label=!instance(state.equip[hand])?'Broń domyślna':weapon.slot==='hand2'?'Obie ręce':hand==='right'?'Prawa ręka':'Lewa ręka';
+  const power=Math.round(hits[0].power*100);
+  const extra=hits.filter(hit=>hit.extra).length;
+  return `<section class="series214">
+   <small>${label}${index===0&&hands.size>1?' · broń główna':''} · ${power}% mocy</small>
+   <b>${escape(weapon.name)}</b>
+   <div><span>${attackCountText(hits.length)}${extra?' (w tym '+extra+' dod.)':''}</span><strong>${low}–${high}</strong></div>
+  </section>`;
+ }).join('');
+}
 function inventorySummaryPanels(){
  const combat=pveCombatSummary();
- const activeSetCount=setEngineEffects().active.length;
+ const sets=setEngineEffects().active;
  const lines=[
-  ['PŻ maks.',combat.hp],
-  ['Pancerz',combat.armor],
-  ['Uniki',combat.dodge.toFixed(1).replace('.',',')+' pkt'],
-  ['Celność broni głównej',combat.accuracy.toFixed(1).replace('.',',')+' pkt'],
-  ['Szansa na krytyk',critText(combat.crit)],
-  ['Obrażenia krytyczne',multiplierText(combat.critMultiplier)],
-  ['Ataki na rundę',combat.attacks]
- ].map(([label,val])=>`<div class="inventory-metric"><span>${label}</span><strong>${val}</strong></div>`).join('');
+  ['PŻ maks.',combat.hp,2],
+  ['Pancerz',combat.armor,3],
+  ['Uniki',combat.dodge.toFixed(1).replace('.',',')+' pkt',4],
+  ['Inicjatywa',`${combat.stats.initiative+1}–${combat.stats.initiative+20}`,6],
+  ['Celność',combat.accuracy.toFixed(1).replace('.',',')+' pkt',5],
+  ['Ataki na rundę',combat.attacks,0],
+  ['Szansa na krytyk',critText(combat.crit),7],
+  ['Obrażenia krytyczne',multiplierText(combat.critMultiplier),1]
+ ].map(([label,val,icon])=>`<div class="inventory-metric"><i aria-hidden="true" class="combat18 c${icon}"></i><span>${label}</span><strong>${val}</strong></div>`).join('');
  return `<aside class="inventory-summary-stack ashen-v37-summary">
-  <section class="inventory-summary-card inventory-overview-card ashen-v94-combat-frame">
-   <div class="inventory-summary-head"><div><span class="tag">PODSUMOWANIE BOJOWE</span><h3>Stan ocalałego</h3></div><div class="inventory-rarity-chip">Broń główna: ${escape(combat.weapon?.name||'Nóż')}</div></div>
+  <section class="inventory-summary-card inventory-overview-card ashen-v94-combat-frame combat214">
+   <div class="inventory-summary-head"><div><span class="tag">PODSUMOWANIE BOJOWE · PvE</span><h3>Stan ocalałego</h3></div></div>
    <div class="inventory-metric-grid">${lines}</div>
-   <div class="inventory-damage-highlight"><span>Łączne obrażenia na rundę · ${attackCountText(combat.attacks)}</span><strong>${combat.range.low}–${combat.range.high}</strong><small>Zakres przed redukcją pancerza, trafieniami i krytykami. Uwzględnia obie ręce oraz ich mnożniki.</small><details class="ashen-damage-breakdown"><summary>Rozpisz obrażenia poszczególnych ataków</summary>${combat.attackRanges.map((at,i)=>`<div><span>Atak ${i+1} · ${escape(at.weapon.name)} · ${Math.round(at.power*100)}%</span><strong>${at.low}–${at.high}</strong></div>`).join('')}</details></div>
-   <div class="ashen-v37-set-status"><span>Aktywne zestawy: <strong>${activeSetCount}</strong></span><button type="button" data-page="character">Szczegóły premii w Postaci</button></div>
+   <div class="inventory-damage-highlight"><span>Obrażenia na rundę</span><strong>${combat.range.low}–${combat.range.high}</strong>
+    ${inventoryAttackSeries(combat.attackRanges)}
+    <small>Jeśli każdy atak trafi, przed uwzględnieniem pancerza i krytyków. Celność i krytyki dotyczą broni głównej.</small>
+    <details class="ashen-damage-breakdown"><summary>Poszczególne ataki</summary>${combat.attackRanges.map((at,i)=>`<div><span>${i+1}. ${at.weapon.slot==='hand2'?'Obie ręce':at.hand==='right'?'Prawa ręka':'Lewa ręka'}${at.extra?' · dodatkowy':''}</span><strong>${at.low}–${at.high}</strong></div>`).join('')}</details>
+   </div>
+   <div class="ashen-v37-set-status"><span>Aktywne zestawy (${sets.length})</span>${sets.map(x=>`<strong>${escape(x.name)} · ${x.count}/${x.category==='clothing'?6:3}</strong>`).join('')}<button type="button" data-page="character">Szczegóły premii w Postaci</button></div>
   </section>
  </aside>`;
 }

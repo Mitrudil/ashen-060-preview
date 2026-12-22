@@ -85,3 +85,31 @@
 .ashen-mod-tooltip .ashen-259-tooltip-part .gear213-row:first-child{font-weight:700}
 .ashen-mod-tooltip .ashen-259-tooltip-part:is(.is-title,.is-quality){color:#efdbb8}
 .ashen-mod-tooltip .ashen-259-tooltip-part.is-locked .gear213-row:first-child{color:#e1dcd5}
+
+/* V21.4 · Podsumowanie PvE */
+.inventory-overview-card.combat214{width:100%;container-type:inline-size}
+.inventory-overview-card.combat214 .inventory-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.inventory-overview-card.combat214 .inventory-metric-grid>.inventory-metric:nth-child(n){
+ display:grid;grid-template-columns:32px minmax(0,1fr);align-content:center;align-items:center;text-align:left;gap:3px 8px;padding:8px;line-height:1.2}
+.combat214 .combat18{grid-row:1/3;width:32px;height:32px;border-radius:50%;background:url('../assets/ui-281/combat-v18.webp') var(--x,0%) var(--y,0%)/400% 200% no-repeat}
+.combat214 .inventory-metric span{color:#e0d9ce}
+.combat214 .inventory-metric strong{font-size:16px}
+.combat214 .inventory-damage-highlight{padding:12px;gap:5px}
+.combat214 .series214{border-top:1px solid #695338;padding:7px 0 3px;line-height:1.35}
+.combat214 .series214 small{color:#dfbb83}
+.combat214 .series214 b{display:block;font-size:13px;overflow-wrap:anywhere}
+.combat214 .series214 div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.combat214 :is(.series214,.ashen-damage-breakdown) span{font-size:13px;text-transform:none;letter-spacing:normal;color:#d4d7d9}
+.combat214 :is(.series214,.ashen-damage-breakdown) strong{font-size:15px;white-space:nowrap}
+.combat214 .ashen-damage-breakdown{margin-top:5px}
+.combat214 .ashen-v37-set-status{gap:7px}
+.combat214 .ashen-v37-set-status button{width:100%}
+@container (max-width:290px){
+ .inventory-overview-card.combat214 .inventory-metric-grid>.inventory-metric:nth-child(n){grid-template-columns:1fr;text-align:center;padding:6px 2px}
+ .combat214 .combat18{display:none}
+}
+.combat214 .inventory-summary-head{margin-bottom:8px}
+.combat214 .inventory-damage-highlight>small{font-size:12px;line-height:1.35}
+.combat214 .inventory-damage-highlight>strong{line-height:1.05}
+.combat214 .series214{padding:5px 0 1px}
+.combat214 .ashen-v37-set-status{margin-top:8px;padding-top:8px}
