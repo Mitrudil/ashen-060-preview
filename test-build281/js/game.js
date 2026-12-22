@@ -1009,7 +1009,7 @@ let page='character',message='',invFilter='all',invGroup='all',selectedUid=null,
 let inventorySearchQuery='',inventoryPage=1,inventoryCriteria='',inventoryPageIds=new Set();
 const INVENTORY_PAGE_SIZE=50;
 function inventoryWindow(items,artifacts){
- const key=JSON.stringify([invGroup,invFilter,inventoryStatusFilter,inventorySearchQuery,state.inventorySort]);
+ const key=JSON.stringify([invGroup,invFilter,inventoryStatusFilter,inventoryQuality,inventoryFamily,inventorySearchQuery,state.inventorySort]);
  if(key!==inventoryCriteria){inventoryCriteria=key;inventoryPage=1}
  const total=items.length+artifacts.length,size=INVENTORY_PAGE_SIZE;
  inventoryPage=Math.max(1,Math.min(inventoryPage,Math.ceil(total/size)));
@@ -1020,7 +1020,7 @@ function inventoryWindow(items,artifacts){
  const pager=total<=size?'':`<nav class="v8-inv-pages" aria-label="Strony ekwipunku"><button class="ashen-graphic-inventory-button" data-inv-page="-1" ${start?'':'disabled'}>‹ Poprzednia</button><span aria-live="polite">${start+1}–${end} z ${total}</span><button class="ashen-graphic-inventory-button" data-inv-page="1" ${end===total?'disabled':''}>Następna ›</button></nav>`;
  return {onPage,extras,pager,total};
 }
-let inventoryStatusFilter='all';
+let inventoryStatusFilter='all',inventoryQuality='all',inventoryFamily='all';
 let inventoryPreSelectionView=null; // V44: poprzednie filtry do przywrócenia po przeglądzie zaznaczonych
 let bulkRarityThreshold='0'; // V45: wybrana jakość musi przetrwać render i pokazywać faktyczny próg
 try{const previousPage=localStorage.getItem(PAGE_KEY);if(PAGE_IDS.has(previousPage))page=previousPage}catch{}
@@ -4351,7 +4351,7 @@ const WEAPON_CATEGORIES={
  'hand2-melee':{name:'Broń biała dwuręczna',ids:['crowbar','hammer','rail','sledge']}
 };
 function weaponCategoryFor(d){return d?Object.keys(WEAPON_CATEGORIES).find(k=>WEAPON_CATEGORIES[k].ids.includes(d.id))||null:null}
-function inventoryMatchesFilter(inst,filter){const d=def(inst);if(!d)return false;if(filter==='all')return true;if(filter==='socketed')return Number.isInteger(inst.socketCapacity)&&inst.socketCapacity>0;if(filter==='weapons-all')return d.slot==='hand1'||d.slot==='hand2';if(filter==='clothing-all')return ['shirt','pants','boots','outer','head','hands'].includes(d.slot);if(filter==='accessories-all')return d.slot==='extra'&&!d.artifact;if(filter==='artifacts-all')return !!d.artifact;return WEAPON_CATEGORIES[filter]?weaponCategoryFor(d)===filter:d.slot===filter}
+function inventoryMatchesFilter(inst,filter){const d=def(inst);if(!d)return false;if(filter==='all')return true;if(filter==='free-sockets')return socketFreeCount(inst)>0;if(filter==='full-sockets')return inst.socketCapacity>0&&!socketFreeCount(inst);if(filter==='socketed')return Number.isInteger(inst.socketCapacity)&&inst.socketCapacity>0;if(filter==='weapons-all')return d.slot==='hand1'||d.slot==='hand2';if(filter==='clothing-all')return ['shirt','pants','boots','outer','head','hands'].includes(d.slot);if(filter==='accessories-all')return d.slot==='extra'&&!d.artifact;if(filter==='artifacts-all')return false;return WEAPON_CATEGORIES[filter]?weaponCategoryFor(d)===filter:d.slot===filter}
 let openItemDetail=null;
 function weaponFamilyLabel(d){const c=weaponCategoryFor(d);return c?WEAPON_CATEGORIES[c].name:slotName(d?.slot||'')}
 function itemDetailImage(d){if(itemArtUrl(d))return `<img class="ashen-detail-artwork" src="${itemArtUrl(d)}" alt="${escape(d.name)}">`;return d?.id&&!!weaponCategoryFor(d)?`<div class="detail-placeholder" aria-label="Grafika przedmiotu będzie dodana później">${itemIcon(d,'')}<span>Grafika w przygotowaniu</span></div>`:itemIcon(d,'')}
@@ -5030,11 +5030,18 @@ function inventoryMatchesStatus(inst,filter=inventoryStatusFilter){
  if(filter==='unequipped')return !equipped;
  return true;
 }
-function bulkSearchMatches(inst,stats){
- const q=inventorySearchQuery.toLocaleLowerCase('pl-PL').trim();
- if(!q)return true;
- const o=stats||statsOf(inst),d=def(inst),rarityMeta=rarity(inst);
- return `${o?.name||''} ${d?slotName(d.slot):''} ${rarityMeta?.name||''}`.toLocaleLowerCase('pl-PL').includes(q);
+function inventoryText216(value){
+ return String(value||'').toLocaleLowerCase('pl-PL').replaceAll('ł','l').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+function matchesInventoryText(text){
+ const haystack=inventoryText216(text);
+ return inventoryText216(inventorySearchQuery).trim().split(/\s+/).every(word=>haystack.includes(word));
+}
+function matchesInventoryCriteria(inst,stats){
+ if(inventoryQuality!=='all'&&bulkRarityRank(inst)!==Number(inventoryQuality))return false;
+ if(!inventorySearchQuery.trim())return true;
+ const o=stats||statsOf(inst),d=def(inst);
+ return matchesInventoryText([o?.name,d?.name,d&&slotName(d.slot),rarity(inst)?.name,...modifiersOf(inst).map(x=>x.name)].join(' '));
 }
 function bulkRarityRank(inst){
  const name=String(rarity(inst)?.name||'').toLocaleLowerCase('pl-PL');
@@ -5048,7 +5055,7 @@ function selectBulkByRarity(maxRank){
  bulkRarityThreshold=String(threshold);
  let added=0;
  state.inventory.forEach(inst=>{
-  if(!eligibleForBulk(inst)||!inventoryMatchesFilter(inst,invFilter)||!inventoryMatchesStatus(inst)||!bulkSearchMatches(inst)||bulkRarityRank(inst)>threshold)return;
+  if(!eligibleForBulk(inst)||!inventoryMatchesFilter(inst,invFilter)||!inventoryMatchesStatus(inst)||!matchesInventoryCriteria(inst)||bulkRarityRank(inst)>threshold)return;
   if(!bulkSelected.has(inst.uid)){bulkSelected.add(inst.uid);added++}
  });
  message=added?`Dodano ${added} przedmiotów według jakości. Pokazano wszystkie zaznaczone — przejrzyj listę przed potwierdzeniem.`:'Brak nowych przedmiotów spełniających wybrane kryterium. Pokazano dotychczasowe zaznaczenie.';
@@ -5078,7 +5085,7 @@ function disposeItem(uid,mode){
  save();render();
 }
 function eligibleForBulk(inst){return !!inst&&!!statsOf(inst)&&statsOf(inst).slot!=='material'&&!inst.locked&&!Object.values(state.equip).includes(inst.uid)&&!inventoryPresetReferences().has(inst.uid)}
-function bulkEligibleVisible(filter){return state.inventory.filter(inst=>inventoryPageIds.has(inst.uid)&&eligibleForBulk(inst)&&(inventoryStatusFilter==='selected'||inventoryMatchesFilter(inst,filter))&&inventoryMatchesStatus(inst)&&bulkSearchMatches(inst))}
+function bulkEligibleVisible(filter){return state.inventory.filter(inst=>inventoryPageIds.has(inst.uid)&&eligibleForBulk(inst)&&inventoryMatchesFilter(inst,filter)&&inventoryMatchesStatus(inst)&&matchesInventoryCriteria(inst))}
 function bulkSelectedItems(){return state.inventory.filter(inst=>bulkSelected.has(inst.uid)&&eligibleForBulk(inst))}
 function bulkSelectedQualitySummary(arr){
  const counts=new Map();
@@ -5939,16 +5946,16 @@ function inventoryShowSelected(){
   inventoryPreSelectionView=null;
   inventoryStatusFilter=previous?.status||'all';
   invGroup=previous?.group||'all';invFilter=previous?.filter||'all';
-  inventorySearchQuery=previous?.query||'';
+  inventorySearchQuery=previous?.query||'';inventoryQuality=previous?.quality||'all';inventoryFamily=previous?.family||'all';
  }else{
   if(!bulkSelectedItems().length){message='Najpierw zaznacz przedmioty do przeglądu.';render();return;}
-  inventoryPreSelectionView={status:inventoryStatusFilter,group:invGroup,filter:invFilter,query:inventorySearchQuery};
-  inventoryStatusFilter='selected';invGroup='all';invFilter='all';inventorySearchQuery='';
+  inventoryPreSelectionView={status:inventoryStatusFilter,group:invGroup,filter:invFilter,query:inventorySearchQuery,quality:inventoryQuality,family:inventoryFamily};
+  inventoryStatusFilter='selected';invGroup='all';invFilter='all';inventorySearchQuery='';inventoryQuality=inventoryFamily='all';
  }
  render();
 }
 function inventoryArtifactRows(){
- if(!['all','artifacts-all'].includes(invFilter)||!['all','equipped','unequipped'].includes(inventoryStatusFilter))return [];
+ if(inventoryQuality!=='all'||!['all','artifacts-all'].includes(invFilter)||!['all','equipped','unequipped'].includes(inventoryStatusFilter))return [];
  const stock=Array.isArray(state.artifactStock)?state.artifactStock:[];
  const rows=stock.filter(x=>x&&x.name&&(inventoryStatusFilter==='all'||(inventoryStatusFilter==='equipped'?!!x.socketItemUid:!x.socketItemUid)));
  const power=x=>window.AshenZone106Power?.tier(x.powerTier)||1;
@@ -5962,7 +5969,8 @@ function inventoryArtifactRows(){
   const family=(window.Ashen060Catalog?.artifact_effects||[]).find(e=>e.artifact===name)?.family||'';
   const mounted=x.socketItemUid?instance(x.socketItemUid):null;
   const status=x.socketItemUid?'Osadzony'+(mounted?' · '+(statsOf(mounted)?.name||''):''):artifactCatalogName(name)?'Gotowy do osadzenia':'Archiwalny · brak zgodnego efektu';
-  if(!(name+' artefakt '+family+' '+status).toLocaleLowerCase('pl-PL').includes(inventorySearchQuery.trim().toLocaleLowerCase('pl-PL')))return null;
+  if(inventoryFamily!=='all'&&family!==inventoryFamily)return null;
+  if(!matchesInventoryText([name,'artefakt',family,status].join(' ')))return null;
   return ()=>`<article class="inventory-premium-item ashen-inventory-artifact-row" data-inventory-search-text="${escape((name+' artefakt '+family+' '+status).toLocaleLowerCase('pl-PL'))}"><div class="ashen-inventory-artifact-main"><button type="button" class="item-view-icon ashen-inventory-artifact-symbol" data-artifact-stock-open="${escape(x.uid)}" aria-label="Podgląd: ${escape(name)}">${artifactArtMarkup(name)}</button><div><button type="button" class="item-view-name" data-artifact-stock-open="${escape(x.uid)}">${escape(name)}</button><div class="small muted">Artefakt${family?' · '+escape(family):''}</div></div></div><div><strong>Moc ${power(x)}/6</strong><div class="small muted">${escape(status)}</div><button type="button" class="ashen-graphic-inventory-button" data-artifact-stock-open="${escape(x.uid)}">Opis</button></div></article>`;
  }).filter(Boolean);
 }
@@ -5974,12 +5982,37 @@ document.addEventListener('input',event=>{
  const field=document.getElementById('ashen-v39-search');
  if(field){field.focus({preventScroll:true});field.setSelectionRange(pos,pos)}
 });
+function inventoryFilters216(categories,filters,total){
+ const artifacts=invGroup==='artifacts';
+ const statuses=[['all','Wszystkie statusy'],['equipped',artifacts?'Osadzone':invGroup==='all'?'Założone lub osadzone':'Założone'],['unequipped',artifacts?'Nieosadzone':invGroup==='all'?'Niezałożone lub nieosadzone':'Niezałożone']];
+ if(!artifacts)statuses.push(['locked','Zabezpieczone'],['presets','W zapisanych zestawach'],['available','Do sprzedaży lub złomowania'],['selected','Zaznaczone']);
+ const families=[...new Set((window.Ashen060Catalog?.artifact_effects||[]).map(x=>x.family).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
+ const quality=[['all','Wszystkie jakości'],...window.Ashen060Quality.NEW.map((name,i)=>[String(i),name])];
+ const sorts=artifacts?[['rarity-desc','Moc malejąco'],['rarity-asc','Moc rosnąco'],['equipped-first','Osadzone na górze'],['name','Nazwa A–Z'],['newest','Ostatnio zdobyte'],['oldest','Najdawniej zdobyte']]:INVENTORY_SORTS;
+ const sort=artifacts?({'power-asc':'rarity-asc','power-desc':'rarity-desc','sockets-desc':'rarity-desc'}[state.inventorySort]||state.inventorySort):state.inventorySort;
+ const select=(title,id,attr,options,current)=>`<label for="${id}">${title}<select class="input" id="${id}" ${attr}>${options.map(([key,label])=>`<option value="${escape(key)}" ${key===current?'selected':''}>${escape(label)}</option>`).join('')}</select></label>`;
+ const active=invGroup!=='all'||inventoryQuality!=='all'||inventoryStatusFilter!=='all'||inventorySearchQuery;
+ return `<section id="inventory-filters216" class="panel filters216" aria-label="Filtry ekwipunku">
+  <div class="search216"><label for="ashen-v39-search">Szukaj</label>
+   <input class="input" id="ashen-v39-search" type="search" placeholder="${artifacts?'Nazwa lub rodzina artefaktu':'Nazwa, prefiks, sufiks lub rodzaj'}" value="${escape(inventorySearchQuery)}" autocomplete="off" spellcheck="false">
+   <strong id="ashen-v39-count" aria-live="polite">Wyniki: ${total}</strong>
+   <button type="button" data-inventory-status-reset ${active?'':'disabled'}>Wyczyść filtry</button>
+  </div>
+  <div class="inventory-group-nav">${categories.map(([id,label])=>`<button type="button" aria-pressed="${invGroup===id}" class="inventory-group-choice ${invGroup===id?'chosen':''}" data-inv-group="${id}">${label}</button>`).join('')}</div>
+  <div class="options216">
+   ${filters.length>1?select('Rodzaj','kind216','',filters,invFilter):''}
+   ${artifacts?select('Rodzina','family216','',[['all','Wszystkie rodziny'],...families.map(f=>[f,f])],inventoryFamily):select('Jakość','quality216','',quality,inventoryQuality)}
+   ${select('Status','ashen-v42-status','data-inventory-status',statuses,inventoryStatusFilter)}
+   ${select('Sortowanie','ashen-inventory-sort','data-inventory-sort',sorts,sort||'rarity-desc')}
+  </div>
+ </section>`;
+}
 function inventory(){
  const categories=[['all','▣ Wszystko','all'],['sockets','◇ Z gniazdami','socketed'],['weapons','⚔ Broń','weapons-all'],['clothing','⬡ Odzież i pancerz','clothing-all'],['accessories','◈ Akcesoria','accessories-all'],['artifacts','✧ Artefakty','artifacts-all']];
- const filtersByGroup={all:[],sockets:[],weapons:[['weapons-all','Wszystkie bronie'],...Object.entries(WEAPON_CATEGORIES).map(([id,v])=>[id,v.name])],clothing:[['clothing-all','Cała odzież'],['shirt','Koszulki'],['pants','Spodnie'],['boots','Buty'],['outer','Kurtki / pancerze'],['head','Nakrycia głowy'],['hands','Rękawice / karwasze']],accessories:[['accessories-all','Wszystkie akcesoria']],artifacts:[['artifacts-all','Wszystkie artefakty']]};
+ const filtersByGroup={all:[],sockets:[['socketed','Wszystkie z gniazdami'],['free-sockets','Z wolnym gniazdem'],['full-sockets','Wszystkie zajęte']],weapons:[['weapons-all','Wszystkie bronie'],...Object.entries(WEAPON_CATEGORIES).map(([id,v])=>[id,v.name])],clothing:[['clothing-all','Cała odzież'],['shirt','Koszulki'],['pants','Spodnie'],['boots','Buty'],['outer','Kurtki / pancerze'],['head','Nakrycia głowy'],['hands','Rękawice / karwasze']],accessories:[['accessories-all','Wszystkie akcesoria']],artifacts:[['artifacts-all','Wszystkie artefakty']]};
  const filters=filtersByGroup[invGroup]||[];
  const artifactRows=inventoryArtifactRows();
- const visible=inventorySortEntries(state.inventory.map(inst=>({inst,o:statsOf(inst)})).filter(x=>x.o&&(inventoryStatusFilter==='selected'||inventoryMatchesFilter(x.inst,invFilter))&&inventoryMatchesStatus(x.inst)&&bulkSearchMatches(x.inst,x.o)));
+ const visible=inventorySortEntries(state.inventory.map(inst=>({inst,o:statsOf(inst)})).filter(x=>x.o&&inventoryMatchesFilter(x.inst,invFilter)&&inventoryMatchesStatus(x.inst)&&matchesInventoryCriteria(x.inst,x.o)));
  const {onPage,extras,pager,total}=inventoryWindow(visible,artifactRows);
  for(const uid of [...bulkSelected])if(!eligibleForBulk(instance(uid)))bulkSelected.delete(uid);
  const selectedForBulk=bulkSelectedItems();
@@ -6015,12 +6048,8 @@ function inventory(){
    ${inventorySummaryPanels()}
  </div>
  ${artifactFamilyProgressPanel(false,true)}
- <div class="small muted ashen-v35-inventory-note">Przedmioty z Wypraw i artefakty ze Strefy Anomalii są widoczne w ekwipunku. Artefakty osadzasz w gniazdach wyposażenia.</div>
  <div class="inventory-controls-panel">
-   <div class="ashen-v39-searchbar"><label for="ashen-v39-search">Szukaj w przedmiotach</label><input id="ashen-v39-search" type="search" placeholder="Nazwa, prefiks, sufiks, rodzaj…" value="${escape(inventorySearchQuery)}" autocomplete="off" spellcheck="false"><span id="ashen-v39-count" aria-live="polite">Wyniki: ${total}</span></div>
-   <div class="inventory-group-nav">${categories.map(([id,label])=>`<button class="inventory-group-choice ${invGroup===id?'chosen':''}" data-inv-group="${id}">${label}</button>`).join('')}</div>${filters.length?`<div class="actions section inventory-filter-row">${filters.map(([id,n])=>`<button data-filter="${id}" class="${invFilter===id?'primary':''}">${n}</button>`).join('')}</div>`:''}
-   <div class="ashen-v42-statusbar"><label for="ashen-v42-status">Pokaż przedmioty</label><select id="ashen-v42-status" class="input" data-inventory-status><option value="all" ${inventoryStatusFilter==='all'?'selected':''}>Wszystkie statusy</option><option value="available" ${inventoryStatusFilter==='available'?'selected':''}>Dostępne do sprzedaży / rozłożenia</option><option value="equipped" ${inventoryStatusFilter==='equipped'?'selected':''}>Tylko założone</option><option value="unequipped" ${inventoryStatusFilter==='unequipped'?'selected':''}>Tylko niezałożone</option><option value="locked" ${inventoryStatusFilter==='locked'?'selected':''}>Tylko zabezpieczone</option><option value="presets" ${inventoryStatusFilter==='presets'?'selected':''}>Używane w presetach</option><option value="selected" ${inventoryStatusFilter==='selected'?'selected':''}>Tylko zaznaczone do operacji</option></select><button type="button" class="ashen-v42-reset" data-inventory-status-reset ${inventoryStatusFilter==='all'?'disabled':''}>Wyczyść filtr</button><small>${inventoryStatusFilter==='selected'?'Pokazuje wszystkie zaznaczone, niezależnie od poprzedniej kategorii.':'Filtr łączy się z kategorią i wyszukiwarką; nie zmienia zapisów postaci.'}</small></div>
-   <div class="ashen-inventory-sortbar inventory-sortbar-premium"><label for="ashen-inventory-sort">Sortowanie listy łupów</label><select id="ashen-inventory-sort" class="input" data-inventory-sort>${INVENTORY_SORTS.map(([id,label])=>`<option value="${id}" ${(state.inventorySort||'rarity-desc')===id?'selected':''}>${label}</option>`).join('')}</select><div class="small muted">Kolejność domyślna premiuje jakość, potem ulepszenia i moc bojową.</div></div>
+   ${inventoryFilters216(categories,filters,total)}
    ${bulkUi}
  </div>
  ${pager}<div class="inventory-premium-list">${onPage.map(({inst,o})=>inventoryItemCard(inst,o)).join('')}${extras.map(draw=>draw()).join('')}<p class="panel muted" id="ashen-v39-empty-search" ${total?'hidden':''}>Brak przedmiotów spełniających wybrane kryteria. Zmień filtr lub wyszukiwanie.</p></div>${pager}`)}
@@ -6958,7 +6987,12 @@ if(b.hasAttribute('data-preset-rename')||b.hasAttribute('data-preset-save')||b.h
   if(action==='rename')equipmentPresetRename(i);else if(action==='save')equipmentPresetSave(i);else if(action==='load')equipmentPresetLoad(i);else equipmentPresetClear(i);
  }catch(err){message=err.message;render()}return;
 }
-if(b.dataset.inventoryStatusReset!==undefined){inventoryStatusFilter='all';inventoryPreSelectionView=null;render();return}if(b.dataset.invGroup){const groups={all:'all',sockets:'socketed',weapons:'weapons-all',clothing:'clothing-all',accessories:'accessories-all',artifacts:'artifacts-all'};if(Object.prototype.hasOwnProperty.call(groups,b.dataset.invGroup)){invGroup=b.dataset.invGroup;invFilter=groups[invGroup];render()}return}if(b.dataset.filter){invFilter=b.dataset.filter;render();return}if(b.dataset.inspect){selectedUid=b.dataset.inspect;render();return}if(b.dataset.action==='close-inspect'){selectedUid=null;render();return}if(b.dataset.unequip){if(zone255EquipmentLocked()){message='Nie możesz zmieniać ekwipunku podczas wyprawy lub historii Strefy Anomalii.';render();return}let slot=b.dataset.unequip;if(slot in state.equip){state.equip[slot]=null;openItemDetail=null;message='Zdjęto przedmiot.';save();render()}return}
+if(b.dataset.inventoryStatusReset!==undefined){invGroup=invFilter=inventoryQuality=inventoryFamily='all';inventorySearchQuery='';inventoryStatusFilter='all';inventoryPreSelectionView=null;render();return}if(b.dataset.invGroup){const groups={all:'all',sockets:'socketed',weapons:'weapons-all',clothing:'clothing-all',accessories:'accessories-all',artifacts:'artifacts-all'};if(Object.prototype.hasOwnProperty.call(groups,b.dataset.invGroup)){invGroup=b.dataset.invGroup;invFilter=groups[invGroup];inventoryFamily='all';
+ if(invGroup==='artifacts'){
+  inventoryQuality='all';
+  if(!['all','equipped','unequipped'].includes(inventoryStatusFilter)){inventoryStatusFilter='all';inventoryPreSelectionView=null;}
+ }
+ render()}return}if(b.dataset.filter){invFilter=b.dataset.filter;render();return}if(b.dataset.inspect){selectedUid=b.dataset.inspect;render();return}if(b.dataset.action==='close-inspect'){selectedUid=null;render();return}if(b.dataset.unequip){if(zone255EquipmentLocked()){message='Nie możesz zmieniać ekwipunku podczas wyprawy lub historii Strefy Anomalii.';render();return}let slot=b.dataset.unequip;if(slot in state.equip){state.equip[slot]=null;openItemDetail=null;message='Zdjęto przedmiot.';save();render()}return}
 if(b.dataset.equip!==undefined){
  if(zone255EquipmentLocked()){message='Nie możesz zmieniać ekwipunku podczas wyprawy lub historii Strefy Anomalii.';render();return}
  // W razie niezgodnego przedmiotu nie kończymy bez wyjaśnienia.
@@ -7012,7 +7046,13 @@ document.addEventListener('click',e=>{
  else if(preset==='clear'){setPlanner.clothing=Array(6).fill('none');setPlanner.accessories=Array(3).fill('none')}
  saveSetPlan();setPlannerOpen=true;render();
 });
-document.addEventListener('change',e=>{if(e.target?.id==='ashen-v41-rarity'){if(['0','1','2','3'].includes(e.target.value))bulkRarityThreshold=e.target.value;return}if(e.target.closest?.('.weapon-lab-config')){weaponLabReadControls();return}if(e.target.dataset.inventoryStatus!==undefined){const valid=['all','available','equipped','unequipped','locked','presets','selected'];if(valid.includes(e.target.value)){if(e.target.value==='selected'){if(inventoryStatusFilter!=='selected')inventoryShowSelected();}else{inventoryStatusFilter=e.target.value;inventoryPreSelectionView=null;render();}}return}if(e.target.dataset.inventorySort!==undefined){if(INVENTORY_SORTS.some(([id])=>id===e.target.value)){state.inventorySort=e.target.value;save();render()}return}if(e.target.id==='ashen-import-file'){const file=e.target.files?.[0];if(file)importSaveFile(file);return}if(e.target.dataset.bulkUid){const uid=e.target.dataset.bulkUid;const inst=instance(uid);if(e.target.checked&&eligibleForBulk(inst))bulkSelected.add(uid);else bulkSelected.delete(uid);render();return}if(e.target.name==='dominantHand'){state.dominantHand=e.target.value;return}if(e.target.name==='gender'&&['male','female'].includes(e.target.value)){let n=$('hero-name')?.value;state.gender=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='storyOrigin'&&storyOrigins[e.target.value]){let n=$('hero-name')?.value;state.storyOrigin=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='origin'&&origins[e.target.value]){let n=$('hero-name')?.value;state.origin=e.target.value;render();if(n)$('hero-name').value=n}});window.ASHEN_FORCE_RENDER=render;
+document.addEventListener('change',e=>{if(e.target?.id==='ashen-v41-rarity'){if(['0','1','2','3'].includes(e.target.value))bulkRarityThreshold=e.target.value;return}if(e.target.closest?.('.weapon-lab-config')){weaponLabReadControls();return}if(['kind216','family216','quality216'].includes(e.target.id)){
+ const {id,value}=e.target;
+ if(id==='kind216')invFilter=value;
+ if(id==='family216')inventoryFamily=value;
+ if(id==='quality216')inventoryQuality=value;
+ render();document.getElementById(id)?.focus({preventScroll:true});return;
+}if(e.target.dataset.inventoryStatus!==undefined){const valid=['all','available','equipped','unequipped','locked','presets','selected'];if(valid.includes(e.target.value)){if(e.target.value==='selected'){if(inventoryStatusFilter!=='selected')inventoryShowSelected();}else{inventoryStatusFilter=e.target.value;inventoryPreSelectionView=null;render();}}return}if(e.target.dataset.inventorySort!==undefined){if(INVENTORY_SORTS.some(([id])=>id===e.target.value)){state.inventorySort=e.target.value;save();render()}return}if(e.target.id==='ashen-import-file'){const file=e.target.files?.[0];if(file)importSaveFile(file);return}if(e.target.dataset.bulkUid){const uid=e.target.dataset.bulkUid;const inst=instance(uid);if(e.target.checked&&eligibleForBulk(inst))bulkSelected.add(uid);else bulkSelected.delete(uid);render();return}if(e.target.name==='dominantHand'){state.dominantHand=e.target.value;return}if(e.target.name==='gender'&&['male','female'].includes(e.target.value)){let n=$('hero-name')?.value;state.gender=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='storyOrigin'&&storyOrigins[e.target.value]){let n=$('hero-name')?.value;state.storyOrigin=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='origin'&&origins[e.target.value]){let n=$('hero-name')?.value;state.origin=e.target.value;render();if(n)$('hero-name').value=n}});window.ASHEN_FORCE_RENDER=render;
 // Background cloud-save completion must not rebuild inventory or an open item dialog.
 // Local actions and actual mission completion still use the normal render path.
 window.ASHEN_RENDER_AFTER_AUTOSAVE=()=>{
