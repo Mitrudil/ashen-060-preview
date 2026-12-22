@@ -259,7 +259,7 @@ if(!ASHEN225_CATALOG||typeof ASHEN225_CATALOG.entries!=='function'||ASHEN225_CAT
   const armor=(d.baseEffects||[]).filter(e=>e.key==='armorFlat').reduce((n,e)=>n+e.value,0);
   const bonus={};
   for(const e of d.baseEffects||[])if(ASHEN225_ATTRS.has(e.key))bonus[e.key]=(bonus[e.key]||0)+e.value;
-  const itemDef={id:d.modernId,name:d.name,slot,bonus,flavor:'Odzyskany model wyposażenia ASHEN 0.6.',modernBaseId:d.modernId,
+  const itemDef={id:d.modernId,name:d.name,slot,bonus,modernBaseId:d.modernId,
    requiredLevel:d.requiredLevel,requiredAttribute:d.requiredAttribute,requiredValue:d.requiredValue,
    modernBaseAttacks:d.baseAttacks||null};
   if(slot==='hand1'||slot==='hand2'){
@@ -273,6 +273,66 @@ if(!ASHEN225_CATALOG||typeof ASHEN225_CATALOG.entries!=='function'||ASHEN225_CAT
  items.push(...mapped);
  window.ASHEN225_ITEMS=Object.freeze({integrated:mapped.length,ids:Object.freeze(mapped.map(x=>x.id))});
 }
+// Opisy wspólne dla ekwipunku, katalogu i ofert handlarzy.
+const itemStories215={
+ "rifle": "Na kolbie ktoś wydrapał numer posterunku. Pod paskiem wciąż tkwi skrawek munduru poprzedniego właściciela.",
+ "shotgun": "Wytarta kolba pachnie dymem i smarem. W Ostoi po huku tej strzelby poznają, że wraca patrol.",
+ "crossbow": "Na drewnianym łożu zwiadowca wyciął karby. Każdy oznacza noc spędzoną poza murami.",
+ "carbine": "Farba na uchwycie starła się od lat służby przy bramie. Numer stojaka wciąż da się odczytać.",
+ "hammer": "Młot nosi stempel kuźni. Jedna strona obucha jest gładka od klepania blach, druga wyszczerbiona.",
+ "sniper": "Na pokrętle lunety zachowały się oznaczenia odległości do wieży ciśnień i starego wiaduktu.",
+ "flame": "Osłonę zbiornika pokrywa czarna sadza. Spod niej przebija żółty znak dawnej ekipy odkażającej.",
+ "rail": "Za pękniętym szkłem wskaźnika drży niebieska kreska. Na obudowie widnieje napis „Egzemplarz próbny”.",
+ "gloves": "W skórę dłoni wtarły się opiłki metalu. Na mankiecie zostało kilka kropel zastygłego lutowia.",
+ "scope": "Na obrzeżu soczewki biegnie wąska rysa. Środek szkła ocalał, a podziałka jest wciąż wyraźna.",
+ "injector": "Niewielki dozownik przylega do przedramienia. Przed każdym impulsem pod skórą czuć lekkie mrowienie.",
+ "module": "Po przyłożeniu do skroni moduł przez chwilę powtarza rytm pulsu. Potem zapada cisza.",
+ "scrap": "Pogięte blachy, kawałki rur i garść śrub. W warsztacie każdą sztukę najpierw sprawdzają magnesem.",
+ "circuits": "Płytki z rozebranych radiostacji i wiązki przewodów z kabin porzuconych pojazdów.",
+ "fuel": "Na dnie kanistra osiadła warstwa rdzawego pyłu. Przez korek wciąż przebija ostry zapach paliwa.",
+ "chemicals": "Szczelnie zamknięte odczynniki z ruin laboratorium. Na etykietach pozostały tylko znaki ostrzegawcze.",
+ "parts": "Łożyska, sprężyny i zębatki zawinięte w natłuszczoną szmatę. Ktoś starannie posortował je według rozmiaru.",
+ "crowbar": "Zagięty koniec nosi ślady farby z dziesiątek stalowych drzwi. Na trzonie wyryto słowo „Klucz”.",
+ "sledge": "Ciężki obuch pamięta rozbiórkę pierwszej barykady. W zagłębieniach wciąż tkwi betonowy pył.",
+ "lmg": "Na pokrywie karabinu zachowały się ślady po dawnej ewidencji wojskowej. Skrzynka na taśmę grzechocze przy każdym kroku.",
+ "harpoon": "Z portowego sprzętu zostały mosiężny kołowrotek i numer kutra. Resztę wymieniono już na lądzie.",
+ "fingerless": "Postrzępione obszycia odsłaniają opuszki. Łatwiej w nich wyczuć drobne części po ciemku.",
+ "workgloves": "Grube płótno od wewnątrz podszyto skórą. W szwach utknęły drzazgi ze skrzyń transportowych.",
+ "tacticalgloves": "Twarde nakładki osłaniają kostki, a wąskie rzepy trzymają mankiety tuż przy nadgarstkach.",
+ "leathergloves": "Miękka skóra pociemniała od oleju. Lewy kciuk ktoś zszył grubą, jasną nicią.",
+ "steelbracers": "Zachodzące na siebie stalowe płytki pobrzękują przy każdym ruchu dłoni.",
+ "scoutbracers": "Płócienne osłony przedramion spinają dwa płaskie paski. Pod jednym schowano złożony skrawek mapy.",
+ "kevlarbracers": "Spod przetartego poszycia wystają żółte włókna. Wewnętrzna warstwa nadal trzyma kształt.",
+ "zerobracers": "Czarne segmenty przylegają do przedramion. Przy zapięciu wytłoczono znak formacji Zero.",
+ "base-01-05": "Na obudowie widać trzy różne numery seryjne. Żaden nie pasuje do oznaczenia na chwycie.",
+ "base-01-06": "Wąski pistolet z niemal gładkim zamkiem. Iglicę łatwo przeoczyć wśród narzędzi na pasie.",
+ "base-01-07": "Na rękojeści widnieją trzy psie głowy. Wytarty środkowy pysk lśni jak wypolerowany metal.",
+ "base-03-05": "Wewnętrzną stronę stalowych obręczy wyłożono paskiem starej skóry. Pachnie potem i rdzą.",
+ "base-03-07": "Ostrze wygina się ku ziemi. W pochwie z ciemnej skóry wciąż tkwią drobiny zaschniętej żywicy.",
+ "base-04-04": "Czerwony topór z awaryjnej szafki wagonu. Na trzonku zachował się numer ostatniej linii.",
+ "base-04-05": "Na długim stylisku wypalono znak gospodarstwa. Ostrze zmatowiało od pyłu nawiewanego znad ruin.",
+ "base-04-06": "Szerokie ostrze nosi ślady hutniczego żużlu. Długi chwyt owinięto skórą z fartucha odlewnika.",
+ "base-05-04": "Na środku metalowej gwiazdy widać jeszcze fragment podziałki z przemysłowego miernika.",
+ "base-05-05": "Na bloczkach osiadł jasny pył. Z kieszeni pokrowca wystaje karta zawodnika dawnego klubu łuczniczego.",
+ "base-05-06": "Matowe ramiona łuku nikną na tle ciemnej ściany. Tylko jasna owijka zdradza położenie uchwytu.",
+ "base-06-07": "Pod rondem hełmu ktoś zapisał imię i numer zmiany. Na czubku widać głębokie wgniecenie.",
+ "base-06-08": "Pod spranym materiałem wszyto sztywną wkładkę. Z przodu został jaśniejszy ślad po odprutej naszywce.",
+ "base-06-09": "Szara tkanina szczelnie otula policzki. Po każdej burzy w jej fałdach zbiera się drobny popiół.",
+ "base-08-06": "Wyblakła koszulka z płaskimi szwami na ramionach. Nawet pod ciężkim plecakiem materiał się nie zwija.",
+ "base-08-07": "Między warstwami dzianiny wszyto cienkie osłony żeber. Po praniu schną dłużej niż reszta ubrania.",
+ "base-08-08": "Gęsty splot sztywnieje na zgięciach. Przy szyi zachował się kawałek metki ze znakiem służb ratowniczych.",
+ "base-08-09": "Pod kołnierzem wciąż widać pieczątkę placówki granicznej. Na piersi naszyto kieszeń na przepustkę.",
+ "base-09-06": "Głębokie kieszenie mieszczą zwiniętą mapę i dzienną rację. Na kolanach doszyto drugą warstwę płótna.",
+ "base-09-07": "Na udzie pozostał ciemny zarys klucza noszonego przez lata w tej samej kieszeni.",
+ "base-09-08": "W kieszeniach na kolanach tkwią wyprofilowane wkładki. Lewa nosi ślady długiego czołgania po gruzie.",
+ "base-09-09": "Gruby brezent pochodzi z plandeki konwoju. Na jednej nogawce zachował się kawałek białej cyfry.",
+ "base-10-06": "Skórzane cholewki zesztywniały od deszczu. Nad piętą widać równy ścieg ostojskiego szewca.",
+ "base-10-07": "Na stalowych noskach zastygły drobne krople metalu. Podeszwy wciąż pachną halą odlewni.",
+ "base-10-08": "Miękkie podeszwy uginają się na nierównym betonie. Końce sznurowadeł chowają się pod językiem.",
+ "base-10-09": "Wysokie cholewki ciasno trzymają kostki. Między klockami bieżnika zostało pokruszone szkło."
+};
+for(const entry of items)if(!entry.flavor&&itemStories215[entry.id])entry.flavor=itemStories215[entry.id];
+
 
 const twoHandIds=new Set(['rifle','shotgun','crossbow','carbine','hammer','sniper','flame','rail','lmg','harpoon','sledge','crowbar']);
 const headIds=new Set(['mask']);
@@ -4636,16 +4696,22 @@ function itemComparePanel(inst){
  const target=slots.includes(itemCompareSlot)?itemCompareSlot:itemEquipDefaultSlot(inst);
  const afterEquip=itemEquipAfter(inst,target);if(!afterEquip)return '';
  const before=itemCompareSnapshot(state.equip),after=itemCompareSnapshot(afterEquip);
- const replaced=instance(state.equip[target]),removed=[];
- if(def(inst)?.slot==='hand2'&&state.equip.left&&state.equip.left!==inst.uid){const old=instance(state.equip.left);if(old)removed.push('lewa ręka: '+statsOf(old).name);}
- if(def(inst)?.slot==='hand1'&&state.equip.right&&def(instance(state.equip.right))?.slot==='hand2'){
-  const old=instance(state.equip.right);if(old)removed.push('broń dwuręczna: '+statsOf(old).name);
- }
+ const removed=Object.entries(state.equip)
+  .filter(([slot,uid])=>uid&&uid!==afterEquip[slot]&&instance(uid))
+  .map(([slot,uid])=>{
+   const old=instance(uid);
+   return `<div><small>${escape(def(old)?.slot==='hand2'?'Obie ręce':slotLabels[slot])}</small><strong>${ashenV74RichItemName(old)}</strong></div>`;
+  });
+ const swap=`<div class="ashen-v47-swap"><div><small>Miejsce</small><strong>${escape(def(inst).slot==='hand2'?'Obie ręce':slotLabels[target])}</strong></div>
+  <div><small>${removed.length?'Zdejmiesz':'Wolne miejsce'}</small>${removed.join('')||'<strong>Nic nie zdejmiesz</strong>'}</div></div>`;
+ const series=c=>`${c.range.low}–${c.range.high} · ${attackCountText(c.attacks)}`;
+ const overview=`<div class="overview215"><div>Teraz<strong>${series(before.combat)}</strong></div><div>Po zmianie<strong>${series(after.combat)}</strong></div></div>`;
  const stats=[
   ['✧ Szczęście',before.luck,after.luck],
   ['PŻ',before.defense.hp,after.defense.hp],
   ['Pancerz',before.defense.armor,after.defense.armor],
   ['Uniki',before.defense.dodge,after.defense.dodge,' pkt'],
+  ['Inicjatywa',before.combat.stats.initiative,after.combat.stats.initiative,'range'],
   ['Celność broni głównej',before.combat.accuracy,after.combat.accuracy,' pkt'],
   ['Szansa na krytyk',before.combat.crit,after.combat.crit,'%'],
   ['Obrażenia krytyczne',before.combat.critMultiplier,after.combat.critMultiplier,'×'],
@@ -4656,15 +4722,15 @@ function itemComparePanel(inst){
  const attrNames={str:'Siła',dex:'Zręczność',end:'Wytrzymałość',per:'Percepcja',int:'Inteligencja',cha:'Charyzma'};
  for(const [key,label] of Object.entries(attrNames))stats.push([label,Number(before.attributes[key]||0),Number(after.attributes[key]||0)]);
   // Różnice odpowiadają dokładnie wartościom pokazanym graczowi.
- for(const row of stats)if(row[3]){
+ for(const row of stats)if(row[3]&&row[3]!=='range'){
   const precision=row[3]==='×'?2:1;
   row[1]=Number(row[1].toFixed(precision));row[2]=Number(row[2].toFixed(precision));
  }
  const rows=stats.map(([label,a,b,unit])=>{
-  const format=n=>unit==='×'?multiplierText(n):unit?n.toFixed(1).replace('.',',')+unit:itemCompareNum(n);
+  const format=n=>unit==='range'?`${n+1}–${n+20}`:unit==='×'?multiplierText(n):unit?n.toFixed(1).replace('.',',')+unit:itemCompareNum(n);
   return `<tr><th scope="row">${label}</th><td>${format(a)}</td><td>${format(b)}</td><td>${itemCompareDelta(a,b,unit)}</td></tr>`;
  }).join('');
- return `<section class="ashen-item-compare ashen-v47-compare" aria-label="Porównanie wyposażenia przed założeniem"><h3>⚖ Porównanie przed założeniem</h3>${slots.length>1?`<div class="ashen-compare-targets" role="group" aria-label="Wybierz slot do porównania">${slots.map(slot=>`<button type="button" data-item-compare-slot="${slot}" aria-pressed="${slot===target}" class="${slot===target?'primary':''}">${escape(slotLabels[slot])}</button>`).join('')}</div>`:''}<div class="ashen-v47-swap"><div><small>Slot</small><strong>${escape(slotLabels[target])}</strong></div><div><small>Zastąpi</small><strong>${replaced&&replaced.uid!==inst.uid?ashenV74RichItemName(replaced):'Puste miejsce'}</strong></div></div>${removed.length?`<div class="ashen-compare-warning">⚠ Zdejmiesz także: ${escape(removed.join('; '))}</div>`:''}${itemCompareVerdict(stats)}<details class="ashen-v46-compare-details"><summary>Pełna tabela statystyk (${stats.length})</summary><div class="ashen-compare-table-wrap"><table class="ashen-compare-table"><thead><tr><th>Parametr</th><th>Teraz</th><th>Po zmianie</th><th>Różnica</th></tr></thead><tbody>${rows}</tbody></table></div></details><details class="ashen-v46-compare-details ashen-v47-set-details"><summary>Wpływ na zestawy i rezonanse</summary>${itemCompareSets(before,after)}</details><details class="ashen-v46-compare-details"><summary>Jak liczone są wartości?</summary><p class="small muted ashen-v47-method">Podgląd nie zmienia wyposażenia. Bilans uwzględnia statystyki postaci, zestawy i rezonanse; obrażenia są szacunkiem przed trafieniem i pancerzem wroga. Efekty warunkowe mogą zależeć od przebiegu walki.</p></details></section>`;
+ return `<section class="ashen-item-compare ashen-v47-compare" tabindex="-1" aria-label="Porównanie wyposażenia przed założeniem"><h3>⚖ Porównanie przed założeniem</h3>${slots.length>1?`<div class="ashen-compare-targets" role="group" aria-label="Wybierz slot do porównania">${slots.map(slot=>`<button type="button" data-item-compare-slot="${slot}" aria-pressed="${slot===target}" class="${slot===target?'primary':''}">${escape(slotLabels[slot])}</button>`).join('')}</div>`:''}${swap}<h4 class="round215">Obrażenia na rundę · PvE</h4>${overview}${itemCompareVerdict(stats)}<details class="ashen-v46-compare-details"><summary>Pełna tabela statystyk (${stats.length})</summary><div class="ashen-compare-table-wrap"><table class="ashen-compare-table"><thead><tr><th>Parametr</th><th>Teraz</th><th>Po zmianie</th><th>Różnica</th></tr></thead><tbody>${rows}</tbody></table></div></details><details class="ashen-v46-compare-details ashen-v47-set-details"><summary>Wpływ na zestawy i rezonanse</summary>${itemCompareSets(before,after)}</details><details class="ashen-v46-compare-details"><summary>Jak liczone są wartości?</summary><p class="small muted ashen-v47-method">Podgląd nie zmienia wyposażenia. Bilans uwzględnia statystyki postaci, zestawy i rezonanse. Zakres obrażeń zakłada wszystkie trafienia bez krytyków i redukcji pancerza. Efekty warunkowe mogą zależeć od przebiegu walki.</p></details></section>`;
 }
 // Podgląd wdrażanego systemu 0.6 bez przyznawania starym przedmiotom gniazd.
 
@@ -4964,9 +5030,9 @@ function itemDetailContent(){if(!openItemDetail)return '';
   ['Rzadkość',escape(o.rarity||'Zwykły')],
   owned&&ashenV74ItemLuck(owned)>0&&['✧ Szczęście',`+${ashenV74ItemLuck(owned)}`],
   owned&&['Ulepszenie',`+${owned.upgrade||0}`],
-  (merchantPreview||Number.isInteger(owned?.socketCapacity))&&['Gniazda artefaktów',!owned.socketCapacity?'Brak gniazd artefaktów':`${owned.socketCapacity} / 3`],
+  owned&&!defn.artifact&&defn.slot!=='material'&&['Gniazda artefaktów',!owned.socketCapacity?'Brak gniazd artefaktów':`Wolne ${socketFreeCount(owned)} / ${owned.socketCapacity}`],
   weaponSlot(defn.slot)&&['Ręce',defn.slot==='hand1'?'Jedna':'Dwie'],
-  weaponSlot(defn.slot)&&['Ataki bazowe PvE',String(Number(o.approvedPvEAttacks)||Number(o.baseAttacks)||1)],
+  weaponSlot(defn.slot)&&['Ataki bazowe PvE',String(Number(o.approvedPvEAttacks)||ASHEN227_APPROVED_ATTACKS.get(defn.id)||Number(o.baseAttacks)||1)],
  ].filter(Boolean).map(([label,val])=>`<div class="detail-stat ashen-v34-stat-card"><span>${label}</span><strong>${val}</strong></div>`).join('');
  const prefixMod=owned?findModifier(prefixDefs,owned.prefix):null;
  const suffixMod=owned?findModifier(suffixDefs,owned.suffix):null;
@@ -4976,7 +5042,7 @@ function itemDetailContent(){if(!openItemDetail)return '';
  const extended=owned&&!merchantPreview?`<section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Premie i wyposażenie</h3>${itemBonusSourceHtml(owned)}${itemSetPanel(owned)}${accessorySetItemPanel(owned)}${artifactDetailPanel(owned)}</section>`:'';
  const merchantOffer=merchantPreview?ashenMerchantOffer(openItemDetail.shop).offers.find(x=>x.key===openItemDetail.key):null;
  const merchantBuyPanel=merchantOffer?'<div class="ashen-merchant-modal-purchase"><span>Oferta: '+escape(ASHEN_MERCHANTS[openItemDetail.shop].name)+' · '+merchantOffer.price.toLocaleString('pl-PL')+' kr.<br><small>'+(merchantOffer.sold?'Wykupiono':state.credits>=merchantOffer.price?'Pozostanie '+fmt17(state.credits-merchantOffer.price)+' kr.':'Brakuje '+fmt17(merchantOffer.price-state.credits)+' kr.')+'</small></span><button type="button" data-merchant-buy="'+openItemDetail.shop+':'+openItemDetail.key+'" '+(merchantOffer.sold||state.credits<merchantOffer.price?'disabled':'')+'>'+(merchantOffer.sold?'Wykupiono':'Kup przedmiot')+'</button></div>':'';
- return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${owned?ashenV74RichItemName(owned):escape(o.name)}</h2><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${owned&&!merchantPreview?artifactSocketVisuals(owned,true):''}${itemDetailImage(defn)}</div></div><div class="ashen-item-facts"><p class="small muted ashen-v34-item-flavor">${escape(defn.flavor||'Przedmiot zdobyty na Pustkowiach.')}</p><section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Najważniejsze parametry</h3><div class="ashen-v34-item-stats">${statRows}</div></section>${affixRows?`<section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Modyfikatory</h3><div class="ashen-v34-item-affixes">${affixRows}</div></section>`:''}${merchantBonuses}${extended}</div></div>${equipActions?`<div class="actions ashen-modal-equip-actions ashen-258-equip-first">${equipActions}</div>`:''}${merchantPreview&&owned?merchantEquipped17(owned):''}${merchantBuyPanel}${owned&&!merchantPreview?itemSocketPanel(owned):''}${owned&&!merchantPreview&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}<div class="actions ashen-modal-equip-actions">${owned&&!merchantPreview&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
+ return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal item215" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><header class="heading215"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${owned?ashenV74RichItemName(owned):escape(o.name)}</h2></header><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${owned&&!merchantPreview?artifactSocketVisuals(owned,true):''}${itemDetailImage(defn)}</div>${defn.flavor?`<p class="ashen-v34-item-flavor">${escape(defn.flavor)}</p>`:''}</div><div class="ashen-item-facts"><section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Parametry przedmiotu</h3><div class="ashen-v34-item-stats">${statRows}</div></section>${affixRows?`<section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Modyfikatory</h3><div class="ashen-v34-item-affixes">${affixRows}</div></section>`:''}${merchantBonuses}${extended}</div></div>${equipActions?`<div class="actions ashen-modal-equip-actions ashen-258-equip-first">${!wornSlot&&!merchantPreview&&owned&&itemEquipSlots(owned).length?'<button type="button" data-jump-compare>Porównaj</button>':''}${equipActions}</div>`:''}${merchantPreview&&owned?merchantEquipped17(owned):''}${merchantBuyPanel}${owned&&!merchantPreview?itemSocketPanel(owned):''}${owned&&!merchantPreview&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}<div class="actions ashen-modal-equip-actions">${owned&&!merchantPreview&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
 }
 function slotChip(slot,uid){
  const inst=instance(uid),o=statsOf(inst),empty=!o,label=slotLabels[slot];
@@ -6900,7 +6966,22 @@ if(b.dataset.mailFolder){mailFolder=b.dataset.mailFolder;mailOpenedId=null;mailC
 }if(b.hasAttribute('data-artifact-picker-back')){
  if(openItemDetail?.kind?.startsWith('socket-picker-'))openItemDetail={kind:openItemDetail.kind==='socket-picker-item'?'owned':'artifact-stock',id:openItemDetail.id};
  socketPickerError='';socketPickerResetScroll=true;render();return;
-}if(b.hasAttribute('data-item-close')){closeOwnedPreview();return}if(b.dataset.itemCompareSlot){if(openItemDetail?.kind==='owned'){const inst=instance(openItemDetail.id);if(inst&&itemEquipSlots(inst).includes(b.dataset.itemCompareSlot)){itemCompareSlot=b.dataset.itemCompareSlot;render();}}return}if(b.dataset.artifactStockOpen){if((state.artifactStock||[]).some(x=>x.uid===b.dataset.artifactStockOpen)){openItemDetail={kind:'artifact-stock',id:b.dataset.artifactStockOpen};itemCompareSlot=null;render()}return}if(b.dataset.itemOpen){openItemDetail={kind:'owned',id:b.dataset.itemOpen};itemCompareSlot=null;render();return}if(b.dataset.itemCatalog){openItemDetail={kind:'catalog',id:b.dataset.itemCatalog};itemCompareSlot=null;render();return}if(b.dataset.wlabStress){weaponStressRun();return}if(b.dataset.wlabStressCopy){weaponStressCopy();return}if(b.dataset.wlabCandidate){weaponCandidateRun();return}if(b.dataset.wlabCandidateCopy){weaponCandidateCopy();return}if(b.dataset.wlabNormal){weaponNormalRun();return}if(b.dataset.wlabNormalCopy){weaponNormalCopy();return}if(b.dataset.wlabKits){weaponKitRun();return}if(b.dataset.wlabKitsCopy){weaponKitCopy();return}if(b.dataset.wlabBalance){weaponBalanceRun();return}if(b.dataset.wlabBalanceCopy){weaponBalanceCopy();return}if(b.dataset.wlabPreset){weaponLabPreset(b.dataset.wlabPreset);return}if(b.dataset.weaponLabRun){weaponLabReadControls();weaponLabRun();return;}if(b.dataset.combatLabRun){const selected=$('combat-lab-enemy')?.value;const count=Number($('combat-lab-count')?.value);const rounds=Number($('combat-lab-rounds')?.value);if([10,15,20].includes(rounds))combatLabRounds=rounds;if(COMBAT_LAB_FOES[selected])combatLabEnemy=selected;if([10,100,1000].includes(count))combatLabCount=count;combatLabRun();return;}if(b.dataset.arenaTestToggle){arenaTestMode=!arenaTestMode;arenaReportOpen=null;arenaTestReport=null;message='';render();return;}if(b.dataset.arenaChapter){arenaChapter=Number(b.dataset.arenaChapter);arenaSelected=(arenaChapter-1)*10+1;message='';render();return;}if(b.dataset.arenaSelect){arenaSelected=Number(b.dataset.arenaSelect);arenaChapter=Math.ceil(arenaSelected/10);message='';render();return;}if(b.dataset.arenaFight){
+}if(b.hasAttribute('data-item-close')){closeOwnedPreview();return}if(b.hasAttribute('data-jump-compare')){
+ const modal=b.closest('.item215'),panel=modal?.querySelector('.ashen-item-compare');
+ if(panel){
+  modal.scrollTop+=panel.getBoundingClientRect().top-modal.getBoundingClientRect().top-modal.querySelector('.heading215').offsetHeight-10;
+  panel.focus({preventScroll:true});
+ }
+ return;
+}if(b.dataset.itemCompareSlot){if(openItemDetail?.kind==='owned'){const inst=instance(openItemDetail.id);if(inst&&itemEquipSlots(inst).includes(b.dataset.itemCompareSlot)){const modal=b.closest('.ashen-item-modal'),y=modal.scrollTop;
+ const expanded=Array.from(modal.querySelectorAll('.ashen-v46-compare-details'),d=>d.open);
+ itemCompareSlot=b.dataset.itemCompareSlot;render();
+ const next=document.querySelector('.ashen-item-modal');
+ if(next){
+  next.querySelectorAll('.ashen-v46-compare-details').forEach((d,i)=>d.open=!!expanded[i]);
+  next.scrollTop=y;
+  next.querySelector('[data-item-compare-slot][aria-pressed="true"]')?.focus({preventScroll:true});
+ }}}return}if(b.dataset.artifactStockOpen){if((state.artifactStock||[]).some(x=>x.uid===b.dataset.artifactStockOpen)){openItemDetail={kind:'artifact-stock',id:b.dataset.artifactStockOpen};itemCompareSlot=null;render()}return}if(b.dataset.itemOpen){openItemDetail={kind:'owned',id:b.dataset.itemOpen};itemCompareSlot=null;render();return}if(b.dataset.itemCatalog){openItemDetail={kind:'catalog',id:b.dataset.itemCatalog};itemCompareSlot=null;render();return}if(b.dataset.wlabStress){weaponStressRun();return}if(b.dataset.wlabStressCopy){weaponStressCopy();return}if(b.dataset.wlabCandidate){weaponCandidateRun();return}if(b.dataset.wlabCandidateCopy){weaponCandidateCopy();return}if(b.dataset.wlabNormal){weaponNormalRun();return}if(b.dataset.wlabNormalCopy){weaponNormalCopy();return}if(b.dataset.wlabKits){weaponKitRun();return}if(b.dataset.wlabKitsCopy){weaponKitCopy();return}if(b.dataset.wlabBalance){weaponBalanceRun();return}if(b.dataset.wlabBalanceCopy){weaponBalanceCopy();return}if(b.dataset.wlabPreset){weaponLabPreset(b.dataset.wlabPreset);return}if(b.dataset.weaponLabRun){weaponLabReadControls();weaponLabRun();return;}if(b.dataset.combatLabRun){const selected=$('combat-lab-enemy')?.value;const count=Number($('combat-lab-count')?.value);const rounds=Number($('combat-lab-rounds')?.value);if([10,15,20].includes(rounds))combatLabRounds=rounds;if(COMBAT_LAB_FOES[selected])combatLabEnemy=selected;if([10,100,1000].includes(count))combatLabCount=count;combatLabRun();return;}if(b.dataset.arenaTestToggle){arenaTestMode=!arenaTestMode;arenaReportOpen=null;arenaTestReport=null;message='';render();return;}if(b.dataset.arenaChapter){arenaChapter=Number(b.dataset.arenaChapter);arenaSelected=(arenaChapter-1)*10+1;message='';render();return;}if(b.dataset.arenaSelect){arenaSelected=Number(b.dataset.arenaSelect);arenaChapter=Math.ceil(arenaSelected/10);message='';render();return;}if(b.dataset.arenaFight){
  const firstNumber=Number(b.dataset.arenaFight);
  if(firstNumber===1&&state.tutorial&&state.tutorial.step!=='done'){
   if(!state.tutorial.guides||typeof state.tutorial.guides!=='object')state.tutorial.guides={};

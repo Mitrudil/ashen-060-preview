@@ -113,3 +113,42 @@
 .combat214 .inventory-damage-highlight>strong{line-height:1.05}
 .combat214 .series214{padding:5px 0 1px}
 .combat214 .ashen-v37-set-status{margin-top:8px;padding-top:8px}
+
+/* V21.5 · Karta przedmiotu */
+.ashen-item-overlay:has(.item215){grid-template-columns:minmax(0,1fr);justify-items:center}
+.ashen-item-modal.item215{width:min(890px,100%);padding:0 20px 20px;overscroll-behavior:contain;overflow-wrap:anywhere;scroll-padding-top:96px}
+.item215 .heading215{position:sticky;top:0;z-index:6;background:#212224;border-bottom:1px solid #62523c;padding:14px 58px 12px 20px;margin:0 -20px 16px}
+.item215 .heading215 h2{margin:4px 0 0;font-size:clamp(18px,2vw,24px)}
+.item215 .ashen-item-modal-grid{align-items:start}
+.item215 .ashen-item-art{align-content:start;min-height:0;gap:14px;min-width:0}
+.item215 .ashen-v34-item-flavor{font-size:14px;color:#e3daca;line-height:1.55}
+.item215 .ashen-item-facts,.item215 .ashen-item-compare,.item215 .ashen-v46-compare-details{min-width:0}
+.item215 .ashen-v34-item-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.item215 .ashen-v34-stat-card{padding:9px}
+.item215 .ashen-v47-swap>div{align-content:start}
+.item215 .ashen-v47-swap>div>div{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:8px;align-items:baseline}
+.item215 .round215{margin:14px 0 5px;color:#e7ca9d;font-size:14px}
+.item215 .overview215{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;color:#c5c6c6}
+.item215 .overview215 strong{display:block;color:#ffebcb;font-size:16px}
+.item215 .ashen-compare-table th{white-space:normal}
+.item215 .ashen-compare-table td{white-space:nowrap}
+@media(max-width:720px){
+ .ashen-item-overlay:has(.item215){padding:6px}
+ .ashen-item-modal.item215{padding:0 10px 12px;max-height:96dvh}
+ .item215 .heading215{margin:0 -10px 12px;padding:10px 57px 10px 12px}
+ .item215 .ashen-item-modal-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .item215 .ashen-item-art{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:10px;padding:8px}
+ .item215 .ashen-item-art-stack img,.item215 .ashen-item-art-stack svg{max-width:100%;height:auto}
+ .item215 .ashen-v34-item-flavor{font-size:13px}
+ .item215 .ashen-v47-swap>div>div{display:block}
+ .item215 .ashen-v47-swap>div>div strong{display:block}
+ .item215 .ashen-v46-compare-details .ashen-compare-table-wrap{padding:3px}
+ .item215 .ashen-compare-table :is(th,td){padding:7px 3px;font-size:12px}
+ .item215 .overview215 strong{font-size:14px}
+ .item215 .actions{flex-wrap:wrap}
+ .item215 button{max-width:100%;white-space:normal}
+}
+.item215 [data-jump-compare]{margin-right:auto}
+@media(max-width:720px){
+ .item215 .ashen-item-art-stack .ashen-detail-artwork{min-height:0;aspect-ratio:1}
+}
