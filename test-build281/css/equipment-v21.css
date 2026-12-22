@@ -178,3 +178,39 @@
 #inventory-filters216 .inventory-group-nav button.inventory-group-choice[aria-pressed="true"]:not(:disabled){
  border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;color:#ffdf91!important}
 #inventory-filters216 .inventory-group-nav button.inventory-group-choice{font-size:12px!important}
+
+/* V21.7 · Lista wyposażenia */
+.ashen-premium-shell .inventory-premium-list{container-type:inline-size;gap:9px}
+.ashen-premium-shell .row217 .inventory-premium-head{grid-template-columns:26px 56px minmax(0,1fr) minmax(155px,19%) 235px;gap:10px}
+.ashen-premium-shell .row217 .inventory-premium-icon .iconbox{width:54px;height:54px}
+.ashen-premium-shell .row217 .inventory-premium-badges>span{font-size:10px;text-transform:none;letter-spacing:normal}
+.ashen-premium-shell .row217 .inventory-premium-name{font-size:15px;max-width:100%;margin:2px 0}
+.row217 .traits217{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;color:#c1caca}
+.row217 .traits217 .ashen-mod-badges+.ashen-socket-line{padding-left:7px;border-left:1px solid #756146}
+.row217 .numbers217{display:grid;align-content:center;gap:4px;padding-left:13px;border-left:1px solid #65543d;color:#d4d7d9;font-size:13px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.row217 .numbers217 b{font-size:15px;color:#ffe1ad;margin-left:4px}
+.row217 .numbers217 small{font-size:12px;color:#becac9}
+.row217 .numbers217 small b{font-size:13px}
+.ashen-premium-shell .row217 .ashen-v39-quick-actions{grid-column:5;grid-row:1;align-self:center;flex-wrap:wrap;padding-bottom:24px}
+.ashen-premium-shell .row217 .inventory-item-expand,.ashen-premium-shell .row217 .inventory-item-expand[open]{margin:-24px 0 0;padding:0;border:0}
+.ashen-premium-shell .row217 .inventory-item-expand>summary{font-size:12px;line-height:24px;padding:0 10px;color:#e5c494;position:relative}
+.row217 .inventory-item-expanded{margin-top:7px;padding-top:10px;border-top:1px solid #66553c}
+.row217 .inventory-premium-actions button{max-width:100%;white-space:normal!important}
+@container(max-width:890px){
+ .ashen-premium-shell .row217 .inventory-premium-head{grid-template-columns:24px 50px minmax(0,1fr) 215px;gap:6px}
+ .ashen-premium-shell .row217 .inventory-premium-icon .iconbox{width:46px;height:46px}
+ .row217 .numbers217{grid-column:3;grid-row:2;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;border:0;padding:0}
+ .ashen-premium-shell .row217 .ashen-v39-quick-actions{grid-column:4;grid-row:1/3}
+}
+@container(max-width:635px){
+ .ashen-premium-shell .row217 .inventory-premium-head{grid-template-columns:22px 46px minmax(0,1fr)}
+ .ashen-premium-shell .row217 .inventory-premium-copy{grid-column:3;grid-row:1}
+ .row217 .numbers217{grid-column:2/-1}
+ .ashen-premium-shell .row217 .ashen-v39-quick-actions{grid-column:1/-1;grid-row:3;justify-content:flex-start;padding:0 66px 0 0}
+ .ashen-premium-shell .row217 .inventory-item-expand,.ashen-premium-shell .row217 .inventory-item-expand[open]{margin-top:-32px}
+ .ashen-premium-shell .row217 .inventory-item-expand>summary{line-height:32px;padding:0 2px}
+}
+.ashen-premium-shell .row217 .ashen-v39-quick-actions button{margin:0!important}
+@container(max-width:385px){
+ .ashen-premium-shell .row217 .ashen-v39-quick-actions button{padding-inline:3px!important;font-size:11px!important}
+}

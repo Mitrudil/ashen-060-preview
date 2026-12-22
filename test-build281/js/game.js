@@ -5523,29 +5523,41 @@ function inventorySummaryPanels(){
   </section>
  </aside>`;
 }
+function itemNumbers217(o){
+ if(o.slot==='material')return '<div class="numbers217">Surowiec</div>';
+ if(weaponSlot(o.slot)){
+  const base=o.approvedPvEAttacks||o.baseAttacks||1;
+  const extra=o.slot==='hand1'?Math.min(3,Math.max(0,Math.floor(o.extraAttacks||0))):0;
+  return `<div class="numbers217"><span>Obrażenia <b>${o.min}–${o.max}</b></span><small>Ataki PvE <b>${base}${extra?' + '+extra:''}</b></small></div>`;
+ }
+ const bonuses=bonusText(Object.fromEntries(Object.entries(o.bonus||{}).filter(([key])=>key!=='luck')));
+ return `<div class="numbers217"><span>Pancerz <b>${o.armor||0}</b></span>${bonuses?`<small>${escape(bonuses)}</small>`:''}</div>`;
+}
 function inventoryItemCard(inst,o){
- const worn=Object.values(state.equip).includes(inst.uid);
+
+ const worn=Object.keys(state.equip).find(k=>state.equip[k]===inst.uid);
  const weapon=o.slot==='hand1';
  const rarityMeta=rarity(inst);
  const presetNames=inventoryPresetNames(inst.uid);
- const slotLabel=slotName(o.slot);
- const locked=zone255EquipmentLocked();
- const quickAction=o.slot==='material'?'':worn?`<button type="button" class="ashen-v39-quick-button" data-unequip="${escape(Object.keys(state.equip).find(k=>state.equip[k]===inst.uid)||'')}" ${locked?'disabled':''}>Zdejmij</button>`:o.slot==='hand1'||o.slot==='extra'?`<button type="button" class="ashen-v39-quick-button primary" data-item-open="${escape(inst.uid)}">Wybierz slot</button>`:`<button type="button" class="ashen-v39-quick-button primary" data-equip="${escape(inst.uid)}" ${locked?'disabled':''}>Załóż</button>`;
- const buttons=o.slot==='material'?'':worn?`<span class="inventory-action-tag equipped">Założony</span><button data-unequip="${Object.keys(state.equip).find(k=>state.equip[k]===inst.uid)||''}">Zdejmij</button>`:weapon?`<button class="primary" data-equip="${inst.uid}" data-hand="right">Prawa ręka</button><button data-equip="${inst.uid}" data-hand="left">Lewa ręka</button>`:(o.slot==='extra'?['extra','extra2','extra3'].map((s,i)=>`<button class="${state.equip[s]?'':'primary'}" data-equip="${inst.uid}" data-extra-slot="${s}" title="${state.equip[s]?'Zastąpi aktualne akcesorium w tym slocie':'Wolny slot akcesorium'}">Slot ${i+1}${state.equip[s]?' ↺':''}</button>`).join(''):`<button class="primary" data-equip="${inst.uid}">Załóż</button>`);
- return `<article class="item inventory-premium-item ashen-rarity-${Math.min(4,Math.max(0,Number(inst.rarity)||0))} ${bulkSelected.has(inst.uid)?'bulk-picked':''}" data-inventory-search-text="${escape(`${o.name} ${slotLabel} ${rarityMeta.name}`.toLocaleLowerCase('pl-PL'))}">
+ const slotLabel=o.slot==='extra'?(worn?slotLabels[worn]:'Akcesorium'):slotName(o.slot);
+ const sockets=artifactSocketVisuals(inst),affixes=itemAffixBadges(o,def(inst),inst),luck=ashenV74LuckTag(inst);
+ const reason=worn?'Przedmiot jest założony':inst.locked?'Przedmiot jest zabezpieczony':presetNames.length?'Zapisany w zestawie — '+presetNames.join(', '):'Zaznacz do operacji zbiorczej';
+ const blocked=zone255EquipmentLocked()?'disabled':'';
+ const quickAction=o.slot==='material'?'':worn?`<button type="button" class="ashen-v39-quick-button" data-unequip="${escape(worn)}" ${blocked}>Zdejmij</button>`:o.slot==='hand1'||o.slot==='extra'?`<button type="button" class="ashen-v39-quick-button primary" data-item-open="${escape(inst.uid)}">${weapon?'Wybierz rękę':'Wybierz slot'}</button>`:`<button type="button" class="ashen-v39-quick-button primary" data-equip="${escape(inst.uid)}" ${blocked}>Załóż</button>`;
+ const buttons=o.slot==='material'?'':worn?`<span class="inventory-action-tag equipped">Założony</span><button ${blocked} data-unequip="${escape(worn)}">Zdejmij</button>`:weapon?`<button ${blocked} class="primary" data-equip="${escape(inst.uid)}" data-hand="right">Prawa ręka</button><button ${blocked} data-equip="${escape(inst.uid)}" data-hand="left">Lewa ręka</button>`:(o.slot==='extra'?['extra','extra2','extra3'].map((s,i)=>`<button ${blocked} class="${state.equip[s]?'':'primary'}" data-equip="${escape(inst.uid)}" data-extra-slot="${s}" title="${state.equip[s]?'Zastąpi aktualne akcesorium w tym slocie':'Wolny slot akcesorium'}">Slot ${i+1}${state.equip[s]?' ↺':''}</button>`).join(''):`<button ${blocked} class="primary" data-equip="${escape(inst.uid)}">Załóż</button>`);
+ return `<article class="item inventory-premium-item row217 ashen-rarity-${Math.min(4,Math.max(0,Number(inst.rarity)||0))} ${bulkSelected.has(inst.uid)?'bulk-picked':''}" data-inventory-search-text="${escape(`${o.name} ${slotLabel} ${rarityMeta.name}`.toLocaleLowerCase('pl-PL'))}">
    <div class="inventory-premium-head">
-      <label class="bulk-select inventory-bulk-marker" title="Zaznacz do operacji zbiorczej (presety są chronione)"><input type="checkbox" data-bulk-uid="${inst.uid}" ${bulkSelected.has(inst.uid)?'checked':''} ${eligibleForBulk(inst)?'':'disabled'}></label>
+      <label class="bulk-select inventory-bulk-marker" title="${escape(reason)}"><input type="checkbox" aria-label="${escape(reason+' · '+o.name)}" data-bulk-uid="${escape(inst.uid)}" ${bulkSelected.has(inst.uid)?'checked':''} ${eligibleForBulk(inst)?'':'disabled'}></label>
       <button class="item-view-icon inventory-premium-icon" data-item-open="${escape(inst.uid)}" aria-label="Otwórz opis: ${escape(o.name)}">${itemIcon(inst)}</button>
       <div class="inventory-premium-copy">
-         <div class="inventory-premium-badges"><span class="inventory-slot-chip">${escape(slotLabel)}</span><span class="inventory-rarity-chip" style="--rarity:${rarityMeta.color}">${escape(rarityMeta.name)}</span>${Number.isInteger(inst.socketCapacity)&&inst.socketCapacity>0?`<span class="inventory-slot-chip" title="Gniazda artefaktów">◇ ${Math.max(0,inst.socketCapacity-(inst.socketedArtifacts||[]).length)}/${inst.socketCapacity} wolnych</span>`:''}${worn?'<span class="inventory-action-tag equipped">Założony</span>':''}${inst.locked?'<span class="inventory-action-tag locked">Zabezpieczony</span>':''}${presetNames.length?`<span class="inventory-action-tag ashen-v41-preset-guard" title="${escape(presetNames.join(', '))}">W presecie</span>`:''}</div>
+         <div class="inventory-premium-badges"><span class="inventory-slot-chip">${escape(slotLabel)}</span><span class="inventory-rarity-chip" style="--rarity:${rarityMeta.color}">${escape(rarityMeta.name)}</span>${worn?'<span class="inventory-action-tag equipped">Założony</span>':''}${inst.locked?'<span class="inventory-action-tag locked">Zabezpieczony</span>':''}${presetNames.length?`<span class="inventory-action-tag ashen-v41-preset-guard" title="${escape(presetNames.join(', '))}">W zestawie</span>`:''}</div>
          <button class="item-view-name inventory-premium-name" data-item-open="${escape(inst.uid)}" style="color:${rarityMeta.color}">${ashenV74RichItemName(inst)}</button>
-         ${ashenV74LuckTag(inst)}
-         ${itemAffixBadges(o,def(inst),inst)}
-         ${artifactSocketVisuals(inst)}
+         ${affixes||sockets||luck?`<div class="traits217">${affixes}${sockets}${sockets?`<small>Wolne ${socketFreeCount(inst)}/${inst.socketCapacity}</small>`:''}${luck}</div>`:''}
       </div>
+      ${itemNumbers217(o)}
       <div class="ashen-v39-quick-actions"><button type="button" data-item-open="${escape(inst.uid)}">Opis</button>${quickAction}</div>
    </div>
-   <details class="inventory-item-expand"><summary aria-label="Więcej działań i parametrów przedmiotu">Więcej</summary><div class="inventory-item-expanded"><p class="small muted">${escape(statDetails(o))}</p>${setStatusText(inst)}${accessorySetItemPanel(inst)}<div class="inventory-premium-actions"><button data-item-open="${escape(inst.uid)}">Pełny opis</button><button data-workshop-select="${inst.uid}" data-page="workshop" title="Ulepsz w warsztacie">🔧 Warsztat</button>${buttons}<button data-lock="${inst.uid}" class="${inst.locked?'islocked':''}" title="${inst.locked?'Odblokuj':'Zabezpiecz'} przedmiot">${inst.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button>${o.slot==='material'?'':`<button data-sale="${inst.uid}" ${worn||inst.locked||presetNames.length?'disabled':''}>Sprzedaj · ${saleValue(inst)} kr.</button><button data-salvage="${inst.uid}" ${worn||inst.locked||presetNames.length?'disabled':''}>Rozłóż</button>`}</div></div></details>
+   <details class="inventory-item-expand"><summary aria-label="Więcej działań i parametrów przedmiotu">Więcej</summary><div class="inventory-item-expanded"><p class="small muted">${escape(statDetails(o))}</p>${setStatusText(inst)}${accessorySetItemPanel(inst)}<div class="inventory-premium-actions"><button data-workshop-select="${escape(inst.uid)}" data-page="workshop" title="Ulepsz w warsztacie">🔧 Warsztat</button>${buttons}<button data-lock="${escape(inst.uid)}" class="${inst.locked?'islocked':''}" title="${inst.locked?'Odblokuj':'Zabezpiecz'} przedmiot">${inst.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button>${o.slot==='material'?'':`<button data-sale="${escape(inst.uid)}" ${worn||inst.locked||presetNames.length?'disabled':''}>Sprzedaj · ${saleValue(inst)} kr.</button><button data-salvage="${escape(inst.uid)}" ${worn||inst.locked||presetNames.length?'disabled':''}>Zezłomuj</button>`}</div></div></details>
  </article>`;
 }
 
