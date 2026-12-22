@@ -214,3 +214,22 @@
 @container(max-width:385px){
  .ashen-premium-shell .row217 .ashen-v39-quick-actions button{padding-inline:3px!important;font-size:11px!important}
 }
+
+/* V21.7.1 · Statystyki i źródła premii */
+.item215 .stats2171{min-width:0;color:#e8e5de;font-size:14px}
+.stats2171 dl,.stats2171 dd{margin:0}
+.stats2171 .total2171{background:#151b20;border:1px solid #62533e;border-radius:8px;padding:3px 13px}
+.stats2171 .line2171{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 0}
+.stats2171 .line2171+.line2171{border-top:1px solid #ffffff16}
+.stats2171 dd{font-weight:750;color:#ffe1ab;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats2171 .total2171 dd{font-size:17px}
+.stats2171 .plus2171{color:#98e9bb}
+.stats2171 .minus2171{color:#ff9e92}
+.stats2171 .meta2171,.stats2171 p{font-size:13px;color:#c5cccf;margin:6px 0 12px}
+.stats2171 .origin2171{border-left:3px solid #bc995d;padding:7px 12px;background:#1a1d20;border-radius:5px;margin-top:6px}
+.stats2171 .origin2171 strong{display:flex;align-items:center;gap:8px;color:#f0d7a9}
+.stats2171 .origin2171 .line2171{padding:3px 0}
+.stats2171 .origin2171.prefix{border-color:#75b9ee;background:#19232c}
+.stats2171 .origin2171.prefix strong{color:#9ed6ff}
+.stats2171 .origin2171.suffix{border-color:#68c29a;background:#192625}
+.stats2171 .origin2171.suffix strong{color:#97e2bd}

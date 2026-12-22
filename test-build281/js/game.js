@@ -949,14 +949,43 @@ function rollItem(id,expedition=null,luck=0){
 function bonusText(b){return Object.entries(b||{}).filter(([,v])=>v!==0).map(([k,v])=>`${k==='luck'?'Szczęście':(attrNames[k]||k)} ${v>0?'+':''}${v}`).join(' · ')}
 function modifierText(m,inst=null){return [m.luck?`Szczęście +${m.luck}`:null,m.luckByQuality?inst?`Szczęście +${ashenV71SuffixLuck(inst,m)}`:'Szczęście +1–12 (zależnie od jakości)':null,bonusText(m.bonus),m.damagePct?`Obrażenia ${m.damagePct>0?'+':''}${m.damagePct}%`:null,m.armorPct?`Pancerz ${m.armorPct>0?'+':''}${m.armorPct}%`:null,m.critPp?`Szansa trafienia krytycznego +${m.critPp} p.p.`:null,m.accuracy?`Celność ${m.accuracy>0?'+':''}${m.accuracy} pkt`:null,m.armorPen?`Przebicie pancerza +${m.armorPen} pkt`:null,m.extraAttacks?`Dodatkowy osłabiony atak (około +12% sekwencji)`:null].filter(Boolean).join(' · ')}
 function slotName(slot){return slotLabels[slot]||({hand1:'Broń jednoręczna',hand2:'Broń dwuręczna',material:'Surowiec'})[slot]||slot}
-function itemBonusSources(inst){
- const d=def(inst),p=findModifier(prefixDefs,inst?.prefix),sf=findModifier(suffixDefs,inst?.suffix);
- return [{name:'Model bazowy',bonus:d?.bonus},{name:'Wybrana baza V71',bonus:ashenV71BaseLuck(inst)?{luck:ashenV71BaseLuck(inst)}:null},{name:'Prefiks',bonus:p?.bonus},{name:'Sufiks',bonus:{...(sf?.bonus||{}),...(ashenV71SuffixLuck(inst,sf)?{luck:ashenV71SuffixLuck(inst,sf)}:{})}}]
-  .filter(x=>Object.values(x.bonus||{}).some(v=>Number(v)!==0));
-}
-function itemBonusSourceHtml(inst){
- const sources=itemBonusSources(inst);
- return sources.length?`<div class="small muted" style="margin-top:9px"><strong>Skąd pochodzą atrybuty:</strong> ${sources.map(x=>`${escape(x.name)}: ${escape(bonusText(x.bonus)||'brak')}`).join(' · ')}</div>`:'';
+function itemStats2171(o,d,inst){
+ const weapon=weaponSlot(d.slot);
+ if(d.slot==='material')return '<h3 class="ashen-v34-item-title">Surowiec</h3>';
+ const signed=n=>(n>0?'+':'')+n.toLocaleString('pl-PL');
+ const row=(label,value,tone='')=>`<div class="line2171"><dt>${escape(label)}</dt><dd class="${tone}">${escape(String(value))}</dd></div>`;
+ const bonus=(label,n,unit='')=>n?row(label,signed(n)+unit,n>0?'plus2171':'minus2171'):'';
+ const attrs=b=>Object.entries(b||{}).map(([k,v])=>k==='luck'?'':bonus(attrNames[k]||k,v)).join('');
+ const luck=inst?ashenV74ItemLuck(inst):o.bonus?.luck;
+ const extra=d.slot==='hand1'?Math.min(3,Math.max(0,Math.floor(o.extraAttacks||0))):0;
+ const attacks=o.approvedPvEAttacks||ASHEN227_APPROVED_ATTACKS.get(d.id)||o.baseAttacks||1;
+ const main=weapon?row('Obrażenia',`${o.min}–${o.max}`)+row('Ataki na rundę w PvE',attacks+extra):row('Pancerz',o.armor||0);
+ const mods=inst?modifiersOf(inst):[];
+ const combat=(stats,showOffsets=false)=>[
+  ['Celność','accuracy',' pkt'],['Szansa na krytyk','critPp',' p.p.'],['Przebicie pancerza','labPen',' pkt']
+ ].map(([label,key,unit])=>bonus(label,stats[key],unit)||
+  (showOffsets&&mods.some(m=>m[key==='labPen'?'armorPen':key])?row(label,'0'+unit):'')).join('');
+ const total=main+attrs(o.bonus)+bonus('Szczęście',luck)+combat(o,true)+
+  (weapon&&o.labCritMultiplier?row('Obrażenia krytyczne','×'+o.labCritMultiplier.toFixed(2).replace('.',',')):'');
+ const meta=[o.rarity,inst&&`Ulepszenie +${o.upgrade||0}`,inst&&!d.artifact&&(inst.socketCapacity?`Wolne gniazda ${socketFreeCount(inst)}/${inst.socketCapacity}`:'Brak gniazd artefaktów')].filter(Boolean);
+ let sources='';
+ if(inst&&(o.prefixName||o.suffixName)){
+  const plain={...inst,prefix:null,suffix:null};
+  const base=statsOf(plain);
+  const baseValues=(o.armorPct?row('Pancerz bez modyfikatorów',base.armor):'')+
+   (o.damagePct?row('Obrażenia bez modyfikatorów',`${base.min}–${base.max}`):'')+
+   (extra?row('Ataki bazowe w PvE',attacks):'')+
+   attrs(base.bonus)+bonus('Szczęście',ashenV74ItemLuck(plain))+combat(base);
+  if(baseValues)sources=`<div class="origin2171"><strong>${escape(d.name)}</strong><dl>${baseValues}</dl></div>`;
+  for(const [kind,m,label,name] of [['prefix',findModifier(prefixDefs,inst.prefix),'Prefiks',o.prefixName],['suffix',findModifier(suffixDefs,inst.suffix),'Sufiks',o.suffixName]]){
+   if(!m)continue;
+   const values=attrs(m.bonus)+bonus('Szczęście',(m.luck||0)+(m.bonus?.luck||0)+ashenV71SuffixLuck(inst,m))+
+    bonus('Pancerz',m.armorPct,'%')+bonus('Obrażenia',m.damagePct,'%')+bonus('Celność',m.accuracy,' pkt')+
+    bonus('Szansa na krytyk',m.critPp,' p.p.')+bonus('Przebicie pancerza',m.armorPen,' pkt')+bonus('Ataki na rundę w PvE',m.extraAttacks);
+   sources+=`<div class="origin2171 ${kind}"><strong>${modifierGlyph(kind,d,m,kind==='prefix'?equippedSetBonusHint(inst):'')}${label} · ${escape(name)}</strong>${values?`<dl>${values}</dl>`:'<small>Premia po skompletowaniu zestawu</small>'}</div>`;
+  }
+ }
+ return `<section class="stats2171"><h3 class="ashen-v34-item-title">Statystyki przedmiotu</h3><dl class="total2171">${total}</dl><div class="meta2171">${meta.map(x=>escape(x)).join(' · ')}</div>${sources?`<h3 class="ashen-v34-item-title">Składniki premii</h3><p>Wartości powyżej uwzględniają już modyfikatory.</p>${sources}`:''}</section>`;
 }
 function statDetails(o){return `${weaponSlot(o.slot)?`Obrażenia ${o.min}–${o.max}${o.slot==='hand2'?' · obie ręce':''}`:o.slot==='material'?'Materiał':`Pancerz ${o.armor||0}`}${bonusText(o.bonus)?' · '+bonusText(o.bonus):''}${o.critPp?` · Krytyk +${o.critPp} p.p.`:''}${o.accuracy?` · Celność +${o.accuracy} pkt`:''}${o.extraAttacks?` · Osłabiony atak +${o.extraAttacks}`:''}${o.labPen?` · Przebicie pancerza ${o.labPen}`:''}`}
 function affixDetails(o){return (o.effects||[]).length?`<div class="small muted" style="margin-top:5px">${o.effects.map(x=>`<div>↳ ${escape(x.name)}: ${escape(x.description)}</div>`).join('')}</div>`:''}
@@ -4953,24 +4982,11 @@ function itemDetailContent(){if(!openItemDetail)return '';
  const wornSlot=owned?Object.keys(state.equip).find(slot=>state.equip[slot]===owned.uid):null;
  const previewSlot=owned?(itemEquipSlots(owned).includes(itemCompareSlot)?itemCompareSlot:itemEquipDefaultSlot(owned)):null;
  const equipActions=itemModalEquipActions(owned,defn,merchantPreview,wornSlot,previewSlot);
- const statRows=[
-  [weaponSlot(o.slot)?'Obrażenia':o.slot==='material'?'Rodzaj':'Pancerz',weaponSlot(o.slot)?`${Number(o.min)||0}–${Number(o.max)||0}`:o.slot==='material'?'Surowiec':String(Number(o.armor)||0)],
-  ['Rzadkość',escape(o.rarity||'Zwykły')],
-  owned&&ashenV74ItemLuck(owned)>0&&['✧ Szczęście',`+${ashenV74ItemLuck(owned)}`],
-  owned&&['Ulepszenie',`+${owned.upgrade||0}`],
-  owned&&!defn.artifact&&defn.slot!=='material'&&['Gniazda artefaktów',!owned.socketCapacity?'Brak gniazd artefaktów':`Wolne ${socketFreeCount(owned)} / ${owned.socketCapacity}`],
-  weaponSlot(defn.slot)&&['Ręce',defn.slot==='hand1'?'Jedna':'Dwie'],
-  weaponSlot(defn.slot)&&['Ataki bazowe PvE',String(Number(o.approvedPvEAttacks)||ASHEN227_APPROVED_ATTACKS.get(defn.id)||Number(o.baseAttacks)||1)],
- ].filter(Boolean).map(([label,val])=>`<div class="detail-stat ashen-v34-stat-card"><span>${label}</span><strong>${val}</strong></div>`).join('');
- const prefixMod=owned?findModifier(prefixDefs,owned.prefix):null;
- const suffixMod=owned?findModifier(suffixDefs,owned.suffix):null;
- const affixRows=`${prefixMod?`<div class="ashen-v47-mod-line ashen-v46-prefix"><span class="ashen-v47-mod-glyph">${modifierGlyph('prefix',defn,prefixMod,owned?equippedSetBonusHint(owned):'')}</span><span class="ashen-v47-mod-text"><b>${escape(o.prefixName)}</b><small>${escape(modifierText(prefixMod)||'Efekt zestawowy — szczegóły w Postaci.')}</small></span></div>`:''}${suffixMod?`<div class="ashen-v47-mod-line ashen-v46-suffix"><span class="ashen-v47-mod-glyph">${modifierGlyph('suffix',defn,suffixMod)}</span><span class="ashen-v47-mod-text"><b>${escape(o.suffixName)}</b><small>${escape(modifierText(suffixMod,owned)||'Premia specjalna — szczegóły w Postaci.')}</small></span></div>`:''}`;
-
- const merchantBonuses=merchantPreview&&owned?`<section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Premie przedmiotu</h3><div class="small muted">${escape(statDetails(o))}</div>${itemBonusSourceHtml(owned)?`<details><summary>Źródła premii</summary>${itemBonusSourceHtml(owned)}</details>`: ''}</section>`:'';
- const extended=owned&&!merchantPreview?`<section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Premie i wyposażenie</h3>${itemBonusSourceHtml(owned)}${itemSetPanel(owned)}${accessorySetItemPanel(owned)}</section>`:'';
+ const facts=itemStats2171(o,defn,owned);
+ const sets=owned&&!merchantPreview?itemSetPanel(owned)+accessorySetItemPanel(owned):'';
  const merchantOffer=merchantPreview?ashenMerchantOffer(openItemDetail.shop).offers.find(x=>x.key===openItemDetail.key):null;
  const merchantBuyPanel=merchantOffer?'<div class="ashen-merchant-modal-purchase"><span>Oferta: '+escape(ASHEN_MERCHANTS[openItemDetail.shop].name)+' · '+merchantOffer.price.toLocaleString('pl-PL')+' kr.<br><small>'+(merchantOffer.sold?'Wykupiono':state.credits>=merchantOffer.price?'Pozostanie '+fmt17(state.credits-merchantOffer.price)+' kr.':'Brakuje '+fmt17(merchantOffer.price-state.credits)+' kr.')+'</small></span><button type="button" data-merchant-buy="'+openItemDetail.shop+':'+openItemDetail.key+'" '+(merchantOffer.sold||state.credits<merchantOffer.price?'disabled':'')+'>'+(merchantOffer.sold?'Wykupiono':'Kup przedmiot')+'</button></div>':'';
- return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal item215" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><header class="heading215"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${owned?ashenV74RichItemName(owned):escape(o.name)}</h2></header><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${owned&&!merchantPreview?artifactSocketVisuals(owned,true):''}${itemDetailImage(defn)}</div>${defn.flavor?`<p class="ashen-v34-item-flavor">${escape(defn.flavor)}</p>`:''}</div><div class="ashen-item-facts"><section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Parametry przedmiotu</h3><div class="ashen-v34-item-stats">${statRows}</div></section>${affixRows?`<section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Modyfikatory</h3><div class="ashen-v34-item-affixes">${affixRows}</div></section>`:''}${merchantBonuses}${extended}</div></div>${equipActions?`<div class="actions ashen-modal-equip-actions ashen-258-equip-first">${!wornSlot&&!merchantPreview&&owned&&itemEquipSlots(owned).length?'<button type="button" data-jump-compare>Porównaj</button>':''}${equipActions}</div>`:''}${merchantPreview&&owned?merchantEquipped17(owned):''}${merchantBuyPanel}${owned&&!merchantPreview?itemSocketPanel(owned):''}${owned&&!merchantPreview&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}<div class="actions ashen-modal-equip-actions">${owned&&!merchantPreview&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
+ return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal item215" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><header class="heading215"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${owned?ashenV74RichItemName(owned):escape(o.name)}</h2></header><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${owned&&!merchantPreview?artifactSocketVisuals(owned,true):''}${itemDetailImage(defn)}</div>${defn.flavor?`<p class="ashen-v34-item-flavor">${escape(defn.flavor)}</p>`:''}</div><div class="ashen-item-facts">${facts}${sets}</div></div>${equipActions?`<div class="actions ashen-modal-equip-actions ashen-258-equip-first">${!wornSlot&&!merchantPreview&&owned&&itemEquipSlots(owned).length?'<button type="button" data-jump-compare>Porównaj</button>':''}${equipActions}</div>`:''}${merchantPreview&&owned?merchantEquipped17(owned):''}${merchantBuyPanel}${owned&&!merchantPreview?itemSocketPanel(owned):''}${owned&&!merchantPreview&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}<div class="actions ashen-modal-equip-actions">${owned&&!merchantPreview&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
 }
 function slotChip(slot,uid){
  const inst=instance(uid),o=statsOf(inst),empty=!o,label=slotLabels[slot];
@@ -4981,7 +4997,7 @@ function slotChip(slot,uid){
  return `<div class="slot-anchor ${empty?'empty':''} ${blocked?'blocked-by-twohanded':''}" data-slot="${slot}"><div class="label">${label}</div>${icon}${name}${details?`<div class="gear213-details">${details}</div>`:''}</div>`
 }
 
-function equippedDetail(slot){const uid=state.equip[slot],inst=instance(uid),o=statsOf(inst),blocked=slot==='left'&&state.equip.right&&def(instance(state.equip.right))?.slot==='hand2'; return `<div class="eq-detail"><div>${o?itemIcon(inst):`<div class="iconbox">${svgIcon(slotPlaceholder(slot),'#64717a')}</div>`}</div><div class="grow"><div class="slotname">${slotLabels[slot]}</div>${o?`<button class="item-view-name" style="color:${rarity(inst).color}" data-item-open="${inst.uid}">${ashenV74RichItemName(inst)}</button>${ashenV74LuckTag(inst)}<div class="small muted">${statDetails(o)}${itemBonusSourceHtml(inst)}</div>${itemAffixBadges(o,def(inst),inst)}${affixDetails(o)}<div class="actions"><button data-unequip="${slot}" ${zone255EquipmentLocked()?'disabled':''}>Zdejmij</button></div>`:`<div class="muted">${blocked?'Zajęta przez broń dwuręczną.':'Brak przedmiotu.'}</div>`}</div></div>`}
+function equippedDetail(slot){const uid=state.equip[slot],inst=instance(uid),o=statsOf(inst),blocked=slot==='left'&&state.equip.right&&def(instance(state.equip.right))?.slot==='hand2'; return `<div class="eq-detail"><div>${o?itemIcon(inst):`<div class="iconbox">${svgIcon(slotPlaceholder(slot),'#64717a')}</div>`}</div><div class="grow"><div class="slotname">${slotLabels[slot]}</div>${o?`<button class="item-view-name" style="color:${rarity(inst).color}" data-item-open="${inst.uid}">${ashenV74RichItemName(inst)}</button>${ashenV74LuckTag(inst)}<div class="small muted">${statDetails(o)}</div>${itemAffixBadges(o,def(inst),inst)}${affixDetails(o)}<div class="actions"><button data-unequip="${slot}" ${zone255EquipmentLocked()?'disabled':''}>Zdejmij</button></div>`:`<div class="muted">${blocked?'Zajęta przez broń dwuręczną.':'Brak przedmiotu.'}</div>`}</div></div>`}
 function itemSummary(inst,o,showSlot=true){return `<div class="itemline"><button class="item-view-icon" data-item-open="${escape(inst.uid)}" aria-label="Otwórz opis: ${escape(o.name)}">${itemIcon(inst)}</button><div class="grow"><button class="item-view-name" data-item-open="${escape(inst.uid)}" style="color:${rarity(inst).color}">${ashenV74RichItemName(inst)}</button>${ashenV74LuckTag(inst)}${itemAffixBadges(o,def(inst),inst)}</div></div>`}
 
 // Ekonomia v0.1.24: wartości testowe, łatwo zmienialne w jednym miejscu.
