@@ -304,3 +304,5 @@ dialog.report210 .line2171{flex-wrap:wrap}
 dialog.report210 .line2171 dd{white-space:normal;overflow-wrap:anywhere}
 [data-report-item]{cursor:pointer}
 [data-report-item]:focus-visible{outline:2px solid #e8bc78;outline-offset:3px}
+
+.loot-missing210{display:block;color:#ffbb98;font:600 13px/1.4 system-ui,sans-serif;margin:3px 0;white-space:normal}

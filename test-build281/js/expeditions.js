@@ -158,7 +158,7 @@ function enemyPortrait(enemy,index,bossId){const file=bossPortraitFile(enemy,bos
 function totalsRows(totals=[],team=[]){return Array.from({length:Math.max(totals.length,team.length)},(_,i)=>totals[i]||{}).map((t,i)=>`<tr><td>${esc(team[i]?.name||String(i+1))}</td><td data-stat="Ataki">${esc(t.attempts??'—')}</td><td data-stat="Trafienia">${esc(t.hits??'—')}</td><td data-stat="Pudła">${esc(t.misses??'—')}</td><td data-stat="Krytyczne">${esc(t.critical??'—')}</td><td data-stat="Obrażenia">${esc(t.damage??'—')}</td></tr>`).join('')}
 function hpLost(before,after){if(!Array.isArray(before)||!Array.isArray(after))return '—';return Math.max(0,(Array.isArray(before)?before:[]).reduce((sum,x)=>sum+(Number(x)||0),0)-(Array.isArray(after)?after:[]).reduce((sum,x)=>sum+(Number(x)||0),0))}
 function tacticMeta(id){return TACTIC_MAP[id]||TACTICS[0]}
-function rewardItem(r){
+function rewardItem(r,ownId){
  if(!r.item_id)return '—';
  const art=window.ASHEN_REPORT_ART?.(r.item_id),quality=window.Ashen060Quality.legacyIndex06[r.item_rarity];
  const name=(UNIQUE_LOOT.has(r.item_id)?'✦ ':'')+(r.item_name||r.item_id);
@@ -166,9 +166,10 @@ function rewardItem(r){
  const saved=r.item_stats;
  const stats=saved&&typeof saved==='object'?Object.entries({armor:'Pancerz',min:'Min. obrażenia',max:'Maks. obrażenia',str:'Siła',dex:'Zręczność',end:'Wytrzymałość',per:'Percepcja',int:'Inteligencja',cha:'Charyzma',luck:'Szczęście'})
   .map(([key,title])=>[title,saved[key]??saved.bonus?.[key]]).filter(([,n])=>Number.isFinite(n)&&n!==0).map(([title,n])=>title+' '+n).join(' · '):'';
- const key=window.ASHEN_REPORT_ITEM_ATTR?.(r.item_id,name,rarity,saved)||'';
+ const missing=window.ASHEN_MISSING_REWARD210?.(ownId,r.item_id)||'';
+ const key=window.ASHEN_REPORT_ITEM_ATTR?.(r.item_id,name,rarity,saved,'',[],Boolean(missing))||'';
  const hint=name+(rarity?' · '+rarity+' jakość':'');
- return `<span class="r20-item ${art||stats?'r204-tip':''}" data-quality="${Number(quality)}" ${key} ${art||stats||key?`role="button" tabindex="0" data-stats="${esc(stats)}" aria-label="${esc([hint,stats].filter(Boolean).join(' · '))}"  data-hint="${esc(hint)}"`:''}>${art?`<img src="${esc(art)}" alt="">`:''}${esc(art?name:hint)}</span>`;
+ return `<span class="r20-item ${art||stats?'r204-tip':''}" data-quality="${Number(quality)}" ${key} ${art||stats||key?`role="button" tabindex="0" data-stats="${esc(stats)}" aria-label="${esc([hint,stats].filter(Boolean).join(' · '))}"  data-hint="${esc(hint)}"`:''}>${art?`<img src="${esc(art)}" alt="">`:''}${missing?`<span>${esc(art?name:hint)}${missing}</span>`:esc(art?name:hint)}</span>`;
 }
 function rewardTile(label,value,icon){
  return `<span class="r204-tile"><img src="./assets/${icon}.webp" alt=""><span>${label}<b>${esc(value??'—')}</b></span></span>`;
@@ -177,9 +178,10 @@ function rewardTile(label,value,icon){
 function reportRewardsHtml(report,mine){
  if(!report.victory)return '';
  const rows=Array.isArray(report.rewards)?report.rewards:[];
- const own=mine?`<div class="r20-own"><strong>Twoje nagrody</strong>${rewardTile('PD',mine.xp,'emblems-v26/character')}${rewardTile('Kredyty',mine.credits,'ui/resources/credits')}${rewardTile('Złom',mine.scrap,'ui/resources/scrap')}${mine.item_id?rewardItem(mine):''}</div>`:'';
+ const ownId=mine?.id||(lastIdentity===identity()&&report.id&&Array.isArray(rewards)&&rewards.find(r=>String(r.expedition_id)===String(report.id)&&r.item_id===mine?.item_id)?.id);
+ const own=mine?`<div class="r20-own"><strong>Twoje nagrody</strong>${rewardTile('PD',mine.xp,'emblems-v26/character')}${rewardTile('Kredyty',mine.credits,'ui/resources/credits')}${rewardTile('Złom',mine.scrap,'ui/resources/scrap')}${mine.item_id?rewardItem(mine,ownId):''}</div>`:'';
  if(!rows.length)return own||'<p class="muted">Brak szczegółów nagród w tym raporcie.</p>';
- const body=rows.map(r=>`<tr><td><strong>${esc(r.name||'Ocalały')}</strong>${r.organizer?' <small class="tag">Organizator</small>':''}${r.first_clear?'<small class="expedition-first-clear">Premia za pierwszy triumf</small>':''}</td><td data-stat="PD">${esc(r.xp??'—')}</td><td data-stat="Kredyty">${esc(r.credits??'—')}</td><td data-stat="Złom">${esc(r.scrap??'—')}</td><td data-stat="Przedmiot">${rewardItem(r)}</td></tr>`).join('');
+ const body=rows.map(r=>`<tr><td><strong>${esc(r.name||'Ocalały')}</strong>${r.organizer?' <small class="tag">Organizator</small>':''}${r.first_clear?'<small class="expedition-first-clear">Premia za pierwszy triumf</small>':''}</td><td data-stat="PD">${esc(r.xp??'—')}</td><td data-stat="Kredyty">${esc(r.credits??'—')}</td><td data-stat="Złom">${esc(r.scrap??'—')}</td><td data-stat="Przedmiot">${rewardItem(r,r===mine||(user()&&r.user_id===user())?ownId:null)}</td></tr>`).join('');
  return own+`<details class="r20-fold" ${own?'':'open'}><summary>Nagrody drużyny</summary><div class="arena-combat-table-wrap"><table class="arena-combat-table"><thead><tr><th>Gracz</th><th>PD</th><th>Kredyty</th><th>Złom</th><th>Przedmiot</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
 }
 

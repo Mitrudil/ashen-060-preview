@@ -4212,7 +4212,7 @@ function lootRecord210(inst){
   prefix:inst.prefix||null,suffix:inst.suffix||null,effects:o.effects,
   recorded:{min,max,armor,pveAttacks:weaponSlot(o.slot)?itemAttacks210(o):undefined,bonus:{...bonus,luck:ashenV74ItemLuck(inst)},accuracy,critPp,labPen,labCritMultiplier:weaponSlot(o.slot)?labCritMultiplier:undefined}};
 }
-function reportItemAttr210(id,name,quality,stats,details='',effects=[]){
+function reportItemAttr210(id,name,quality,stats,details='',effects=[],missing=false){
  const s=stats||{},rows=[];
  const add=(label,val)=>rows.push([label,String(val)]);
  if(Number.isFinite(s.min)&&Number.isFinite(s.max))add('Obrażenia',s.min+'–'+s.max);
@@ -4227,21 +4227,31 @@ function reportItemAttr210(id,name,quality,stats,details='',effects=[]){
  if(Number.isFinite(s.labCritMultiplier))add('Obrażenia krytyczne','×'+s.labCritMultiplier.toFixed(2).replace('.',','));
  if(Number.isInteger(s.strikes)&&s.strikes>0)add('Ataki na rundę',s.strikes);
  const mods=Array.isArray(effects)?effects.filter(m=>m?.name&&m.description).slice(0,2).map(m=>[m.name,m.description]):[];
- return `data-report-item="${escape(JSON.stringify({id,name,quality,rows,details,mods}))}"`;
+ return `data-report-item="${escape(JSON.stringify({id,name,quality,rows,details,mods,missing}))}"`;
 }
 window.ASHEN_REPORT_ITEM_ATTR=reportItemAttr210;
+function missingLoot210(x){
+ return Boolean(x.uid&&x.id&&instance(x.uid)?.id!==x.id);
+}
+function missingLabel210(){
+ return '<small class="loot-missing210">Brak w ekwipunku</small>';
+}
+window.ASHEN_MISSING_REWARD210=(key,id)=>{
+ if(!key||!state.expeditionRewardIds?.includes(String(key)))return '';
+ return missingLoot210({uid:'raid-'+key,id})?missingLabel210():'';
+};
 function lootKey210(x){
  const current=x.uid&&instance(x.uid);
- return current&&current.id===x.id?`data-item-open="${escape(current.uid)}"`:reportItemAttr210(x.id,x.name,x.rarity,x.recorded,x.recorded?'':x.details,x.effects);
+ return current&&current.id===x.id?`data-item-open="${escape(current.uid)}"`:reportItemAttr210(x.id,x.name,x.rarity,x.recorded,x.recorded?'':x.details,x.effects,missingLoot210(x));
 }
 function showReportItem210(el){
  if(document.querySelector('dialog.report210'))return;
- const {id,name,quality,rows,details,mods}=JSON.parse(el.dataset.reportItem);
+ const {id,name,quality,rows,details,mods,missing}=JSON.parse(el.dataset.reportItem);
  const d=item(id),dialog=document.createElement('dialog');
  dialog.className='report210 ashen-item-modal item215 ashen-premium-shell';
  dialog.setAttribute('aria-labelledby','title210');
  const art=d?`<div class="ashen-item-art"><div class="ashen-item-art-stack">${itemDetailImage(d)}</div>${d.flavor?`<p class="ashen-v34-item-flavor">${escape(d.flavor)}</p>`:''}</div>`:'';
- dialog.innerHTML=`<header class="heading215"><button class="ashen-item-close ashen-graphic-inventory-button" aria-label="Zamknij podgląd">✕</button><div class="tag">Zapis z raportu${quality?' · '+escape(quality):''}</div><h2 id="title210">${escape(name||d?.name||'Przedmiot')}</h2></header>
+ dialog.innerHTML=`<header class="heading215"><button class="ashen-item-close ashen-graphic-inventory-button" aria-label="Zamknij podgląd">✕</button><div class="tag">Zapis z raportu${quality?' · '+escape(quality):''}</div><h2 id="title210">${escape(name||d?.name||'Przedmiot')}</h2>${missing?'<div class="loot-missing210">Nie masz już tego egzemplarza.</div>':''}</header>
  <div class="${art?'ashen-item-modal-grid':''}">${art}<div class="ashen-item-facts stats2171">
  <h3 class="ashen-v34-item-title">Statystyki z raportu</h3>
  ${rows.length?`<dl class="total2171">${rows.map(([label,val])=>`<div class="line2171"><dt>${escape(label)}</dt><dd class="${val.startsWith('+')?'plus2171':val.startsWith('-')?'minus2171':''}">${escape(val)}</dd></div>`).join('')}</dl>`:`<p>${escape(details||'W tym raporcie nie zapisano parametrów przedmiotu.')}</p>`}
@@ -4295,7 +4305,8 @@ function lootDetailName(x){
  const catalog=!owned&&x.id&&item(x.id);
  const color=rarities.find(q=>q.name===x.rarity)?.color||'#e8dccb';
  const name=escape(x.name||item(x.id)?.name||'Przedmiot');
- return owned||catalog?`<button class="loot-open-name" style="color:${color}" ${lootKey210(x)}>${name}</button>`:`<strong style="color:${color}">${name}</strong>`;
+ const label=owned||catalog?`<button class="loot-open-name" style="color:${color}" ${lootKey210(x)}>${name}</button>`:`<strong style="color:${color}">${name}</strong>`;
+ return label+(missingLoot210(x)?missingLabel210():'');
 }
 function missionLootDetails(r){
  const ds=r.drops||(r.drop?[{name:r.drop,rarity:r.dropRarity}]:[]);
