@@ -949,6 +949,10 @@ function rollItem(id,expedition=null,luck=0){
 function bonusText(b){return Object.entries(b||{}).filter(([,v])=>v!==0).map(([k,v])=>`${k==='luck'?'Szczęście':(attrNames[k]||k)} ${v>0?'+':''}${v}`).join(' · ')}
 function modifierText(m,inst=null){return [m.luck?`Szczęście +${m.luck}`:null,m.luckByQuality?inst?`Szczęście +${ashenV71SuffixLuck(inst,m)}`:'Szczęście +1–12 (zależnie od jakości)':null,bonusText(m.bonus),m.damagePct?`Obrażenia ${m.damagePct>0?'+':''}${m.damagePct}%`:null,m.armorPct?`Pancerz ${m.armorPct>0?'+':''}${m.armorPct}%`:null,m.critPp?`Szansa trafienia krytycznego +${m.critPp} p.p.`:null,m.accuracy?`Celność ${m.accuracy>0?'+':''}${m.accuracy} pkt`:null,m.armorPen?`Przebicie pancerza +${m.armorPen} pkt`:null,m.extraAttacks?`Dodatkowy osłabiony atak (około +12% sekwencji)`:null].filter(Boolean).join(' · ')}
 function slotName(slot){return slotLabels[slot]||({hand1:'Broń jednoręczna',hand2:'Broń dwuręczna',material:'Surowiec'})[slot]||slot}
+function itemAttacks210(o,baseOnly=false){
+ const extra=o.slot==='hand1'?Math.min(3,Math.max(0,Math.floor(o.extraAttacks||0))):0;
+ return (o.approvedPvEAttacks||ASHEN227_APPROVED_ATTACKS.get(o.id)||o.baseAttacks||1)+(baseOnly?0:extra);
+}
 function itemStats2171(o,d,inst){
  const weapon=weaponSlot(d.slot);
  if(d.slot==='material')return '<h3 class="ashen-v34-item-title">Surowiec</h3>';
@@ -957,9 +961,7 @@ function itemStats2171(o,d,inst){
  const bonus=(label,n,unit='')=>n?row(label,signed(n)+unit,n>0?'plus2171':'minus2171'):'';
  const attrs=b=>Object.entries(b||{}).map(([k,v])=>k==='luck'?'':bonus(attrNames[k]||k,v)).join('');
  const luck=inst?ashenV74ItemLuck(inst):o.bonus?.luck;
- const extra=d.slot==='hand1'?Math.min(3,Math.max(0,Math.floor(o.extraAttacks||0))):0;
- const attacks=o.approvedPvEAttacks||ASHEN227_APPROVED_ATTACKS.get(d.id)||o.baseAttacks||1;
- const main=weapon?row('Obrażenia',`${o.min}–${o.max}`)+row('Ataki na rundę w PvE',attacks+extra):row('Pancerz',o.armor||0);
+ const main=weapon?row('Obrażenia',`${o.min}–${o.max}`)+row('Ataki na rundę w PvE',itemAttacks210(o)):row('Pancerz',o.armor||0);
  const mods=inst?modifiersOf(inst):[];
  const combat=(stats,showOffsets=false)=>[
   ['Celność','accuracy',' pkt'],['Szansa na krytyk','critPp',' p.p.'],['Przebicie pancerza','labPen',' pkt']
@@ -974,7 +976,7 @@ function itemStats2171(o,d,inst){
   const base=statsOf(plain);
   const baseValues=(!weapon?row(o.armorPct?'Pancerz bez modyfikatorów':'Pancerz',base.armor):'')+
    (o.damagePct?row('Obrażenia bez modyfikatorów',`${base.min}–${base.max}`):'')+
-   (weapon?row('Ataki bazowe w PvE',attacks)+row('Obrażenia krytyczne','×'+base.labCritMultiplier.toFixed(2).replace('.',',')):'')+
+   (weapon?row('Ataki bazowe w PvE',itemAttacks210(o,true))+row('Obrażenia krytyczne','×'+base.labCritMultiplier.toFixed(2).replace('.',',')):'')+
    attrs(base.bonus)+bonus('Szczęście',ashenV74ItemLuck(plain))+combat(base);
   if(baseValues)sources=`<div class="origin2171"><strong>${escape(d.name)}</strong><dl>${baseValues}</dl></div>`;
   for(const [kind,m,label,name] of [['prefix',findModifier(prefixDefs,inst.prefix),'Prefiks',o.prefixName],['suffix',findModifier(suffixDefs,inst.suffix),'Sufiks',o.suffixName]]){
@@ -2193,7 +2195,7 @@ function startArenaFight(number){
    const awarded=prepare060Award(wonItem);
    Object.assign(wonItem,awarded);
    state.inventory.push(wonItem);
-   rewardItem={uid:wonItem.uid,id:wonItem.id,name:statsOf(wonItem).name,rarity:statsOf(wonItem).rarity,details:statDetails(statsOf(wonItem)),prefix:wonItem.prefix,suffix:wonItem.suffix,effects:statsOf(wonItem).effects};
+   rewardItem=lootRecord210(wonItem);
  }
  const entry={stage:number,name:stage.name,boss:!!stage.boss,won:result.won,firstWin,at:new Date().toLocaleString('pl-PL'),xp,scrap,credits,levels,rewardItem,...result};
  const outcome=arenaOutcome(entry);
@@ -2284,7 +2286,7 @@ function arenaBattleReport(entry,index=0){
  const maxHero=entry.heroMaxHp??entry.battleProfile?.hero?.hp;
  const maxEnemy=entry.enemyMaxHp??entry.battleProfile?.enemy?.hp??ARENA_STAGES.find(s=>s.level===entry.stage)?.hp;
  return `<div class="arena-report"><div class="arena-report-header"><div><span class="tag">RAPORT · STARCIE ${entry.stage}</span><h3 class="${arenaOutcomeClass(entry)}">${arenaOutcomeLabel(entry)} — ${escape(entry.name)}</h3><p class="small muted">${escape(entry.at)} · ${entry.boss?'BOSS':'Przeciwnik'} · ${stats.rounds} ${stats.rounds===1?'runda':stats.rounds>=2&&stats.rounds<=4?'rundy':'rund'}</p></div></div>
- <div class="arena-report-reward"><strong>${entry.testOnly?'Próba testowa — bez nagród:':'Nagrody:'}</strong> +${entry.xp} PD · +${entry.scrap} złomu · +${entry.credits} kredytów${entry.levels?' · Awans: '+entry.levels:''}${entry.rewardItem?`<div class="arena-special-loot">★ Łup bossa: ${lootDetailButton(entry.rewardItem)} <button type="button" class="loot-open-name" ${entry.rewardItem.uid&&instance(entry.rewardItem.uid)?`data-item-open="${escape(entry.rewardItem.uid)}"`:`data-item-catalog="${escape(entry.rewardItem.id)}"`}>${escape(entry.rewardItem.name)}</button> (epicki, zabezpieczony) <span class="small muted">Kliknij ikonę lub nazwę, aby zobaczyć opis i parametry.</span></div>`:''}</div>
+ <div class="arena-report-reward"><strong>${entry.testOnly?'Próba testowa — bez nagród:':'Nagrody:'}</strong> +${entry.xp} PD · +${entry.scrap} złomu · +${entry.credits} kredytów${entry.levels?' · Awans: '+entry.levels:''}${entry.rewardItem?`<div class="arena-special-loot">★ Łup bossa: ${lootDetailButton(entry.rewardItem)} ${lootDetailName(entry.rewardItem)}</div>`:''}</div>
  <section class="arena-battle-finale"><div class="arena-outcome-reason is-${arenaOutcome(entry)}"><strong>${arenaOutcomeLabel(entry)} · Powód zakończenia</strong><p>${arenaOutcomeReason(entry)}</p><div class="arena-final-hp"><div><span>${escape(entry.battleProfile?.hero?.name||'Postać')} · PŻ po walce</span><strong>${arenaHpLabel(entry.heroHp,maxHero)}</strong>${arenaHpBar(entry.heroHp,maxHero)}</div><div><span>${escape(entry.name)} · PŻ po walce</span><strong>${arenaHpLabel(entry.enemyHp,maxEnemy)}</strong>${arenaHpBar(entry.enemyHp,maxEnemy,true)}</div></div></div></section>
  ${arenaCombatProfiles(entry)}
  ${arenaRoundReview(entry)}
@@ -3485,7 +3487,7 @@ function finish(){
    const extra=pickLoot(loc,{...exploration,success:false},1)[0];if(extra)rolledLoot.push(extra);
   }}
   if(result.won&&rolledLoot.length<3&&companionId()==='dog'&&Math.random()<Math.min(1,petPower('dog')/100)){const extra=pickLoot(loc,{...exploration,success:false},1)[0];if(extra)rolledLoot.push(extra)}
- const drops=rolledLoot.map(x=>({uid:x.uid,id:x.id,prefix:x.prefix||null,suffix:x.suffix||null,name:statsOf(x).name,rarity:statsOf(x).rarity,slot:statsOf(x).slot,details:statDetails(statsOf(x)),effects:statsOf(x).effects}));
+ const drops=rolledLoot.map(lootRecord210);
  const artifactFind=null; // Nowe artefakty wyłącznie w przyszłej Strefie Anomalii.
  // Komponenty nie zaliczaja sie do limitu 1–3 przedmiotow ekwipunku po zwyciestwie.
  // Znaleziska materiałów i zapasów są niezależne od przedmiotów wyposażenia.
@@ -4202,11 +4204,67 @@ function missionDifficultyMeta(loc){return loc.id==='ruins'?{label:'Niska',cls:'
 function missionDurationLabel(loc){return ({ruins:'ok. 1 h',hospital:'ok. 2 h',outpost:'ok. 4 h'})[loc.id]||(`${travelSeconds(loc)} s`)}
 function missionSidebarImage(){return missionImage(state.reports[0]?.location?.includes('szpital')?'hospital':state.reports[0]?.location?.includes('Posterunek')?'outpost':'outpost')}
 let missionExpand={report:false};
+// Raporty mogą zawierać tylko część danych. Nie zastępuj ich bieżącym sprzętem.
+function lootRecord210(inst){
+ const o=statsOf(inst);
+ const {min,max,armor,bonus,accuracy,critPp,labPen,labCritMultiplier}=o;
+ return {uid:inst.uid,id:inst.id,name:o.name,rarity:o.rarity,slot:o.slot,details:statDetails(o),
+  prefix:inst.prefix||null,suffix:inst.suffix||null,effects:o.effects,
+  recorded:{min,max,armor,pveAttacks:weaponSlot(o.slot)?itemAttacks210(o):undefined,bonus:{...bonus,luck:ashenV74ItemLuck(inst)},accuracy,critPp,labPen,labCritMultiplier:weaponSlot(o.slot)?labCritMultiplier:undefined}};
+}
+function reportItemAttr210(id,name,quality,stats,details='',effects=[]){
+ const s=stats||{},rows=[];
+ const add=(label,val)=>rows.push([label,String(val)]);
+ if(Number.isFinite(s.min)&&Number.isFinite(s.max))add('Obrażenia',s.min+'–'+s.max);
+ else if(Number.isFinite(s.min))add('Min. obrażenia',s.min);
+ else if(Number.isFinite(s.max))add('Maks. obrażenia',s.max);
+ if(Number.isInteger(s.pveAttacks))add('Ataki na rundę w PvE',s.pveAttacks);
+ if(Number.isFinite(s.armor))add('Pancerz',s.armor);
+ for(const [key,label] of Object.entries({...attrNames,luck:'Szczęście',accuracy:'Celność',critPp:'Szansa na krytyk',labPen:'Przebicie pancerza'})){
+  const n=s[key]??s.bonus?.[key];
+  if(Number.isFinite(n)&&n)add(label,(n>0?'+':'')+n.toLocaleString('pl-PL')+(key==='critPp'?' p.p.':['accuracy','labPen'].includes(key)?' pkt':''));
+ }
+ if(Number.isFinite(s.labCritMultiplier))add('Obrażenia krytyczne','×'+s.labCritMultiplier.toFixed(2).replace('.',','));
+ if(Number.isInteger(s.strikes)&&s.strikes>0)add('Ataki na rundę',s.strikes);
+ const mods=Array.isArray(effects)?effects.filter(m=>m?.name&&m.description).slice(0,2).map(m=>[m.name,m.description]):[];
+ return `data-report-item="${escape(JSON.stringify({id,name,quality,rows,details,mods}))}"`;
+}
+window.ASHEN_REPORT_ITEM_ATTR=reportItemAttr210;
+function lootKey210(x){
+ const current=x.uid&&instance(x.uid);
+ return current&&current.id===x.id?`data-item-open="${escape(current.uid)}"`:reportItemAttr210(x.id,x.name,x.rarity,x.recorded,x.recorded?'':x.details,x.effects);
+}
+function showReportItem210(el){
+ if(document.querySelector('dialog.report210'))return;
+ const {id,name,quality,rows,details,mods}=JSON.parse(el.dataset.reportItem);
+ const d=item(id),dialog=document.createElement('dialog');
+ dialog.className='report210 ashen-item-modal item215 ashen-premium-shell';
+ dialog.setAttribute('aria-labelledby','title210');
+ const art=d?`<div class="ashen-item-art"><div class="ashen-item-art-stack">${itemDetailImage(d)}</div>${d.flavor?`<p class="ashen-v34-item-flavor">${escape(d.flavor)}</p>`:''}</div>`:'';
+ dialog.innerHTML=`<header class="heading215"><button class="ashen-item-close ashen-graphic-inventory-button" aria-label="Zamknij podgląd">✕</button><div class="tag">Zapis z raportu${quality?' · '+escape(quality):''}</div><h2 id="title210">${escape(name||d?.name||'Przedmiot')}</h2></header>
+ <div class="${art?'ashen-item-modal-grid':''}">${art}<div class="ashen-item-facts stats2171">
+ <h3 class="ashen-v34-item-title">Statystyki z raportu</h3>
+ ${rows.length?`<dl class="total2171">${rows.map(([label,val])=>`<div class="line2171"><dt>${escape(label)}</dt><dd class="${val.startsWith('+')?'plus2171':val.startsWith('-')?'minus2171':''}">${escape(val)}</dd></div>`).join('')}</dl>`:`<p>${escape(details||'W tym raporcie nie zapisano parametrów przedmiotu.')}</p>`}
+ ${mods.map(([label,desc])=>`<div class="origin2171"><strong>${escape(label)}</strong>${escape(desc)}</div>`).join('')}
+ </div></div>`;
+ dialog.querySelector('button').onclick=()=>dialog.close();
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dialog.close()}});
+ dialog.addEventListener('close',()=>{dialog.remove();if(el.isConnected)el.focus({preventScroll:true})},{once:true});
+ document.body.append(dialog);
+ dialog.showModal();
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest?.('[data-report-item]');
+ if(el)showReportItem210(el);
+});
+document.addEventListener('keydown',e=>{
+ if(['Enter',' '].includes(e.key)&&e.target.matches?.('span[data-report-item]')){e.preventDefault();showReportItem210(e.target)}
+});
 function lootDetailButton(x,withImage=true){
  const owned=x.uid&&instance(x.uid);
  const catalog=!owned&&x.id&&item(x.id);
  if(!owned&&!catalog)return `<span class="loot-static-icon">${withImage?itemIcon(x,'sm'):''}</span>`;
- const key=owned?`data-item-open="${escape(owned.uid)}"`:`data-item-catalog="${escape(x.id)}"`;
+ const key=lootKey210(x);
  return `<button type="button" class="loot-open-icon" ${key} aria-label="Otwórz szczegóły: ${escape(x.name||item(x.id)?.name||'przedmiot')}">${withImage?itemIcon(owned||item(x.id),'sm'):''}</button>`;
 }
 function lootAffixBadges(x){
@@ -4237,7 +4295,7 @@ function lootDetailName(x){
  const catalog=!owned&&x.id&&item(x.id);
  const color=rarities.find(q=>q.name===x.rarity)?.color||'#e8dccb';
  const name=escape(x.name||item(x.id)?.name||'Przedmiot');
- return owned||catalog?`<button class="loot-open-name" style="color:${color}" ${owned?`data-item-open="${escape(owned.uid)}"`:`data-item-catalog="${escape(x.id)}"`}>${name}</button>`:`<strong style="color:${color}">${name}</strong>`;
+ return owned||catalog?`<button class="loot-open-name" style="color:${color}" ${lootKey210(x)}>${name}</button>`:`<strong style="color:${color}">${name}</strong>`;
 }
 function missionLootDetails(r){
  const ds=r.drops||(r.drop?[{name:r.drop,rarity:r.dropRarity}]:[]);
@@ -5101,6 +5159,7 @@ function disposeItem(uid,mode){
  if(!confirm(`${mode==='sell'?'Sprzedać':'Rozłożyć na części'}: ${o.name}?\nOtrzymasz: ${detail}\n\nTej operacji nie można cofnąć.`))return;
  // Wyłącznie jednoznacznie wskazany egzemplarz (UID), nigdy wszystkie przedmioty danego typu.
  const pos=state.inventory.findIndex(x=>x.uid===uid);if(pos<0)return;
+ for(const token of state.artifactStock||[])if(token.socketItemUid===uid)token.socketItemUid=null;
  state.inventory.splice(pos,1);bulkSelected.delete(uid);
  if(mode==='sell')state.credits+=earned;
  else for(const [k,v] of Object.entries(earned)){if(k==='scrap')state.scrap+=v;else state.materials[k]=(state.materials[k]||0)+v}
@@ -5471,7 +5530,7 @@ function workshop(){
   return '<button class="work-item '+(inst.uid===workshopUid?'selected':'')+'" data-workshop-select="'+escape(inst.uid)+'" data-workshop-name="'+escape(name)+'" data-workshop-category="'+workshopGroup(inst)+'" data-workshop-rarity="'+escape(workshopQualityLabel(inst))+'" data-workshop-level="'+lv+'" '+(match?'':'hidden')+'>'+itemIcon(inst,'sm')+'<span class="grow"><strong style="color:'+rarity(inst).color+'">'+ashenV74RichItemName(inst)+'</strong>'+ashenV74LuckTag(inst)+'<small>'+escape(slotName(st.slot))+'</small></span><span class="workshop-upgrade-pill">+'+lv+'</span></button>';
  }).join('');
  const help=workshopHelpOpen?'<div class="workshop-help-overlay" data-workshop-help-close-overlay><div class="workshop-help-modal" role="dialog" aria-modal="true" aria-label="Zasady ulepszania"><div class="workshop-help-head"><h3>Zasady ulepszania</h3><button data-workshop-help-close type="button" aria-label="Zamknij opis">✕</button></div><p>Każde ulepszenie jest skuteczne — szansa sukcesu wynosi 100%. Przedmioty można ulepszać do +5.</p><p>Koszty zależą od rodzaju, jakości i bieżącego ulepszenia przedmiotu. Etapy +3, +4 i +5 wymagają także rdzeni technologicznych (1, 2 i 3).</p><p>Rozbudowa pomieszczenia Warsztat daje 5%, 10%, 15% lub 20% zniżki na materiały i kredyty, lecz nie na rdzenie.</p><p>Rdzenie technologiczne (8% szans) i schematy przedwojenne (3%) można znaleźć podczas dalekich wypraw. Schematy pozostają na przyszłe receptury.</p><p>Premie i balans ulepszeń dopracujemy później.</p><button class="primary" data-workshop-help-close type="button">Zamknij</button></div></div>':'';
- return section('Warsztat Wędrowca','<div class="ashen-workshop-v2"><div class="panel workshop-header"><div><div class="tag">SCHRON 17 · ULEPSZENIA WYPOSAŻENIA</div><h2>Warsztat <span class="workshop-header-level">Poziom '+roomLevel('workshop')+'/5</span></h2><p class="small muted">Sukces gwarantowany · Zniżka na materiały i kredyty: <strong>'+discount+'%</strong></p></div><button type="button" class="workshop-info-button" data-workshop-help-open aria-label="Otwórz zasady ulepszania" title="Zasady ulepszania">i</button></div><div class="work-layout"><div class="panel workshop-catalog"><h3>Wybierz przedmiot <small>('+available.length+')</small></h3>'+filterUi+'<div class="work-list" data-workshop-list>'+list+'</div><p data-workshop-empty class="small muted" hidden>Brak przedmiotów spełniających filtry.</p></div><div class="panel workshop-station"><h3>Stanowisko ulepszeń</h3>'+(current&&cur?'<div class="work-selected">'+itemIcon(current)+'<div><strong style="color:'+rarity(current).color+'">'+ashenV74RichItemName(current)+'</strong>'+ashenV74LuckTag(current)+'<div class="muted small">Aktualnie: +'+(cur.upgrade||0)+' / +5</div></div></div>'+(cost?'<div class="workshop-preview-heading">Zmiana statystyk po ulepszeniu do +'+cost.level+'</div>'+workshopStatsPreview(cur,next)+'<p class="small muted">Pozostałe atrybuty i efekty przedmiotu pozostają bez zmian.</p><div class="work-need"><h4>Koszt ulepszenia</h4>'+requirements+'</div><p class="small muted">'+(upgradeCanAfford(cost)?'Masz wszystkie wymagane zasoby.':'Brakuje wymaganych zasobów. Możesz je zdobyć przez odzysk niepotrzebnego wyposażenia.')+'</p><button class="primary workshop-upgrade-button" data-workshop-upgrade="'+escape(current.uid)+'" '+(upgradeCanAfford(cost)?'':'disabled')+'>Ulepsz do +'+cost.level+' · 100% sukcesu</button>':workshopCurrentStats(cur)+'<div class="notice workshop-max-notice">Maksymalny poziom ulepszenia +5 — przedmiot jest gotowy.</div>'):'<p class="muted">Wybierz przedmiot z listy.</p>')+'</div></div><div class="workshop-foot">'+(state.workshopTestGranted?'<span class="small muted">Pakiet testowy odebrany.</span>':'<button data-action="workshop-test">Odbierz pakiet testowy</button>')+'</div>'+help+'</div>');
+ return section('Warsztat Wędrowca','<div class="ashen-workshop-v2"><div class="panel workshop-header"><div><div class="tag">SCHRON 17 · ULEPSZENIA WYPOSAŻENIA</div><h2>Warsztat <span class="workshop-header-level">Poziom '+roomLevel('workshop')+'/5</span></h2><p class="small muted">Sukces gwarantowany · Zniżka na materiały i kredyty: <strong>'+discount+'%</strong></p></div><button type="button" class="workshop-info-button" data-workshop-help-open aria-label="Otwórz zasady ulepszania" title="Zasady ulepszania">i</button></div><div class="work-layout"><div class="panel workshop-catalog"><h3>Wybierz przedmiot <small>('+available.length+')</small></h3>'+filterUi+'<div class="work-list" data-workshop-list>'+list+'</div><p data-workshop-empty class="small muted" hidden>Brak przedmiotów spełniających filtry.</p></div><div class="panel workshop-station"><h3>Stanowisko ulepszeń</h3>'+(current&&cur?'<div class="work-selected"><button class="item-view-icon" data-item-open="'+escape(current.uid)+'" aria-label="Otwórz opis">'+itemIcon(current)+'</button><div><button class="item-view-name" data-item-open="'+escape(current.uid)+'" style="color:'+rarity(current).color+'">'+ashenV74RichItemName(current)+'</button>'+ashenV74LuckTag(current)+'<div class="muted small">Aktualnie: +'+(cur.upgrade||0)+' / +5</div></div></div>'+(cost?'<div class="workshop-preview-heading">Zmiana statystyk po ulepszeniu do +'+cost.level+'</div>'+workshopStatsPreview(cur,next)+'<p class="small muted">Pozostałe atrybuty i efekty przedmiotu pozostają bez zmian.</p><div class="work-need"><h4>Koszt ulepszenia</h4>'+requirements+'</div><p class="small muted">'+(upgradeCanAfford(cost)?'Masz wszystkie wymagane zasoby.':'Brakuje wymaganych zasobów. Możesz je zdobyć przez odzysk niepotrzebnego wyposażenia.')+'</p><button class="primary workshop-upgrade-button" data-workshop-upgrade="'+escape(current.uid)+'" '+(upgradeCanAfford(cost)?'':'disabled')+'>Ulepsz do +'+cost.level+' · 100% sukcesu</button>':workshopCurrentStats(cur)+'<div class="notice workshop-max-notice">Maksymalny poziom ulepszenia +5 — przedmiot jest gotowy.</div>'):'<p class="muted">Wybierz przedmiot z listy.</p>')+'</div></div><div class="workshop-foot">'+(state.workshopTestGranted?'<span class="small muted">Pakiet testowy odebrany.</span>':'<button data-action="workshop-test">Odbierz pakiet testowy</button>')+'</div>'+help+'</div>');
 }
 function applyUpgrade(uid){
  if(zone255EquipmentLocked()){message="Nie można ulepszać przedmiotów podczas aktywnej wyprawy lub historii Strefy.";render();return}

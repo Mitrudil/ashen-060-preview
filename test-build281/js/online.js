@@ -256,10 +256,25 @@ function mailSymbol(type,kind){
 // Public reports do not load the inventory. Only resolve known artwork from saved names.
 const reportWeapons=[["karabin dalekiego zasięgu", "sniper"], ["pistolet maszynowy viper", "smg"], ["prototypowa broń szynowa", "rail"], ["dwuręczny tasak hutnika", "base-04-06"], ["samopał improwizowany", "base-01-05"], ["rewolwer wartowniczy", "revolver"], ["karabin maszynowy pk", "lmg"], ["łuk refleksyjny cień", "base-05-06"], ["wyrzutnia harpunów", "harpoon"], ["shuriken z odzysku", "base-05-04"], ["karabin zdobyczny", "rifle"], ["strzelba pustkowi", "shotgun"], ["toporek z odzysku", "hatchet"], ["pistolet pustynny", "deserteagle"], ["młot wyburzeniowy", "sledge"], ["maczeta terenowa", "machete"], ["kusza zwiadowcza", "crossbow"], ["tasak z pustkowi", "cleaver"], ["szabla eskortowa", "saber"], ["zardzewiały nóż", "knife"], ["karabinek warty", "carbine"], ["pistolet iglica", "base-01-06"], ["pistolet cerber", "base-01-07"], ["kastet stalowy", "base-03-05"], ["topór kolejowy", "base-04-04"], ["kosa z odzysku", "base-04-05"], ["młot kowalski", "hammer"], ["łuk bloczkowy", "base-05-05"], ["pistolet m-9", "pistol"], ["żelazna rura", "pipe"], ["miotacz żaru", "flame"], ["łom zbrojony", "crowbar"], ["nóż kukri", "base-03-07"]];
 const claw=`<svg viewBox="0 0 40 40" aria-hidden="true" class="r205-claw"><g stroke="#572516" fill="#ffb170" stroke-width="1">${[0,8,16].map(x=>`<path transform="translate(${x} 0)" d="M22 2Q3 14 1 36Q10 19 24 11L23 7Z"/>`).join('')}</g></svg>`;
-function attackGraphic(label,monster){
+function reportWeaponId210(label){
  const text=' '+label.toLocaleLowerCase('pl').replace(/[(),.]/g,' ')+' ';
- const match=reportWeapons.find(([name])=>text.includes(' '+name+' '));
- if(match)return `<img loading="lazy" src="./assets/items/weapons/${match[1]}.webp" alt="">`;
+ return reportWeapons.find(([name])=>text.includes(' '+name+' '))?.[1];
+}
+function weaponKey210(label,fighter){
+ if(!window.ASHEN_REPORT_ITEM_ATTR)return '';
+ const id=reportWeaponId210(label);
+ const clean=s=>String(s).trim().toLocaleLowerCase('pl');
+ const hand=/\(lewa ręka\)/i.test(label)?'left':/\(prawa ręka\)/i.test(label)?'right':null;
+ const name=clean(label.replace(/\s*\((lewa|prawa) ręka\)$/i,''));
+ const matches=(Array.isArray(fighter?.attacks)?fighter.attacks:[]).filter(a=>a?.weapon?.name&&clean(a.weapon.name)===name&&(!hand||a.hand===hand));
+ const w=matches[0]?.weapon;
+ if(!id&&!w)return '';
+ const exact=w&&matches.every(x=>x.hand===matches[0].hand&&x.weapon.min===w.min&&x.weapon.max===w.max);
+ return window.ASHEN_REPORT_ITEM_ATTR(w?.id||id,label,w?.rarity,exact?{...w,strikes:matches.length}:null,'',exact?w.effects:[]);
+}
+function attackGraphic(label,monster){
+ const id=reportWeaponId210(label);
+ if(id)return `<img loading="lazy" src="./assets/items/weapons/${id}.webp" alt="">`;
  if(monster&&/pazur|szczęk|kłami|ugryzie|ukąsze|rozszarp|mack|żądł|łapą/iu.test(label))return claw;
  return blades;
 }
@@ -279,7 +294,7 @@ function reportEvents(events,heroes,enemies,duel=false){
   }
   const tone=hit[4]?'miss':hit[6]?'critical':ally?'dealt':'received';
   const label=hit[4]?hit[4][0].toUpperCase()+hit[4].slice(1):hit[3]+' obr.'+(hit[6]?' · Krytyczne':'');
-  return `<div class="r204-hit ${tone}"><b><span class="r204-tip" tabindex="0" role="button" aria-label="${esc(hit[2])}" data-hint="${esc(hit[2])}">${attackGraphic(hit[2],enemy&&!duel)}</span>${esc(actor)}</b><span>${esc(target)}</span><strong>${esc(label)}</strong></div>`;
+  return `<div class="r204-hit ${tone}"><b><span class="r204-tip" tabindex="0" role="button" aria-label="${esc(hit[2])}" data-hint="${esc(hit[2])}" ${weaponKey210(hit[2],(ally?heroes:enemies).find(x=>x.name===actor))}>${attackGraphic(hit[2],enemy&&!duel)}</span>${esc(actor)}</b><span>${esc(target)}</span><strong>${esc(label)}</strong></div>`;
  });
  return (entries.some(x=>x.startsWith('<div'))?head:'')+entries.join('');
 }
@@ -313,10 +328,10 @@ document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')showHint(
 document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&hintAnchor&&!hintAnchor.contains(e.relatedTarget))closeHint()});
 document.addEventListener('focusin',e=>showHint(e.target.closest('.r204-tip')));
 document.addEventListener('focusout',closeHint);
-document.addEventListener('click',e=>{const el=e.target.closest('.r204-tip');if(el)showHint(el);else closeHint()});
+document.addEventListener('click',e=>{const el=e.target.closest('.r204-tip');if(el&&!el.hasAttribute('data-report-item'))showHint(el);else closeHint()});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')closeHint();
- if(['Enter',' '].includes(e.key)&&e.target.matches?.('.r204-tip')){e.preventDefault();showHint(e.target)}
+ if(['Enter',' '].includes(e.key)&&e.target.matches?.('.r204-tip')){e.preventDefault();if(e.target.hasAttribute('data-report-item'))closeHint();else showHint(e.target)}
 });
 window.addEventListener('scroll',()=>{if(hintAnchor&&Math.abs(hintAnchor.getBoundingClientRect().top-hintTop)>1)closeHint()},true);
 window.addEventListener('resize',closeHint);
@@ -359,7 +374,10 @@ function renderReport(r,side='attack',isPublic=false){
    const key=JSON.stringify([name,hand,range]);
    if(groups.has(key))groups.get(key).count++;else groups.set(key,{name,hand,range,count:1});
   }
-  return [...groups.values()].map(x=>`${esc(x.name)} (${x.hand} ręka${esc(x.range)})${x.count>1?` · ${x.count}× na rundę`:''}`).join(' · ')||'Brak danych o broni';
+  return [...groups.values()].map(x=>{
+   const key=weaponKey210(x.name+' ('+x.hand+' ręka)',profile);
+   const name=key?`<button type="button" class="item-view-name" ${key}>${esc(x.name)}</button>`:esc(x.name);
+   return `${name} (${x.hand} ręka${esc(x.range)})${x.count>1?` · ${x.count}× na rundę`:''}`}).join(' · ')||'Brak danych o broni';
  };
  const rounds=rnd.map(x=>{
   const roundRaw=Array.isArray(x.hp)?x.hp:[],damageRaw=Array.isArray(x.damage)?x.damage:[];

@@ -166,8 +166,9 @@ function rewardItem(r){
  const saved=r.item_stats;
  const stats=saved&&typeof saved==='object'?Object.entries({armor:'Pancerz',min:'Min. obrażenia',max:'Maks. obrażenia',str:'Siła',dex:'Zręczność',end:'Wytrzymałość',per:'Percepcja',int:'Inteligencja',cha:'Charyzma',luck:'Szczęście'})
   .map(([key,title])=>[title,saved[key]??saved.bonus?.[key]]).filter(([,n])=>Number.isFinite(n)&&n!==0).map(([title,n])=>title+' '+n).join(' · '):'';
+ const key=window.ASHEN_REPORT_ITEM_ATTR?.(r.item_id,name,rarity,saved)||'';
  const hint=name+(rarity?' · '+rarity+' jakość':'');
- return `<span class="r20-item ${art||stats?'r204-tip':''}" data-quality="${Number(quality)}" ${art||stats?`role="button" tabindex="0" data-stats="${esc(stats)}" aria-label="${esc([hint,stats].filter(Boolean).join(' · '))}"  data-hint="${esc(hint)}"`:''}>${art?`<img src="${esc(art)}" alt="">`:''}${esc(art?name:hint)}</span>`;
+ return `<span class="r20-item ${art||stats?'r204-tip':''}" data-quality="${Number(quality)}" ${key} ${art||stats||key?`role="button" tabindex="0" data-stats="${esc(stats)}" aria-label="${esc([hint,stats].filter(Boolean).join(' · '))}"  data-hint="${esc(hint)}"`:''}>${art?`<img src="${esc(art)}" alt="">`:''}${esc(art?name:hint)}</span>`;
 }
 function rewardTile(label,value,icon){
  return `<span class="r204-tile"><img src="./assets/${icon}.webp" alt=""><span>${label}<b>${esc(value??'—')}</b></span></span>`;

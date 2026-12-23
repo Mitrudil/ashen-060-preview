@@ -295,3 +295,12 @@ dialog.review219{width:min(640px,95vw);max-height:92dvh;box-sizing:border-box;pa
 .review219 footer span{margin-right:auto}
 .values219>div>strong{flex:1 1 130px}
 .bulk219 .group219 button,.bulk219 .values219 button{padding-inline:6px!important}
+
+/* V21.10 · Odczyt zapisanego przedmiotu bez zamykania raportu */
+dialog.report210.item215{width:min(890px,96vw);max-height:92dvh;margin:auto;color:#eee8dd;font:inherit;box-sizing:border-box}
+dialog.report210::backdrop{background:#030609db}
+dialog.report210 .origin2171{margin-top:10px}
+dialog.report210 .line2171{flex-wrap:wrap}
+dialog.report210 .line2171 dd{white-space:normal;overflow-wrap:anywhere}
+[data-report-item]{cursor:pointer}
+[data-report-item]:focus-visible{outline:2px solid #e8bc78;outline-offset:3px}
