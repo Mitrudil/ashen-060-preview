@@ -972,7 +972,7 @@ function itemStats2171(o,d,inst){
  if(inst&&(o.prefixName||o.suffixName)){
   const plain={...inst,prefix:null,suffix:null};
   const base=statsOf(plain);
-  const baseValues=(o.armorPct?row('Pancerz bez modyfikatorów',base.armor):'')+
+  const baseValues=(!weapon?row(o.armorPct?'Pancerz bez modyfikatorów':'Pancerz',base.armor):'')+
    (o.damagePct?row('Obrażenia bez modyfikatorów',`${base.min}–${base.max}`):'')+
    (weapon?row('Ataki bazowe w PvE',attacks)+row('Obrażenia krytyczne','×'+base.labCritMultiplier.toFixed(2).replace('.',',')):'')+
    attrs(base.bonus)+bonus('Szczęście',ashenV74ItemLuck(plain))+combat(base);
@@ -1719,9 +1719,14 @@ function characterBonusesOverviewPanel(){
   </div>
   </section>`;
 }
-function itemSetPanel(inst){const id=setPrefixId(inst);if(!id)return '';
- const r=setResults().find(x=>x.id===id),n=r?.count||0;
- return `<div class="ashen-set-item-info ${r?.active?'is-active':'is-pending'}"><strong>${escape(SETS[id].name)} · ${n}/6</strong><div>${r?.active?`Synergia${r.level>=2?' + Wzmocnienie':''}${r.level>=3?' + Mistrzostwo':''} · ${setQualityProgress(r.qualityPoints,r.count)}`:`Brakuje ${Math.max(0,3-n)} części do aktywacji`}</div></div>`;
+function itemSetPanel(inst){
+ const rows=equippedSetBonusHint(inst);
+ if(!rows)return '';
+ const parts=rows.map(({tone,lines})=>{
+  const content=lines.map(({text,gap},i)=>`<span>${i===0?`<strong>${escape(text)}</strong>`:escape(text)}${gap?` · <b>${escape(gap)}</b>`:''}</span>`).join('');
+  return `<div class="${tone}">${content}</div>`;
+ }).join('');
+ return `<section class="set2181" aria-label="Premie aktualnego wyposażenia">${parts}</section>`;
 }
 // ASHEN 0.4.7.1 — sety zwyklych akcesoriow (3/3) oraz wspolistnienie wielu setow ubioru.
 // Prefiks decyduje o rodzinie. Sufiks pozostaje niezalezny; 1/3 i 2/3 nie daja premii.
@@ -4907,14 +4912,14 @@ function equippedSetBonusHint(inst){
  const clothingId=setPrefixId(inst),id=clothingId||accessorySetPrefixId(inst);
  if(!id)return '';
  const category=clothingId?'clothing':'accessories';
- const result=(clothingId?setResults():accessorySetResults()).find(x=>x.id===id);
- if(!result)return '';
+ const result=(clothingId?setResults():accessorySetResults()).find(x=>x.id===id)||{count:0};
  const active=setEngineEffects().active.find(x=>x.category===category&&x.id===id);
  if(active)return activeSetTooltipRows(active);
  const name=(clothingId?SETS:ACCESSORY_SETS)[id].name;
  const missing=3-result.count;
- return [{tone:'is-locked',lines:[{text:`Zestaw ${name} · ${result.count}/${clothingId?6:3}`},
-  {text:`Do Synergii brakuje ${missing} części.`}]}];
+ const labels=Object.keys(evolutionSetFromQuality(id,category,[0,0,0]).effects).map(k=>SET_V05_LABELS[k]||k);
+ return [{tone:'is-title',lines:[{text:`Zestaw ${name} · ${result.count}/${clothingId?6:3}`}]},
+  {tone:'is-locked',lines:[{text:`Synergia · ${labels.join(' i ')}`,gap:`brakuje ${missing} części`}]}];
 }
 // Build 233: read-only icons for actual socket contents, never simulated artifact choices.
 function artifactSocketVisuals(inst){
@@ -4986,10 +4991,11 @@ function itemDetailContent(){if(!openItemDetail)return '';
  const previewSlot=owned?(itemEquipSlots(owned).includes(itemCompareSlot)?itemCompareSlot:itemEquipDefaultSlot(owned)):null;
  const equipActions=itemModalEquipActions(owned,defn,merchantPreview,wornSlot,previewSlot);
  const facts=itemStats2171(o,defn,owned);
- const sets=owned&&!merchantPreview?itemSetPanel(owned)+accessorySetItemPanel(owned):'';
+ const sets=owned&&!merchantPreview?itemSetPanel(owned):'';
+ const removeOnly=wornSlot&&defn.slot!=='hand1';
  const merchantOffer=merchantPreview?ashenMerchantOffer(openItemDetail.shop).offers.find(x=>x.key===openItemDetail.key):null;
  const merchantBuyPanel=merchantOffer?'<div class="ashen-merchant-modal-purchase"><span>Oferta: '+escape(ASHEN_MERCHANTS[openItemDetail.shop].name)+' · '+merchantOffer.price.toLocaleString('pl-PL')+' kr.<br><small>'+(merchantOffer.sold?'Wykupiono':state.credits>=merchantOffer.price?'Pozostanie '+fmt17(state.credits-merchantOffer.price)+' kr.':'Brakuje '+fmt17(merchantOffer.price-state.credits)+' kr.')+'</small></span><button type="button" data-merchant-buy="'+openItemDetail.shop+':'+openItemDetail.key+'" '+(merchantOffer.sold||state.credits<merchantOffer.price?'disabled':'')+'>'+(merchantOffer.sold?'Wykupiono':'Kup przedmiot')+'</button></div>':'';
- return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal item215" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><header class="heading215"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${owned?ashenV74RichItemName(owned):escape(o.name)}</h2></header><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${itemDetailImage(defn)}</div>${defn.flavor?`<p class="ashen-v34-item-flavor">${escape(defn.flavor)}</p>`:''}${owned&&!merchantPreview?itemSocketPanel(owned):''}</div><div class="ashen-item-facts">${facts}${sets}</div></div>${equipActions?`<div class="actions ashen-modal-equip-actions ashen-258-equip-first">${!wornSlot&&!merchantPreview&&owned&&itemEquipSlots(owned).length?'<button type="button" data-jump-compare>Porównaj</button>':''}${equipActions}</div>`:''}${merchantPreview&&owned?merchantEquipped17(owned):''}${merchantBuyPanel}${owned&&!merchantPreview&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}<div class="actions ashen-modal-equip-actions">${owned&&!merchantPreview&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
+ return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal item215" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><header class="heading215"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${owned?ashenV74RichItemName(owned):escape(o.name)}</h2></header><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${itemDetailImage(defn)}</div>${defn.flavor?`<p class="ashen-v34-item-flavor">${escape(defn.flavor)}</p>`:''}${owned&&!merchantPreview?itemSocketPanel(owned):''}</div><div class="ashen-item-facts">${facts}</div></div>${sets}${equipActions&&!removeOnly?`<div class="actions ashen-modal-equip-actions ashen-258-equip-first">${!wornSlot&&!merchantPreview&&owned&&itemEquipSlots(owned).length?'<button type="button" data-jump-compare>Porównaj</button>':''}${equipActions}</div>`:''}${merchantPreview&&owned?merchantEquipped17(owned):''}${merchantBuyPanel}${owned&&!merchantPreview&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}<div class="actions ashen-modal-equip-actions">${removeOnly?equipActions:''}${owned&&!merchantPreview&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
 }
 function slotChip(slot,uid){
  const inst=instance(uid),o=statsOf(inst),empty=!o,label=slotLabels[slot];

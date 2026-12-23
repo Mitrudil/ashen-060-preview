@@ -249,3 +249,19 @@
 .item215 .stats2171 .total2171{margin-bottom:10px}
 .item215 .stats2171 .total2171 .line2171{padding-block:4px}
 .item215 .stats2171 .origin2171 .line2171{padding-block:2px}
+
+/* V21.8.1 · Efekty aktualnego zestawu */
+.item215 .set2181{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;margin:12px 0;padding:12px 14px;background:#161c1d;border:1px solid #62533e;border-radius:8px;font-size:13px;line-height:1.45}
+.set2181>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px}
+.set2181 .is-title{color:#f3d09b;font-size:15px;grid-column:1}
+.set2181 .is-quality{color:#d4d8da;grid-area:1/2;justify-content:end}
+.set2181>div:nth-child(2){grid-column:1/-1;font-size:15px}
+.set2181 .is-earned{color:#9fe9bd}
+.set2181 .is-locked{color:#c6cdd0}
+.set2181 .is-locked b{color:#efc586}
+.set2181>div:nth-child(n+4){border-top:1px solid #ffffff24;padding-top:7px;align-content:start}
+.set2181>div:nth-child(n+4)>span:last-child{flex-basis:100%}
+@media(max-width:720px){
+ .item215 .set2181{grid-template-columns:minmax(0,1fr);padding:10px}
+ .set2181 .is-quality{grid-area:auto;justify-content:start}
+}
