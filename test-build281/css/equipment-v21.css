@@ -265,3 +265,33 @@
  .item215 .set2181{grid-template-columns:minmax(0,1fr);padding:10px}
  .set2181 .is-quality{grid-area:auto;justify-content:start}
 }
+
+/* V21.9 · Operacje zbiorcze */
+.inventory-controls-panel .bulk219{container-type:inline-size;background:#1d2022;border:1px solid #62533e;border-radius:8px;color:#eddbb6;padding:0}
+.bulk219 summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px;cursor:pointer;padding:12px 14px}
+.bulk219 summary:before{content:'▸'}
+.bulk219[open] summary:before{content:'▾'}
+.bulk219 summary span{margin-left:auto;font-size:13px;color:#ccd5d5}
+.bulk219 summary b{color:#fff1d2}
+.bulk219 summary .warn219,.review219 .warn219{color:#ffc580}
+.tools219{padding:10px 12px;display:grid;gap:9px;border-top:1px solid #534739}
+.group219,.values219>div,.review219 footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.group219 .input{width:auto;min-width:0;max-width:100%;font-size:13px}
+.qualities219{font-size:13px;padding-top:9px;border-top:1px solid #534739}
+.values219{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.values219>div{justify-content:space-between;background:#161c20;padding:8px 10px;font-size:14px;color:#a6e3bc}
+.bulk219 .tools219 button,.review219 footer button{font-size:13px!important;white-space:normal!important;margin:0!important;max-width:100%}
+@container(max-width:850px){.values219{grid-template-columns:1fr}}
+@container(max-width:480px){.group219>*{flex:1 1 100%}.values219 button{width:100%}}
+dialog.review219{width:min(640px,95vw);max-height:92dvh;box-sizing:border-box;padding:18px;border:1px solid #ad8b59;background:linear-gradient(145deg,#292a2b,#16181a);color:#ede8df;border-radius:12px;font:inherit;font-size:14px;overscroll-behavior:contain}
+.review219[open]{display:flex;flex-direction:column;gap:12px}
+.review219::backdrop{background:#030609d9}
+.review219 h2,.review219 ul{margin:0;padding:0}
+.review219 h2,.review219 div strong{color:#ffe0a6}
+.review219 ul{list-style:none;background:#15191c;overflow:auto;min-height:84px;max-height:48dvh}
+.review219 li{display:flex;gap:6px 12px;flex-wrap:wrap;padding:9px;border-bottom:1px solid #ffffff1a;overflow-wrap:anywhere}
+.review219 li span{margin-left:auto;color:#b9daca}
+.review219 footer{border-top:1px solid #63563e;padding-top:10px;color:#ffb5a0}
+.review219 footer span{margin-right:auto}
+.values219>div>strong{flex:1 1 130px}
+.bulk219 .group219 button,.bulk219 .values219 button{padding-inline:6px!important}

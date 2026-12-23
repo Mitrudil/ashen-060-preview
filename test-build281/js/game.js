@@ -5118,22 +5118,59 @@ function bulkSelectedQualitySummary(arr){
  return [...counts].map(([label,count])=>`${label}: ${count}`).join(' · ')||'Brak zaznaczonych';
 }
 function bulkTotals(arr){const mats={};let credits=0;for(const inst of arr){credits+=saleValue(inst);for(const [k,v] of Object.entries(salvageValue(inst))){mats[k]=(mats[k]||0)+v}}return {credits,mats}}
-function disposeBulk(mode){
- if(zone255EquipmentLocked()){message="Magazyn i operacje na sprzęcie są zablokowane podczas aktywnej wyprawy lub historii Strefy.";render();return}
- const arr=bulkSelectedItems();if(!arr.length){message='Nie wybrano dostępnych przedmiotów. Założone, zabezpieczone i zapisane w presetach przedmioty są pomijane.';render();return}
- const totals=bulkTotals(arr);const text=mode==='sell'?`${totals.credits} kredytów`:salvageLabel(totals.mats);
- const verb=mode==='sell'?'SPRZEDAĆ':'ROZŁOŻYĆ NA CZĘŚCI';
- const sample=arr.slice(0,6).map(x=>`• ${statsOf(x)?.name||'Przedmiot'}`).join('\n');
- if(!confirm(`${verb} ${arr.length} przedmiotów?\n\nZAZNACZONE JAKOŚCI: ${bulkSelectedQualitySummary(arr)}\n\n${sample}${arr.length>6?`\n…oraz ${arr.length-6} kolejnych`:''}\n\nOtrzymasz: ${text}\n\nOperacji nie można cofnąć.`))return;
- // Jedna kontrolowana transakcja na zestawie konkretnych UID; zabezpieczone/założone pomijane.
- const ids=new Set(arr.filter(eligibleForBulk).map(x=>x.uid));if(ids.size!==arr.length){message='Zmienił się status części przedmiotów. Powtórz wybór.';render();return}state.inventory=state.inventory.filter(x=>!ids.has(x.uid));
- if(mode==='sell')state.credits+=totals.credits;
- else for(const [k,v] of Object.entries(totals.mats)){if(k==='scrap')state.scrap+=v;else state.materials[k]=(state.materials[k]||0)+v}
- for(const uid of ids)bulkSelected.delete(uid);
- if(selectedUid&&ids.has(selectedUid))selectedUid=null;
- message=`${mode==='sell'?'Sprzedano':'Rozłożono'} ${arr.length} przedmiotów. Otrzymano: ${text}.`;
- save();render();
+function bulkReview219(mode,arr){
+ const sell=mode==='sell',totals=bulkTotals(arr);
+ const ids=new Set(arr.map(x=>x.uid));
+ const gems=(state.artifactStock||[]).filter(x=>ids.has(x.socketItemUid));
+ const outside=arr.filter(x=>!inventoryPageIds.has(x.uid)).length;
+ const reward=sell?totals.credits.toLocaleString('pl-PL')+' kr.':salvageLabel(totals.mats);
+ const rows=arr.map(x=>({uid:x.uid,name:statsOf(x).name,color:rarity(x).color,value:sell?saleValue(x)+' kr.':salvageLabel(salvageValue(x))}));
+ return {ids,gems,outside,reward,rows,totals,signature:JSON.stringify([rows,totals,gems.map(x=>[x.uid,x.socketItemUid])])};
 }
+function disposeBulk(mode){
+ if(zone255EquipmentLocked()||document.querySelector('dialog.review219'))return;
+ const arr=bulkSelectedItems();
+ if(!arr.length){message='Brak przedmiotów do przetworzenia.';render();return}
+ const review=bulkReview219(mode,arr),profile=state,sell=mode==='sell';
+ const dialog=document.createElement('dialog');
+ dialog.className='review219 ashen-premium-shell';
+ dialog.setAttribute('aria-labelledby','title219');
+ dialog.innerHTML=`<h2 id="title219">${sell?'Sprzedaż':'Złomowanie'} · ${arr.length}</h2>
+  <div>${escape(bulkSelectedQualitySummary(arr))}</div>
+  ${review.outside?`<strong class="warn219">Poza bieżącą stroną · ${review.outside}</strong>`:''}
+  <ul tabindex="0" aria-label="Wybrane przedmioty">${review.rows.map(x=>`<li><strong style="color:${x.color}">${escape(x.name)}</strong><span>${escape(x.value)}</span></li>`).join('')}</ul>
+  ${review.gems.length?`<div>Artefakty wrócą do magazynu · ${review.gems.length}</div>`:''}
+  <div>Otrzymasz <strong>${escape(review.reward)}</strong></div>
+  <footer><span>Tej operacji nie można cofnąć.</span><button type="button" class="ashen-graphic-inventory-button" autofocus>Anuluj</button><button type="button" class="ashen-graphic-inventory-button ashen-graphic-inventory-danger">${sell?'Sprzedaj':'Zezłomuj'} (${arr.length})</button></footer>`;
+ const [cancel,accept]=dialog.querySelectorAll('button');
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ cancel.onclick=()=>dialog.close();
+ accept.onclick=()=>{
+  if(!dialog.open)return;
+  dialog.close();
+  if(state!==profile||page!=='inventory'||zone255EquipmentLocked()||review.ids.size!==arr.length||
+     bulkReview219(mode,bulkSelectedItems()).signature!==review.signature){
+   message='Zmienił się wybór lub stan wyposażenia. Sprawdź zaznaczenie ponownie.';render();return;
+  }
+  const {ids,totals}=review;
+  for(const token of state.artifactStock||[])if(ids.has(token.socketItemUid))token.socketItemUid=null;
+  state.inventory=state.inventory.filter(x=>!ids.has(x.uid));
+  if(sell)state.credits+=totals.credits;
+  else for(const [k,v] of Object.entries(totals.mats)){if(k==='scrap')state.scrap+=v;else state.materials[k]=(state.materials[k]||0)+v}
+  bulkSelected.clear();
+  if(ids.has(selectedUid))selectedUid=null;
+  if(ids.has(workshopUid))workshopUid=null;
+  message=`${sell?'Sprzedano':'Zezłomowano'} · ${arr.length}. Otrzymano ${review.reward}.`;
+  save();finishSelection219();
+ };
+ document.body.append(dialog);
+ dialog.showModal();
+}
+function finishSelection219(){
+ if(inventoryStatusFilter==='selected'&&!bulkSelected.size)inventoryShowSelected();
+ else render();
+}
+
 function wallet(){return `<div class="economy-wallet"><div>🪙 Kredyty: <strong>${state.credits.toLocaleString('pl-PL')}</strong></div><div>⚙ Złom: <strong>${state.scrap.toLocaleString('pl-PL')}</strong></div><button data-page="storage">Magazyn surowców →</button><button data-page="workshop">Warsztat →</button></div>`}
 // Obrazki Magazynu: fallback tylko do istniejących assetów, dopóki pliki v2 nie są opublikowane.
 document.addEventListener('error',e=>{
@@ -5982,11 +6019,12 @@ function inventoryShowSelected(){
   const previous=inventoryPreSelectionView;
   inventoryPreSelectionView=null;
   inventoryStatusFilter=previous?.status||'all';
+  inventoryPage=previous?.page||1;inventoryCriteria=previous?.criteria||'';
   invGroup=previous?.group||'all';invFilter=previous?.filter||'all';
   inventorySearchQuery=previous?.query||'';inventoryQuality=previous?.quality||'all';inventoryFamily=previous?.family||'all';
  }else{
   if(!bulkSelectedItems().length){message='Najpierw zaznacz przedmioty do przeglądu.';render();return;}
-  inventoryPreSelectionView={status:inventoryStatusFilter,group:invGroup,filter:invFilter,query:inventorySearchQuery,quality:inventoryQuality,family:inventoryFamily};
+  inventoryPreSelectionView={page:inventoryPage,criteria:inventoryCriteria,status:inventoryStatusFilter,group:invGroup,filter:invFilter,query:inventorySearchQuery,quality:inventoryQuality,family:inventoryFamily};
   inventoryStatusFilter='selected';invGroup='all';invFilter='all';inventorySearchQuery='';inventoryQuality=inventoryFamily='all';
  }
  render();
@@ -6060,14 +6098,25 @@ function inventory(){
  const selectedInView=selectedForBulk.filter(inst=>eligibleShownIds.has(inst.uid)).length;
  const selectedOutsideView=selectedForBulk.length-selectedInView;
  const availableAll=state.inventory.filter(eligibleForBulk).length;
- const bulkUi=`<details class="bulk-panel inventory-bulk-panel ashen-v40-bulk" ${selectedForBulk.length?'open':''}><summary class="ashen-v40-bulk-summary"><strong>▤ Operacje zbiorcze</strong><span id="ashen-v43-bulk-count" aria-live="polite">Zaznaczono ${selectedForBulk.length} · Na stronie ${selectedInView}/${eligibleShown.length} · Dostępne łącznie ${availableAll}</span></summary><div class="ashen-v40-bulk-body">
- <div class="ashen-v41-safe-selection"><label for="ashen-v41-rarity">Zaznacz łupy według jakości</label><select id="ashen-v41-rarity" class="input"><option value="0" ${bulkRarityThreshold==='0'?'selected':''}>Tylko zwykłe</option><option value="1" ${bulkRarityThreshold==='1'?'selected':''}>Do rzadkich włącznie</option><option value="2" ${bulkRarityThreshold==='2'?'selected':''}>Do epickich włącznie</option><option value="3" ${bulkRarityThreshold==='3'?'selected':''}>Do legendarnych włącznie</option></select><button type="button" data-action="bulk-rarity-select">Zaznacz do przeglądu</button><small>Dotyczy aktualnej kategorii i wyszukiwarki. Nie zaznacza założonych, zabezpieczonych ani zapisanych w presetach. Nic nie usuwa automatycznie.</small></div>
- <div class="actions"><button type="button" class="ashen-v44-selection-toggle" data-action="bulk-show-selected" ${selectedForBulk.length||inventoryStatusFilter==='selected'?'':'disabled'}>${inventoryStatusFilter==='selected'?'Wróć do filtrów':`Pokaż zaznaczone (${selectedForBulk.length})`}</button><button data-action="bulk-visible" ${eligibleShown.length?'':'disabled'}>${allShown?'Odznacz na stronie':'Zaznacz wszystkie na stronie'} (${eligibleShown.length})</button><button data-action="bulk-all">Zaznacz wszystkie dostępne w zbrojowni</button><button data-action="bulk-clear">Odznacz wszystkie</button></div>
- <p class="small muted" id="ashen-v43-selection-outside" aria-live="polite">${selectedOutsideView>0?`${selectedOutsideView} zaznaczonych przedmiotów jest poza bieżącym widokiem. Operacja obejmie wszystkie ${selectedForBulk.length} zaznaczone. Użyj „Odznacz wszystkie”, aby wyczyścić wybór.`: 'Operacja obejmuje wszystkie zaznaczone przedmioty.'}</p>
- <p class="ashen-v45-selection-quality" aria-live="polite"><strong>Jakości faktycznie zaznaczonych:</strong> ${bulkSelectedQualitySummary(selectedForBulk)}</p>
- <div class="bulk-summary">Wartość zaznaczonych: <strong>${bulkSum.credits.toLocaleString('pl-PL')} kredytów</strong><br>Materiały z rozłożenia: <strong>${selectedForBulk.length?salvageLabel(bulkSum.mats):'—'}</strong></div>
- <div class="actions"><button class="primary" data-action="bulk-sell" ${selectedForBulk.length?'':'disabled'}>Sprzedaj zaznaczone (${selectedForBulk.length})</button><button data-action="bulk-salvage" ${selectedForBulk.length?'':'disabled'}>Rozłóż zaznaczone (${selectedForBulk.length})</button></div>
- <div class="bulk-hint">Założone, zabezpieczone i zapisane w presetach przedmioty nie mogą zostać zaznaczone. Potwierdzenie pokaże łączną nagrodę. Zaznaczenie nie jest zapisywane między uruchomieniami gry.</div></div></details>`;
+ const count=selectedForBulk.length,reviewing=inventoryStatusFilter==='selected';
+ const matches=visible.filter(x=>eligibleForBulk(x.inst)).length;
+ const blocked=!count||zone255EquipmentLocked();
+ const opened=document.querySelector('.bulk219')?.open??false;
+ const bulkUi=invGroup==='artifacts'?'':`<details class="bulk219 inventory-bulk-panel" ${opened||reviewing?'open':''}>
+ <summary><strong>Operacje zbiorcze</strong><span aria-live="polite">Zaznaczono <b>${count}</b>${selectedOutsideView?` · Poza stroną <b class="warn219">${selectedOutsideView}</b>`:''}</span></summary>
+ <div class="tools219">
+ <div class="group219">
+ <button data-action="bulk-visible" ${eligibleShown.length?'':'disabled'}>${allShown?'Odznacz stronę':'Zaznacz stronę'} (${eligibleShown.length})</button>
+ ${!reviewing&&matches>eligibleShown.length&&matches<availableAll?`<button data-action="bulk-filtered">Zaznacz wyniki (${matches})</button>`:''}
+ ${!reviewing?`<button data-action="bulk-all" ${availableAll?'':'disabled'}>Zaznacz cały ekwipunek (${availableAll})</button>`:''}
+ <button data-action="bulk-show-selected" ${count||reviewing?'':'disabled'}>${reviewing?'Wróć do filtrów':'Pokaż zaznaczone'}</button>
+ <button data-action="bulk-clear" ${count?'':'disabled'}>Odznacz wszystko</button>
+ </div>
+ ${!reviewing?`<div class="group219"><select id="ashen-v41-rarity" class="input" aria-label="Jakość w wynikach">${['Tylko zwykłe','Do rzadkich włącznie','Do epickich włącznie','Do legendarnych włącznie'].map((label,i)=>`<option value="${i}" ${String(i)===bulkRarityThreshold?'selected':''}>${label}</option>`).join('')}</select><button data-action="bulk-rarity-select" ${matches?'':'disabled'}>Dodaj z wyników</button></div>`:''}
+ ${count?`<div class="qualities219">${escape(bulkSelectedQualitySummary(selectedForBulk))}</div>
+ <div class="values219"><div><strong>${bulkSum.credits.toLocaleString('pl-PL')} kr.</strong><button data-action="bulk-sell" ${blocked?'disabled':''}>Sprzedaj (${count})</button></div>
+ <div><strong>${escape(salvageLabel(bulkSum.mats))}</strong><button data-action="bulk-salvage" ${blocked?'disabled':''}>Zezłomuj (${count})</button></div></div>`:''}
+ </div></details>`;
  return section('Ekwipunek',`${zone254EquipmentStatus()}${equipmentPresetPanel()}
  <div class="inventory-premium-layout">
    <div class="inventory-premium-maincol">
@@ -7009,9 +7058,13 @@ if(b.dataset.invPage){
  top?.scrollIntoView({block:'start'});
  top?.querySelector('button:not(:disabled)')?.focus({preventScroll:true});return
 }
-if(b.dataset.action==='bulk-visible'){const arr=bulkEligibleVisible(invFilter);if(arr.length&&arr.every(x=>bulkSelected.has(x.uid)))arr.forEach(x=>bulkSelected.delete(x.uid));else arr.forEach(x=>bulkSelected.add(x.uid));render();return}
+if(b.dataset.action==='bulk-visible'){const arr=bulkEligibleVisible(invFilter);if(arr.length&&arr.every(x=>bulkSelected.has(x.uid)))arr.forEach(x=>bulkSelected.delete(x.uid));else arr.forEach(x=>bulkSelected.add(x.uid));finishSelection219();return}
+if(b.dataset.action==='bulk-filtered'){
+ for(const x of state.inventory)if(eligibleForBulk(x)&&inventoryMatchesFilter(x,invFilter)&&inventoryMatchesStatus(x)&&matchesInventoryCriteria(x))bulkSelected.add(x.uid);
+ render();return
+}
 if(b.dataset.action==='bulk-all'){state.inventory.filter(eligibleForBulk).forEach(x=>bulkSelected.add(x.uid));render();return}
-if(b.dataset.action==='bulk-clear'){bulkSelected.clear();render();return}
+if(b.dataset.action==='bulk-clear'){bulkSelected.clear();finishSelection219();return}
 if(b.dataset.action==='bulk-sell'){disposeBulk('sell');return}
 if(b.dataset.action==='bulk-salvage'){disposeBulk('salvage');return}
 if(b.dataset.sale){disposeItem(b.dataset.sale,'sell');return}
@@ -7089,7 +7142,20 @@ document.addEventListener('change',e=>{if(e.target?.id==='ashen-v41-rarity'){if(
  if(id==='family216')inventoryFamily=value;
  if(id==='quality216')inventoryQuality=value;
  render();document.getElementById(id)?.focus({preventScroll:true});return;
-}if(e.target.dataset.inventoryStatus!==undefined){const valid=['all','available','equipped','unequipped','locked','presets','selected'];if(valid.includes(e.target.value)){if(e.target.value==='selected'){if(inventoryStatusFilter!=='selected')inventoryShowSelected();}else{inventoryStatusFilter=e.target.value;inventoryPreSelectionView=null;render();}}return}if(e.target.dataset.inventorySort!==undefined){if(INVENTORY_SORTS.some(([id])=>id===e.target.value)){state.inventorySort=e.target.value;save();render()}return}if(e.target.id==='ashen-import-file'){const file=e.target.files?.[0];if(file)importSaveFile(file);return}if(e.target.dataset.bulkUid){const uid=e.target.dataset.bulkUid;const inst=instance(uid);if(e.target.checked&&eligibleForBulk(inst))bulkSelected.add(uid);else bulkSelected.delete(uid);render();return}if(e.target.name==='dominantHand'){state.dominantHand=e.target.value;return}if(e.target.name==='gender'&&['male','female'].includes(e.target.value)){let n=$('hero-name')?.value;state.gender=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='storyOrigin'&&storyOrigins[e.target.value]){let n=$('hero-name')?.value;state.storyOrigin=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='origin'&&origins[e.target.value]){let n=$('hero-name')?.value;state.origin=e.target.value;render();if(n)$('hero-name').value=n}});window.ASHEN_FORCE_RENDER=render;
+}if(e.target.dataset.inventoryStatus!==undefined){const valid=['all','available','equipped','unequipped','locked','presets','selected'];if(valid.includes(e.target.value)){if(e.target.value==='selected'){if(inventoryStatusFilter!=='selected')inventoryShowSelected();}else{inventoryStatusFilter=e.target.value;inventoryPreSelectionView=null;render();}}return}if(e.target.dataset.inventorySort!==undefined){if(INVENTORY_SORTS.some(([id])=>id===e.target.value)){state.inventorySort=e.target.value;save();render()}return}if(e.target.id==='ashen-import-file'){const file=e.target.files?.[0];if(file)importSaveFile(file);return}if(e.target.dataset.bulkUid){
+ const uid=e.target.dataset.bulkUid,inst=instance(uid);
+ const before=e.target.getBoundingClientRect().top,first=!bulkSelected.size;
+ if(e.target.checked&&eligibleForBulk(inst))bulkSelected.add(uid);else bulkSelected.delete(uid);
+ finishSelection219();
+ const panel=document.querySelector('.bulk219');
+ if(panel&&first&&bulkSelected.size)panel.open=true;
+ const input=document.querySelector('[data-bulk-uid="'+CSS.escape(uid)+'"]');
+ if(input){
+  input.focus({preventScroll:true});
+  window.scrollBy({top:input.getBoundingClientRect().top-before,behavior:'instant'});
+ }
+ return
+}if(e.target.name==='dominantHand'){state.dominantHand=e.target.value;return}if(e.target.name==='gender'&&['male','female'].includes(e.target.value)){let n=$('hero-name')?.value;state.gender=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='storyOrigin'&&storyOrigins[e.target.value]){let n=$('hero-name')?.value;state.storyOrigin=e.target.value;render();if(n)$('hero-name').value=n;return}if(e.target.name==='origin'&&origins[e.target.value]){let n=$('hero-name')?.value;state.origin=e.target.value;render();if(n)$('hero-name').value=n}});window.ASHEN_FORCE_RENDER=render;
 // Background cloud-save completion must not rebuild inventory or an open item dialog.
 // Local actions and actual mission completion still use the normal render path.
 window.ASHEN_RENDER_AFTER_AUTOSAVE=()=>{
