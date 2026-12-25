@@ -1,0 +1,440 @@
+/* ASHEN – PROBA TLA KAFELKOW V4 – zatwierdzona faktura V2, 2026-12-18
+ * Wylaczalny wspolny arkusz ekranow ASHEN.
+ * Istniejace ramki, przyciski, stany rzadkosci i ilustracje pozostaja.
+ */
+:root {
+ --ashen-panel-preview-v1: url("data:image/webp;base64,UklGRowwAABXRUJQVlA4IIAwAACQLQGdASoABKsCPkUijUYioiSnoAiw8AiJaWxm8OT/6s37/fpP//yX3//2Vc75/+v8d8RT/1mSr055mLFLM+Xmb/l+Cn7B0WWFd8r6hXmhZxP93//9yk/utml/P4xngn//M3gH/Pr18/y+mZF///Vn7/6g/fOnbov/82/80T//9tPAILQAWn7GL3G6Q1PBGXP9SpGEg4K9oBFjrrkjqtvjMQXtAIshXNigj3POFxkyAskSBNwNBvecM5ZJiJInnaKqXiOjnZ0YKDdUURAD/LDIJ6jPQixB97tEt1ftBCJqaH3sSFCTp15P4vOK8wstewGJiLlZAdFjIsbgZ3gngBKCMuLJifzW8a/460FJjNhaIcvjfmgfRiWL1duei1jXYkw48FKhiRCZnFfF1DwfBeA53HPEFBkbjCL/aUZztvIplNEAj5MFdDuvt6DqYTWcFT3cNOxjyg8v6MILgjLDQcF40uYgu2BKY0dNJwex2MiXDnDjVVYCvcFmce4HxG7oKOBDh4OWMsWQ0RcNugXfwLliSviFTiTcMjHR9AGGE/4xrf/bloSPKPXX/2EUBZYMxjoItOKEGH2wJ32asPSzRlL+A37N/R8WsIHfB/xiG58vjVfXZNGgmIXo5zV4lypok75RdvZ2AP7jT/2TcwZudQJEOA0tybOdMLc4lOPmS1s/ty97YMfFwb+/ssy97hErlAtVBXEzpo3drV5tOO2jSSZc+bS5PsBSiJoBxY8HDQnINdWa5IrBhEI4TOTTT9BFeio5SmXN2hMJEy11nkYxIHxJBoy6H6cD5HSKM2g/MnsyclihmELt1KOCiOdAJOrd84LtJ7CdR9Vz9fotEQUonBDQqOW1bCVaMBeUhZeFsF+F0HivyFAAZEJJ46WHiol0H2rnhIcBGYpbMi0nyodn4JPjAu2o5vp36QllgFhj038VSQKyhFf/uP4u7mDi9GWORrLuHMToqkKKXmdjmh8OnKvu8rhzeU+6rY6iZgU1GKoiQJLivT0V2iSLKKGOMsMN3kEpdNwYqGR5As8nD1hycOJ8OcNbEEG3CohOJH/de45VMxAsrq8BxkHoYqUjA3qn+qCRborch9xmC9DV+8jl3z6FtICJrN4KMkQaqU3ZzUVzO60Nl2rW6PIQP+qnnDGqU5OOv9mMvUibhN0IBauOblZ+rpLMNfQ/eP17zzLgHV+WnSzJkAhVGnj6sdD8jWRf4EG7yzudPyOoIM4XQIQ5G/5KB942E+cCZ4u+FB1Xoc5nPwBaFsTFETnoSTBqOfkQSq05UJGqL6tNybRfFsAB79fS9L6ubMW1sMoj5IVtGxhGHXDLv42vgSMdqFcAzpMXmS2d1INCRMb1kRJWSFHM9C4gFJD5THki/2ehOjJ+Lu7T6uwts2UQPvihHjMgwKujLA12sWc4yDn0DbiJjiV7NUjxVAz7JXBTsfht+Q7GaXhYksyjHVSCuuaXer9HzoG6XsntttHFemGkRliFtwf1YW+SDeb5t7jK+y+MxCGZRCKZcxlL6da9goSw7RhDVdetuYlnUV1fKpbDO2owD910YdiFejSycZIbPtz7+Ej6XPECAyRmwN7eiLSG/3+rdVwzcSeSilL7L6a8cjqvbPBOAOzO8fn9f2TV4poIhi0JF4ERd2kBjo75NMVDA28V1wUsBBUOnNOt3UDcYlAOXBNEC2Lm++GfMNVqUIzHHBlZ96Y3M2jxqcpbb8eEbCn/RedwJ0f8Ud5EyIv3YsSzTnI+cntANK+aZXZZFPwEuxXVByCqkIKkUuxKFXtuxJSmZlEjWn8zBG45wvw+SAN/Rmycle6qETFVV7snqcL14dyLdIW7JZ4jzVivCDsQoxuQHgnCgKeZcxthBHglcgJ9DJcGbCXowqtN1Jke5IwgICSFXzWC+EkKSbS/ByGapzF4EJ7HcATN0It6DNACvt4G2rX5xXGQmWmd4h+X7xvN4ObTB3mDvI7uotlWSG+PgNYOqgMrxIXR7JMNI0iYi8l9BY19TGvLj74Ocq0pl57Kvg06xdbBayhsrTGamlv3Z/P7BDNIX1wmgZ/cU8VgASSr/3M2+BNfOzfsastowXqXm5IUBwscIReEgrsELBY+HXHIN3J3Ip4l/6lR5wxwcztAGMn7js3IGO+LaBQGmTBpvpJeeS+NVuHXSrYSXNCK6XoA41vAkEiDV/khzHH3WEqda5Nvfpy4WqWgYKRJCC3bmnrVQKaD4ixflrHkmnKFEfAcm8Ecpaocgbz5xXEtRBZ/V8C5nrbD/EogYhjtGsBn6EOHwCxzaJeL+gV4DKLi9AxGPaLyBt8JQ/cJjS8EneosttJJ/8YE7o3T8kjm+Q6TukRVVM+IXwh8D0FbxxveWdVlwIT/oE37KhqCSGQa302ePzXKBlczJw4wD4HjASNZyWR2K2uCN9EuMHcfxwtsgZ8wawhUkRnmIs+RncVz1DPr4HJbGEfEpYcIUAQ2t0K/c9zzWn2fF/oz5l0eS5sTZOJjQBAuM+BCdZXn+dueEHr76ncoi0ZTEygIdABayW2rq28Zx/ot1NvHjgQoCjLJSR0o8zzwZI0jNb7BaXHYzcvqRnXkGP2jRc35nlgwBQ418j6kjjixSR6ixueFcgZ7iuc39hSDaIrPFkfRAL/B9wh6ALN7Qh+OXBiZYIr0RwSzgJlCugLXtmp2RxNnRGj1h4IQXt2VHrtvM/ytNp6EqEqw0OCD1ZQZvSdcEbQvhj7T6gzXFSH2uaX5hV0hZRE0seISXAzYk1zVkeGIoktaIn+L5onVdWRNjnCgvDWt4iYscGPwAWAsM43yifaaviB3jLxYDWYm1N34KUrsU+13VdOLdVkAHTIIN8Gdo6fYI1pop2JNcgyFyQesnC5bSHj8oUdwYzqWnLzTUzvE/bLYrMdBDXoNwpEtxGHhqWKjUoGCXGErEm9Eew92mkHkERdSq/9yFo1+vG0iIF6XRCWS7htNkegf1d3DWRNfq9v3Ig5WZv2ARXNC3FVyzGqcm8/w4ctdAg9IG8FpZXqiLyBwEDkP1RoFXP4PXXa0Tj+Ym/psHWgR7CN0IZJhWiFvG/7lBAjtBlbHpJo5EaAblDenu0votbXq0iT3TJfPzqSrYQo88RCtEhF8EBcTNk8KGBQ98z+QpwnCrKogpklucCV5szsRwgUWiaTPo8UTPrn6gHLZBk2hBvjr95yht38H/ZpLmtOo6s2apNOJMH3n6agV3lpevwsZmCmLCZTB8IAA/vl9XsdX3PhSnKMwdEQjX/6K3dL3eJqSB/yOvpA9QKMWwz7otYk3PNoQJBRd7Yfg+HFxS/aGLnNLyf+RZMfDHPfKdLyuku3R3TpY518eo2WXxqY6vS1xUUKr1KqEiH5syMM5D9CWNRB9jHrkN/jUGyKw9hCu2cKO86pk+oqFcB6bY+OzIIH5fXbbE9kbmvuizYZqs0fLwj6CjrJCZF8CULUJlW0hdqMQ3EEfUqbW+z9R7l/3CPdgJDc1uxUiJ+22aQXFAk16aZMqQVvhiVBaA+YgFyuuCSTqIKe3jbe9cX8uvMi6dARCF939dQuNMQRxTUdnlHi6LwSyiHO5nwe1Eqk54ZA4JceIKll7ibLCEwDdllC877wRrLRIOHa6JihAbU3MYz7z2AW1RmfmSlowNlfWIJzdaDsYbZc1bj9pjr+IxTma9JBk4xhWOQ4hyHJmyG2WrsAKN0Z23eLPmJPywaN9TnH44GafCWnw5CYK17tVAbD7spN9A4i+xdGIQqJLUEuuM9d6flupW1uBZ5SqsHbmo6YGV/tkVg9OeLGke8o4qon5r23kesDLjkjdeSjW38fx3rNsWstYH6i7Jro71jQT1hcUe+O8D8ep+yHTxZA/8zgAXFKQOgBMHC4AOoBzO0X14zN2Y/NylwrwNa+zgns3FsMmkbtjPxRnegoV/6x9e3I/5JfnBxUsfjdvUV4KUqFXg9ja4rQFLEAaBw+coueFyp+oZ5fMENu5O7oEt0B6woXqHTpVG5jxoBo8fBDVFUe/ar7pwcpkiEV28e+eMdz+xzWxlkdAEVP2fH/+dWz0I2aMMiCOUFYfOILiY8d5Qqw48pCKugbQkw56nyP1EoNb/7Q4p3y2NUWmgwhQsl5rFhxuNlRyQ8k0nll6hPZpPkZ7cz/PkaMZ0+VWYkO0WCzT4LqQFHweF4FdRsz9AbDJdJuJX8qnS/8/XoiM5C1anlcc2LGFo20iENSL7jJpFzm0knNNJBKmYn0iMHdXTFeXN+BZ6FXQ0c8VMcYThGSYlIoPbUKQljBM6ikpaK+gbbFMJG/mgkLTBkBO9Sn3ad4ZBsHdT7gFAtWE/u9qqUnP0gJVqoFRQcnthqY0LZHcIVfZ1MgsmTSvV1wFOn2eaexMFYCHTVMY7yBX3LrcxxcABK3DSTfyKezlVcR3iVum2SLAWGfCh8ZgMW0B6pl9kmVZUc/PFmA2v1vhsKbvrbvcgiGbKbDjVg3d/HRPpEHiXqwsHha0Ke1zXK7Kg1sEUQNlCglSNBukPMpDBInnhsjnM3x2mMKS4jwWXeCK/VoRaHMm1xr7gQfcUcoYQ09PM5ENzWsQi9DlJEDdrkxZzzF44g8qqqfn2w56sxt/jPyDetuAUdiEPOFQeFiwkRX+Nut2zC8E8FTFQ3NXu9VBzQ1Xkzg4KJrQ6MCQUd9CytuOs+InCvdd/ZM6BIfVD3NkdXGaF35LEEvio+XbGSyxUT+7w/UaRBFo3I3nnP6N5lRsrz0B3+n9RN9+VsGt8FOt2rTXwISCBEnk9KpRBgGHQv2qWcF3FJVZqifzlw6EQdk3s79dLS6H6gGgL1Jez3dgc1DA/9Bme0R1nP9tfAmTnF8/lDkaLsVJiOJuc4nfBNLgbk+ofZHLGbeWIpKfqaNSUOEqQDaNVNvCOzYYusXtqub3StJ+r/j047Y7cHfB4JsRdlwhcsw6+SqS3lODLic3yYp4xZkOYajI+d/HMoNUCY0EefVUpiY1dTrLJajVUbxnAtQP2C9A+nuDnCiqZ2WY2vBgG6faoJUAPacsOrQr+RFBOQJgqyVfkaVdF/01oHUGp6rT3yYOKiFp3KZBnKjBhBT8t5iMaTUmYQpS4RmI7n+xBFtApTJtshj+GBz1unyplgGkYo/03xisPpTG4DEJnezGKs5ke1xAKthzXf7sRPg8gsSRQhO8+dPprEOUVbuXELRyjwPh7VIJ/1hUTm+5rJcX76d6SnxptFVhTJwUKz+jVA1bdh4GOI96CgncxISKkDc/5/UXb3BkBAyG9KIwBmOaVEbzEOWxdtWNjyaNXgtJXwgDzLXEBI21JQnqfgw8ZmLoI/i5RUdudSH/mboMZVWo1Bh/iX5GynJ0iDZXf4hUtGyQodzIA51yzEk50vVLoxvS33bsCVhcK7PpaF8jdFMD71xEVL8thwmlAC4nuWOFBlcNUYGIpHnSjh89Ap4qStfSa+FvPGV97TXgynm+lRNVxvZlFG5mHm2saZzc+kIBzSq3HDOcAyPaEFPS5FZ8TYRz9Gy9MYnhj4j7AjHIBBq5I3GTox4Gbn8GvsDhXSEnSLrpPyq50Vi0lHfreJQNIG1Q0fHIgJQmbiIosKX/IZ8m5OA2eiK3BV5A0SwXM5e0op/qV7n4i0EQPhqqyDyVHQxxb1x5JWMgcd3bd/pzNdpGXnFSSpH/+zOHmgTi1vcE0av7GoO4W7XN641XWVUEd+5bd6kwy1sJDZpr9vbs1YbUNQpdxkrLglw8kTWsu6vJrcJwXS2f9oXE3FDny0PhIMm2o2YIjNQHpDA/Yrw+y17jqt0CuX6g07vtxFwBCWHhS48RFLrUxB5QPsy7gyw+YeDObW6yEOj7iMaD96zmx3EmArNO8CUHQSm4m329kM8VWs8A+ER7A7aIqCuTRGnymxtQNVJ5B+ICilRH2/2D2VXxDMAyko6z5Wep+U+yEKrPGV9lTzMAyR7nyq0Whyh1Rqu6iMvGQce0vQ+Ji1KdOxNhTr9TZ1f5zYW7F/6ny3zs3rrx4yg8O+TSe1GhOP/l/IRrseJKoZZig5kDRLihVrJSRW/GPFeUOU9W9B5OM5p4vScbsnkXzqBypXuKwDH/idjKFGPIX4Aj6UiDbX+Id3pIn7Hzlqj++jsaCbnB68pYNMuuEf2+PLWOr96jfcisTW/KMh+vaOY6MNTMAp6HtnrRoB83cpSvDlrdIPEz0rzSmF3MzZTfTtOFvoFwUhbZz0Zd6aO65z2VmROAAUlmmIhyku1UCnNkyHtskyW8NcTSasP1GAKLCI8+A3c8LlN/MF0FeZy4BLT7rVHpmsY6DvtGyW1bzoE2mGJhcV3NZoMBNZXuQ/EHJdVcU98Wy+3wqHdQAYzBeFoSoIX+PF3SVFB7yebLnjP9+AU/qGvUveECjZoTpm6jCMfjBXL+hl5pQZu+K+YnvGb56OL8VeSYgaN+JQe0MBUsucEhgfQ1IkmvPXIEqBpfQmPAF5FN80dBMg/3z3JNPETb2I7dujqQ2yHD7c6tP5ei/kC4sOOV1tMkUMXU+tMKe9xyqR5bOXzaUsSrHEPfhxWFJ0zJaJ7dzyk2AI6KkxrpKECxjIIQ4L0wqoc/lT3d1YGh+AzE8W3413NOJAebB873badQNGp8PmILWT4BOm8FAbCxlSrg8BedJO0Xvbj/KZhyhJG5Jg1eI8DuXBmqredjKpyw+WK2svY3OkDeMlCAYskEKnyCMp0i94Upuu8CI56NQ2XTXXQX/x7kx/hlMWKWZvjbIIqWPhsP3RM+p/iYCvWTlOp1LS6FgdQkf7EJVO7yLnumVn0+9CX11BFrDY4ffVfcGsqXFV4ZLynax1VNDBAp3XK2gdwUh2pp4WhhnlBH4o2ZVdKN7pqFkev3IGNcDR2KlBt5tfXpGI2zEQDwAWZH/OOGC4CuoLCWG+RIMn63mLzUjX9n+y0YE3JBH9r3I2BhLuGAYV1xNh939qKCKXfdGrMl5fVrPm8zofZyKkJGBQPzsxckAFvhv7ONDYI9RuH4+RCI4zMpc5K5wGjlgVHxsYOgL6ogWC1QeKBSEYk0DKG4woi9nlIDT/PH3FHTaW6koJG5mrkYHmHD9bvivJ9X8wRLKK0LvMVz3637aH3nf7rKylr5J+5yzGFKcABr0nJONP0rrPf9B0Bmqsb5ASLl39NVb1mlR9JHtWI7CHjEdc0IFKn1X1f768AJrsXioJJCH8785rlUdJfvjMHv268gul0qA2YebNVlrfpUcsRuFgjVjqx4I/cZM2P6YFcmzuViDbEctGWM6lQSC/z6URLcRG+0KNmGQNVLUqMv/RHtd6o0+hhyG3zkXkraETnQidC/9AKHAAI7PzN4cdW0P5B9dmQtr1sPi8/07WUQI7v8pUdZXgZhLS5gkwB8Q0aqn9v2C4wthSn9BsltnnIxtKccPu0bSmSxSH7yj7y2NZgQ9Psq8u1wFHZRbQceqMWKFipxURcAeknww4Mpnr2A36hL3Q3qd+kgXTPYlsglw3PYzCDxFLAnpL/2GWyqrlTOw+bJBBxWQEPQYOeCGdcotlozY8wLKQnGg8uSF2NJhd21jLjKTQWCQLdYYTpPIQYxjiLVa+6giBw7LcSoJtvncmsSu+1Jh2Kc7LhvktlAEXUgpTQC91/RKVHgIhnXeL3LiiYpEDevbL8nYyAJpptFKFB+OSHFJhbpwaecyuQtfm9VFl6X2UQc7t4Kh921enlYUVb2MjTN3sd9d4sidHBwZV8S1Xi19icDUqO2JNWEyzqlISXscrTpKxwzu6qFxg9/zi80emhoLhJtQ3pA5c8AGDra8HAPJCQOgm2kWZw9bjAFIpfnH3UGVBIBYCdZEU8X86Ufri87z953407ipAGLZ4k05w7G7Dfa6pldeR4n7LPgswSwdkW5djNBLQTvVgSPRkS6YYTalkOObarJCSj8K42LyDgwaF4+gHTCy/ngnxOw8hvKpjqey7aNfctKLCSnt0pUb4MDkfQGeOrmTM9pGd4JasB+3VTbV8BH62c6nSgqtWDmMmACv4NbM1hd5Ihw2UUOtFRxhhbCms/Bj9aC9j0CIqKjc+h+ZnXWI4HpkGw8YOgPkrGN7dhyCcazqdO1VZQzv0I/PGyyQ+e3u9ifwcql/GZa5qIgWZ+PVdwNU0rTgBU37/gKr08ik1QRaKkp/Njq9wn2IVHD/dGuqI9CYOsGB4lBGUPWYo5zwyUI6T65508eaBUb7oYHYcpNz/walIyKWi12N42vguGFFWyjrd1Tlolx/kIcP591PImDFfoIC5MJrI14REHJS0wjIdYHzk3cOwCwDmQDIY5qY9BSPz6kh4DzYTKwu1+NQN0CNmgVWo8WqsHfIgX2L0AdoPnDVekW9R3qg8oMpjjhzAtmh6UyIdxDSWnCwDLfMs7PztKqBBTd/3Kdg32YX7MYEbvdei0kndqG5n3h1zgnB7hGoDxqA9erZR4MgndsSSIXFBkUTTYm7W1FIMiMxjjKg5l2GwNrQbwU23HY9/DTiTfmk+YfiGw9whybLFP2hXA845ieS6H007OxI/b50LBMOTQgYYNQI65P2mnyqvJC+dy1vbKUo8OB+HHPaPGT4TG1rzvvThaaxhbZL5qw90OYPsX3+aAV4jeJNQyuETY3S9YH6RyOWPatepm70eIwMMCLh+rd/5TnxzcdHrUsofIuoVI947bjPg8G8uV89iVrM8a472RGypvFU5JPrhu9EVUHmI/9LxLGaU6jBbmGLVP4hGMCTJuHLL2Gf3+Wa+dotb66buxjBfzkkqzrLFOusXiaMBY3AQmcOd4W3KywdeJ04nv81es86on7iu9M9YmeuA4HroXMDCcQ89Jl24VSG8ACyqDq0DD5tDYQxueDGzEjUgl9eeAZPdNzvCghQ2yk2wAk4gx0r2PVqEiD0izBWiTDim+iCfh4k/vSvQS+wzEYu/N2rDmqS/p92s9aCJ1E2VlgdZhmpqdIBMtdppR7DXRQSKsTYr7ERaWihzKjpoZESmOlKz4E2j5NsSH5fMUXmkhZv8tkmXKfRE4yZs+nYW1uAIyWSyKYXeT78d9yUZWV4mA7zc4BQSvMmNqpPlWawheXnGp8fcnPrvzWcrP2ekfYlNMKNGHdh8vefcHVbyTzFrBd/bY3jbNg5AY2sSUfA0YbgGmMnaAWcONCbNQmqiLW3xBTvmduKY1PHm2zQe3ND3TPsyI5RdZSR1Ht65fYImYt7IMfYtMC/+1QrIhEZK3+1yfFDEvTb+eRO8MgtTRXjeS2Tt8FVnRWW7YiCghlwIXO1n8mHFB86FLjHVvrSs+CvhvKvs1vteRGZ06xSbk21e0zUrgw/JWO7tPRUeSgpKGtJ7oaKZWNrZcFT/+ZTzluCfd3yqxTRMYrWp5s5rqQgxrm721bMFPC+JLgblpReLO/wGsGC9txh3Kv6/V38KBZWdEO3LTF3BaCZ6y0md8F72DIhlLyIOuj6WMzkK3N3O8Whkf+evfN1cQykZYXgKu27UqR+RntFgjCv56TMXFjW2SvUPlG5oVWLAoeuw5671VIKowxOOPju62+PHNnkmIWGlAcjHI5yDQR3N+l0sEKFAxeuH0zPI1UHDbsZ9cEU0catwY4BcG2Uo/46WVdl3hXpIJcWWB1kW7n378DDs7wTEYFIS8/g95/wkFFkWdIm0NAZipIeieQuSFJMZ1r06qQAB7iQMnv8f81P5SSOhe56RozC0P4QXbdqpwNPN1gMSF7PR/fqPJnvWrPP84kfpKn/668tMwWD4ATJ31xRkYz4nQmt1uaqiyx+WJPCX0I8j6si7PsLN/TzZegs/x+WcBwxMb9tOfU5XdMaI9hXYrI4Gmxft2c9wcC7DSz0mr/c1TlhMqDg3P2rKpmr2jRkMTa28inRNnzzUMqpLbg4nSkP3phLOu/GD/xpVxD81gHWGBHuMmDAMIKBq5dXScT8aX1hQ8K3k11Bm30p/M5aaQwoLahgiWoKB5e6O+NJB1yJZ08b93ATMt2F93/SFGVMpBmaz8DZm4Sf/4U3Jdd6EocgFmLcA5AR9nfdDKmJxYB7xsm2lHABgiWU8ZTi6YQeBwPqRqJ3rhO2KSxPLL25p0bAqgULiuygWK4WeiAcb5p1XFtLT6t1sF2dLRO9SKYLaQ15BNF5RHXxz0EOwEx6am2CYqBXT4pshjev5KYkuLrAUAWI7+PyelwcahpqnJ9pZR1CuLzxKYI4zXOCbb2/PQEsqSCcrcbPrxtJyb/uyVQwuuQLf8AijE8zrJNOxLRPwK9j1AWxFglah8Nrz68uYnlPC7WsWBUVQm8MSKpiUkQg7k8dUfwXmeGM02SDLkLjsku9mkDocgjqmXei466b73S6tzvn3Usj56wWpIuQEg2LuSnsigi6uVQ4D8XLlaC/Ner1PwmRd0NFvO9niOQlipuqwpmDDLT+040fzJ7PTUjnXlZ8fobr4UtuGc+gPyRhK1BHxTBsaMtmV5sgPw3Z9amNuAHv6862zcs3fy+zuO3Db4eQvRkMb9hMS1/9JrskVz2oSTh3puw4XmYA5IOR+B7/q9WBtHa9N82bUVZpu/jIpwJAUbpVh1XwnBhUZVnTiLGfswzc8JSPFpBDBOTWg1RVTQlMM0U/FxATPZmNyWj7fcX3FFX5azgAiRicoUiWq2fRn907GlXZ5g8ib9vDxq6sYDgCqLvysFkG05Pq9HCk3lj8rc1bTYj1rSVVvkdOKH1NCmLjrRDJ0hG++JP3wZY7yoIDd+SU1qHpNnHXe8lLxQugH5UnkwGiZVO0M8Hduq2sK/Ifje6Jpw/heOM4WE6Dus35Q03IW5hiMTuIgfBOJaDdsLEYqiWjT05uWD91XY/MsVXpbPETYuTJEGqylF7EMP6yfitOkqD0c6w0FwkzEVAX0P5ZBOmlgODUEMo7xF+XBS7Q/p0gZ/JYtgWP7ggVvlgRhzZpxTnSLKwSysn9RhkWI+lyTxyU8gSKgBwPR0GPfhPGl1fElLalTBzGrSPnjiHIN+je8jK4tqStMLUbrKuDL9Y+XjQwIYW8m58e5k+6xDKY8YOX4ke+GJ/S68JwD29yzHl3ZUXWjIGaC5MxtyurqSZEClHf/9d6AQqPBes7qp2afsGWoEjusgxfiGVUcbGfkZlU9P08WZBmqQ2dAw8nObpkFlz0QKwAqSbDRwT51LeDlT9zKAettFqpekMknBuVdROGNoWu/FmtR8ueGF/EBgaUXJnzASBAyzgRs/USQ5gjqAKgk4qbCaS344k5yRohoZZVs+xMbkzghhFjvl+MJ3Aun1bM+HlDEP9zBeUCUMxdXkcSKeIyg9iM95MXQGOKOpOTQWN9ZcuJConxmp8Z5Thu9MQeclrEPSgdI5G8fqozDNqVoq64Jqw7QvLYLleDc17plz7oR8gb9Lwi0glTwsGyxtYdaceW82F0KjRgPT7TCurJ05FX58VIX5a4IFbLPMxnenoAyH5CDpD4woZUPBGZV+mriFv2aRhrqPPfqd72UM34dFJ58kA6kWQV19aIg19P3UFzJIjG7jr7350wGJi41MM9ilbmvP3c7EWFley5Za5TCFo+5ERxta8zG4+RWZYW33/aCwCRmFhGZiXP8gAtxhv4c5BAB8/2O4AByv3wG2I8hurVZDOF3UMKnmD7VnTDTvNWqi100NR8RuhGW3aDPdVl1ICkzh+3R0gUzHi06mBwpEe0pKAdIgPG/XLrDqqBhyYYfEOvHFG6nrHDBnNbRfnvrUmG47Y2+T0JookVT9S3iqgCS18pAnE3NxWhzG3rg8p2EgAhR0JbbBgn3dmiNuy5UUH8/xIPDzh7Lzfn+0i+GhzWFAOP1eFaB++TgfrBEmQh+BtjdfAsSxiK3v3w5SaQB8NNQlBJiZAAqD5Fq3rb65xkXAuLs3Zl2Ofd4ozJDkxgE/iGsnCqw9pU+U8zqht2dMkNYAT7bhoRTinQWUUx21DVXC0orqx1i40gLcTSG7zDpWSdTETdPaDQkbeXzoikgb05QKGyahSzDtf2SaArBiSwlPEfZqLayXIr/+0PUwXtyZxQEXHJMWwgWrx+0NHVdQ0s8g+w+W2w+EDLF3oglZLEpadf/+1NwdedXfJHkfEUadobOtH9FDdbBEl+s12aSnKcF7JAxZFs3oRw87FpEeKVKfZ22vnJxDLwv+/oBuhgGjvVa9TQcCl/rp3AurYBw1ElEK83hOkLHTJxh15YVF1QCzEHpQLWrusSrSLiOqL2sRcd/yqf8ZOh51U9wtcnG0Ju+ueW63HcOXdVqWmQnDK8Hu7SNhahpGqmzJsDMGQEY5D0rLr+hFkaBu8pd52rigqtcWkGeTsScBYzOcQYMii68tEMD1e/DDBVhPtN3otRwZepzF9FyNX6GV4wyuycromukJ+S4/uyR355PEXC4Fbw1PenQObRvnnnRmW0BLXMD+yPrtMZg9RutqX/ifbi9SJw42v2eAh9RUkHqKBSSnKeZR8er+5ONFABXBWlS5EKNYqK5DN6wR05F5QN1AyoBUPWy5sg3LZ4DuzBHptItFdxTL+m+PO0GefNVA60dR8M/MWl/USUSB0BlRWZxeZX0tLWbuMY8j8Wn2qx43wFjaMH54tASgF4Pp0PyeNsQYBegpvZ1g4jOA1zZ1okdgcH+RqWhOSHrBo1uBXDyprLpMI0iFoWoUBFFicNwIu0mhDu//ahOSPPgFMLdAcIzn40wqE2yjkang3VtSJ2Qs851OFgzWjCY8qzZmoxyCTnnlbmak6CotVp+jmlBGUbrFxuFjTzHnCPSkWT1zYHLLzEMpVSBsMbRtogJxDqhe1K8Uc1pgU/x8mL3Iqq7zmB+uLCsqLVkzof53DgacEuO97isPumXUobpsEVxgZ2Uw9tHroCtmSwzNuc9oc+w7vV2WK0B7Vb1UglfvoZZxl0YtzDjSqpBzg/vqGoVzi37z+8kWaaP/wxKEX0kQYVh+rR1c1541oP4diIxyUm1DGKoGvI+ci/uSovRrXuLJFZxe4WXo9J3hj95YKYsgwxifcjqGFC3MFdOO+5khktGXbebPJIN0sPIm5MJzLBUutX03EJZDNGW0hFxHt4qWumUsGhA+Ao3AlR/2bcGXT7MXM/AQejMtQkXxtvMFcwSGOksqc7SxpdKbWzbsqwG/R9q7g/7QPwtl/Q4qDe0Mx5YceXqmbRUrzp9yCebXQAnZIv+MDkf3lCb6mqlKBYl+j9wCXHp2cLzOKC0KYXfqJJ5VxBjhB9GqfR4MVKgK3+ICKHaa8kyfFSlWvpHqwFwUdcAmag54+dxTCp782PCeGHsuCC/BEJ8/Xex/+jrab7uDHHpC49XSyZgqCCTnETQxZkvZG5JZX5wQSfrEKTSJnTVKmagyWHh7Wl4dL2r8ItdCpslFk/c6qoF8WxJrsarBmf6HSYhDJGpZmqHZ9SkylMcHeUyiAZATLjsHv/X4H5op5+lfModGoQzcaZL02h/xl1MsiyoFa1NweE5Ssm0/0v1lCWAueRZ8RBfSKGRmdNpMY8tluoNH+UOW89oCfXj7ZqgClo/TvB8+2ewAOjmLumlBaLoNPL2mYMcCPlT52EqGWvwxxXKJ8j8+ctzhoRl/KrafPhBGJIXxd0pdqc8ciVsj3t6uicI53DRKpPLQ5e9Rm1ykaGbQeuUqxywRWLDqbO+EQH81tmXRN643O5ljmeLMkmZe8HmlzzwDm7EPAUqZU5ePeb9UcCn+0h72dG2WAmc0V6bxHRrpl4JTYglnYrwxlJjnir3FnhqAwp+CrloNriZthEVcEuRhOKQ/ilzH0pn31yHA7zfXCGOrj9QMZ2WIHpK850DwH7P0RqPOq6b9ZJlDCYZC1C4aBCkacGrwXlUm7vdHGkjbie6zGUNDHqlwWT+KxLPwafX6xGYUKGNSuwRLE6Iug+Q/d+8eP6xqQKOuBnd+3UX82y+zahrgxuFzLetKVJzZCLX2xfa2rLov3XKQdcAqVQZXnSb0OAmL2lTeCg1+i1kDFQfikZ0z+qD3TjE3I1GpgN1GxEcsE7RvNkSfmAwllLgS70+IHoD6Bt2c/NNTxQTHuvgwkINz6y0sgMIq7oCVMIobd3voom4bN35/fyE7hXfIqu08mv77NIfStbUOuP7qzhd06GM6w6ZcWKguVoSwAWbd326wNTJg2TrnOqTIicQJiwpgQsHxMuK4dIsXu2icFRBd53X1qWOsyM6e4leUM8ZLtfCzuHMcMOM3qzhz0M2sU5A1GK/2m3wVUD0UjgoTSWczc229M5WfDjm9Y11Uo0E5gv3wasrWucnV9abkACYRZz6+Jcgy/4oL+F02blLSns8MukIZnGXSinhzzSXlMKjOuXlfYsLcuYFgN1BpNkuBgiq4vJaHN95SkZZy0DNiUFcSXrzb+g8mc1MR4fqbIu3IkJvBFo0yKAPcYMNVsKNcns6UBDRbuiTyXcRssZaUmxIfQrETxg/0gBxfRgBZr0yFvG82WsI1VKRzIhZukxOFTkevCDZq353Sx0mXKOe7x+1khUufV60foYt0C8oNys6ibaqtont46YoKj60rKO4lckJByzpkPo8UAVyeyYupaFX60GzkpjVt7EjjMJD+WWqSE+AIFtRLoXyty5QBtndqRFdILrQzJn2d/4+/QJqUFMwNkphV7SST6MrOZrwizYrd+E8C9mlgI5FbIBn1kdrP7kFjD0s9BI4vdc1zcvEAlnT/tPFY+/f5giMjlWx0HQ1fe/oip8ZKLxiM7UrwS+23lEadikQkxpZMm+wYAV/98+SmSrQmTZ0sdnVO+wrk2VprW66gV3EvUR9mnFqDpmxG3M9eT43c17PY9ZAdxjEK+Z7sJvMc78ylU97/JUGcdSJstSw5l1xKXtNYI9LlBN24SBVSYRztjeXPgZwTClzSnbOj4PBmlJ6xvYZmoAFpoE1sz44whQfBJle/KKZ982LCFe99HY2V6rHEKA5cP79DdW1AZOKX/os2/h0QQJmpnfuKQU6D4HvUExu0N5yVF63HoRK/Y/9PPi9D7Chnks+ZEI/OJSSPdEC1086ArVPK9nXLDd4AF9F8IWCOOx6cNrKndCn9McU6sZAcGEh4mo4XMYIsEjYAYqZDpvWJ9ykPrtuxa1ky0Ki7eOPXevUiTdJdAje7UYD37uqWuzW5tbh57+yl8B2NNzfQpe1k8LEkVy+LagcjOnKrAOKdLqyr1o37KdFxOmXPsugNUStxXkr934bn+UWKik2q1G6ACrgpLcE0c26lg/kD/f1W9roEuTbV+yzcY1GHnvX6Yh5EV5mlm7BIaliZQmy4rpIucXghfy1n6NhmEgoj5lGphsIZXCaoHo8JJd8bm9RwR3yocsnyUDAXhespk1OQEUp34oZgJr3/iwkpq3x0aC1orCLOFS/hyKwpfRzqSvSB/ANaZTO+ZMDKgVmig+fR9U6pAUBKgOytWo3s5VSI+EiG/WD59lRRSr6q47Pw+9WWYsZs3lqqaiOv9DgmvCvEOEBddE6O4Rq7Uu9cVtyPbH2rjlw4d/QXZJ4bejNKVeQ9h5MtMT7kdJMLcWHg2gw/6jo3a9c2V7JRCDL92HqEO+sC5lg3yTwgWewlPExV6bVtyLmLQYQWuYtEP8hyTKe55gmJyUcMgs0fnupRwGKsd5eW4ofHHVzNQhGrKx87AQVTKFrRnMo8NbS5X4uQBA/QIZsYAvNcwffQO1ElqUxZmjryHeW022up7cPAgIjAk8eZLJv3MVdWYA9Ef2/BQEbmGfHWwNv2re2PuFSA6nsl3TlN9AdPCP7gADqHvsh5BDlHGbuvz0GU82Jfgy2Wd9kYFmkhtgS91cAYjuFwZ03MfkE4ExWMmU7KwLgIE8vtca7Arhafkx3q1HI0RqHs8Ei+C7iNlu0bO/rBwm9OMB8Pzn65ArlNDDaaHeoV9GwNZ5Derbl/QVc9s5qSjkykxE8pJRywLTYtrUW5b4Nzb249VZ03uAvpWxDaVQM/JabUnKSl2xqfMlgn77mt8OmUmqz4k/2avUNOrdTIi/AK7ntcXEeRGjpNCLpgH7lzKmAjuuFaR+xTKM5xCg/IHmUBIanXtoZ+95p7U58qQPckred23SNST4rorMmKqSyyF7LRyfYbdQeDMhqmn9CtGXJ6Yr52cYLhWZ02WSs+qPF8Ccqm3TvnwxGf5yS8t58H1hCgxjhObcUwxz2HjUW+S+dDsGtHv7r8aDRAd3IgKCVcN1UGwCKgKpdKHp2LX0TdUQVzaPgYQgGEk6fxlepz69/3rsar9yj7R7RyBr/o54bnpEHtl3CR5jmk6qdVyjWGFleH/oOYARdmyuxH9QltQP3BY9lZs4BwvIZUn2WQdPn+WyFuY9yuT5uGqiKMeAbo2vdD9kWD1+bSKtFK9X6EuhpFnTlYaX2LMbO55xCqaLrJ3DJe0pHOWQVId4AO00K3/t5Nblh7HWNV5v4iUeoDZg8eZL6JgtLafnsydQhY0DsRvVHVgLD1opSnQ6WCKFL44NpC/n0zunOkAc8OpiJGrs9avoGoFQu5HKqYejhCzmerUjKh6WzVlllP0m24inqUaHEs2iWQ0D7AejxChKWODxuU02O0lU4FyZ8oNpsdNnFAgiQvNSY8bbv9x6XhHgY2QDFW6c0nS6EFVuX3lJLinrFxijAAAAA==");
+ --ashen-panel-preview-dark: linear-gradient(180deg,rgba(5,6,8,.27),rgba(5,6,8,.47));
+ --ashen-panel-preview-light: linear-gradient(180deg,rgba(5,6,8,.015),rgba(5,6,8,.14));
+}
+/* Najwieksze panele ekwipunku, lista lupow i aktualne ramy. */
+.ashen-premium-shell :is(.ashen-v94-equip-frame,.ashen-v94-combat-frame,.ashen-v95-preset-frame,.paperdoll-wrap,.paperdoll,.inventory-filter-row,.inventory-sortbar-premium,.ashen-v39-searchbar,.inventory-bulk-panel,.inventory-premium-item:not(.bulk-picked)),
+.ashen-premium-shell .arena-screen :is(.arena-enemy-card,.arena-note,.arena-reports-area),
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content {
+ background-image:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+/* Oryginalny 9-slice: tylko brzeg, bez starego wypelnienia srodka. */
+.ashen-premium-shell :is(.ashen-v94-equip-frame,.ashen-v94-combat-frame,.ashen-v95-preset-frame)::before,
+.ashen-premium-shell .inventory-premium-list .ashen-inventory-artifact-row {
+ border-image-slice:48 69 48 69!important;
+}
+/* Mniejsze kafelki – ta sama faktura, z wyrazniejszym kontrastem do tla. */
+.ashen-premium-shell .paperdoll .slot-anchor,
+.ashen-premium-shell :is(.inventory-metric,.inventory-attr,.inventory-support-box,.inventory-bonus-overview),
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-site-stats>div {
+ background-image:var(--ashen-panel-preview-light),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+.ashen-premium-shell .paperdoll .slot-anchor.empty {
+ background-image:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1)!important;
+}
+
+/* V2: neutralny grafit na wewnetrznej plycie oraz za postacia. */
+.ashen-premium-shell .paperdoll {
+ background-image:linear-gradient(180deg,rgba(5,6,8,.40),rgba(5,6,8,.56)),var(--ashen-panel-preview-v1)!important;
+}
+.ashen-premium-shell .paperdoll .slot-anchor:not(.empty):not(.blocked-by-twohanded):not(:hover):not(:focus-within),
+.ashen-premium-shell .inventory-metric {
+ border-color:#686464;
+}
+.ashen-premium-shell .paperdoll .slot-anchor.empty:not(.blocked-by-twohanded):not(:hover):not(:focus-within) {
+ border-color:#535459;
+}
+.ashen-premium-shell .figure-stage {
+ background-image:radial-gradient(ellipse at 50% 32%,rgba(190,185,173,.075),rgba(4,5,7,.58) 78%),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+ border-color:#5a5857;
+}
+
+/* V3. Wspolny material wszystkich ekranow.
+   Jawne selektory: nie nakladamy tekstury na ilustracje, formularze,
+   przyciski akcji, znaczniki rzadkosci, postepu ani ostrzezenia. */
+
+/* Duze powierzchnie: Postac, Kronika, Wiadomosci, Strefa, PvP, Frakcje,
+   Ekspedycje, Kryjowka, Warsztat, Magazyn, Handlarze, Towarzysze,
+   Transport, Gracze, narzedzia. */
+.ashen-character-shell :is(.character-figure-panel,.ashen-281-v9-identity,.ashen-281-combat,.ashen-281-v5-bonuses,.character-info-panel),
+.ashen-premium-shell :is(.ashen-chronicle-frame,.ashen-mail-page[data-online-mail-view="1"],.mail-intro,.mail-compose,.mail-detail,.mail-list,.ashen-pvp139-section,.ashen-v142-content,.hideout-screen,.bunker-overview,.bunker-focused,.ashen-storage-status,.ashen-storage-artifacts,.ashen-storage-rules,.ashen-storage-test,.ashen-merchant-development,.ashen-merchant-stock,.ashen-tools-details),
+.ashen-premium-shell .ashen-zone-239 > :is(.ashen-zone-resonator,.ashen-zone-narrative,.panel):not(.ashen-zone-v131-region),
+.ashen-premium-shell .ashen-zone-v131-common,
+.ashen-premium-shell .ashen-zone-239 .ashen-zone-v103-region:not(.ashen-zone-v131-region),
+.ashen-premium-shell .ashen-v86-screen :is(.ashen-v86-latest.ashen-frame-major,.ashen-v86-site.ashen-frame-panel,.ashen-v86-site-odds.ashen-frame-mini),
+.ashen-premium-shell .ashen-clan-page :is(.clan-panel,.faction-v145-lab),
+.ashen-premium-shell .ashen-v147-expeditions :is(.expedition-panel,.active-expedition),
+.ashen-premium-shell .ashen-workshop-v2 :is(.workshop-header,.workshop-catalog,.workshop-station,.workshop-help-modal),
+.ashen-premium-shell .ashen-companion-screen :is(.premium-hero,.premium-active,.premium-section-title,.premium-choice,.ashen-companion-next),
+.ashen-premium-shell .ashen-premium-screen:has(.premium-choices.vehicles) :is(.premium-hero,.premium-active,.premium-section-title,.premium-choice,.ashen-vehicle-modules,.ashen-vehicle-module,.ashen-roster-test,.ashen-roster-test-banner) {
+ background-image:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+/* Tylko wypelnienie starych graficznych ramek, pozostawiamy ich obwodki.
+   Nie zmieniamy 9-slice przyciskow ani regionow z ilustracjami. */
+.ashen-premium-shell .ashen-zone-239 > :is(.ashen-zone-resonator,.ashen-zone-narrative,.panel):not(.ashen-zone-v131-region)::before,
+.ashen-premium-shell .ashen-zone-v131-common::before,
+.ashen-premium-shell .ashen-zone-239 .ashen-zone-v103-region:not(.ashen-zone-v131-region)::before,
+.ashen-premium-shell .ashen-v86-screen :is(.ashen-v86-latest.ashen-frame-major,.ashen-v86-site.ashen-frame-panel,.ashen-v86-site-odds.ashen-frame-mini)::before,
+.ashen-premium-shell :is(.ashen-chronicle-frame,.ashen-chronicle-entry) {
+ border-image-slice:48 69 48 69!important;
+}
+
+/* Kafelki podrzedne: jasniejsza odmiana tego samego materialu.
+   Stany hover, zaznaczone, aktywne i specjalne pozostaja odrebne. */
+.ashen-character-shell :is(.character-attr-card,.character-sidecard,.ashen-281-node,.ashen-combat-metrics>div),
+.ashen-premium-shell :is(.ashen-chronicle-entry,.ashen-chronicle-quest,.ashen-chronicle-steps>div,.ashen-mail-entry:not(.unread):not(.active):not(:hover),.ashen-storage-artifact-details[open]>.panel),
+.ashen-premium-shell .ashen-pvp139-screen .pvp-choice,
+.ashen-premium-shell .ashen-pvp139-reports .ashen-pvp139-report-row:not(:hover),
+.ashen-premium-shell .ashen-pvp141-row:not(:hover),
+.ashen-premium-shell .ashen-clan-page :is(.faction-building,.faction-stats>span,.faction-support-item),
+.ashen-premium-shell .ashen-v147-expeditions :is(.expedition-boss-card,.expedition-admission,.expedition-tactics),
+.ashen-premium-shell .hideout-screen .bunker-module:not(.is-selected):not(:hover),
+.ashen-premium-shell .ashen-workshop-v2 :is(.workshop-stat-row,.workshop-current-stat,.work-item:not(.active):not(.selected):not(.is-selected):not(:hover)),
+.ashen-premium-shell .ashen-merchant-page .ashen-merchant-offer,
+.ashen-premium-shell .ashen-merchant-tab:not(.active):not(:hover),
+.ashen-premium-shell .ashen-global-resources.is-compact .mission-resource,
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row:not(:hover) {
+ background-image:var(--ashen-panel-preview-light),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+/* Wiersze rankingu zachowuja roznice jasnosci. */
+.ashen-premium-shell .ashen-v142-screen .ashen-v142-row:nth-child(even):not(:hover) {
+ background-image:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1)!important;
+}
+/* Postac – tlo sylwetki, tak jak w Ekwipunku. */
+.ashen-character-shell .character-figure-frame {
+ background-image:radial-gradient(ellipse at 50% 32%,rgba(190,185,173,.075),rgba(4,5,7,.58) 78%),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+/* Magazyn: panoramiczne obrazy zasobow i przypisane im poswiaty nie sa
+   zmieniane. Faktura tylko pod nimi, zamiast dawnego gladkiego koloru. */
+.ashen-premium-shell .ashen-storage-v1.ashen-storage-premium .ashen-storage-card {
+ background-image:radial-gradient(ellipse at 18% 70%,var(--storage-glow),transparent 72%),var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,100% 100%,cover!important;
+ background-position:center,center,center!important;
+ background-repeat:no-repeat!important;
+}
+/* Okna szczegolow i narracji – zmiana samej powierzchni. */
+:is(.ashen-item-modal,.ashen-player-modal,.ashen-story-card,.ashen-companion-gallery-dialog,.ashen-merchant-modal-purchase,.ashen-zone-v134-dialog),
+#ashen-tour-root .ashen-tour-dialog::before {
+ background-image:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+.ashen-zone-v134-dialog {border-image-slice:48!important}
+
+/* Atrybuty Postaci: rama byla zapisana razem z tlem. Odtwarzamy jej
+   istniejace obrzeze tym samym plikiem bez zmiany rozmiarow wezla. */
+.ashen-character-shell .ashen-281-visual .ashen-281-node::after {
+ content:"";position:absolute;inset:0;pointer-events:none;
+ border:solid transparent;border-width:9px 11px;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:48 69 48 69;border-image-width:9px 11px;
+ border-image-repeat:stretch;
+}
+
+/* V4: poprawki pozostalych starych powierzchni widocznych na zrzutach
+   tester281.177 i tester281.178: Starcia / Postac. */
+.ashen-premium-shell .arena-screen :is(.arena-progress,.arena-chapter-tab) {
+ background-image:var(--ashen-panel-preview-light),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+ border-image-slice:55 65 55 65!important;
+}
+.ashen-premium-shell .arena-screen .arena-stat-grid>div,
+.ashen-character-shell :is(.ashen-v81-luck-card,.ashen-281-combat-feature,.ashen-281-v13-combat-card,.ashen-281-combat-secondary>div,.ashen-281-combat-defense>div,.ashen-281-combat-detail) {
+ background-image:var(--ashen-panel-preview-light),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+/* Szczęście identyczne optycznie jak atrybuty, bez zmian klikalności.
+   Oryginalna rama z panel-metal.webp; obrzeże, nie środek. */
+.ashen-character-shell .ashen-v81-luck-card::after {
+ content:"";position:absolute;inset:0;pointer-events:none;
+ border:solid transparent;border-width:9px 11px;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:48 69 48 69;border-image-width:9px 11px;
+ border-image-repeat:stretch;
+}
+/* Zachowanie oryginalnego rantu kart siły bojowej wraz ze starym cieniem. */
+.ashen-character-shell .ashen-281-combat-feature::after,
+.ashen-character-shell .ashen-281-v13-combat-card::after {
+ border:solid transparent;border-width:8px 10px;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:48 69 48 69;border-image-width:8px 10px;
+ border-image-repeat:stretch;
+}
+/* Wygaszamy wyłącznie bursztynową poświatę na dużym tle siły bojowej,
+   nie zmieniamy kolorów liczb, medalionów i akcentów. */
+.ashen-character-shell .ashen-281-combat::before {
+ background:radial-gradient(ellipse at 70% 8%,rgba(180,180,180,.035),transparent 65%)!important;
+}
+
+/* V5: zachowujemy zaakceptowany grafit; tylko hierarchia jasnosci.
+   Stan rozdzialu pochodzi z istniejacego postepu, bez zmian mechaniki. */
+.ashen-premium-shell .arena-screen .arena-chapter-tab {
+ background-image:linear-gradient(180deg,rgba(5,6,8,.20),rgba(5,6,8,.33)),var(--ashen-panel-preview-v1)!important;
+ filter:none!important;
+}
+.ashen-premium-shell .arena-screen .arena-chapter-tab[data-chapter-state="locked"] {
+ background-image:linear-gradient(180deg,rgba(5,6,8,.40),rgba(5,6,8,.55)),var(--ashen-panel-preview-v1)!important;
+}
+.ashen-premium-shell .arena-screen .arena-chapter-tab:hover {
+ filter:brightness(1.09)!important;
+}
+.ashen-premium-shell .arena-screen .arena-chapter-tab.selected {
+ filter:brightness(1.08)!important;
+ box-shadow:0 0 15px rgba(196,126,55,.20)!important;
+}
+.ashen-premium-shell .arena-screen .arena-chapter-tab.selected:not([data-chapter-state="locked"]) {
+ background-image:linear-gradient(180deg,rgba(5,6,8,.13),rgba(5,6,8,.25)),var(--ashen-panel-preview-v1)!important;
+}
+.ashen-premium-shell .ashen-global-resources.is-compact .mission-resource {
+ background-image:linear-gradient(180deg,rgba(5,6,8,.16),rgba(5,6,8,.29)),var(--ashen-panel-preview-v1)!important;
+}
+/* Stonowana ciepla poswiata oznacza podsumowanie, nie osobny material. */
+.ashen-premium-shell .ashen-v94-combat-frame .inventory-damage-highlight {
+ background-image:linear-gradient(135deg,rgba(48,34,19,.25),rgba(5,6,8,.43) 85%),var(--ashen-panel-preview-v1)!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center!important;
+ background-repeat:no-repeat!important;
+}
+
+/* V6 — wspólna faktura, z zachowaniem stanów i ilustracji */
+.ashen-character-shell .character-figure-panel .character-sidevisual .ashen-companion-art-file {
+ min-height:0; min-width:0; height:100%; align-self:center;
+}
+.ashen-character-shell .character-sidecontent button.ashen-graphic-inventory-button {
+ white-space:normal!important; padding:3px 4px!important; font-size:11px!important;
+}
+.ashen-character-shell .ashen-281-v5-group-head.ashen-281-v25-section:is(.is-clothing,.is-accessories),
+.ashen-premium-shell .ashen-chronicle .ashen-chronicle-entry,
+.ashen-premium-shell .ashen-mail-page .ashen-mail-tools,
+.ashen-premium-shell .ashen-mail-page .ashen-mail-entry:not(.unread):not(.active):not(:hover):not(:has(input:checked)),
+.ashen-premium-shell .ashen-v42-statusbar,
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile .ashen-v90-presets .ashen-v33-preset-group,
+.ashen-premium-shell .ashen-281-v20-family-card,
+.ashen-premium-shell .ashen-v86-screen :is(.ashen-v86-active,.ashen-mission-archive.ashen-frame-major,#mission-result-now) {
+ background-image:var(--v6-shade,var(--ashen-panel-preview-dark)),var(--ashen-panel-preview-v1)!important;
+ background-position:center!important; background-size:cover!important; background-repeat:no-repeat!important;
+}
+.ashen-premium-shell .ashen-chronicle .ashen-chronicle-entry,
+.ashen-premium-shell .ashen-281-v20-family-card {--v6-shade:linear-gradient(#05060830,#05060850)}
+.ashen-premium-shell .ashen-mail-entry:has(input:checked) {border-color:#d6ad70!important;background:#373027!important}
+.ashen-premium-shell .ashen-mail-entry.unread {border-left:3px solid #e8b966}
+.ashen-premium-shell .mail-row strong[data-mail-kind] {color:#fff!important}
+.ashen-premium-shell .mail-row strong[data-mail-kind=battle] {color:#e29a91!important}
+.ashen-premium-shell .mail-row strong[data-mail-kind=expedition] {color:#bca1e9!important}
+.ashen-premium-shell .mail-row strong[data-mail-kind=faction] {color:#80c8b2!important}
+.ashen-premium-shell .mail-row strong[data-mail-kind=system] {color:#d9b575!important}
+.ashen-mail-page :is(.v6-categories,.v6-pages) {display:flex;flex-wrap:wrap;align-items:center;margin:10px 0;gap:8px}
+.ashen-mail-page .v6-pages {justify-content:center;font-size:13px}
+.ashen-premium-shell .ashen-281-v19-resonance {container-type:inline-size;padding:22px 24px!important}
+.ashen-281-v19-resonance .ashen-281-v19-legend {background:none;border:0;padding:0;font-size:13px}
+.ashen-281-v19-legend h3 {margin:0 0 6px;color:#f5d6a4;font-size:20px}
+.ashen-281-v19-legend summary {cursor:pointer;color:#e5bc7e;margin-top:8px}
+.ashen-281-v19-resonance .ashen-281-v19-family-list {grid-template-columns:1fr;align-items:stretch}
+.ashen-281-v20-family-summary {height:100%;box-sizing:border-box}
+.ashen-281-v20-family-summary .ashen-281-v19-family-title {overflow-wrap:anywhere}
+@container (min-width:520px){.ashen-281-v19-resonance .ashen-281-v19-family-list {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:1040px){.ashen-281-v19-resonance .ashen-281-v19-family-list {grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ashen-premium-shell .inventory-controls-panel {container-type:inline-size}
+.ashen-premium-shell .inventory-group-nav {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@container (min-width:520px){.ashen-premium-shell .inventory-group-nav {grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@container (min-width:960px){.ashen-premium-shell .inventory-group-nav {grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile.is-worn>.ashen-preset-trigger {
+ box-shadow:none!important;outline:none!important;
+}
+.ashen-premium-shell .ashen-258-presets .ashen-preset-tile.is-worn>.ashen-preset-trigger:focus-visible {
+ outline:2px solid white!important;outline-offset:-6px!important;
+}
+.ashen-premium-shell .ashen-v86-screen :is(#mission-result-now,.ashen-mission-archive.ashen-frame-major)::before {
+ border-image-slice:48 69 48 69!important;
+}
+.ashen-v86-screen .v6-result-stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:25px;align-items:start}
+.v6-result-stats>:only-child {grid-column:1/-1}
+.ashen-v86-screen .ashen-damage-summary {background:#202124}
+.ashen-v86-screen .ashen-damage-header,.ashen-v86-screen .ashen-damage-table thead th {background:#373639}
+.ashen-v86-screen .ashen-damage-table tbody tr {background:#222326}
+.ashen-v86-screen .ashen-damage-table tbody tr:nth-child(even) {background:#2c2d30}
+@media(max-width:800px){.ashen-v86-screen .v6-result-stats {grid-template-columns:minmax(0,1fr)}}
+@media(min-width:701px){
+ @supports(grid-template-rows:subgrid){
+  .ashen-premium-shell .ashen-v86-screen .ashen-v86-sites>.ashen-v86-site.ashen-frame-panel {
+   display:grid!important;grid-template-columns:minmax(0,1fr);grid-row:span 7;grid-template-rows:subgrid;row-gap:0;
+  }
+  .ashen-premium-shell .ashen-v86-screen .ashen-v86-sites .ashen-v86-site.ashen-frame-panel .ashen-v86-site-content {
+   display:grid!important;grid-template-columns:minmax(0,1fr);grid-row:span 6;grid-template-rows:subgrid;row-gap:0;
+  }
+ }
+}
+.ashen-premium-shell .ashen-mail-page .ashen-mail-button[data-online-mail-kind].primary:not(:disabled) {
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;
+}
+.ashen-premium-shell .ashen-mail-page .v6-categories button:focus-visible,
+.ashen-premium-shell .ashen-281-v20-family-summary button:focus-visible {outline:2px solid #efc783;outline-offset:1px}
+
+/* V7 — menu oraz kartoteka */
+.ashen-wide-shell .sidebar.ashen-main-sidebar {
+ background:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1) center/cover!important;
+}
+.ashen-wide-shell .sidebar.ashen-main-sidebar .nav .ashen-nav-button:not(.active) {
+ background:linear-gradient(115deg,#1213156b,#101113a6),var(--ashen-panel-preview-v1) center/cover!important;
+}
+.ashen-character-shell .character-figure-panel .ashen-281-v13-sidecard .character-sidecontent button.ashen-graphic-inventory-button {
+ width:100%; min-height:46px; text-align:center; line-height:1.2; text-wrap:balance;
+}
+.ashen-character-shell .ashen-281-v9-identity-name .ashen-281-v9-level,
+.ashen-character-shell .ashen-281-combat .ashen-combat-attack-count {
+ display:inline-flex; align-items:baseline; justify-content:center; gap:7px;
+ font:700 15px/1.2 Georgia,serif; letter-spacing:0; color:#e4c28f;
+ padding:0; border:0; background:none; box-shadow:none; white-space:nowrap;
+}
+.ashen-character-shell .ashen-281-v9-identity-name .ashen-281-v9-level strong,
+.ashen-character-shell .ashen-281-combat .ashen-combat-attack-count strong {
+ font:700 18px/1.2 Georgia,serif; color:#ffe3ae; font-variant-numeric:tabular-nums;
+}
+.ashen-character-shell .ashen-281-v9-identity-name .ashen-281-v9-level {
+ border-left:1px solid #ad895a80; padding-left:13px;
+}
+.ashen-character-shell .ashen-281-combat .ashen-combat-attack-count {
+ align-items:center; padding:4px 10px; border:solid transparent;
+ border-width:8px 11px; border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 stretch;
+ background:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1) center/cover;
+}
+/* Te same krawędzie i osie w obu rzędach. */
+.ashen-character-shell .ashen-281-combat {container-type:inline-size}
+.ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-top,.ashen-281-v13-secondary) {
+ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;
+}
+.ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-feature,.ashen-281-v13-combat-card) {
+ display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto;
+ align-items:center; align-content:center; justify-items:center; gap:5px;
+ padding:17px 16px; text-align:center; border-radius:9px; overflow:hidden;
+}
+.ashen-character-shell .ashen-281-v13-secondary .ashen-281-v13-combat-card {
+ border:1px solid #9a6b36; box-shadow:inset 0 0 20px #0009,0 5px 16px #0006;
+}
+.ashen-character-shell .ashen-281-v13-combat-card::after {
+ inset:0; border-radius:inherit; box-shadow:inset 0 1px 0 #f7c67c45;
+}
+.ashen-character-shell .ashen-281-v13-combat-card .ashen-281-v13-combat-copy {display:contents}
+.ashen-character-shell .ashen-281-v13-combat-card .ashen-281-v13-combat-medal {
+ position:absolute; left:15px; top:50%; transform:translateY(-50%); width:34px; height:34px;
+}
+.ashen-character-shell .ashen-281-v13-combat-medal svg {width:21px;height:21px}
+.ashen-character-shell .ashen-281-combat .ashen-281-v13-combat-copy>strong {margin:0;max-width:calc(100% - 78px)}
+.ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-label,.ashen-281-v13-combat-copy>span) {
+ display:grid;place-items:center;min-height:2.5em;line-height:1.25;text-wrap:balance;text-transform:uppercase;
+}
+.ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-feature,.ashen-281-v13-combat-copy)>small {
+ display:grid;place-items:center;min-height:2.8em;line-height:1.4;text-wrap:balance;max-width:100%;
+}
+.ashen-character-shell .ashen-281-combat-feature .ashen-281-combat-visual {bottom:10px;right:13px;font-size:26px;opacity:.13}
+.ashen-character-shell .ashen-281-combat-feature strong {font-size:clamp(22px,2.65cqi,36px);white-space:normal;overflow-wrap:anywhere;max-width:100%}
+@container(max-width:1020px){
+ .ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-top,.ashen-281-v13-secondary){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container(max-width:510px){
+ .ashen-character-shell .ashen-281-combat :is(.ashen-281-combat-top,.ashen-281-v13-secondary){grid-template-columns:1fr}
+}
+
+/* V8 */
+.v8-level{white-space:nowrap;align-self:center}
+.v8-mail-tools,.v8-inv-pages{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v8-inv-pages{justify-content:center;scroll-margin-top:12px;margin:12px 0;color:#eadac2;font-variant-numeric:tabular-nums}
+.v8-inv-pages button:disabled{opacity:.52}
+#ashen-set-info-dialog .ashen-281-v16-3-dialog{
+ box-sizing:border-box;border:solid transparent;border-width:11px 14px;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 stretch;
+ background:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1) center/cover,#202123;border-radius:0;scrollbar-color:#916b41 #18191a;overflow-wrap:anywhere}
+#ashen-set-info-dialog .ashen-281-v16-3-close{border:solid transparent;border-width:9px 13px;border-image:url('../assets/ui/buttons-v121/normal.webp') 60 105 60 105 fill / 9px 13px stretch;background:none;padding:3px 8px;cursor:pointer}
+#ashen-set-info-dialog .ashen-281-v16-set-details{border:0;box-shadow:none;background:none;padding:0}
+#ashen-set-info-dialog .ashen-281-v16-set-details>header{grid-template-columns:84px minmax(0,1fr);gap:16px}
+#ashen-set-info-dialog .ashen-281-v16-set-details>header>.ashen-281-v25-badge{width:84px!important;height:84px!important}
+#ashen-set-info-dialog .ashen-281-v16-bonus-row{background:#121416b5;padding:12px;gap:12px;grid-template-columns:58px repeat(3,minmax(0,1fr))}
+#ashen-set-info-dialog .v8-head{background:#382c1f;color:#f6d69d}
+#ashen-set-info-dialog .ashen-281-v16-row-label{display:none}
+#ashen-set-info-dialog .ashen-281-v16-info-effects .ashen-257-effect{color:#e1d8c8;background:#242527;border-color:#514c44;font-size:.78rem;white-space:normal}
+#ashen-set-info-dialog .v8-earned{margin-top:8px;display:flex;gap:5px;flex-wrap:wrap}
+#ashen-set-info-dialog .ashen-281-v19-tier:not(.is-current){color:#c4c3bf;filter:grayscale(1)}
+@media(max-width:740px){
+ #ashen-set-info-dialog .ashen-281-v16-bonus-row{grid-template-columns:1fr}
+ #ashen-set-info-dialog .v8-head{display:none}
+ #ashen-set-info-dialog .ashen-281-v16-row-label{display:block;color:#f6d69d}
+ #ashen-set-info-dialog .ashen-281-v16-3-dialog-heading{flex-wrap:wrap}
+ #ashen-set-info-dialog .ashen-281-v20-family-meta,#ashen-set-info-dialog .ashen-281-v19-tiers,#ashen-set-info-dialog .ashen-281-v20-family-catalog ul{grid-template-columns:1fr}
+ .v8-inv-pages{gap:4px;font-size:.82rem}
+ .v8-inv-pages span{order:-1;flex-basis:100%;text-align:center}
+}
+
+/* V10 — wynik nad wyborem regionu */
+.ashen-zone-239 .v10-zone-result{scroll-margin-top:16px;overflow-wrap:anywhere}
+.v10-zone-result h3{margin:5px 0 12px}
+.v10-zone-result .v10-outcome,.v10-zone-result .v10-totals{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.v10-zone-result .v10-outcome{justify-content:space-between;color:#efdbb5}
+.v10-zone-result .v10-totals{margin-top:12px;padding:12px 0;border-top:1px solid #81644185}
+.v10-zone-result .v10-totals span{white-space:nowrap}
+.v10-zone-result .v10-totals strong{color:#a1e2ae}
+.v10-zone-result .v10-totals small{color:#e2c18a}
+.v10-zone-result summary{cursor:pointer;color:#eac58b;margin-top:8px}
+
+/* V12 · Raporty, społeczność i skład ekspedycji */
+@media(min-width:1200px){
+ .arena-screen .arena-chapter-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .arena-screen .arena-chapter-tab strong{font-size:clamp(14px,1vw,18px)!important}
+}
+.arena-screen .arena-chapter-tab{min-width:0;overflow-wrap:anywhere}
+.arena-screen .arena-level-btn.selected:not(:focus-visible){outline:none!important}
+.arena-screen .arena-level-btn:focus-visible{outline:2px solid #ffd88c!important;outline-offset:2px}
+.arena-sidebar details,.faction-base details{margin-block:12px}
+.arena-sidebar summary,.faction-base summary{cursor:pointer;color:#ecd1a3}
+.ashen-premium-shell .ashen-zone-v131-region-5{grid-column:1/-1;background-position:center right!important;background-size:cover!important}
+.ashen-premium-shell .ashen-zone-239>.panel:has(.ashen-zone-choices),
+.ashen-premium-shell .ashen-zone-239>details.panel,
+.ashen-premium-shell .ashen-zone-239 .v10-outcome,
+.ashen-premium-shell .arena-report .arena-combat-table,
+.ashen-premium-shell .arena-report .ashen-damage-summary{
+ background:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1) center/cover,#222326!important
+}
+.arena-report .arena-final-hp{margin:12px 0}
+.arena-report-dialog-toolbar{flex-wrap:wrap;gap:6px}
+.ashen-premium-shell .arena-report .arena-fighter-portrait img{width:min(100%,200px)!important;height:clamp(105px,21vw,180px)!important;object-fit:cover!important;object-position:top center}
+.v12-tabs button[aria-pressed=true]{color:#ffcd77!important;filter:brightness(1.3)}
+.v12-tabs button{flex:1 1 90px}
+.v12-prep:not([open]),.v12-history[hidden]{display:none!important}
+dialog.v12-prep{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(560px,96vw);max-height:90dvh;overflow:auto;color:#f6e5ca;text-align:left;padding:clamp(12px,2vw,24px);background:#1b1e20;background-image:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1);border:solid transparent;border-width:11px 14px;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 stretch}
+.v12-prep::backdrop{background:#040608d9}
+.v12-prep [data-prep-close]{float:right}
+.v12-prep [data-total],.expedition-invite output{display:block;color:#ffda99;margin:12px 0}
+.v12-facts,.v12-roster{display:grid;gap:10px;font-size:13px;margin:12px 0;line-height:1.55}
+.v12-roster{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+.v12-roster article,.v12-history strong{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.v12-initial,.v12-roster article img,.v12-thumb img{display:inline-grid;place-items:center;flex:none;width:42px;height:48px;object-fit:cover;object-position:top;background:#111719;color:#efc47b;font-size:20px}
+.clan-member .v12-initial{float:left;margin-right:10px}
+.v12-initial img{width:100%;height:100%;object-fit:cover}
+.ashen-clan-page [data-clan-manage=kick],.ashen-clan-page [data-clan-leave]{color:#ffafa1!important}
+@media(min-width:760px){
+ .ashen-clan-page .faction-contribute-form{grid-template-columns:minmax(0,1fr) 100px auto auto!important}
+ .ashen-clan-page .clan-member:has([data-clan-profile]) .actions{display:grid;grid-template-columns:repeat(3,minmax(74px,1fr));width:310px;max-width:100%}
+}
+.ashen-clan-page .faction-base-scene{container-type:inline-size}
+.ashen-clan-page .faction-base-scene .faction-plot-caption{translate:0 calc(var(--caption-shift,0px) * .5625)}
+@media(min-width:680px){
+ .ashen-clan-page .faction-base-log{display:grid;grid-template-columns:1fr 100px 165px;align-items:center}
+ .faction-base-log small{text-align:right}
+}
+.ashen-premium-shell .ashen-zone-253-journal.panel{background:var(--ashen-panel-preview-dark),var(--ashen-panel-preview-v1) center/cover,#222326!important}

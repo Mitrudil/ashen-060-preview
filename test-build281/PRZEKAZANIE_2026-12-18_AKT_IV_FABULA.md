@@ -1,0 +1,12 @@
+# ASHEN – Akt IV, fabuła główna (18.12.2026)
+- Kontynuacja Aktu III: Teren żyje i pozostaje w Ostoi, Nera wraca do drużyny zwiadowczej. V15: libfile_b524b23534a88191858c774076601c43.
+- Akt IV Martwy Sektor: sceny po pierwszym zwycięstwie w Starciach 31, 33, 35, 36, 39, 40:
+  - 31: Wewnętrzna brama · Ostatnie rozkazy
+  - 33: Tunel 8 · Głos zza ściany
+  - 35: Czarna Stacja · Powrót Karela
+  - 36: Echo-6 · Żołnierze bez wojny
+  - 39: Ostatnia warta · Cena potęgi
+  - 40: Strażnik Zero · Wrota Otchłani
+- Karel odnaleziony żywy w Czarnej Stacji (35), przyznaje się do podpisania szkodliwej umowy o wodzie, nie jest automatycznie rozgrzeszony. Dagan odprowadza go do Ostoi. Straż Źródeł chciała podporządkować osady poprzez kontrolę wodociągów i energii; używała starych urządzeń wojskowych i syntetycznych obrońców. Nadzór wymknął się spod kontroli, rozkazy pochodzą z Rdzenia Otchłani. Nie wiadomo, czy przywódca Straży kieruje nim nadal, czy stał się częścią rdzenia.
+- Po pokonaniu Strażnika Zero otwiera się droga do szybu Delta, Akt V. Finał ma rozwiązać kryzys Ostoi i główne zagrożenie bez zamykania możliwości przyszłych aktów.
+- 22 testy logiki zaliczone; nie zmieniano game.js, przeciwników, balansu, nagród ani samouczka. Brak testu w przeglądarce. Standardowy URUCHOM_SYNCHRONIZACJE.cmd oraz Ctrl+F5, cache 281-story-act4-20261218.

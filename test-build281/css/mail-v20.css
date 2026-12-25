@@ -1,0 +1,237 @@
+.ashen-mail-page{container-type:inline-size;min-width:0;scroll-margin-top:8px}
+.ashen-mail-page .ashen-mail-entry button.mail-row{display:grid;grid-template-columns:150px minmax(0,1.4fr) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:11px 14px;min-height:48px;white-space:normal;overflow-wrap:anywhere;font-size:15px}
+.ashen-mail-page .mail-row time{font-size:13px;color:#d4cbbd;font-weight:400}
+.ashen-mail-page .mail-row em{color:#c6e796;font:700 11px system-ui;text-transform:uppercase;margin-left:6px}
+.ashen-mail-page .mail-row [data-result]{font-size:14px}
+.ashen-mail-page .mail-row:hover{background:#eeb35e10}
+.mail20-selection:not([hidden]),.r20-own{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mail20-selection{margin-left:auto}
+.ashen-mail-page .actions{flex-wrap:wrap}
+.ashen-mail-page .mail20-detail .actions{margin:12px 0}
+.mail20-detail .actions button:first-child{margin-right:auto}
+.ashen-mail-page .ashen-mail-tools{margin:6px 0 12px}
+:is(.r20,.ashen-mail-page) [data-result="Zwycięstwo"]{color:#99e3b2}
+:is(.r20,.ashen-mail-page) [data-result="Porażka"]{color:#ffa093}
+:is(.r20,.ashen-mail-page) [data-result="Remis"]{color:#ffd283}
+.arena-report.r20{container-type:inline-size;min-width:0;overflow-wrap:anywhere}
+.r20-banner{position:relative;isolation:isolate;overflow:hidden;padding:22px clamp(14px,3cqi,34px);color:#e4ddce;font-size:14px;background:#141210;text-shadow:0 2px 6px #000}
+.r20-banner img,.r20-banner:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.r20-banner:after{content:'';background:linear-gradient(90deg,#090a0bf5,#100e0cd9 34%,#13100e18 85%);z-index:-1}
+.r20-banner small{color:#f3c686;text-transform:uppercase;letter-spacing:1.6px;font-weight:700}
+.r20 .r20-banner h3{margin:5px 0 8px;color:#ffe4b6;font:700 clamp(21px,3cqi,32px)/1.2 Georgia,serif}
+.r20-fold,.r20-own{border-block:1px solid #bf98554a;margin:12px 0;background:#100e0b42;padding:0 14px}
+.r20-fold>summary{color:#f4d296;cursor:pointer;font-weight:700;padding:12px 0}
+.r20-fold[open]{padding-bottom:12px}
+.r20-own{color:#bce9bf;padding-block:12px}
+.r20-own strong{color:#ffdc9d}
+.r20-item{color:#dfdbd1}
+.r20 .expedition-versus-grid h4{text-align:center;margin:10px}
+.r20 .expedition-team-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.r20 .expedition-enemy-portrait{width:100%;height:auto;border:none;border-radius:0;background:none;margin:0}
+.ashen-premium-shell .arena-report.r20 .arena-fighter-portrait img,.arena-report.r20 .arena-fighter-portrait img{display:block;width:min(100%,230px)!important;height:clamp(145px,26cqi,246px)!important;object-fit:contain!important;object-position:center!important;border:solid transparent 7px;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 fill stretch;border-radius:0;margin:auto;box-sizing:border-box}
+.r20 .arena-fighter-portrait small,.r20 .arena-round-damage,.r20 .arena-round-events p{font-size:13px}
+.r20 .arena-fighter-portrait strong{font:700 18px Georgia,serif;color:#ffdda9}
+.r20 :is(.arena-combat-table-wrap,.ashen-damage-table-wrap){overflow:auto;min-width:0;max-width:100%}
+.r20 .ashen-damage-table thead th{background:#342a20;color:#ffdfab}
+.r20 .arena-round-events p{padding:8px 0;margin:0}
+.r20 .arena-round-events :is(.critical,.skill){color:#ffd484}
+.r20 .arena-round-events .miss{color:#afcde4}
+.r20 .arena-round-card[open] .arena-round-expand{font-size:0}
+.r20 .arena-round-card[open] .arena-round-expand:after{content:'Zwiń';font-size:13px}
+@container(max-width:720px){
+ .ashen-mail-page .ashen-mail-entry button.mail-row{grid-template-columns:minmax(0,1fr) auto;padding:10px 6px;gap:5px;font-size:14px}
+ .ashen-mail-page .mail-row b{grid-area:2/1/3/-1}
+ .ashen-mail-page .mail-row time{grid-area:1/2;font-size:12px}
+ .ashen-mail-page .mail-row [data-result]{grid-column:1/-1}
+ .ashen-mail-page .mail-row [data-result]:empty{display:none}
+ .r20 :is(.expedition-versus-grid,.expedition-summary-tables){grid-template-columns:minmax(0,1fr)}
+ .r20 .arena-fighter-portraits{grid-template-columns:minmax(0,1fr) 21px minmax(0,1fr);gap:4px}
+ .r20 .arena-fighter-versus{font-size:14px}
+ .r20-banner:after{background:#090a0bb0}
+ .r20 .arena-round-card>summary{display:flex;flex-wrap:wrap;height:auto}
+ .r20 .arena-round-damage{order:3;flex:1 0 100%;white-space:normal}
+ .r20 :is(.arena-round-hp-grid,.expedition-round-health){grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:360px){
+ .ashen-mail-page .ashen-mail-entry button.mail-row{grid-template-columns:1fr}
+ .ashen-mail-page .mail-row time{grid-area:auto}
+ .ashen-mail-page .ashen-mail-tools{padding:6px;gap:4px}
+ .r20 .arena-final-hp{grid-template-columns:minmax(0,1fr)}
+ .r20 .expedition-team-grid{grid-template-columns:1fr}
+}
+.arena-report.r20 .arena-fighter-portrait img{padding:9px}
+.r20 .is-enemies .arena-fighter-portrait:only-child img{width:min(100%,268px)!important}
+.r20-item[data-quality="1"]{color:#97caff}
+.r20-item[data-quality="2"]{color:#d9a8ff}
+.r20-item[data-quality="3"]{color:#ffca76}
+.r20-item[data-quality="4"]{color:#ff9a89}
+@container(max-width:540px){
+ .r20 .arena-comparison-expanded{min-width:0}
+ .r20 :is(.arena-comparison-expanded,.ashen-damage-table) :is(td,th){padding:8px 4px;white-space:normal;font-size:12px}
+ .r20 .arena-comparison-expanded th:first-child{width:42%}
+ .r20 .r20-fold{padding-inline:6px}
+ .r20 .expedition-summary-tables,.r20 .expedition-summary-tables>div{min-width:0}
+ .r20.expedition-report table.arena-combat-table{display:block;min-width:0}
+ .r20.expedition-report thead,.r20.expedition-report tbody{display:block}
+ .r20.expedition-report thead tr:has(th+th){display:none}
+ .r20.expedition-report tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px;border-top:1px solid #fff2}
+ .r20.expedition-report tbody td{padding:3px;border:none}
+ .r20.expedition-report tbody td:first-child,.r20.expedition-report tbody td[data-stat="Przedmiot"]{grid-column:1/-1}
+ .r20.expedition-report tbody td[data-stat]:before{display:block;content:attr(data-stat);color:#e6c590;font-size:11px}
+ .r20 .arena-round-card>summary{justify-content:space-between}
+}
+.ashen-premium-shell.r20-public{width:min(1060px,96%);margin:20px auto;padding:10px;display:block}
+.r20-public h1{font:700 22px Georgia,serif;color:#f6cb90}
+.ashen-mail-page .v8-mail-tools .actions{margin:3px 0}
+.ashen-mail-page>.actions{margin-bottom:6px}
+.mail-row [data-mail-kind]{display:flex;align-items:center;gap:8px}
+.mail-row [data-mail-kind]>:first-child{width:28px;height:28px;flex:none}
+.r204-skull{display:block;background:url('../assets/ui-281/combat-v18.webp') 100% 100% /400% 200%;border-radius:50%}
+.r204-blades{width:24px;height:24px;flex:none;filter:drop-shadow(0 1px 2px #050403)}
+.r20 .arena-fighter-versus{display:grid;place-items:center;position:relative;background:url('../assets/ui-281/medalion.webp') center/contain no-repeat;aspect-ratio:1;width:90px;justify-self:center}
+.arena-fighter-versus .r204-blades{width:90%;height:auto;opacity:.67}
+.arena-fighter-versus b{position:absolute;font:bold 24px Georgia,serif;text-shadow:0 2px 3px #000,0 0 7px #000;color:#ffe4ad}
+.r20 .arena-fighter-portrait strong{font-size:21px}
+.r20 .arena-fighter-portrait small,.r20 .arena-round-damage{font-size:14px}
+.r20 :is(.arena-comparison-expanded,.ashen-damage-table){table-layout:fixed;font-size:14px}
+.r20 :is(.arena-comparison-expanded,.ashen-damage-table) th:first-child{width:34%;white-space:normal}
+.r20 :is(.arena-comparison-expanded,.ashen-damage-table) :is(td,th:not(:first-child)){text-align:center}
+.arena-report.r20,.r20 :is(.arena-round-card,.arena-final-hp>div,.arena-round-hp-grid>div,.arena-round-card-body,.arena-profile-weapons,.arena-round-card>summary,.r20-fold,.r204-tile,.r204-member){background:linear-gradient(115deg,#16141287,#0c0b09b8),var(--ashen-panel-preview-v1,#262421) center/cover!important;border-color:#785d3999;color:#ebe1d1}
+.arena-report.r20{padding:clamp(6px,1.3vw,16px);box-sizing:border-box}
+.r20 .arena-round-card>summary:hover,.r20 .r20-fold>summary:hover{color:#ffe1a3;filter:brightness(1.16)}
+.r20 .arena-final-hp>div,.r20 .arena-round-hp-grid>div{border-radius:5px}
+.r20 .r20-own{gap:9px;padding:8px 0;background:none}
+.r204-tile,.r20 .r20-item{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.r204-tile{padding:7px 12px;border:1px solid;border-radius:4px;flex:0 1 124px;font-size:12px}
+.r204-tile b{display:block;font:700 19px Georgia;color:#ffe1a7}
+.r204-tile img,.r20-item img{width:36px;height:36px;object-fit:contain}
+.r20 .r20-item{font-weight:bold;font-size:14px}
+.r20-item img{background:#12100e;border:1px solid currentColor;border-radius:5px;padding:3px}
+.r204-tip{cursor:help;display:inline-flex;align-items:center}
+.r204-tip:focus-visible{outline:2px solid #ffc777;outline-offset:2px}
+#r204-preview{position:fixed;z-index:2147483640;padding:10px 14px;max-width:min(315px,90vw);box-sizing:border-box;background:#181614;color:#ffe2ae;border:1px solid #ad8954;box-shadow:0 8px 22px #000a;pointer-events:none;text-align:center;overflow-wrap:anywhere;font-size:14px}
+#r204-preview img{display:block;width:min(180px,55vw);height:min(180px,46vh);object-fit:contain;margin:0 auto 8px}
+.r20 .expedition-versus-grid{grid-template-columns:minmax(0,1fr) minmax(245px,29%);gap:18px;align-items:start}
+.r20 .expedition-versus-grid:has(.is-enemies article+article){grid-template-columns:1fr 1fr}
+.r20 .r204-roster{min-width:0;text-align:center}
+.r204-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:7px}
+.r204-member{display:flex;align-items:center;text-align:left;gap:8px;padding:7px;border:1px solid;border-radius:4px}
+.r204-member>div{flex:1;min-width:0}
+.r204-photo{width:56px;height:68px;overflow:hidden;flex:none;display:block;background:#14120f;border:1px solid #866e49;border-radius:4px}
+.r204-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.75);transform-origin:50% 0}
+.r204-member strong{font:700 16px Georgia;color:#ffe1a7}
+.r204-member small{display:block;margin:3px 0;color:#d9cdb7;font-size:12px}
+.r204-member span{font-size:13px;font-weight:bold}
+.r204-member .arena-health-track{height:5px;margin:4px 0}
+.r204-roster:not(.expanded) article:nth-child(n+10),.r204-roster:not(.expanded) button span+span,.r204-roster.expanded button span:first-child,.r204-roster button.r204-rest:not(.has-more){display:none}
+.r204-rest{margin-top:8px}
+.r204-stats>div{line-height:1.75;font-size:14px}
+.r20 .expedition-round-health>div:first-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:6px}
+.r20 .expedition-round-health h5{grid-column:1/-1}
+.r20 .expedition-round-bar{margin:0;min-width:0}
+.r20 .arena-round-events{max-height:360px}
+.r204-health summary{color:#e5c494;cursor:pointer;padding:7px 0}
+.r20 .arena-fighter-portrait.is-enemy:only-child .expedition-enemy-portrait img{height:clamp(195px,28cqi,264px)!important}
+@container(min-width:851px){
+ .r204-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .r204-grid:not(:has(article:nth-child(3))){grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr))}
+ .expedition-versus-grid:has(.is-enemies article+article) .r204-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.r204-hit{display:grid;grid-template-columns:1fr 1fr .85fr;align-items:center;gap:8px;padding:6px 8px;font-size:14px;border-bottom:1px solid #b7975a33}
+.r204-hit b{display:flex;gap:8px;align-items:center}
+.r204-hit>strong,.r204-head span:last-child{text-align:right}
+.r204-head{position:sticky;top:0;background:#332a1f;color:#f5d399;font-size:13px;z-index:1}
+.r204-hit.dealt strong{color:#91dbae}
+.r204-hit.received strong{color:#ffa18d}
+.r20 .arena-round-events .skill{color:#d8aaff}
+.r20 .arena-round-events .critical strong{color:#ffd484}
+.r20 .arena-round-events .miss strong{color:#afcde4}
+@container(max-width:850px){
+ .r20 .expedition-versus-grid,.r20 .expedition-versus-grid:has(.is-enemies article+article){grid-template-columns:minmax(0,1fr)}
+ .r204-roster:not(.expanded) article:nth-child(n+4){display:none}
+ .r204-roster button.r204-rest:not(.has-more){display:inline-flex}
+ .r20 .arena-fighter-versus{width:46px}
+ .arena-fighter-versus b{font-size:15px}
+ .r20 .arena-fighter-portraits{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr)}
+}
+@container(max-width:540px){
+ .r20 .arena-fighter-portrait strong{font-size:16px}
+ .r20 .arena-fighter-portrait small{font-size:12px}
+ .r20 .r20-own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .r20-own>strong,.r20-own>.r20-item{grid-column:1/-1}
+ .r204-tile{padding:4px;gap:3px;flex-wrap:wrap;justify-content:center;text-align:center}
+ .r204-tile img{width:22px;height:22px}
+ .r204-hit{grid-template-columns:minmax(0,1fr) auto;font-size:13px;gap:2px;padding:8px 1px}
+ .r204-hit>span{grid-row:2;grid-column:1;color:#c5baa9;padding-left:28px}
+ .r204-hit>span:before{content:'→ '}
+ .r204-hit>strong{grid-row:1/3;grid-column:2;max-width:85px}
+ .r204-head{display:none}
+ .r204-hit .r204-blades{width:20px}
+ .r20 .arena-round-card-body{padding:6px}
+}
+
+/* V20.5 • Czytelność raportów */
+.r204-hit .r204-tip{width:38px;height:34px;justify-content:center;flex:none;background:#100f0daa;border:1px solid #a87d424d;border-radius:4px}
+.r204-hit .r204-tip img{width:100%;height:100%;object-fit:contain}
+.r204-hit .r205-claw{width:25px;height:25px}
+.r204-hit .r204-tip:hover{border-color:#e3b46b}
+#r204-preview.r205-weapon img{width:min(170px,50vw);height:min(130px,32vh)}
+.r205-reward-values{margin-top:7px;line-height:1.55;color:#b4e8bd}
+.r205-compare,.r20 .expedition-summary-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.r205-compare>div{border:1px solid #665238;border-radius:6px;overflow:hidden}
+.r205-compare h5{margin:0;padding:7px 12px;background:#31291e;color:#ffe0ac;font-size:14px}
+.r205-start{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:8px 12px;align-items:center;font-size:13px;border-top:1px solid #e8c17820}
+.r205-start small{color:#d5c2a8}
+.r204-stats h4{margin:16px 0 8px}
+.r20 .expedition-summary-tables{margin-top:0}
+.r20 .expedition-summary-tables :is(th,td){padding:8px 6px;text-align:center;overflow-wrap:normal;white-space:nowrap;font-size:13px}
+.r20 .expedition-summary-tables :is(th,td):first-child{padding-left:12px;text-align:left;overflow-wrap:anywhere;white-space:normal;width:100%}
+.r20 .expedition-summary-tables th[colspan]{font-size:14px;color:#ffe0ac}
+@container(max-width:1060px){
+ .r20 .expedition-summary-tables{grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:815px){
+ .r205-compare{grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:540px){
+ .r205-start{grid-template-columns:minmax(0,1fr) auto;gap:2px}
+ .r205-start b{grid-column:1/-1}
+ .r204-hit .r204-tip{width:28px;height:28px}
+ .r204-hit>span{padding-left:36px}
+ .r20 .expedition-summary-tables :is(th,td),.r20 .expedition-summary-tables td:first-child{padding:3px;text-align:left;white-space:normal}
+ .r20 .expedition-summary-tables th[colspan]{display:block;padding:7px 10px}
+ .r20 .expedition-summary-tables thead tr:first-child{display:block}
+}
+@container(min-width:851px){
+ .r20 [data-size="small"]:has([data-count="1"]):not(:has(.is-enemies article+article)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .r20 [data-size="small"]:has([data-count="2"]):not(:has(.is-enemies article+article)){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-grid{grid-template-columns:repeat(auto-fit,minmax(0,1fr));display:flex;justify-content:space-evenly;gap:12px}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-member{flex:1;min-width:0;max-width:275px;flex-direction:column;text-align:center;border:0;padding:0;background:none!important}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-photo{width:100%;height:clamp(210px,25cqi,264px);padding:7px;box-sizing:border-box;border:7px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 fill stretch;border-radius:0}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-photo img{transform:none;object-fit:contain;object-position:center}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-member>div{width:100%;line-height:1.25}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-member strong{font-size:20px}
+ .r20 [data-size="small"]:not(:has(.is-enemies article+article)) .r204-member small{font-size:14px;margin:6px 0}
+ .r20 [data-size="medium"] .r204-member{flex-direction:column;text-align:center;gap:3px}
+ .r20 [data-size="medium"] .r204-photo{width:80px;height:78px}
+ .r20 [data-size="medium"] .r204-member>div{width:100%}
+}
+
+
+/* V20.6 */
+.r20 .r206-foes{position:relative;min-width:0}
+.r20 .r206-foes>.arena-fighter-versus{margin:8px auto}
+.r20 .r206-enemy-hp{width:min(100%,264px);margin:0 auto;font-size:14px;font-weight:700;text-align:center}
+.r20 .r206-enemy-hp .arena-health-track{height:5px;margin:4px 0}
+.r20 .r206-enemy-hp .arena-health-track>span.is-enemy{background:linear-gradient(90deg,#975441,#e09c60)}
+.r20 .r204-hit .r204-tip img{filter:brightness(1.32)}
+.r20 .r206-dealt{color:#99e3b4}
+.r20 .r206-taken{color:#ffac91}
+.r20 .arena-round-damage>span{display:inline-block}
+@container(min-width:851px){
+ .r20 .expedition-versus-grid{column-gap:9cqi}
+ .r20 .r206-foes>.arena-fighter-versus{position:absolute;width:7cqi;left:-8cqi;top:calc(38px + min(12.5cqi,132px));transform:translateY(-50%);margin:0}
+}
+
+.ashen-mail-page .mail-row .mail-round-count{display:inline-block;margin-left:6px;color:#cebea5;font:400 13px/1.4 system-ui}
+.ashen-mail-page button[data-online-mail-read-all]{max-width:100%;white-space:normal;height:auto;min-height:44px}

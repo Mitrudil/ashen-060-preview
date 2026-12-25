@@ -2,14 +2,14 @@
 #ashen-tour-root{position:fixed;inset:0;z-index:2147482000;pointer-events:none}
 .ashen-tour-shade{position:fixed;background:rgba(0,0,0,.79);pointer-events:auto}
 .ashen-tour-ring{position:fixed;border:2px solid #d5ab62;box-shadow:0 0 0 3px rgba(201,150,76,.18),0 0 28px rgba(243,172,78,.68);border-radius:6px;pointer-events:none}
-.ashen-tour-dialog{position:fixed;box-sizing:border-box;pointer-events:auto;max-height:calc(100dvh - 24px);overflow:auto;padding:21px 23px;color:#e7dbc8;background:#111719 url('../assets/ui-281/panel-metal.webp') center / 420px auto repeat;border:2px solid #8e6e45;border-radius:8px;box-shadow:inset 0 0 0 3px #241b14,0 13px 55px #000}
+.ashen-tour-dialog{position:fixed;box-sizing:border-box;pointer-events:auto;max-height:calc(100dvh - 24px);overflow:auto;padding:21px 23px;color:#e7dbc8;background:linear-gradient(155deg,rgba(13,16,15,.94),rgba(17,18,16,.96)),url('../assets/ui-281/panel-metal.webp') center / cover no-repeat;border:2px solid #98784c;border-radius:8px;box-shadow:inset 0 0 0 3px #241b14,0 13px 55px #000}
 .ashen-tour-kicker{display:block;color:#deb57d;font-size:12px;letter-spacing:.14em;font-weight:800}
 .ashen-tour-dialog h3{margin:8px 0 12px;color:#f0d6aa;font-size:clamp(19px,2.1vw,25px);line-height:1.2}
 .ashen-tour-dialog p{color:#e1dbcd;font-size:15px;line-height:1.6;margin:0 0 17px}
 .ashen-tour-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
-.ashen-tour-controls button{font:inherit;min-height:44px;padding:10px 15px;cursor:pointer;border:1px solid #9a7a4c;border-radius:4px;color:#f9e3be;background:#3f2a1c}
-.ashen-tour-controls .ashen-tour-next{background:#714a24;font-weight:750}
-.ashen-tour-controls .ashen-tour-skip{background:#111719;color:#c9c1b2}
+.ashen-tour-controls button{font:700 13px/1.1 Georgia,serif;text-shadow:0 2px 3px #000;min-height:48px;padding:8px 18px;cursor:pointer;border:12px solid transparent;border-image-source:url('../assets/ui/buttons-v121/normal.webp');border-image-slice:60 105 60 105 fill;border-image-width:12px 16px;border-image-repeat:stretch;border-radius:0;color:#f5ddaf;background:transparent}
+.ashen-tour-controls .ashen-tour-next{font-weight:800;border-image-source:url('../assets/ui/buttons-v121/selected.webp')}
+.ashen-tour-controls .ashen-tour-skip{color:#c9c1b2}
 .ashen-tour-task{font-weight:750;color:#c9aa76;line-height:1.35;font-size:13px;margin-right:auto}
 .ashen-tour-controls button:focus-visible{outline:2px solid #f3cb83;outline-offset:3px}
 @media(max-width:720px){.ashen-tour-dialog{padding:14px 16px}.ashen-tour-dialog p{font-size:14px}}
@@ -18,4 +18,75 @@
 .ashen-nav-button.ashen-tutorial-locked{opacity:.42;filter:grayscale(.8);cursor:not-allowed}
 .ashen-nav-button.ashen-tutorial-locked:hover{filter:grayscale(.8);transform:none}
 .ashen-nav-button.ashen-tutorial-locked .ashen-nav-text::after{content:' · zamknięte';font-size:.77em;opacity:.8}
-.ashen-tour-later{background:#24302a!important;color:#d9d4c6!important;border-color:#586c5a!important}
+
+.ashen-tour-controls button:hover{border-image-source:url('../assets/ui/buttons-v121/hover.webp');filter:brightness(1.09)}
+.ashen-tour-controls button:active{border-image-source:url('../assets/ui/buttons-v121/pressed.webp')}
+.ashen-tour-dialog{font-family:var(--ashen-ui-font,Georgia),Georgia,serif}
+
+/* V6: niezależna typografia bez poziomych belek grafiki przechodzących przez napisy. */
+.ashen-tour-dialog{isolation:isolate;min-width:0;max-width:calc(100vw - 24px);background-clip:padding-box;box-shadow:inset 0 0 0 3px #241b14,0 13px 55px #000}
+.ashen-tour-dialog h3{margin:11px 0 17px;line-height:1.32;font-size:clamp(19px,2vw,24px);overflow-wrap:break-word}
+.ashen-tour-dialog p{line-height:1.65;margin:0 0 22px;overflow-wrap:break-word}
+.ashen-tour-controls{padding-top:12px;border-top:1px solid rgba(187,151,92,.42);gap:8px}
+.ashen-tour-controls button{white-space:normal}
+@media(max-width:720px){.ashen-tour-dialog h3{font-size:19px}.ashen-tour-controls button{flex:1 1 120px}.ashen-tour-dialog p{font-size:14px}}
+
+/* V7: pewny układ tekstu ponad graficzną ramką. Belki z panel-metal.webp
+   są dekoracją OBRZEŻA, nie tłem pod akapitami. */
+#ashen-tour-root .ashen-tour-dialog{
+  position:fixed;display:flex;flex-direction:column;align-items:stretch;
+  box-sizing:border-box;min-width:0;width:min(470px,calc(100vw - 28px));
+  max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);
+  padding:31px 32px 25px;overflow-x:hidden;overflow-y:auto;
+  isolation:isolate;border:2px solid #98784c;border-radius:5px;
+  background:#101515 url('../assets/ui-281/panel-metal.webp') center / cover no-repeat;
+  color:#e7dbc8;box-shadow:inset 0 0 0 3px #241b14,0 13px 55px #000;
+  font-family:var(--ashen-ui-font,Georgia),Georgia,serif;
+}
+#ashen-tour-root .ashen-tour-dialog::before{
+  content:'';position:absolute;inset:10px;z-index:0;pointer-events:none;
+  background:linear-gradient(155deg,#151b1b 0%,#101514 100%);
+  border:1px solid rgba(146,109,66,.5);border-radius:1px;
+}
+#ashen-tour-root .ashen-tour-dialog > *{
+  position:relative;z-index:1;flex-shrink:0;min-width:0;
+}
+#ashen-tour-root .ashen-tour-kicker{
+  display:block;margin:0 0 11px;padding:0;
+  color:#d5b17b;font:800 11px/1.5 Georgia,serif;
+  letter-spacing:.12em;overflow-wrap:anywhere;
+}
+#ashen-tour-root .ashen-tour-dialog h3{
+  display:block;margin:0 0 17px;padding:0;
+  color:#f0d6aa;font-size:clamp(19px,2vw,24px);
+  font-weight:800;line-height:1.35;letter-spacing:0;
+  overflow-wrap:break-word;word-break:normal;
+}
+#ashen-tour-root .ashen-tour-dialog p{
+  display:block;margin:0 0 22px;padding:0;
+  color:#e1dbcd;font-size:15px;font-weight:400;
+  line-height:1.65;overflow-wrap:break-word;word-break:normal;
+}
+#ashen-tour-root .ashen-tour-controls{
+  display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;
+  gap:9px;margin:0;padding:16px 0 0;min-width:0;
+  border-top:1px solid rgba(187,151,92,.5);
+}
+#ashen-tour-root .ashen-tour-controls button{
+  display:inline-flex;align-items:center;justify-content:center;
+  box-sizing:border-box;flex:0 1 auto;min-width:125px;min-height:47px;
+  max-width:100%;margin:0;padding:7px 12px;
+  font:700 12px/1.3 Georgia,serif;text-align:center;
+  white-space:normal;overflow-wrap:break-word;
+}
+#ashen-tour-root .ashen-tour-task{margin:0 auto 0 0;padding:0;font:700 13px/1.45 Georgia,serif}
+@media(max-width:720px){
+ #ashen-tour-root .ashen-tour-dialog{padding:27px 24px 20px}
+ #ashen-tour-root .ashen-tour-dialog h3{font-size:20px;line-height:1.32}
+ #ashen-tour-root .ashen-tour-dialog p{font-size:14px;line-height:1.57}
+ #ashen-tour-root .ashen-tour-controls{justify-content:stretch;gap:6px}
+ #ashen-tour-root .ashen-tour-controls button{flex:1 1 120px;min-width:0}
+}
+
+/* Podpowiedź nie blokuje nawigacji do poznanych ekranów. */
+#ashen-tour-root .ashen-tour-shade{pointer-events:none}
