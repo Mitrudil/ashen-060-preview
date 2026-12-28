@@ -156,3 +156,31 @@
 @media(max-width:1100px){
  .ashen-premium-shell .ashen-zone-239.zone-v23-active > .ashen-zone-narrative.zone-story-illustrated{grid-template-columns:minmax(0,1fr);gap:16px}
 }
+
+/* V23.8: a compact, always visible fight result and a separate native report dialog. */
+.ashen-zone-239 .zone-battle-overview{
+ margin:14px 0 0;padding:12px 14px;background:#1a2224;border:1px solid #80633b80;border-radius:5px;min-width:0;
+}
+.ashen-zone-239 .zone-battle-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ashen-zone-239 .zone-battle-heading h4{margin:0;color:#eddbc0;font-size:16px}
+.ashen-zone-239 .zone-battle-enemy{font-weight:600;margin:6px 0 12px;color:#eddbc0;overflow-wrap:anywhere}
+.ashen-zone-239 .zone-battle-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:8px}
+.ashen-zone-239 .zone-battle-stats>div{min-width:0;text-align:center;padding:7px 4px;background:#141a1c;border-radius:4px}
+.ashen-zone-239 .zone-battle-stats dt{font-size:11px;color:#b9c3c4;overflow-wrap:anywhere}
+.ashen-zone-239 .zone-battle-stats dd{margin:3px 0 0;color:#f1d29e;font-weight:700;font-size:20px;line-height:1.2}
+.ashen-zone-239 .zone-battle-effect{margin:10px 0 9px;line-height:1.45}
+.ashen-zone-239 .zone-battle-overview button{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+.ashen-zone-239 .zone-battle-dialog{
+ box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(860px,calc(100% - 24px));max-width:calc(100% - 24px);
+ max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;
+ color:#f0e2d0;background:#252829;padding:22px;border:solid transparent;border-width:11px 15px;
+ border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 stretch;
+ box-shadow:0 12px 40px #000b;text-align:left;overflow-wrap:anywhere;
+}
+.ashen-zone-239 .zone-battle-dialog:not([open]){display:none!important}
+.ashen-zone-239 .zone-battle-dialog::backdrop{background:rgba(5,8,9,.83)}
+.ashen-zone-239 .zone-battle-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #80633b70}
+.ashen-zone-239 .zone-battle-dialog-head h2{margin:0 0 6px;font-size:clamp(22px,3vw,30px)}
+.ashen-zone-239 .zone-battle-dialog-head p{margin:0}
+.ashen-zone-239 .zone-battle-dialog .report{margin:0 0 4px;padding:8px 10px;background:#161d20;border-left:2px solid #80633b}
+@media(max-width:480px){.ashen-zone-239 .zone-battle-dialog{padding:10px;border-width:8px 10px}.ashen-zone-239 .zone-battle-overview{padding:10px}.ashen-zone-239 .zone-battle-stats{gap:4px}.ashen-zone-239 .zone-battle-stats dd{font-size:18px}}

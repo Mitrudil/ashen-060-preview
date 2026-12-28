@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-12. Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V23.8 (zmiana UI Strefy Anomalii, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -63,6 +63,8 @@
 - V23.7: Marcin zaakceptował układ sceny: ilustracja po lewej, treść, decyzje A/B/C lub obowiązkowe starcie po prawej, na wąskim ekranie jedna kolumna. Raport końcowy V23.6 zaakceptowany bez dalszych zmian układu.
 - **ODŁOŻONE (28.12.2026):** Marcin chciałby docelowo zmieniających się ilustracji wraz z przebiegiem scen, w tym osobnych wizerunków przeciwników przy starciach. Pomysł po obecnym etapie dopracowywania zakładek; nie generować teraz nowych grafik (czas/moc obliczeniowa). Aktualnie pozostaje jedna ilustracja na historię, przyszłe motywy/portrety nie powinny zdradzać przeciwników przed ich ujawnieniem. Dokładna liczba i zakres później do ustalenia.
 
+- **V23.8:** po screenach tester281.370–372 Marcin zaakceptował układ V23.7, ale walka była zbyt ukryta. Podsumowanie wyniku, przeciwnika, rund i obrażeń w prawej kolumnie aktywnej sceny po starciu oraz raportu końcowego. Pełne statystyki i przebieg w niezależnym oknie, bez rozwijania długiej listy pod sceną. Pokazać rzeczywiste znaczenie wyniku dla szansy na artefakt i nagród (w próbie wyłącznie ślad). Bez zmiany samych formuł.
+
 ## 7. Fabuła i bossowie — ZATWIERDZONE / DO WERYFIKACJI W KODZIE
 - Wspólny pięcioaktowy świat; Starcia, Anomalie i Ekspedycje opowiadają różne wątki/odwiedzają inne lokacje; postęp rozdziałami w Starciach i Anomaliach.
 - Katalog docelowy: 30 bossów ekspedycji, po 6 na akt.
@@ -118,8 +120,8 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
-- V23.7: raport V23.6 zaakceptowany na screenach tester281.368–369; po synchronizacji ocenić nowy układ decyzji w aktywnej scenie, dziennik nadal do oceny. Dynamiczne grafiki scen i portrety przeciwników odłożone na późniejszy etap.
-- Aktualny priorytet V23.5 (28.12.2026): końcowa synchronizacja i ocena wizualna całej Strefy Anomalii, następnie ewentualne poprawki wybranych ilustracji; nie przechodzić do Starć bez tej oceny. Nie rozszerzać katalogu do 60 historii bez zatwierdzenia, balans nadal odłożony.
+- V23.8: układ V23.7 zaakceptowany (tester281.370–372); po synchronizacji ocenić nowy jawny wynik walki w scenie 5 i raporcie oraz otwieranie/zamykanie pełnego raportu. Dziennik nadal do oceny. Dynamiczne grafiki scen i portrety przeciwników odłożone na późniejszy etap.
+- Aktualny priorytet V23.8 (28.12.2026): końcowa synchronizacja i ocena wizualna całej Strefy Anomalii, następnie ewentualne poprawki wybranych ilustracji; nie przechodzić do Starć bez tej oceny. Nie rozszerzać katalogu do 60 historii bez zatwierdzenia, balans nadal odłożony.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
 2. Przetestować wszystkie 10 gatunków; zatwierdzić grafiki nowej szóstki oraz wartości premii.
 3. Połączyć Sowę milczenia z systemem Wywiadu, Warana skażenia z mechanikami Anomalii; audyt poziomowania i Legowiska.
@@ -1088,3 +1090,9 @@
 - Marcin zaakceptował propozycję po screenach tester281.368–369. Zamiast osobnej ramki pod ilustracją przeniesiono decyzje A/B/C i w scenie obowiązkowego starcia ten sam przycisk walki do prawej kolumny pod opisem. Jedna ramka, pełny kadr 16:9 zachowany. Kompaktowe przyciski ze wspólną grafiką, zawijanie dłuższych etykiet, jedna kolumna na węższym ekranie (do 1100 px). Raport końcowy i dziennik niezmienione. Bez zmian mechaniki, atrybutów, stanu, nagród i ścieżek grafik.
 - Zatwierdzony kierunek na później: grafiki zmieniające się w trakcie historii, w tym przeciwnik w momencie starcia; nie generować nowych teraz ze względu na czas i moc obliczeniową. Zachować obecne 36 obrazów jako okładki i fallback. Zakres nowych ilustracji do ustalenia; bez rozbudowy katalogu do 60 i bez balansu.
 - Kontrola Node: 720 pełnych deterministycznych sesji identyczne; render 216 stanów aktywnych wszystkich 36 historii, 3 decyzje lub przycisk walki w obrębie właściwej kolumny, menu i wszystkie 36 raportów końcowych identyczne HTML, CSS delimitery i składnia JS poprawne. Nie sprawdzono geometrii w przeglądarce lokalnej (brak binarnego Chromium) ani chmury. Po synchronizacji i Ctrl+F5 na dotychczasowym adresie użytkownik zweryfikuje układ; nie wysyłać nowego linku przy każdej wersji. Praca na feature/tutorial-odkrywanie-v4.
+
+
+### 2026-12-28 — Build 281 V23.8 — widoczny wynik starcia w Strefie
+- Marcin: „super to już wygląda, tylko ta walka taka ukryta i w sumie jakby była bezsensowna trochę, może krótki raport też warto dać po prawej, a możliwość otwarcia dużego raportu osobno?”. Akceptacja dotychczasowego układu V23.7. W scenie 5 po rozstrzygnięciu starcia, przed decyzjami, oraz w prawej kolumnie raportu końcowego dodano kartę Wynik walki: przeciwnik, zwycięstwo/porażka, rundy, zadane i otrzymane obrażenia, informacja o wpływie wyniku i przycisk Zobacz pełny raport. Usunięto dawne zwijane duplikaty. Duża ilustracja 16:9 zachowana. Pełny raport w natywnym dialogu z istniejącą tabelą walki oraz zapisanym przebiegiem, zamykany przyciskiem lub Esc. Statystyki z zapisanego damageSummary, starsze dane z logu; gdy brak danych — kreska. Brak ponownego rozstrzygania.
+- Sprawdzono istniejące formuły: wynik walki wpływa na fabularny ślad artefaktu, rzeczywistą szansę artefaktu, złom i PD; w próbie wyłącznie ślad, bez nagród. Nie zmieniano formuł, losowań, mechaniki, zapisów ani grafik. Portrety przeciwników i zmieniające się ilustracje scen odłożone; balans i rozszerzenie do 60 historii również.
+- Testy: 720 deterministycznych sesji V23.7 vs V23.8 identyczne; 144 renderowania aktywnej sceny i końcowego raportu (wszystkie 36 historii, zwycięstwo/porażka), struktura DOM, 72 przypadki starszych zapisów/braku statystyk, pojedynczy modal i symulacja delegowanego otwierania/zamykania, składnia JS i nawiasy CSS poprawne. Nie sprawdzono fizycznego renderowania i obsługi klawiatury w przeglądarce lokalnej ani chmury. Do końcowej oceny po standardowej synchronizacji i Ctrl+F5 na dotychczasowym adresie. Nie publikować main, nie instalować unikatów Etap10, nie przechodzić do kolejnej zakładki bez akceptacji Strefy.
