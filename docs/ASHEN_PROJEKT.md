@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V24 (Starcia, do oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V24.1 (Starcia, do oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1134,3 +1134,9 @@
 - Raport pokazuje portrety, końcowe PŻ, nagrody i podsumowanie przed szczegółami. Bilans obrażeń jest neutralny. Pominięto szacowane atrybuty wroga. Escape zamyka raport.
 - Zwijana historia udostępnia do 40 zapisów po 10 na stronę. Filtry wyników zachowują oryginalny indeks raportu.
 - Sprawdzono składnię JS, generowanie widoków 50 etapów i powtórek, filtry, strony, tryb testowy oraz zgodność kodu walki i rozliczeń. Po synchronizacji sprawdzić w przeglądarce układ na desktopie i telefonie, przewijanie, zamykanie raportu oraz przejście do fabuły po bossie.
+
+## 28.12.2026 — Build 281 V24.1 — karta przeciwnika
+
+- Po ocenie V24 Marcin odrzucił grube ramki parametrów i osobny kafelek przygotowania. Sześć parametrów korzysta z wąskiej ramki readout-metal-v128 o stałej grubości. Panel postępów zajmuje pierwsze miejsce w prawej kolumnie i pełną szerokość pod kartą na węższych ekranach.
+- Zasady pozostają pod „i”, ekwipunek w nawigacji. Bez zmian mechaniki. Pozostałe propozycje dotyczące rozdziałów, historii i statystyk odłożone do osobnej decyzji.
+- Do weryfikacji po synchronizacji wygląd ramek i układ na telefonie.

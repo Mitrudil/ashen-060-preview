@@ -17,7 +17,7 @@
 .arena24 .arena-enemy-card{grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:18px}
 .arena24 .arena-portrait-wrap{width:100%;align-self:center}
 .arena24 .arena-enemy-details,.arena24 .arena-sidebar,.arena24 .arena-note{min-width:0;overflow-wrap:anywhere}
-.ashen-premium-shell .arena24 .arena-screen .arena-stat-grid>div{background:url('../assets/ui-281/stat-metal-v128.webp') center/100% 100% no-repeat!important;border:none;text-align:center;padding:13px 6px;min-width:0}
+.ashen-premium-shell .arena24 .arena-screen .arena-stat-grid>div{background:none!important;border:solid transparent;border-width:5px 10px;border-image:url('../assets/ui-281/readout-metal-v128.webp') 26 58 fill stretch;border-radius:0;text-align:center;padding:8px 2px;min-width:0}
 .arena24 .arena-stat-grid span{color:#e2c697;font-weight:bold}
 .arena24 .arena-stat-grid strong{font:700 19px Georgia}
 .arena24 .arena-enemy-actions button,.arena24 .arena-note button{max-width:100%;white-space:normal}
@@ -39,12 +39,12 @@
 @media(min-width:901px){.arena24 .arena-chapter-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:1200px){
 .arena24 .arena-layout{grid-template-columns:1fr}
-.arena24 .arena-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.arena24 .arena-sidebar{grid-template-columns:minmax(0,1fr)}
 .arena24 .a24-row{grid-template-columns:minmax(0,1fr) auto;gap:6px}
 .arena24 .a24-row button{grid-area:1/2/3/3}
 }
 @media(max-width:760px){
-.arena24 .arena-enemy-card,.arena24 .arena-sidebar{grid-template-columns:minmax(0,1fr)}
+.arena24 .arena-enemy-card{grid-template-columns:minmax(0,1fr)}
 .arena24 .arena-portrait-wrap{max-width:430px;justify-self:center}
 .arena24 .arena-hero{display:flex;flex-direction:column;align-items:stretch}
 .arena24 .arena-progress{min-width:0}
