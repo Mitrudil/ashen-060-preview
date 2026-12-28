@@ -310,7 +310,7 @@ function resonatorPanel(session,now=Date.now()){
 }
 const ZONE_REGION_ART=['martwy-las','zlamany-wiadukt','kordon-skazenia','pekniete-archiwum','serce-anomalii'];
 // Individually illustrated stories; other regions retain their existing layouts until illustrated.
-const STORY_ART_V233=new Set(["dom-pod-korzeniami", "dzwony-z-mchu", "ogrod-ze-szkla", "ostatni-sygnal", "ostatni-ul", "polowanie-na-echo", "siedem-latarni", "stacja-ostatniej-zmiany", "studnia-bez-dna", "wilczy-szept", "zielony-deszcz", "zolte-okno"]);
+const STORY_ART_V233=new Set(["archiwum-pod-asfaltem", "czarny-autobus", "deszcz-zelaza", "dom-pod-korzeniami", "dzwony-z-mchu", "kontener-osiemnasty", "konwoj-widm", "most-niewidzialnych", "most-przez-sen", "ogrod-ze-szkla", "ostatni-sygnal", "ostatni-ul", "podziemny-tunel", "polowanie-na-echo", "rdzawy-kurhan", "siedem-latarni", "stacja-ostatniej-zmiany", "studnia-bez-dna", "syreny-z-pustki", "wagon-nad-przepascia", "wieza-sygnalowa", "wilczy-szept", "zielony-deszcz", "zolte-okno"]);
 function storyArtUrl(id){return STORY_ART_V233.has(id)?'./assets/ui-281/anomaly-stories-v233/'+id+'.webp':null;}
 function storyArt(story,cls='zone-story-art'){const url=storyArtUrl(story.id);return url?`<img class="${cls}" src="${url}" alt="Ilustracja historii: ${esc(story.title)}" width="960" height="540" decoding="async">`:'';}
 function regionImage(i){return './assets/ui-281/anomaly-regions-v131/'+ZONE_REGION_ART[i]+'.webp';}
