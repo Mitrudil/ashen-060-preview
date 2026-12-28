@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V23.12 (korekta ilustracji Most przez sen, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V23.13 (fikcyjne oznaczenia kolejowe, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1121,3 +1121,8 @@
 ## 28.12.2026 — V23.12: Most przez sen
 - ZATWIERDZONE: Marcin wybrał pierwszą poprawioną ilustrację pustych śpiworów, zachowującą naturalną sylwetkę niewidzialnego śpiącego i czytelne puste otwory. Druga wersja odrzucona. Źródło: Biblioteka libfile_65401075b5548191bf4432a1a4719d95. Czarny autobus pozostaje bez zmian: papierowi pasażerowie zgodni z fabułą.
 - Podmiana jednej ilustracji WebP 960×540 i indywidualny parametr cache; bez zmiany mechaniki, pozostałych grafik, fabuły i nagród. Do weryfikacji wizualnej po standardowej synchronizacji.
+
+
+## 28.12.2026 — V23.13: tożsamość geograficzna i tabliczka Wagon nad przepaścią
+- ZATWIERDZONE: polskie napisy i środkowo-wschodnioeuropejska architektura pozostają, świat ma fikcyjną geografię. Unikać rzeczywistych nazw państw, miast, przedsiębiorstw i instytucji oraz rzeczywistych flag/godeł. Stosować spójne fikcyjne nazwy i znaki, np. KSR – Koleje Sieci Regionalnej, dawna kolej sprzed Upadku. W przyszłości powtarzać znak w odpowiednich lokacjach. Istniejące grafiki z realnymi oznaczeniami przeglądać i korygować punktowo przy przeglądzie zakładek; bez całościowej regeneracji.
+- Wagon nad przepaścią: wyłącznie kosmetyczna korekta oznaczenia PKP na KSR, mechanika i fabuła bez zmian. Do wizualnej oceny po synchronizacji.
