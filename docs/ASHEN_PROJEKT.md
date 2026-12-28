@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V25.2 (kadr PvP). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V25.3 (czytelność PvP). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1188,3 +1188,9 @@
 ## 28.12.2026 — Build 281 V25.2 — kadr PvP
 - Po screenie 406 Marcin uznał sylwetki V25.1 za za małe. Powiększenie obrazu o 35% na komputerze (15% do 700 px), stałe proporcje, kotwica po prawej i środku w pionie, maska przy tekście jak poprzednio. W kadrze źródłowym 1500×500 mieści się zakres pionowy ok. 65–435 px, sylwetki ok. 105–418 px. Zmiana wyłącznie CSS nagłówka i cache arkusza. Bez zmian grafiki źródłowej, raportów, mechaniki i pozostałych paneli.
 - Testy Node regresji i geometrii kadru. Ocena wyglądu po synchronizacji i Ctrl+F5; brak działającego Chromium.
+
+## 28.12.2026 — Build 281 V25.3 — czytelność PvP
+- Po akceptacji recenzji zewnętrznej: cztery kafelki Ataki, Obrony, Zwycięstwa, Skuteczność; bilans zwycięstw/porażek/remisów i ewentualnych nieznanych wyników. Statystyki obejmują dostępne raporty wybranej postaci lub całego konta, bez oznaczonych walk Test Z, niezależnie od filtrów listy. Skuteczność = zwycięstwa / wszystkie walki o znanym wyniku (łącznie z remisami); przy braku znanych wyników —. Nie jest to ranking.
+- Domyślnie ukryte raporty Test Z; przełącznik z liczbą raportów testowych w zakresie, reset strony przy zmianie, większa kontrastowa etykieta. Nagłówek podaje liczbę pasujących raportów względem wszystkich raportów zakresu i (przy pojedynczej postaci) liczbę na koncie. Nazwa własnej postaci tylko przy całym koncie, zwarta lista. Brak identyfikacji aktualnej nazwy nie powoduje pokazania obcych raportów.
+- Status konta: tryb lokalny, tryb podglądu (przypisanie/publikacja wymagane do ataku), PvP aktywne przy powiązanym slocie; gotowość do ataku nadal weryfikowana przez istniejący kod. Poziom przeciwnika z różnicą względem lokalnej postaci, bez zgadywania poziomu dla brakujących danych; sojusznicy bez przycisku ataku. Bez nowych zasad, siły bojowej, matchmakingu, zmian w Supabase ani silniku walki. Sparingi frakcyjne odłożone na później.
+- Testy Node: regresja raportów, 26 raportów i paginacja, test przełącznika przez handler kliknięcia, bilans i filtry, brak znanego wyniku i pusta historia, 3 stany konta, poziomy oraz cache. Ocena wyglądu i działanie na prawdziwym koncie po synchronizacji i Ctrl+F5; brak działającego Chromium.
