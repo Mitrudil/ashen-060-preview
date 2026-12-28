@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V23.10 (czytelnia i przebieg historii Strefy, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V23.11 (korekta ilustracji Milczący obserwator, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -68,6 +68,8 @@
 - **V23.9:** Marcin zaakceptował podsumowanie V23.8 (tester281.373). Raport końcowy jest tymczasowy: przycisk Zamknij raport i automatyczne zamknięcie przy opuszczeniu zakładki; można od razu wybrać następny gotowy region. Nie zamykać aktywnej historii. W Dzienniku odkryć przechowywać ostatni rzeczywisty rozliczony wynik dla każdej odkrytej historii; próba bez nagród nie jest odkryciem. Starsza historia bez zapisu wyniku zachowuje dotychczasową czytelnię.
 
 - **V23.10** Marcin zaakceptował pakiet po recenzji Strefy. Czytelnia pokazuje jedną scenę, wybraną opcję i konsekwencję, a raport ma własną stronę. Widoczny wynik walki w piątej scenie pozostaje. Kolejna losowa próba tego regionu tylko w trybie testowym. Koszt energii pozostaje do późniejszego balansu.
+
+- **V23.11** zaakceptowana grafika „Milczący obserwator” V3: teleskop na niższym stanowisku z dostępem do okularu z tarasu, ustawiony w głąb krateru zgodnie z tekstem sceny. Odrzucone wersje przypominające działo lub z nielogicznym kierunkiem soczewki i niedostępnym okularem.
 
 ## 7. Fabuła i bossowie — ZATWIERDZONE / DO WERYFIKACJI W KODZIE
 - Wspólny pięcioaktowy świat; Starcia, Anomalie i Ekspedycje opowiadają różne wątki/odwiedzają inne lokacje; postęp rozdziałami w Starciach i Anomaliach.
@@ -1110,3 +1112,7 @@
 - Wspólny pasek trybu testowego, osobno faktyczna blokada ekwipunku. Rezonator aktywny przy liczniku scen. Ślad poprzedniej decyzji pokazuje jej zapisaną treść i wynik. Zachowano widoczny wynik walki po starciu i w raporcie oraz pełny raport. Po zakończonej próbie regionu można od razu wylosować następną historię z tego regionu przez ten sam mechanizm. Bez zmiany balansu, odkryć, nagród i regeneracji.
 - Karty umożliwiają zawijanie treści i zmianę układu metryk na wąskim ekranie. Odkryte historie na kartach i w dzienniku. Czytelnia z pięcioma stronami scen, ilustracją, decyzją i skutkiem z ostatniego zapisu, rozwijanymi możliwościami oraz osobnym podsumowaniem. Archiwalne historie bez zapisu nadal dostępne bez zgadywania wyborów. Obsługa zdarzeń czytelni przeniesiona poza renderowanie, aby uniknąć kumulowania nasłuchów.
 - Testy Node i symulacja DOM obejmują 720 sesji porównawczych, 72 zamknięcia, 36 archiwów, 72 czytelnie z danymi i bez nich, 360 scen i 72 podsumowania. Bez testu wizualnego w przeglądarce ani synchronizacji chmury. Grafiki bez zmian, w następnym kroku delikatne poprawki wybranych ilustracji.
+
+### 2026-12-28 — Build 281 V23.11 — Milczący obserwator
+- Marcin zaakceptował V3 („teraz jest super”). Zachowano krajobraz, ruiny i zachód słońca, zmieniono konstrukcję teleskopu na niższą i dostępną z tarasu. Obiektyw skierowany w głąb krateru, zgodnie z fabułą. Grafika V3 w Bibliotece: ASHEN_Milczacy_obserwator_V3.png. W grze istniejąca ścieżka milczacy-obserwator.webp, format WebP 960×540, osobny parametr cache dla tego obrazu. Bez zmian mechaniki i pozostałych ilustracji.
+- Test lokalny: poprawny format obrazu, wymiary, składnia JS i porównanie 720 sesji z V23.10. Wyświetlanie po synchronizacji na stronie do potwierdzenia. Następnie ewentualne lekkie poprawki wybranych grafik Strefy.
