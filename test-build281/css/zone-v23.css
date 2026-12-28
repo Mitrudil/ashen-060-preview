@@ -139,3 +139,20 @@
  .ashen-premium-shell .ashen-zone-239.zone-v23-active > .ashen-zone-narrative.zone-story-illustrated{grid-template-columns:minmax(0,1fr);gap:14px}
 }
 @media(max-width:540px){.ashen-premium-shell .ashen-zone-239.zone-v23-screen .ashen-zone-253-journal-list{grid-template-columns:minmax(0,1fr)}}
+
+/* V23.7: reading, choices and mandatory encounter in a single illustrated scene. */
+.ashen-zone-239.zone-v23-active .zone-story-copy{min-width:0;overflow-wrap:anywhere}
+.ashen-zone-239.zone-v23-active .zone-story-copy>h3{margin:0 0 12px}
+.ashen-zone-239.zone-v23-active .zone-scene-action{margin-top:16px;padding-top:13px;border-top:1px solid #80633b70}
+.ashen-zone-239.zone-v23-active .zone-scene-action>h4{margin:0 0 10px;color:#eddbc0;font-size:16px}
+.ashen-premium-shell .ashen-zone-239.zone-v23-active .zone-scene-action .ashen-zone-choices{grid-template-columns:minmax(0,1fr);gap:7px}
+.ashen-premium-shell .ashen-zone-239.zone-v23-active .zone-scene-action .ashen-zone-choices button{
+ display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-width:0;max-width:100%;
+ min-height:48px;height:auto;padding:9px 13px!important;white-space:normal!important;text-align:left!important;
+ font:600 14px/1.45 system-ui,sans-serif!important;overflow-wrap:anywhere;
+}
+.ashen-zone-239.zone-v23-active .zone-scene-action .ashen-zone-choices button>span{flex:1;min-width:0}
+.ashen-zone-239.zone-v23-active .zone-scene-combat button[data-zone-fight]{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:1100px){
+ .ashen-premium-shell .ashen-zone-239.zone-v23-active > .ashen-zone-narrative.zone-story-illustrated{grid-template-columns:minmax(0,1fr);gap:16px}
+}

@@ -60,6 +60,8 @@
 - Rezonans liczy maksymalnie sześć najsilniejszych egzemplarzy z rodziny, powtórzenia dozwolone; progi aktywacji 3 i 6.
 - Dziennik odkryć pozwala powtórnie czytać historię.
 - V23.5: wszystkie 36 obecnych historii posiada własną ilustrację (12/12/4/4/4), widoczną w aktywnej scenie, ostatnim raporcie i odkrytym wpisie dziennika. Jedna ilustracja na historię, nie na każdą scenę. Bez ujawniania historii w menu. Dalsza rozbudowa liczby historii niezatwierdzona; drobne poprawki grafik dopiero po wspólnej ocenie w grze.
+- V23.7: Marcin zaakceptował układ sceny: ilustracja po lewej, treść, decyzje A/B/C lub obowiązkowe starcie po prawej, na wąskim ekranie jedna kolumna. Raport końcowy V23.6 zaakceptowany bez dalszych zmian układu.
+- **ODŁOŻONE (28.12.2026):** Marcin chciałby docelowo zmieniających się ilustracji wraz z przebiegiem scen, w tym osobnych wizerunków przeciwników przy starciach. Pomysł po obecnym etapie dopracowywania zakładek; nie generować teraz nowych grafik (czas/moc obliczeniowa). Aktualnie pozostaje jedna ilustracja na historię, przyszłe motywy/portrety nie powinny zdradzać przeciwników przed ich ujawnieniem. Dokładna liczba i zakres później do ustalenia.
 
 ## 7. Fabuła i bossowie — ZATWIERDZONE / DO WERYFIKACJI W KODZIE
 - Wspólny pięcioaktowy świat; Starcia, Anomalie i Ekspedycje opowiadają różne wątki/odwiedzają inne lokacje; postęp rozdziałami w Starciach i Anomaliach.
@@ -116,7 +118,7 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
-- V23.6: po synchronizacji ocenić nową ekspozycję grafik (raport, aktywna historia, dziennik) na screenach Marcina.
+- V23.7: raport V23.6 zaakceptowany na screenach tester281.368–369; po synchronizacji ocenić nowy układ decyzji w aktywnej scenie, dziennik nadal do oceny. Dynamiczne grafiki scen i portrety przeciwników odłożone na późniejszy etap.
 - Aktualny priorytet V23.5 (28.12.2026): końcowa synchronizacja i ocena wizualna całej Strefy Anomalii, następnie ewentualne poprawki wybranych ilustracji; nie przechodzić do Starć bez tej oceny. Nie rozszerzać katalogu do 60 historii bez zatwierdzenia, balans nadal odłożony.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
 2. Przetestować wszystkie 10 gatunków; zatwierdzić grafiki nowej szóstki oraz wartości premii.
@@ -1080,3 +1082,9 @@
 - Marcin po obejrzeniu raportu V23.5: „kurcze, takie piękne grafiki, a tak źle pokazane”. Screenshot tester281.366 wykazał miniaturę 152 px i zbyt dominujące rozciągnięte tło. Propozycja wdrożona: tytuł historii nad dużą pełną ilustracją 16:9 po lewej (ok. połowa raportu), historia/walka i znalezisko po prawej, szczegóły pozostają pod spodem; na małym ekranie kolumny jedna pod drugą. W aktywnej scenie większa proporcja grafiki, pełny kadr, bez filtrów. Dziennik w rozwijanych regionach otrzymał siatkę ilustrowanych kart (3/2/1 kolumny), wyłącznie odkryte historie; czytelnia zachowuje pełny obraz. Bez zasłaniania obrazu napisami. Wymuszenie spokojnego grafitowego tła i oryginalnego rantu 9-slice bez wypełnienia; nie zmieniono globalnych ramek, regionów ani grafik.
 - Zmiana tylko w ashen-zone-239.js (struktura nagłówka i układ raportu), zone-v23.css i kluczu cache V23.6 w index.html; żadnych zmian danych postaci, mechaniki, losowania, artefaktów lub zapisu. 720 porównań sesji identyczne; składnia JS, kontrola nawiasów CSS, struktura generowanego HTML, komplet obrazów i nieujawnianie historii w menu sprawdzone. Próba lokalnego renderowania Chromium niemożliwa (brak binarnego Chromium w środowisku); do oceny wizualnej na faktycznej stronie po synchronizacji. Nie publikowano main ani nie zmieniano Supabase.
 - Standardowy URUCHOM_SYNCHRONIZACJE.cmd oraz Ctrl+F5 na https://mitrudil.github.io/ashen-test/test-build281/?v=281-v23-6. Nie przechodzić do kolejnej zakładki do akceptacji. Balans i rozszerzenie katalogu odłożone, nie instalować unikatów Etap10.
+
+
+### 2026-12-28 — Build 281 V23.7 — decyzje w ilustrowanej scenie
+- Marcin zaakceptował propozycję po screenach tester281.368–369. Zamiast osobnej ramki pod ilustracją przeniesiono decyzje A/B/C i w scenie obowiązkowego starcia ten sam przycisk walki do prawej kolumny pod opisem. Jedna ramka, pełny kadr 16:9 zachowany. Kompaktowe przyciski ze wspólną grafiką, zawijanie dłuższych etykiet, jedna kolumna na węższym ekranie (do 1100 px). Raport końcowy i dziennik niezmienione. Bez zmian mechaniki, atrybutów, stanu, nagród i ścieżek grafik.
+- Zatwierdzony kierunek na później: grafiki zmieniające się w trakcie historii, w tym przeciwnik w momencie starcia; nie generować nowych teraz ze względu na czas i moc obliczeniową. Zachować obecne 36 obrazów jako okładki i fallback. Zakres nowych ilustracji do ustalenia; bez rozbudowy katalogu do 60 i bez balansu.
+- Kontrola Node: 720 pełnych deterministycznych sesji identyczne; render 216 stanów aktywnych wszystkich 36 historii, 3 decyzje lub przycisk walki w obrębie właściwej kolumny, menu i wszystkie 36 raportów końcowych identyczne HTML, CSS delimitery i składnia JS poprawne. Nie sprawdzono geometrii w przeglądarce lokalnej (brak binarnego Chromium) ani chmury. Po synchronizacji i Ctrl+F5 na dotychczasowym adresie użytkownik zweryfikuje układ; nie wysyłać nowego linku przy każdej wersji. Praca na feature/tutorial-odkrywanie-v4.
