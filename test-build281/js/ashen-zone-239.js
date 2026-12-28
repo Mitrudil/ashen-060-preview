@@ -494,7 +494,7 @@ function html(session,context={}){
  if(!session||session.status==='finished'&&context.showRegions){
   const done=session?.status==='finished';
   const completed=done&&!session.zoneReportDismissed&&(!test||session.regionTrial)?anomalyResult(session,context):'';
-  return `<section class="section ashen-zone-239 zone-v23-screen"><header class="zone-v23-header"><h2>STREFA ANOMALII <button type="button" class="ashen-281-help-trigger zone-v23-help" data-attr-help="zoneRules" aria-label="Zasady Strefy Anomalii" aria-expanded="false">i</button></h2><p>Nie wszystko, co przetrwało Upadek, powinno zostać odnalezione.</p></header>${test?trialBanner(trialButton):''}${completed}${regionReadouts(context)}${test?'':`<div class="zone-v23-test">${trialButton}</div>`}${regionCards(context)}</section>`;
+  return `<section class="section ashen-zone-239 zone-v23-screen"><header class="zone-v23-header ashen-overview-banner"><img class="ashen-overview-art" src="./assets/ui-281/headers-v246/strefa.webp" alt="" aria-hidden="true"><h2>STREFA ANOMALII <button type="button" class="ashen-281-help-trigger zone-v23-help" data-attr-help="zoneRules" aria-label="Zasady Strefy Anomalii" aria-expanded="false">i</button></h2><p>Nie wszystko, co przetrwało Upadek, powinno zostać odnalezione.</p></header>${test?trialBanner(trialButton):''}${completed}${regionReadouts(context)}${test?'':`<div class="zone-v23-test">${trialButton}</div>`}${regionCards(context)}</section>`;
  }
  const selectedStory=storyData(session),storyScenes=selectedStory.scenes;
  const n=session.status==='combat_pending'?3:Math.min(4,session.scene),scene=storyScenes[n],done=session.status==='finished';

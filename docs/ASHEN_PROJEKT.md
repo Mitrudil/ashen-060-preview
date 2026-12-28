@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V24.5 (Starcia, ilustracje jak w Kronice). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V24.6 (spójne nagłówki Wypraw i Strefy). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1165,3 +1165,9 @@
 - Marcin wskazał niespójność z Kroniką. Zmiana decyzji V24.3 dotyczy ilustracji kafelków. Pokazujemy je z filtrem Kroniki grayscale(.85) brightness(.31), etykietą „Nieodkryty” i wymaganym etapem. Pełny kolor wraca po odblokowaniu.
 - Nadal ukrywamy tytuł, przeciwników i nagrody. Kafelek jest nieaktywny, a baner pokazuje wyłącznie wybrany dostępny rozdział. Tryb testowy bez zmian.
 - Testy Node dla postępu 0–50, progów rozdziałów i wyjścia z trybu testowego. Po synchronizacji sprawdzić wizualnie kontrast miniatur.
+
+## 28.12.2026 — Build 281 V24.6 — nagłówki Wypraw i Strefy Anomalii
+
+- Marcin wskazał stare, rozciągnięte tła w obu zakładkach po zaakceptowaniu panoramicznych nagłówków Starć. Dwie dedykowane ilustracje 3:1: Wyprawy — droga do ruin przedmieść; Strefa — skraj lasu, placówka badawcza i subtelne zaburzenie przestrzeni. Stałe w ekranach wyboru, bez ujawniania fabuły. Karty lokacji i historie bez zmian.
+- Wspólny arkusz overview-headers-v246.css wykorzystuje wąską ramkę panel-metal, obrazy z object-fit:cover i maskę przy tekście. Bez rozciągania i przyciemniania całej grafiki, typografia i wysokość na wzór Starć. Zasady dostępne pod „i”.
+- Testy 720 przebiegów 36 historii, porównanie kodu Wypraw (zmieniony tylko HTML nagłówka), testy Starć i składni przeszły. Ocena kadrów i kontrastu w przeglądarce po synchronizacji. Następna zakładka PvP.
