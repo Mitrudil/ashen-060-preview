@@ -88,29 +88,37 @@ function resonatorPanel(session,now=Date.now()){
  const pct=Math.max(0,Math.min(100,Math.floor((1-r.remaining/r.duration)*100)));
  return `<div class="panel ashen-zone-resonator" data-resonator-regenerating="1"><h3>◉ REZONATOR · REGENERACJA</h3><div class="ashen-zone-recharge" role="progressbar" aria-label="Postęp regeneracji" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div><p><strong class="ashen-zone-remaining">Pozostało: ${cooldownLabel(r.remaining)}</strong></p></div>`;
 }
+const ZONE_REGION_ART=['martwy-las','zlamany-wiadukt','kordon-skazenia','pekniete-archiwum','serce-anomalii'];
+function regionImage(i){return './assets/ui-281/anomaly-regions-v131/'+ZONE_REGION_ART[i]+'.webp';}
+function regionReadouts(context,now=Date.now()){
+ const unlocked=context.unlocked||[true,false,false,false,false];
+ const ready=regions.filter((region,i)=>unlocked[i]&&!context.active&&!context.missionBusy&&(Number(context.cooldowns?.[region])||0)<=now).length;
+ const count=(context.completed||[]).reduce((a,b)=>a+(Number(b)||0),0);
+ const box=(icon,label,value,cls='')=>`<div class="zone-v23-readout"><img src="${icon}" alt=""><div><small>${label}</small><strong class="${cls}">${value}</strong></div></div>`;
+ return `<div class="zone-v23-readouts">${box('./assets/emblems-v26/zone.webp','REZONATOR',context.active?'Aktywny':context.missionBusy?'Trwa wyprawa':ready?'Gotowy':'Regeneracja',ready?'good':'')}${box('./assets/emblems-v26/arena.webp','GOTOWE REGIONY',ready+' / '+regions.length)}${box('./assets/emblems-v26/inventory.webp','ODKRYTE HISTORIE',count+' / '+fullStories.length)}</div>`;
+}
 function regionCards(context={}){
  const unlocked=Array.isArray(context.unlocked)?context.unlocked:[true,false,false,false,false];
  const cooldowns=context.cooldowns&&typeof context.cooldowns==='object'?context.cooldowns:{};
  const active=context.active===true;
  const now=Date.now();
- const hasReady=regions.some((region,i)=>unlocked[i]&&!active&&(Number(cooldowns[region])||0)<=now);
- const commonStatus=active?'Jedna historia jest w toku — ukończ ją przed następną.':hasReady?'Możesz wybrać jeden z gotowych regionów.':'Wszystkie odblokowane regiony regenerują się niezależnie.';
- return `<div class="ashen-zone-v104-common ashen-zone-v131-common"><strong><span aria-hidden="true">ⓘ</span> Rezonator · ${esc(commonStatus)}</strong></div><div class="ashen-zone-v103-regions ashen-zone-v131-regions">${regions.map((region,i)=>{
+ return `<div class="ashen-zone-v103-regions ashen-zone-v131-regions">${regions.map((region,i)=>{
   const count=fullStories.filter(s=>s.region===region).length;
-  const left=Math.max(0,(Number(cooldowns[region])||0)-now);
-  const locked=!unlocked[i];
-  const reason=locked?`${context.highest>=i*10?'✓':'○'} Starcie ${i*10} · ${context.completed?.[i-1]?'✓':'○'} Historia w poprzednim regionie`:active?'Najpierw dokończ bieżącą historię.':left>0?cooldownLabel(left):'Region gotowy';
-  const disabled=locked||left>0||active;
-  const cardState=locked?'is-locked':active?'is-busy':left>0?'is-cooling':'is-ready';
-  return `<div class="panel ashen-zone-v103-region ashen-zone-v131-region ashen-zone-v131-region-${i+1} ${cardState}">
-   <span class="tag ashen-zone-v131-chapter">ROZDZIAŁ ${['I','II','III','IV','V'][i]} · ${context.trial?'Próba':'Regeneracja '+REGION_HOURS[i]+' h'}</span>
+  const discovered=Number(context.completed?.[i])||0;
+  const until=Number(cooldowns[region])||0,left=Math.max(0,until-now);
+  const locked=!unlocked[i],disabled=locked||left>0||active||context.missionBusy;
+  const cardState=locked?'is-locked':(active||context.missionBusy)?'is-busy':left>0?'is-cooling':'is-ready';
+  const req=(ok,label)=>`<span class="${ok?'good':'muted'}">${ok?'✓':'○'} ${label}</span>`;
+  return `<div class="panel ashen-zone-v103-region ashen-zone-v131-region ashen-zone-v131-region-${i+1} ${cardState}" ${!locked&&!active&&!context.missionBusy&&left>0?`data-zone-v23-until="${until}"`:''}>
+   <img class="zone-v23-region-art" src="${regionImage(i)}" alt="">
+   <span class="tag ashen-zone-v131-chapter">ROZDZIAŁ ${['I','II','III','IV','V'][i]} · ${context.trial?'Próba':REGION_HOURS[i]+' h regeneracji'}</span>
    <h3>${esc(region)}</h3>
    <div class="ashen-zone-v131-metrics" aria-label="Informacje o regionie">
-     <span class="ashen-zone-v131-metric">Odkryte historie <b>${context.completed?.[i]||0}/${count}</b></span>
-     <span class="ashen-zone-v131-metric ashen-zone-v133-chance">Szansa na artefakt: <b>${REGION_BASE_CHANCES[i]}%</b></span>
-     ${locked?`<span class="ashen-zone-v131-metric ashen-zone-v133-requirement"><b>Wymagania:</b> <small>${esc(reason)}</small></span>`:active?`<span class="ashen-zone-v131-metric ashen-zone-v133-requirement"><b>Historia trwa</b> <small>${esc(reason)}</small></span>`:''}
+    <span class="ashen-zone-v131-metric">Odkryte historie <b>${discovered}/${count}</b><progress class="zone-v23-discovery" value="${discovered}" max="${count}" aria-label="Odkryte historie ${discovered} z ${count}"></progress></span>
+    <span class="ashen-zone-v131-metric ashen-zone-v133-chance">Bazowa szansa na artefakt: <b>${REGION_BASE_CHANCES[i]}%</b></span>
+    ${locked?`<span class="ashen-zone-v131-metric ashen-zone-v133-requirement"><b>Wymagania</b><span class="zone-v23-requirements">${req(context.highest>=i*10,'Ukończ Starcie '+i*10)}${req(!!context.completed?.[i-1],'Ukończ historię w poprzednim regionie')}</span></span>`:''}
    </div>
-   <button class="ashen-zone-v131-action" type="button" data-zone-region="${i}" ${disabled?'disabled':''}>${locked?'🔒 Region zablokowany':active?'Historia trwa':left>0?'⌛ '+cooldownLabel(left):context.trial?'◈ Uruchom próbę':'◈ Szukaj sygnału'}</button>
+   <button class="ashen-zone-v131-action" type="button" data-zone-region="${i}" ${disabled?'disabled':''}>${locked?'🔒 Region zablokowany':active?'Historia trwa':context.missionBusy?'Trwa wyprawa':left>0?'Regeneracja · '+cooldownLabel(left):context.trial?'◈ Uruchom próbę':'◈ Szukaj sygnału'}</button>
   </div>`;
  }).join('')}</div>`;
 }
@@ -187,7 +195,7 @@ function setCombat(session,result){
  return session;
 }
 // Display stored results only. Story signals and awarded artifacts are distinct.
-function anomalyResult(session){
+function anomalyResult(session,context={}){
  const story=storyData(session),fight=session.combat,r=session.reward;
  const combatLines=fight?.lines||[];
  const damageFor=verb=>combatLines.reduce((sum,line)=>sum+Number(String(line).match(new RegExp(verb+' (\\d+) obrażeń','i'))?.[1]||0),0);
@@ -211,8 +219,10 @@ function anomalyResult(session){
  return `<section class="panel v10-zone-result" tabindex="-1" aria-labelledby="zone-result-heading">
   <div class="tag">${session.testMode?'Ostatnia próba':'Ostatnia historia'} · ${esc(story.region)}</div>
   <h3 id="zone-result-heading">${esc(story.title)}</h3>
-  <div class="v10-outcome"><strong>${outcome}</strong>${combat}</div>${totals}
-  <details><summary>Przebieg i szczegóły</summary><p>${esc(ending(session).text)}</p>${root.AshenZone244Rewards?.receipt(session)||''}${rounds}</details>
+  <div class="zone-v23-result-grid"><div><h4>Historia</h4><p>${esc(ending(session).text)}</p>${combat}</div><div><h4>Znalezisko Strefy</h4>${context.artifactHtml||`<p class="zone-v23-outcome">${outcome}</p>`}${!session.testMode&&session.rewardClaimed&&Number.isFinite(r?.chance)?`<p class="small muted">Szansa na artefakt podczas tej historii: ${(r.chance*100).toLocaleString('pl-PL',{maximumFractionDigits:2})}%</p>`:''}</div></div>
+  ${totals}
+  ${!session.testMode&&r?`<details data-zone-v23-detail="rewards"><summary>Szczegóły nagród</summary>${root.AshenZone244Rewards?.receipt(session)||''}</details>`:''}
+  ${fight?`<details data-zone-v23-detail="combat"><summary>Szczegóły walki</summary>${context.combatHtml||''}<h4>Przebieg walki</h4>${rounds}</details>`:''}
  </section>`;
 }
 function html(session,context={}){
@@ -220,18 +230,18 @@ function html(session,context={}){
  const trialButton=`<button type="button" class="ashen-graphic-inventory-button" data-zone-trial="1">${test?'Wróć do zwykłej gry':'Testuj wszystkie regiony'}</button>`;
  if(!session||session.status==='finished'&&context.showRegions){
   const done=session?.status==='finished';
-  const completed=done&&(!test||session.regionTrial)?anomalyResult(session):'';
-  return `<section class="section ashen-zone-239"><div class="tag">PIĘĆ ROZDZIAŁÓW</div><h2>◈ Strefa Anomalii</h2>${completed}<div class="actions">${trialButton}</div>${test?'<p role="status"><strong>Tryb testowy · 5 regionów</strong> · Bez regeneracji, nagród i zapisu odkryć.</p>':'<p class="muted">Każdy region ma własny czas regeneracji (12 / 24 / 36 / 48 / 72 h). Możesz prowadzić tylko jedną historię naraz. Po jej zakończeniu możesz wybrać dowolny inny odblokowany i gotowy region. Dostęp do dalszych regionów wymaga postępu fabularnego.</p>'}${regionCards(context)}</section>`;
+  const completed=done&&(!test||session.regionTrial)?anomalyResult(session,context):'';
+  return `<section class="section ashen-zone-239 zone-v23-screen"><header class="zone-v23-header"><h2>STREFA ANOMALII <button type="button" class="ashen-281-help-trigger zone-v23-help" data-attr-help="zoneRules" aria-label="Zasady Strefy Anomalii" aria-expanded="false">i</button></h2><p>Nie wszystko, co przetrwało Upadek, powinno zostać odnalezione.</p></header>${completed}${regionReadouts(context)}<div class="zone-v23-test"><span>${test?'Tryb testowy · Bez regeneracji, nagród i zapisu odkryć.':''}</span>${trialButton}</div>${regionCards(context)}</section>`;
  }
  const selectedStory=storyData(session),storyScenes=selectedStory.scenes;
  const n=session.status==='combat_pending'?3:Math.min(4,session.scene),scene=storyScenes[n],done=session.status==='finished';
  const records=session.history.map((h,i)=>`<details><summary>${i+1}. ${esc(storyScenes[i].name)} — ${String.fromCharCode(65+h.option)}</summary><p>${esc(storyScenes[i].choices[h.option][0])}</p><p class="muted">${esc(h.text)}</p></details>`).join('');
- const progress=Array.from({length:5},(_,i)=>`<span class="ashen-zone-step ${i<session.history.length?'done':i===session.scene?'current':''}"></span>`).join('');
+ const progress=Array.from({length:5},(_,i)=>`<span class="ashen-zone-step ${i<n?'done':i===n?'current':''}"></span>`).join('');
  const effects=consequences(session);const battle=session.status==='combat_pending'?encounter(session):null;
  const trail='';
- const combat=session.combat?`<details class="panel" ${session.status==='combat_pending'?'':'open'}><summary>⚔ Raport walki — ${esc(session.combat.enemy)} · ${session.combat.won?'ZWYCIĘSTWO':'PORAŻKA'}</summary>${session.combat.lines.map(x=>`<div class="small report">${esc(String(x).replace(/, 100%\)/g,')').replace(/, (\d+%)\)/g,', moc ataku $1)'))}</div>`).join('')}</details>`:'';
+ const combat=session.combat?`<details class="panel zone-v23-active-combat"><summary>⚔ Raport walki — ${esc(session.combat.enemy)} · ${session.combat.won?'ZWYCIĘSTWO':'PORAŻKA'}</summary>${session.combat.lines.map(x=>`<div class="small report">${esc(String(x).replace(/, 100%\)/g,')').replace(/, (\d+%)\)/g,', moc ataku $1)'))}</div>`).join('')}</details>`:'';
  if(done){const epilogue=ending(session),r=resonator(session),receipt=root.AshenZone244Rewards?.receipt(session)||'';return `<section class="section ashen-zone-239"><div class="tag">${esc(selectedStory.region)} · HISTORIA ZAKOŃCZONA</div><h2>${esc(selectedStory.title)}</h2>${resonatorPanel(session)}<div class="ashen-zone-steps">${progress}</div><div class="panel"><h3>${esc(epilogue.title)}</h3><p>${esc(epilogue.text)}</p><p>${esc(session.history[4]?.text||'')}</p><p>${session.story===otherStory.id?'Za tobą dom znika między korzeniami. Z wnętrza raz jeszcze dobiega głuche uderzenie zegara, po czym Rezonator milknie.':session.story==='ostatni-sygnal'?'Gdy zbliżasz się do granicy lasu, radio odzywa się po raz ostatni: „Wracaj”. Rezonator na chwilę milknie.':'Opuściłeś rejon eksploracji. W Rezonatorze pozostaje zapis drogi, decyzji i walki.'}</p><strong>${session.testMode?'Próba testowa — bez nagród.':session.reward?'Wynik wyprawy zapisany.':'Historia archiwalna — bez dodatkowych nagród.'}</strong></div>${receipt}${trail}${combat}<h3>Podjęte decyzje</h3>${records}${r.ready?`<div class="panel"><h3>Wybierz następną historię</h3>${storyChoiceButtons('data-zone-start')}</div>`:''}</section>`;}
- return `<section class="section ashen-zone-239"><div class="tag">STREFA ANOMALII · ${esc(selectedStory.region)} ${session.testMode?'· PRÓBA TESTOWA':''}</div><h2>${esc(selectedStory.title)}</h2><div class="ashen-zone-steps">${progress}</div><div class="small muted">Scena ${n+1}/5</div>${session.regionTrial?'<button type="button" class="ashen-graphic-inventory-button" data-zone-trial="1">Przerwij próbę</button>':''}<div class="panel ashen-zone-narrative"><h3>${esc(scene.name)}</h3>${scene.text.map(x=>`<p>${esc(x)}</p>`).join('')}${session.history.length?`<p class="small muted">Wcześniejszy ślad: ${esc(session.history[session.history.length-1].text)}</p>`:''}</div>${session.status==='combat_pending'?`<div class="panel"><h3>⚔ Obowiązkowe starcie</h3><p>Twoje decyzje doprowadziły cię do starcia. Przygotuj się do walki.</p><p class="small muted">${esc(battle.advantage)} — przeciwnik: ${esc(battle.name)}</p><button class="primary" data-zone-fight="1">Rozpocznij walkę</button></div>`: `<div class="panel"><h3>Co robisz?</h3><div class="ashen-zone-choices">${scene.choices.map((c,i)=>`<button data-zone-choice="${i}"><strong>${String.fromCharCode(65+i)}.</strong> ${esc(c[0])}</button>`).join('')}</div></div>`}${trail}${combat}${session.history.length?`<details><summary>Historia wcześniejszych wyborów (${session.history.length})</summary>${records}</details>`:''}</section>`;
+ return `<section class="section ashen-zone-239 zone-v23-screen zone-v23-active"><div class="tag">STREFA ANOMALII · ${esc(selectedStory.region)} ${session.testMode?'· PRÓBA TESTOWA':''}</div><h2>${esc(selectedStory.title)}</h2><div class="ashen-zone-steps">${progress}</div><div class="zone-v23-scene-caption">Scena ${n+1} z 5</div>${session.regionTrial?'<button type="button" class="ashen-graphic-inventory-button" data-zone-trial="1">Przerwij próbę</button>':''}<div class="panel ashen-zone-narrative"><h3>${esc(scene.name)}</h3>${scene.text.map(x=>`<p>${esc(x)}</p>`).join('')}${session.history.length?`<p class="small muted">Wcześniejszy ślad: ${esc(session.history[session.history.length-1].text)}</p>`:''}</div>${session.status==='combat_pending'?`<div class="panel"><h3>⚔ Obowiązkowe starcie</h3><p>Twoje decyzje doprowadziły cię do starcia. Przygotuj się do walki.</p><p class="small muted">${esc(battle.advantage)} — przeciwnik: ${esc(battle.name)}</p><button class="primary" data-zone-fight="1">Rozpocznij walkę</button></div>`: `<div class="panel"><h3>Co robisz?</h3><div class="ashen-zone-choices">${scene.choices.map((c,i)=>`<button data-zone-choice="${i}"><strong>${String.fromCharCode(65+i)}.</strong><span>${esc(c[0])}</span></button>`).join('')}</div></div>`}${trail}${combat}${session.history.length?`<details class="zone-v23-choices-history"><summary>Historia wcześniejszych wyborów (${session.history.length})</summary>${records}</details>`:''}</section>`;
 }
 root.AshenZone239=Object.freeze({initial,pick,setCombat,html,scenes,consequences,encounter,ending,resonator,cooldownLabel,RESONATOR_COOLDOWN_MS,regionCooldownMs,randomStory,regionCards,otherStory,storyData,fullStories,regions,regionOfStory});
 })(window);

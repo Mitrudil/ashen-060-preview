@@ -54,7 +54,7 @@
 - Rozważyć przyszłą zbrojownię klanową: prywatne przedmioty wypożyczane do wspólnej puli, z zachowaniem własności; nie traktować jako wdrożone.
 
 ## 6. Anomalie i artefakty — ZATWIERDZONE
-- Pięć regionów, regeneracja Rezonatora odpowiednio 12/24/36/48/72 godzin. Osobny licznik regionów, ale wybranie jednej anomalii blokuje pozostałe do regeneracji zgodnie z mechaniką.
+- Pięć regionów, regeneracja Rezonatora odpowiednio 12/24/36/48/72 godzin. Niezależne liczniki; jedna aktywna historia naraz, po jej ukończeniu można wejść do innego odblokowanego, gotowego regionu (uściślenie V105 / V23.1).
 - Artefakty tylko w Anomaliach; 8 rodzin × 6 wariantów = 48 typów, bez prefiksów/sufiksów.
 - Rezonans liczy maksymalnie sześć najsilniejszych egzemplarzy z rodziny, powtórzenia dozwolone; progi aktywacji 3 i 6.
 - Dziennik odkryć pozwala powtórnie czytać historię.
@@ -1035,3 +1035,13 @@
 - Źródło faktycznie przyznanego dodatkowego przedmiotu zapisane tylko w nowym rekordzie raportu jako lootSource (exploration/resonance/companion), bez oznaczeń bazowych. Nie przypisywać źródła w starych raportach ani po osiągnięciu limitu. Brak zmian losowań, liczby wywołań RNG, jakości, zasobów, slotów, danych przedmiotów i walk. Zjawisko może zabrać złom albo obniżyć eksplorację, ale nie powoduje porażki, losowane po zwycięstwie. Pozostałe plany (wyprawy wieloetapowe i balans) na później.
 - Weryfikacja Node/fixture i kontrola różnic, do sprawdzenia wygląd po synchronizacji na koncie Marcina. Repo źródłowe ashen-060-preview feature/tutorial-odkrywanie-v4; dystrybucja ashen-test. Nie instalować pakietu unikatów etap10.
 - Testy zaliczone: składnia JS, 30 raportów / 3 strony, porażka, stary raport, aktywna wyprawa, blokada, samouczek, nieznana lokacja, podział daty, poprawne etykiety, zachowanie obu sekcji raportu. 3792 deterministyczne porównania starego i nowego fragmentu przyznawania łupów z rzeczywistym pickLoot: identyczne liczby losowań, wyniki, inwentarz i migawki eksploracji po pominięciu wyłącznie nowego pola lootSource. Symulowane źródła: 936 eksploracja, 874 Rezonans, 640 towarzysz. Nie testowano końcowej geometrii w przeglądarce ani chmury na żywo.
+
+
+### 2026-12-28 — Build 281 V23.1 — przegląd Strefy Anomalii 6/17
+- Wyprawy V22.3 zaakceptowane wizualnie na zrzutach tester281.357–359; przegląd Strefy na tester281.360–365. Wdrożenie warstwy UI zaakceptowane przez Marcina, bez zmian balansu.
+- Nagłówek z zasadami pod „i”, trzy odczyty (Rezonator, gotowe regiony, odkryte historie), zachowany układ 2+2+1, istniejące ilustracje rozjaśnione z gradientem pod informacjami, paski postępu, osobne wymagania, liczniki regeneracji z odświeżaniem oraz widoczny tryb testowy. Bazowe 27/47/64/78/87% odróżnione od rzeczywistej szansy zapisanej w raporcie po decyzjach, walce i Szczęściu.
+- Scena: czytelniejsze przyciski A/B/C, pasek scen, zwinięty przebieg walki, istniejące teksty i kolejność zachowane. Dziennik 36 historii z kompaktowymi wpisami i niezmienionym archiwum. Zapamiętanie rozwiniętych sekcji przy renderze tej samej historii.
+- Ostatni wynik: wyróżniony artefakt z grafiką, rodziną, mocą, wspólnym oknem szczegółów tylko do odczytu na podstawie zapisanej nagrody (również po usunięciu z magazynu). Nie przyznaje ponownie nagrody i nie oferuje montażu. Oddzielne szczegóły walki (wspólne podsumowanie) i nagród, premia pierwszego ukończenia widoczna, złom z rozstrzygnięcia opisany precyzyjnie. Testy bez nagród; stary zapis bez danych nie jest rekonstruowany.
+- Testy Node: 2160 deterministycznych porównań całych 36 historii przed/po (identyczne decyzje, wyniki, RNG, nagrody i sygnały), stany kart, test/normalny, podgląd artefaktu z magazynu i archiwalnego, brak akcji montażu; składnia JS OK. Brak końcowej weryfikacji wizualnej na żywej stronie i chmury.
+- ODŁOŻONE: indywidualne odpowiedzi scen, ilustracja każdej historii, propozycja rozbudowy 36 do 60 (niezatwierdzona jako ostateczna liczba), balans i ocena Zjawisk Rezonansu zwykłych wypraw. Pozostałe mechaniki, profile, Supabase bez zmian. Unikaty etap10 nie instalować. Kolejny etap po akceptacji wyglądu: dopracowanie treści Strefy, nie przeskakiwać zakładki bez uzgodnienia.
+- Standardowy URUCHOM_SYNCHRONIZACJE.cmd oraz Ctrl+F5, https://mitrudil.github.io/ashen-test/test-build281/?v=281-v23-1. Praca na feature/tutorial-odkrywanie-v4, nie main.
