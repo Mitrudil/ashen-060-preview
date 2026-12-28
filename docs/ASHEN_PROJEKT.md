@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V26 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V26.1 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1199,3 +1199,8 @@
 - Po screenach 409–415 Marcin chce zachować budynki, rozważa układ Kryjówki i przyszłe rozszerzenie. Do oceny w grze wariant hybrydowy. Domyślne moduły 3×2 z osobnymi kadrami, przy poziomie 0 wyszarzony projekt poziomu 1. Przełącznik Widok osady zachowuje interaktywny plac i istniejące kotwice, podpisy nad grafikami. Baner i kadry wykorzystują compound.webp. Kolejne budynki wymagają definicji, grafik i obsługi serwera, panorama nadal dla sześciu.
 - Osada, Członkowie, Skarbiec, Zarządzanie. Jedna karta kosztów, trzy premie z realnych poziomów, wspólny panel symulacji. Uzupełnij przygotowuje wpłatę jednego zasobu z limitem 5000. Akceptacja i synchronizacja jak dotąd. Skarbiec pokazuje pięć zasobów, wkład i filtry ostatnich 30 działań po 10 na stronę. Akcje członków zwinięte. Poziom online pochodzi z ashen_clan_state, rozbieżność 14/19 wymaga osobnego sprawdzenia danych. Bez zapisu do Supabase. Nowe role, herby i działanie kolejnych budynków odłożone.
 - Testy Node obu widoków, podglądu 0–5, wpłat bez wysłania, paginacji, uprawnień, stanu offline i regresji PvP zaliczone. Do weryfikacji w przeglądarce układ, kadry, podpisy i konto online.
+
+## 28.12.2026 — Build 281 V26.1 — otoczenie budynków frakcji
+- Po screenach 416–418 Marcin zaakceptował modułową osadę. Panorama sześciu działek pozostaje w rozwijanych narzędziach testowych osady. Każdy budynek ma osobne tło WebP. Zachowano wszystkie dotychczasowe poziomy. Plac budowy pokazuje wyszarzoną, przyciemnioną sylwetkę poziomu 1 bez przezroczystości. Baner przedstawia bramę z wartownikami.
+- Wyższa nawigacja, większe ikony zapasów i wyśrodkowane kolumny wkładu. Do 440 px budynki w jednej kolumnie. Kolejne budynki pozostają pomysłem do oceny. Bez zmian mechaniki i Supabase.
+- Przeszły testy Node Frakcji i PvP, sprawdzenie plików WebP oraz reguł CSS. Do sprawdzenia wizualnego po synchronizacji na komputerze i telefonie. Brak lokalnej przeglądarki.

@@ -81,11 +81,14 @@ function factionVisualScene(levels={},onlyDemo=false){
  const modules=buildingSpecs.map(b=>{
  const n=view[b.id];return `<button type="button" class="ashen-v145-plain module26" data-faction-plot="${b.id}" aria-pressed="${b.id===selected.id}">
  <span class="art26"><img class="${n?'':'future26'}" src="${visual.src(b.id,n||1)}?v=279" alt=""></span><span class="caption26"><strong>${b.name}</strong><span>${n?'Poziom '+n+'/5':'Plac budowy'}</span></span></button>`}).join('');
- return `<section class="board26"><div class="tools26"><div>${nav26('grid','Budynki',!pan26)}${nav26('pan','Widok osady',pan26)}</div>${onlyDemo?'': '<button data-page="expeditions">Ekspedycje</button>'}</div>
+ return `<section class="board26"><div class="tools26"><h3>Budynki frakcji</h3>${onlyDemo?'': '<button data-page="expeditions">Ekspedycje</button>'}</div>
  ${factionPreview?'<div class="notice">Podgląd testowy · zmiany poziomów są tymczasowe. <button data-faction-preview-reset="1">Wróć do osady</button></div>':onlyDemo?'<p>Podgląd przykładowej osady</p>':''}
- ${pan26?`<div class="faction-base-scene"><div class="faction-base-overlay">${tiles}</div></div>`:`<div class="grid26">${modules}</div>`}
+ <div class="grid26">${modules}</div>
  ${onlyDemo||factionPreview?`<p><strong>${selected.name} · ${shown}/5</strong> ${!onlyDemo?' · Rzeczywisty poziom '+actual+'/5':''}</p>`:''}
- <details class="faction-preview-panel" data-lab26 ${lab26?'open':''}><summary>Podgląd testowy budynków</summary><div class="faction-preview-top"><strong>Symulacja poziomów — bez kosztów</strong><div class="actions"><button data-faction-preview-all="0">Wszystko 0</button><button data-faction-preview-all="1">Wszystko 1</button><button data-faction-preview-all="3">Wszystko 3</button><button data-faction-preview-all="5">Wszystko 5</button><button data-faction-preview-reset="1">Wróć do stanu bazy</button></div></div><div class="faction-preview-grid">${previewButtons}</div><p class="small muted">Przyciski + i − służą wyłącznie do oglądania kolejnych poziomów. Nie wydajesz materiałów i nie zmieniasz danych frakcji.</p></details></section>`;
+ <details class="faction-preview-panel" data-lab26 ${lab26?'open':''}><summary>Narzędzia testowe osady</summary>
+ <div class="tools26">${nav26('pan',pan26?'Schowaj panoramę':'Pokaż panoramę osady',pan26)}</div>
+ ${pan26?`<div class="faction-base-scene"><div class="faction-base-overlay">${tiles}</div></div>`:''}
+ <div class="faction-preview-top"><strong>Symulacja poziomów — bez kosztów</strong><div class="actions"><button data-faction-preview-all="0">Wszystko 0</button><button data-faction-preview-all="1">Wszystko 1</button><button data-faction-preview-all="3">Wszystko 3</button><button data-faction-preview-all="5">Wszystko 5</button><button data-faction-preview-reset="1">Wróć do stanu bazy</button></div></div><div class="faction-preview-grid">${previewButtons}</div><p class="small muted">Przyciski + i − służą wyłącznie do oglądania kolejnych poziomów. Nie wydajesz materiałów i nie zmieniasz danych frakcji.</p></details></section>`;
 }
 function baseHtml(role){
  if(!base)return `<div class="panel clan-panel faction-base">${factionVisualScene({},true)}<p class="small muted">Podgląd bazy jest dostępny bez połączenia. Prawdziwa rozbudowa wymaga frakcji i serwera Supabase.</p></div>`;
@@ -132,14 +135,14 @@ function clanHtml(){
  return header+invitations+`<div class="nav26">${nav}</div>`+(tab26==='members'?membersPanel+invitePanel:tab26==='manage'?managePanel:baseHtml(role))+'</section>';
 }
 async function change(fn){if(busy||loading)return;busy=true;error='';info='';redraw();try{const text=await fn();info=text||'Zapisano zmiany.';const id=identity(),n=++requests;const data=await rpc('ashen_clan_state');if(n===requests&&id===identity()){state=data;await loadBase();}}catch(e){setError(e)}finally{busy=false;redraw()}}
-document.addEventListener('toggle',e=>{if(!e.target.isConnected)return;if(e.target.hasAttribute('data-log26'))history26=e.target.open;if(e.target.hasAttribute('data-lab26'))lab26=e.target.open},true);
+document.addEventListener('toggle',e=>{if(!e.target.isConnected)return;if(e.target.hasAttribute('data-log26'))history26=e.target.open;if(e.target.hasAttribute('data-lab26')){lab26=e.target.open;if(!lab26&&pan26){pan26=false;redraw()}}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-help26')){
  const d=document.createElement('dialog');d.className='pvp25-rules';d.innerHTML='<h3>Frakcje</h3><p>Wybierz budynek w Osadzie, aby zobaczyć koszt kolejnego poziomu. Lider i oficerowie mogą rozbudowywać bazę ze wspólnych zapasów.</p><p>W Skarbcu możesz wpłacić materiały. Wpłaty są nieodwracalne. Kuchnia, lecznica i warsztat zapewniają premie podczas ekspedycji.</p><form method="dialog"><button>Zamknij</button></form>';document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();return}
  const cmd=b.dataset.f26;
  if(cmd){
- if(Object.hasOwn(tabs26,cmd)){tab26=cmd;factionPreview=false;lab26=false}
- else if(['pan','grid'].includes(cmd))pan26=cmd==='pan';
+ if(Object.hasOwn(tabs26,cmd)){tab26=cmd;factionPreview=false;lab26=pan26=false}
+ else if(cmd==='pan'){pan26=!pan26;lab26=true}
  else if(['deposit','build','all'].includes(cmd)){filter26=cmd;page26=0;history26=true}
  else if(['prev','next'].includes(cmd)){page26=Math.max(0,page26+(cmd==='next'?1:-1));history26=true}
  redraw();return}
