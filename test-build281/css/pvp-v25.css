@@ -1,6 +1,6 @@
 .ashen-premium-shell .ashen-pvp141-screen .ashen-pvp139-hero {position:relative;isolation:isolate;overflow:hidden;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#101417!important;padding:24px 28px!important;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 stretch!important;border-width:11px 15px!important}
 .ashen-premium-shell .ashen-pvp141-screen .ashen-pvp139-hero::before,.ashen-premium-shell .ashen-pvp141-screen .ashen-pvp139-hero::after{content:none!important}
-.pvp25-hero-art{position:absolute;inset:0 0 0 auto;width:76%;height:100%;object-fit:cover;object-position:70% 50%;mask-image:linear-gradient(90deg,transparent,#000 26%);z-index:-1;pointer-events:none}
+.pvp25-hero-art{position:absolute;inset:0 0 0 auto;width:auto;height:100%;max-width:76%;aspect-ratio:3/1;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent,#000 28%);z-index:-1;pointer-events:none}
 .ashen-premium-shell .ashen-pvp141-screen .ashen-pvp139-hero h2{font:900 clamp(24px,2.1vw,34px)/1.15 system-ui,sans-serif!important;color:#fff0d6;text-shadow:0 2px 6px #000;margin:0 0 8px!important;display:flex;align-items:center;gap:12px}
 .ashen-pvp139-hero p{margin:0;color:#e5c28c;font-weight:600;text-shadow:0 2px 6px #000}
 .ashen-premium-shell button.pvp25-info{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:auto!important;color:#d0ad76!important;font:20px/1 system-ui!important}
@@ -16,8 +16,8 @@
 .pvp25-history-controls label,.pvp25-history-controls form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pvp25-history-controls input,.pvp25-history-controls select{flex:1;min-width:0;background:#111a1e;color:#e9dfd0;border:1px solid #6d5943;padding:8px;border-radius:4px}
 .pvp25-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pvp25-stats>div{display:grid;text-align:center;gap:4px;padding:6px;border:7px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 stretch;border-image-width:7px;background:#12191b}
-.pvp25-stats strong{font-size:20px;color:#eac48b}
+.ashen-premium-shell .pvp25-stats>div{display:grid;text-align:center;gap:4px;background:none!important;border:solid transparent;border-width:5px 10px;border-image:url('../assets/ui-281/readout-metal-v128.webp') 26 58 fill stretch;border-radius:0;padding:8px 2px;min-width:0}
+.ashen-premium-shell .pvp25-stats small{font:600 13px/1.2 system-ui,sans-serif;color:#e5c28c;overflow-wrap:anywhere}.ashen-premium-shell .pvp25-stats strong{font:700 20px/1.1 Georgia,serif;color:#f0d7ab}.ashen-premium-shell .ashen-pvp141-person .pvp25-ally{color:#92c4a8}.ashen-premium-shell .ashen-pvp141-screen .ashen-pvp141-row-actions{margin-left:auto}
 .pvp25-history-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #a68d5740;padding:9px 0;min-width:0}
 .pvp25-history-person{display:flex;align-items:center;gap:12px;min-width:0;overflow-wrap:anywhere}
 .pvp25-history-person img{width:48px;height:54px}
@@ -29,4 +29,4 @@
 .pvp25-rules{background:#202627;color:#eee0cb;border:10px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 stretch;padding:24px;max-width:min(500px,90vw);line-height:1.55}.pvp25-rules::backdrop{background:#000b}
 .ashen-online-arena-report .pvp25-portrait-link{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;width:auto;height:auto;display:block;margin:auto}
 .ashen-player-modal-v7 .ashen-player-hero>img{width:200px!important;height:244px!important;object-fit:contain;border:8px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 stretch;border-image-width:8px;background:#101617}
-@media(max-width:700px){.ashen-premium-shell .ashen-pvp141-screen .ashen-pvp139-hero{min-height:150px;padding:18px 14px!important}.pvp25-hero-art{width:100%;object-position:70% 50%;mask-image:linear-gradient(90deg,#0002,#000 70%)}.pvp25-history-row{flex-wrap:wrap}.pvp25-history-row>button{margin-left:auto}.pvp25-stats>div{padding:3px;font-size:11px}.ashen-player-modal-v7 .ashen-player-hero>img{width:140px!important;height:175px!important}.ashen-premium-shell .ashen-pvp141-screen .ashen-pvp141-row-actions{max-width:none}}
+@media(max-width:700px){.ashen-premium-shell .ashen-pvp141-screen .ashen-pvp139-hero{min-height:150px;padding:18px 14px!important}.pvp25-hero-art{width:auto;max-width:100%;object-position:right center;mask-image:linear-gradient(90deg,transparent,#000 50%)}.pvp25-history-row{flex-wrap:wrap}.pvp25-history-row>button{margin-left:auto}.pvp25-stats>div{padding:3px;font-size:11px}.ashen-player-modal-v7 .ashen-player-hero>img{width:140px!important;height:175px!important}.ashen-premium-shell .ashen-pvp141-screen .ashen-pvp141-row-actions{max-width:none}}

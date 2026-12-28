@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V25 (modernizacja PvP) . Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V25.1 (kosmetyka PvP). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1180,3 +1180,7 @@
 - Kartoteka: większy portret, sojusznik gdy potwierdzone członkostwo, zamknięcie do listy z poziomu PvP. Diagnostyka SQL na ASHEN potwierdziła brak RPC ashen_player_bio_get i ashen_player_bio_set, a nie pusty opis. Wyświetlamy adekwatny stan przy błędzie braku funkcji; baza bez zmian. Do wykonania osobna migracja opisu, publiczna nazwa/herb frakcji oraz publiczne osiągnięcia PvP ze zweryfikowanego źródła. Nie ujawniamy wyposażenia ani siły bojowej w kartotece.
 - Raporty: zachowana perspektywa i istniejące zdarzenia. Wspólny nowy baner, kompaktowy znacznik testu Z, podsumowanie przyczyny gdy wynika z zapisanych PŻ, bilans i najmocniejsze trafienie gdy log liczbowo odpowiada licznikowi trafień, liczba ataków i suma zapisanych zakresów broni. Klikalny portret przeciwnika tylko gdy raport zawiera identyfikator; publiczne raporty bez tej akcji. Minimalizuj zamiast Schowaj. Osobne grafiki ataku i obrony, odwet, ranking, ochrona i balans pozostają do dalszej pracy.
 - Testy Node: perspektywa ataku i obrony, zgodność PŻ, zakresy, starsze dane, filtry 26 raportów (w tym dwie postaci), strony, brak wyników, wykluczenie akcji profilu w raporcie publicznym; składnia JS. Nie wykonywano rzeczywistych ataków ani zmian w SQL. Do sprawdzenia wizualnego po synchronizacji i Ctrl+F5, oraz z zalogowanym kontem.
+
+## 28.12.2026 — Build 281 V25.1 — kosmetyka PvP
+- Po screenach 404–405: baner pokazuje cały kadr bez przycinania sylwetek i rozciągania; pozostaje zaakceptowana ilustracja. Przyciski Konto online, Szukaj w historii oraz paginacja korzystają ze wspólnej graficznej klasy PvP. Statystyki mają wąskie ramki readout-metal-v128 jak w Starciach. Informacja o sojuszniku i blokadzie ataku pod nazwą; Profil przy prawej krawędzi. Bez zmian mechaniki, historii, raportów i danych.
+- Testy Node: regresja raportów, historii, uprawnień ataku, umiejscowienia statusu sojusznika, klas przycisków i odwołań do grafik przeszły. Assety istnieją w repozytorium (baner 1500×500). Środowisko testowe nie miało działającego Chromium, więc ostateczna ocena kadru i ramek po synchronizacji i Ctrl+F5.
