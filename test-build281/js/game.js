@@ -6750,7 +6750,7 @@ function zone253JournalAndTest(){
     const opener=document.createElement('button');opener.type='button';
     opener.className='ashen-zone-v134-entry';opener.dataset.zoneJournalOpen=story.id;
     opener.setAttribute('aria-label','Przeczytaj ukończoną historię: '+story.title);
-    opener.innerHTML='<span>'+escape(story.title)+'</span><small>Przeczytaj historię ›</small>';li.appendChild(opener);
+    opener.innerHTML=(window.AshenZone239.storyArt?.(story,'zone-story-journal-art')||'')+'<span>'+escape(story.title)+'</span><small>Przeczytaj historię ›</small>';li.appendChild(opener);
    }else continue;
    list.appendChild(li);
   }
@@ -6787,6 +6787,8 @@ function zone134OpenArchive(storyId,trigger){
  titleWrap.append(kicker,title);
  const close=document.createElement('button');close.type='button';close.className='ashen-zone-v134-close';close.dataset.zoneJournalClose='1';close.textContent='Zamknij ×';
  heading.append(titleWrap,close);dialog.appendChild(heading);
+ const artUrl=window.AshenZone239.storyArtUrl?.(story.id);
+ if(artUrl){const art=document.createElement('img');art.className='zone-story-archive-art';art.src=artUrl;art.alt='Ilustracja historii: '+story.title;art.width=960;art.height=540;art.decoding='async';dialog.appendChild(art);}
  const note=document.createElement('p');note.className='ashen-zone-v134-note';note.textContent='Archiwalny zapis pięciu scen tej historii. Dawne decyzje i losowe rezultaty nie były zapisywane, dlatego poniżej przedstawiono możliwe wybory, a nie przebieg konkretnej wyprawy.';dialog.appendChild(note);
  for(const [index,scene] of (story.scenes||[]).entries()){
   const section=document.createElement('article');section.className='ashen-zone-v134-scene';

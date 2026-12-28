@@ -70,3 +70,17 @@
 .ashen-premium-shell .zone-v23-active > .ashen-zone-narrative,
 .ashen-premium-shell .zone-v23-active > .panel:has(.ashen-zone-choices),
 .ashen-premium-shell .zone-v23-screen > .ashen-zone-253-journal{background:#252829!important;background-image:none!important}
+
+/* V23.3 — individually illustrated anomaly stories. No dark overlay over the artwork. */
+.ashen-premium-shell .zone-v23-active>.ashen-zone-narrative.zone-story-illustrated{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:22px}
+.zone-story-copy{min-width:0}
+.zone-story-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:5px;border:1px solid #80633b80}
+.zone-story-result-head{display:flex;align-items:center;gap:14px;margin:6px 0 14px}
+.zone-story-result-art{display:block;width:152px;height:auto;aspect-ratio:16/9;object-fit:cover;flex:none;border-radius:5px;border:1px solid #80633b80}
+.zone-story-result-head h3{margin:0!important;min-width:0;overflow-wrap:anywhere}
+.ashen-premium-shell .zone-v23-screen .ashen-zone-v134-entry:has(.zone-story-journal-art){justify-content:flex-start;gap:12px;padding:5px 12px}
+.zone-story-journal-art{display:block;width:88px;height:50px;object-fit:cover;flex:none;border-radius:3px}
+.zone-story-journal-art+span{flex:1;min-width:0}
+.zone-story-archive-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:14px 0;border-radius:5px;border:1px solid #80633b80}
+@media(max-width:850px){.ashen-premium-shell .zone-v23-active>.ashen-zone-narrative.zone-story-illustrated{grid-template-columns:1fr;gap:14px}.zone-story-art{max-width:640px;margin:auto}}
+@media(max-width:480px){.zone-story-result-art{width:100px}.zone-story-journal-art{width:64px;height:36px}.zone-story-result-head{gap:9px}}
