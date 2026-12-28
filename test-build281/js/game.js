@@ -1956,7 +1956,7 @@ function fight(enemy,options={}){
      critChance:criticalChance
    },random):null;
    const failed=modern?verdict.outcome==='miss'||verdict.outcome==='dodge':random()*100>=chance;
-   if(failed){performance.misses++;if(isHero)xy.missed=true;else {xy.dodged=true;if(zActive('armor_flexible')||zActive('accessory_reflexive')){mastery.chargedDodge=true;mastery.dodgeRound=r}}lines.push(`Runda ${r}: ${modern&&verdict.outcome==='dodge'?'Unik':isHero?'Chybiasz':'Przeciwnik chybia'}${handName}.`);return}
+   if(failed){performance.misses++;if(isHero)xy.missed=true;else {xy.dodged=true;if(zActive('armor_flexible')||zActive('accessory_reflexive')){mastery.chargedDodge=true;mastery.dodgeRound=r}}lines.push(`Runda ${r}: ${modern&&verdict.outcome==='dodge'?(options.expedition?(isHero?'Przeciwnik unika Twojego ataku':'Unikasz ataku przeciwnika'):'Unik'):isHero?'Chybiasz':'Przeciwnik chybia'}${handName}.`);return}
    const critical=modern?verdict.critical:isHero?random()<criticalChance/100:random()<.06;
    let raw;
    if(weapon){raw=Math.max(1,Math.floor((randomInt(weapon.weapon.min,weapon.weapon.max)+weaponAttributeDamage(tunedAttributes,weapon.weapon))*weapon.power));}
@@ -3520,7 +3520,7 @@ function finish(){
  // Lis wpływa na Szczęście przed zapisaniem migawki wyprawy; usunięto błędne nagrody z poprzedniej rewizji.
   if(result.won)gainCompanionXp(({ruins:12,hospital:23,outpost:35}[loc.id]||12));
  let levels=levelUp();const story=storyForExpedition(loc.id);state.reports.unshift({equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date().toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels});
- state.reports=state.reports.slice(0,30);state.mission=null;state.missionOutcomePending=true;
+ state.reports=state.reports.slice(0,30);missionArchiveItem=-1;missionArchivePage=0;missionExpand.report=false;state.mission=null;state.missionOutcomePending=true;
  storyUnlockFirstMission(); // Pierwszy powrót: także przy porażce; jednorazowy wpis fabularny.
  // Fabuła i dostęp do Starć nie zależą od samouczka. Zakończenie pierwszej
  // wyprawy zamyka jego wprowadzenie bez powtórek po zmianie zakładki.
@@ -3682,6 +3682,11 @@ function combatPanel(){
  </section>`;
 }
 
+const MISSION_HELP22={
+ missionExplore:{title:'Szansa eksploracji',icon:'./assets/emblems-v26/arena.webp',text:'Szansa na dodatkowy przedmiot PO zwycięstwie, przed wpływem zjawisk. Zależy od Percepcji, Inteligencji i Zręczności; nie jest szansą zwycięstwa.'},
+ missionLoot:{title:'Łupy',icon:'./assets/emblems-v26/inventory.webp',text:'Po zwycięstwie otrzymujesz 1–3 przedmioty wyposażenia. Zapasy i materiały są liczone osobno. Łupy przyznawane są automatycznie.'},
+ missionPhenomenon:{title:'Zjawisko Rezonansu',icon:'./assets/emblems-v26/arena.webp',text:'Szansa na losowe wydarzenie po zwycięstwie: może ułatwiać lub utrudniać eksplorację, zmieniać jakość znalezisk, liczbę łupów lub złom. To nie jest wejście do Strefy Anomalii.'}
+};
 const ATTRIBUTE_HELP={
  str:'Najważniejsza dla ciężkiej broni białej (obrażenia i celność); wspiera obrażenia lekkiej broni białej. Nie wzmacnia bezpośrednio broni palnej.',
  dex:'Zwiększa uniki o 1,1 pkt na punkt oraz inicjatywę (k20 + Zręczność). Decyduje o celności lekkiej broni białej, pomaga ciężkiej, palnej i dystansowej; zwiększa obrażenia broni białej i dystansowej niepalnej.',
@@ -3689,7 +3694,7 @@ const ATTRIBUTE_HELP={
  per:'Kluczowa dla broni palnej i dystansowej: zwiększa ich celność i obrażenia. Daje też 0,5 punktu procentowego szansy na trafienie krytyczne na punkt (maks. 35%).',
  int:'Obecnie służy jako atrybut wyposażenia i premii; bez bezpośredniego wpływu na aktualną symulację walki. Rozwój zdolności technicznych jest planowany.',
  cha:'Obecnie służy jako atrybut wyposażenia i premii; bez bezpośredniego wpływu na aktualną symulację walki. Handel i rozmowy są planowane.',
- luck:'Szczęście zwiększa szanse na znalezienie przedmiotów lepszej jakości podczas zwykłych wypraw. Wartość jest ustalana przy rozpoczęciu wyprawy i uwzględnia aktualnie założone wyposażenie, modyfikatory, aktywne zestawy oraz osadzone artefakty.'
+ luck:'Szczęście zwiększa szanse na znalezienie przedmiotów lepszej jakości podczas zwykłych wypraw. Wartość jest ustalana przy rozpoczęciu wyprawy i uwzględnia aktualnie założone wyposażenie, modyfikatory, aktywne zestawy, osadzone artefakty i premię aktywnego Lisa pustkowi.'
 };
 // BUILD 281: approval is required before spending an attribute point.
 // This overlay does not mutate state until the player explicitly confirms.
@@ -4308,9 +4313,17 @@ function lootDetailName(x){
  const label=owned||catalog?`<button class="loot-open-name" style="color:${color}" ${lootKey210(x)}>${name}</button>`:`<strong style="color:${color}">${name}</strong>`;
  return label+(missingLoot210(x)?missingLabel210():'');
 }
+function missionDropCount22(r){return Array.isArray(r.drops)?r.drops.length:Number(!!r.drop)}
+function missionLootLabel22(r){const n=missionDropCount22(r);return n+' '+(n===1?'przedmiot':n>=2&&n<=4?'przedmioty':'przedmiotów')}
+function missionResourceIcon22(id){return '<img class="mission-v22-resource-icon" src="./assets/ui/resources/'+id+'.webp" alt="" aria-hidden="true">'}
+function missionResourceDetails22(r){
+ const s=r.supplies||{},p=r.special||{},m=r.ratMaterials||{};
+ const entries=[['food',s.food,'Żywność'],['water',s.water,'Czysta woda'],['medical',s.medical,'Zaopatrzenie medyczne'],['cores',p.cores,'Rdzeń technologiczny'],['schematics',p.schematics,'Schemat przedwojenny'],['parts',m.czesci,'Części mechaniczne · Szczur kanałowy'],['electronics',m.elektronika,'Elektronika · Szczur kanałowy'],['polymer',m.tworzywo,'Chemikalia · Szczur kanałowy']].filter(x=>Number(x[1])>0);
+ return entries.length?'<div class="mission-v22-resources"><h4>Zaopatrzenie i materiały</h4><div>'+entries.map(([key,n,label])=>'<span>'+missionResourceIcon22(key)+escape(label)+' × '+Number(n)+'</span>').join('')+'</div></div>':'';
+}
 function missionLootDetails(r){
- const ds=r.drops||(r.drop?[{name:r.drop,rarity:r.dropRarity}]:[]);
- return `<div class="mission-loot-grid">${ds.map(x=>`<div class="mission-loot-item">${lootDetailButton(x)}<div class="grow">${lootDetailName(x)}${lootAffixBadges(x)}<div class="small muted">${escape(x.rarity||'Znaleziony przedmiot')}</div><details class="mission-loot-more"><summary>Parametry przedmiotu</summary><p>${escape(x.details||'Brak zapisanych parametrów')}</p>${(x.effects||[]).map(e=>`<p>${escape(e.name)}: ${escape(e.description)}</p>`).join('')}</details></div></div>`).join('')||'<p>Brak zapisanych przedmiotów.</p>'}</div>${specialLoot(r)}`;
+ const ds=Array.isArray(r.drops)?r.drops:(r.drop?[{name:r.drop,rarity:r.dropRarity}]:[]);
+ return `<div class="mission-loot-grid">${ds.map(x=>`<div class="mission-loot-item">${lootDetailButton(x)}<div class="grow">${lootDetailName(x)}${lootAffixBadges(x)}<div class="small muted">${escape(x.rarity||'Znaleziony przedmiot')}</div><details class="mission-loot-more"><summary>Parametry przedmiotu</summary><p>${escape(x.details||'Brak zapisanych parametrów')}</p>${(x.effects||[]).map(e=>`<p>${escape(e.name)}: ${escape(e.description)}</p>`).join('')}</details></div></div>`).join('')||'<p class="muted small">Brak przedmiotów wyposażenia.</p>'}</div>${r.artifactFind?'<p class="small">Artefakt: '+escape(r.artifactFind.name||'')+'</p>':''}${missionResourceDetails22(r)}`;
 }
 function missionRewardSummary(r){
  // Raporty historyczne zachowują własne pola; nie zakładamy, że przegrana gwarantuje przedmiot.
@@ -4323,44 +4336,55 @@ function missionRewardSummary(r){
  const rare= Math.max(0,Number(special.cores)||0)+Math.max(0,Number(special.schematics)||0);
  const n= drops.length;
  const label=n===1?'przedmiot':n>=2&&n<=4?'przedmioty':'przedmiotów';
- return `<div class="mission-reward-summary" aria-label="Podsumowanie zdobyczy"><span class="${n?'earned':'empty'}">▣ ${n} ${label} ekwipunku</span>${provisions?`<span>🥫 Zapasy × ${provisions}</span>`:''}${rare?`<span>◈ ${rare} rzadkich zasobów</span>`:''}${ratFinds.length?`<span>🐀 ${ratFinds.map(([k,v])=>`+${Math.floor(Number(v))} ${escape(materialLabels[k]||k)}`).join(' · ')} · Szczur kanałowy</span>`:''}${!r.won?'<span class="empty">↩ Bez gwarantowanego łupu</span>':''}</div>`;
+ return `<div class="mission-reward-summary" aria-label="Podsumowanie zdobyczy"><span class="${n?'earned':'empty'}">${n} ${label} ekwipunku</span>${provisions?`<span>Zapasy × ${provisions}</span>`:''}${rare?`<span>${rare} rzadkich zasobów</span>`:''}${ratFinds.length?`<span>${ratFinds.map(([k,v])=>`+${Math.floor(Number(v))} ${escape(materialLabels[k]||k)}`).join(' · ')} · Szczur kanałowy</span>`:''}${!r.won?'<span class="empty">Bez gwarantowanego łupu</span>':''}</div>`;
 }
 function missionStoryBody(r){
- const lost='Starcie kończy się odwrotem. Udało ci się przeżyć, lecz nie zdobyto gwarantowanego łupu z wyposażenia.';
- return `<p class="mission-story-copy">${escape(reportStory(r))}</p><p class="mission-story-result">${r.won?'Po niebezpiecznym starciu z przeciwnikiem udaje ci się oczyścić drogę i bezpiecznie wrócić do schronu.':lost}</p>`;
+ return `<p class="mission-story-copy">${escape(reportStory(r))}</p>`;
 }
-function missionReportDetail(r){return `<div class="mission-inline-report">${missionStoryBody(r)}<div class="mission-report-meta"><span>⚔ ${escape(r.enemy||'Nieznany przeciwnik')}</span><span>⭐ ${r.xp||0} PD</span><span>⚙ ${r.scrap||0} złomu</span></div>${missionRewardSummary(r)}${damageReportPanel(r)}${anomalyReportPanel(r)}${explorationReportPanel(r)}<h4>Przebieg walki</h4><div class="mission-battle-lines">${(r.lines||[]).map(line=>`<p>${escape(line)}</p>`).join('')||'<p>Brak szczegółowego raportu z wcześniejszej wersji.</p>'}</div><h4>Zdobyte łupy</h4>${missionLootDetails(r)}</div>`}
+// Presentation of old lines: only infer the attacker if the recorded hand identifies it.
+function missionBattleLine22(line){
+ return String(line).replace(/^(Runda \d+: )Unik \((prawa|lewa) ręka, (\d+)%\)\.$/,'$1Przeciwnik unika Twojego ataku ($2 ręka, moc $3%).')
+  .replace(/\((prawa|lewa) ręka, (\d+)%\)/g,'($1 ręka, moc $2%)');
+}
+function missionAwards22(r){const signed=n=>Number(n||0)>=0?'+'+Number(n||0):String(Number(n||0));return `<span>${signed(r.xp)} PD</span><span>${missionResourceIcon22('scrap')}${signed(r.scrap)} złomu</span>${r.levels?'<span class="good">Awans +'+Number(r.levels)+'</span>':''}`;}
+function missionReportDetail(r,showAwards=true){
+ return `<div class="mission-inline-report mission-v22-report"><div class="mission-result-columns"><div class="mission-v22-story"><h3>Historia wyprawy</h3>${missionStoryBody(r)}<p class="small muted">Przeciwnik: ${escape(r.enemy||'Nieznany przeciwnik')}</p>${showAwards?`<div class="mission-v22-awards">${missionAwards22(r)}</div>`:''}${anomalyReportPanel(r)}${explorationReportPanel(r)}</div><div class="mission-v22-loot"><h3>Zdobyte łupy</h3>${missionLootDetails(r)}</div></div><details class="mission-v22-combat"><summary>Szczegóły walki</summary>${damageReportPanel(r)}<h4>Przebieg walki</h4><div class="mission-battle-lines">${(r.lines||[]).map(line=>`<p>${escape(missionBattleLine22(line))}</p>`).join('')||'<p>Brak szczegółowego raportu z wcześniejszej wersji.</p>'}</div></details></div>`;
+}
 function missionInstantResult(){
  const r=state.reports[0];if(!r||!state.missionOutcomePending)return '';
- return `<div class="mission-result-now ashen-frame-major ashen-mission-result-framed" id="mission-result-now"><div class="mission-result-head"><div><span class="mission-result-eyebrow">RAPORT Z PUSTKOWI · ŚWIEŻY POWRÓT</span><h2>${r.won?'Powrót ze zwycięstwem':'Powrót po ciężkiej walce'}</h2><p>${escape(r.location.replace(/^.*—\s*/,''))} · ${escape(r.at)}</p></div><button type="button" class="ashen-graphic-inventory-button ashen-mission-report-close" data-action="mission-dismiss-result" aria-label="Zamknij raport z wyprawy">✕ Zamknij</button></div><div class="mission-result-columns"><div><h3>Historia wyprawy</h3>${missionStoryBody(r)}<div class="mission-report-meta"><span>⚔ ${escape(r.enemy||'Nieznany wróg')}</span><span>⭐ +${r.xp||0} PD</span><span>⚙ +${r.scrap||0} złomu</span></div>${missionRewardSummary(r)}</div><div><h3>Zdobyte łupy</h3>${missionLootDetails(r)}</div></div>
- <div class="v6-result-stats">${damageReportPanel(r)}${r.anomaly||r.exploration?`<div>${anomalyReportPanel(r)}${explorationReportPanel(r)}</div>`:''}</div></div>`;
+ return `<div class="mission-result-now ashen-frame-major ashen-mission-result-framed" id="mission-result-now"><div class="mission-result-head"><div class="mission-v22-result-title"><img src="${missionImage(reportLocId(r))}" alt=""><div><h2 class="${r.won?'good':'bad'}">${r.won?'Powrót ze zwycięstwem':'Powrót po porażce'}</h2><p>${escape(r.location||'Nieznana lokacja')} · ${escape(r.at||'')}</p><div class="mission-v22-awards">${missionAwards22(r)}</div></div></div><button type="button" class="ashen-graphic-inventory-button ashen-mission-report-close" data-action="mission-dismiss-result" aria-label="Zamknij raport z wyprawy">Zamknij</button></div>${missionReportDetail(r,false)}</div>`;
 }
-// Archiwum wypraw: dane nadal w state.reports, bez dodatkowych kopii w localStorage.
-// Zachowujemy stara wewnetrzna strone reports() dla zapisanych przejsc i kompatybilnosci.
-let missionArchiveVisible=false,missionArchiveItem=-1;
+// 30 entries retained, UI paging only; never modify saved reports.
+let missionArchiveVisible=false,missionArchiveItem=-1,missionArchivePage=0;
+const MISSION_ARCHIVE_PAGE_SIZE22=10;
 function missionArchiveView(){
  const entries=Array.isArray(state.reports)?state.reports:[];
+ const pages=Math.max(1,Math.ceil(entries.length/MISSION_ARCHIVE_PAGE_SIZE22));
+ missionArchivePage=Math.max(0,Math.min(pages-1,missionArchivePage));
+ const start=missionArchivePage*MISSION_ARCHIVE_PAGE_SIZE22;
  return `<div class="ashen-mission-archive ashen-frame-major">
   <button type="button" class="ashen-mission-archive-toggle" data-mission-archive-toggle aria-expanded="${missionArchiveVisible}">
-   <span><small>ARCHIWUM PUSTKOWI</small><strong>HISTORIA WYPRAW</strong></span>
+   <span><strong>HISTORIA WYPRAW</strong></span>
    <span>${entries.length} / 30 · ${missionArchiveVisible?'ZWIŃ':'ROZWIŃ'} ${missionArchiveVisible?'▴':'▾'}</span>
   </button>
   ${missionArchiveVisible?`<div class="ashen-mission-archive-list">
-   ${entries.length?entries.map((r,i)=>`<div class="ashen-mission-archive-entry">
+   ${entries.length?entries.slice(start,start+MISSION_ARCHIVE_PAGE_SIZE22).map((r,offset)=>{const i=start+offset;return `<div class="ashen-mission-archive-entry">
     <div class="ashen-mission-archive-row"><div><strong class="${r.won?'good':'bad'}">${r.won?'ZWYCIĘSTWO':'PORAŻKA'}</strong> · ${escape(r.location||'Nieznana lokacja')}<small>${escape(r.at||'')}</small></div>
-    <div class="ashen-mission-archive-awards">+${Number(r.xp)||0} PD · +${Number(r.scrap)||0} złomu</div>
+    <div class="ashen-mission-archive-awards">${missionAwards22(r)}<span>${missionLootLabel22(r)}</span></div>
     <button type="button" class="ashen-graphic-inventory-button ashen-mission-archive-open" data-mission-archive-item="${i}" aria-expanded="${missionArchiveItem===i}">${missionArchiveItem===i?'Zwiń raport':'Zobacz raport'}</button></div>
-    ${missionArchiveItem===i?`<div class="ashen-mission-archive-report">${missionReportDetail(r)}</div>`:''}
-   </div>`).join(''):'<p class="muted small">Brak zapisanych wypraw.</p>'}
+    ${missionArchiveItem===i?`<div class="ashen-mission-archive-report">${missionReportDetail(r,false)}</div>`:''}
+   </div>`}).join(''):'<p class="muted small">Brak zapisanych wypraw.</p>'}
+   ${pages>1?`<div class="mission-v22-pager" aria-label="Strony historii wypraw"><button type="button" class="ashen-graphic-inventory-button" data-mission-archive-page="${missionArchivePage-1}" ${missionArchivePage===0?'disabled':''}>Poprzednia</button><span>Strona ${missionArchivePage+1} z ${pages}</span><button type="button" class="ashen-graphic-inventory-button" data-mission-archive-page="${missionArchivePage+1}" ${missionArchivePage===pages-1?'disabled':''}>Następna</button></div>`:''}
   </div>`:''}
  </div>`;
 }
 function lastMissionCard(){
- const r=state.reports[0];if(!r)return `<div class="mission-empty">Nie masz jeszcze ukończonej wyprawy. Wyrusz po pierwszy raport z Pustkowi.</div>`;
- const img=missionImage(reportLocId(r));
- return `<div class="mission-latest-card"><img src="${img}" alt="${escape(r.location)}"><div class="mission-latest-copy"><h4>${escape(r.location.replace(/^.*—\s*/,''))}</h4><div class="state">${r.won?'✔ Zwycięstwo':'↩ Powrót'}</div><div class="minirow"><span>🗓 ${escape(r.at)}</span><span>⭐ +${r.xp||0} PD</span><span>⚙ +${r.scrap||0} złomu</span></div>${missionRewardSummary(r)}</div><div class="mission-latest-actions"><button data-mission-detail="report" aria-expanded="${missionExpand.report}" class="ashen-graphic-inventory-button ashen-mission-report-button ${missionExpand.report?'ashen-graphic-inventory-selected':''}"><span aria-hidden="true">📜</span><span>${missionExpand.report?'Zwiń raport':'Zobacz raport'}</span></button></div></div>${missionExpand.report?`<div class="mission-inline-section"><h4>Raport wyprawy</h4>${missionReportDetail(r)}</div>`:''}`;
+ const r=state.reports[0];if(!r)return '<div class="mission-empty">Nie masz jeszcze ukończonej wyprawy.</div>';
+ return `<div class="mission-latest-card"><img src="${missionImage(reportLocId(r))}" alt="${escape(r.location||'')}"><div class="mission-latest-copy"><h4>${escape(r.location?.replace(/^.*—\s*/, '')||'Nieznana lokacja')}</h4><div class="state ${r.won?'good':'bad'}">${r.won?'Zwycięstwo':'Porażka'}</div><div class="minirow"><span>${escape(r.at||'')}</span>${missionAwards22(r)}</div>${missionExpand.report?'':missionRewardSummary(r)}</div><div class="mission-latest-actions"><button data-mission-detail="report" aria-expanded="${missionExpand.report}" class="ashen-graphic-inventory-button ashen-mission-report-button ${missionExpand.report?'ashen-graphic-inventory-selected':''}">${missionExpand.report?'Zwiń raport':'Zobacz raport'}</button></div></div>${missionExpand.report?`<div class="mission-inline-section">${missionReportDetail(r,false)}</div>`:''}`;
 }
-
+function missionReadout22(icon,label,value,key){
+ return `<span class="ashen-frame-mini ashen-v127-readout-box"><img src="${icon}" alt="" aria-hidden="true"><span class="ashen-v128-readout-copy"><b>${label}</b></span><strong>${value}</strong><button type="button" class="ashen-281-help-trigger mission-v22-help" data-attr-help="${key}" aria-label="Informacje: ${label}" aria-expanded="false">i</button></span>`;
+}
 function resourceBar(){
  const all=[
   {icon:'credits',label:'Kredyty',value:state.credits},
@@ -4401,11 +4425,11 @@ function missions(){
   const weights=modernRarityWeightsFor(l,stats.luck);
   const found=expeditionQualityDisplay(weights,quality);
   return `<article class="ashen-v86-site mission-card ashen-frame-panel ashen-v86-site-${l.id}">
-   <div class="ashen-v86-site-art"><img src="${missionImage(l.id)}" alt="${escape(l.name)}" loading="lazy"><div class="ashen-v86-site-vignette"></div><span class="ashen-v86-site-index">STREFA 0${i+1} / PUSTKOWIA</span><div class="ashen-v86-site-identity"><span class="ashen-v86-site-tag">CEL WYPRAWY</span><h3>${escape(l.name.replace(/^.*—\s*/,''))}</h3></div></div>
+   <div class="ashen-v86-site-art"><img src="${missionImage(l.id)}" alt="${escape(l.name)}" loading="lazy"><div class="ashen-v86-site-vignette"></div><div class="ashen-v86-site-identity"><span class="ashen-v86-site-tag">${escape(l.name.split(" — ")[0].toUpperCase())}</span><h3>${escape(l.name.replace(/^.*—\s*/,''))}</h3></div></div>
    <div class="ashen-v86-site-content"><p class="ashen-v86-flavor">${missionFlavor(l.id)}</p>
-    <div class="ashen-v86-site-stats ashen-v127-site-stats"><div class="ashen-v127-site-stat ashen-v127-stat-difficulty"><small>TRUDNOŚĆ</small><strong class="ashen-v86-difficulty ${diff.cls}">${diff.label}</strong></div><div class="ashen-v127-site-stat ashen-v127-stat-level"><small>POZIOM</small><strong>${l.level}+</strong></div><div class="ashen-v127-site-stat ashen-v127-stat-time"><small>CZAS</small><strong>${travelSeconds(l)} s</strong></div></div>
+    <div class="ashen-v86-site-stats ashen-v127-site-stats"><div class="ashen-v127-site-stat ashen-v127-stat-difficulty"><small>TRUDNOŚĆ</small><strong class="ashen-v86-difficulty ${diff.cls}">${diff.label}</strong></div><div class="ashen-v127-site-stat ashen-v127-stat-level"><small>ZALECANY POZIOM</small><strong>${l.level}+</strong></div><div class="ashen-v127-site-stat ashen-v127-stat-time"><small>CZAS</small><strong>${travelSeconds(l)} s</strong></div></div>
     <div class="ashen-v86-site-odds ashen-v95-plain-odds"><div class="ashen-v86-odds-head">JAKOŚĆ ZNALEZISK <span>✧ +${stats.rawLuck}</span></div>${found}</div>
-    <div class="ashen-v86-site-footnote">⚔ Min. 1 przedmiot po zwycięstwie <span>◈ Zjawisko ${ANOMALY_FREQUENCY[l.id]}%</span></div>
+    <div class="ashen-v86-site-footnote">⚔ Min. 1 przedmiot po zwycięstwie <span><button type="button" class="ashen-281-help-trigger mission-v22-help" data-attr-help="missionPhenomenon" aria-label="Informacje o zjawisku Rezonansu" aria-expanded="false">i</button> Zjawisko Rezonansu ${ANOMALY_FREQUENCY[l.id]}%</span></div>
     <button type="button" class="ashen-v86-launch ashen-frame-action" data-mission="${l.id}" ${active?'disabled aria-disabled="true"':''} aria-label="${active?'Wyprawa już trwa':'Rozpocznij wyprawę: '+escape(l.name)}"><span class="ashen-v86-launch-symbol" aria-hidden="true">⌖</span><span>${active?'WYPRAWA W TOKU':'WYRUSZ NA WYPRAWĘ'}</span><span class="ashen-v86-launch-arrow" aria-hidden="true">➤</span></button>
     ${state.level<l.level?'<div class="mission-locked">Ryzykowna wyprawa dla Twojej postaci.</div>':''}
    </div>
@@ -4413,8 +4437,8 @@ function missions(){
  }).join('');
  return `<section class="section mission-screen ashen-v86-screen">
   ${missionInstantResult()}
-  <div class="ashen-v86-intro ashen-frame-major"><span class="ashen-v86-eyebrow">ASHEN / REJON OPERACYJNY</span><h2>WYPRAWY NA PUSTKOWIA</h2><p>Po zwycięstwie udana eksploracja daje dodatkowy przedmiot. Możesz zdobyć do 3 przedmiotów na wyprawę.</p></div>
-  <div class="ashen-v86-readout ashen-v127-readout"><span class="ashen-frame-mini ashen-v127-readout-box"><img src="./assets/emblems-v26/arena.webp" alt="" aria-hidden="true"><span class="ashen-v128-readout-copy"><b>SZANSA EKSPLORACJI</b></span><strong title="Szansa na dodatkowy przedmiot po zwycięstwie, przed wpływem zjawisk. Limit wynosi 3 przedmioty.">${stats.chance}%</strong></span><span class="ashen-frame-mini ashen-v127-readout-box"><img src="./assets/ui-281/icons/luck.webp" alt="" aria-hidden="true"><span class="ashen-v128-readout-copy"><b>SZCZĘŚCIE</b></span><strong>+${stats.rawLuck}</strong></span><span class="ashen-frame-mini ashen-v127-readout-box"><img src="./assets/emblems-v26/inventory.webp" alt="" aria-hidden="true"><span class="ashen-v128-readout-copy"><b>ŁUPY</b></span><strong>1–3</strong></span></div>
+  <div class="ashen-v86-intro ashen-frame-major"><h2>WYPRAWY NA PUSTKOWIA</h2><p>Wybierz cel wyprawy.</p></div>
+  <div class="ashen-v86-readout ashen-v127-readout">${missionReadout22('./assets/emblems-v26/arena.webp','SZANSA EKSPLORACJI',stats.chance+'%','missionExplore')}${missionReadout22('./assets/ui-281/icons/luck.webp','SZCZĘŚCIE','+'+stats.rawLuck,'luck')}${missionReadout22('./assets/emblems-v26/inventory.webp','ŁUPY','1–3','missionLoot')}</div>
   ${active?`<div class="mission-active-strip ashen-v86-active" role="status"><div class="mission-active-main"><div><span class="mission-active-label">⌛ TRWA WYPRAWA</span><strong>${escape(locations.find(l=>l.id===active.id)?.name||'Nieznana lokacja')}</strong></div><div class="mission-active-time">Pozostało <strong id="countdown">${Math.max(0,Math.ceil((active.ends-Date.now())/1000))} s</strong></div></div><div class="mission-active-track"><div id="mission-progress-fill" style="width:${Math.max(0,Math.min(100,100*(1-(active.ends-Date.now())/(active.durationMs||travelSeconds(locations.find(l=>l.id===active.id)||locations[0])*1000))))}%"></div></div></div>`:''}
   <div class="ashen-v86-sites">${cards}</div>
   <div class="ashen-v86-fineprint">Ekwipunek blokuje się na czas wyprawy. Szczęście zapisywane jest przy jej rozpoczęciu; łupy przyznawane są automatycznie po zwycięstwie.</div>
@@ -7103,7 +7127,8 @@ if(b.dataset.mailFolder){mailFolder=b.dataset.mailFolder;mailOpenedId=null;mailC
   ashenTourDeferred=null;removeTutorialOverlay();save();
  }
  startArenaFight(firstNumber);return;
-}if(b.dataset.arenaReport){arenaReportOpen=Number(b.dataset.arenaReport);message='';render();return;}if(b.dataset.arenaReportClose!==undefined){arenaReportOpen=null;render();showStoryPending();return;}if(b.hasAttribute('data-mission-archive-toggle')){missionArchiveVisible=!missionArchiveVisible;if(!missionArchiveVisible)missionArchiveItem=-1;render();return;}
+}if(b.dataset.arenaReport){arenaReportOpen=Number(b.dataset.arenaReport);message='';render();return;}if(b.dataset.arenaReportClose!==undefined){arenaReportOpen=null;render();showStoryPending();return;}if(b.hasAttribute('data-mission-archive-toggle')){missionArchiveVisible=!missionArchiveVisible;if(!missionArchiveVisible){missionArchiveItem=-1;missionArchivePage=0;}render();return;}
+if(b.hasAttribute('data-mission-archive-page')){const n=Number(b.dataset.missionArchivePage),pages=Math.max(1,Math.ceil(state.reports.length/MISSION_ARCHIVE_PAGE_SIZE22));if(Number.isInteger(n)&&n>=0&&n<pages){missionArchivePage=n;missionArchiveItem=-1;render();document.querySelector('.ashen-mission-archive-toggle')?.scrollIntoView({block:'start'});}return;}
 if(b.hasAttribute('data-mission-archive-item')){const i=Number(b.dataset.missionArchiveItem);if(Number.isInteger(i)&&i>=0&&i<state.reports.length){missionArchiveItem=missionArchiveItem===i?-1:i;render();}return;}
 if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report'){missionExpand.report=!missionExpand.report;render()}return;}if(b.dataset.action==='mission-dismiss-result'){
  // Nie pozwól, aby zamknięcie raportu przypadkowo ukryło finałowy krok 7/7.
@@ -7383,19 +7408,20 @@ function show281Help(trigger){
  if(attrHelpTrigger===trigger)return;
  close281Help();
  const key=trigger?.dataset?.attrHelp;
- if(!Object.prototype.hasOwnProperty.call(ATTRIBUTE_HELP,key))return;
+ const missionHelp=Object.prototype.hasOwnProperty.call(MISSION_HELP22,key)?MISSION_HELP22[key]:null;
+ if(!missionHelp&&!Object.prototype.hasOwnProperty.call(ATTRIBUTE_HELP,key))return;
  const popup=document.createElement('div');
  popup.className='ashen-281-help-popover ashen-281-v12-help';
  popup.setAttribute('role','tooltip');popup.id='ashen-281-help-popover';
  const artwork=document.createElement('div');artwork.className='ashen-281-v12-help-art';
  const pic=document.createElement('img');
- pic.src='./assets/ui-281/icons/'+key+'.webp';
+ pic.src=missionHelp?missionHelp.icon:'./assets/ui-281/icons/'+key+'.webp';
  pic.alt='';pic.setAttribute('aria-hidden','true');pic.decoding='async';
  artwork.appendChild(pic);
  const content=document.createElement('div');content.className='ashen-281-v12-help-copy';
- const kicker=document.createElement('small');kicker.textContent=key==='luck'?'PREMIA WYPRAWOWA':'KARTOTEKA ATRYBUTU';
- const head=document.createElement('strong');head.textContent=key==='luck'?'Szczęście':attrNames[key];
- const body=document.createElement('p');body.textContent=ATTRIBUTE_HELP[key];
+ const kicker=document.createElement('small');kicker.textContent=missionHelp?'WYPRAWY':key==='luck'?'PREMIA WYPRAWOWA':'KARTOTEKA ATRYBUTU';
+ const head=document.createElement('strong');head.textContent=missionHelp?missionHelp.title:key==='luck'?'Szczęście':attrNames[key];
+ const body=document.createElement('p');body.textContent=missionHelp?missionHelp.text:ATTRIBUTE_HELP[key];
  content.append(kicker,head,body);popup.append(artwork,content);
  document.body.appendChild(popup);
  attrHelpPopup=popup;attrHelpTrigger=trigger;
