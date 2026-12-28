@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V23.13 (fikcyjne oznaczenia kolejowe, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V24 (Starcia, do oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1126,3 +1126,11 @@
 ## 28.12.2026 — V23.13: tożsamość geograficzna i tabliczka Wagon nad przepaścią
 - ZATWIERDZONE: polskie napisy i środkowo-wschodnioeuropejska architektura pozostają, świat ma fikcyjną geografię. Unikać rzeczywistych nazw państw, miast, przedsiębiorstw i instytucji oraz rzeczywistych flag/godeł. Stosować spójne fikcyjne nazwy i znaki, np. KSR – Koleje Sieci Regionalnej, dawna kolej sprzed Upadku. W przyszłości powtarzać znak w odpowiednich lokacjach. Istniejące grafiki z realnymi oznaczeniami przeglądać i korygować punktowo przy przeglądzie zakładek; bez całościowej regeneracji.
 - Wagon nad przepaścią: wyłącznie kosmetyczna korekta oznaczenia PKP na KSR, mechanika i fabuła bez zmian. Do wizualnej oceny po synchronizacji.
+
+## 28.12.2026 — Build 281 V24 — Starcia
+
+- Wersja testowa. Zmiany dotyczą prezentacji Starć. Zachowano balans, obliczenia walki i rozliczenia. Dalszy balans pozostaje odłożony.
+- Baner i pięć rozdziałów korzystają z istniejących grafik. Wybór bieżącego rozdziału prowadzi do kolejnego etapu. Większy portret przeciwnika, parametry w ramkach, skrócone zasady z pomocą i kwoty za pierwszą wygraną lub powtórkę (25%). Przedmiot bossa jest jednorazowy.
+- Raport pokazuje portrety, końcowe PŻ, nagrody i podsumowanie przed szczegółami. Bilans obrażeń jest neutralny. Pominięto szacowane atrybuty wroga. Escape zamyka raport.
+- Zwijana historia udostępnia do 40 zapisów po 10 na stronę. Filtry wyników zachowują oryginalny indeks raportu.
+- Sprawdzono składnię JS, generowanie widoków 50 etapów i powtórek, filtry, strony, tryb testowy oraz zgodność kodu walki i rozliczeń. Po synchronizacji sprawdzić w przeglądarce układ na desktopie i telefonie, przewijanie, zamykanie raportu oraz przejście do fabuły po bossie.

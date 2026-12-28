@@ -1,0 +1,63 @@
+/* Starcia V24 */
+.ashen-premium-shell .arena24 .arena-screen .arena-hero{
+ background-image:linear-gradient(90deg,#090e11ed,#10141755 68%,#10141799),var(--art)!important;
+ min-width:0;gap:12px;flex-wrap:nowrap
+}
+.arena24 h2{display:flex;align-items:center;gap:12px;font-size:clamp(23px,2.1vw,34px);margin:0 0 8px}
+.arena24 .arena-hero>div:first-child>strong{color:#ecc88d}
+.ashen-premium-shell .arena24 button.a24-help{border:1px solid #d5aa64!important;border-radius:50%!important;padding:0!important;min-width:24px!important;width:24px;height:24px;min-height:24px!important;background:#121518!important;color:#f5cf95;font:bold 16px Georgia;flex:none}
+.ashen-premium-shell .arena24 .arena-screen .arena-chapter-tab[data-chapter-state][aria-pressed]{
+ background:linear-gradient(0deg,#090d10fa 5%,#0d1013af 57%,#0d101316),var(--art) center/cover!important;
+ border-image-slice:55 65 55 65!important;min-height:119px;justify-content:flex-end;
+ text-shadow:0 1px 4px #000;white-space:normal;overflow-wrap:anywhere
+}
+.ashen-premium-shell .arena24 .arena-screen .arena-chapter-tab.selected{box-shadow:0 0 0 1px #e3b565,0 0 14px #dd893330!important;filter:brightness(1.13)!important}
+.ashen-premium-shell .arena24 .arena-screen .arena-chapter-tab[data-chapter-state=locked]:not(.selected){filter:saturate(.38)}
+.arena24 .arena-layout{grid-template-columns:minmax(0,1fr) minmax(240px,23%);gap:14px}
+.arena24 .arena-enemy-card{grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:18px}
+.arena24 .arena-portrait-wrap{width:100%;align-self:center}
+.arena24 .arena-enemy-details,.arena24 .arena-sidebar,.arena24 .arena-note{min-width:0;overflow-wrap:anywhere}
+.ashen-premium-shell .arena24 .arena-screen .arena-stat-grid>div{background:url('../assets/ui-281/stat-metal-v128.webp') center/100% 100% no-repeat!important;border:none;text-align:center;padding:13px 6px;min-width:0}
+.arena24 .arena-stat-grid span{color:#e2c697;font-weight:bold}
+.arena24 .arena-stat-grid strong{font:700 19px Georgia}
+.arena24 .arena-enemy-actions button,.arena24 .arena-note button{max-width:100%;white-space:normal}
+.arena24 .arena-note h3{margin:0;color:#e8c794}
+.arena24 .arena-progress{width:auto}
+.arena24 .a24-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:10px 6px;border-bottom:1px solid #84714e66;overflow-wrap:anywhere}
+.arena24 .a24-row small{display:block;color:#b9b8b0;margin-top:5px}
+.arena24 .a24-row>span,.arena24 .a24-toggle small{font:13px system-ui;color:#e3c697}
+.arena24 .a24-filters,.arena24 .a24-pages{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.arena24 .a24-pages{justify-content:center}
+.ashen-premium-shell .arena24 #arena24-archive button{background:transparent!important;border:solid transparent!important;border-width:9px 12px!important;border-image:url('../assets/ui/buttons-v121/normal.webp') 60 105 fill stretch!important;min-height:40px;padding:3px 10px!important;color:#f3dec0;white-space:normal}
+.ashen-premium-shell .arena24 #arena24-archive button[aria-pressed=true]{color:#ffdc95;box-shadow:0 0 0 1px #cb9557!important}
+.ashen-premium-shell .arena24 #arena24-archive button.a24-toggle{border:0!important;border-image:none!important;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;width:100%;font:bold 20px Georgia;text-transform:uppercase}
+.arena24 .arena-report .ashen-damage-total strong{color:#edd8b6!important}
+.arena24 .arena-report .ashen-damage-summary,.arena24 .arena-report-reward{margin:14px 0}
+.arena24 .arena-report h4{color:#f3d9aa;margin:16px 0 10px}
+.arena24 .arena-report .arena-fighter-portrait img{max-width:100%}
+.arena24 .arena-report .arena-round-events p{font-size:13px}
+@media(min-width:901px){.arena24 .arena-chapter-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1200px){
+.arena24 .arena-layout{grid-template-columns:1fr}
+.arena24 .arena-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.arena24 .a24-row{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.arena24 .a24-row button{grid-area:1/2/3/3}
+}
+@media(max-width:760px){
+.arena24 .arena-enemy-card,.arena24 .arena-sidebar{grid-template-columns:minmax(0,1fr)}
+.arena24 .arena-portrait-wrap{max-width:430px;justify-self:center}
+.arena24 .arena-hero{display:flex;flex-direction:column;align-items:stretch}
+.arena24 .arena-progress{min-width:0}
+.arena24 .arena-chapter-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.arena24 .arena-chapter-tab:last-child{grid-column:1/-1}
+.arena24 .arena-fighter-portraits{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:4px}
+.arena24 .arena-fighter-portrait{min-width:0;overflow-wrap:anywhere}
+.arena24 .arena-report .arena-fighter-portrait img{width:100%;height:auto;aspect-ratio:1}
+}
+@media(max-width:540px){
+.arena24 .a24-row{grid-template-columns:minmax(0,1fr)}
+.arena24 .a24-row button{grid-area:auto}
+.arena24 .arena-chapter-tabs{grid-template-columns:1fr}
+.ashen-premium-shell .arena24 .arena-screen .arena-chapter-tab[data-chapter-state][aria-pressed]{min-height:88px}
+.arena24 .arena-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
