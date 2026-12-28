@@ -15,3 +15,10 @@ ctx.window.ASHEN_CLOUD.getBoundSlot=()=> 'other';assert(t.pvpHtml().includes('cl
 assert(t.pvpHistory().includes('class="ashen-pvp139-btn">Szukaj'));
 const css=fs.readFileSync('test-build281/css/pvp-v25.css','utf8');assert(css.includes('object-fit:contain;object-position:right center'));assert(css.includes('readout-metal-v128.webp'));
 console.log('PASS: V25.1 ally status placement, attack restrictions, button classes, artwork fit and shared readout frame.');
+
+// V25.2: preserve proportions and keep the two silhouettes inside the visible desktop crop.
+assert(css.includes("transform:scale(1.35);transform-origin:right center"));
+assert(css.includes("transform:scale(1.15);mask-image"));
+const cropHeight=500/1.35;assert((500-cropHeight)/2<105 && (500+cropHeight)/2>418);
+assert(fs.readFileSync("test-build281/index.html","utf8").includes("pvp-v25.css?v=281-v25-2"));
+console.log("PASS: V25.2 artwork zoom, centered crop geometry and CSS cache key.");

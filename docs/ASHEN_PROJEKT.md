@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V25.1 (kosmetyka PvP). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V25.2 (kadr PvP). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1184,3 +1184,7 @@
 ## 28.12.2026 — Build 281 V25.1 — kosmetyka PvP
 - Po screenach 404–405: baner pokazuje cały kadr bez przycinania sylwetek i rozciągania; pozostaje zaakceptowana ilustracja. Przyciski Konto online, Szukaj w historii oraz paginacja korzystają ze wspólnej graficznej klasy PvP. Statystyki mają wąskie ramki readout-metal-v128 jak w Starciach. Informacja o sojuszniku i blokadzie ataku pod nazwą; Profil przy prawej krawędzi. Bez zmian mechaniki, historii, raportów i danych.
 - Testy Node: regresja raportów, historii, uprawnień ataku, umiejscowienia statusu sojusznika, klas przycisków i odwołań do grafik przeszły. Assety istnieją w repozytorium (baner 1500×500). Środowisko testowe nie miało działającego Chromium, więc ostateczna ocena kadru i ramek po synchronizacji i Ctrl+F5.
+
+## 28.12.2026 — Build 281 V25.2 — kadr PvP
+- Po screenie 406 Marcin uznał sylwetki V25.1 za za małe. Powiększenie obrazu o 35% na komputerze (15% do 700 px), stałe proporcje, kotwica po prawej i środku w pionie, maska przy tekście jak poprzednio. W kadrze źródłowym 1500×500 mieści się zakres pionowy ok. 65–435 px, sylwetki ok. 105–418 px. Zmiana wyłącznie CSS nagłówka i cache arkusza. Bez zmian grafiki źródłowej, raportów, mechaniki i pozostałych paneli.
+- Testy Node regresji i geometrii kadru. Ocena wyglądu po synchronizacji i Ctrl+F5; brak działającego Chromium.
