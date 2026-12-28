@@ -14,7 +14,7 @@
 .ashen-premium-shell .arena24 .arena-screen .arena-chapter-tab.selected{box-shadow:0 0 0 1px #e3b565,0 0 14px #dd893330!important;filter:brightness(1.13)!important}
 .ashen-premium-shell .arena24 .arena-screen .arena-chapter-tab[data-chapter-state=locked]:disabled{
  background:linear-gradient(165deg,#24272a,#0d1013 80%)!important;
- filter:saturate(.45)!important;opacity:1!important;cursor:not-allowed;transform:none!important
+ filter:none!important;opacity:1!important;cursor:not-allowed;transform:none!important
 }
 .arena24 .arena-chapter-tab:disabled strong{color:#c3b9ab}
 .arena24 .arena-layout{grid-template-columns:minmax(0,1fr) minmax(240px,23%);gap:14px}
@@ -91,3 +91,8 @@
 .arena24 .a244-review strong{color:#ebc98e}
 .arena24 .a244-review p{margin:5px 0 0;color:#d4d7d2}
 @media(max-width:760px){.arena24 .a244-opponent img{width:38px;height:38px}}
+
+/* Jak w Kronice, przygaszamy tylko ilustrację. */
+.arena24 .arena-screen .arena-chapter-tab[data-chapter-state=locked] img.a24-landscape{
+ filter:grayscale(.85) brightness(.31);
+}

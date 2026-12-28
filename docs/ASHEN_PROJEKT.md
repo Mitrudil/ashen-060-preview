@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V24.4 (Starcia, analiza walki). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V24.5 (Starcia, ilustracje jak w Kronice). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1159,3 +1159,9 @@
 - Rozróżniono próby na etapie i wszystkie próby. Odsetek zwycięstw liczony ze wszystkich prób, również remisów. Karta przypomina o limicie 15 rund. Usunięto znak mieczy z przycisków rozpoczęcia walki. Historia pokazuje miniatury i limit przy potwierdzonych remisach po 15 rundach.
 - Raport używa numeru etapu i wykonanych ataków. Przy przerwanej serii po zwycięstwie podaje wykorzystane ataki w ostatniej rundzie. Analiza korzysta z zapisanego stanu PŻ i statystyk. Wskazówki są sugestiami, bez symulowania innego wyniku. Przy co najmniej 5 atakach i mniej niż połowie trafień sugeruje celność, przy remisie obrażenia, przy porażce z maksymalnie 10% PŻ wroga szybsze zakończenie, przy wcześniejszej śmierci większą wytrzymałość. Starsze raporty bez danych pomijają brakujące miary.
 - Testy Node obejmują 50 etapów, blokady, historię, powtórki, 41/65, serię 1 z 12 i pełną serię, porażkę z Matką Skażenia, remis oraz niepełny zapis. Po synchronizacji sprawdzić w przeglądarce układ nagłówka, podpowiedzi i listę na telefonie.
+
+## 28.12.2026 — Build 281 V24.5 — nieodkryte rozdziały
+
+- Marcin wskazał niespójność z Kroniką. Zmiana decyzji V24.3 dotyczy ilustracji kafelków. Pokazujemy je z filtrem Kroniki grayscale(.85) brightness(.31), etykietą „Nieodkryty” i wymaganym etapem. Pełny kolor wraca po odblokowaniu.
+- Nadal ukrywamy tytuł, przeciwników i nagrody. Kafelek jest nieaktywny, a baner pokazuje wyłącznie wybrany dostępny rozdział. Tryb testowy bez zmian.
+- Testy Node dla postępu 0–50, progów rozdziałów i wyjścia z trybu testowego. Po synchronizacji sprawdzić wizualnie kontrast miniatur.
