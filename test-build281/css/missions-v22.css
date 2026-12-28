@@ -67,7 +67,12 @@
 .mission-screen .mission-v22-report {max-width:none;width:100%;min-width:0}
 .mission-screen .mission-v22-report .mission-result-columns {gap:18px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
 .mission-screen .mission-v22-story,.mission-screen .mission-v22-loot {min-width:0}
-.mission-screen .mission-v22-report h3 {margin:0 0 7px;font-size:17px}
+/* V22.2: old .ashen-missions-shell .mission-latest h3 used !important for all descendants.
+   Limit standard report heading typography to the sections of the shared report. */
+.ashen-missions-shell .mission-screen .mission-v22-report .mission-result-columns h3 {
+  margin:0 0 7px;font-size:17px!important;font-weight:750!important;
+  line-height:1.35!important;letter-spacing:.015em!important;color:#f0dfc5;text-shadow:none!important;
+}
 .mission-screen .mission-v22-report .mission-story-copy {font-size:13px;line-height:1.5;margin:0 0 6px}
 .mission-screen .mission-v22-report .ashen-exploration-report,.mission-screen .mission-v22-report .ashen-anomaly-report {margin:8px 0 0;padding:10px}
 .mission-screen .mission-v22-report .mission-loot-item {padding:6px 9px;}
