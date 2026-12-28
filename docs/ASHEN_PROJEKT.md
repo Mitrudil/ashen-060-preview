@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V23.9 (zamykanie raportu i archiwum Strefy, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V23.10 (czytelnia i przebieg historii Strefy, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -67,6 +67,8 @@
 
 - **V23.9:** Marcin zaakceptował podsumowanie V23.8 (tester281.373). Raport końcowy jest tymczasowy: przycisk Zamknij raport i automatyczne zamknięcie przy opuszczeniu zakładki; można od razu wybrać następny gotowy region. Nie zamykać aktywnej historii. W Dzienniku odkryć przechowywać ostatni rzeczywisty rozliczony wynik dla każdej odkrytej historii; próba bez nagród nie jest odkryciem. Starsza historia bez zapisu wyniku zachowuje dotychczasową czytelnię.
 
+- **V23.10** Marcin zaakceptował pakiet po recenzji Strefy. Czytelnia pokazuje jedną scenę, wybraną opcję i konsekwencję, a raport ma własną stronę. Widoczny wynik walki w piątej scenie pozostaje. Kolejna losowa próba tego regionu tylko w trybie testowym. Koszt energii pozostaje do późniejszego balansu.
+
 ## 7. Fabuła i bossowie — ZATWIERDZONE / DO WERYFIKACJI W KODZIE
 - Wspólny pięcioaktowy świat; Starcia, Anomalie i Ekspedycje opowiadają różne wątki/odwiedzają inne lokacje; postęp rozdziałami w Starciach i Anomaliach.
 - Katalog docelowy: 30 bossów ekspedycji, po 6 na akt.
@@ -122,8 +124,7 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
-- V23.9: po synchronizacji sprawdzić Zamknij raport, opuszczenie zakładki, następne wejście do Strefy i odczyt ostatniego rzeczywistego raportu z Dziennika odkryć. Dynamiczne grafiki scen i portrety przeciwników odłożone.
-- Aktualny priorytet V23.9 (28.12.2026): końcowa synchronizacja i ocena wizualna całej Strefy Anomalii, następnie ewentualne poprawki wybranych ilustracji; nie przechodzić do Starć bez tej oceny. Nie rozszerzać katalogu do 60 historii bez zatwierdzenia, balans nadal odłożony.
+- V23.10 Po synchronizacji sprawdzić czytelnię, marginesy kart, pasek próby i przycisk kolejnej próby. Następnie lekkie poprawki wybranych grafik zgodnie z nowym poleceniem Marcina. Osobne ilustracje scen i przeciwników, balans i ewentualne rozszerzenie do 60 historii odłożone.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
 2. Przetestować wszystkie 10 gatunków; zatwierdzić grafiki nowej szóstki oraz wartości premii.
 3. Połączyć Sowę milczenia z systemem Wywiadu, Warana skażenia z mechanikami Anomalii; audyt poziomowania i Legowiska.
@@ -1104,3 +1105,8 @@
 - Marcin po screenie tester281.373: raport V23.8 powinien mieć możliwość zamknięcia, a po opuszczeniu zakładki pozostać tylko w Dzienniku odkryć. Dodano przycisk Zamknij raport oraz automatyczne zamknięcie po opuszczeniu zakładki; zapis UI zoneReportDismissed w zakończonej sesji, bez usuwania zapisu, ponownego rozliczania lub blokowania nowego regionu. Aktywna historia nie jest zamykana. Testowa próba nie jest odkryciem.
 - W state.zoneStoryReports zapis ostatniego rzeczywistego rozliczonego raportu na historię (maks. 36, wyłącznie istniejące odkrycia, bez sprzętu/przedmiotów poza informacją o nagrodach). Zapis razem z dotychczasowym rozliczeniem nagród; możliwa migracja ostatniego dostępnego prawdziwego raportu także przy aktywnej próbie testowej. Czytelnia Dziennika pokazuje wynik, decyzje, nagrody i pełne statystyki/przebieg walki w rozwijanych sekcjach, a pod spodem kanoniczną historię. Starsze odkrycia bez zachowanego wyniku zachowują dotychczasową treść, niczego nie rekonstruujemy. Nie archiwizować prób testowych. Bez zmian formuł, nagród, regeneracji, RNG i grafik.
 - Test: 720 deterministycznych sesji V23.8 vs V23.9 identyczne; 72 zamknięcia (36 zwykłych + 36 testowych), przyciski niedostępne w aktywnych scenach, 36 raportów archiwalnych w strukturze DOM, migracja ostatniego raportu, nowszy zastępuje starszy, odrzucenie aktywnej/nierozliczonej sesji, brak ponownego zapisu przy kolejnym renderze; składnia JS i nawiasy CSS poprawne. Nie sprawdzono fizycznego renderowania/UI przeglądarki ani przenoszenia nowych danych archiwum w chmurze. Po synchronizacji i Ctrl+F5 na dotychczasowym adresie sprawdzić zachowanie. Nie publikować main, nie instalować unikatów Etap10. Nie zmieniać zakresu grafik i balansu.
+
+### 2026-12-28 — Build 281 V23.10 — czytelnia Strefy i przebieg prób
+- Wspólny pasek trybu testowego, osobno faktyczna blokada ekwipunku. Rezonator aktywny przy liczniku scen. Ślad poprzedniej decyzji pokazuje jej zapisaną treść i wynik. Zachowano widoczny wynik walki po starciu i w raporcie oraz pełny raport. Po zakończonej próbie regionu można od razu wylosować następną historię z tego regionu przez ten sam mechanizm. Bez zmiany balansu, odkryć, nagród i regeneracji.
+- Karty umożliwiają zawijanie treści i zmianę układu metryk na wąskim ekranie. Odkryte historie na kartach i w dzienniku. Czytelnia z pięcioma stronami scen, ilustracją, decyzją i skutkiem z ostatniego zapisu, rozwijanymi możliwościami oraz osobnym podsumowaniem. Archiwalne historie bez zapisu nadal dostępne bez zgadywania wyborów. Obsługa zdarzeń czytelni przeniesiona poza renderowanie, aby uniknąć kumulowania nasłuchów.
+- Testy Node i symulacja DOM obejmują 720 sesji porównawczych, 72 zamknięcia, 36 archiwów, 72 czytelnie z danymi i bez nich, 360 scen i 72 podsumowania. Bez testu wizualnego w przeglądarce ani synchronizacji chmury. Grafiki bez zmian, w następnym kroku delikatne poprawki wybranych ilustracji.

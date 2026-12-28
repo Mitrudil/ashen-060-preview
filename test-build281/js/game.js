@@ -6653,6 +6653,91 @@ const origins={scout:{desc:'Specjalista od tropienia, celności i unikania niebe
 // Pochodzenie wpływa na fabułę i dialogi, bez premii bojowej.
 const storyOrigins={roads:{name:'Wychowanek Szlaków',desc:'Dorastanie wśród karawan, przewoźników i zwiadowców.'},bastion:{name:'Dziecko Bastionu',desc:'Wychowanie za murami osady, wśród wartowników.'},scrapper:{name:'Uczeń Złomiarza',desc:'Dzieciństwo w warsztacie i przy odzysku części.'}};
 function creation(){return `<div class="hero"><div class="sub">SCHRON 17 · POCZĄTEK HISTORII</div><h1>Stwórz Wędrowca</h1><p class="muted">Wybierz bohatera, jego przeszłość i specjalizację. Pochodzenie określa twoją przeszłość, a specjalizacja — sposób radzenia sobie na Pustkowiach.</p></div><div class="panel creation-panel"><label for="hero-name">Imię Wędrowca</label><input class="input" id="hero-name" maxlength="24" value="${escape(state.name)}" placeholder="Wpisz imię" style="margin:9px 0 18px"><h3 style="color:var(--gold)">Płeć postaci</h3><div class="creation-gender-grid"><label class="gender-card ${state.gender==='male'?'selected':''}"><input type="radio" name="gender" value="male" ${state.gender==='male'?'checked':''}><img class="ashen-hero-choice-portrait" src="./assets/characters/ashen-hero-m.webp" alt="Zatwierdzony portret bohatera" loading="eager" onerror="this.hidden=true"><span class="tag">WARIANT A</span><strong>Mężczyzna</strong><small>Stały wygląd bohatera</small></label><label class="gender-card ${state.gender==='female'?'selected':''}"><input type="radio" name="gender" value="female" ${state.gender==='female'?'checked':''}><img class="ashen-hero-choice-portrait" src="./assets/characters/ashen-hero-f.webp?v=clean-female-20261213-v2" alt="Zatwierdzony portret bohaterki" loading="eager" onerror="this.hidden=true"><span class="tag">WARIANT B</span><strong>Kobieta</strong><small>Stały wygląd bohaterki</small></label></div><h3 style="color:var(--gold);margin-top:18px">Pochodzenie</h3><div class="creation-origin-grid creation-story-origin-grid">${Object.entries(storyOrigins).map(([id,o])=>`<label class="origin-card ${state.storyOrigin===id?'selected':''}"><input type="radio" name="storyOrigin" value="${id}" ${state.storyOrigin===id?'checked':''}><div class="origin-card-body"><span class="tag">HISTORIA</span><h3>${o.name}</h3><p class="small muted">${o.desc}</p></div></label>`).join('')}</div><h3 style="color:var(--gold);margin-top:18px">Specjalizacja</h3><div class="creation-origin-grid creation-specialization-grid">${Object.entries(origins).map(([id,o])=>`<label class="origin-card ${state.origin===id?'selected':''}"><input type="radio" name="origin" value="${id}" ${state.origin===id?'checked':''}><div class="origin-card-body"><span class="tag">STYL ROZGRYWKI</span><h3>${originTitle(id,state.gender)}</h3><p class="small muted">${o.desc}</p></div></label>`).join('')}</div><h3 style="color:var(--gold)">Ręka dominująca</h3><p class="small muted">Wybór nie zmienia siły postaci. Dominująca ręka atakuje z mocą 100%, druga z mocą 80%.</p><div class="actions"><label class="tile"><input type="radio" name="dominantHand" value="right" ${state.dominantHand==='right'?'checked':''}> Prawa</label><label class="tile"><input type="radio" name="dominantHand" value="left" ${state.dominantHand==='left'?'checked':''}> Lewa</label></div><p class="small muted">Po rozpoczęciu otrzymasz 5 dodatkowych punktów do rozdania i podstawowy ekwipunek.</p><div class="actions" style="margin-top:10px"><button class="primary" data-action="create">Rozpocznij przygodę →</button><button data-action="import">Wczytaj istniejącą postać (JSON)</button><button data-action="restore-backup">Przywróć kopię zapasową</button></div></div>`}
+// Build 281 V134 — czytelnia odkrytych historii, bez losowania, nagród i zapisu.
+// Jest to katalog kanonicznych scen: stare sesje nie zapisywały dokładnego przebiegu wyborów.
+let zone134ReturnFocus=null;
+function zone134CloseArchive(){
+ const overlay=document.getElementById('ashen-zone-v134-archive');
+ if(!overlay)return;
+ overlay.remove();
+ if(zone134ReturnFocus?.isConnected)zone134ReturnFocus.focus({preventScroll:true});
+ zone134ReturnFocus=null;
+}
+function zone134OpenArchive(storyId,trigger){
+ const catalog=window.AshenZone239?.fullStories||[];
+ const story=catalog.find(row=>row.id===storyId);
+ if(!story||!zone103StoryCompleted(story))return;
+ zone134CloseArchive();
+ zone134ReturnFocus=trigger;
+ const overlay=document.createElement('div');overlay.id='ashen-zone-v134-archive';overlay.className='ashen-zone-v134-overlay';
+ const dialog=document.createElement('section');dialog.className='ashen-zone-v134-dialog';
+ dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-labelledby','ashen-zone-v134-title');
+ const heading=document.createElement('header');heading.className='ashen-zone-v134-head';
+ const titleWrap=document.createElement('div');
+ const kicker=document.createElement('span');kicker.className='ashen-zone-v134-kicker';kicker.textContent='KRONIKA OCALAŁEGO · '+story.region.toLocaleUpperCase('pl');
+ const title=document.createElement('h2');title.id='ashen-zone-v134-title';title.textContent=story.title;
+ titleWrap.append(kicker,title);
+ const close=document.createElement('button');close.type='button';close.className='ashen-zone-v134-close';close.dataset.zoneJournalClose='1';close.textContent='Zamknij ×';
+ heading.append(titleWrap,close);dialog.appendChild(heading);
+ const saved=state.zoneStoryReports?.[story.id];
+ const hasReport=saved?.status==='finished'&&saved.story===story.id&&!saved.testMode&&saved.rewardClaimed&&Array.isArray(saved.history)&&saved.history.length===5;
+ const nav=document.createElement('nav');nav.className='zone-reader-nav';nav.setAttribute('aria-label','Sceny historii');
+ const body=document.createElement('div');body.className='zone-reader-page';body.id='zone-reader-page';
+ const footer=document.createElement('div');footer.className='zone-reader-footer';
+ const makeButton=(label,run)=>{
+  const button=document.createElement('button');button.type='button';button.className='ashen-graphic-inventory-button';
+  button.textContent=label;button.setAttribute('aria-controls',body.id);
+  button.addEventListener('click',e=>{e.stopPropagation();run()});return button;
+ };
+ const last=story.scenes.length;
+ let current=0;
+ const buttons=Array.from({length:last+1},(_,i)=>makeButton(i===last?'Podsumowanie':'Scena '+(i+1),()=>showPage(i)));
+ const back=makeButton('Poprzednia scena',()=>showPage(current-1));
+ const next=makeButton('Następna scena',()=>showPage(current+1));
+ nav.append(...buttons);footer.append(back,next);dialog.append(nav,body,footer);
+ function showPage(index){
+  if(index<0||index>last)return;
+  current=index;
+  buttons.forEach((button,i)=>{if(i===index)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current')});
+  back.disabled=index===0;next.disabled=index===last;
+  next.textContent=index===last-1?'Podsumowanie':'Następna scena';
+  if(index===last){
+   body.innerHTML=hasReport?window.AshenZone239.archiveReport(saved,{combatHtml:saved.combat?damageReportPanel({damageSummary:saved.combat.report,lines:saved.combat.lines}):''}):'<p class="ashen-zone-v134-note">Historia odkryta. W tym zapisie brakuje szczegółów decyzji, walki i nagród.</p>';
+  }else{
+   const scene=story.scenes[index],row=hasReport?saved.history[index]:null;
+   const choice=row?.choiceText;
+   const options=(scene.choices||[]).filter(opt=>!choice||opt[0]!==choice);
+   body.innerHTML=`<article class="ashen-zone-v134-scene"><h3>${escape(scene.name)}</h3>
+    ${window.AshenZone239.storyArt(story,'zone-story-archive-art')}
+    ${scene.text.map(t=>`<p>${escape(t)}</p>`).join('')}
+    ${row?`<aside class="zone-decision-trace"><strong>${choice?'Twój wybór':'Treść wyboru nie została zapisana'}</strong>${choice?`<em>${escape(choice)}</em>`:''}<span>${escape(row.text||'')}</span></aside>`:'<p class="small muted">Zapis archiwalny bez decyzji gracza.</p>'}
+    <details class="ashen-zone-v134-options"><summary>${choice&&options.length<scene.choices.length?'Pozostałe możliwości':'Możliwe decyzje'}</summary><ul>${options.map(opt=>`<li>${escape(opt[0])}</li>`).join('')}</ul></details></article>`;
+  }
+  dialog.scrollTop=0;
+  if(dialog.isConnected)buttons[index].focus({preventScroll:true});
+ }
+ showPage(0);
+ overlay.appendChild(dialog);
+ overlay.addEventListener('click',event=>{if(event.target===overlay)zone134CloseArchive()});
+ document.body.appendChild(overlay);close.focus({preventScroll:true});
+}
+document.addEventListener('click',event=>{
+ const opener=event.target.closest?.('[data-zone-journal-open]');
+ if(opener){event.preventDefault();zone134OpenArchive(opener.dataset.zoneJournalOpen,opener);return;}
+ if(event.target.closest?.('[data-zone-journal-close]')){event.preventDefault();zone134CloseArchive();}
+});
+document.addEventListener('keydown',event=>{
+ const dialog=document.getElementById('ashen-zone-v134-archive');if(!dialog)return;
+ if(event.key==='Escape'){event.preventDefault();zone134CloseArchive();return;}
+ if(event.key==='Tab'){
+  const controls=[...dialog.querySelectorAll('button:not(:disabled),summary,[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);
+  if(!controls.length)return;
+  const first=controls[0],last=controls[controls.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+ }
+});
+
 function render(){
 const zonePrevious=document.querySelector('.zone-v23-screen');
 if(page!=='zone'&&zonePrevious?.querySelector('.v10-zone-result')){try{zoneDismissReport()}catch(err){console.warn('ASHEN: nie udało się zamknąć raportu Strefy.',err)}}
@@ -6732,18 +6817,16 @@ function zone253JournalAndTest(){
  const host=document.querySelector('.ashen-zone-239');if(!host)return;
  const session=zone239Read();
  if(session&&session.status!=='finished'&&!session.equipmentSnapshot)zone239Write(session);
- const completed=new Set(Array.isArray(state.zoneStoryFirstCompletionIds)?state.zoneStoryFirstCompletionIds:[]);
  const storyKey=story=>zone103StoryCompleted(story);
  const all=window.AshenZone239.fullStories;
  const cleared=all.filter(story=>storyKey(story));
  if(session&&session.status!=='finished'){const status=document.createElement('div');status.innerHTML=zone254EquipmentStatus();host.insertBefore(status,host.firstChild.nextSibling)}
  const journal=document.createElement('details');journal.className='panel ashen-zone-253-journal';journal.dataset.zoneV23Detail='journal';
- const heading=document.createElement('summary');heading.textContent='Dziennik odkryć · '+cleared.length+'/'+all.length+' ukończonych historii';journal.appendChild(heading);
- const intro=document.createElement('p');intro.className='small muted';intro.textContent='Ukończenie oznacza prawdziwą wyprawę z rozliczonymi nagrodami. Testowe powtórki bez nagród nie zaliczają postępu.';journal.appendChild(intro);
+ const heading=document.createElement('summary');heading.textContent='Dziennik odkryć · Odkryte historie '+cleared.length+'/'+all.length;journal.appendChild(heading);
  for(const region of window.AshenZone239.regions){
   const entries=all.filter(story=>story.region===region),count=entries.filter(story=>storyKey(story)).length;
   const group=document.createElement('details');group.open=false;group.dataset.zoneV23Detail='journal-'+region;
-  const groupTitle=document.createElement('summary');groupTitle.textContent=region+' · '+count+'/'+entries.length;group.appendChild(groupTitle);
+  const groupTitle=document.createElement('summary');groupTitle.textContent=region+' · Odkryte historie '+count+'/'+entries.length;group.appendChild(groupTitle);
   const list=document.createElement('ul');list.className='ashen-zone-253-journal-list';
   for(const story of entries){
    const li=document.createElement('li');const done=storyKey(story);
@@ -6761,76 +6844,6 @@ function zone253JournalAndTest(){
 
 }
 
-
-// Build 281 V134 — czytelnia odkrytych historii, bez losowania, nagród i zapisu.
-// Jest to katalog kanonicznych scen: stare sesje nie zapisywały dokładnego przebiegu wyborów.
-let zone134ReturnFocus=null;
-function zone134CloseArchive(){
- const overlay=document.getElementById('ashen-zone-v134-archive');
- if(!overlay)return;
- overlay.remove();
- if(zone134ReturnFocus?.isConnected)zone134ReturnFocus.focus({preventScroll:true});
- zone134ReturnFocus=null;
-}
-function zone134OpenArchive(storyId,trigger){
- const catalog=window.AshenZone239?.fullStories||[];
- const story=catalog.find(row=>row.id===storyId);
- if(!story||!zone103StoryCompleted(story))return;
- zone134CloseArchive();
- zone134ReturnFocus=trigger;
- const overlay=document.createElement('div');overlay.id='ashen-zone-v134-archive';overlay.className='ashen-zone-v134-overlay';
- const dialog=document.createElement('section');dialog.className='ashen-zone-v134-dialog';
- dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-labelledby','ashen-zone-v134-title');
- const heading=document.createElement('header');heading.className='ashen-zone-v134-head';
- const titleWrap=document.createElement('div');
- const kicker=document.createElement('span');kicker.className='ashen-zone-v134-kicker';kicker.textContent='KRONIKA OCALAŁEGO · '+story.region.toLocaleUpperCase('pl');
- const title=document.createElement('h2');title.id='ashen-zone-v134-title';title.textContent=story.title;
- titleWrap.append(kicker,title);
- const close=document.createElement('button');close.type='button';close.className='ashen-zone-v134-close';close.dataset.zoneJournalClose='1';close.textContent='Zamknij ×';
- heading.append(titleWrap,close);dialog.appendChild(heading);
- const artUrl=window.AshenZone239.storyArtUrl?.(story.id);
- if(artUrl){const art=document.createElement('img');art.className='zone-story-archive-art';art.src=artUrl;art.alt='Ilustracja historii: '+story.title;art.width=960;art.height=540;art.decoding='async';dialog.appendChild(art);}
- const saved=state.zoneStoryReports?.[story.id];
- if(saved?.status==='finished'&&saved.story===story.id&&!saved.testMode&&saved.rewardClaimed&&Array.isArray(saved.history)&&saved.history.length===5){
-  const report=document.createElement('div');report.className='zone-journal-report-wrap';
-  report.innerHTML=window.AshenZone239.archiveReport(saved,{combatHtml:saved.combat?damageReportPanel({damageSummary:saved.combat.report,lines:saved.combat.lines}):''});
-  dialog.appendChild(report);
- }
- const note=document.createElement('p');note.className='ashen-zone-v134-note';note.textContent=saved?'Poniżej pełna treść historii i możliwe decyzje w każdej scenie.':'Archiwalny zapis pięciu scen tej historii. Dawne decyzje i losowe rezultaty nie były zapisywane, dlatego poniżej przedstawiono możliwe wybory, a nie przebieg konkretnej wyprawy.';dialog.appendChild(note);
- for(const [index,scene] of (story.scenes||[]).entries()){
-  const section=document.createElement('article');section.className='ashen-zone-v134-scene';
-  const subtitle=document.createElement('h3');subtitle.textContent='SCENA '+(index+1)+'/5 · '+scene.name;section.appendChild(subtitle);
-  for(const part of scene.text||[]){const para=document.createElement('p');para.textContent=String(part);section.appendChild(para)}
-  if(Array.isArray(scene.choices)&&scene.choices.length){
-   const opts=document.createElement('details');opts.className='ashen-zone-v134-options';
-   const summ=document.createElement('summary');summ.textContent='Możliwe decyzje w tej scenie';opts.appendChild(summ);
-   const list=document.createElement('ol');
-   for(const choice of scene.choices){const li=document.createElement('li');li.textContent=String(choice[0]||'');list.appendChild(li)}
-   opts.appendChild(list);section.appendChild(opts);
-  }
-  dialog.appendChild(section);
- }
- const end=document.createElement('p');end.className='ashen-zone-v134-footer';end.textContent='Zapis wyłącznie do odczytu. Otwarcie nie zmienia postępu, regeneracji ani nagród.';dialog.appendChild(end);
- overlay.appendChild(dialog);
- overlay.addEventListener('click',event=>{if(event.target===overlay)zone134CloseArchive()});
- document.body.appendChild(overlay);close.focus({preventScroll:true});
-}
-document.addEventListener('click',event=>{
- const opener=event.target.closest?.('[data-zone-journal-open]');
- if(opener){event.preventDefault();zone134OpenArchive(opener.dataset.zoneJournalOpen,opener);return;}
- if(event.target.closest?.('[data-zone-journal-close]')){event.preventDefault();zone134CloseArchive();}
-});
-document.addEventListener('keydown',event=>{
- const dialog=document.getElementById('ashen-zone-v134-archive');if(!dialog)return;
- if(event.key==='Escape'){event.preventDefault();zone134CloseArchive();return;}
- if(event.key==='Tab'){
-  const controls=[...dialog.querySelectorAll('button:not(:disabled),summary,[tabindex]:not([tabindex="-1"])')];
-  if(!controls.length)return;
-  const first=controls[0],last=controls[controls.length-1];
-  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
-  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
- }
-});
 
 zone253JournalAndTest();
 const zoneCurrent=document.querySelector('.zone-v23-screen');
@@ -7152,6 +7165,10 @@ if(b.hasAttribute('data-zone-trial')){
 if(b.hasAttribute('data-zone-region')){try{
  const trial=zoneTrialEnabled();
  const i=Number(b.dataset.zoneRegion),regions=window.AshenZone239.regions;
+ if(b.hasAttribute('data-zone-repeat')){
+  const last=zone239Read();
+  if(!trial||!last?.testMode||!last.regionTrial||last.status!=='finished'||last.zoneReportDismissed||regions[i]!==window.AshenZone239.regionOfStory(last.story))return;
+ }
  if(!Number.isInteger(i)||i<0||i>=regions.length||(!trial&&!zone103RegionUnlocked(i)))throw Error('Ten region jest zablokowany.');
  if(state.mission)throw Error('Nie można wejść do Strefy podczas wyprawy.');
  const current=zone239Read();if(current&&current.status!=='finished')throw Error('Dokończ rozpoczętą historię.');

@@ -203,3 +203,41 @@
 .ashen-zone-v134-dialog .zone-journal-report details{border-top:1px solid #80633b70;padding:10px 0;margin-top:8px}
 .ashen-zone-v134-dialog .zone-journal-report summary{cursor:pointer;color:#e8c895;font-weight:700}
 .ashen-zone-v134-dialog .zone-journal-report .report{margin:6px 0;background:#141a1c;padding:8px 10px;overflow-wrap:anywhere}
+
+/* V23.10 */
+.zone-trial-banner,.zone-result-actions,.zone-v23-scene-caption,.zone-reader-footer{
+ display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap
+}
+.zone-trial-banner{margin:12px 0 16px;padding:10px 16px;background:#282722;border-block:1px solid #80633b90;color:#eccea2}
+.zone-trial-banner span{display:block;color:#ded6c9;font-size:13px;margin-top:3px}
+.zone-active-signal{display:inline-flex;align-items:center;gap:7px;color:#edc583}
+.zone-active-signal img{width:24px;height:24px}
+.zone-decision-trace{display:grid;gap:5px;border-left:3px solid #af8852;background:#181e20;padding:10px 14px;margin:12px 0;line-height:1.5;overflow-wrap:anywhere}
+.zone-decision-trace strong{font-size:12px;color:#dbc294}
+.zone-decision-trace em{font-weight:600;font-style:normal;color:#f4d296}
+.zone-decision-trace span{font-size:14px;color:#dadfdf}
+.ashen-premium-shell .zone-v23-screen .ashen-zone-v131-region{box-sizing:border-box;min-width:0;padding-inline:clamp(16px,2vw,28px)!important;container-type:inline-size}
+.ashen-premium-shell .zone-v23-screen .ashen-zone-v131-metrics{box-sizing:border-box;column-gap:12px!important;max-width:100%!important}
+.ashen-premium-shell .zone-v23-screen .ashen-zone-v131-metric{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.45}
+.ashen-premium-shell .zone-v23-screen .ashen-zone-v131-region h3{white-space:normal!important;overflow-wrap:anywhere}
+@container(max-width:420px){
+ .ashen-premium-shell .zone-v23-screen .ashen-zone-v131-region .ashen-zone-v131-metrics{grid-template-columns:minmax(0,1fr)!important;row-gap:10px!important;width:100%!important}
+ .ashen-premium-shell .zone-v23-screen .ashen-zone-v131-region .ashen-zone-v131-metric{grid-column:1!important;border-left:none!important;padding-left:0!important}
+}
+.ashen-zone-v134-dialog .zone-reader-nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0}
+.ashen-zone-v134-dialog .zone-reader-nav button,.ashen-zone-v134-dialog .zone-reader-footer button,.zone-result-actions button{
+ min-width:0!important;width:auto!important;max-width:100%!important;height:auto!important;white-space:normal!important;padding:9px 14px!important;line-height:1.35!important
+}
+.ashen-zone-v134-dialog .zone-reader-nav button{flex:1 0 auto;min-height:40px;color:#e3d3bd}
+.ashen-zone-v134-dialog .zone-reader-nav button[aria-current="step"]{color:#ffda8b!important;outline:1px solid #d59d50;outline-offset:-3px;background-color:#44301c!important}
+.ashen-zone-v134-dialog .zone-reader-nav button:focus-visible,.ashen-zone-v134-dialog .zone-reader-footer button:focus-visible{outline:2px solid #ffd698;outline-offset:1px}
+.ashen-zone-v134-dialog .zone-reader-page .zone-story-archive-art{max-height:36vh!important;object-fit:contain;background:#121618;border:0}
+.ashen-zone-v134-dialog .zone-reader-page .ashen-zone-v134-scene{padding:10px 0;margin:0}
+.ashen-zone-v134-dialog .zone-reader-page p{line-height:1.65}
+.ashen-zone-v134-dialog .zone-reader-footer{padding-top:12px}
+.ashen-zone-v134-dialog .zone-reader-footer button:disabled{opacity:.5}
+@media(max-width:540px){
+ .ashen-zone-v134-dialog .zone-reader-nav button{flex:1 0 42%}
+ .zone-result-actions,.zone-result-actions button{width:100%!important}
+ .zone-reader-footer button{flex:1}
+}
