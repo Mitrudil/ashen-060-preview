@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V24.2 (Starcia, do oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V24.3 (Starcia, ochrona przed spoilerami). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1146,3 +1146,9 @@
 - Po ocenie V24.1 Marcin zatwierdził zmianę układu i przygotowanie pięciu grafik. Nagrody umieszczono pod postępami, dodano ikony złomu i kredytów. Przycisk walki tuż za parametrami. Zachowano wąskie ramki, etykiety zwiększono do 13 px. Bez zmian mechaniki.
 - Pięć nowych plików WebP w assets/ui-281/starcia-v242 zastępuje pożyczone tła. Kafelek i nagłówek korzystają z tej samej ilustracji wybranego rozdziału. Motywy kolejno to osiedle z tramwajem, forteca, zarośnięta grzybnią chłodnia, radar i turkusowy rdzeń. Do akceptacji wizualnej.
 - Testy Node obejmują 50 etapów, powtórki, powiązanie ilustracji i kolejność paneli, historię oraz raporty. Po synchronizacji sprawdzić w przeglądarce kadrowanie i kontrast na desktopie oraz na telefonie. Nie zmieniano historii ani licznika zwycięstw.
+
+## 28.12.2026 — Build 281 V24.3 — ukrywanie nieodkrytych rozdziałów
+
+- Marcin zaakceptował wygląd Starć V24.2 na screenie 391. W zwykłej grze ukrywamy grafiki i tytuły zablokowanych rozdziałów. Pozostają numer rozdziału, informacja o blokadzie i warunek odblokowania. Ukończone rozdziały nadal są widoczne.
+- Wyłączono podgląd przyszłych etapów oraz nazwy wrogów w ich podpowiedziach. Po powrocie z trybu testowania niedostępny wybór wraca do bieżącego etapu. Tryb testowy zachowuje dostęp do całości.
+- Sprawdzono generowanie ekranów dla postępu 0–50, wyjście z testów, powtórki i raporty. Do sprawdzenia wizualnego po synchronizacji wygląd zablokowanych kart. Balans bez zmian.
