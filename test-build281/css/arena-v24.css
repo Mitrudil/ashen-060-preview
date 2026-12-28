@@ -82,3 +82,12 @@
  .arena24 .arena-screen .arena-hero img[src$="rozdzial-4.webp"]{object-position:center 31%}
  .arena24 .arena-screen .arena-hero img[src$="rozdzial-2.webp"]{object-position:center 36%}
 }
+
+.arena24 .arena-hero button.a244-next{display:block;margin-top:8px;white-space:normal;max-width:100%}
+.arena24 .a244-limit{display:block;margin-top:9px;color:#c4c1b6;line-height:1.45}
+.arena24 .a244-opponent{display:flex;align-items:center;gap:12px;min-width:0}
+.arena24 .a244-opponent img{width:48px;height:48px;object-fit:cover;border-radius:5px;flex:none}
+.arena24 .a244-review{margin:12px 0;padding:12px 14px;background:#ffffff06;line-height:1.55}
+.arena24 .a244-review strong{color:#ebc98e}
+.arena24 .a244-review p{margin:5px 0 0;color:#d4d7d2}
+@media(max-width:760px){.arena24 .a244-opponent img{width:38px;height:38px}}

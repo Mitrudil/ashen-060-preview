@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V24.3 (Starcia, ochrona przed spoilerami). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V24.4 (Starcia, analiza walki). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1152,3 +1152,10 @@
 - Marcin zaakceptował wygląd Starć V24.2 na screenie 391. W zwykłej grze ukrywamy grafiki i tytuły zablokowanych rozdziałów. Pozostają numer rozdziału, informacja o blokadzie i warunek odblokowania. Ukończone rozdziały nadal są widoczne.
 - Wyłączono podgląd przyszłych etapów oraz nazwy wrogów w ich podpowiedziach. Po powrocie z trybu testowania niedostępny wybór wraca do bieżącego etapu. Tryb testowy zachowuje dostęp do całości.
 - Sprawdzono generowanie ekranów dla postępu 0–50, wyjście z testów, powtórki i raporty. Do sprawdzenia wizualnego po synchronizacji wygląd zablokowanych kart. Balans bez zmian.
+
+## 28.12.2026 — Build 281 V24.4 — analiza starcia i nawigacja
+
+- Po recenzji zewnętrznej Marcin zaakceptował poprawki. Zachowano balans, sposób liczenia trafień, blokady V24.3 i grafiki. Skrót w nagłówku wybiera pierwszy nieukończony etap bez rozpoczynania walki. Pojawia się przy przeglądaniu wcześniejszych etapów w zwykłej grze.
+- Rozróżniono próby na etapie i wszystkie próby. Odsetek zwycięstw liczony ze wszystkich prób, również remisów. Karta przypomina o limicie 15 rund. Usunięto znak mieczy z przycisków rozpoczęcia walki. Historia pokazuje miniatury i limit przy potwierdzonych remisach po 15 rundach.
+- Raport używa numeru etapu i wykonanych ataków. Przy przerwanej serii po zwycięstwie podaje wykorzystane ataki w ostatniej rundzie. Analiza korzysta z zapisanego stanu PŻ i statystyk. Wskazówki są sugestiami, bez symulowania innego wyniku. Przy co najmniej 5 atakach i mniej niż połowie trafień sugeruje celność, przy remisie obrażenia, przy porażce z maksymalnie 10% PŻ wroga szybsze zakończenie, przy wcześniejszej śmierci większą wytrzymałość. Starsze raporty bez danych pomijają brakujące miary.
+- Testy Node obejmują 50 etapów, blokady, historię, powtórki, 41/65, serię 1 z 12 i pełną serię, porażkę z Matką Skażenia, remis oraz niepełny zapis. Po synchronizacji sprawdzić w przeglądarce układ nagłówka, podpowiedzi i listę na telefonie.

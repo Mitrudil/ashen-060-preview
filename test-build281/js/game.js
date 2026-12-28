@@ -2143,7 +2143,7 @@ function arena24Archive(history){
  ${arenaArchiveOpen?`<nav class="a24-filters" aria-label="Filtr wyników">${Object.entries({all:'Wszystkie',win:'Zwycięstwa',loss:'Porażki',draw:'Remisy'}).map(([id,label])=>`<button data-arena-filter="${id}" aria-pressed="${arenaArchiveFilter===id}">${label}</button>`).join('')}</nav>
  ${filtered.slice(start,start+10).map(({entry:e,index})=>{
  const n=damageReportStats(e).rounds;
- return `<div class="a24-row"><div><strong class="${arenaOutcomeClass(e)}">${arenaOutcomeLabel(e)}</strong> · Etap ${e.stage} — ${escape(e.name)}<small>${escape(e.at)}${n?' · '+n+(n===1?' runda':n<=4?' rundy':' rund'):''}</small></div>
+ return `<div class="a24-row"><div class="a244-opponent">${Number.isInteger(e.stage)&&e.stage>=1&&e.stage<=ARENA_STAGES.length?`<img loading="lazy" src="${arenaArt(e.stage)}" alt="">`:''}<div><strong class="${arenaOutcomeClass(e)}">${arenaOutcomeLabel(e)}</strong> · Etap ${e.stage} — ${escape(e.name)}<small>${escape(e.at)}${arenaOutcome(e)==='draw'&&n===15?' · Limit 15 rund':n?' · '+n+(n===1?' runda':n<=4?' rundy':' rund'):''}</small></div></div>
  <span>${e.won?`+${Number(e.xp)||0} PD · +${Number(e.scrap)||0} złomu · +${Number(e.credits)||0} kredytów${e.rewardItem?' · Łup bossa':''}`:'Bez nagród'}</span>
  <button data-arena-report="${index}">Zobacz raport</button></div>`;
  }).join('')||'<p>Brak takich wyników w zapisanej historii.</p>'}
@@ -2181,16 +2181,42 @@ function arenaOutcome(entry){
 function arenaOutcomeLabel(entry){return ({win:'ZWYCIĘSTWO',draw:'REMIS',loss:'PORAŻKA'})[arenaOutcome(entry)]}
 function arenaOutcomeClass(entry){return ({win:'good',draw:'arena-draw-text',loss:'bad'})[arenaOutcome(entry)]}
 function arenaOutcomeSymbol(entry){return ({win:'✓',draw:'=',loss:'✕'})[arenaOutcome(entry)]}
+function arenaReview244(entry,stats){
+ const outcome=arenaOutcome(entry);
+ const {rounds,hero,legacy}=stats;
+ const attacks=entry.battleProfile?.hero?.attacks;
+ if(outcome==='win'){
+  if(legacy||!Number.isInteger(attacks)||!Number.isInteger(rounds)||rounds<1||!Number.isInteger(hero.attempts))return '';
+  const used=hero.attempts-(rounds-1)*attacks;
+  if(used<1||used>=attacks)return '';
+  return `<p>W ${rounds===1?'pierwszej':'ostatniej'} rundzie wykonano ${used} z ${attacks} możliwych ataków. Po pokonaniu przeciwnika seria się zakończyła. Niewykorzystane ataki nie liczą się jako chybienia.</p>`;
+ }
+ const start=entry.enemyMaxHp??entry.battleProfile?.enemy?.hp;
+ const left=entry.enemyHp;
+ const knownHp=Number.isFinite(start)&&start>0&&Number.isFinite(left)&&left>0&&left<=start;
+ const accuracy=!legacy&&Number.isInteger(hero.attempts)&&hero.attempts>0&&Number.isInteger(hero.hits)&&hero.hits>=0&&hero.hits<=hero.attempts?hero.hits/hero.attempts:null;
+ const facts=[];
+ if(knownHp)facts.push('Przeciwnik stracił '+((start-left)*100/start).toLocaleString('pl-PL',{maximumFractionDigits:1})+'% PŻ');
+ if(rounds>0&&rounds<=15)facts.push('Rundy '+rounds+'/15');
+ if(accuracy!==null)facts.push('Skuteczność '+Math.round(accuracy*100)+'%');
+ if(!facts.length)return '';
+ let hint='';
+ if(accuracy!==null&&hero.attempts>=5&&accuracy<.5)hint='Mniej niż połowa ataków trafiła w cel. Wypróbuj zestaw z większą celnością.';
+ else if(outcome==='draw')hint='Udało Ci się przetrwać wszystkie rundy. Spróbuj zwiększyć obrażenia na rundę, żeby pokonać przeciwnika przed upływem limitu.';
+ else if(knownHp&&left/start<=.1)hint='Przeciwnikowi zostało najwyżej 10% PŻ. Spróbuj zwiększyć obrażenia, żeby zakończyć walkę wcześniej.';
+ else if(!legacy&&rounds>0&&rounds<15&&entry.heroHp===0)hint='Twoja postać poległa przed limitem rund. Sprawdź, czy większy pancerz lub więcej PŻ pozwolą przetrwać kolejną rundę.';
+ return `<section class="a244-review"><strong>Analiza starcia</strong><div>${facts.join(' · ')}</div>${hint?'<p>'+hint+'</p>':''}</section>`;
+}
 function arenaOutcomeReason(entry){
  const outcome=arenaOutcome(entry);
- if(outcome==='draw')return 'Upłynął limit 15 rund, a obaj walczący nadal mają PŻ. Remis nie odblokowuje kolejnego etapu ani nie daje nagród — potrzebujesz skuteczniejszego uzbrojenia lub lepszych statystyk.';
+ if(outcome==='draw')return 'Upłynął limit 15 rund, a obaj walczący nadal mają PŻ. Remis nie odblokowuje kolejnego etapu ani nie daje nagród.';
  if(outcome==='win')return 'Przeciwnik stracił wszystkie PŻ. Starcie zakończyło się zwycięstwem.';
  return 'Twoja postać straciła wszystkie PŻ, zanim zdołała pokonać przeciwnika.';
 }
 function startArenaFight(number){
  const stage=ARENA_STAGES.find(s=>s.level===number),progress=arenaData();
  if(!stage||!state.created||(!arenaTestMode&&number>Math.min(ARENA_STAGES.length,progress.highest+1)))return;
- if(!confirm(`${arenaTestMode?'TEST · bez nagród i zapisu postępu\n\n':''}Starcie ${number}/${ARENA_STAGES.length}: ${stage.name}${stage.boss?' (BOSS)':''}\n\nWalka trwa maksymalnie 15 rund. Zwyciężysz, jeśli pokonasz przeciwnika. Jeśli po 15 rundach obie strony nadal żyją, nastąpi REMIS: bez nagród i odblokowania kolejnego etapu.\n\nRozpocząć starcie?`))return;
+ if(!confirm(`${arenaTestMode?'TEST · bez nagród i zapisu postępu\n\n':''}Etap ${number}/${ARENA_STAGES.length}: ${stage.name}${stage.boss?' (BOSS)':''}\n\nWalka trwa maksymalnie 15 rund. Zwyciężysz, jeśli pokonasz przeciwnika. Jeśli po 15 rundach obie strony nadal żyją, nastąpi REMIS: bez nagród i odblokowania kolejnego etapu.\n\nRozpocząć starcie?`))return;
  const result=fight(arenaEnemy(stage),{recordRounds:true,combat060:true,maxRounds:15});
  result.combatEngine='060-pve-unified';
  // Profil taktyczny jest pochodną bazowych statystyk wroga; nie zmienia walki.
@@ -2310,11 +2336,12 @@ function arenaBattleReport(entry,index=0){
  const stats=damageReportStats(entry);
  const maxHero=entry.heroMaxHp??entry.battleProfile?.hero?.hp;
  const maxEnemy=entry.enemyMaxHp??entry.battleProfile?.enemy?.hp??ARENA_STAGES.find(s=>s.level===entry.stage)?.hp;
- return `<div class="arena-report"><div class="arena-report-header"><div><span class="tag">RAPORT · STARCIE ${entry.stage}</span><h3 class="${arenaOutcomeClass(entry)}">${arenaOutcomeLabel(entry)} — ${escape(entry.name)}</h3><p class="small muted">${escape(entry.at)} · ${entry.boss?'BOSS':'Przeciwnik'} · ${stats.rounds} ${stats.rounds===1?'runda':stats.rounds>=2&&stats.rounds<=4?'rundy':'rund'}</p></div></div>
+ return `<div class="arena-report"><div class="arena-report-header"><div><span class="tag">RAPORT · ETAP ${entry.stage}</span><h3 class="${arenaOutcomeClass(entry)}">${arenaOutcomeLabel(entry)} — ${escape(entry.name)}</h3><p class="small muted">${escape(entry.at)} · ${entry.boss?'BOSS':'Przeciwnik'} · ${stats.rounds} ${stats.rounds===1?'runda':stats.rounds>=2&&stats.rounds<=4?'rundy':'rund'}</p></div></div>
  ${arenaCombatProfiles(entry,true)}
  <section class="arena-battle-finale"><div class="arena-outcome-reason is-${arenaOutcome(entry)}"><strong>${arenaOutcomeLabel(entry)} · Powód zakończenia</strong><p>${arenaOutcomeReason(entry)}</p><div class="arena-final-hp"><div><span>${escape(entry.battleProfile?.hero?.name||'Postać')} · PŻ po walce</span><strong>${arenaHpLabel(entry.heroHp,maxHero)}</strong>${arenaHpBar(entry.heroHp,maxHero)}</div><div><span>${escape(entry.name)} · PŻ po walce</span><strong>${arenaHpLabel(entry.enemyHp,maxEnemy)}</strong>${arenaHpBar(entry.enemyHp,maxEnemy,true)}</div></div></div></section>
  ${entry.testOnly||arenaOutcome(entry)!=='win'?'<p class="arena24-empty">'+(entry.testOnly?'Próba testowa bez nagród':'Brak nagród')+'</p>':` <div class="arena-report-reward"><strong>Nagrody:</strong> +${entry.xp} PD · +${entry.scrap} złomu · +${entry.credits} kredytów${entry.levels?' · Awans: '+entry.levels:''}${entry.rewardItem?`<div class="arena-special-loot">★ Łup bossa: ${lootDetailButton(entry.rewardItem)} ${lootDetailName(entry.rewardItem)}</div>`:''}</div>`}
- ${damageReportPanel(entry)}
+ ${arenaReview244(entry,stats)}
+ ${damageReportPanel(entry,true)}
  ${arenaCombatProfiles(entry)}
  ${arenaRoundReview(entry)}
  </div>`;
@@ -3178,18 +3205,21 @@ function arena(){
  const chapters=[{id:1,start:1,end:10,title:'Ruiny cywilizacji',tag:'ROZDZIAŁ I'},{id:2,start:11,end:20,title:'Ziemie bezprawia',tag:'ROZDZIAŁ II'},{id:3,start:21,end:30,title:'Skażona strefa',tag:'ROZDZIAŁ III'},{id:4,start:31,end:40,title:'Martwy sektor',tag:'ROZDZIAŁ IV'},{id:5,start:41,end:50,title:'Rdzeń otchłani',tag:'ROZDZIAŁ V'}];
  const activeChapter=chapters.find(c=>c.id===arenaChapter)||chapters[0];
  const shownStages=ARENA_STAGES.filter(s=>s.level>=activeChapter.start&&s.level<=activeChapter.end);
+ const total=counts=>Object.values(counts).reduce((n,k)=>n+(Number(k)||0),0);
+ const attempts=total(a.attempts),wins=total(a.victories);
+ const winRate=attempts?(100*wins/attempts).toLocaleString('pl-PL',{maximumFractionDigits:1})+'%':'—';
  const chapterPicture=id=>`<img class="a24-landscape" src="./assets/ui-281/starcia-v242/rozdzial-${id}.webp" alt="" aria-hidden="true">`;
  return `<section class="section arena24"><div class="arena-screen">
- <div class="arena-hero" >${chapterPicture(activeChapter.id)}<div><h2>STARCIA <button class="a24-help" data-arena-toggle="help" aria-label="Zasady starć" aria-expanded="${arenaHelpOpen}">i</button></h2><strong>${activeChapter.tag} · ${activeChapter.title}</strong></div><div class="arena-progress"><strong>${a.highest}<span>/${ARENA_STAGES.length}</span></strong><small>${completed?'WSZYSTKIE DOSTĘPNE ETAPY UKOŃCZONE':'POKONANYCH ETAPÓW'}</small><div class="arena-progress-track"><div style="width:${100*a.highest/ARENA_STAGES.length}%"></div></div></div></div>
+ <div class="arena-hero" >${chapterPicture(activeChapter.id)}<div><h2>STARCIA <button class="a24-help" data-arena-toggle="help" aria-label="Zasady starć" aria-expanded="${arenaHelpOpen}">i</button></h2><strong>${activeChapter.tag} · ${activeChapter.title}</strong>${!completed&&!arenaTestMode&&arenaSelected<max?`<button class="a244-next" data-arena-select="${max}">Przejdź do etapu ${max}</button>`:''}</div><div class="arena-progress"><strong>${a.highest}<span>/${ARENA_STAGES.length}</span></strong><small>${completed?'WSZYSTKIE DOSTĘPNE ETAPY UKOŃCZONE':'POKONANYCH ETAPÓW'}</small><div class="arena-progress-track"><div style="width:${100*a.highest/ARENA_STAGES.length}%"></div></div></div></div>
  ${arenaHelpOpen?'<div class="arena-note">Walczysz automatycznie przez maksymalnie 15 rund. Jeśli obie strony przetrwają, pada remis. Tylko zwycięstwo daje nagrody i otwiera kolejny etap. Za powtórki otrzymujesz 25% PD, złomu i kredytów. Przedmiot bossa zdobywasz raz. Porażka i remis nie niszczą sprzętu.</div>':''}
  ${arenaTestMode?'<div class="ashen-lab-arena-flag">⚗ Aktywny tryb testowania Starć — bez nagród i zapisu postępu. <button data-page="laboratory">Narzędzia testowe</button></div>':''}
  <div class="arena-chapter-tabs" aria-label="Rozdziały Starć">${chapters.map(c=>!arenaTestMode&&c.start>max
  ?`<button type="button" disabled class="arena-chapter-tab" data-chapter-state="locked" aria-pressed="false"><span>${c.tag}</span><strong>Zablokowany</strong><small>Ukończ etap ${c.start-1}</small></button>`
  :`<button type="button" data-arena-chapter="${c.id}" data-chapter-state="${a.highest>=c.end?'completed':'available'}" class="arena-chapter-tab ${arenaChapter===c.id?'selected':''}" aria-pressed="${arenaChapter===c.id}" ${arenaChapter===c.id?'aria-current="true"':''}>${chapterPicture(c.id)}<span>${c.tag}</span><strong>${c.title}</strong><small>Etapy ${c.start}–${c.end} ${a.highest>=c.end?'· ✓ ukończony':arenaTestMode?'· TEST':'· '+Math.max(0,a.highest-c.start+1)+'/10'}</small></button>`).join('')}</div><div class="arena-level-grid" aria-label="Wybór poziomu Starć">${shownStages.map(s=>{const done=s.level<=a.highest,isLocked=!arenaTestMode&&s.level>max;return `<button type="button" ${isLocked?'disabled':'data-arena-select="'+s.level+'"'} class="arena-level-btn ${s.boss?'boss':''} ${done?'completed':''} ${isLocked?'locked':''} ${arenaSelected===s.level?'selected':''}" aria-pressed="${arenaSelected===s.level}" title="${isLocked?'Ukończ etap '+(s.level-1):escape(s.name)}">${s.boss&&!isLocked?'♛ ':''}${s.level}${done?' ✓':isLocked?' 🔒':''}</button>`}).join('')}</div>
- <div class="arena-layout"><article class="arena-enemy-card ${stage.boss?'boss':''}"><div class="arena-portrait-wrap"><img src="${arenaArt(stage.level)}" alt="${escape(stage.name)}" loading="eager"><div class="arena-portrait-number">ETAP ${stage.level} / ${ARENA_STAGES.length} ${stage.boss?'· BOSS':''}</div></div><div class="arena-enemy-details"><span class="tag">${stage.boss?'⚔ WALKA Z BOSSEM':'PRZECIWNIK'}</span><h3>${escape(stage.name)}</h3><p class="arena-epithet">${escape(stage.epithet)}</p><p>${escape(stage.description)}</p><p class="arena-story">${escape(stage.story)}</p><div class="arena-stat-grid">${[['PŻ',stage.hp],['Obrażenia',stage.atk.join('–')],['Celność',stage.acc],['Unik',stage.dodge],['Pancerz',stage.armor],['Próby',Number(a.attempts[stage.level])||0]].map(([name,value])=>`<div><span>${name}</span><strong>${value}</strong></div>`).join('')}</div><div class="arena-enemy-actions"><button class="primary" data-arena-fight="${stage.level}" ${locked?'disabled':''}>${locked?'🔒 Pokonaj poprzedniego przeciwnika':arenaTestMode?'🧪 Testuj starcie':stage.boss?'⚔ Zmierz się z bossem':'⚔ Rozpocznij starcie'}</button>${arenaTestMode?'<span class="tag">Bez nagród i postępu</span>':stage.level<=a.highest?'<span class="tag">✓ Pokonany · można powtórzyć</span>':''}</div></div></article>
- <aside class="arena-sidebar"><div class="arena-note"><span class="tag">TWOJE POSTĘPY</span><div class="arena-progress-stats"><div><span>Wszystkie próby</span><strong>${Object.values(a.attempts).reduce((n,k)=>n+(Number(k)||0),0)}</strong></div><div><span class="good">Zwycięstwa</span><strong class="good">${Object.values(a.victories).reduce((n,k)=>n+(Number(k)||0),0)}</strong></div><div><span class="bad">Porażki</span><strong class="bad">${Object.values(a.losses).reduce((n,k)=>n+(Number(k)||0),0)}</strong></div><div><span class="arena-draw-text">Remisy</span><strong class="arena-draw-text">${Object.values(a.draws).reduce((n,k)=>n+(Number(k)||0),0)}</strong></div></div></div>${arena24Reward(stage,a)}</aside></div>
+ <div class="arena-layout"><article class="arena-enemy-card ${stage.boss?'boss':''}"><div class="arena-portrait-wrap"><img src="${arenaArt(stage.level)}" alt="${escape(stage.name)}" loading="eager"><div class="arena-portrait-number">ETAP ${stage.level} / ${ARENA_STAGES.length} ${stage.boss?'· BOSS':''}</div></div><div class="arena-enemy-details"><span class="tag">${stage.boss?'⚔ WALKA Z BOSSEM':'PRZECIWNIK'}</span><h3>${escape(stage.name)}</h3><p class="arena-epithet">${escape(stage.epithet)}</p><p>${escape(stage.description)}</p><p class="arena-story">${escape(stage.story)}</p><div class="arena-stat-grid">${[['PŻ',stage.hp],['Obrażenia',stage.atk.join('–')],['Celność',stage.acc],['Unik',stage.dodge],['Pancerz',stage.armor],['Próby na etapie',Number(a.attempts[stage.level])||0]].map(([name,value])=>`<div><span>${name}</span><strong>${value}</strong></div>`).join('')}</div><div class="arena-enemy-actions"><button class="primary" data-arena-fight="${stage.level}" ${locked?'disabled':''}>${locked?'🔒 Pokonaj poprzedniego przeciwnika':arenaTestMode?'🧪 Testuj starcie':stage.boss?'Zmierz się z bossem':'Rozpocznij starcie'}</button>${arenaTestMode?'<span class="tag">Bez nagród i postępu</span>':stage.level<=a.highest?'<span class="tag">✓ Pokonany · można powtórzyć</span>':''}</div><small class="a244-limit">Jeśli po 15 rundach obie strony mają PŻ, walka kończy się remisem.</small></div></article>
+ <aside class="arena-sidebar"><div class="arena-note"><span class="tag">TWOJE POSTĘPY</span><div class="arena-progress-stats"><div><span>Wszystkie próby</span><strong>${attempts}</strong></div><div><span class="good">Zwycięstwa</span><strong class="good">${wins}</strong></div><div><span>Odsetek zwycięstw</span><strong>${winRate}</strong></div><div><span class="bad">Porażki</span><strong class="bad">${total(a.losses)}</strong></div><div><span class="arena-draw-text">Remisy</span><strong class="arena-draw-text">${total(a.draws)}</strong></div></div></div>${arena24Reward(stage,a)}</aside></div>
  ${last?arena24Archive(a.history):''}
-</div>${arenaReportOpen!==null?`<div class="arena-report-overlay" data-arena-overlay="1"><div class="arena-report-dialog" role="dialog" aria-modal="true" aria-label="Raport Starcia ${(arenaReportOpen===-1?arenaTestReport:a.history[arenaReportOpen]).stage}"><div class="arena-report-dialog-toolbar"><span>⚔ RAPORT STARCIA</span><button type="button" data-arena-report-close="1">✕ Wróć do Starć</button></div><div class="arena-report-dialog-scroll">${arenaBattleReport(arenaReportOpen===-1?arenaTestReport:a.history[arenaReportOpen],arenaReportOpen)}</div></div></div>`:''}</section>`;
+</div>${arenaReportOpen!==null?`<div class="arena-report-overlay" data-arena-overlay="1"><div class="arena-report-dialog" role="dialog" aria-modal="true" aria-label="Raport starcia, etap ${(arenaReportOpen===-1?arenaTestReport:a.history[arenaReportOpen]).stage}"><div class="arena-report-dialog-toolbar"><span>⚔ RAPORT STARCIA</span><button type="button" data-arena-report-close="1">✕ Wróć do Starć</button></div><div class="arena-report-dialog-scroll">${arenaBattleReport(arenaReportOpen===-1?arenaTestReport:a.history[arenaReportOpen],arenaReportOpen)}</div></div></div>`:''}</section>`;
 }
 
 const COMPANIONS={
@@ -4695,11 +4725,11 @@ function damageReportStats(r){
  }
  return summary;
 }
-function damageReportPanel(r){
+function damageReportPanel(r,arenaView=false){
  const x=damageReportStats(r),h=x.hero,f=x.foe;
  const percentage=entry=>entry.attempts?`${Math.round(entry.hits/entry.attempts*100)}%`:'—';
  const row=(title,hero,foe)=>`<tr><th scope="row">${title}</th><td>${hero}</td><td>${foe}</td></tr>`;
- return `<div class="ashen-damage-summary" aria-label="Podsumowanie obrażeń w walce"><div class="ashen-damage-header"><strong>⚔ PODSUMOWANIE WALKI</strong><span>${x.rounds} ${x.rounds===1?'runda':'rund'}</span></div><div class="ashen-damage-table-wrap"><table class="ashen-damage-table"><thead><tr><th>Parametr</th><th>Postać</th><th>Przeciwnik</th></tr></thead><tbody>${row('Zadane obrażenia',h.damage,f.damage)}${row('Najmocniejsze trafienie',h.best,f.best)}${row('Trafienia / próby',`${h.hits} / ${h.attempts}`,`${f.hits} / ${f.attempts}`)}${row('Skuteczność',percentage(h),percentage(f))}${row('Trafienia krytyczne',h.crits,x.legacy?'—':f.crits)}</tbody></table></div><div class="ashen-damage-total"><span>Bilans obrażeń</span><strong class="${h.damage>=f.damage?'good':'bad'}">${h.damage-f.damage>=0?'+':''}${h.damage-f.damage}</strong></div>${x.legacy?'<p class="small muted">Raport ze starszej wersji: wartości odtworzone z przebiegu walki. Niektóre dane mogły nie być zapisywane.</p>':''}</div>`;
+ return `<div class="ashen-damage-summary" aria-label="Podsumowanie obrażeń w walce"><div class="ashen-damage-header"><strong>⚔ PODSUMOWANIE WALKI</strong><span>${x.rounds} ${x.rounds===1?'runda':arenaView&&x.rounds>=2&&x.rounds<=4?'rundy':'rund'}</span></div><div class="ashen-damage-table-wrap"><table class="ashen-damage-table"><thead><tr><th>Parametr</th><th>Postać</th><th>Przeciwnik</th></tr></thead><tbody>${row('Zadane obrażenia',h.damage,f.damage)}${row('Najmocniejsze trafienie',h.best,f.best)}${row(arenaView?'Trafienia / wykonane ataki':'Trafienia / próby',`${h.hits} / ${h.attempts}`,`${f.hits} / ${f.attempts}`)}${row('Skuteczność',percentage(h),percentage(f))}${row('Trafienia krytyczne',h.crits,x.legacy?'—':f.crits)}</tbody></table></div><div class="ashen-damage-total"><span>Bilans obrażeń</span><strong class="${h.damage>=f.damage?'good':'bad'}">${h.damage-f.damage>=0?'+':''}${h.damage-f.damage}</strong></div>${x.legacy?'<p class="small muted">Raport ze starszej wersji: wartości odtworzone z przebiegu walki. Niektóre dane mogły nie być zapisywane.</p>':''}</div>`;
 }
 // ASHEN 0.5.3 — porównanie PRZED założeniem, zawsze na tym samym kalkulatorze postaci.
 // Nie zapisujemy tymczasowego wyposażenia: po wyliczeniu przywracamy oryginalną referencję.
