@@ -184,3 +184,22 @@
 .ashen-zone-239 .zone-battle-dialog-head p{margin:0}
 .ashen-zone-239 .zone-battle-dialog .report{margin:0 0 4px;padding:8px 10px;background:#161d20;border-left:2px solid #80633b}
 @media(max-width:480px){.ashen-zone-239 .zone-battle-dialog{padding:10px;border-width:8px 10px}.ashen-zone-239 .zone-battle-overview{padding:10px}.ashen-zone-239 .zone-battle-stats{gap:4px}.ashen-zone-239 .zone-battle-stats dd{font-size:18px}}
+
+/* V23.9 — dismiss transient results; archived results stay in the existing journal reader. */
+.ashen-zone-239 .zone-story-result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ashen-zone-239 .zone-story-result-head button{flex:none;max-width:100%;white-space:normal!important}
+.ashen-zone-v134-dialog .zone-journal-report{background:#1b2224;border:1px solid #80633b80;border-radius:5px;padding:14px;margin:14px 0}
+.ashen-zone-v134-dialog .zone-journal-report .zone-story-result-head{margin:0 0 8px}
+.ashen-zone-v134-dialog .zone-journal-report h3{margin:0 0 8px}
+.ashen-zone-v134-dialog .zone-journal-report .zone-v23-result-grid{grid-template-columns:1fr;gap:10px}
+.ashen-zone-v134-dialog .zone-journal-report .zone-v23-result-grid>div+div{padding-top:10px;border-top:1px solid #80633b70}
+.ashen-zone-v134-dialog .zone-journal-report .zone-battle-overview{margin:10px 0;padding:12px;background:#141a1c;border:1px solid #80633b80;border-radius:5px}
+.ashen-zone-v134-dialog .zone-journal-report .zone-battle-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ashen-zone-v134-dialog .zone-journal-report .zone-battle-heading h4{margin:0}
+.ashen-zone-v134-dialog .zone-journal-report .zone-battle-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.ashen-zone-v134-dialog .zone-journal-report .zone-battle-stats>div{text-align:center;background:#20282a;padding:6px 4px;min-width:0;border-radius:4px}
+.ashen-zone-v134-dialog .zone-journal-report .zone-battle-stats dt{font-size:11px;overflow-wrap:anywhere}
+.ashen-zone-v134-dialog .zone-journal-report .zone-battle-stats dd{margin:4px 0 0;font-size:19px;color:#f1d29e;font-weight:700}
+.ashen-zone-v134-dialog .zone-journal-report details{border-top:1px solid #80633b70;padding:10px 0;margin-top:8px}
+.ashen-zone-v134-dialog .zone-journal-report summary{cursor:pointer;color:#e8c895;font-weight:700}
+.ashen-zone-v134-dialog .zone-journal-report .report{margin:6px 0;background:#141a1c;padding:8px 10px;overflow-wrap:anywhere}

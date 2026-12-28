@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V23.8 (zmiana UI Strefy Anomalii, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V23.9 (zamykanie raportu i archiwum Strefy, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -65,6 +65,8 @@
 
 - **V23.8:** po screenach tester281.370–372 Marcin zaakceptował układ V23.7, ale walka była zbyt ukryta. Podsumowanie wyniku, przeciwnika, rund i obrażeń w prawej kolumnie aktywnej sceny po starciu oraz raportu końcowego. Pełne statystyki i przebieg w niezależnym oknie, bez rozwijania długiej listy pod sceną. Pokazać rzeczywiste znaczenie wyniku dla szansy na artefakt i nagród (w próbie wyłącznie ślad). Bez zmiany samych formuł.
 
+- **V23.9:** Marcin zaakceptował podsumowanie V23.8 (tester281.373). Raport końcowy jest tymczasowy: przycisk Zamknij raport i automatyczne zamknięcie przy opuszczeniu zakładki; można od razu wybrać następny gotowy region. Nie zamykać aktywnej historii. W Dzienniku odkryć przechowywać ostatni rzeczywisty rozliczony wynik dla każdej odkrytej historii; próba bez nagród nie jest odkryciem. Starsza historia bez zapisu wyniku zachowuje dotychczasową czytelnię.
+
 ## 7. Fabuła i bossowie — ZATWIERDZONE / DO WERYFIKACJI W KODZIE
 - Wspólny pięcioaktowy świat; Starcia, Anomalie i Ekspedycje opowiadają różne wątki/odwiedzają inne lokacje; postęp rozdziałami w Starciach i Anomaliach.
 - Katalog docelowy: 30 bossów ekspedycji, po 6 na akt.
@@ -120,8 +122,8 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
-- V23.8: układ V23.7 zaakceptowany (tester281.370–372); po synchronizacji ocenić nowy jawny wynik walki w scenie 5 i raporcie oraz otwieranie/zamykanie pełnego raportu. Dziennik nadal do oceny. Dynamiczne grafiki scen i portrety przeciwników odłożone na późniejszy etap.
-- Aktualny priorytet V23.8 (28.12.2026): końcowa synchronizacja i ocena wizualna całej Strefy Anomalii, następnie ewentualne poprawki wybranych ilustracji; nie przechodzić do Starć bez tej oceny. Nie rozszerzać katalogu do 60 historii bez zatwierdzenia, balans nadal odłożony.
+- V23.9: po synchronizacji sprawdzić Zamknij raport, opuszczenie zakładki, następne wejście do Strefy i odczyt ostatniego rzeczywistego raportu z Dziennika odkryć. Dynamiczne grafiki scen i portrety przeciwników odłożone.
+- Aktualny priorytet V23.9 (28.12.2026): końcowa synchronizacja i ocena wizualna całej Strefy Anomalii, następnie ewentualne poprawki wybranych ilustracji; nie przechodzić do Starć bez tej oceny. Nie rozszerzać katalogu do 60 historii bez zatwierdzenia, balans nadal odłożony.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
 2. Przetestować wszystkie 10 gatunków; zatwierdzić grafiki nowej szóstki oraz wartości premii.
 3. Połączyć Sowę milczenia z systemem Wywiadu, Warana skażenia z mechanikami Anomalii; audyt poziomowania i Legowiska.
@@ -1096,3 +1098,9 @@
 - Marcin: „super to już wygląda, tylko ta walka taka ukryta i w sumie jakby była bezsensowna trochę, może krótki raport też warto dać po prawej, a możliwość otwarcia dużego raportu osobno?”. Akceptacja dotychczasowego układu V23.7. W scenie 5 po rozstrzygnięciu starcia, przed decyzjami, oraz w prawej kolumnie raportu końcowego dodano kartę Wynik walki: przeciwnik, zwycięstwo/porażka, rundy, zadane i otrzymane obrażenia, informacja o wpływie wyniku i przycisk Zobacz pełny raport. Usunięto dawne zwijane duplikaty. Duża ilustracja 16:9 zachowana. Pełny raport w natywnym dialogu z istniejącą tabelą walki oraz zapisanym przebiegiem, zamykany przyciskiem lub Esc. Statystyki z zapisanego damageSummary, starsze dane z logu; gdy brak danych — kreska. Brak ponownego rozstrzygania.
 - Sprawdzono istniejące formuły: wynik walki wpływa na fabularny ślad artefaktu, rzeczywistą szansę artefaktu, złom i PD; w próbie wyłącznie ślad, bez nagród. Nie zmieniano formuł, losowań, mechaniki, zapisów ani grafik. Portrety przeciwników i zmieniające się ilustracje scen odłożone; balans i rozszerzenie do 60 historii również.
 - Testy: 720 deterministycznych sesji V23.7 vs V23.8 identyczne; 144 renderowania aktywnej sceny i końcowego raportu (wszystkie 36 historii, zwycięstwo/porażka), struktura DOM, 72 przypadki starszych zapisów/braku statystyk, pojedynczy modal i symulacja delegowanego otwierania/zamykania, składnia JS i nawiasy CSS poprawne. Nie sprawdzono fizycznego renderowania i obsługi klawiatury w przeglądarce lokalnej ani chmury. Do końcowej oceny po standardowej synchronizacji i Ctrl+F5 na dotychczasowym adresie. Nie publikować main, nie instalować unikatów Etap10, nie przechodzić do kolejnej zakładki bez akceptacji Strefy.
+
+
+### 2026-12-28 — Build 281 V23.9 — zamknięcie i archiwum raportu Strefy
+- Marcin po screenie tester281.373: raport V23.8 powinien mieć możliwość zamknięcia, a po opuszczeniu zakładki pozostać tylko w Dzienniku odkryć. Dodano przycisk Zamknij raport oraz automatyczne zamknięcie po opuszczeniu zakładki; zapis UI zoneReportDismissed w zakończonej sesji, bez usuwania zapisu, ponownego rozliczania lub blokowania nowego regionu. Aktywna historia nie jest zamykana. Testowa próba nie jest odkryciem.
+- W state.zoneStoryReports zapis ostatniego rzeczywistego rozliczonego raportu na historię (maks. 36, wyłącznie istniejące odkrycia, bez sprzętu/przedmiotów poza informacją o nagrodach). Zapis razem z dotychczasowym rozliczeniem nagród; możliwa migracja ostatniego dostępnego prawdziwego raportu także przy aktywnej próbie testowej. Czytelnia Dziennika pokazuje wynik, decyzje, nagrody i pełne statystyki/przebieg walki w rozwijanych sekcjach, a pod spodem kanoniczną historię. Starsze odkrycia bez zachowanego wyniku zachowują dotychczasową treść, niczego nie rekonstruujemy. Nie archiwizować prób testowych. Bez zmian formuł, nagród, regeneracji, RNG i grafik.
+- Test: 720 deterministycznych sesji V23.8 vs V23.9 identyczne; 72 zamknięcia (36 zwykłych + 36 testowych), przyciski niedostępne w aktywnych scenach, 36 raportów archiwalnych w strukturze DOM, migracja ostatniego raportu, nowszy zastępuje starszy, odrzucenie aktywnej/nierozliczonej sesji, brak ponownego zapisu przy kolejnym renderze; składnia JS i nawiasy CSS poprawne. Nie sprawdzono fizycznego renderowania/UI przeglądarki ani przenoszenia nowych danych archiwum w chmurze. Po synchronizacji i Ctrl+F5 na dotychczasowym adresie sprawdzić zachowanie. Nie publikować main, nie instalować unikatów Etap10. Nie zmieniać zakresu grafik i balansu.

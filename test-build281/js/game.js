@@ -6655,6 +6655,7 @@ const storyOrigins={roads:{name:'Wychowanek Szlaków',desc:'Dorastanie wśród k
 function creation(){return `<div class="hero"><div class="sub">SCHRON 17 · POCZĄTEK HISTORII</div><h1>Stwórz Wędrowca</h1><p class="muted">Wybierz bohatera, jego przeszłość i specjalizację. Pochodzenie określa twoją przeszłość, a specjalizacja — sposób radzenia sobie na Pustkowiach.</p></div><div class="panel creation-panel"><label for="hero-name">Imię Wędrowca</label><input class="input" id="hero-name" maxlength="24" value="${escape(state.name)}" placeholder="Wpisz imię" style="margin:9px 0 18px"><h3 style="color:var(--gold)">Płeć postaci</h3><div class="creation-gender-grid"><label class="gender-card ${state.gender==='male'?'selected':''}"><input type="radio" name="gender" value="male" ${state.gender==='male'?'checked':''}><img class="ashen-hero-choice-portrait" src="./assets/characters/ashen-hero-m.webp" alt="Zatwierdzony portret bohatera" loading="eager" onerror="this.hidden=true"><span class="tag">WARIANT A</span><strong>Mężczyzna</strong><small>Stały wygląd bohatera</small></label><label class="gender-card ${state.gender==='female'?'selected':''}"><input type="radio" name="gender" value="female" ${state.gender==='female'?'checked':''}><img class="ashen-hero-choice-portrait" src="./assets/characters/ashen-hero-f.webp?v=clean-female-20261213-v2" alt="Zatwierdzony portret bohaterki" loading="eager" onerror="this.hidden=true"><span class="tag">WARIANT B</span><strong>Kobieta</strong><small>Stały wygląd bohaterki</small></label></div><h3 style="color:var(--gold);margin-top:18px">Pochodzenie</h3><div class="creation-origin-grid creation-story-origin-grid">${Object.entries(storyOrigins).map(([id,o])=>`<label class="origin-card ${state.storyOrigin===id?'selected':''}"><input type="radio" name="storyOrigin" value="${id}" ${state.storyOrigin===id?'checked':''}><div class="origin-card-body"><span class="tag">HISTORIA</span><h3>${o.name}</h3><p class="small muted">${o.desc}</p></div></label>`).join('')}</div><h3 style="color:var(--gold);margin-top:18px">Specjalizacja</h3><div class="creation-origin-grid creation-specialization-grid">${Object.entries(origins).map(([id,o])=>`<label class="origin-card ${state.origin===id?'selected':''}"><input type="radio" name="origin" value="${id}" ${state.origin===id?'checked':''}><div class="origin-card-body"><span class="tag">STYL ROZGRYWKI</span><h3>${originTitle(id,state.gender)}</h3><p class="small muted">${o.desc}</p></div></label>`).join('')}</div><h3 style="color:var(--gold)">Ręka dominująca</h3><p class="small muted">Wybór nie zmienia siły postaci. Dominująca ręka atakuje z mocą 100%, druga z mocą 80%.</p><div class="actions"><label class="tile"><input type="radio" name="dominantHand" value="right" ${state.dominantHand==='right'?'checked':''}> Prawa</label><label class="tile"><input type="radio" name="dominantHand" value="left" ${state.dominantHand==='left'?'checked':''}> Lewa</label></div><p class="small muted">Po rozpoczęciu otrzymasz 5 dodatkowych punktów do rozdania i podstawowy ekwipunek.</p><div class="actions" style="margin-top:10px"><button class="primary" data-action="create">Rozpocznij przygodę →</button><button data-action="import">Wczytaj istniejącą postać (JSON)</button><button data-action="restore-backup">Przywróć kopię zapasową</button></div></div>`}
 function render(){
 const zonePrevious=document.querySelector('.zone-v23-screen');
+if(page!=='zone'&&zonePrevious?.querySelector('.v10-zone-result')){try{zoneDismissReport()}catch(err){console.warn('ASHEN: nie udało się zamknąć raportu Strefy.',err)}}
 const zoneViewKey=page==='zone'&&zonePrevious?zonePrevious.dataset.viewKey:null;
 const zoneOpen=zoneViewKey?[...zonePrevious.querySelectorAll('[data-zone-v23-detail]')].filter(d=>d.open).map(d=>d.dataset.zoneV23Detail):[];
 
@@ -6789,7 +6790,13 @@ function zone134OpenArchive(storyId,trigger){
  heading.append(titleWrap,close);dialog.appendChild(heading);
  const artUrl=window.AshenZone239.storyArtUrl?.(story.id);
  if(artUrl){const art=document.createElement('img');art.className='zone-story-archive-art';art.src=artUrl;art.alt='Ilustracja historii: '+story.title;art.width=960;art.height=540;art.decoding='async';dialog.appendChild(art);}
- const note=document.createElement('p');note.className='ashen-zone-v134-note';note.textContent='Archiwalny zapis pięciu scen tej historii. Dawne decyzje i losowe rezultaty nie były zapisywane, dlatego poniżej przedstawiono możliwe wybory, a nie przebieg konkretnej wyprawy.';dialog.appendChild(note);
+ const saved=state.zoneStoryReports?.[story.id];
+ if(saved?.status==='finished'&&saved.story===story.id&&!saved.testMode&&saved.rewardClaimed&&Array.isArray(saved.history)&&saved.history.length===5){
+  const report=document.createElement('div');report.className='zone-journal-report-wrap';
+  report.innerHTML=window.AshenZone239.archiveReport(saved,{combatHtml:saved.combat?damageReportPanel({damageSummary:saved.combat.report,lines:saved.combat.lines}):''});
+  dialog.appendChild(report);
+ }
+ const note=document.createElement('p');note.className='ashen-zone-v134-note';note.textContent=saved?'Poniżej pełna treść historii i możliwe decyzje w każdej scenie.':'Archiwalny zapis pięciu scen tej historii. Dawne decyzje i losowe rezultaty nie były zapisywane, dlatego poniżej przedstawiono możliwe wybory, a nie przebieg konkretnej wyprawy.';dialog.appendChild(note);
  for(const [index,scene] of (story.scenes||[]).entries()){
   const section=document.createElement('article');section.className='ashen-zone-v134-scene';
   const subtitle=document.createElement('h3');subtitle.textContent='SCENA '+(index+1)+'/5 · '+scene.name;section.appendChild(subtitle);
@@ -7058,6 +7065,7 @@ function zone244Claim(session){
   }
 
   state.zoneRewardClaimIds=[...claimed,id].slice(-256);
+  zoneArchiveReport({...session,rewardClaimed:true},false);
   const encoded=JSON.stringify(state);
   localStorage.setItem(KEY,encoded);
   if(localStorage.getItem(KEY)!==encoded)throw Error('Nie mozna potwierdzic zapisu nagrody.');
@@ -7066,9 +7074,32 @@ function zone244Claim(session){
   session.rewardClaimed=true;zone239Write(session);
  }catch(err){state=JSON.parse(previous);throw err;}
 }
+// V23.9 — last genuine result per discovered story, separate from the transient result panel.
+function zoneArchiveReport(session,persist=true){
+ if(!session||session.status!=='finished'||session.testMode||!session.rewardClaimed||!session.reward||!Number.isFinite(session.finishedAt)||!Array.isArray(session.history)||session.history.length!==5)return false;
+ const story=window.AshenZone239?.fullStories.find(row=>row.id===session.story);
+ if(!story||!zone103StoryCompleted(story)||!(state.zoneRewardClaimIds||[]).includes(session.reward.id))return false;
+ const old=state.zoneStoryReports?.[story.id];
+ if(old&&old.finishedAt>=session.finishedAt)return false;
+ const snapshot=JSON.parse(JSON.stringify({story:session.story,status:'finished',testMode:false,finishedAt:session.finishedAt,history:session.history,combat:session.combat,reward:session.reward,rewardClaimed:true}));
+ state.zoneStoryReports={...(state.zoneStoryReports||{}),[story.id]:snapshot};
+ if(persist)save();
+ return true;
+}
+function zoneDismissReport(){
+ const session=zone239Read();
+ if(!session||session.status!=='finished'||session.zoneReportDismissed||session.reward&&!session.rewardClaimed)return false;
+ zoneArchiveReport(session);
+ session.zoneReportDismissed=true;
+ zone239Write(session);
+ return true;
+}
 function zone244Reconcile(){
  const session=zone239Read();
  if(session?.reward&&!session.rewardClaimed)zone244Claim(session);
+ // Recover the existing real result even if a test run currently owns the visible screen.
+ let normal=null;try{normal=JSON.parse(localStorage.getItem(zone239StorageKey()))}catch{}
+ zoneArchiveReport(normal);
  return session;
 }
 
@@ -7100,6 +7131,7 @@ function updateZoneResonator(){
 
 function act(e){if(ashenCinemaTransitioning)return;if(state.created&&state.storyOrigin&&!state.storyIntroSeen&&!e.target?.closest?.('[data-ashen-cinema]'))return;if(e.target?.matches?.('[data-companion-gallery-overlay]')||e.target?.closest?.('[data-companion-gallery-close]')){companionGalleryOpen=null;render();return;}const gallery=e.target?.closest?.('[data-companion-preview]');if(gallery){const id=gallery.dataset.companionPreview;if(COMPANIONS[id]){companionGalleryOpen=id;render();}return;}const mb=e.target.closest?.('[data-merchant-view],[data-merchant-buy],[data-merchant-select],[data-merchant-upgrade]');if(mb){if(mb.dataset.merchantView&&ashenMerchantState()[ashenMerchantSelected].cycle!==ashenMerchantCycle(ashenMerchantSelected)){message='Nowa dostawa. Wybierz przedmiot z aktualnej oferty.';render();return}if(mb.dataset.merchantView){const [id,key]=mb.dataset.merchantView.split(':');if(ashenMerchantPreviewInstance(id,key)){openItemDetail={kind:'merchant',shop:id,key,cycle:ashenMerchantCycle(id)};itemCompareSlot=null;render();}return;}if(mb.dataset.merchantSelect){if(ASHEN_MERCHANTS[mb.dataset.merchantSelect])ashenMerchantSelected=mb.dataset.merchantSelect;render();return;}if(mb.dataset.merchantUpgrade){ashenMerchantUpgrade(mb.dataset.merchantUpgrade);return;}if(mb.dataset.merchantBuy){const [id,key]=mb.dataset.merchantBuy.split(':');if(ashenMerchantState()[id]?.cycle!==ashenMerchantCycle(id)){openItemDetail=null;message='Dostawa zmieniła ofertę. Sprawdź ją ponownie.';render();return}ashenMerchantBuy(id,key);return;}}
 if(zone255EquipmentLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-preset-rename],[data-preset-save],[data-preset-clear],[data-lock],[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie jest zablokowane podczas aktywnej wyprawy, historii Strefy lub po potwierdzonym przyjęciu do ekspedycji klanowej.';render();return}if(e.target?.matches?.('[data-workshop-help-close-overlay]')){workshopHelpOpen=false;render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();showStoryPending();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.regionCooldownMs(window.AshenZone239.regionOfStory(previous.story)):null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:Math.min(15,explorationStats().luck)}));page='zone';render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-result-close')){try{zoneDismissReport();zoneRefreshView()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-artifact-report')){
  const snap=zoneV23ArtifactSnapshot(zone239Read());if(!snap)return;
  openItemDetail={kind:'zone-artifact-report',snapshot:snap};itemCompareSlot=null;render();return;
