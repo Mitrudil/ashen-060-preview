@@ -84,3 +84,58 @@
 .zone-story-archive-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:14px 0;border-radius:5px;border:1px solid #80633b80}
 @media(max-width:850px){.ashen-premium-shell .zone-v23-active>.ashen-zone-narrative.zone-story-illustrated{grid-template-columns:1fr;gap:14px}.zone-story-art{max-width:640px;margin:auto}}
 @media(max-width:480px){.zone-story-result-art{width:100px}.zone-story-journal-art{width:64px;height:36px}.zone-story-result-head{gap:9px}}
+
+/* V23.6 — illustrations are the primary visual of each story, never a thumbnail in the report. */
+.ashen-premium-shell .ashen-zone-239.zone-v23-screen > .panel.v10-zone-result:not(.ashen-zone-v131-region),
+.ashen-premium-shell .ashen-zone-239.zone-v23-active > .panel.ashen-zone-narrative:not(.ashen-zone-v131-region),
+.ashen-premium-shell .ashen-zone-239.zone-v23-screen > .panel.ashen-zone-253-journal:not(.ashen-zone-v131-region),
+.ashen-premium-shell .ashen-zone-239.zone-v23-active > .panel:has(.ashen-zone-choices):not(.ashen-zone-v131-region) {
+ background:#252829!important;background-image:none!important;
+ border-image-slice:48 69 48 69!important;
+}
+.ashen-premium-shell .ashen-zone-239.zone-v23-screen > .panel.v10-zone-result::before,
+.ashen-premium-shell .ashen-zone-239.zone-v23-active > .panel.ashen-zone-narrative::before,
+.ashen-premium-shell .ashen-zone-239.zone-v23-screen > .panel.ashen-zone-253-journal::before,
+.ashen-premium-shell .ashen-zone-239.zone-v23-active > .panel:has(.ashen-zone-choices)::before {
+ border-image-slice:48 69 48 69!important;background-image:none!important;
+}
+.ashen-zone-239 .zone-story-result-head{display:block;margin:6px 0 16px}
+.ashen-zone-239 .zone-story-result-head h3{font-size:clamp(23px,2vw,32px)!important;line-height:1.2;color:#f4e3c9}
+.ashen-zone-239 .zone-story-result-layout.zone-story-result-illustrated{
+ display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:24px;
+}
+.ashen-zone-239 .zone-story-result-layout .zone-story-result-art,
+.ashen-zone-239 .zone-story-illustrated .zone-story-art{
+ display:block;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;
+ aspect-ratio:16/9;object-fit:contain;filter:none!important;opacity:1!important;border-radius:5px;
+}
+.ashen-zone-239 .zone-story-result-illustrated .zone-v23-result-grid{grid-template-columns:1fr;gap:12px}
+.ashen-zone-239 .zone-story-result-illustrated .zone-v23-result-grid>div+div{padding-top:12px;border-top:1px solid #80633b70}
+.ashen-premium-shell .ashen-zone-239.zone-v23-active > .ashen-zone-narrative.zone-story-illustrated{
+ grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;
+}
+.ashen-premium-shell .ashen-zone-239.zone-v23-screen .ashen-zone-253-journal-list{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important;margin:10px 0 14px;padding:0!important;list-style:none;
+}
+.ashen-zone-239 .ashen-zone-253-journal-list>li{min-width:0;margin:0!important;padding:0!important;list-style:none}
+.ashen-zone-239 .ashen-zone-253-journal-list>.ashen-zone-v134-undiscovered{grid-column:1/-1}
+.ashen-premium-shell .ashen-zone-239.zone-v23-screen .ashen-zone-v134-entry:has(.zone-story-journal-art){
+ display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0!important;
+ width:100%;height:100%;min-width:0;min-height:0;padding:0!important;text-align:left;overflow:hidden;
+ white-space:normal;background:#1a1e20!important;background-image:none!important;border:1px solid #6e6051;border-radius:5px;
+}
+.ashen-zone-239 .ashen-zone-v134-entry .zone-story-journal-art{
+ display:block;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;
+ aspect-ratio:16/9;object-fit:contain;filter:none!important;opacity:1!important;border-radius:0;
+}
+.ashen-zone-239 .zone-story-journal-art+span{display:block;padding:10px 12px 3px;color:#eddbc0;font-weight:700;overflow-wrap:anywhere}
+.ashen-zone-239 .ashen-zone-v134-entry:has(.zone-story-journal-art)>small{display:block;padding:0 12px 10px}
+.ashen-premium-shell .ashen-zone-239.zone-v23-screen .ashen-zone-v134-entry:has(.zone-story-journal-art):hover,
+.ashen-premium-shell .ashen-zone-239.zone-v23-screen .ashen-zone-v134-entry:has(.zone-story-journal-art):focus-visible{border-color:#d6a960;background:#302a22!important}
+.ashen-zone-v134-dialog .zone-story-archive-art{max-height:none!important;object-fit:contain;filter:none!important;opacity:1!important}
+@media(max-width:1100px){.ashen-premium-shell .ashen-zone-239.zone-v23-screen .ashen-zone-253-journal-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){
+ .ashen-zone-239 .zone-story-result-layout.zone-story-result-illustrated,
+ .ashen-premium-shell .ashen-zone-239.zone-v23-active > .ashen-zone-narrative.zone-story-illustrated{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media(max-width:540px){.ashen-premium-shell .ashen-zone-239.zone-v23-screen .ashen-zone-253-journal-list{grid-template-columns:minmax(0,1fr)}}

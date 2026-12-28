@@ -443,8 +443,9 @@ function anomalyResult(session,context={}){
  const rounds=(fight?.lines||[]).map(line=>`<div class="report">${esc(String(line).replace(/, 100%\)/g,')').replace(/, (\d+%)\)/g,', moc ataku $1)'))}</div>`).join('');
  return `<section class="panel v10-zone-result" tabindex="-1" aria-labelledby="zone-result-heading">
   <div class="tag">${session.testMode?'Ostatnia próba':'Ostatnia historia'} · ${esc(story.region)}</div>
-  <div class="zone-story-result-head">${storyArt(story,'zone-story-result-art')}<h3 id="zone-result-heading">${esc(story.title)}</h3></div>
-  <div class="zone-v23-result-grid"><div><h4>Historia</h4><p>${esc(ending(session).text)}</p>${combat}</div><div><h4>Znalezisko Strefy</h4>${context.artifactHtml||`<p class="zone-v23-outcome">${outcome}</p>`}${!session.testMode&&session.rewardClaimed&&Number.isFinite(r?.chance)?`<p class="small muted">Szansa na artefakt podczas tej historii: ${(r.chance*100).toLocaleString('pl-PL',{maximumFractionDigits:2})}%</p>`:''}</div></div>
+  <div class="zone-story-result-head"><h3 id="zone-result-heading">${esc(story.title)}</h3></div>
+  <div class="zone-story-result-layout ${storyArtUrl(story.id)?'zone-story-result-illustrated':''}">${storyArt(story,'zone-story-result-art')}
+  <div class="zone-v23-result-grid"><div><h4>Historia</h4><p>${esc(ending(session).text)}</p>${combat}</div><div><h4>Znalezisko Strefy</h4>${context.artifactHtml||`<p class="zone-v23-outcome">${outcome}</p>`}${!session.testMode&&session.rewardClaimed&&Number.isFinite(r?.chance)?`<p class="small muted">Szansa na artefakt podczas tej historii: ${(r.chance*100).toLocaleString('pl-PL',{maximumFractionDigits:2})}%</p>`:''}</div></div></div>
   ${totals}
   ${!session.testMode&&r?`<details data-zone-v23-detail="rewards"><summary>Szczegóły nagród</summary>${root.AshenZone244Rewards?.receipt(session)||''}</details>`:''}
   ${session.history?.length?`<details data-zone-v23-detail="decisions"><summary>Podjęte decyzje (${session.history.length})</summary>${session.history.map((h,i)=>`<div class="report"><strong>${i+1}. ${esc(story.scenes[i]?.name||'Scena')} · ${String.fromCharCode(65+h.option)}</strong><p>${esc(h.choiceText||(!NARRATIVE_V232[session.story]?story.scenes[i]?.choices[h.option]?.[0]:null)||'Wybór zapisany przed redakcją historii')}</p><p class="muted">${esc(h.text)}</p></div>`).join('')}</details>`:''}
