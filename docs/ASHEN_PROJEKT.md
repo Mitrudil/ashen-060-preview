@@ -59,6 +59,7 @@
 - Artefakty tylko w Anomaliach; 8 rodzin × 6 wariantów = 48 typów, bez prefiksów/sufiksów.
 - Rezonans liczy maksymalnie sześć najsilniejszych egzemplarzy z rodziny, powtórzenia dozwolone; progi aktywacji 3 i 6.
 - Dziennik odkryć pozwala powtórnie czytać historię.
+- V23.5: wszystkie 36 obecnych historii posiada własną ilustrację (12/12/4/4/4), widoczną w aktywnej scenie, ostatnim raporcie i odkrytym wpisie dziennika. Jedna ilustracja na historię, nie na każdą scenę. Bez ujawniania historii w menu. Dalsza rozbudowa liczby historii niezatwierdzona; drobne poprawki grafik dopiero po wspólnej ocenie w grze.
 
 ## 7. Fabuła i bossowie — ZATWIERDZONE / DO WERYFIKACJI W KODZIE
 - Wspólny pięcioaktowy świat; Starcia, Anomalie i Ekspedycje opowiadają różne wątki/odwiedzają inne lokacje; postęp rozdziałami w Starciach i Anomaliach.
@@ -115,6 +116,7 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
+- Aktualny priorytet V23.5 (28.12.2026): końcowa synchronizacja i ocena wizualna całej Strefy Anomalii, następnie ewentualne poprawki wybranych ilustracji; nie przechodzić do Starć bez tej oceny. Nie rozszerzać katalogu do 60 historii bez zatwierdzenia, balans nadal odłożony.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
 2. Przetestować wszystkie 10 gatunków; zatwierdzić grafiki nowej szóstki oraz wartości premii.
 3. Połączyć Sowę milczenia z systemem Wywiadu, Warana skażenia z mechanikami Anomalii; audyt poziomowania i Legowiska.
@@ -1064,3 +1066,10 @@
 - 24/36 istniejących historii mają indywidualne ilustracje, jawna lista STORY_ART_V233 rozszerzona bez zmiany układu UI, fabuły, warunków, walki, losowań i nagród. Katalog plików assets/ui-281/anomaly-stories-v233/; zachowano poprzednie ilustracje i karty regionów. Cache skryptu V23.4.
 - Test 720 porównań całych sesji V23.3 i V23.4, identyczne dane i rozstrzygnięcia; manifest zgodny z pełnym zestawem historii dwóch regionów, test obecności ilustracji w scenie i raporcie oraz nieujawniania przed rozpoczęciem. 24 różne SHA256, wymiary, składnia JS poprawne. Nie przeprowadzono weryfikacji wizualnej na żywej stronie ani chmury.
 - Dalej 12 grafik (po 4 Kordon Skażenia, Pęknięte Archiwum, Serce Anomalii); rozbudowa katalogu i balans później. Nie synchronizować aż do końca zakładki; nie instalować unikatów Etap10. Repo źródłowe feature/tutorial-odkrywanie-v4.
+
+
+### 2026-12-28 — Build 281 V23.5 — komplet 36 ilustracji Strefy Anomalii
+- Dokończono ostatnie 12 indywidualnie wygenerowanych ilustracji: Kordon Skażenia — Czarna katedra, Zero na zegarze, Miasto bez ulic, Morze w pokoju; Pęknięte Archiwum — Światło, które pamięta, Ogród niewidomych, Archiwum jutra, Punkt nieistnienia; Serce Anomalii — Serce maszyny, Drzwi z drugiej strony, Czerwony krąg, Milczący obserwator. Dwa obrazy odzyskane po przerwaniu generowania, pozostałe dziesięć wykonane osobno. Wszystkie sprawdzone wizualnie, 960×540 WebP; ostatnia partia ok. 1,2 MiB.
+- Komplet 36/36 (12/12/4/4/4). Realistyczna absurdalność i niepokojące zjawiska przestrzenne, rozpoznawalne motywy historii, czytelne kadry bez sztucznego ziarna, dekoracyjnych kropek czy świetlnych drobin. Dotychczasowe 24 ilustracje i 5 kart regionów zachowane. Marcin zapowiedział późniejszą poprawę kilku grafik; wybrane kadry ocenić po synchronizacji i nie wymieniać na ślepo.
+- Zmiana kodu wyłącznie w manifeście STORY_ART_V233 oraz kluczu cache V23.5. Bez zmiany scen, decyzji, limitów, nagród, mechaniki, losowania, regeneracji ani danych profili. Test 720 pełnych deterministycznych sesji V23.4 vs V23.5, identyczne rozstrzygnięcia i zapisy, komplet 36 ścieżek, brak spoilerów w menu, 36 różnych SHA256, wymiary, składnia JS i test renderowania zaliczone.
+- Do weryfikacji: faktyczny wygląd na żywej stronie, w tym dziennik, raport, aktywna scena, testowe próby; chmury nie testowano. Jedna końcowa synchronizacja URUCHOM_SYNCHRONIZACJE.cmd oraz Ctrl+F5 na https://mitrudil.github.io/ashen-test/test-build281/?v=281-v23-5. Praca na feature/tutorial-odkrywanie-v4, bez main i publikacji; nie instalować unikatów Etap10. Rozbudowa do 60 niezatwierdzona, balans później.
