@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V24.6 (spójne nagłówki Wypraw i Strefy). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V25 (modernizacja PvP) . Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1171,3 +1171,12 @@
 - Marcin wskazał stare, rozciągnięte tła w obu zakładkach po zaakceptowaniu panoramicznych nagłówków Starć. Dwie dedykowane ilustracje 3:1: Wyprawy — droga do ruin przedmieść; Strefa — skraj lasu, placówka badawcza i subtelne zaburzenie przestrzeni. Stałe w ekranach wyboru, bez ujawniania fabuły. Karty lokacji i historie bez zmian.
 - Wspólny arkusz overview-headers-v246.css wykorzystuje wąską ramkę panel-metal, obrazy z object-fit:cover i maskę przy tekście. Bez rozciągania i przyciemniania całej grafiki, typografia i wysokość na wzór Starć. Zasady dostępne pod „i”.
 - Testy 720 przebiegów 36 historii, porównanie kodu Wypraw (zmieniony tylko HTML nagłówka), testy Starć i składni przeszły. Ocena kadrów i kontrastu w przeglądarce po synchronizacji. Następna zakładka PvP.
+
+
+## 28.12.2026 — Build 281 V25 — PvP, kartoteka i raporty
+
+- Marcin zaakceptował analizę PvP i modernizację. Zachowano silnik walki, synchronizację, uprawnienia, udostępnianie raportów i blokadę ataków na sojuszników. Limit w tej wersji testowej jest obecnie wyłączony. Nowy panoramiczny baner pojedynku (bez zmiany proporcji) i pomoc pod i, bardziej zwarte wyszukiwanie i większe miniatury w cienkich ramkach.
+- Historia pojedynków: jedna kolumna, 10 na stronę, zwijanie, filtrowanie po stronie walki, wyniku, przeciwniku i zapisanej nazwie własnej postaci. Domyślnie aktualna postać, można wybrać całe konto i historyczne nazwy. Statystyki tylko z pobranych raportów wybranego zakresu, bez oznaczonych walk Z; nie są pełnym rankingiem PvP. Brak trwałego ID postaci w starych raportach, nie zgadujemy tożsamości po zmianach nicku.
+- Kartoteka: większy portret, sojusznik gdy potwierdzone członkostwo, zamknięcie do listy z poziomu PvP. Diagnostyka SQL na ASHEN potwierdziła brak RPC ashen_player_bio_get i ashen_player_bio_set, a nie pusty opis. Wyświetlamy adekwatny stan przy błędzie braku funkcji; baza bez zmian. Do wykonania osobna migracja opisu, publiczna nazwa/herb frakcji oraz publiczne osiągnięcia PvP ze zweryfikowanego źródła. Nie ujawniamy wyposażenia ani siły bojowej w kartotece.
+- Raporty: zachowana perspektywa i istniejące zdarzenia. Wspólny nowy baner, kompaktowy znacznik testu Z, podsumowanie przyczyny gdy wynika z zapisanych PŻ, bilans i najmocniejsze trafienie gdy log liczbowo odpowiada licznikowi trafień, liczba ataków i suma zapisanych zakresów broni. Klikalny portret przeciwnika tylko gdy raport zawiera identyfikator; publiczne raporty bez tej akcji. Minimalizuj zamiast Schowaj. Osobne grafiki ataku i obrony, odwet, ranking, ochrona i balans pozostają do dalszej pracy.
+- Testy Node: perspektywa ataku i obrony, zgodność PŻ, zakresy, starsze dane, filtry 26 raportów (w tym dwie postaci), strony, brak wyników, wykluczenie akcji profilu w raporcie publicznym; składnia JS. Nie wykonywano rzeczywistych ataków ani zmian w SQL. Do sprawdzenia wizualnego po synchronizacji i Ctrl+F5, oraz z zalogowanym kontem.
