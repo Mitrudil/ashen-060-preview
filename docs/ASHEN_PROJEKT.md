@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V25.3 (czytelność PvP). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V26 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1194,3 +1194,8 @@
 - Domyślnie ukryte raporty Test Z; przełącznik z liczbą raportów testowych w zakresie, reset strony przy zmianie, większa kontrastowa etykieta. Nagłówek podaje liczbę pasujących raportów względem wszystkich raportów zakresu i (przy pojedynczej postaci) liczbę na koncie. Nazwa własnej postaci tylko przy całym koncie, zwarta lista. Brak identyfikacji aktualnej nazwy nie powoduje pokazania obcych raportów.
 - Status konta: tryb lokalny, tryb podglądu (przypisanie/publikacja wymagane do ataku), PvP aktywne przy powiązanym slocie; gotowość do ataku nadal weryfikowana przez istniejący kod. Poziom przeciwnika z różnicą względem lokalnej postaci, bez zgadywania poziomu dla brakujących danych; sojusznicy bez przycisku ataku. Bez nowych zasad, siły bojowej, matchmakingu, zmian w Supabase ani silniku walki. Sparingi frakcyjne odłożone na później.
 - Testy Node: regresja raportów, 26 raportów i paginacja, test przełącznika przez handler kliknięcia, bilans i filtry, brak znanego wyniku i pusta historia, 3 stany konta, poziomy oraz cache. Ocena wyglądu i działanie na prawdziwym koncie po synchronizacji i Ctrl+F5; brak działającego Chromium.
+
+## 28.12.2026 — Build 281 V26 — Frakcje
+- Po screenach 409–415 Marcin chce zachować budynki, rozważa układ Kryjówki i przyszłe rozszerzenie. Do oceny w grze wariant hybrydowy. Domyślne moduły 3×2 z osobnymi kadrami, przy poziomie 0 wyszarzony projekt poziomu 1. Przełącznik Widok osady zachowuje interaktywny plac i istniejące kotwice, podpisy nad grafikami. Baner i kadry wykorzystują compound.webp. Kolejne budynki wymagają definicji, grafik i obsługi serwera, panorama nadal dla sześciu.
+- Osada, Członkowie, Skarbiec, Zarządzanie. Jedna karta kosztów, trzy premie z realnych poziomów, wspólny panel symulacji. Uzupełnij przygotowuje wpłatę jednego zasobu z limitem 5000. Akceptacja i synchronizacja jak dotąd. Skarbiec pokazuje pięć zasobów, wkład i filtry ostatnich 30 działań po 10 na stronę. Akcje członków zwinięte. Poziom online pochodzi z ashen_clan_state, rozbieżność 14/19 wymaga osobnego sprawdzenia danych. Bez zapisu do Supabase. Nowe role, herby i działanie kolejnych budynków odłożone.
+- Testy Node obu widoków, podglądu 0–5, wpłat bez wysłania, paginacji, uprawnień, stanu offline i regresji PvP zaliczone. Do weryfikacji w przeglądarce układ, kadry, podpisy i konto online.
