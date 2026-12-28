@@ -311,7 +311,7 @@ function resonatorPanel(session,now=Date.now()){
 const ZONE_REGION_ART=['martwy-las','zlamany-wiadukt','kordon-skazenia','pekniete-archiwum','serce-anomalii'];
 // All 36 currently authored stories have individual illustrations; unknown IDs use the existing fallback layout.
 const STORY_ART_V233=new Set(["archiwum-jutra", "archiwum-pod-asfaltem", "czarna-katedra", "czarny-autobus", "czerwony-krag", "deszcz-zelaza", "dom-pod-korzeniami", "drzwi-z-drugiej-strony", "dzwony-z-mchu", "kontener-osiemnasty", "konwoj-widm", "miasto-bez-ulic", "milczacy-obserwator", "morze-w-pokoju", "most-niewidzialnych", "most-przez-sen", "ogrod-niewidomych", "ogrod-ze-szkla", "ostatni-sygnal", "ostatni-ul", "podziemny-tunel", "polowanie-na-echo", "punkt-nieistnienia", "rdzawy-kurhan", "serce-maszyny", "siedem-latarni", "stacja-ostatniej-zmiany", "studnia-bez-dna", "swiatlo-ktore-pamieta", "syreny-z-pustki", "wagon-nad-przepascia", "wieza-sygnalowa", "wilczy-szept", "zero-na-zegarze", "zielony-deszcz", "zolte-okno"]);
-function storyArtUrl(id){return STORY_ART_V233.has(id)?'./assets/ui-281/anomaly-stories-v233/'+id+'.webp'+(id==='milczacy-obserwator'?'?v=281-v23-11':''):null;}
+function storyArtUrl(id){return STORY_ART_V233.has(id)?'./assets/ui-281/anomaly-stories-v233/'+id+'.webp'+(id==='milczacy-obserwator'?'?v=281-v23-11':id==='most-przez-sen'?'?v=281-v23-12':''):null;}
 function storyArt(story,cls='zone-story-art'){const url=storyArtUrl(story.id);return url?`<img class="${cls}" src="${url}" alt="Ilustracja historii: ${esc(story.title)}" width="960" height="540" decoding="async">`:'';}
 function regionImage(i){return './assets/ui-281/anomaly-regions-v131/'+ZONE_REGION_ART[i]+'.webp';}
 function regionReadouts(context,now=Date.now()){

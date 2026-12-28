@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V23.11 (korekta ilustracji Milczący obserwator, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-28 — Build 281 V23.12 (korekta ilustracji Most przez sen, do końcowej oceny wizualnej). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1116,3 +1116,8 @@
 ### 2026-12-28 — Build 281 V23.11 — Milczący obserwator
 - Marcin zaakceptował V3 („teraz jest super”). Zachowano krajobraz, ruiny i zachód słońca, zmieniono konstrukcję teleskopu na niższą i dostępną z tarasu. Obiektyw skierowany w głąb krateru, zgodnie z fabułą. Grafika V3 w Bibliotece: ASHEN_Milczacy_obserwator_V3.png. W grze istniejąca ścieżka milczacy-obserwator.webp, format WebP 960×540, osobny parametr cache dla tego obrazu. Bez zmian mechaniki i pozostałych ilustracji.
 - Test lokalny: poprawny format obrazu, wymiary, składnia JS i porównanie 720 sesji z V23.10. Wyświetlanie po synchronizacji na stronie do potwierdzenia. Następnie ewentualne lekkie poprawki wybranych grafik Strefy.
+
+
+## 28.12.2026 — V23.12: Most przez sen
+- ZATWIERDZONE: Marcin wybrał pierwszą poprawioną ilustrację pustych śpiworów, zachowującą naturalną sylwetkę niewidzialnego śpiącego i czytelne puste otwory. Druga wersja odrzucona. Źródło: Biblioteka libfile_65401075b5548191bf4432a1a4719d95. Czarny autobus pozostaje bez zmian: papierowi pasażerowie zgodni z fabułą.
+- Podmiana jednej ilustracji WebP 960×540 i indywidualny parametr cache; bez zmiany mechaniki, pozostałych grafik, fabuły i nagród. Do weryfikacji wizualnej po standardowej synchronizacji.
