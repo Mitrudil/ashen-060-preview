@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-29 — Build 281 V28 (Kryjówka — podgląd rozwoju). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-29 — Build 281 V28.1 (Kryjówka — nagłówek i porządek widoku). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -79,7 +79,7 @@
 - Szczególnie: #11 Sąd Czerwonego Placu (Sędzia, Kat, Łowca); #12 Marszałek Bezprawia (pancerz wspomagany, czerwone mechaniczne oko, futrzany kołnierz i płaszcz).
 
 ## 8. Kryjówka, magazyn i handel
-- Kryjówka: magazyn, sypialnia, warsztat, legowisko, garaż, ambulatorium — po 5 etapów rozbudowy. V28: podgląd 1–5 jak we Frakcjach, bez modyfikacji zapisu, odblokowań, premii i zasobów. Poziom schronu 2 nadal zapowiedziany, odrębny od poziomów pomieszczeń.
+- Kryjówka: magazyn, sypialnia, warsztat, legowisko, garaż, ambulatorium — po 5 etapów rozbudowy. V28: podgląd 1–5 jak we Frakcjach, bez modyfikacji zapisu, odblokowań, premii i zasobów. Poziom schronu II nadal zapowiedziany, odrębny od poziomów pomieszczeń. V28.1: pełny podgląd przed narzędziami, nazwy Poziom I/II, zapis i bezpieczeństwo w panelu Profil.
 - Sypialnia: 5 różnych, stylistycznie zgodnych z ASHEN ilustracji; unikać powtarzalnych kadrów i identycznego ustawienia łóżka.
 - Magazyn: niedawne poprawki kafelków i teł; szczegółowy stan po V63 wymaga inspekcji.
 - Kafelek „Materiały testowe” przeznaczony do usunięcia (decyzja użytkownika).
@@ -126,7 +126,7 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
-- V28: sprawdzić w grze wszystkie poziomy pomieszczeń, widok rzeczywisty po wyjściu z symulacji i responsywność. Nie zmieniano kosztów/bonusów. Dalsza analiza Kryjówki po zrzutach.
+- V28.1: sprawdzić w grze nagłówek, wszystkie poziomy pomieszczeń, powrót ze symulacji, opcje zapisu w Profilu i responsywność. Nie zmieniano kosztów/bonusów. Drugi poziom nadal planowany; osobno zaprojektować mechaniki i grafiki sześciu pomieszczeń.
 - V27.3: #51 anulowana technicznie i rozliczona. Po synchronizacji sprawdzić różnice lokalny/chmura Mitrudil (zwrot), nową płatną ekspedycję, stan migawki w oknie blokady i raport po pełnej godzinie. Nadal porównywać i zabezpieczać oba zapisy przy rzeczywistych różnicach.
 - V23.10 Po synchronizacji sprawdzić czytelnię, marginesy kart, pasek próby i przycisk kolejnej próby. Następnie lekkie poprawki wybranych grafik zgodnie z nowym poleceniem Marcina. Osobne ilustracje scen i przeciwników, balans i ewentualne rozszerzenie do 60 historii odłożone.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
@@ -1254,3 +1254,8 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 - Marcin przesłał zrzuty 447–450; rzeczywiste pomieszczenia na poziomie 5, potrzebny podgląd niższych poziomów bez zmiany zapisu, analogiczny do Frakcji. Wszystko 1–5 i osobne przyciski −/+ każdego pokoju. Narzędzia zwinięte domyślnie, między siatką a pełnym podglądem, etykiety Symulacja na kartach, rzeczywisty i podglądowy poziom oraz premie w szczegółach, koszt katalogowy kolejnego poziomu. Reset symulacji do rzeczywistych poziomów; brak możliwości rozbudowy w symulacji, brak zapisów i zmian bonifikacji. Stan tylko w pamięci, reset przy zmianie obiektu postaci. Dotychczasowe narzędzia modyfikujące zapis pozostają oddzielnie w Laboratorium.
 - Ujednolicono metaliczne ramki i przyciski za pomocą istniejących assetów, zachowano oryginalny kadr 16:9 i pełną szerokość dużej sceny, wybór kafelka przewija do podglądu. Usunięto szarą imitację przekroju i niepotrzebne techniczne opisy, pozostawiono sekcję kopii bezpieczeństwa i nawigację kontekstową. Poziom schronu 2 nadal zapowiedź sześciu pomieszczeń, bez nowych mechanik lub grafik. Nie zmieniano formuł, kosztów ani warunków zakupu. Testy Node: wszystkie 30 ścieżek, 1–5, rzeczywiste poziomy/odblokowania/zasoby/premie niezmienione, reset, izolacja między postaciami, blokada realnego zakupu podczas symulacji, regresje PvP, Frakcji i Ekspedycji. Do weryfikacji wizualnej na żywej stronie z oryginalnymi grafikami.
 - Ekspedycja #53 utworzona na Strażnika Bunkra z prowiantem, skład Mitrudil 19 i Kowal 5, rekrutacja zamknięta; start 22:00, blokada 21:55. Odczyt serwera: zgodne rewizje 216/216 i 16/16, gotowe aktualne profile. Brak 20 żywności i 12 wody względem oczekiwanego salda; logi wskazują trzy udane zapisy przed jedynym utworzeniem #53, Marcin potwierdził brak innych wydatków i że nie użył przycisku „Pobierz z chmury”. Prawdopodobnie nadpisano wcześniejszy zwrot #51 starszym zapisem lokalnym, nie potwierdzono podwójnego pobrania opłaty przez RPC. Po rozstrzygnięciu #53 wyrównać brakujący zwrot i opracować mechanizm chroniący rozliczenia serwerowe przed ręcznym nadpisaniem. W V28 brak zmian w Supabase/ekspedycji.
+
+## 2026-12-29 — Build 281 V28.1 — Kryjówka: nagłówek i układ
+- Po zrzutach 451–453 Marcin zaakceptował dopracowanie interfejsu. Dedykowany panoramiczny baner Schronu 17 (1500 × 500 WebP, oryginalna ilustracja korytarza), cienka metalowa ramka, nazwy Poziom I i II. Pełny podgląd pomieszczenia bezpośrednio pod kafelkami, zwijane narzędzia testowe pod opisem podglądu; zachowane kontrolki 1–5, bez zmiany mechaniki. Panel Zapis i bezpieczeństwo przeniesiony do górnego Profilu, dotyczy aktywnego slotu. Zachowano dotychczasowe handlery eksportu, importu, przywracania i resetu z potwierdzeniem oraz kopią. Konto online pozostaje osobno.
+- Nie zmieniano grafik 30 pokoi, kosztów, premii, zapisów ani Supabase. Poziom II nadal zapowiedź: Centrum łączności, Zbrojownia, Laboratorium Anomalii, Hydroponika, Centrum dowodzenia, Elektrownia. Osobny projekt mechanik i grafik odłożony do kolejnego etapu.
+- Testy Node: obecność baneru i nowego układu, wszystkie cztery operacje zapisu dostępne w Profilu, brak w Kryjówce, regresje V28 i pozostałe V27.x, Frakcje, PvP. Ocena kadru i responsywności po synchronizacji i Ctrl+F5, bez wykonywania faktycznego resetu lub importu postaci testowej.

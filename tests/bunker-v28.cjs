@@ -1,11 +1,11 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const game=fs.readFileSync('test-build281/js/game.js','utf8');
 const range=(a,b)=>{const i=game.indexOf(a);assert(i>=0,a);const j=game.indexOf(b,i);assert(j>i,b);return game.slice(i,j)};
-const state={rooms:{bedroom:5,storage:4,workshop:3,sanctuary:2,garage:1,infirmary:5},roomUnlocked:{bedroom:5,storage:4,workshop:3,sanctuary:2,garage:1,infirmary:5},level:19,credits:9999,scrap:9999,materials:{tkanina:999,skora:999,czesci:999,tworzywo:999,elektronika:999}};
+const state={name:'Test <postaci>',created:true,rooms:{bedroom:5,storage:4,workshop:3,sanctuary:2,garage:1,infirmary:5},roomUnlocked:{bedroom:5,storage:4,workshop:3,sanctuary:2,garage:1,infirmary:5},level:19,credits:9999,scrap:9999,materials:{tkanina:999,skora:999,czesci:999,tworzywo:999,elektronika:999}};
 let saved=0,rendered=0;
-const ctx={state:structuredClone(state),page:'bunker',APP_VERSION:'test',save:()=>{saved++},render:()=>{rendered++},getStock:k=>ctx.state.materials[k]||0,confirm:()=>{throw Error('unexpected purchase confirmation')},section:(title,body)=>'<h2>'+title+'</h2>'+body};
+const ctx={state:structuredClone(state),page:'bunker',APP_VERSION:'test',save:()=>{saved++},render:()=>{rendered++},getStock:k=>ctx.state.materials[k]||0,confirm:()=>{throw Error('unexpected purchase confirmation')},section:(title,body)=>'<h2>'+title+'</h2>'+body,escape:s=>s.replaceAll('<','&lt;').replaceAll('>','&gt;'),devActiveId:()=> 'main',devProfileList:()=>[{id:'main',label:'Główna postać'}],devProfileCard:()=>'<article>Slot</article>',devPendingResetId:null};
 vm.createContext(ctx);
-vm.runInContext(range('function roomLevel(id)','\nif(!state.rooms')+range('const ROOM_COSTS=','\nconst materialKeys=')+'\n'+game.match(/^const materialLabels=.*$/m)[0]+'\n'+range('const bedroomBackgroundByLevel','\nfunction hideoutChoice')+range('const BUNKER_ROOMS=','\nconst BACKUP_KEY')+range('function bunker(){','\n\n// Skrzynka lokalna')+'\n globalThis.api={bunker,roomLevel,roomBonusText,bunkerViewLevel28,bunkerPreviewAll28,bunkerPreviewStep28,bunkerPreviewReset28,bunkerPreviewActive28,roomUpgrade,open:()=>{bunkerPreviewOpen28=true},floor:n=>{activeBunkerFloor=n},select:id=>{activeBunkerRoom=id}};',ctx);
+vm.runInContext(range('function localSaveSecurity281(){','\nconst rarities=')+range('function roomLevel(id)','\nif(!state.rooms')+range('const ROOM_COSTS=','\nconst materialKeys=')+'\n'+game.match(/^const materialLabels=.*$/m)[0]+'\n'+range('const bedroomBackgroundByLevel','\nfunction hideoutChoice')+range('const BUNKER_ROOMS=','\nconst BACKUP_KEY')+range('function bunker(){','\n\n// Skrzynka lokalna')+'\n globalThis.api={bunker,devPanel,roomLevel,roomBonusText,bunkerViewLevel28,bunkerPreviewAll28,bunkerPreviewStep28,bunkerPreviewReset28,bunkerPreviewActive28,roomUpgrade,open:()=>{bunkerPreviewOpen28=true},floor:n=>{activeBunkerFloor=n},select:id=>{activeBunkerRoom=id}};',ctx);
 const a=ctx.api;
 const ids=Object.keys(state.rooms);
 let html=a.bunker();assert(html.includes('Poziom 5/5'));assert(!html.includes('Symulacja:'));assert(!html.includes('data-bunker-preview-all='));
@@ -21,10 +21,24 @@ a.floor(2);html=a.bunker();assert(html.includes('Centrum łączności'));assert(
 a.floor(1);a.bunkerPreviewReset28();a.select('storage');html=a.bunker();assert(html.includes('data-room-upgrade="storage"'));assert(!html.includes('Symulacja:'));
 a.bunkerPreviewAll28(1);ctx.state=structuredClone(state);assert(!a.bunkerPreviewActive28());html=a.bunker();assert(!html.includes('Symulacja:'));assert(html.includes('storage-level4.webp'));assert.deepEqual(ctx.state,state);
 assert.equal(saved,0);assert.equal(rendered,0);
+a.open();html=a.bunker();
+assert(html.indexOf('b281-hero')<html.indexOf('bunker-floor-tabs'));
+assert(html.includes('Poziom I <small>'));assert(html.includes('Poziom II <small>'));
+assert(html.indexOf('id="b28-room-detail"')<html.indexOf('class="b28-lab"'));
+assert(!html.includes('Zapis i bezpieczeństwo'));
+const profile=a.devPanel();
+assert(profile.includes('Aktywny profil: <strong>Test &lt;postaci&gt;</strong>'));
+for(const action of ['export','import','restore-backup','reset']){
+ assert(profile.includes('data-action="'+action+'"'));assert(!html.includes('data-action="'+action+'"'));
+ assert(game.includes("b.dataset.action==='"+action+"'"));
+}
+ctx.state.created=false;assert(!a.devPanel().includes('Zapis i bezpieczeństwo'));ctx.state.created=true;
+assert(fs.existsSync('test-build281/assets/bunker/header-v281.webp'));
+assert(fs.readFileSync('test-build281/css/bunker-v28.css','utf8').includes('header-v281.webp'));
 assert(game.includes("bunkerPreviewStep28(id,Number(delta));render()"));
 assert(game.includes("bunkerPreviewAll28(Number(b.dataset.bunkerPreviewAll));render()"));
-assert(fs.readFileSync('test-build281/index.html','utf8').includes('bunker-v28.css?v=281-v28'));
-console.log('V28: 30 image paths; independent levels 1–5; actual bonuses, costs and unlocks unchanged; no save; stale purchase rejected; reset, floor and profile isolation: OK');
+assert(fs.readFileSync('test-build281/index.html','utf8').includes('bunker-v28.css?v=281-v28-1'));
+console.log('V28.1: header, preview before lab, profile save actions; V28: 30 image paths; independent levels 1–5; actual bonuses, costs and unlocks unchanged; no save; stale purchase rejected; reset, floor and profile isolation: OK');
 if(process.env.B28_FIXTURE){
  a.floor(1);a.open();a.bunkerPreviewAll28(3);a.select('bedroom');
  fs.writeFileSync(process.env.B28_FIXTURE,'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/panel-texture-preview.css"><link rel="stylesheet" href="css/bunker-v28.css"><style>body{margin:0;padding:16px;background:#101517;color:#e0d9c8}main{max-width:1260px;margin:auto}</style><main class="ashen-premium-shell">'+a.bunker()+'</main>');
