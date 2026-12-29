@@ -80,7 +80,7 @@ function factionVisualScene(levels={},onlyDemo=false){
  
  const modules=buildingSpecs.map(b=>{
  const n=view[b.id];return `<button type="button" class="ashen-v145-plain module26" data-faction-plot="${b.id}" aria-pressed="${b.id===selected.id}">
- <span class="art26"><img class="${n?'':'future26'}" src="${visual.src(b.id,n||1)}?v=279" alt=""></span><span class="caption26"><strong>${b.name}</strong><span>${n?'Poziom '+n+'/5':'Plac budowy'}</span></span></button>`}).join('');
+ <span class="art26"><img class="${n?'':'future26'}" src="./assets/faction/v262/${b.id}-${n||1}.webp" alt=""></span><span class="caption26"><strong>${b.name}</strong><span>${n?'Poziom '+n+'/5':'Plac budowy'}</span></span></button>`}).join('');
  return `<section class="board26"><div class="tools26"><h3>Budynki frakcji</h3>${onlyDemo?'': '<button data-page="expeditions">Ekspedycje</button>'}</div>
  ${factionPreview?'<div class="notice">Podgląd testowy · zmiany poziomów są tymczasowe. <button data-faction-preview-reset="1">Wróć do osady</button></div>':onlyDemo?'<p>Podgląd przykładowej osady</p>':''}
  <div class="grid26">${modules}</div>

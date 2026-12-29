@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-28 — Build 281 V26.1 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-29 — Build 281 V26.2 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1204,3 +1204,6 @@
 - Po screenach 416–418 Marcin zaakceptował modułową osadę. Panorama sześciu działek pozostaje w rozwijanych narzędziach testowych osady. Każdy budynek ma osobne tło WebP. Zachowano wszystkie dotychczasowe poziomy. Plac budowy pokazuje wyszarzoną, przyciemnioną sylwetkę poziomu 1 bez przezroczystości. Baner przedstawia bramę z wartownikami.
 - Wyższa nawigacja, większe ikony zapasów i wyśrodkowane kolumny wkładu. Do 440 px budynki w jednej kolumnie. Kolejne budynki pozostają pomysłem do oceny. Bez zmian mechaniki i Supabase.
 - Przeszły testy Node Frakcji i PvP, sprawdzenie plików WebP oraz reguł CSS. Do sprawdzenia wizualnego po synchronizacji na komputerze i telefonie. Brak lokalnej przeglądarki.
+
+## 2026-12-29 — V26.2 — Osada frakcji
+Kafelki sześciu budynków pokazują 30 pełnych scen WebP 960 × 480 w assets/faction/v262. Poziomy 1–5 mają odrębne ilustracje. Plac budowy korzysta z wyszarzonego i przyciemnionego poziomu 1. Panorama w narzędziach testowych nadal korzysta z dawnych warstw. Bez zmian mechaniki i Supabase.

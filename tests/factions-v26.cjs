@@ -12,7 +12,13 @@ assert.equal(html().match(/class="ashen-v145-plain module26"/g).length,6);
 assert.equal(html().match(/data-base-build=/g).length,1);
 assert(!html().includes('faction-base-scene'));assert(!html().includes('Widok osady'));
 go('pan');assert(html().includes('faction-base-scene'));assert(html().indexOf('data-lab26')<html().indexOf('faction-base-scene'));assert(html().includes('class="grid26"'));click({factionPlot:'kitchen'});assert(html().includes('+2% PŻ → +4% PŻ'));
-for(let i=0;i<6;i++){click({factionPreviewAll:String(i)});assert(!html().includes('data-base-build'));assert(html().includes('Rzeczywisty poziom 1/5'))}
+for(let i=0;i<6;i++){click({factionPreviewAll:String(i)});assert(!html().includes('data-base-build'));assert(html().includes('Rzeczywisty poziom 1/5'));
+ for(const id of ['command','warehouse','radio','kitchen','clinic','workshop']){
+  const path='assets/faction/v262/'+id+'-'+(i||1)+'.webp';
+  assert(html().includes('class="'+(i?'':'future26')+'" src="./'+path+'"'),path);
+  assert.equal(fs.readFileSync('test-build281/'+path).toString('ascii',8,12),'WEBP');
+ }
+}
 click({reset:1});go('pan');assert(!html().includes('faction-base-scene'));click({fill26:'water'});assert.equal(inputs['base-amount'].value,2);assert.equal(inputs['base-kind'].value,'water');assert.equal(calls,3);
 assert.equal(html().match(/class="faction-base-log"/g).length,10);go('build');go('next');assert.equal(html().match(/class="faction-base-log"/g).length,5);
 go('members');assert(html().includes('Degraduj'));assert(html().includes('Poziom online 14'));go('manage');assert(html().includes('data-clan-leave="1" disabled'));
@@ -22,8 +28,6 @@ console.log('PASS: grid, panorama, simulation 0–5, selection, costs, safe pref
 })().catch(e=>{console.error(e);process.exitCode=1});
 
 const styles=fs.readFileSync('test-build281/css/factions-v26.css','utf8');
-for(const id of ['command','warehouse','radio','kitchen','clinic','workshop','gate']){
- const path='assets/faction/v261/'+id+'.webp';
- assert(styles.includes(path));assert.equal(fs.readFileSync('test-build281/'+path).toString('ascii',8,12),'WEBP');
-}
+assert(styles.includes('v261/gate.webp'));
+assert(styles.includes('aspect-ratio:2/1'));
 assert(styles.includes('max-width:440px'));assert(styles.includes('opacity:1;filter:grayscale'));
