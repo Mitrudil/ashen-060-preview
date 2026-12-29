@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-29 — Build 281 V26.5 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-29 — Build 281 V27 (Ekspedycje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1220,3 +1220,8 @@ Marcin zaakceptował drobne poprawki po recenzji zewnętrznej. Każdy kafelek sy
 - Odczyt Supabase potwierdził dla SP 100 złomu wpłat, 90 wydane i 10 zapasu, kuchnia 1/5 (+2% PŻ), pozostałe 0/5, opublikowany poziom Mitrudil 14/Kowal 5, 2 członków, 0 zaproszeń. RPC ashen_clan_leave odrzuca rozwiązanie przez lidera, gdy liczba członków >1. Bez zmian bazy lub mechaniki.
 - Narzędzia testowe osady pozostają zwinięte w wersji testowej; przed wydaniem dla graczy rozważyć przeniesienie do panelu narzędzi administracyjnych. Grafiki i pełny podgląd bez zmian.
 - Testy Node Frakcji i PvP przeszły, porównania 0–5, blokady wpłat i zaproszeń, blokada opuszczenia przez lidera z członkami, reset i dotychczasowe widoki. Sprawdzić UI po synchronizacji na komputerze i telefonie.
+
+## 2026-12-29 — Build 281 V27 — Ekspedycje, katalog i przygotowanie
+Marcin zaakceptował przebudowę głównego ekranu. Zmienny nagłówek i 5 kart aktów wykorzystują istniejące krajobrazy Starć (bez nowych ilustracji). Akty III–V pozostają wyszarzone i niedostępne; odblokowanie zgodne z dotychczasową logiką serwera. Licznik unikalnych pokonanych bossów /30 i /6 na akt. Siatka sześciu kompaktowych kart, duży pełny portret wybranego dostępnego bossa i szczegóły obok, jedna akcja przygotowania. Zachowano grafiki każdego bossa, w tym ilustracje grup. Brak aktywnej ekspedycji to kompaktowy pasek. Większe okno przygotowania z portretem, terminem auto-startu i 5-minutową blokadą, parametrami drużyny, kosztami prywatnymi oraz rozdzieleniem premii stałych, płatnych i łącznych. Zasady pod ikoną informacji. Domyślna selekcja pierwszego dostępnego bossa. Bez zmian mechaniki, RPC, nagród i warunków rozbudowy.
+- Test Node sprawdził wybór, odblokowanie, liczniki, termin, sumowanie premii i brak zasobów. Do sprawdzenia wizualnego po synchronizacji, również na telefonie.
+- Następny etap: widok aktywnej ekspedycji i raporty. Odczyt danych SP wykazał 4 pokonanych unikalnych bossów, 12 odblokowanych; 21 zapisanych raportów (19 zwycięstw i 2 bez zwycięstwa), RPC zwraca maksymalnie 12 najnowszych i boolean victory, dlatego rozróżnienie remisu i porażki wymaga osobnego sprawdzenia. Nie zmieniano danych.

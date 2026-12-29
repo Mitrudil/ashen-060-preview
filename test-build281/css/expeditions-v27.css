@@ -1,0 +1,118 @@
+/* V27 — catalogue and preparation; combat and active expedition cards unchanged. */
+.ashen-premium-shell .ashen-v147-expeditions.ex27 .ex27-header {
+ position:relative; isolation:isolate; overflow:hidden; min-height:180px;
+ display:flex; align-items:center; justify-content:space-between; gap:18px;
+ padding:20px 24px; background:#101518!important;
+}
+.ex27-header .ex27-landscape {
+ position:absolute; inset:0 0 0 auto; width:80%; height:100%; object-fit:cover;
+ object-position:center 55%; mask-image:linear-gradient(90deg,transparent,#000 38%,#000 85%,#0009);
+ pointer-events:none; z-index:-1;
+}
+.ex27-heading h2 {margin:0 0 12px;font-size:clamp(25px,3vw,36px);color:#f5dcad;}
+.ex27-heading>strong {color:#ebc58d;font-size:15px;}
+.ashen-premium-shell .ashen-v147-expeditions.ex27 button.ex27-help.ashen-v145-plain {
+ border:0!important;border-image:none!important;background:transparent!important;
+ color:#f1d29e!important;padding:0 4px!important;min-width:0!important;min-height:0!important;
+ font:normal 20px/1 system-ui!important;box-shadow:none!important;vertical-align:middle;
+}
+.ex27-header-side {display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.ex27-progress {min-width:150px;display:grid;gap:4px;padding:8px 12px;text-align:center;background:#101517ed;border:7px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch;color:#ead3aa;}
+.ex27-progress>strong {font:700 29px/1 Georgia,serif;color:#f4d6a1;}
+.ex27-progress small {font-size:17px;}
+.ex27-progress>span {font-size:12px;}
+.ex27-track {height:5px;border-radius:4px;background:#423b31;overflow:hidden;}
+.ex27-track>span {display:block;height:100%;background:#c9a264;}
+.ex27-empty {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;margin:12px 0;background:#191e20;border:1px solid #6b573c80;border-radius:4px;color:#edcf9f;}
+.ex27-empty span {font-size:13px;color:#b8c0bd;}
+.ex27-acts {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0;}
+.ashen-premium-shell .ashen-v147-expeditions.ex27 button.ex27-act.ashen-v145-plain,
+.ashen-premium-shell .ashen-v147-expeditions.ex27 button.ex27-boss.ashen-v145-plain {
+ position:relative;display:flex;overflow:hidden;width:100%;min-width:0;max-width:none;
+ padding:0!important;border:7px solid transparent!important;
+ border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch!important;
+ background:#11171a!important;color:#f0d7aa!important;text-align:left!important;
+ white-space:normal!important;box-shadow:none!important;line-height:1.28!important;
+}
+.ashen-premium-shell .ashen-v147-expeditions.ex27 button.ex27-act.ashen-v145-plain {
+ min-height:136px;align-items:flex-end;isolation:isolate;
+}
+.ex27-act .ex27-landscape {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+.ex27-act::after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b1014 4%,#0b1014e0 28%,#0b101420 100%);z-index:-1;pointer-events:none;}
+.ex27-act-copy {display:grid;gap:3px;padding:9px 10px;width:100%;}
+.ex27-act-copy small,.ex27-boss-copy small {font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.07em;color:#d4be98;}
+.ex27-act-copy strong {font:700 16px/1.2 Georgia,serif;overflow-wrap:anywhere;}
+.ex27-act-copy>span {font:12px/1.3 system-ui,sans-serif;}
+.ashen-premium-shell .ashen-v147-expeditions.ex27 button:is(.ex27-act,.ex27-boss).ashen-v145-plain[aria-pressed="true"] {outline:1px solid #e6bb76;outline-offset:0;background:#342b20!important;}
+.ashen-premium-shell .ashen-v147-expeditions.ex27 button:is(.ex27-act,.ex27-boss).ashen-v145-plain:not(:disabled):hover,
+.ashen-premium-shell .ashen-v147-expeditions.ex27 button:is(.ex27-act,.ex27-boss).ashen-v145-plain:focus-visible {outline:2px solid #f1c885;outline-offset:0;}
+.ex27-act:disabled .ex27-landscape,.ex27-boss:disabled .ex27-thumb {filter:grayscale(1) brightness(.42);}
+.ex27-act:disabled .ex27-act-copy,.ex27-boss:disabled .ex27-boss-copy {color:#b4afaa;}
+.ex27-boss-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.ashen-premium-shell .ashen-v147-expeditions.ex27 button.ex27-boss.ashen-v145-plain {align-items:center;gap:10px;min-height:128px;}
+.ex27-thumb {flex:0 0 clamp(80px,8vw,118px);aspect-ratio:3/4;align-self:stretch;background:#141719;overflow:hidden;}
+.ex27-thumb img {display:block;width:100%;height:100%;object-fit:contain;object-position:center;}
+.ex27-boss-copy {display:grid;gap:7px;min-width:0;padding:8px 8px 8px 0;}
+.ex27-boss-copy strong {font:700 16px/1.23 Georgia,serif;overflow-wrap:anywhere;}
+.ex27-boss-copy>span {font:12px/1.3 system-ui,sans-serif;}
+.ex27-locked-text {color:#b8b2a7;}
+.ex27-selected {display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:center;gap:24px;padding-top:20px;margin-top:20px;border-top:1px solid #79664580;}
+.ex27-portrait {background:#121719;border:7px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch;}
+.ex27-portrait img {display:block;width:100%;height:auto;object-fit:contain;}
+.ex27-details {min-width:0;padding:10px 4px;}
+.ex27-detail-top {display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#d6bd94;}
+.ex27-details h3 {font-size:clamp(24px,3vw,34px);line-height:1.15;margin:12px 0 5px;}
+.ex27-kind {font-size:14px;color:#9daeb4;margin:0 0 10px;}
+.ex27-details>p:not(.ex27-kind) {line-height:1.65;}
+.ex27-facts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0;}
+.ex27-facts>div {display:grid;align-content:center;gap:5px;padding:10px 12px;min-height:65px;background:#14191c;border:1px solid #74604488;border-radius:4px;}
+.ex27-facts small,.ex27-dates small {font-size:12px;color:#acb6b9;}
+.ex27-facts strong,.ex27-dates strong {font-size:15px;color:#f2d5a5;}
+.ex27-details>button.primary {margin-top:5px;}
+.ashen-premium-shell .ex27 dialog.ex27-prep {
+ box-sizing:border-box;width:min(980px,calc(100vw - 32px));max-width:calc(100vw - 32px);
+ max-height:90dvh;overflow:auto;padding:20px 24px;background:#222629;
+}
+.ex27-prep>h2,.ex27-rules>h2 {margin:0 100px 18px 0;line-height:1.2;}
+.ex27-prep>[data-prep-close],.ex27-rules>[data-prep-close] {float:right;}
+.ex27-prep-layout {display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:20px;clear:both;}
+.ex27-prep-aside,.ex27-prep-main {min-width:0;}
+.ex27-prep-art {background:#11171a;border:1px solid #6b573c;border-radius:4px;overflow:hidden;}
+.ex27-prep-art img {display:block;width:100%;max-height:350px;object-fit:contain;}
+.ex27-prep-aside .ex27-facts {margin:10px 0;}
+.ex27-prep-aside .ex27-facts>div {padding:8px;}
+.ex27-dates {display:grid;gap:8px;}
+.ex27-dates>div {display:grid;gap:4px;padding:8px 10px;border-left:2px solid #b68b50;background:#161c20;}
+.ex27-prep-main>p {margin-top:0;}
+.ex27-support h3 {font-size:15px;margin:0 0 10px;}
+.ex27-support .expedition-support-choice {display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 0;border-bottom:1px solid #6e5e494f;}
+.ex27-support .expedition-support-choice:last-child {border-bottom:0;}
+.ex27-support .expedition-support-choice>span {display:grid;gap:5px;}
+.ex27-support .expedition-support-choice:has(input:disabled) {opacity:.55;}
+.ex27-cost {display:flex!important;align-items:center;flex-wrap:wrap;gap:5px 10px;font-size:12px;}
+.ex27-cost-item {display:inline-flex!important;align-items:center;gap:4px;white-space:nowrap;}
+.ex27-cost-item img {width:17px;height:17px;object-fit:contain;}
+.ex27-summary {display:grid;gap:0;margin:14px 0;padding:9px 12px;background:#14191b;border:1px solid #746044;border-radius:4px;}
+.ex27-summary>div {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #6e5e494f;font-size:13px;}
+.ex27-summary>div:last-of-type {border:0;}
+.ex27-summary>div:nth-child(3) {color:#f4d1a0;font-weight:700;}
+.ex27-summary>div>strong {text-align:right;}
+.ex27-summary>p {margin:6px 0 0;font-size:12px;}
+.ex27-summary>p:empty {display:none;}
+.ashen-premium-shell .ex27 dialog.ex27-rules {width:min(640px,calc(100vw - 32px));max-height:90dvh;overflow:auto;}
+@media(max-width:1100px){
+ .ex27-boss-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .ex27-acts{grid-template-columns:repeat(3,minmax(0,1fr));}
+ .ex27-selected{gap:15px;}
+}
+@media(max-width:700px){
+ .ashen-premium-shell .ashen-v147-expeditions.ex27 .ex27-header{flex-wrap:wrap;padding:16px;min-height:160px;}
+ .ex27-header-side{flex-wrap:wrap;gap:8px;}
+ .ex27-acts{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .ex27-selected,.ex27-prep-layout{grid-template-columns:1fr;}
+ .ex27-boss-copy strong{font-size:14px;}
+ .ashen-premium-shell .ex27 dialog.ex27-prep{padding:12px;}
+ .ex27-prep-art img{max-height:280px;}
+ .ex27-empty{flex-wrap:wrap;}
+}
+@media(max-width:420px){.ex27-boss-grid{grid-template-columns:1fr;}.ex27-thumb{flex-basis:94px;}}
