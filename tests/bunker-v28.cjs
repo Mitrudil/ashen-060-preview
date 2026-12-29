@@ -18,7 +18,7 @@ for(let level=1;level<=5;level++){
 a.bunkerPreviewAll28(1);a.bunkerPreviewStep28('bedroom',-1);assert.equal(a.bunkerViewLevel28('bedroom'),1);a.bunkerPreviewStep28('bedroom',1);assert.equal(a.bunkerViewLevel28('bedroom'),2);assert.equal(a.bunkerViewLevel28('storage'),1);
 a.bunkerPreviewStep28('invalid',1);a.bunkerPreviewAll28(0);assert.equal(a.bunkerViewLevel28('bedroom'),2);a.roomUpgrade('storage');assert.equal(saved,0);assert.equal(rendered,0);assert.deepEqual(ctx.state,state);
 a.floor(2);html=a.bunker();assert(html.includes('Centrum łączności'));assert(!html.includes('data-bunker-preview-all='));
-assert(html.includes('1/6 gotowych podglądów'));assert.equal((html.match(/DOSTĘPNE WKRÓTCE/g)||[]).length,5);
+assert(html.includes('2/6 gotowych podglądów'));assert.equal((html.match(/DOSTĘPNE WKRÓTCE/g)||[]).length,4);
 assert(!html.includes('data-bunker-preview-reset'));assert(!html.includes('data-room-upgrade='));
 assert.equal(a.bunkerUpcomingLevel282('communications'),1);
 for(let n=1;n<=5;n++){
@@ -26,11 +26,28 @@ for(let n=1;n<=5;n++){
  assert(html.includes('Podgląd: '+n+'/5 · Nieodblokowane'));assert(html.includes('data-bunker-upcoming-level="communications:'+n+'" aria-pressed="true"'));
  assert(fs.existsSync('test-build281/assets/bunker/rooms/communications-level'+n+'.webp'));assert.deepEqual(ctx.state,state);assert.equal(saved,0);
 }
-assert.equal(a.bunkerUpcomingSet282('communications',6),false);assert.equal(a.bunkerUpcomingSet282('armory',2),false);assert.equal(a.bunkerUpcomingSelect282('armory'),false);assert.equal(a.bunkerUpcomingLevel282('communications'),5);
+assert.equal(a.bunkerUpcomingSet282('communications',6),false);
+assert(a.bunkerUpcomingSelect282('armory'));assert.equal(a.bunkerUpcomingLevel282('armory'),1);
+for(let n=1;n<=5;n++){
+ assert(a.bunkerUpcomingSet282('armory',n));html=a.bunker();
+ assert.equal((html.match(new RegExp('armory-level'+n+'\\.webp','g'))||[]).length,2);
+ assert(html.includes('data-bunker-upcoming-level="armory:'+n+'" aria-pressed="true"'));
+ assert(html.includes('Podgląd: '+n+'/5 · Nieodblokowane'));
+ assert(fs.existsSync('test-build281/assets/bunker/rooms/armory-level'+n+'.webp'));
+ assert.equal(a.bunkerUpcomingLevel282('communications'),5);
+ assert.deepEqual(ctx.state,state);assert.equal(saved,0);
+}
+assert.equal(a.bunkerUpcomingSet282('armory',0),false);
+assert.equal(a.bunkerUpcomingSet282('armory',6),false);
+assert.equal(a.bunkerUpcomingSelect282('anomalyLab'),false);
+assert.equal(a.bunkerUpcomingSet282('anomalyLab',2),false);
+a.roomUpgrade('armory');assert.deepEqual(ctx.state,state);assert.equal(saved,0);
+assert(a.bunkerUpcomingSelect282('communications'));assert.equal(a.bunkerUpcomingLevel282('communications'),5);
+assert(a.bunkerUpcomingSelect282('armory'));assert.equal(a.bunkerUpcomingLevel282('armory'),5);
 assert.equal(a.bunkerViewLevel28('bedroom'),2);
 
 a.floor(1);a.bunkerPreviewReset28();a.select('storage');html=a.bunker();assert(html.includes('data-room-upgrade="storage"'));assert(!html.includes('Symulacja:'));
-a.bunkerPreviewAll28(1);ctx.state=structuredClone(state);assert.equal(a.bunkerUpcomingLevel282('communications'),1);assert(!a.bunkerPreviewActive28());html=a.bunker();assert(!html.includes('Symulacja:'));assert(html.includes('storage-level4.webp'));assert.deepEqual(ctx.state,state);
+a.bunkerPreviewAll28(1);ctx.state=structuredClone(state);assert.equal(a.bunkerUpcomingLevel282('communications'),1);assert.equal(a.bunkerUpcomingLevel282('armory'),1);assert(!a.bunkerPreviewActive28());html=a.bunker();assert(!html.includes('Symulacja:'));assert(html.includes('storage-level4.webp'));assert.deepEqual(ctx.state,state);
 assert.equal(saved,0);assert.equal(rendered,0);
 a.open();html=a.bunker();
 assert(html.indexOf('b281-hero')<html.indexOf('bunker-floor-tabs'));
@@ -48,8 +65,8 @@ assert(fs.existsSync('test-build281/assets/bunker/header-v281.webp'));
 assert(fs.readFileSync('test-build281/css/bunker-v28.css','utf8').includes('header-v281.webp'));
 assert(game.includes("bunkerPreviewStep28(id,Number(delta));render()"));
 assert(game.includes("bunkerPreviewAll28(Number(b.dataset.bunkerPreviewAll));render()"));
-assert(fs.readFileSync('test-build281/index.html','utf8').includes('bunker-v28.css?v=281-v28-2'));
-console.log('V28.2: 5 planned communications previews, 5 locked placeholders, no real room/save mutations; V28.1: header, preview before lab, profile save actions; V28: 30 image paths; independent levels 1–5; actual bonuses, costs and unlocks unchanged; no save; stale purchase rejected; reset, floor and profile isolation: OK');
+assert(fs.readFileSync('test-build281/index.html','utf8').includes('bunker-v28.css?v=281-v28-3'));
+console.log('V28.3: 10 planned room previews, 4 locked placeholders, independent preview levels, no real room/save mutations; V28.1: header, preview before lab, profile save actions; V28: 30 image paths; independent levels 1–5; actual bonuses, costs and unlocks unchanged; no save; stale purchase rejected; reset, floor and profile isolation: OK');
 if(process.env.B28_FIXTURE){
  a.floor(1);a.open();a.bunkerPreviewAll28(3);a.select('bedroom');
  fs.writeFileSync(process.env.B28_FIXTURE,'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/panel-texture-preview.css"><link rel="stylesheet" href="css/bunker-v28.css"><style>body{margin:0;padding:16px;background:#101517;color:#e0d9c8}main{max-width:1260px;margin:auto}</style><main class="ashen-premium-shell">'+a.bunker()+'</main>');
