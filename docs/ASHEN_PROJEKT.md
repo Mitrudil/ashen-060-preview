@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-29 — Build 281 V27.1 (Ekspedycje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-29 — Build 281 V27.2 (Ekspedycje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -126,6 +126,7 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
+- V27.2: ocenić aktywną ekspedycję na obu kontach oraz raport po rozstrzygnięciu #51. Priorytet osobnego etapu: bezpieczne rozpoznawanie migracji technicznych zapisu lokalnego/chmury, bez automatycznego nadpisywania faktycznych różnic postępu.
 - V23.10 Po synchronizacji sprawdzić czytelnię, marginesy kart, pasek próby i przycisk kolejnej próby. Następnie lekkie poprawki wybranych grafik zgodnie z nowym poleceniem Marcina. Osobne ilustracje scen i przeciwników, balans i ewentualne rozszerzenie do 60 historii odłożone.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
 2. Przetestować wszystkie 10 gatunków; zatwierdzić grafiki nowej szóstki oraz wartości premii.
@@ -1231,3 +1232,10 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 - Historia: nowy wyłącznie odczytowy RPC ashen_expedition_history_v271 (SQL 021 w multiplayer/supabase), z helperem w osobnym prywatnym schemacie, filtrem aktualnej frakcji ustalanej przez auth.uid(), zablokowany dla anon i bez przyznawania bezpośredniego odczytu tabel. Zwraca 10 podsumowań na stronę, całkowity i filtrowany licznik, liczbę uczestników, wynik, udział oraz bilans każdego bossa. Pełny raport nadal wyłącznie dla historycznych uczestników według istniejącego RPC; pozostałe wpisy pokazują tylko podsumowanie. Nieustalony wynik legacy nie jest automatycznie porażką. Przy braku RPC pozostają ostatnie raporty, z wyraźnym oznaczeniem ograniczenia.
 - SQL zaaplikowany i zweryfikowany odczytem w roli authenticated: SP 21 raportów, strony 10/10/1, 19 zwycięstw, 2 porażki, 0 remisów, własne 20/pozostałe 1 dla lidera; filtr porażek bossa 2 = 1. Konto spoza frakcji = 0, anon bez execute, brak dostępu do tabel. Audyt bezpieczeństwa nie zgłosił nowych funkcji. Żadnych zmian zapisów, mechaniki, nagród i istniejącego RPC raportu.
 - Testy Node V27, V27.1, Frakcji i PvP. Do weryfikacji wizualnej po synchronizacji, szczególnie przewijanie, czytelność i szerokość okna przygotowania. Następny etap: aktywne ekspedycje i pełne raporty.
+
+
+## 2026-12-29 — Build 281 V27.2 — aktywna ekspedycja
+- Test na żywo #51 Strażnik Bunkra: Mitrudil 19 utworzył, zaprosił Kowala 5, Kowal przyjął, skład 2/5 i suma poziomów 24/100. Premie kuchni +2% PŻ, prowiant +4%, łącznie +6%. Potwierdzenie gotowości zamknęło rekrutację bez zmiany startu 16:00 i blokady 15:55. Zrzuty 441–444. Rozstrzygnięcie jeszcze niepotwierdzone.
+- Na podstawie zrzutów: obramowany pełny portret bossa, większa nazwa, żywy licznik, trzy etapy, osobne paski liczebności i poziomów, większe portrety wszystkich uczestników i nieobsadzone miejsca, kompaktowa rekrutacja przy braku zgłoszeń, premie i ikony zasobów. Status jednoznacznie pokazuje zamknięcie rekrutacji; znika nieaktywna akcja. Zmiana tekstu na Zakończ rekrutację wyłącznie w standardowym wariancie. Specjalne skrócenie testowe nadal istnieje. Zegar nie przebudowuje ekranu co sekundę; jednokrotny redraw w zmianie fazy. Migawka gotowa/zablokowana wyłącznie według serwera, nie na podstawie zegara. Usunięto zbędny komunikat o taktyce przy jednym przeciwniku. Bez modyfikacji RPC, walki, limitów, zapisów, terminu lub nagród.
+- Testy Node V27.2: organizator, uczestnik, zaproszony, 2/5, 24/100, premie, zamknięcie rekrutacji, granice czasu, status migawki, brak mutacji. Regresje V27, V27.1, Frakcji i PvP przeszły. Do oceny w grze na obu kontach.
+- Synchronizacja: na Mitrudilu rzeczywiste różnice postępu (XP 1414/293, 165/160 przedmiotów), na Kowalu 39 różnic wyłącznie w metryce jakości wyposażenia i lastRegen, zgodnych z migracją 0.6. Użytkownik przywrócił możliwość tworzenia i dołączania po ręcznym porównaniu. Automatyczna migracja i bezpieczne wznowienie wiązania to osobny kolejny etap; nie zmieniać zabezpieczenia konfliktów.

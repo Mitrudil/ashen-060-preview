@@ -338,10 +338,11 @@ function eventActions(ex,role,members){
   if(reason(me))html+=warning(me);else if(level)html+='<p>Po dołączeniu · '+(count+1)+'/'+(ex.boss?.max_players||5)+' osób · '+(levelSum+level)+'/'+cap+' poziomów</p>';
  }
  if(organizer){
-  html+=`<p class="small muted">Ty decydujesz o składzie tej ekspedycji. Możesz zatwierdzić zgłoszenia lub wysłać imienne zaproszenia.</p>`;
+  
   const excluded=new Set([...(ex.participants||[]).map(p=>p.user_id),...applications.map(a=>a.user_id)]);
   const available=members.filter(m=>m.user_id!==user()&&!excluded.has(m.user_id));
-  html+=`<div class="expedition-recruit-list"><h5>Oczekujące kandydatury</h5>${pending.length?pending.map(a=>`<div class="clan-member"><div><strong>${esc(a.name)}</strong><p class="small muted">Poziom ${Number(a.level)||1} · Chce dołączyć</p>${warning(a)}</div><div class="actions"><button class="primary" data-expedition-decide="${ex.id}" data-user="${esc(a.user_id)}" data-action="accept" ${busy||reason(a)?'disabled':''}>Przyjmij</button><button data-expedition-decide="${ex.id}" data-user="${esc(a.user_id)}" data-action="reject" ${busy?'disabled':''}>Odrzuć</button></div></div>`).join(''):'<p class="small muted">Brak zgłoszeń.</p>'}</div>`;
+  if(!available.length&&!invited.length&&!pending.length)return '<div class="ex272-recruit-empty"><strong>Rekrutacja · brak zgłoszeń</strong><small>Nie ma kolejnych graczy do zaproszenia.</small></div>';
+  html+=`<div class="expedition-recruit-list"><h5>Oczekujące kandydatury (${pending.length})</h5>${pending.length?pending.map(a=>`<div class="clan-member"><div><strong>${esc(a.name)}</strong><p class="small muted">Poziom ${Number(a.level)||1} · Chce dołączyć</p>${warning(a)}</div><div class="actions"><button class="primary" data-expedition-decide="${ex.id}" data-user="${esc(a.user_id)}" data-action="accept" ${busy||reason(a)?'disabled':''}>Przyjmij</button><button data-expedition-decide="${ex.id}" data-user="${esc(a.user_id)}" data-action="reject" ${busy?'disabled':''}>Odrzuć</button></div></div>`).join(''):'<p class="small muted">Brak zgłoszeń.</p>'}</div>`;
   if(available.length)html+=`<div class="expedition-invite"><strong>Zaproś członków frakcji</strong>
   <div class="expedition-invite-checklist">${available.map(m=>`<label class="expedition-invite-choice">
    <input type="checkbox" data-level="${Number(m.level)||0}" data-expedition-invite-check="${ex.id}" value="${esc(m.user_id)}" ${busy||reason(m)?'disabled':''}>
@@ -364,33 +365,67 @@ function eventActions(ex,role,members){
  }
  return html+'</div>';
 }
+// V27.2: presentation only; server remains authoritative for recruitment and combat.
+function testShortening272(ex){return Number(ex.id)===19||(Number(ex.boss_id)>=7&&Number(ex.boss_id)<=12)}
+function phase272(deadline,closed,now=Date.now()){
+ if(!Number.isFinite(deadline)||deadline<=0)return 'unknown';
+ return now>=deadline?'resolution':now>=deadline-300000?'freeze':closed?'closed':'recruitment';
+}
+function countdown272(deadline,now=Date.now()){
+ if(!Number.isFinite(deadline)||deadline<=0)return '—';
+ if(now>=deadline)return 'Oczekiwanie na wynik';
+ const seconds=Math.ceil((deadline-now)/1000);
+ return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+}
+function progress272(label,value,max){
+ return `<div class="ex272-meter"><div><span>${label}</span><strong>${value} / ${max}</strong></div><div class="ex27-track" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${Math.min(max,Math.max(0,value))}"><span style="width:${Math.min(100,Math.max(0,value/max*100))}%"></span></div></div>`;
+}
 function expeditionBlock(ex,role,members){
  const boss=ex.boss||DEFAULT_BOSSES.find(x=>Number(x.id)===Number(ex.boss_id));
  const pic=boss?bossImage(bossCardPortraitFile(boss,boss.id),boss.name,'expedition-active-art'):'';
- const isOrganizer=ex.created_by===user();
- const count=(ex.participants||[]).length;
+ const isOrganizer=ex.created_by===user(),participants=ex.participants||[],accepted=participants.some(p=>p.user_id===user());
+ const count=participants.length,seats=Math.max(1,Number(boss?.max_players)||5),cap=Math.max(1,Number(ex.max_levels)||20);
  const prepared=(baseState?.preparations||[]).filter(x=>Number(x.expedition_id)===Number(ex.id));
- const preparedText=prepared.map(x=>`${SUPPORT_OPTIONS.find(o=>o.id===x.support)?.name||x.support} (poz. ${Number(x.level)})`).join(' · ');
  const passiveLevels=baseState?.levels||{};
- const passiveInfo=nonzero(`+${2*Number(passiveLevels.kitchen||0)}% PŻ · +${Number(passiveLevels.clinic||0)} pancerza · +${Number(passiveLevels.workshop||0)}% obrażeń`);
- const deadline=ex.starts_at?Date.parse(ex.starts_at):0;const remain=Math.max(0,Math.ceil((deadline-Date.now())/60000));const countdown=deadline?`${Math.floor(remain/60)} godz. ${remain%60} min`:'—';
- const timeToFreeze=deadline-5*60*1000;
- const freezeStatus=ex.freeze_status||null;
- const syncButton=`<button type="button" class="ashen-btn" data-expedition-sync-profile="${Number(ex.id)}" ${busy?'disabled':''}>↻ Zsynchronizuj profil bojowy</button>`;
+ const deadline=ex.starts_at?Date.parse(ex.starts_at):0,timeToFreeze=deadline-300000;
+ const phase=phase272(deadline,ex.early_ready),freezeStatus=ex.freeze_status||null;
+ const phaseLabel={unknown:'Termin nieustalony',recruitment:'Rekrutacja otwarta',closed:'Rekrutacja zakończona',freeze:'Blokada wyposażenia',resolution:'Oczekiwanie na wynik'}[phase];
+ const syncButton=accepted?`<button type="button" class="ashen-btn" data-expedition-sync-profile="${Number(ex.id)}" ${busy?'disabled':''}>↻ Zsynchronizuj profil bojowy</button>`:'';
  const freezeInfo=freezeStatus==='ready'
-  ?`<div class="notice" role="status">🔒 Serwer utrwalił skład i wyposażenie ${fmt(ex.freeze_at)}. Walka użyje tej migawki, nawet jeśli postacie są później offline.</div>`
+  ?`<div class="notice" role="status">Serwer utrwalił skład i wyposażenie ${fmt(ex.freeze_at)}. Walka użyje tej migawki, również gdy uczestnicy są offline.</div>`
   :freezeStatus==='blocked'
-   ?`<div class="notice" role="alert">⚠ Migawka serwera nie jest gotowa: ${esc(ex.freeze_error||'Brak aktualnych profili bojowych')}. Bez poprawnej migawki walka nie zostanie rozstrzygnięta. Przed godziną startu zsynchronizuj profil bojowy i odśwież ekspedycje. ${syncButton}</div>`
-   :Date.now()>=timeToFreeze
-    ?'<div class="notice" role="status">⏳ Ostatnie 5 minut. Ekwipunek jest zablokowany; serwer przygotowuje migawkę bojową. Odśwież stan ekspedycji.</div>'
-    :`<p class="small muted">🔓 Koniec rekrutacji i blokada wyposażenia od ${fmt(timeToFreeze)}. ${syncButton}</p>`;
- return `<div class="panel expedition-panel active-expedition"><div class="expedition-active-layout"><div>${pic}<div class="v12-facts"><strong>Poziomy · ${Number(ex.level_sum)||0} / ${Number(ex.max_levels)||20}</strong>Premie bazy · ${esc(passiveInfo)}<span>${esc(preparedText)}</span><strong>Łącznie · ${bonuses(passiveLevels,prepared.map(x=>x.support),prepared)}</strong></div></div><div class="expedition-active-main"><div class="expedition-active-top"><div><span class="tag">AKTYWNA EKSPEDYCJA #${ex.id}</span><h3>${esc(boss?.name||'Boss')}</h3><p class="small muted">${esc(boss?.location||'')} · Organizator: ${esc(ex.created_by_name||'—')} · ${fmt(ex.created_at)}</p></div><div class="expedition-active-pill">${count} / ${Number(boss?.max_players)||5}</div></div>
- <div class="expedition-timer"><strong>Automatyczny start:</strong> ${fmt(ex.starts_at)} · Pozostało około ${countdown}. ${ex.early_ready?`${(Number(ex.id)===19||(Number(ex.boss_id)>=7&&Number(ex.boss_id)<=12))?'Tryb testowy: organizator skrócił zbiórkę. Walka nastąpi o wskazanej godzinie, po pięciominutowej blokadzie sprzętu.':'Organizator potwierdził gotowość. Rozstrzygnięcie nastąpi o zaplanowanej pełnej godzinie.'}`:'Nie musisz być zalogowany w chwili rozpoczęcia, jeśli serwer ma aktualną migawkę bojową.'}</div>${freezeInfo}
- ${!isOrganizer?eventActions(ex,role,members):""}
-
- <div class="v12-roster">${(ex.participants||[]).map(p=>`<article>${mini(p.origin?p:members.find(m=>m.user_id===p.user_id)||p)}<div><strong>${esc(p.name)}${p.user_id===user()?' · Ty':''}</strong><br>Poziom ${Number(p.level)||1} · ${p.user_id===ex.created_by?'Organizator':'Uczestnik'}</div></article>`).join('')}</div>
- ${isOrganizer?eventActions(ex,role,members):''}${(boss?.enemies?.length||0)>1?tacticsHtml(ex,isOrganizer):'<p class="small muted">Pojedynczy przeciwnik — taktyka wyboru celu nie jest potrzebna.</p>'}<div class="actions">${isOrganizer?`<button class="primary" data-expedition-finish="${ex.id}" ${busy||count<1||ex.early_ready?'disabled':''}>${(Number(ex.id)===19||(Number(ex.boss_id)>=7&&Number(ex.boss_id)<=12))?'⚔ Skróć test do 7 minut':'⚔ Potwierdź gotowość drużyny'}</button>`:''}</div></div></div></div>`;
+   ?`<div class="notice" role="alert">⚠ Migawka serwera nie jest gotowa: ${esc(ex.freeze_error||'Brak aktualnych profili bojowych')}. Bez poprawnej migawki walka nie zostanie rozstrzygnięta. ${syncButton}</div>`
+   :phase==='resolution'?'<p class="small muted">Oczekiwanie na rozstrzygnięcie przez serwer. Odśwież ekspedycje.</p>'
+   :phase==='freeze'?'<div class="notice" role="status">Ekwipunek jest zablokowany; serwer przygotowuje migawkę bojową. Odśwież stan ekspedycji.</div>'
+   :accepted?`<div class="ex272-profile"><div><strong>Twój profil bojowy</strong><small>Możesz zmieniać wyposażenie do ${fmt(timeToFreeze)}. Nie musisz być online przy starcie, jeśli serwer ma aktualną migawkę.</small></div>${syncButton}</div>`:'';
+ const steps=[['Rekrutacja',phase==='recruitment'?'Otwarta':phase==='unknown'?'—':'Zakończona',phase==='recruitment'?'current':phase==='unknown'?'':'done'],
+ ['Blokada sprzętu',fmt(timeToFreeze>0?timeToFreeze:0),phase==='freeze'?'current':phase==='resolution'?'done':''],
+ ['Rozstrzygnięcie',fmt(deadline),phase==='resolution'?'current':'']];
+ const roster=participants.map(p=>`<article class="ex272-member ${p.user_id===user()?'is-me':''}">${mini(p.origin?p:members.find(m=>m.user_id===p.user_id)||p)}<strong>${esc(p.name)}${p.user_id===user()?' · Ty':''}</strong><small>Poziom ${Number(p.level)||1}</small><small>${p.user_id===ex.created_by?'Organizator':'Uczestnik'}</small></article>`).join('')+Array.from({length:Math.max(0,seats-count)},()=>`<article class="ex272-member is-empty"><span aria-hidden="true">+</span><small>${phase==='recruitment'?'Wolne miejsce':'Nieobsadzone'}</small></article>`).join('');
+ const admission=eventActions(ex,role,members);
+ return `<div class="panel expedition-panel active-expedition ex272-active" data-ex272-start="${deadline}" data-ex272-closed="${ex.early_ready?'1':'0'}" data-ex272-phase="${phase}"><div class="expedition-active-layout"><aside class="ex272-side">${pic}
+ <div class="ex272-bonuses"><h4>Premie ekspedycji</h4><div><span>Premie bazy</span><strong>${esc(bonuses(passiveLevels,[]))}</strong></div>
+ ${prepared.map(x=>{const o=SUPPORT_OPTIONS.find(o=>o.id===x.support);const icon=({rations:'food',medical:'medical',technical:'parts'})[x.support];return `<div><span>${icon?`<img src="./assets/ui/resources/${icon}.webp" alt="">`:''}${esc(o?o.name.slice(o.name.indexOf(' ')+1):x.support)} · poz. ${Number(x.level)||0}</span><strong>${esc(bonuses({},[x.support],[x]))}</strong></div>`}).join('')||'<div><span>Dodatkowe wsparcie</span><strong>Brak</strong></div>'}
+ <div class="ex272-total"><span>Łącznie</span><strong>${esc(bonuses(passiveLevels,prepared.map(x=>x.support),prepared))}</strong></div></div></aside>
+ <div class="expedition-active-main"><div class="expedition-active-top"><div><span class="tag">EKSPEDYCJA #${esc(ex.id)}</span><h3>${esc(boss?.name||'Boss')}</h3><p class="small muted">${esc(boss?.location||'')} · Organizator: ${esc(ex.created_by_name||'—')}</p></div><span class="ex272-phase ${phase==='closed'?'good':''}">${phaseLabel}</span></div>
+ <div class="ex272-timer"><span>Automatyczny start · ${fmt(deadline)}</span><strong data-ex272-countdown>${countdown272(deadline)}</strong>${ex.early_ready&&testShortening272(ex)?'<small>Tryb testowy · skrócona zbiórka</small>':''}</div>
+ <div class="ex272-steps">${steps.map(([title,detail,status])=>`<div class="${status}"><strong>${title}</strong><small>${detail}</small></div>`).join('')}</div>
+ ${freezeInfo}
+ <div class="ex272-meters">${progress272('Skład drużyny',count,seats)}${progress272('Suma poziomów',Number(ex.level_sum)||0,cap)}</div>
+ <div class="ex272-roster" style="--seats:${seats}">${roster}</div>
+ ${admission}
+ ${(boss?.enemies?.length||0)>1?tacticsHtml(ex,isOrganizer):''}
+ ${isOrganizer&&phase==='recruitment'?`<div class="actions"><button class="primary" data-expedition-finish="${ex.id}" ${busy||count<1?'disabled':''}>${testShortening272(ex)?'⚔ Skróć test do 7 minut':'Zakończ rekrutację'}</button></div><p class="small muted">Zakończenie rekrutacji ${testShortening272(ex)?'w tym teście skraca zbiórkę.':'nie zmienia godziny startu ani momentu blokady sprzętu.'}</p>`:''}</div></div></div>`;
 }
+// Update just the clock; redraw once at a phase boundary, never every second.
+if(typeof window.setInterval==='function')window.setInterval(()=>{
+ for(const card of document.querySelectorAll('.ex272-active')){
+  const deadline=Number(card.dataset.ex272Start),phase=phase272(deadline,card.dataset.ex272Closed==='1');
+  const clock=card.querySelector('[data-ex272-countdown]');
+  if(clock)clock.textContent=countdown272(deadline);
+  if(phase!==card.dataset.ex272Phase&&!busy){redraw();break}
+ }
+},1000);
 function html(){ensure();if(!active())return `<section class="section"><h2>☠ Ekspedycje</h2><div class="notice">Zaloguj się w ☁ Konto online, aby brać udział w ekspedycjach.</div></section>`;
  const c=state?.clan,role=state?.my_role,members=state?.members||[],bosses=[...DEFAULT_BOSSES.map(b=>({...b,...(state?.bosses||[]).find(x=>Number(x.id)===Number(b.id))})),...(state?.bosses||[]).filter(b=>Number(b.id)>6)].sort((a,b)=>Number(a.id)-Number(b.id)),activeExps=state?.active_expeditions||[],reports=state?.reports||[],progress=state?.progress||{highest_unlocked:3,boss_wins:[]},supplies=state?.supplies||{balance:0,max:12};
  const unlockedAct=n=>n<=2&&bosses.some(b=>Math.ceil(Number(b.id)/6)===n);
@@ -495,7 +530,7 @@ document.addEventListener('click',e=>{if(e.target?.matches?.('[data-expedition-o
   });return;
  }
  if(b.hasAttribute('data-expedition-apply')){void mutate(async()=>{await window.ASHEN_ONLINE?.ensureExpeditionProfile?.();await rpc('ashen_expedition_apply',{p_expedition:Number(b.dataset.expeditionApply)});return 'Kandydatura wysłana do organizatora.'});return}
- if(b.hasAttribute('data-expedition-invite-many')){const exp=Number(b.dataset.expeditionInviteMany);const ids=[...document.querySelectorAll(`[data-expedition-invite-check="${exp}"]:checked`)].map(x=>x.value);if(!ids.length){alert('Zaznacz co najmniej jednego gracza.');return}void mutate(async()=>{const count=await rpc('ashen_expedition_invite_many',{p_expedition:exp,p_users:ids});return `Wysłano ${count} zaproszeń.`});return}
+ if(b.hasAttribute('data-expedition-invite-many')){const exp=Number(b.dataset.expeditionInviteMany);const ids=[...document.querySelectorAll(`[data-expedition-invite-check="${exp}"]:checked`)].map(x=>x.value);if(!ids.length){alert('Zaznacz co najmniej jednego gracza.');return}void mutate(async()=>{const count=await rpc('ashen_expedition_invite_many',{p_expedition:exp,p_users:ids});return `Wysłano ${count} ${count===1?'zaproszenie':count%10>=2&&count%10<=4&&!(count%100>=12&&count%100<=14)?'zaproszenia':'zaproszeń'}.`});return}
  if(b.hasAttribute('data-expedition-decide')){const exp=Number(b.dataset.expeditionDecide),target=b.dataset.user,action=b.dataset.action;void mutate(async()=>{if(action==='accept'&&target===user()){
    if(!window.ASHEN_ONLINE?.ensureExpeditionProfile)throw Error('Profil bojowy jest niedostępny.');
    await window.ASHEN_ONLINE.ensureExpeditionProfile();
@@ -505,7 +540,7 @@ document.addEventListener('click',e=>{if(e.target?.matches?.('[data-expedition-o
 
  if(b.hasAttribute('data-expedition-tactic')){const tactic=b.dataset.value;if(!tactic)return;void mutate(async()=>{await rpc('ashen_expedition_set_tactic',{p_expedition:Number(b.dataset.expeditionTactic),p_tactic:tactic});return `Zmieniono taktykę wyprawy na: ${tacticMeta(tactic).label}.`});return}
  if(b.hasAttribute('data-expedition-sync-profile')){void mutate(async()=>{if(!window.ASHEN_ONLINE?.ensureExpeditionProfile)throw Error('Brak modułu synchronizacji profilu bojowego.');await window.ASHEN_ONLINE.ensureExpeditionProfile();return 'Profil bojowy zsynchronizowany z bieżącą rewizją chmury. Możesz kontynuować test.'});return}
- if(b.hasAttribute('data-expedition-finish')){if(!confirm((Number(b.dataset.expeditionFinish)===19||((state?.active_expeditions||[]).some(ex=>Number(ex.id)===Number(b.dataset.expeditionFinish)&&Number(ex.boss_id)>=7&&Number(ex.boss_id)<=12)))?'Skrócić testową ekspedycję #19 do 7 minut od teraz? Blokada ekwipunku rozpocznie się po 2 minutach i potrwa kolejne 5 minut. Zmiana jest jednorazowa i nie dotyczy innych ekspedycji.':'Potwierdzić gotowość? Standardowa ekspedycja nadal rozstrzyga się o wyznaczonej pełnej godzinie.'))return;void mutate(async()=>{await rpc('ashen_expedition_finish_recruitment',{p_expedition:Number(b.dataset.expeditionFinish)});return (Number(b.dataset.expeditionFinish)===19||((state?.active_expeditions||[]).some(ex=>Number(ex.id)===Number(b.dataset.expeditionFinish)&&Number(ex.boss_id)>=7&&Number(ex.boss_id)<=12)))?'Ekspedycja #19 skrócona. Za 2 minuty rozpocznie się blokada wyposażenia, po kolejnych 5 minutach nastąpi rozstrzygnięcie.':'Gotowość potwierdzona. Rozstrzygnięcie o wyznaczonej pełnej godzinie.'});return}
+ if(b.hasAttribute('data-expedition-finish')){if(!confirm((Number(b.dataset.expeditionFinish)===19||((state?.active_expeditions||[]).some(ex=>Number(ex.id)===Number(b.dataset.expeditionFinish)&&Number(ex.boss_id)>=7&&Number(ex.boss_id)<=12)))?'Skrócić testową ekspedycję #19 do 7 minut od teraz? Blokada ekwipunku rozpocznie się po 2 minutach i potrwa kolejne 5 minut. Zmiana jest jednorazowa i nie dotyczy innych ekspedycji.':'Zakończyć rekrutację? Nie zmieni to godziny startu ani blokady wyposażenia.'))return;void mutate(async()=>{await rpc('ashen_expedition_finish_recruitment',{p_expedition:Number(b.dataset.expeditionFinish)});return (Number(b.dataset.expeditionFinish)===19||((state?.active_expeditions||[]).some(ex=>Number(ex.id)===Number(b.dataset.expeditionFinish)&&Number(ex.boss_id)>=7&&Number(ex.boss_id)<=12)))?'Ekspedycja #19 skrócona. Za 2 minuty rozpocznie się blokada wyposażenia, po kolejnych 5 minutach nastąpi rozstrzygnięcie.':'Rekrutacja zakończona. Rozstrzygnięcie o wyznaczonej pełnej godzinie.'});return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openedReportId){openedReportId=null;openedReport=null;redraw()}});
 // V148: bez cyklicznego przebudowywania ekranu co minute (powodowalo skoki przewijania).
