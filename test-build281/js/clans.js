@@ -47,7 +47,8 @@ async function baseAction(fn){
  baseBusy=true;error='';info='';redraw();
  try{await fn();await loadBase()}catch(e){setError(e)}finally{baseBusy=false;redraw()}
 }
-function factionVisualScene(levels={},onlyDemo=false){
+const buildingEffect=(id,n)=>({kitchen:"+"+2*n+"% PŻ",clinic:"+"+n+" pancerza",workshop:"+"+n+"% obrażeń"})[id];
+function factionVisualScene(levels={},onlyDemo=false,buildingDetails=""){
  const visual=window.ASHEN_FACTION_VISUAL;
  if(!visual)return '';
  const real=visual.clean(levels),view=factionPreview?visual.clean(factionPreviewLevels):real;
@@ -87,9 +88,10 @@ function factionVisualScene(levels={},onlyDemo=false){
  ${factionPreview?'<div class="notice">Podgląd testowy · zmiany poziomów są tymczasowe. <button data-faction-preview-reset="1">Wróć do osady</button></div>':onlyDemo?'<p>Podgląd przykładowej osady</p>':''}
  <div class="grid26">${modules}</div>
  <figure class="scene26" aria-live="polite">
-  <div class="art26">${sceneImage(selected.id,shown)}</div>
   <figcaption class="caption26"><strong>${selected.name}</strong><span>${sceneLabel(shown)}${factionPreview&&!onlyDemo?' · Rzeczywisty poziom '+actual+'/5':''}</span></figcaption>
+  <div class="art26">${sceneImage(selected.id,shown)}</div>
  </figure>
+ ${!factionPreview&&!onlyDemo&&buildingDetails?buildingDetails:`<div class="scene-details26"><p>${selected.desc}</p>${buildingEffect(selected.id,shown)?`<strong>${factionPreview?'Premia w symulacji':'Premia ekspedycji'} · ${buildingEffect(selected.id,shown)}</strong>`:''}</div>`}
  <details class="faction-preview-panel" data-lab26 ${lab26?'open':''}><summary>Narzędzia testowe osady</summary>
  <div class="tools26">${nav26('pan',pan26?'Schowaj panoramę':'Pokaż panoramę osady',pan26)}</div>
  ${pan26?`<div class="faction-base-scene"><div class="faction-base-overlay">${tiles}</div></div>`:''}
@@ -101,11 +103,11 @@ function baseHtml(role){
  const authBound=cloud()?.getBoundSlot()===cloud()?.currentSlot();
  const buildingCard=b=>{
   const level=Math.max(0,Math.min(5,num(levels[b.id]))),next=level+1,cost=costFor(next,b.id),ready=Object.entries(cost).every(([k,n])=>num(stock[k])>=n);
-  const effect=n=>({kitchen:'+'+2*n+'% PŻ',clinic:'+'+n+' pancerza',workshop:'+'+n+'% obrażeń'})[b.id];
+  const effect=n=>buildingEffect(b.id,n);
   const costs=Object.entries(cost).map(([k,n])=>{
    const missing=Math.max(0,n-num(stock[k]));
    return `<tr><td>${icon26(k)} ${resourceName(k)}</td><td>${fmt(stock[k])}</td><td>${fmt(n)}</td><td>${missing?`<span class="bad">${fmt(missing)}</span> <button data-fill26="${k}" title="Przygotuj wpłatę w skarbcu">Uzupełnij</button>`:'✓'}</td></tr>`}).join('');
-  return `<div class="inspect26"><div><h3>${b.name} · ${level}/5</h3><p>${b.desc}</p>${effect(level)?`<strong>Premia ekspedycji · ${effect(level)}${level<5?' → '+effect(next):''}</strong>`:''}</div>
+  return `<div class="inspect26"><div><p>${b.desc}</p>${effect(level)?`<strong>Premia ekspedycji · ${effect(level)}${level<5?' → '+effect(next):''}</strong>`:''}</div>
   ${level>=5?'<strong class="good">Maksymalny poziom</strong>':`<div><div class="faction-ranking-scroll"><table class="faction-ranking-table"><thead><tr><th>Materiał</th><th>Zapasy</th><th>Koszt</th><th>Brakuje</th></tr></thead><tbody>${costs}</tbody></table></div>
   ${['leader','officer'].includes(role)?`<button data-base-build="${b.id}" ${baseBusy||!ready?'disabled':''}>Rozbuduj do poziomu ${next}</button>`:'<small>Rozbudowę zatwierdza lider lub oficer.</small>'}</div>`}</div>`;
  };const selected=buildingCard(buildingSpecs.find(b=>b.id===factionSelected)||buildingSpecs[0]);
@@ -115,7 +117,7 @@ function baseHtml(role){
  page26=Math.min(page26,pages-1);
  const logs=history.slice(page26*10,page26*10+10).map(h=>`<div class="faction-base-log"><span><strong>${esc(h.name||'Nieznany gracz')}</strong><br>${h.action==='build'?'Rozbudowa · '+esc(buildingSpecs.find(x=>x.id===h.building)?.name||'budynku'):'Wpłata · '+esc(resourceName(h.kind))}</span><strong>${h.action==='build'?'poziom '+fmt(h.level):'+'+fmt(h.amount)}</strong><small>${new Date(h.at).toLocaleString('pl-PL')}</small></div>`).join('');
 
- if(tab26==='base')return `<div class="panel clan-panel faction-base">${factionVisualScene(levels)}${factionPreview?'':selected}<h4>Aktywne premie ekspedycji</h4><div class="meters26">${meter26('Punkty życia','+'+2*num(levels.kitchen)+'%')}${meter26('Pancerz','+'+num(levels.clinic))}${meter26('Obrażenia','+'+num(levels.workshop)+'%')}</div><small>Premie z rzeczywistych poziomów budynków. Dodatkowe wsparcie opłaca organizator ekspedycji.</small></div>`;
+ if(tab26==='base')return `<div class="panel clan-panel faction-base">${factionVisualScene(levels,false,selected)}<h4>Aktywne premie ekspedycji</h4><div class="meters26">${meter26('Punkty życia','+'+2*num(levels.kitchen)+'%')}${meter26('Pancerz','+'+num(levels.clinic))}${meter26('Obrażenia','+'+num(levels.workshop)+'%')}</div><small>Premie z rzeczywistych poziomów budynków. Dodatkowe wsparcie opłaca organizator ekspedycji.</small></div>`;
  const walletHtml=resourceSpecs.map(x=>`${icon26(x.key)} ${x.label}: <strong>${fmt(wallet[x.key])}</strong>`).join(' · ');
  const stockHtml=resourceSpecs.map(x=>meter26(icon26(x.key)+x.label,fmt(stock[x.key]))).join('');
  return `<div class="panel clan-panel faction-base"><h3>Zapasy frakcji</h3><div class="meters26">${stockHtml}</div><details class="faction-contribute" open><summary>Wpłać materiały do frakcji</summary><p class="small muted">Twoje zapasy: ${walletHtml}</p><p class="small muted">Wpłata jest dobrowolna i nieodwracalna. Wymaga powiązania postaci z kontem online oraz synchronizacji zapisu.</p><div class="faction-contribute-form"><select class="input" id="base-kind">${resourceSpecs.map(x=>`<option value="${x.key}">${x.label}</option>`).join('')}</select><input id="base-amount" class="input" type="number" min="1" max="5000" step="1" value="10" aria-label="Ilość materiałów"><button type="button" data-wallet-max ${!authBound?'disabled':''}>Maks.</button><button class="primary" data-base-deposit="1" ${baseBusy||!authBound?'disabled':''}>Wpłać</button></div>${!authBound?'<p class="small muted">Najpierw połącz aktywną postać z kontem w panelu <button data-cloud-open>Konto online</button>.</p>':''}</details><div class="faction-ranking"><h3>Wkład członków frakcji</h3>${ranksHtml}</div><details class="faction-details" data-log26 ${history26?'open':''}><summary>Historia wpłat i rozbudowy · ostatnie 30 działań</summary>

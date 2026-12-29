@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-29 — Build 281 V26.3 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-29 — Build 281 V26.4 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1211,3 +1211,6 @@ Kafelki sześciu budynków pokazują 30 pełnych scen WebP 960 × 480 w assets/f
 ## 2026-12-29 — Build 281 V26.3 — duży podgląd budynków
 Pod siatką Osady, przed narzędziami testowymi, wyświetlamy pełny kadr wybranego budynku do 960 × 480 px. Kliknięcie kafelka przewija do ilustracji. Poziom 0 pozostaje wyszarzony. Symulacja aktualizuje obraz i pokazuje też rzeczywisty poziom. Bez zmian mechaniki i Supabase.
 Testy Node Frakcji i PvP przeszły. Potwierdzono rozmiary 30 scen. Po synchronizacji sprawdzić przewijanie i wygląd na komputerze i telefonie.
+
+## 2026-12-29 — Build 281 V26.4 — Podgląd osady na pełną szerokość
+Marcin zatwierdził układ wzorowany na Kryjówce. Usunięto limit 974 px ramki podglądu, zachowano oryginalne kadry 2:1, nazwę i poziom umieszczono nad ilustracją, zaś opis, premie i koszty rozbudowy bezpośrednio pod nią, przed narzędziami testowymi. W symulacji opis i oznaczona premia dotyczą podglądanego poziomu, bez możliwości rozbudowy. Grafiki bez zmian, poziom 0 wyszarzony, mechanika i Supabase bez zmian. Testy Node Frakcji i PvP przeszły, w tym kolejność elementów i poziomy 0–5. Do weryfikacji wizualnej po synchronizacji na komputerze i telefonie.

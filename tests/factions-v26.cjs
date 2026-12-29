@@ -16,6 +16,9 @@ const scene=()=>html().match(/<figure class="scene26"[^>]*>([\s\S]*?)<\/figure>/
 assert(html().indexOf('class="grid26"')<html().indexOf('class="scene26"'));
 assert(html().indexOf('class="scene26"')<html().indexOf('data-lab26'));
 assert(scene().includes('kitchen-1.webp')&&!scene().includes('Rzeczywisty'));
+assert(scene().indexOf('<figcaption')<scene().indexOf('class="art26"'));
+assert(html().indexOf('</figure>')<html().indexOf('class="inspect26"'));
+assert(html().indexOf('class="inspect26"')<html().indexOf('data-lab26'));
 for(let i=0;i<6;i++){click({factionPreviewAll:String(i)});assert(!html().includes('data-base-build'));assert(html().includes('Rzeczywisty poziom 1/5'));
  for(const id of ['command','warehouse','radio','kitchen','clinic','workshop']){
   click({factionPlot:id});
@@ -28,7 +31,7 @@ for(let i=0;i<6;i++){click({factionPreviewAll:String(i)});assert(!html().include
  }
  click({factionPlot:'kitchen'});
 }
-click({factionPreviewStep:'clinic:-1'});assert(scene().includes('clinic-4.webp'));
+click({factionPreviewStep:'clinic:-1'});assert(scene().includes('clinic-4.webp'));assert(html().includes('Premia w symulacji · +4 pancerza'));assert(!html().includes('data-base-build'));
 click({factionPlot:'kitchen'});
 click({reset:1});assert(scene().includes('kitchen-1.webp'));go('pan');assert(!html().includes('faction-base-scene'));click({fill26:'water'});assert.equal(inputs['base-amount'].value,2);assert.equal(inputs['base-kind'].value,'water');assert.equal(calls,3);
 assert.equal(html().match(/class="faction-base-log"/g).length,10);go('build');go('next');assert.equal(html().match(/class="faction-base-log"/g).length,5);
@@ -40,5 +43,7 @@ console.log('PASS: grid, panorama, simulation 0–5, selection, costs, safe pref
 
 const styles=fs.readFileSync('test-build281/css/factions-v26.css','utf8');
 assert(styles.includes('v261/gate.webp'));
+assert.match(styles,/\.board26 \.scene26\{[^}]*width:100%;max-width:none/);
+assert.match(styles,/\.board26 \.scene26 \.art26 img\{width:100%;height:auto;max-width:none\}/);
 assert(styles.includes('aspect-ratio:2/1'));
 assert(styles.includes('max-width:440px'));assert(styles.includes('opacity:1;filter:grayscale'));

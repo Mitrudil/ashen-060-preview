@@ -59,5 +59,11 @@
 .ashen-premium-shell .ashen-clan-page .clan-header{min-height:300px;background-position:center,center 25%,center!important;background-size:cover,auto 78%,auto!important}
 }
 
-.board26 .scene26{box-sizing:border-box;width:100%;max-width:974px;margin:16px auto;background:#101517;color:#f8e3bc;border:7px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch;scroll-margin-block:12px}
-.board26 .scene26 .caption26{display:flex;min-height:0;align-items:center;padding:10px 12px}
+.board26 .scene26{box-sizing:border-box;width:100%;max-width:none;margin:16px 0 0;background:#101517;color:#f8e3bc;border:7px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch;scroll-margin-block:12px}
+.board26 .scene26 .caption26{display:flex;min-height:0;align-items:center;padding:12px 14px}
+.board26 .scene26 .caption26 strong{font-size:clamp(17px,2vw,22px)}
+.board26 .scene26 .caption26 span{font-size:14px}
+.board26 .scene26 .art26{width:100%;aspect-ratio:2/1}
+.board26 .scene26 .art26 img{width:100%;height:auto;max-width:none}
+.board26 .inspect26,.board26 .scene-details26{margin:0 0 16px;padding:14px 0;border-top:0;border-bottom:1px solid #b69a623f}
+.board26 .scene-details26 p{margin:0 0 8px;color:#d8d1c4}
