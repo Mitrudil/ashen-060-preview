@@ -58,3 +58,6 @@
 .ashen-clan-page .clan-header>button{grid-column:1/-1}
 .ashen-premium-shell .ashen-clan-page .clan-header{min-height:300px;background-position:center,center 25%,center!important;background-size:cover,auto 78%,auto!important}
 }
+
+.board26 .scene26{box-sizing:border-box;width:100%;max-width:974px;margin:16px auto;background:#101517;color:#f8e3bc;border:7px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch;scroll-margin-block:12px}
+.board26 .scene26 .caption26{display:flex;min-height:0;align-items:center;padding:10px 12px}

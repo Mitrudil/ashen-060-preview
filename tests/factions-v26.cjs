@@ -12,14 +12,25 @@ assert.equal(html().match(/class="ashen-v145-plain module26"/g).length,6);
 assert.equal(html().match(/data-base-build=/g).length,1);
 assert(!html().includes('faction-base-scene'));assert(!html().includes('Widok osady'));
 go('pan');assert(html().includes('faction-base-scene'));assert(html().indexOf('data-lab26')<html().indexOf('faction-base-scene'));assert(html().includes('class="grid26"'));click({factionPlot:'kitchen'});assert(html().includes('+2% PŻ → +4% PŻ'));
+const scene=()=>html().match(/<figure class="scene26"[^>]*>([\s\S]*?)<\/figure>/)[1];
+assert(html().indexOf('class="grid26"')<html().indexOf('class="scene26"'));
+assert(html().indexOf('class="scene26"')<html().indexOf('data-lab26'));
+assert(scene().includes('kitchen-1.webp')&&!scene().includes('Rzeczywisty'));
 for(let i=0;i<6;i++){click({factionPreviewAll:String(i)});assert(!html().includes('data-base-build'));assert(html().includes('Rzeczywisty poziom 1/5'));
  for(const id of ['command','warehouse','radio','kitchen','clinic','workshop']){
+  click({factionPlot:id});
   const path='assets/faction/v262/'+id+'-'+(i||1)+'.webp';
   assert(html().includes('class="'+(i?'':'future26')+'" src="./'+path+'"'),path);
+  assert(scene().includes('./'+path));
+  assert.equal(scene().includes('future26'),!i);
+  assert(scene().includes(i?'Poziom '+i+'/5':'Plac budowy'));
   assert.equal(fs.readFileSync('test-build281/'+path).toString('ascii',8,12),'WEBP');
  }
+ click({factionPlot:'kitchen'});
 }
-click({reset:1});go('pan');assert(!html().includes('faction-base-scene'));click({fill26:'water'});assert.equal(inputs['base-amount'].value,2);assert.equal(inputs['base-kind'].value,'water');assert.equal(calls,3);
+click({factionPreviewStep:'clinic:-1'});assert(scene().includes('clinic-4.webp'));
+click({factionPlot:'kitchen'});
+click({reset:1});assert(scene().includes('kitchen-1.webp'));go('pan');assert(!html().includes('faction-base-scene'));click({fill26:'water'});assert.equal(inputs['base-amount'].value,2);assert.equal(inputs['base-kind'].value,'water');assert.equal(calls,3);
 assert.equal(html().match(/class="faction-base-log"/g).length,10);go('build');go('next');assert.equal(html().match(/class="faction-base-log"/g).length,5);
 go('members');assert(html().includes('Degraduj'));assert(html().includes('Poziom online 14'));go('manage');assert(html().includes('data-clan-leave="1" disabled'));
 data.my_role='member';go('members');assert(!html().includes('data-clan-manage='));go('base');assert(!html().includes('data-base-build'));base.levels.kitchen=5;assert(html().includes('Maksymalny poziom'));

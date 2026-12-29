@@ -78,13 +78,18 @@ function factionVisualScene(levels={},onlyDemo=false){
  const tiles=buildingSpecs.map((b,i)=>{const level=view[b.id];const pos=b.id==='warehouse'?(warehouseAnchors[level]||positions[i]):b.id==='radio'?(radioAnchors[level]||positions[i]):b.id==='command'?(commandAnchors[level]||positions[i]):b.id==='kitchen'?(kitchenAnchors[level]||positions[i]):b.id==='clinic'?(clinicAnchors[level]||positions[i]):b.id==='workshop'?(workshopAnchors[level]||positions[i]):positions[i];const width=b.id==='warehouse'?warehouseWidths[level]:b.id==='radio'?radioWidths[level]:b.id==='command'?commandWidths[level]:b.id==='kitchen'?kitchenWidths[level]:b.id==='clinic'?clinicWidths[level]:b.id==='workshop'?workshopWidths[level]:widths[i<3?0:1][level];return `<button type="button" class="faction-scene-plot faction-plot-level-${level} ${factionSelected===b.id?'selected':''}" style="--caption-shift:${i>=3?73.5-pos[1]:0}cqw;--faction-x:${pos[0]}%;--faction-floor:${pos[1]}%;--faction-width:${width}%" data-faction-plot="${b.id}" aria-label="${esc(b.name)}, poziom ${level} z 5" aria-pressed="${factionSelected===b.id}"><img loading="eager" draggable="false" alt="" src="${visual.src(b.id,level)}?v=279"><span class="faction-plot-caption">${esc(b.name)} <b>${level}/5</b></span></button>`}).join('');
  const previewButtons=buildingSpecs.map(b=>`<div class="faction-preview-mini"><span>${esc(b.name)}</span><div class="faction-preview-steps"><button type="button" data-faction-preview-step="${b.id}:-1" ${view[b.id]<=0?'disabled':''} aria-label="Obniż poziom ${esc(b.name)}">−</button><strong>${view[b.id]}/5</strong><button type="button" data-faction-preview-step="${b.id}:1" ${view[b.id]>=5?'disabled':''} aria-label="Podnieś poziom ${esc(b.name)}">+</button></div></div>`).join('');
  
+ const sceneImage=(id,n)=>`<img class="${n?'':'future26'}" src="./assets/faction/v262/${id}-${n||1}.webp" width="960" height="480" alt="">`;
+ const sceneLabel=n=>n?'Poziom '+n+'/5':'Plac budowy';
  const modules=buildingSpecs.map(b=>{
  const n=view[b.id];return `<button type="button" class="ashen-v145-plain module26" data-faction-plot="${b.id}" aria-pressed="${b.id===selected.id}">
- <span class="art26"><img class="${n?'':'future26'}" src="./assets/faction/v262/${b.id}-${n||1}.webp" alt=""></span><span class="caption26"><strong>${b.name}</strong><span>${n?'Poziom '+n+'/5':'Plac budowy'}</span></span></button>`}).join('');
+ <span class="art26">${sceneImage(b.id,n)}</span><span class="caption26"><strong>${b.name}</strong><span>${sceneLabel(n)}</span></span></button>`}).join('');
  return `<section class="board26"><div class="tools26"><h3>Budynki frakcji</h3>${onlyDemo?'': '<button data-page="expeditions">Ekspedycje</button>'}</div>
  ${factionPreview?'<div class="notice">Podgląd testowy · zmiany poziomów są tymczasowe. <button data-faction-preview-reset="1">Wróć do osady</button></div>':onlyDemo?'<p>Podgląd przykładowej osady</p>':''}
  <div class="grid26">${modules}</div>
- ${onlyDemo||factionPreview?`<p><strong>${selected.name} · ${shown}/5</strong> ${!onlyDemo?' · Rzeczywisty poziom '+actual+'/5':''}</p>`:''}
+ <figure class="scene26" aria-live="polite">
+  <div class="art26">${sceneImage(selected.id,shown)}</div>
+  <figcaption class="caption26"><strong>${selected.name}</strong><span>${sceneLabel(shown)}${factionPreview&&!onlyDemo?' · Rzeczywisty poziom '+actual+'/5':''}</span></figcaption>
+ </figure>
  <details class="faction-preview-panel" data-lab26 ${lab26?'open':''}><summary>Narzędzia testowe osady</summary>
  <div class="tools26">${nav26('pan',pan26?'Schowaj panoramę':'Pokaż panoramę osady',pan26)}</div>
  ${pan26?`<div class="faction-base-scene"><div class="faction-base-overlay">${tiles}</div></div>`:''}
@@ -154,7 +159,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
  if(b.hasAttribute('data-wallet-max')){const k=document.getElementById('base-kind').value;document.getElementById('base-amount').value=Math.min(5000,Math.max(0,num(window.ASHEN_FACTION_WALLET?.()?.[k])));return}
 
- if(b.dataset.factionPlot){if(buildingSpecs.some(x=>x.id===b.dataset.factionPlot)){factionSelected=b.dataset.factionPlot;redraw();document.querySelector('.inspect26')?.scrollIntoView({block:'nearest'})}return}
+ if(b.dataset.factionPlot){if(buildingSpecs.some(x=>x.id===b.dataset.factionPlot)){factionSelected=b.dataset.factionPlot;redraw();document.querySelector('.scene26')?.scrollIntoView({block:'nearest'})}return}
  if(b.hasAttribute('data-faction-preview-reset')){factionPreview=false;factionPreviewLevels=window.ASHEN_FACTION_VISUAL?.clean(base?.levels)||{};redraw();return}
  if(b.dataset.factionPreviewAll!==undefined){lab26=true;if(!factionPreview){factionPreview=true;factionPreviewLevels=window.ASHEN_FACTION_VISUAL?.clean(base?.levels)||{}}const v=window.ASHEN_FACTION_VISUAL?.clamp(b.dataset.factionPreviewAll)||0;factionPreviewLevels=Object.fromEntries(buildingSpecs.map(x=>[x.id,v]));redraw();return}
  if(b.dataset.factionPreviewStep){lab26=true;if(!factionPreview){factionPreview=true;factionPreviewLevels=window.ASHEN_FACTION_VISUAL?.clean(base?.levels)||{}}const [id,delta]=b.dataset.factionPreviewStep.split(':');if(!buildingSpecs.some(x=>x.id===id)||![-1,1].includes(Number(delta)))return;const v=window.ASHEN_FACTION_VISUAL;factionPreviewLevels[id]=v.clamp((factionPreviewLevels[id]||0)+Number(delta));factionSelected=id;redraw();return}

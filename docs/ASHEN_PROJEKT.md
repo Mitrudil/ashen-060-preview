@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-29 — Build 281 V26.2 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-29 — Build 281 V26.3 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1207,3 +1207,7 @@
 
 ## 2026-12-29 — V26.2 — Osada frakcji
 Kafelki sześciu budynków pokazują 30 pełnych scen WebP 960 × 480 w assets/faction/v262. Poziomy 1–5 mają odrębne ilustracje. Plac budowy korzysta z wyszarzonego i przyciemnionego poziomu 1. Panorama w narzędziach testowych nadal korzysta z dawnych warstw. Bez zmian mechaniki i Supabase.
+
+## 2026-12-29 — Build 281 V26.3 — duży podgląd budynków
+Pod siatką Osady, przed narzędziami testowymi, wyświetlamy pełny kadr wybranego budynku do 960 × 480 px. Kliknięcie kafelka przewija do ilustracji. Poziom 0 pozostaje wyszarzony. Symulacja aktualizuje obraz i pokazuje też rzeczywisty poziom. Bez zmian mechaniki i Supabase.
+Testy Node Frakcji i PvP przeszły. Potwierdzono rozmiary 30 scen. Po synchronizacji sprawdzić przewijanie i wygląd na komputerze i telefonie.
