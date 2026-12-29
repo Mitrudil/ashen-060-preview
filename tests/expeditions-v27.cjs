@@ -45,6 +45,6 @@ const change=()=>events.change({target:{closest:s=>s==='dialog.v12-prep'?modal:n
  assert.equal(html().match(/data-expedition-boss27="[456]" aria-pressed="false" disabled/g).length,3);
  click({expeditionBoss27:'6'});assert.match(html(),/data-prepare="1"/);
  ctx.window.ASHEN_CLOUD.getBoundSlot=()=>null;assert.match(html(),/Tryb podglądu/);
- assert(calls.every(n=>['ashen_expedition_state','ashen_expedition_my_rewards','ashen_player_boss_badges','ashen_faction_base_state'].includes(n)));
+ assert(calls.every(n=>['ashen_expedition_state','ashen_expedition_my_rewards','ashen_player_boss_badges','ashen_faction_base_state','ashen_expedition_history_v271'].includes(n)));
  console.log('V27: 5 aktów, 6 kart, postęp, wybór i blokady, terminy, premie, koszt, brak RPC zapisu: OK');
 })().catch(err=>{console.error(err);process.exitCode=1});
