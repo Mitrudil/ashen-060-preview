@@ -5,7 +5,7 @@ const state={name:'Test <postaci>',created:true,rooms:{bedroom:5,storage:4,works
 let saved=0,rendered=0;
 const ctx={state:structuredClone(state),page:'bunker',APP_VERSION:'test',save:()=>{saved++},render:()=>{rendered++},getStock:k=>ctx.state.materials[k]||0,confirm:()=>{throw Error('unexpected purchase confirmation')},section:(title,body)=>'<h2>'+title+'</h2>'+body,escape:s=>s.replaceAll('<','&lt;').replaceAll('>','&gt;'),devActiveId:()=> 'main',devProfileList:()=>[{id:'main',label:'Główna postać'}],devProfileCard:()=>'<article>Slot</article>',devPendingResetId:null};
 vm.createContext(ctx);
-vm.runInContext(range('function localSaveSecurity281(){','\nconst rarities=')+range('function roomLevel(id)','\nif(!state.rooms')+range('const ROOM_COSTS=','\nconst materialKeys=')+'\n'+game.match(/^const materialLabels=.*$/m)[0]+'\n'+range('const bedroomBackgroundByLevel','\nfunction hideoutChoice')+range('const BUNKER_ROOMS=','\nconst BACKUP_KEY')+range('function bunker(){','\n\n// Skrzynka lokalna')+'\n globalThis.api={bunker,devPanel,roomLevel,roomBonusText,bunkerViewLevel28,bunkerPreviewAll28,bunkerPreviewStep28,bunkerPreviewReset28,bunkerPreviewActive28,roomUpgrade,open:()=>{bunkerPreviewOpen28=true},floor:n=>{activeBunkerFloor=n},select:id=>{activeBunkerRoom=id}};',ctx);
+vm.runInContext(range('function localSaveSecurity281(){','\nconst rarities=')+range('function roomLevel(id)','\nif(!state.rooms')+range('const ROOM_COSTS=','\nconst materialKeys=')+'\n'+game.match(/^const materialLabels=.*$/m)[0]+'\n'+range('const bedroomBackgroundByLevel','\nfunction hideoutChoice')+range('const BUNKER_ROOMS=','\nconst BACKUP_KEY')+range('function bunker(){','\n\n// Skrzynka lokalna')+'\n globalThis.api={bunker,bunkerUpcomingSet282,bunkerUpcomingSelect282,bunkerUpcomingLevel282,devPanel,roomLevel,roomBonusText,bunkerViewLevel28,bunkerPreviewAll28,bunkerPreviewStep28,bunkerPreviewReset28,bunkerPreviewActive28,roomUpgrade,open:()=>{bunkerPreviewOpen28=true},floor:n=>{activeBunkerFloor=n},select:id=>{activeBunkerRoom=id}};',ctx);
 const a=ctx.api;
 const ids=Object.keys(state.rooms);
 let html=a.bunker();assert(html.includes('Poziom 5/5'));assert(!html.includes('Symulacja:'));assert(!html.includes('data-bunker-preview-all='));
@@ -18,8 +18,19 @@ for(let level=1;level<=5;level++){
 a.bunkerPreviewAll28(1);a.bunkerPreviewStep28('bedroom',-1);assert.equal(a.bunkerViewLevel28('bedroom'),1);a.bunkerPreviewStep28('bedroom',1);assert.equal(a.bunkerViewLevel28('bedroom'),2);assert.equal(a.bunkerViewLevel28('storage'),1);
 a.bunkerPreviewStep28('invalid',1);a.bunkerPreviewAll28(0);assert.equal(a.bunkerViewLevel28('bedroom'),2);a.roomUpgrade('storage');assert.equal(saved,0);assert.equal(rendered,0);assert.deepEqual(ctx.state,state);
 a.floor(2);html=a.bunker();assert(html.includes('Centrum łączności'));assert(!html.includes('data-bunker-preview-all='));
+assert(html.includes('1/6 gotowych podglądów'));assert.equal((html.match(/DOSTĘPNE WKRÓTCE/g)||[]).length,5);
+assert(!html.includes('data-bunker-preview-reset'));assert(!html.includes('data-room-upgrade='));
+assert.equal(a.bunkerUpcomingLevel282('communications'),1);
+for(let n=1;n<=5;n++){
+ assert(a.bunkerUpcomingSet282('communications',n));html=a.bunker();assert.equal((html.match(new RegExp('communications-level'+n+'\\.webp','g'))||[]).length,2);
+ assert(html.includes('Podgląd: '+n+'/5 · Nieodblokowane'));assert(html.includes('data-bunker-upcoming-level="communications:'+n+'" aria-pressed="true"'));
+ assert(fs.existsSync('test-build281/assets/bunker/rooms/communications-level'+n+'.webp'));assert.deepEqual(ctx.state,state);assert.equal(saved,0);
+}
+assert.equal(a.bunkerUpcomingSet282('communications',6),false);assert.equal(a.bunkerUpcomingSet282('armory',2),false);assert.equal(a.bunkerUpcomingSelect282('armory'),false);assert.equal(a.bunkerUpcomingLevel282('communications'),5);
+assert.equal(a.bunkerViewLevel28('bedroom'),2);
+
 a.floor(1);a.bunkerPreviewReset28();a.select('storage');html=a.bunker();assert(html.includes('data-room-upgrade="storage"'));assert(!html.includes('Symulacja:'));
-a.bunkerPreviewAll28(1);ctx.state=structuredClone(state);assert(!a.bunkerPreviewActive28());html=a.bunker();assert(!html.includes('Symulacja:'));assert(html.includes('storage-level4.webp'));assert.deepEqual(ctx.state,state);
+a.bunkerPreviewAll28(1);ctx.state=structuredClone(state);assert.equal(a.bunkerUpcomingLevel282('communications'),1);assert(!a.bunkerPreviewActive28());html=a.bunker();assert(!html.includes('Symulacja:'));assert(html.includes('storage-level4.webp'));assert.deepEqual(ctx.state,state);
 assert.equal(saved,0);assert.equal(rendered,0);
 a.open();html=a.bunker();
 assert(html.indexOf('b281-hero')<html.indexOf('bunker-floor-tabs'));
@@ -37,8 +48,8 @@ assert(fs.existsSync('test-build281/assets/bunker/header-v281.webp'));
 assert(fs.readFileSync('test-build281/css/bunker-v28.css','utf8').includes('header-v281.webp'));
 assert(game.includes("bunkerPreviewStep28(id,Number(delta));render()"));
 assert(game.includes("bunkerPreviewAll28(Number(b.dataset.bunkerPreviewAll));render()"));
-assert(fs.readFileSync('test-build281/index.html','utf8').includes('bunker-v28.css?v=281-v28-1'));
-console.log('V28.1: header, preview before lab, profile save actions; V28: 30 image paths; independent levels 1–5; actual bonuses, costs and unlocks unchanged; no save; stale purchase rejected; reset, floor and profile isolation: OK');
+assert(fs.readFileSync('test-build281/index.html','utf8').includes('bunker-v28.css?v=281-v28-2'));
+console.log('V28.2: 5 planned communications previews, 5 locked placeholders, no real room/save mutations; V28.1: header, preview before lab, profile save actions; V28: 30 image paths; independent levels 1–5; actual bonuses, costs and unlocks unchanged; no save; stale purchase rejected; reset, floor and profile isolation: OK');
 if(process.env.B28_FIXTURE){
  a.floor(1);a.open();a.bunkerPreviewAll28(3);a.select('bedroom');
  fs.writeFileSync(process.env.B28_FIXTURE,'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/panel-texture-preview.css"><link rel="stylesheet" href="css/bunker-v28.css"><style>body{margin:0;padding:16px;background:#101517;color:#e0d9c8}main{max-width:1260px;margin:auto}</style><main class="ashen-premium-shell">'+a.bunker()+'</main>');

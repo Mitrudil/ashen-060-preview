@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-29 — Build 281 V28.1 (Kryjówka — nagłówek i porządek widoku). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-29 — Build 281 V28.2 (Kryjówka — podgląd Centrum łączności). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -79,7 +79,7 @@
 - Szczególnie: #11 Sąd Czerwonego Placu (Sędzia, Kat, Łowca); #12 Marszałek Bezprawia (pancerz wspomagany, czerwone mechaniczne oko, futrzany kołnierz i płaszcz).
 
 ## 8. Kryjówka, magazyn i handel
-- Kryjówka: magazyn, sypialnia, warsztat, legowisko, garaż, ambulatorium — po 5 etapów rozbudowy. V28: podgląd 1–5 jak we Frakcjach, bez modyfikacji zapisu, odblokowań, premii i zasobów. Poziom schronu II nadal zapowiedziany, odrębny od poziomów pomieszczeń. V28.1: pełny podgląd przed narzędziami, nazwy Poziom I/II, zapis i bezpieczeństwo w panelu Profil.
+- Kryjówka: magazyn, sypialnia, warsztat, legowisko, garaż, ambulatorium — po 5 etapów rozbudowy. V28: podgląd 1–5 jak we Frakcjach, bez modyfikacji zapisu, odblokowań, premii i zasobów. Poziom schronu II nadal zablokowany dla gry, odrębny od poziomów pomieszczeń; V28.2 pozwala oglądać Centrum łączności, nie odblokowuje mechaniki. V28.1: pełny podgląd przed narzędziami, nazwy Poziom I/II, zapis i bezpieczeństwo w panelu Profil.
 - Sypialnia: 5 różnych, stylistycznie zgodnych z ASHEN ilustracji; unikać powtarzalnych kadrów i identycznego ustawienia łóżka.
 - Magazyn: niedawne poprawki kafelków i teł; szczegółowy stan po V63 wymaga inspekcji.
 - Kafelek „Materiały testowe” przeznaczony do usunięcia (decyzja użytkownika).
@@ -126,7 +126,7 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
-- V28.1: sprawdzić w grze nagłówek, wszystkie poziomy pomieszczeń, powrót ze symulacji, opcje zapisu w Profilu i responsywność. Nie zmieniano kosztów/bonusów. Drugi poziom nadal planowany; osobno zaprojektować mechaniki i grafiki sześciu pomieszczeń.
+- V28.2: sprawdzić w grze pięć grafik Centrum łączności na Poziomie II oraz niezmieniony poziom I i responsywność. Kolejny moduł: Zbrojownia. Mechaniki, wymagania budowy/odblokowania, koszty, premie i balans wszystkich nowych modułów pozostają do ustalenia.
 - V27.3: #51 anulowana technicznie i rozliczona. Po synchronizacji sprawdzić różnice lokalny/chmura Mitrudil (zwrot), nową płatną ekspedycję, stan migawki w oknie blokady i raport po pełnej godzinie. Nadal porównywać i zabezpieczać oba zapisy przy rzeczywistych różnicach.
 - V23.10 Po synchronizacji sprawdzić czytelnię, marginesy kart, pasek próby i przycisk kolejnej próby. Następnie lekkie poprawki wybranych grafik zgodnie z nowym poleceniem Marcina. Osobne ilustracje scen i przeciwników, balans i ewentualne rozszerzenie do 60 historii odłożone.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
@@ -1259,3 +1259,9 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 - Po zrzutach 451–453 Marcin zaakceptował dopracowanie interfejsu. Dedykowany panoramiczny baner Schronu 17 (1500 × 500 WebP, oryginalna ilustracja korytarza), cienka metalowa ramka, nazwy Poziom I i II. Pełny podgląd pomieszczenia bezpośrednio pod kafelkami, zwijane narzędzia testowe pod opisem podglądu; zachowane kontrolki 1–5, bez zmiany mechaniki. Panel Zapis i bezpieczeństwo przeniesiony do górnego Profilu, dotyczy aktywnego slotu. Zachowano dotychczasowe handlery eksportu, importu, przywracania i resetu z potwierdzeniem oraz kopią. Konto online pozostaje osobno.
 - Nie zmieniano grafik 30 pokoi, kosztów, premii, zapisów ani Supabase. Poziom II nadal zapowiedź: Centrum łączności, Zbrojownia, Laboratorium Anomalii, Hydroponika, Centrum dowodzenia, Elektrownia. Osobny projekt mechanik i grafik odłożony do kolejnego etapu.
 - Testy Node: obecność baneru i nowego układu, wszystkie cztery operacje zapisu dostępne w Profilu, brak w Kryjówce, regresje V28 i pozostałe V27.x, Frakcje, PvP. Ocena kadru i responsywności po synchronizacji i Ctrl+F5, bez wykonywania faktycznego resetu lub importu postaci testowej.
+
+## 2026-12-29 — Build 281 V28.2 — Centrum łączności, katalog wizualny poziomu II
+- Marcin zaakceptował wszystkie pięć indywidualnych scen: 1 odbiornik na drewnianym stole, 2 rozbudowany nasłuch analogowy, 3 pierwsze ekrany analizy cyfrowej, 4 profesjonalne stanowisko i odnowione wnętrze, 5 kompletna stacja z dwoma stanowiskami i panoramicznymi ekranami. Zachowano architekturę, perspektywę i proporcje. Assety WebP 1439 × 810 w assets/bunker/rooms/communications-level1…5.webp.
+- Po kliknięciu Poziom II wyświetlamy jeden dostępny podgląd i pięć zapowiedzi. Karta Centrum łączności i duży podgląd z przyciskami 1–5 aktualizują się razem, opis funkcji jawnie oznaczony jako plan. Podgląd osobno w pamięci, reset przy zmianie obiektu postaci, żadnego nowego rzeczywistego pokoju w BUNKER_ROOMS ani wpływu na zapis, odblokowania, premie, materiały i Supabase. Nie zmienia też symulacji poziomu I.
+- Kierunek (propozycje mechanik, NIE wdrożone): I przetrwanie; II rozwój i specjalizacja. Łączność: lokalny nasłuch, prośby/zlecenia, zakodowane transmisje, odległe sygnały, rzadkie zdarzenia. Zbrojownia: zaawansowane modyfikacje uzbrojenia; Laboratorium Anomalii: badania artefaktów; Hydroponika: żywność/woda; Centrum dowodzenia: rozpoznanie i planowanie; Elektrownia: zasilanie modułów. Każdy po pięć indywidualnych pełnych ilustracji. Kolejna Zbrojownia; kosztów, odblokowań ani balansu nie ustalono.
+- Testy Node V28.2 obejmują 5 poziomów, 5 nieaktywnych kafelków, izolację od realnych statystyk i symulacji poziomu I, odrzucenie poziomu 6 i niedostępnego pomieszczenia, izolację profili. Regresje poprzednich ekranów przeszły. Ocena układu i kadrów po synchronizacji i Ctrl+F5.
