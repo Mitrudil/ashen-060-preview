@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-29 — Build 281 V26.4 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-29 — Build 281 V26.5 (Frakcje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -1214,3 +1214,9 @@ Testy Node Frakcji i PvP przeszły. Potwierdzono rozmiary 30 scen. Po synchroniz
 
 ## 2026-12-29 — Build 281 V26.4 — Podgląd osady na pełną szerokość
 Marcin zatwierdził układ wzorowany na Kryjówce. Usunięto limit 974 px ramki podglądu, zachowano oryginalne kadry 2:1, nazwę i poziom umieszczono nad ilustracją, zaś opis, premie i koszty rozbudowy bezpośrednio pod nią, przed narzędziami testowymi. W symulacji opis i oznaczona premia dotyczą podglądanego poziomu, bez możliwości rozbudowy. Grafiki bez zmian, poziom 0 wyszarzony, mechanika i Supabase bez zmian. Testy Node Frakcji i PvP przeszły, w tym kolejność elementów i poziomy 0–5. Do weryfikacji wizualnej po synchronizacji na komputerze i telefonie.
+
+## 2026-12-29 — Build 281 V26.5 — dopracowanie Frakcji
+Marcin zaakceptował drobne poprawki po recenzji zewnętrznej. Każdy kafelek symulacji oznaczono złotą etykietą, aktywne premie pokazują w tym trybie wartości rzeczywiste i symulowane parami. W Skarbcu objaśniono saldo i historyczny wkład, komunikat o powiązaniu konta przeniesiono przed formularz, niezwiązana postać ma nieaktywne pola i akcje. Dostosowano zawijanie nagłówków tabeli i wielkość ikon. Członkowie pokazują opublikowany poziom; licznik oczekujących zaproszeń 0–10, przy limicie blokada. Zarządzanie podaje liczbę pozostałych członków i blokuje rozwiązanie frakcji. Poprawna pisownia nazw była już w kodzie; artefakt nagłówka i font do oceny wizualnej.
+- Odczyt Supabase potwierdził dla SP 100 złomu wpłat, 90 wydane i 10 zapasu, kuchnia 1/5 (+2% PŻ), pozostałe 0/5, opublikowany poziom Mitrudil 14/Kowal 5, 2 członków, 0 zaproszeń. RPC ashen_clan_leave odrzuca rozwiązanie przez lidera, gdy liczba członków >1. Bez zmian bazy lub mechaniki.
+- Narzędzia testowe osady pozostają zwinięte w wersji testowej; przed wydaniem dla graczy rozważyć przeniesienie do panelu narzędzi administracyjnych. Grafiki i pełny podgląd bez zmian.
+- Testy Node Frakcji i PvP przeszły, porównania 0–5, blokady wpłat i zaproszeń, blokada opuszczenia przez lidera z członkami, reset i dotychczasowe widoki. Sprawdzić UI po synchronizacji na komputerze i telefonie.

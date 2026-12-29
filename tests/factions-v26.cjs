@@ -5,7 +5,7 @@ const base={levels:{kitchen:1},stock:{scrap:10,water:58},history:Array.from({len
 let calls=0;
 const ctx={window:{ASHEN_CLOUD:{getClient:()=>({rpc:async name=>{calls++;return {data:({ashen_clan_state:data,ashen_faction_base_state:base,ashen_expedition_state:{}})[name]}}}),getProjectUrl:()=>'',getSession:()=>({user:{id:'me'}}),currentSlot:()=>1,getBoundSlot:()=>1}},document:{addEventListener:(k,f)=>events[k]=f,getElementById:k=>inputs[k],querySelector:()=>null}};
 for(const file of ['ashen-faction-visual','clans'])vm.runInNewContext(fs.readFileSync('test-build281/js/'+file+'.js','utf8'),ctx);
-const api=ctx.window.ASHEN_CLANS,html=()=>api.html(),click=dataset=>events.click({target:{closest:()=>({dataset,hasAttribute:k=>k==='data-faction-preview-reset'&&dataset.reset})}}),go=f26=>click({f26});
+const api=ctx.window.ASHEN_CLANS,html=()=>api.html(),click=dataset=>events.click({target:{closest:()=>({dataset,hasAttribute:k=>k==='data-faction-preview-reset'?Boolean(dataset.reset):Object.hasOwn(dataset,k.replace(/^data-/,'').replace(/-([a-z])/g,(_,x)=>x.toUpperCase()))})}}),go=f26=>click({f26});
 (async()=>{
 await api.refresh();
 assert.equal(html().match(/class="ashen-v145-plain module26"/g).length,6);
@@ -20,22 +20,42 @@ assert(scene().indexOf('<figcaption')<scene().indexOf('class="art26"'));
 assert(html().indexOf('</figure>')<html().indexOf('class="inspect26"'));
 assert(html().indexOf('class="inspect26"')<html().indexOf('data-lab26'));
 for(let i=0;i<6;i++){click({factionPreviewAll:String(i)});assert(!html().includes('data-base-build'));assert(html().includes('Rzeczywisty poziom 1/5'));
+ assert.equal((html().match(/class="caption26"><strong>[^<]+<\/strong><span class="sim-label26">Symulacja ·/g)||[]).length,6);
+ assert(html().includes('Rzeczywista <strong>+2%</strong>'));
+ assert(html().includes('Symulowana <strong>+'+(i*2)+'%</strong>'));
  for(const id of ['command','warehouse','radio','kitchen','clinic','workshop']){
   click({factionPlot:id});
   const path='assets/faction/v262/'+id+'-'+(i||1)+'.webp';
   assert(html().includes('class="'+(i?'':'future26')+'" src="./'+path+'"'),path);
   assert(scene().includes('./'+path));
   assert.equal(scene().includes('future26'),!i);
-  assert(scene().includes(i?'Poziom '+i+'/5':'Plac budowy'));
+  assert(scene().includes('Symulacja · '+i+'/5'));
+  if(!i)assert(scene().includes('Plac budowy'));
   assert.equal(fs.readFileSync('test-build281/'+path).toString('ascii',8,12),'WEBP');
  }
  click({factionPlot:'kitchen'});
 }
 click({factionPreviewStep:'clinic:-1'});assert(scene().includes('clinic-4.webp'));assert(html().includes('Premia w symulacji · +4 pancerza'));assert(!html().includes('data-base-build'));
 click({factionPlot:'kitchen'});
-click({reset:1});assert(scene().includes('kitchen-1.webp'));go('pan');assert(!html().includes('faction-base-scene'));click({fill26:'water'});assert.equal(inputs['base-amount'].value,2);assert.equal(inputs['base-kind'].value,'water');assert.equal(calls,3);
+click({reset:1});assert(scene().includes('kitchen-1.webp'));assert(!html().includes('class="compare26"'));go('pan');assert(!html().includes('faction-base-scene'));click({fill26:'water'});assert.equal(inputs['base-amount'].value,2);assert.equal(inputs['base-kind'].value,'water');assert.equal(calls,3);
+assert(html().includes('Dostępne saldo po wydatkach'));assert(html().includes('Łączne wpłaty'));
+assert(!html().includes('form-locked26'));
+ctx.window.ASHEN_CLOUD.getBoundSlot=()=>null;
+assert(html().includes('form-locked26'));
+assert.match(html(),/id="base-kind"[^>]*disabled/);
+assert.match(html(),/id="base-amount"[^>]*disabled/);
+assert(html().indexOf('deposit-notice26')<html().indexOf('faction-contribute-form'));
+click({baseDeposit:'1'});click({walletMax:''});assert.equal(calls,3);assert.equal(inputs['base-amount'].value,2);
+ctx.window.ASHEN_CLOUD.getBoundSlot=()=>1;
 assert.equal(html().match(/class="faction-base-log"/g).length,10);go('build');go('next');assert.equal(html().match(/class="faction-base-log"/g).length,5);
-go('members');assert(html().includes('Degraduj'));assert(html().includes('Poziom online 14'));go('manage');assert(html().includes('data-clan-leave="1" disabled'));
+go('members');assert(html().includes('Degraduj'));assert(html().includes('Opublikowany poziom 14'));
+assert(html().includes('oczekujące <strong>0/10</strong>'));
+data.pending_sent=Array.from({length:10},()=>({name:'Tester',expires_at:0}));data.candidates=[{user_id:'x',name:'X',level:3}];
+assert(html().includes('oczekujące <strong>10/10</strong>'));assert(html().includes('data-clan-invite="1" disabled'));
+click({clanInvite:'1'});assert.equal(calls,3);
+go('manage');assert(html().includes('data-clan-leave="1" disabled'));assert(html().includes('pozostali członkowie: 1'));
+click({clanLeave:'1'});assert.equal(calls,3);
+const members=data.members;data.members=members.slice(0,1);assert(!html().includes('data-clan-leave="1" disabled'));data.members=members;
 data.my_role='member';go('members');assert(!html().includes('data-clan-manage='));go('base');assert(!html().includes('data-base-build'));base.levels.kitchen=5;assert(html().includes('Maksymalny poziom'));
 data.clan=null;assert(html().includes('data-clan-create'));ctx.window.ASHEN_CLOUD.getSession=()=>null;assert(html().includes('Połącz konto online'));
 console.log('PASS: grid, panorama, simulation 0–5, selection, costs, safe prefill, history, member rights, offline.');

@@ -67,3 +67,19 @@
 .board26 .scene26 .art26 img{width:100%;height:auto;max-width:none}
 .board26 .inspect26,.board26 .scene-details26{margin:0 0 16px;padding:14px 0;border-top:0;border-bottom:1px solid #b69a623f}
 .board26 .scene-details26 p{margin:0 0 8px;color:#d8d1c4}
+
+.ashen-clan-page .caption26 .sim-label26,.ashen-clan-page .compare26 .sim-label26{color:#f3be71;font-weight:650}
+.ashen-clan-page .scene-level26{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.ashen-clan-page .scene-level26 small{color:#c3b9ab;font-size:12px}
+.ashen-clan-page .compare26{gap:7px}
+.ashen-clan-page .compare26>span{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:6px;font-size:12px;width:100%}
+.ashen-clan-page .compare26 .actual26,.ashen-clan-page .compare26 .actual26 strong{color:#a7d4be}
+.ashen-clan-page .compare26 .sim-label26,.ashen-clan-page .compare26 .sim-label26 strong{color:#f3be71}
+.ashen-clan-page .compare26 .sim-label26{border-top:1px solid #b69a623f;padding-top:6px}
+.ashen-clan-page .deposit-notice26{margin:12px 0}
+.ashen-clan-page .form-locked26{opacity:.55}
+.ashen-clan-page .form-locked26 :is(input,select){cursor:not-allowed;filter:grayscale(.45)}
+.ashen-clan-page .faction-ranking .faction-ranking-table th{white-space:normal;vertical-align:middle}
+.ashen-clan-page .faction-ranking .faction-ranking-table th span{background:transparent;color:inherit}
+.ashen-clan-page .faction-ranking .faction-ranking-table th img.res26{width:24px;height:24px}
+.ashen-premium-shell .ashen-clan-page button[data-clan-leave]:disabled{opacity:.45!important;filter:grayscale(.85)!important}
