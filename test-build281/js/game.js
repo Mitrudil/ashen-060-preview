@@ -451,6 +451,7 @@ const ROOM_BONUSES={
 };
 const roomBonusText=id=>ROOM_BONUSES[id]?.[roomLevel(id)-1]||'Brak premii';
 function roomUpgrade(id){
+ if(page==='bunker'&&bunkerPreviewActive28())return;
  const current=roomLevel(id),unlocked=state.roomUnlocked[id]||current;
  if(current<unlocked){state.rooms[id]=current+1;message=`Przywrócono opłacony poziom ${current+1}: ${BUNKER_ROOMS[id].name}.`;save();render();return;}
  const cfg=ROOM_COSTS[id]?.[current];if(!cfg)return;
@@ -6419,8 +6420,7 @@ function hideoutSvgThing(slot,id){if(id==='none')return '';
  return content?`<g transform="translate(${slot==='left'?218:slot==='center'?488:slot==='right'?759:480} ${slot==='wall'?174:405})">${content}</g>`:'';
 }
 const bedroomBackgroundByLevel=lvl=>`./assets/bunker/rooms/bedroom-level${Math.max(1,Math.min(5,lvl))}.webp?v=sypialnia-nowa-seria-20261209`;
-function hideoutScene(h){
- const lvl=roomLevel('bedroom');
+function hideoutScene(h,lvl=roomLevel('bedroom')){
  const roomLabel=['Poziom 1 — surowa sypialnia','Poziom 2 — odnowiona sypialnia','Poziom 3 — wyposażona sypialnia','Poziom 4 — rozbudowana sypialnia','Poziom 5 — w pełni rozwinięta sypialnia'][lvl-1];
  // Cała scena pochodzi z jednej gotowej ilustracji. Żadnych nakładek z meblami.
  return `<svg viewBox="0 0 960 540" role="img" aria-label="Sypialnia Schronu 17: ${roomLabel}" xmlns="http://www.w3.org/2000/svg"><rect width="960" height="540" fill="#151b20"/><image href="${bedroomBackgroundByLevel(lvl)}" x="0" y="0" width="960" height="540" preserveAspectRatio="xMidYMid meet"/></svg>`;
@@ -6437,6 +6437,31 @@ let activeBunkerRoom='bedroom';
 // Schron 17: poziom schronu nie jest poziomem ulepszenia pokoju (1–5).
 // Przełącznik jest wyłącznie stanem widoku; nie modyfikuje zapisów i bonusów.
 let activeBunkerFloor=1;
+// V28: ephemeral display-only simulation, never persisted or used in combat/roomLevel.
+let bunkerPreview28=null,bunkerPreviewOwner28=null,bunkerPreviewOpen28=false;
+function bunkerPreviewActive28(){return bunkerPreview28!==null&&bunkerPreviewOwner28===state;}
+function bunkerViewLevel28(id){return bunkerPreviewActive28()?bunkerPreview28[id]:roomLevel(id);}
+function bunkerPreviewReset28(){bunkerPreview28=null;bunkerPreviewOwner28=null;}
+function bunkerPreviewStart28(){
+ if(!bunkerPreviewActive28()){bunkerPreview28=Object.fromEntries(Object.keys(BUNKER_ROOMS).map(id=>[id,roomLevel(id)]));bunkerPreviewOwner28=state;}
+}
+function bunkerPreviewAll28(level){
+ if(!Number.isInteger(level)||level<1||level>5)return;
+ bunkerPreviewStart28();for(const id of Object.keys(BUNKER_ROOMS))bunkerPreview28[id]=level;
+}
+function bunkerPreviewStep28(id,delta){
+ if(!Object.prototype.hasOwnProperty.call(BUNKER_ROOMS,id)||![-1,1].includes(delta))return;
+ bunkerPreviewStart28();bunkerPreview28[id]=Math.max(1,Math.min(5,bunkerPreview28[id]+delta));
+}
+function bunkerPreviewPanel28(){
+ const active=bunkerPreviewActive28();
+ return `<section class="b28-lab"><button type="button" class="b28-lab-toggle" data-bunker-preview-toggle="1" aria-expanded="${bunkerPreviewOpen28}">${bunkerPreviewOpen28?'▾':'▸'} Narzędzia testowe kryjówki</button>${bunkerPreviewOpen28?`<div class="b28-lab-body"><div class="b28-lab-top"><strong>Symulacja poziomów — bez kosztów</strong><div class="actions">${[1,2,3,4,5].map(n=>`<button type="button" data-bunker-preview-all="${n}">Wszystko ${n}</button>`).join('')}<button type="button" data-bunker-preview-reset="1" ${active?'':'disabled'}>Wróć do stanu bazy</button></div></div><div class="b28-lab-grid">${Object.entries(BUNKER_ROOMS).map(([id,r])=>`<div class="b28-lab-row"><span>${r.name}</span><div class="b28-step"><button type="button" data-bunker-preview-step="${id}:-1" aria-label="Obniż poziom: ${r.name}" ${bunkerViewLevel28(id)<=1?'disabled':''}>−</button><strong>${bunkerViewLevel28(id)}/5</strong><button type="button" data-bunker-preview-step="${id}:1" aria-label="Podnieś poziom: ${r.name}" ${bunkerViewLevel28(id)>=5?'disabled':''}>+</button></div></div>`).join('')}</div><p class="small muted">Podgląd nie wydaje zasobów, nie odblokowuje poziomów i nie zmienia aktywnych premii ani zapisu.</p></div>`:''}</section>`;
+}
+function bunkerSimDetails28(id){
+ const actual=roomLevel(id),level=bunkerViewLevel28(id),cfg=ROOM_COSTS[id]?.[level];
+ return `<div class="room-upgrade-panel b28-sim-details"><div><h3>Symulacja rozwoju</h3><p>Rzeczywisty poziom: <strong>${actual}/5</strong> · Podgląd: <strong>${level}/5</strong></p><p>Aktywna premia: <strong>${roomBonusText(id)}</strong></p><p>Premia w symulacji: <strong>${ROOM_BONUSES[id][level-1]}</strong></p>${cfg?`<p class="small muted">Kolejny poziom podglądu: ${level+1}/5 · Wymagany poziom postaci: ${cfg.level} · Koszt katalogowy: ${cfg.credits} kredytów · ${cfg.scrap} złomu · ${cfg.qty} × ${materialLabels[cfg.mat]}</p>`:'<p class="small muted">Maksymalny poziom podglądu.</p>'}</div></div>`;
+}
+
 const BUNKER_UPCOMING_ROOMS=[
  {name:'Centrum łączności',detail:'Nasłuch i łączność z Pustkowiami'},
  {name:'Zbrojownia',detail:'Przygotowanie uzbrojenia'},
@@ -6449,21 +6474,21 @@ function bunkerUpcomingOverview(){
  return `<div class="bunker-overview bunker-level-two"><div class="hideout-title"><div><div class="tag">PRZEKRÓJ BAZY · POZIOM 2</div><h3>Schron 17 — nowy sektor</h3></div><span class="hideout-pill">6 planowanych pomieszczeń</span></div><div class="bunker-cutaway">${BUNKER_UPCOMING_ROOMS.map((room,i)=>`<div class="bunker-module bunker-soon" aria-label="${room.name}, dostępne wkrótce"><div class="bunker-soon-preview"><span class="bunker-soon-lock" aria-hidden="true">⌁</span><span class="bunker-soon-label">DOSTĘPNE WKRÓTCE</span></div><strong>${room.name}</strong><span class="bunker-state">${room.detail}</span></div>`).join('')}</div><div class="bunker-floor"></div><p class="hideout-story">Ten poziom Schronu 17 jest przygotowywany. Pomieszczenia zostaną odblokowane w przyszłych aktualizacjach.</p></div>`;
 }
 
-function bunkerRoomSvg(type,h,compact=false){
+function bunkerRoomSvg(type,h,compact=false,level=roomLevel(type)){
  if(type==='bedroom'){
   // Zachowujemy istniejący widok umeblowanej sypialni, w przekroju pomniejszony przez CSS.
-  return hideoutScene(h);
+  return hideoutScene(h,level);
  }
  const storage=type==='storage';
  // Grafiki pomieszczeń są pełnymi ilustracjami 16:9, nie wyciętymi fragmentami planszy.
  // Ten sam asset działa w miniaturze przekroju bazy i dużym widoku pomieszczenia.
  const imageVersion=type==='storage'?'magazyn-nowa-seria-20261210':type==='workshop'?'warsztat-nowa-seria-20261210':type==='sanctuary'?'legowisko-nowa-seria-20261210':type==='garage'?'garaz-nowa-seria-20261210':type==='infirmary'?'ambulatorium-nowa-seria-20261210':APP_VERSION;
- const background=`./assets/bunker/rooms/${type}-level${Math.max(1,Math.min(5,roomLevel(type)))}.webp?v=${imageVersion}`;
+ const background=`./assets/bunker/rooms/${type}-level${Math.max(1,Math.min(5,level))}.webp?v=${imageVersion}`;
  const label=BUNKER_ROOMS[type]?.name||'MODUŁ';
- const level=roomLevel(type);
  return `<svg viewBox="0 0 960 540" role="img" aria-label="${label} w Schronie 17, poziom ${level}" xmlns="http://www.w3.org/2000/svg"><rect width="960" height="540" fill="#151b20"/><image href="${background}" x="0" y="0" width="960" height="540" preserveAspectRatio="xMidYMid meet"/></svg>`;
 }
-function bunkerRoomsOverview(h){return `<div class="bunker-overview"><div class="hideout-title"><div><div class="tag">PRZEKRÓJ BAZY · POZIOM 1</div><h3>Schron 17</h3></div><span class="hideout-pill">6 czynnych pomieszczeń</span></div><div class="bunker-cutaway">${Object.entries(BUNKER_ROOMS).map(([id,r])=>`<button type="button" class="bunker-module ${activeBunkerRoom===id?'is-selected':''}" data-bunker-room="${id}" aria-pressed="${activeBunkerRoom===id}">${bunkerRoomSvg(id,h,true)}<strong>${r.name}</strong><span class="bunker-state">Poziom ${roomLevel(id)}/5 · ${({bedroom:'Pokój Wędrowca',storage:'Zasoby',workshop:'Ulepszenia',sanctuary:'Towarzysze',garage:'Transport',infirmary:'Zdrowie'})[id]}</span></button>`).join('')}</div><div class="bunker-floor"></div><p class="hideout-story">Dotknij lub kliknij pomieszczenie, aby obejrzeć je z bliska. Wszystkie sześć pomieszczeń ma własne ulepszenia i bonusy.</p></div>`}
+function bunkerRoomsOverview(h){return `<div class="bunker-overview"><div class="hideout-title"><h3>Pomieszczenia Schronu 17</h3><span class="b28-count">6 pomieszczeń</span></div><div class="bunker-cutaway">${Object.entries(BUNKER_ROOMS).map(([id,r])=>`<button type="button" class="bunker-module ashen-v145-plain ${activeBunkerRoom===id?'is-selected':''}" data-bunker-room="${id}" aria-pressed="${activeBunkerRoom===id}">${bunkerRoomSvg(id,h,true,bunkerViewLevel28(id))}<span class="b28-room-caption"><strong>${r.name}</strong><span class="bunker-state ${bunkerPreviewActive28()?'b28-sim-label':''}">${bunkerPreviewActive28()?'Symulacja:':'Poziom'} ${bunkerViewLevel28(id)}/5</span></span></button>`).join('')}</div></div>`;}
+
 const BACKUP_KEY=KEY+'-backup-before-import';
 function exportSave(data=state,label='ashen-zapis'){
  const stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
@@ -6606,7 +6631,13 @@ function restoreSaveBackup(){
   activateImportedSave(restored,'Przywrócono kopię zapisu');
  }catch(err){message='Nie udało się przywrócić kopii: '+err.message;render();}
 }
-function bunker(){const h=hideoutState(),r=BUNKER_ROOMS[activeBunkerRoom]||BUNKER_ROOMS.bedroom;return section('Kryjówka',`<div class="hideout-screen"><div class="hideout-title"><div><div class="tag">SEKTOR 17 · SCHRON MODUŁOWY</div><h3>Twoja baza</h3></div><div class="hideout-legend"><span class="hideout-pill">Pomieszczenia mają własne funkcje</span><span class="hideout-pill">Rozbudowa pomieszczeń</span></div></div><div class="bunker-floor-tabs" role="group" aria-label="Wybór poziomu schronu"><button type="button" class="${activeBunkerFloor===1?'is-active':''}" data-bunker-floor="1" aria-pressed="${activeBunkerFloor===1}">Poziom 1 <small>6 aktywnych</small></button><button type="button" class="${activeBunkerFloor===2?'is-active':''}" data-bunker-floor="2" aria-pressed="${activeBunkerFloor===2}">Poziom 2 <small>Dostępne wkrótce</small></button></div>${activeBunkerFloor===1?`${bunkerRoomsOverview(h)}<div class="bunker-focused"><div class="bunker-focused-head"><div><span class="tag">WYBRANE POMIESZCZENIE</span><h3>${r.name}</h3></div><span class="hideout-pill">Poziom pomieszczenia: ${roomLevel(activeBunkerRoom)} / 5</span></div>${bunkerRoomSvg(activeBunkerRoom,h)}<p class="bunker-room-description">${r.desc}</p><div class="bunker-meta"><span>${roomBonusText(activeBunkerRoom)}</span><span>${r.unlock}</span></div>${roomUpgradePanel(activeBunkerRoom)}${activeBunkerRoom==='bedroom'?`<p class="hideout-hint">Wyposażenie sypialni jest częścią gotowego obrazu pomieszczenia. Kolejne poziomy zmieniają wygląd sceny. Testowe przełączanie przeniesiono do Laboratorium.</p>`:activeBunkerRoom==='storage'?`<div class="bunker-links"><button class="primary" data-page="storage">Otwórz magazyn surowców</button></div>`:activeBunkerRoom==='workshop'?`<div class="bunker-links"><button class="primary" data-page="workshop">Przejdź do ulepszania ekwipunku</button></div>`:activeBunkerRoom==='sanctuary'?`<div class="bunker-links"><button class="primary" data-page="companion">Zobacz towarzyszy</button></div>`:activeBunkerRoom==='garage'?`<div class="bunker-links"><button class="primary" data-page="transport">Zobacz transport</button></div>`:`<div class="bunker-links"><button data-page="character">Zobacz postać i maksymalne PŻ</button></div>`}</div><div class="hideout-hint">Sześć pomieszczeń daje bonusy do wypraw, odzysku, ulepszeń, towarzyszy, transportu i maksymalnych PŻ. Nowe moduły mają pięć poziomów rozwoju ; testowanie bez kosztów jest w Laboratorium, a grafiki pomieszczeń są aktualizowane wraz z wersją gry.</div><div class="actions" style="margin-top:14px"><button data-page="workshop">Warsztat</button><button data-page="storage">Magazyn</button></div></div>`:bunkerUpcomingOverview()}<div class="panel section" style="margin-top:14px"><h3 style="color:var(--gold)">Zapis i bezpieczeństwo</h3><p class="small muted">Eksport zapisuje postać i ekwipunek do pliku JSON. Import zastępuje obecny stan gry. Przed importem automatycznie zachowamy poprzedni zapis w pamięci tej przeglądarki.</p><div class="actions"><button data-action="export">Eksportuj zapis (JSON)</button><button class="primary" data-action="import">Importuj zapis JSON</button><button data-action="restore-backup">Przywróć poprzedni zapis</button><button data-action="reset">Nowa gra / reset</button></div><p class="small muted">Po imporcie gra odświeży stronę. Pliki z zapisami przechowuj u siebie, nie w publicznym repozytorium GitHub.</p></div>`) }
+function bunker(){
+ if(bunkerPreview28&&!bunkerPreviewActive28()){bunkerPreviewReset28();bunkerPreviewOpen28=false;}
+ const h=null,r=BUNKER_ROOMS[activeBunkerRoom]||BUNKER_ROOMS.bedroom,active=bunkerPreviewActive28(),actual=roomLevel(activeBunkerRoom),view=bunkerViewLevel28(activeBunkerRoom);
+ const links={storage:['storage','Otwórz magazyn surowców'],workshop:['workshop','Przejdź do warsztatu'],sanctuary:['companion','Zobacz towarzyszy'],garage:['transport','Zobacz pojazdy'],infirmary:['character','Zobacz postać']};
+ const link=links[activeBunkerRoom];
+ return section('Kryjówka',`<div class="hideout-screen b28-screen"><div class="hideout-title"><div><div class="tag">SEKTOR 17 · SCHRON MODUŁOWY</div><h3>Twoja baza</h3></div></div><div class="bunker-floor-tabs" role="group" aria-label="Wybór poziomu schronu"><button type="button" class="${activeBunkerFloor===1?'is-active':''}" data-bunker-floor="1" aria-pressed="${activeBunkerFloor===1}">Poziom schronu 1 <small>6 pomieszczeń</small></button><button type="button" class="${activeBunkerFloor===2?'is-active':''}" data-bunker-floor="2" aria-pressed="${activeBunkerFloor===2}">Poziom schronu 2 <small>Dostępne wkrótce</small></button></div>${active?' <div class="notice b28-sim-notice" role="status">Podgląd testowy · rzeczywiste poziomy i premie nie zmieniają się. <button type="button" data-bunker-preview-reset="1">Wróć do stanu bazy</button></div>':''}${activeBunkerFloor===1?`${bunkerRoomsOverview(h)}${bunkerPreviewPanel28()}<div class="bunker-focused b28-focused" id="b28-room-detail"><div class="bunker-focused-head"><h3>${r.name}</h3><span class="${active?'b28-sim-label':'b28-count'}">${active?`Symulacja: ${view}/5 · Rzeczywisty: ${actual}/5`:`Poziom ${actual}/5`}</span></div>${bunkerRoomSvg(activeBunkerRoom,h,false,view)}<p class="bunker-room-description">${activeBunkerRoom==='bedroom'?'Osobiste pomieszczenie Wędrowca. Rozbudowa zwiększa doświadczenie zdobywane podczas wypraw.':r.desc}</p>${active?bunkerSimDetails28(activeBunkerRoom):roomUpgradePanel(activeBunkerRoom)}${!active&&link?`<div class="bunker-links"><button type="button" data-page="${link[0]}">${link[1]}</button></div>`:''}</div>`:bunkerUpcomingOverview()}</div><div class="b28-security"><div class="panel section" style="margin-top:14px"><h3 style="color:var(--gold)">Zapis i bezpieczeństwo</h3><p class="small muted">Eksport zapisuje postać i ekwipunek do pliku JSON. Import zastępuje obecny stan gry. Przed importem automatycznie zachowamy poprzedni zapis w pamięci tej przeglądarki.</p><div class="actions"><button data-action="export">Eksportuj zapis (JSON)</button><button class="primary" data-action="import">Importuj zapis JSON</button><button data-action="restore-backup">Przywróć poprzedni zapis</button><button data-action="reset">Nowa gra / reset</button></div><p class="small muted">Po imporcie aktywna postać zostanie wczytana ponownie. Pliki z zapisami przechowuj u siebie, nie w publicznym repozytorium GitHub.</p></div></div>`);
+}
 
 // Skrzynka lokalna zachowana wyłącznie dla zgodności zapisów; PvP odbywa się na serwerze.
 function mailbox(s){
@@ -7321,7 +7352,11 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
   ashenTourDeferred=null;save();render();return;
  }
  state.missionOutcomePending=false;save();render();return;
-}if(b.dataset.companionTestSelect){companionTestSelect(b.dataset.companionTestSelect);return}if(b.dataset.vehicleTestSelect){vehicleTestSelect(b.dataset.vehicleTestSelect);return}if(b.dataset.vehicleTestUnlock){testUnlockVehicle(b.dataset.vehicleTestUnlock);return}if(b.dataset.vehicleStage){const [id,n]=b.dataset.vehicleStage.split(':');selectVehicleStage(id,n);return}if(b.dataset.vehicleModule){upgradeVehicleModule(b.dataset.vehicleModule);return}if(b.dataset.companion){chooseCompanion(b.dataset.companion);return}if(b.hasAttribute('data-companion-upgrade')){upgradeCompanion();return}if(b.dataset.vehicle){acquireVehicle(b.dataset.vehicle);return}if(b.hasAttribute('data-vehicle-upgrade')){upgradeVehicle();return}if(b.hasAttribute('data-bunker-floor')){const floor=Number(b.dataset.bunkerFloor);if(floor===1||floor===2){activeBunkerFloor=floor;message='';render()}return}if(b.dataset.bunkerRoom&&BUNKER_ROOMS[b.dataset.bunkerRoom]){activeBunkerRoom=b.dataset.bunkerRoom;message='';render();return;}if(b.dataset.roomTestLevel){if(!b.closest('.ashen-281-v8-bunker-lab'))return;const [id,level]=b.dataset.roomTestLevel.split(':');if(!BUNKER_ROOMS[id]||![1,2,3,4,5].includes(Number(level)))return;roomTestSet(id,Number(level));return}if(b.dataset.roomUpgrade){roomUpgrade(b.dataset.roomUpgrade);return}if(b.dataset.roomDowngrade){return}if(b.dataset.action==='hideout-reset'){if(confirm('Przywrócić początkowe wyposażenie i oświetlenie kryjówki?')){state.hideout=hideoutDefault();message='Przywrócono podstawowy wygląd schronu.';save();render()}return}if(b.dataset.page){if(!state.created||state.storyOrigin&&!state.storyIntroSeen||!tutorialPageAllowed(b.dataset.page))return;arenaReportOpen=null;ashenTourDeferred=null;setPage(b.dataset.page);if(b.dataset.workshopSelect)workshopUid=b.dataset.workshopSelect;message='';render();
+}if(b.dataset.companionTestSelect){companionTestSelect(b.dataset.companionTestSelect);return}if(b.dataset.vehicleTestSelect){vehicleTestSelect(b.dataset.vehicleTestSelect);return}if(b.dataset.vehicleTestUnlock){testUnlockVehicle(b.dataset.vehicleTestUnlock);return}if(b.dataset.vehicleStage){const [id,n]=b.dataset.vehicleStage.split(':');selectVehicleStage(id,n);return}if(b.dataset.vehicleModule){upgradeVehicleModule(b.dataset.vehicleModule);return}if(b.dataset.companion){chooseCompanion(b.dataset.companion);return}if(b.hasAttribute('data-companion-upgrade')){upgradeCompanion();return}if(b.dataset.vehicle){acquireVehicle(b.dataset.vehicle);return}if(b.hasAttribute('data-vehicle-upgrade')){upgradeVehicle();return}if(b.hasAttribute('data-bunker-preview-toggle')){if(page==='bunker'){bunkerPreviewOpen28=!bunkerPreviewOpen28;render()}return}
+ if(b.hasAttribute('data-bunker-preview-all')){if(page==='bunker'&&activeBunkerFloor===1){bunkerPreviewAll28(Number(b.dataset.bunkerPreviewAll));render()}return}
+ if(b.hasAttribute('data-bunker-preview-step')){if(page==='bunker'&&activeBunkerFloor===1){const [id,delta]=b.dataset.bunkerPreviewStep.split(':');bunkerPreviewStep28(id,Number(delta));render()}return}
+ if(b.hasAttribute('data-bunker-preview-reset')){bunkerPreviewReset28();render();return}
+ if(b.hasAttribute('data-bunker-floor')){const floor=Number(b.dataset.bunkerFloor);if(floor===1||floor===2){activeBunkerFloor=floor;message='';render()}return}if(b.dataset.bunkerRoom&&BUNKER_ROOMS[b.dataset.bunkerRoom]){activeBunkerRoom=b.dataset.bunkerRoom;message='';render();document.getElementById('b28-room-detail')?.scrollIntoView({block:'start'});return;}if(b.dataset.roomTestLevel){if(!b.closest('.ashen-281-v8-bunker-lab'))return;const [id,level]=b.dataset.roomTestLevel.split(':');if(!BUNKER_ROOMS[id]||![1,2,3,4,5].includes(Number(level)))return;roomTestSet(id,Number(level));return}if(b.dataset.roomUpgrade){roomUpgrade(b.dataset.roomUpgrade);return}if(b.dataset.roomDowngrade){return}if(b.dataset.action==='hideout-reset'){if(confirm('Przywrócić początkowe wyposażenie i oświetlenie kryjówki?')){state.hideout=hideoutDefault();message='Przywrócono podstawowy wygląd schronu.';save();render()}return}if(b.dataset.page){if(!state.created||state.storyOrigin&&!state.storyIntroSeen||!tutorialPageAllowed(b.dataset.page))return;arenaReportOpen=null;ashenTourDeferred=null;setPage(b.dataset.page);if(b.dataset.workshopSelect)workshopUid=b.dataset.workshopSelect;message='';render();
  if(page==='expeditions')void window.ASHEN_EXPEDITIONS?.refresh?.();
  if(page==='clans')void window.ASHEN_CLANS?.refresh?.();
  if(page==='messages'||page==='pvp')void window.ASHEN_ONLINE?.refresh?.();
