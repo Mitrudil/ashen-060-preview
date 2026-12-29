@@ -688,6 +688,7 @@ function mailItemsForFolder(){
 function unreadCount(){const uid=cloud()?.getSession()?.user?.id;return mail.filter(x=>!x.is_read&&(x.recipient_id===uid||(x.kind==='battle'&&x.sender_id===uid))).length+expeditionNotices.filter(x=>!x.is_read).length}
 let mailScroll=0, mailRequest=0, mailReward=null;
 const mailDate=v=>new Date(v).toLocaleString('pl-PL',{timeZone:'Europe/Warsaw',dateStyle:'short',timeStyle:'short'});
+const technicalNotice273=x=>String(x?.subject||'').startsWith('Ekspedycja anulowana technicznie #');
 function mailInfo(x,uid){
  const kind=mailKind(x),out=x.sender_id===uid;
  if(kind==='battle'){
@@ -699,6 +700,7 @@ function mailInfo(x,uid){
   return {type:attack?'PvP · Atak':'PvP · Obrona',name:name||'Przeciwnik',r,side,result:battleResult(r,attack?0:1)};
  }
  if(kind==='expedition'){
+  if(technicalNotice273(x))return {type:'Ekspedycja',name:x.subject,subject:'Anulowana technicznie'};
   const result=String(x.body||'').trim().match(/^(Zwycięstwo|Porażka|Remis)\b/i)?.[1];
   return {type:'Ekspedycja',name:String(x.subject||'').replace(/^Ekspedycja:\s*/i,'')||'Ekspedycja frakcyjna',result:result?result[0].toUpperCase()+result.slice(1).toLowerCase():''};
  }
@@ -722,6 +724,7 @@ function mailRow(x,uid){
 }
 const mailBack='<button class="ashen-mail-button" data-online-mail-back="1">‹ Wróć do listy</button>';
 function mailReport(x,uid){
+ if(x.refType==='expedition'&&technicalNotice273(x))return `<div class="mail20-detail"><div class="actions">${mailBack}</div><h3>${esc(x.subject)}</h3><p class="muted small">${mailDate(x.created_at)}</p><p style="white-space:pre-wrap">${esc(x.body)}</p></div>`;
  const {r,side,name,type}=mailInfo(x,uid),exp=x.refType==='expedition';
  const share=!exp&&r&&x.battle_id?`<button class="ashen-mail-button" data-online-share-report="1" ${shareBusy?'disabled':''}>Kopiuj link</button><button class="ashen-mail-button" data-online-native-share="1" ${shareBusy?'disabled':''}>Udostępnij</button>`:'';
  let body;
@@ -856,7 +859,7 @@ document.addEventListener('click',async e=>{
   const request=++mailRequest;
   mailReward=null;shareFeedback='';error='';notice='';replyDraft='';openedMail=b.dataset.onlineMailOpen;expeditionMailReport=null;expeditionMailLoading=false;expeditionMailError='';
   const [kind,id]=openedMail.split(':');const m=kind==='expedition'?expeditionNotices.find(x=>String(x.id)===id):mail.find(x=>String(x.id)===id);
-  if(kind==='expedition'&&m){
+  if(kind==='expedition'&&m&&!technicalNotice273(m)){
    const mailKey=openedMail,stillOpen=()=>openedMail===mailKey&&request===mailRequest;
    expeditionMailLoading=true;
    void Promise.all([rpc('ashen_expedition_report',{p_id:m.expedition_id}),rpc('ashen_expedition_my_rewards').catch(()=>[])])

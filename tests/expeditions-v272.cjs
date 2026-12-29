@@ -21,7 +21,7 @@ const api=ctx.window.ASHEN_EXPEDITIONS,html=()=>api.html(),section=()=>html().sp
  clock=start-300000;t=section();assert.match(t,/Blokada wyposażenia/);assert.match(t,/00:05:00/);assert.match(t,/serwer przygotowuje migawkę/);assert.equal(api.equipmentLock().locked,true);
  ex.freeze_status='ready';ex.freeze_at=new Date(clock).toISOString();assert.match(section(),/Serwer utrwalił skład/);
  ex.freeze_status='blocked';assert.match(section(),/Migawka serwera nie jest gotowa/);assert.match(section(),/data-expedition-sync-profile/);
- clock=start;assert.match(section(),/Oczekiwanie na wynik/);
+ clock=start;assert.match(section(),/Oczekiwanie na wynik/);assert.match(section(),/anuluje ekspedycję technicznie/);assert(!section().includes('data-expedition-sync-profile'));
  const counter={};cards=[{dataset:{ex272Start:String(start),ex272Closed:'1',ex272Phase:'freeze'},querySelector:()=>counter}];const before=redraws;tick();assert.equal(counter.textContent,'Oczekiwanie na wynik');assert.equal(redraws,before+1);
  who='guest';clock=now;ex.early_ready=false;ex.freeze_status=null;ex.applications=[{user_id:'guest',name:'Gość',level:1,kind:'invitation'}];await api.refresh();t=section();assert.match(t,/Przyjmij zaproszenie/);assert(!t.includes('data-expedition-sync-profile'));assert(!t.includes('data-expedition-finish'));
  assert(calls.every(n=>['ashen_expedition_state','ashen_expedition_my_rewards','ashen_player_boss_badges','ashen_faction_base_state','ashen_expedition_history_v271'].includes(n)));

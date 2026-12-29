@@ -35,11 +35,27 @@ function bindCurrent(revision){
  sessionStorage.setItem(TAB_REV_KEY,value);
 }
 // V155: Restore lost *tab-local* authorization only after exact save comparison.
-// This NEVER writes to the cloud and NEVER overwrites the local character.
+// V27.3: allow a verified deterministic quality-only migration via CAS. Never overwrite local.
 function canonicalSave(value){
  if(Array.isArray(value))return '['+value.map(canonicalSave).join(',')+']';
  if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonicalSave(value[k])).join(',')+'}';
  return JSON.stringify(value);
+}
+// Compare the entire save after applying only the existing deterministic gear migration.
+// No sorting, uid remapping, ignored progress, or repair of already-modern items.
+function qualityMigration273(current,remote){
+ const q=window.Ashen060Quality;
+ if(!q||!Array.isArray(current?.inventory)||!Array.isArray(remote?.inventory)||current.inventory.length!==remote.inventory.length)return false;
+ const seen=new Set();let changed=false;
+ const inventory=remote.inventory.map((item,i)=>{
+  const local=current.inventory[i];
+  if(!item||!local||!item.uid||seen.has(item.uid)||item.uid!==local.uid||item.id!==local.id)return item;
+  seen.add(item.uid);
+  if(![undefined,'legacy-v05'].includes(item.qualitySchema)||local.qualitySchema!=='ashen-v06'||!Number.isInteger(item.rarity)||item.rarity<0||item.rarity>=q.legacyIndex06.length)return item;
+  const meta=q.gearQuality(q.legacyIndex06[item.rarity]);
+  changed=true;return {...item,...meta};
+ });
+ return changed&&seen.size===remote.inventory.length&&sameOrIdleTick(current,{...remote,inventory});
 }
 async function restoreIdenticalBinding(recheck=false){
  if(!recheck&&tabBinding())return true;
@@ -53,10 +69,16 @@ async function restoreIdenticalBinding(recheck=false){
  if(session?.user?.id!==user||config?.url!==project||localId()!==slot)throw Error('Konto lub profil zmienił się w czasie weryfikacji.');
  if(saveInFlight||getRevision()!==before)throw Error('Powiązanie zmieniło się podczas sprawdzania. Spróbuj ponownie.');
  const current=getSaveForUpload();
- if(!sameOrIdleTick(current,local)||!sameOrIdleTick(current,data.save_data))
-  throw Error('Lokalna postać różni się od chmury. Nie nadpisano żadnego zapisu. Otwórz Konto online i porównaj zapisy przed dalszą synchronizacją.');
- const revision=data.revision==null?NaN:Number(data.revision);
+ const conflict=()=>Error('Lokalna postać różni się od chmury. Nie nadpisano żadnego zapisu. Otwórz Konto online i porównaj zapisy przed dalszą synchronizacją.');
+ if(!sameOrIdleTick(current,local))throw conflict();
+ let revision=data.revision==null?NaN:Number(data.revision);
  if(!Number.isSafeInteger(revision)||revision<0||(before!==null&&revision<before))throw Error('Chmura nie zwróciła poprawnej rewizji zapisu.');
+ if(!sameOrIdleTick(current,data.save_data)){
+  if(!qualityMigration273(current,data.save_data))throw conflict();
+  revision=await saveCas(current,revision);
+  if(session?.user?.id!==user||config?.url!==project||localId()!==slot||getRevision()!==before||!sameOrIdleTick(getSaveForUpload(),current))
+   throw Error('Migracja jakości zapisana, ale zmienił się stan lokalny. Porównaj zapisy przed dalszą synchronizacją.');
+ }
  bindCurrent(revision);
  window.ASHEN_ONLINE?.bindingRestored?.();
  if(open)show('Potwierdzono zgodność postaci. Powiązanie tej karty przywrócone.');
@@ -341,3 +363,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)closePanel()})
 config=loadConfig();if(config){createClient();void authInit()}
 window.ASHEN_CLOUD={openPanel, getClient:()=>client, getSession:()=>session, getBoundSlot:()=>tabBinding()?.slot||null, getProjectUrl:()=>config?.url||null, currentSlot:localId,getRevision,acceptRevision,saveCas,restoreIdenticalBinding,sameOrIdleTick};
 })();
+

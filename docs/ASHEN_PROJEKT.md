@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-29 — Build 281 V27.2 (Ekspedycje). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-29 — Build 281 V27.3 (Ekspedycje — odzyskiwanie migawki). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -126,7 +126,7 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
-- V27.2: ocenić aktywną ekspedycję na obu kontach oraz raport po rozstrzygnięciu #51. Priorytet osobnego etapu: bezpieczne rozpoznawanie migracji technicznych zapisu lokalnego/chmury, bez automatycznego nadpisywania faktycznych różnic postępu.
+- V27.3: #51 anulowana technicznie i rozliczona. Po synchronizacji sprawdzić różnice lokalny/chmura Mitrudil (zwrot), nową płatną ekspedycję, stan migawki w oknie blokady i raport po pełnej godzinie. Nadal porównywać i zabezpieczać oba zapisy przy rzeczywistych różnicach.
 - V23.10 Po synchronizacji sprawdzić czytelnię, marginesy kart, pasek próby i przycisk kolejnej próby. Następnie lekkie poprawki wybranych grafik zgodnie z nowym poleceniem Marcina. Osobne ilustracje scen i przeciwników, balans i ewentualne rozszerzenie do 60 historii odłożone.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
 2. Przetestować wszystkie 10 gatunków; zatwierdzić grafiki nowej szóstki oraz wartości premii.
@@ -1239,3 +1239,11 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 - Na podstawie zrzutów: obramowany pełny portret bossa, większa nazwa, żywy licznik, trzy etapy, osobne paski liczebności i poziomów, większe portrety wszystkich uczestników i nieobsadzone miejsca, kompaktowa rekrutacja przy braku zgłoszeń, premie i ikony zasobów. Status jednoznacznie pokazuje zamknięcie rekrutacji; znika nieaktywna akcja. Zmiana tekstu na Zakończ rekrutację wyłącznie w standardowym wariancie. Specjalne skrócenie testowe nadal istnieje. Zegar nie przebudowuje ekranu co sekundę; jednokrotny redraw w zmianie fazy. Migawka gotowa/zablokowana wyłącznie według serwera, nie na podstawie zegara. Usunięto zbędny komunikat o taktyce przy jednym przeciwniku. Bez modyfikacji RPC, walki, limitów, zapisów, terminu lub nagród.
 - Testy Node V27.2: organizator, uczestnik, zaproszony, 2/5, 24/100, premie, zamknięcie rekrutacji, granice czasu, status migawki, brak mutacji. Regresje V27, V27.1, Frakcji i PvP przeszły. Do oceny w grze na obu kontach.
 - Synchronizacja: na Mitrudilu rzeczywiste różnice postępu (XP 1414/293, 165/160 przedmiotów), na Kowalu 39 różnic wyłącznie w metryce jakości wyposażenia i lastRegen, zgodnych z migracją 0.6. Użytkownik przywrócił możliwość tworzenia i dołączania po ręcznym porównaniu. Automatyczna migracja i bezpieczne wznowienie wiązania to osobny kolejny etap; nie zmieniać zabezpieczenia konfliktów.
+
+
+## 2026-12-29 — Build 281 V27.3 — odzyskiwanie migawki i bezpieczna synchronizacja
+- Diagnoza #51: płatne wsparcie zwiększyło rewizję zapisu Mitrudila do 211, profil bojowy pozostał 210; Kowal miał zgodne rewizje 16/16. Brak gotowej migawki uniemożliwił rozstrzygnięcie o 16:00 i utrzymywał blokadę. Marcin zaakceptował naprawę i anulowanie techniczne.
+- SQL 022 zastosowany w Supabase: tworzenie płatnej ekspedycji atomowo przenosi rewizję wcześniej zgodnego profilu, bo zmieniają się tylko zasoby. Jeśli profil niezgodny, transakcja tworzenia/płatności wycofuje się. Po terminie bez gotowej migawki harmonogram anuluje technicznie, odblokowuje sprzęt, zwraca jednorazowo koszt prywatny do chmury, wysyła wiadomości uczestnikom; bez walki, porażki, nagród i zmiany rozstrzygania poprawnych migawek. Helper prywatny, bez execute dla anon/authenticated. Test SQL w wycofanej subtransakcji: płatność, rewizja, anulowanie przed terminem odrzucone, po terminie refund, idempotencja, brak nagród; audyt bez nowych ostrzeżeń helpera.
+- #51 faktycznie anulowana przez harmonogram, zwrot 20 żywności i 12 wody (saldo 19799/19867, chmura rew. 212), 2 wiadomości, 0 nagród, 0 aktywnych blokad. Lokalny zapis pozostawiono bez zmian; przed następną grą porównać, zabezpieczyć obie kopie i pobrać chmurę tylko jeśli różnice ograniczają się do zwrotu i regeneracji.
+- Klient: po potwierdzeniu profilu wstrzymuje autosave, tworzy ekspedycję, lustrzanie odejmuje koszt, sprawdza pełną zgodność zapisu z chmurą i wiąże nową rewizję, potem wznawia autosave. Przy niezgodności nie ponawia płatności. W odzyskiwaniu powiązania rozpoznaje wyłącznie deterministyczną migrację metryki jakości 0.5→0.6 z zachowaniem identycznego UID, kolejności i wszystkich pozostałych pól (dotychczasowy wyjątek pełnej energii/lastRegen). Zapis migracji CAS z profilem bojowym; realne różnice pozostają blokowane. Wiadomość o anulowaniu jest informacją, nie raportem; po terminie nie sugerujemy ręcznej synchronizacji w celu spóźnionego rozstrzygnięcia.
+- Testy Node V27.3, V27.2, V27.1, V27, Frakcji i PvP przeszły. Nie rozegrano jeszcze nowej ekspedycji end-to-end na żywo; sprawdzić po publikacji klienta i wyrównaniu zapisu. Brak zmiany grafik, balansu lub terminów walki.

@@ -39,5 +39,5 @@ assert(game.includes('PvP aktywne'));assert(allyRow.includes('Poziom 5 · 14 poz
 ctx.window.ASHEN_CLOUD.getSession=()=>null;assert(t.pvpHtml().includes('Tryb lokalny'));assert(!t.pvpHtml().includes('data-online-attack='));ctx.window.ASHEN_CLOUD.getSession=()=>({user:{id:'u'}});
 t.seedOpponents([{user_id:'same',name:'Równy',level:19},{user_id:'one',name:'Wyżej',level:20},{user_id:'few',name:'Niżej',level:17},{user_id:'unknown',name:'Brak danych'}],[]);let levels=t.pvpHtml();assert(levels.includes('ten sam poziom')&&levels.includes('1 poziom wyżej')&&levels.includes('2 poziomy niżej')&&levels.includes('Poziom nieznany'));
 assert(css.includes('repeat(4,minmax(0,1fr))'));assert(css.includes('repeat(2,minmax(0,1fr))'));
-assert(fs.readFileSync('test-build281/index.html','utf8').includes('online.js?v=281-v25-3'));
+assert(fs.readFileSync('test-build281/index.html','utf8').includes('online.js?v=281-v27-3'));
 console.log('PASS: V25.3 default hidden tests, toggle click, scoped balance, unknown outcomes, list filters, account states, level differences and cache keys.');

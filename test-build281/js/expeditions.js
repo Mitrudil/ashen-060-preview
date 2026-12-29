@@ -394,7 +394,7 @@ function expeditionBlock(ex,role,members){
  const freezeInfo=freezeStatus==='ready'
   ?`<div class="notice" role="status">Serwer utrwalił skład i wyposażenie ${fmt(ex.freeze_at)}. Walka użyje tej migawki, również gdy uczestnicy są offline.</div>`
   :freezeStatus==='blocked'
-   ?`<div class="notice" role="alert">⚠ Migawka serwera nie jest gotowa: ${esc(ex.freeze_error||'Brak aktualnych profili bojowych')}. Bez poprawnej migawki walka nie zostanie rozstrzygnięta. ${syncButton}</div>`
+   ?`<div class="notice" role="alert">⚠ Migawka serwera nie jest gotowa: ${esc(ex.freeze_error||'Brak aktualnych profili bojowych')}. ${phase==='resolution'?'Serwer anuluje ekspedycję technicznie i zwróci koszt wsparcia. Odśwież stan ekspedycji.':'Bez poprawnej migawki walka nie zostanie rozstrzygnięta. '+syncButton}</div>`
    :phase==='resolution'?'<p class="small muted">Oczekiwanie na rozstrzygnięcie przez serwer. Odśwież ekspedycje.</p>'
    :phase==='freeze'?'<div class="notice" role="status">Ekwipunek jest zablokowany; serwer przygotowuje migawkę bojową. Odśwież stan ekspedycji.</div>'
    :accepted?`<div class="ex272-profile"><div><strong>Twój profil bojowy</strong><small>Możesz zmieniać wyposażenie do ${fmt(timeToFreeze)}. Nie musisz być online przy starcie, jeśli serwer ma aktualną migawkę.</small></div>${syncButton}</div>`:'';
@@ -519,14 +519,28 @@ document.addEventListener('click',e=>{if(e.target?.matches?.('[data-expedition-o
   if(!hasFunds(cost)){setError('Za mało prywatnych surowców na wybrane wsparcie. Zmniejsz zakres przygotowania albo zsynchronizuj zapis.');redraw();return;}
   const modal=b.closest('dialog');
   if(modal&&modal.dataset.start!==String(startAt(bossId))){updatePrep(modal);alert('Termin uległ zmianie. Sprawdź godzinę startu.');return}
-  if(!confirm(`Utworzyć ekspedycję: ${boss?.name||'Boss'}? ${ids.length?`Prywatny koszt organizatora: ${costList(cost)}.`:'Bez dodatkowego wsparcia i bez kosztu.'} Po utworzeniu ekspedycji nie można jej anulować ani odzyskać kosztu wsparcia.`))return;
+  if(!confirm(`Utworzyć ekspedycję: ${boss?.name||'Boss'}? ${ids.length?`Prywatny koszt organizatora: ${costList(cost)}.`:'Bez dodatkowego wsparcia i bez kosztu.'} Po utworzeniu nie można samodzielnie anulować ekspedycji. Zwrot kosztu wsparcia nastąpi tylko przy technicznym anulowaniu przez serwer.`))return;
   modal?.close();
   void mutate(async()=>{
-   await window.ASHEN_ONLINE?.ensureExpeditionProfile?.();
-   const result=await rpc('ashen_expedition_create_prepared',{p_boss:bossId,p_supports:ids});
-   if(account!==identity()||cloud()?.getBoundSlot()!==cloud()?.currentSlot())throw Error('Ekspedycja powstała, ale zmieniło się aktywne konto. Pobierz zapis z chmury przed dalszą grą.');
-   if(ids.length)window.ASHEN_FACTION_SETTLE_EXPEDITION?.(result.cost,-1);
-   return `Utworzono ekspedycję #${result.expedition_id}. ${ids.length?'Wsparcie opłacone z prywatnych zasobów.':'Bez dodatkowego wsparcia.'}`;
+   const online=window.ASHEN_ONLINE;
+   if(!online?.ensureExpeditionProfile||!online?.pauseSync||!online?.resumeSync)throw Error('Synchronizacja profilu bojowego jest niedostępna.');
+   await online.ensureExpeditionProfile();
+   const slot=cloud()?.currentSlot();
+   const correct=()=>account===identity()&&slot===cloud()?.currentSlot()&&slot===cloud()?.getBoundSlot();
+   if(!correct()||(ids.length&&!window.ASHEN_FACTION_SETTLE_EXPEDITION))throw Error('Nie można bezpiecznie przygotować płatności.');
+   await online.pauseSync();
+   try{
+    if(!correct())throw Error('Zmieniono aktywne konto lub postać.');
+    const result=await rpc('ashen_expedition_create_prepared',{p_boss:bossId,p_supports:ids});
+    if(!correct())throw Error('Ekspedycja powstała, ale zmieniło się aktywne konto. Porównaj zapisy przed dalszą grą.');
+    if(ids.length){
+     try{
+      window.ASHEN_FACTION_SETTLE_EXPEDITION(result.cost,-1);
+      await cloud().restoreIdenticalBinding(true);
+     }catch(e){throw Error('Ekspedycja #'+result.expedition_id+' powstała i wsparcie opłacono na serwerze. Nie twórz jej ponownie. Porównaj zapisy w Koncie online. '+String(e?.message||e));}
+    }
+    return `Utworzono ekspedycję #${result.expedition_id}. ${ids.length?'Wsparcie opłacone z prywatnych zasobów.':'Bez dodatkowego wsparcia.'}`;
+   }finally{online.resumeSync();}
   });return;
  }
  if(b.hasAttribute('data-expedition-apply')){void mutate(async()=>{await window.ASHEN_ONLINE?.ensureExpeditionProfile?.();await rpc('ashen_expedition_apply',{p_expedition:Number(b.dataset.expeditionApply)});return 'Kandydatura wysłana do organizatora.'});return}
