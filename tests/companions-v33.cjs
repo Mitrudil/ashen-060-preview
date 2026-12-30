@@ -49,3 +49,16 @@ if(process.argv.includes('--fixture')){
  const doc='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/panel-texture-preview.css"><link rel="stylesheet" href="css/companions-v33.css"><div class="ashen-premium-shell"><main class="main" style="max-width:1260px;margin:12px auto">'+show()+'</main></div>';
  fs.writeFileSync(path.join(__dirname,'../test-build281/fixture-companions-v33.html'),doc);
 }
+// V33.1: w całej zakładce wspólna grafika V121, także po wyłączeniu akcji.
+// Klikalne zdjęcia/nazwy nadal bez stylu przycisku akcji.
+const c33css=fs.readFileSync(path.join(__dirname,'../test-build281/css/companions-v33.css'),'utf8');
+const c33index=fs.readFileSync(path.join(__dirname,'../test-build281/index.html'),'utf8');
+const c33selector='.ashen-premium-shell .c33 button:not([data-companion-preview])';
+assert.ok(c33css.includes(c33selector+'{'));
+assert.match(c33css,/border-image-slice:60 105 60 105 fill!important/);
+assert.match(c33css,/background:transparent!important;background-image:none!important/);
+for (const [pseudo,asset] of [['','normal'],[':is([aria-pressed=true],.primary):not(:disabled)','selected'],[':hover:not(:disabled)','hover'],[':active:not(:disabled)','pressed'],[':disabled','disabled']]){
+ const rule=c33css.split(c33selector+pseudo+'{')[1]?.split('}')[0]||'';
+ assert.ok(rule.includes('buttons-v121/'+asset+'.webp'),asset+' button skin');
+}
+assert.ok(c33index.includes('companions-v33.css?v=281-v33-1"'));

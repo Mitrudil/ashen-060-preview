@@ -49,8 +49,37 @@
 .c33 .c33-collection-head>span,.c33 [data-c33-counter]{font-size:13px;color:#b9c3c4}
 .c33 .c33-filters,.c33 .c33-filters>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .c33 .c33-filters{justify-content:space-between}
-.ashen-premium-shell .c33 .c33-filters button{min-height:34px;padding:5px 13px;white-space:normal}
-.ashen-premium-shell .c33 .c33-filters button[aria-pressed=true]{border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;outline:1px solid #d5af6c;outline-offset:-3px;color:#ffe4ae}
+/* V33.1: wspólne graficzne przyciski V121 ze wszystkich pozostałych zakładek.
+   Obraz i nazwa towarzysza pozostają przyciskami podglądu bez metalowej ramki. */
+.ashen-premium-shell .c33 button:not([data-companion-preview]){
+ display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;
+ border:solid transparent!important;border-width:9px 13px!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;border-image-width:9px 13px!important;
+ border-image-repeat:stretch!important;border-image-outset:0!important;
+ background:transparent!important;background-image:none!important;box-shadow:none!important;
+ border-radius:0!important;clip-path:none!important;min-height:40px!important;
+ padding:3px 8px!important;color:#efd9b1!important;font:700 14px/1.2 Georgia,serif!important;
+ text-align:center;text-shadow:0 2px 3px #000!important;white-space:normal;
+ max-width:100%;overflow-wrap:anywhere;filter:none!important;opacity:1!important;
+}
+.ashen-premium-shell .c33 button:not([data-companion-preview])::before,
+.ashen-premium-shell .c33 button:not([data-companion-preview])::after{content:none!important;display:none!important}
+.ashen-premium-shell .c33 button:not([data-companion-preview]):is([aria-pressed=true],.primary):not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;color:#ffebbe!important;
+}
+.ashen-premium-shell .c33 button:not([data-companion-preview]):hover:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;transform:translateY(-1px);
+}
+.ashen-premium-shell .c33 button:not([data-companion-preview]):active:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;transform:translateY(1px);
+}
+.ashen-premium-shell .c33 button:not([data-companion-preview]):disabled{
+ border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
+ background:transparent!important;color:#a6a097!important;cursor:not-allowed!important;transform:none!important;
+}
+.ashen-premium-shell .c33 .c33-filters button{min-height:36px!important;padding:2px 6px!important}
+
 .c33 .c33-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .c33 .c33-card{display:flex;flex-direction:column;padding:9px;gap:8px;overflow:hidden}
 .c33 .c33-selected{outline:2px solid #d5af6c;outline-offset:-4px}
