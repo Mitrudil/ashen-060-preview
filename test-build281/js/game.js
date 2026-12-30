@@ -6472,7 +6472,8 @@ const BUNKER_UPCOMING_ROOMS=[
   stages:['Podstawowe przygotowanie uzbrojenia','Proste modyfikacje uzbrojenia','Specjalizacja uzbrojenia','Zaawansowane modyfikacje uzbrojenia','Unikatowe modyfikacje uzbrojenia']},
  {id:'anomalyLab',name:'Laboratorium Anomalii',detail:'Badania artefaktów i rezonansu',art:true,
   stages:['Podstawowa obserwacja artefaktów','Analiza właściwości artefaktów','Pomiary energii anomalnej','Porównywanie i analiza rezonansu','Zaawansowane badania artefaktów i rezonansu']},
- {id:'hydroponics',name:'Hydroponika',detail:'Podziemne uprawy'},
+ {id:'hydroponics',name:'Hydroponika',detail:'Podziemne uprawy',art:true,
+  stages:['Prowizoryczne uprawy warzyw','Podstawowa hydroponika z obiegiem wody','Zróżnicowane uprawy i filtracja','Rozbudowana hala uprawowa','Zautomatyzowane podziemne gospodarstwo']},
  {id:'command',name:'Centrum dowodzenia',detail:'Plany, zwiad i rozpoznanie'},
  {id:'power',name:'Elektrownia',detail:'Zasilanie schronu'}
 ];
@@ -6493,7 +6494,7 @@ function bunkerUpcomingSet282(id,level){
  bunkerUpcomingLevels282[id]=level;return true;
 }
 function bunkerUpcomingImage282(room,level){
- return `<img class="b282-art" src="./assets/bunker/rooms/${room.id}-level${level}.webp?v=281-v28-4" alt="${room.name} — wizualizacja poziomu ${level}/5" width="1439" height="810">`;
+ return `<img class="b282-art" src="./assets/bunker/rooms/${room.id}-level${level}.webp?v=281-v28-5" alt="${room.name} — wizualizacja poziomu ${level}/5" width="1439" height="810">`;
 }
 function bunkerUpcomingOverview(){
  bunkerUpcomingSync282();

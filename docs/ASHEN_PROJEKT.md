@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-30 — Build 281 V28.4 (Kryjówka — podgląd Laboratorium Anomalii). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-30 — Build 281 V28.5 (Kryjówka — podgląd Hydroponiki). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -80,7 +80,7 @@
 - Szczególnie: #11 Sąd Czerwonego Placu (Sędzia, Kat, Łowca); #12 Marszałek Bezprawia (pancerz wspomagany, czerwone mechaniczne oko, futrzany kołnierz i płaszcz).
 
 ## 8. Kryjówka, magazyn i handel
-- Kryjówka: magazyn, sypialnia, warsztat, legowisko, garaż, ambulatorium — po 5 etapów rozbudowy. V28: podgląd 1–5 jak we Frakcjach, bez modyfikacji zapisu, odblokowań, premii i zasobów. Poziom schronu II nadal zablokowany dla gry, odrębny od poziomów pomieszczeń; V28.2–V28.4 pozwalają oglądać Centrum łączności, Zbrojownię i Laboratorium Anomalii, nie odblokowują mechanik. V28.1: pełny podgląd przed narzędziami, nazwy Poziom I/II, zapis i bezpieczeństwo w panelu Profil.
+- Kryjówka: magazyn, sypialnia, warsztat, legowisko, garaż, ambulatorium — po 5 etapów rozbudowy. V28: podgląd 1–5 jak we Frakcjach, bez modyfikacji zapisu, odblokowań, premii i zasobów. Poziom schronu II nadal zablokowany dla gry, odrębny od poziomów pomieszczeń; V28.2–V28.5 pozwalają oglądać Centrum łączności, Zbrojownię, Laboratorium Anomalii i Hydroponikę, nie odblokowują mechanik. V28.1: pełny podgląd przed narzędziami, nazwy Poziom I/II, zapis i bezpieczeństwo w panelu Profil.
 - Sypialnia: 5 różnych, stylistycznie zgodnych z ASHEN ilustracji; unikać powtarzalnych kadrów i identycznego ustawienia łóżka.
 - Magazyn: niedawne poprawki kafelków i teł; szczegółowy stan po V63 wymaga inspekcji.
 - Kafelek „Materiały testowe” przeznaczony do usunięcia (decyzja użytkownika).
@@ -127,7 +127,7 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
-- V28.4: sprawdzić w grze piętnaście grafik Centrum łączności, Zbrojowni i Laboratorium Anomalii na Poziomie II, niezależne przełączanie podglądów oraz niezmieniony poziom I i responsywność. Kolejny moduł: Hydroponika. Mechaniki, wymagania budowy/odblokowania, koszty, premie i balans wszystkich nowych modułów pozostają do ustalenia.
+- V28.5: sprawdzić w grze dwadzieścia grafik Centrum łączności, Zbrojowni, Laboratorium Anomalii i Hydroponiki na Poziomie II, niezależne przełączanie podglądów oraz niezmieniony poziom I i responsywność. Kolejny moduł: Centrum dowodzenia. Mechaniki, wymagania budowy/odblokowania, koszty, premie i balans wszystkich nowych modułów pozostają do ustalenia.
 - V27.3: #51 anulowana technicznie i rozliczona. Po synchronizacji sprawdzić różnice lokalny/chmura Mitrudil (zwrot), nową płatną ekspedycję, stan migawki w oknie blokady i raport po pełnej godzinie. Nadal porównywać i zabezpieczać oba zapisy przy rzeczywistych różnicach.
 - V23.10 Po synchronizacji sprawdzić czytelnię, marginesy kart, pasek próby i przycisk kolejnej próby. Następnie lekkie poprawki wybranych grafik zgodnie z nowym poleceniem Marcina. Osobne ilustracje scen i przeciwników, balans i ewentualne rozszerzenie do 60 historii odłożone.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
@@ -1279,3 +1279,9 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 - Trzy gotowe podglądy i trzy nieaktywne zapowiedzi, niezależne przełączanie 1–5. Robocze opisy: obserwacja, analiza właściwości, pomiary energii, porównanie rezonansu, zaawansowane badania. Nie wdrażano nowych mechanik, parametrów, odblokowań, kosztów ani zmian w systemie rodzin/rezonansu, zapisach lub Supabase.
 - Marcin polecił bardziej różnicować pomieszczenia: od Hydroponiki odrębna geometria, położenie i wygląd drzwi, inny kadr, bez kopiowania układu poprzednich modułów. W obrębie jednego modułu zachować spójną ciągłość architektury 1–5.
 - Testy Node: 15 ścieżek grafik, niezależność poziomów, reset przy zmianie postaci, blokada nieaktywnych modułów i zakupu, brak mutacji zapisu. Regresje poprzednich ekranów sprawdzone. Ocena kadrów i responsywności po synchronizacji i Ctrl+F5. Kolejno Hydroponika.
+
+
+## 2026-12-30 — Build 281 V28.5 — Hydroponika, katalog wizualny poziomu II
+- Marcin zaakceptował pięć oddzielnych scen, w tym poprawiony poziom 4 z niskimi stołami uprawowymi wzdłuż środka hali, zachowanymi na poziomie 5. Odrębna geometria: długa hala z łukowym stropem i drzwiami w głębi po prawej. WebP 1439 × 810 w assets/bunker/rooms/hydroponics-level1…5.webp.
+- Cztery gotowe podglądy, dwie zapowiedzi; niezależne poziomy 1–5. Robocze opisy: prowizoryczne uprawy, obieg wody, zróżnicowane uprawy i filtracja, rozbudowana hala, zautomatyzowane gospodarstwo. Nie ustalono wydajności, kosztów, odblokowań ani mechanik produkcji. Brak zmian w premiach, zapisach i Supabase.
+- Testy Node: 20 ścieżek grafik, niezależność poziomów, reset po zmianie postaci, odrzucenie niedostępnych modułów oraz zakupu, brak mutacji zapisu. Regresje poprzednich ekranów sprawdzone. Ocena kadrów i responsywności po synchronizacji i Ctrl+F5. Kolejno Centrum dowodzenia: odrębna geometria i funkcja od Centrum łączności (planowanie, mapy, rozpoznanie).
