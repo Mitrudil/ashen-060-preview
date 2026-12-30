@@ -211,3 +211,17 @@
 @media(max-width:950px){.ex272-active .expedition-active-layout{grid-template-columns:minmax(160px,210px) minmax(0,1fr)}.ex272-roster{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}}
 @media(max-width:720px){.ex272-active .expedition-active-layout{grid-template-columns:1fr}.ex272-side{grid-template-columns:minmax(100px,160px) minmax(0,1fr);align-items:start}.ex272-steps{grid-template-columns:1fr}.ex272-active .expedition-active-main{gap:9px}}
 @media(max-width:390px){.ex272-side{grid-template-columns:1fr}.ex272-side .expedition-active-art{max-width:240px;justify-self:center}.ex272-meters{grid-template-columns:1fr}}
+/* V30 */
+.ex30-boss-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ex30-boss-filters button[aria-pressed=true]{border-color:#d6aa6a;color:#f5dcad;background:#382c1b}
+.ex271-history-row>*{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.ex271-history-result small{white-space:normal;line-height:1.35}
+.ex271-filters [data-history-reset30]{align-self:end}
+.expedition-report .arena-health-track{height:9px}
+.expedition-report .arena-round-card>summary{min-height:44px;cursor:pointer}
+.expedition-report .arena-round-expand{font-size:13px;padding:7px 10px}
+.ex30-contribution{margin:12px 0;padding:12px;border:1px solid #625541;background:#151c20;border-radius:4px}
+.ex30-contribution>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;margin:8px 0}
+.ex30-contribution progress{grid-column:1/-1;width:100%;height:8px;accent-color:#83b79a}
+.ex30-loot{margin:9px 0;padding:8px;border:1px solid #625541}
+.ex30-loot summary{cursor:pointer}

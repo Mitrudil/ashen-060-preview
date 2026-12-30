@@ -3,10 +3,10 @@ const game=fs.readFileSync('test-build281/js/game.js','utf8');
 const range=(a,b)=>{const i=game.indexOf(a),j=game.indexOf(b,i);assert(i>=0&&j>i,a);return game.slice(i,j)};
 const inv=[{id:'gun',uid:'a',rarity:1,upgrade:0},{id:'armor',uid:'b',rarity:0,upgrade:5},{id:'armor',uid:'c',rarity:2,upgrade:2},{id:'gun',uid:'d',rarity:0,upgrade:0},{id:'baton',uid:'old',rarity:1,upgrade:0}];
 const state={inventory:structuredClone(inv),equip:{right:'a',outer:'b'},rooms:{workshop:1},credits:100000,cores:100,scrap:10000,materials:{czesci:10000,tkanina:10000,skora:10000,tworzywo:10000,elektronika:10000},workshopTestGranted:true};
-let writes=0,confirmations=0,locked=false,confirmHook=()=>true;
+let writes=0,confirmations=0,saveFails=false,locked=false,confirmHook=()=>true;
 const def=x=>x?.id==='gun'?{slot:'hand1'}:x?.id==='armor'?{slot:'outer'}:undefined;
 const statsOf=x=>{const d=def(x);return d?{...d,name:x.id,upgrade:x.upgrade,min:10+x.upgrade,max:20+x.upgrade,armor:2+x.upgrade}:null};
-const ctx={state,document:{addEventListener(){},querySelector(){return null}},window:{Ashen060Quality:{NEW:['Zwykły','Rzadki','Epicki'],describe:x=>({label:['Zwykły','Rzadki','Epicki'][x.rarity]})}},def,statsOf,instance:uid=>ctx.state.inventory.find(x=>x.uid===uid),weaponSlot:x=>x==='hand1',slotName:x=>x,rarity:()=>({color:'#ddd'}),itemIcon:()=>'<i></i>',ashenV74RichItemName:x=>x.id,ashenV74LuckTag:()=>'',escape:x=>String(x),materialFamily:d=>d.slot==='hand1'?'gun':'cloth',materialLabels:{scrap:'Złom',czesci:'Części',tkanina:'Tkanina',skora:'Skóra'},getStock:k=>k==='scrap'?ctx.state.scrap:ctx.state.materials[k],workshopUid:null,message:'',zone255EquipmentLocked:()=>locked,confirm:()=>{confirmations++;return confirmHook()},render:()=>{},save:()=>{writes++}};
+const ctx={state,document:{addEventListener(){},querySelector(){return null}},window:{Ashen060Quality:{NEW:['Zwykły','Rzadki','Epicki'],describe:x=>({label:['Zwykły','Rzadki','Epicki'][x.rarity]})}},def,statsOf,instance:uid=>ctx.state.inventory.find(x=>x.uid===uid),weaponSlot:x=>x==='hand1',slotName:x=>x,rarity:()=>({color:'#ddd'}),itemIcon:()=>'<i></i>',ashenV74RichItemName:x=>x.id,ashenV74LuckTag:()=>'',escape:x=>String(x),materialFamily:d=>d.slot==='hand1'?'gun':'cloth',materialLabels:{scrap:'Złom',czesci:'Części',tkanina:'Tkanina',skora:'Skóra'},getStock:k=>k==='scrap'?ctx.state.scrap:ctx.state.materials[k],workshopUid:null,message:'',zone255EquipmentLocked:()=>locked,confirm:()=>{confirmations++;return confirmHook()},render:()=>{},save:()=>{if(saveFails)return false;writes++;return true}};
 vm.createContext(ctx);
 vm.runInContext(range('function roomLevel(id)','\nif(!state.rooms')+range('const WORKSHOP_COST=','function grantWorkshopTest()')+'\nglobalThis.api={workshop,workshopDiscount29,workshopAvailable29,workshopMatches29,workshopCanUpgrade29,upgradeRecipe,workshopPlan29,workshopPlanCost29,workshopStation29,applyUpgrade,filter:f=>{workshopFilter={query:"",category:"all",rarity:"all",upgrade:"all",equipped:"all",...f}}};',ctx);
 const a=ctx.api;
@@ -50,3 +50,21 @@ assert.equal(JSON.stringify(ctx.state),frozen);assert.equal(writes,1);
 const css=fs.readFileSync('test-build281/css/workshop-v29.css','utf8');
 assert(css.includes('.work-item.selected'));assert(css.includes('border-color:#c9a16a'));assert(css.includes('font-size:19px;font-weight:800'));
 console.log('PASS V29.1: five limits/discounts, legacy gear, no costs on rejection, plan, filters, visible selection, stale confirmation, lock.');
+
+// V30: serial transaction matches step-by-step costs; cancellation, lock, insufficient funds, stale conditions and max level.
+ctx.state.rooms.workshop=5;a.filter({});confirmHook=()=>true;
+const serial=ctx.state.inventory.find(x=>x.uid==='d');const cost=a.workshopPlan29(serial,5),before=structuredClone(ctx.state),priorWrites=writes;
+assert(a.workshopStation29(serial).includes('data-workshop-target="5"'));
+assert(a.workshopStation29(serial).includes('po zniżce 20%'));
+assert(a.workshopStation29(serial).includes('w30-old-cost'));
+ctx.state.credits=0;a.filter({afford:'yes'});assert.equal(a.workshopAvailable29().filter(a.workshopMatches29).length,0);a.applyUpgrade('d',5);assert.equal(serial.upgrade,0);
+ctx.state.credits=before.credits;assert(a.workshopMatches29(serial));a.filter({});locked=true;a.applyUpgrade('d',5);locked=false;assert.equal(serial.upgrade,0);
+confirmHook=()=>false;a.applyUpgrade('d',5);assert.equal(serial.upgrade,0);
+confirmHook=()=>{ctx.state.rooms.workshop=4;return true};a.applyUpgrade('d',5);assert.equal(serial.upgrade,0);ctx.state.rooms.workshop=5;
+confirmHook=()=>true;a.applyUpgrade('d',6);assert.equal(serial.upgrade,0);assert.equal(writes,priorWrites);
+a.applyUpgrade('d',5);assert.equal(serial.upgrade,5);assert.equal(writes,priorWrites+1);assert.equal(ctx.state.credits,before.credits-cost.credits);assert.equal(ctx.state.cores,before.cores-cost.cores);assert.equal(ctx.state.scrap,before.scrap-cost.materials.scrap);
+for(const [k,v] of Object.entries(cost.materials))if(k!=='scrap')assert.equal(ctx.state.materials[k],before.materials[k]-v);
+a.applyUpgrade('d',5);assert.equal(writes,priorWrites+1);
+console.log('PASS V30: serial purchase and full cost, rejection, stale price, discount and affordability.');
+
+const testRollback=ctx.state.inventory.find(x=>x.uid==='c');const rollbackSnapshot=JSON.stringify(ctx.state);saveFails=true;a.applyUpgrade('c',5);saveFails=false;assert.equal(JSON.stringify(ctx.state),rollbackSnapshot);assert.match(ctx.message,/Koszty cofnięte/);

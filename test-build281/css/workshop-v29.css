@@ -57,3 +57,11 @@
 }
 .w29 .w291-plan-stats{margin:12px 0 14px;}
 .w29 .w291-plan-stats .workshop-preview-heading{margin:0 0 6px;}
+/* V30 */
+.w29 .w30-item-status{display:grid;justify-items:end;gap:4px;flex-shrink:0}
+.w29 .w30-equipped{color:#8fbd9d;font-size:11px}
+.w29 .w30-old-cost{color:#a7a5a0;font-weight:400;margin-right:5px}
+.w29 .w29-plan{margin-top:12px;padding:12px}
+.w29 .w291-plan-stats{margin:8px 0}
+.w29 .w29-plan .workshop-upgrade-button{margin-top:9px}
+.w29 .work-cost strong{white-space:normal;text-align:right}

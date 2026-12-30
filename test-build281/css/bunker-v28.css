@@ -69,3 +69,12 @@
 .b282-levels{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 12px}
 .b282-levels button{flex:1 1 92px}
 .b28-screen .bunker-level-two .bunker-cutaway{margin-top:12px}
+/* V30 — normalny widok gracza, bez przyszłych etapów */
+.b281-page .b30-locked-room .b282-art{filter:grayscale(1) brightness(.65)}
+.b281-page .b30-bonuses{padding:10px 12px;border:1px solid #625541;border-radius:4px;margin:12px 0;background:#141a1d}
+.b281-page .b30-bonuses summary{cursor:pointer;color:#dbc294;font-weight:700;padding:5px}
+.b281-page .b30-bonuses>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px}
+.b281-page .b30-bonuses section{display:grid;gap:4px;padding:8px;border:1px solid #444949}
+.b281-page .b30-bonuses small{color:#a6c4b5}
+.b281-page [data-bunker-grid30]{margin-left:auto}
+.b281-page .bunker-focused-head{flex-wrap:wrap;gap:8px}
