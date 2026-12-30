@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-30 — Build 281 V30 (Ekspedycje, Kryjówka i Warsztat — przegląd). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-30 — Build 281 V31 (Magazyn Schronu 17). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -85,7 +85,7 @@
 - V29.1: ramki wierszy i złoty wybór, nagłówki zgodne z Frakcjami/Ekspedycjami; kalkulator pokazuje bieżący → docelowy pancerz albo obrażenia min./maks. z rzeczywistej funkcji statystyk, bez zakupu.
 - **Odkrywanie Kryjówki (ZATWIERDZONE 30.12):** grafika tylko obecnego poziomu, dla zablokowanego pokoju wyszarzona wersja poziomu 1; następny etap opisany przez bonus, bez jego ilustracji. II piętro wymaga rozbudowania wszystkich sześciu pomieszczeń I do progu z balansu (roboczo 3, rozważyć 2/4). Zastępuje wcześniejszą propozycję swobodnego wizualnego podglądu oraz braku wymogu rozwoju pierwszego piętra. Nie wdrożono.
 - Sypialnia: 5 różnych, stylistycznie zgodnych z ASHEN ilustracji; unikać powtarzalnych kadrów i identycznego ustawienia łóżka.
-- Magazyn: niedawne poprawki kafelków i teł; szczegółowy stan po V63 wymaga inspekcji.
+- Magazyn V31: zwięzły nagłówek rzeczywistego poziomu i premii, 11 istniejących ilustracji w grupach 2/6/3, liczniki artefaktów i skrót do Ekwipunku. Bez limitów lub zmian mechanik; test wizualny po synchronizacji.
 - Kafelek „Materiały testowe” przeznaczony do usunięcia (decyzja użytkownika).
 - Handel: rozważano jednego lub kilku handlarzy zamiast bezsensownego sklepu z samymi zwykłymi przedmiotami. Mechanika **nie jest jeszcze zatwierdzona**.
 - Do decyzji: magazyn artefaktów w Kryjówce czy wyłącznie w Ekwipunku.
@@ -1344,3 +1344,11 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 - Kryjówka: zwykły widok I tylko rzeczywiste grafiki i aktywna/następna premia, II nieodblokowane szare sceny etapu 1; przycisk Wróć do pomieszczeń, zwijana lista rzeczywistych premii, istniejące skróty. Symulator dostępny przez Narzędzia testowe > Otwórz symulator Kryjówki, oddzielny stan pamięci powiązany z aktywnym obiektem postaci, wyłączenie/reset, bez zapisu. Brak wdrożenia nowych poziomów/bonusów II i nieustalonego progu. W publicznym buildzie nadal koniecznie przenieść przyszłe grafiki z publicznego hostingu do prywatnego magazynu z kontrolą serwerową; samo UI NIE chroni URL. Nie zmieniano grafik.
 - Warsztat: rzeczywisty slot według UID w state.equip (nie tylko typ bazowy), kategorii akcesoriów niezałożonych bez numeru, odznaka Założony, statystyki i zajętość gniazd. Rabat pokazany przed/po (kredyty/materiały, bez rdzeni), niezależny filtr dostępności następnego etapu. Plan od poziomu 3 pozwala na zakup do rzeczywistego limitu, jedna potwierdzana operacja sumująca dokładnie wszystkie receptury; kontrola blokady, kosztów, UID, stanu przedmiotu i poziomu Warsztatu przed i po potwierdzeniu, jedno zapisanie, cofnięcie kosztów i ulepszenia przy błędzie zapisu lokalnego. Brak zmian receptur, jakości, setów, rezonansu, balansu i danych użytkownika.
 - Testy Node: dziewięć plików regresji, w tym normalny/testowy widok bez mutacji, 30 grafik w trybie testowym, nowy filtr raportów/bossów and reset, syntetyczny raport #53 z sumami PŻ i procentem wkładu, seryjny zakup, odmowy i rollback przy błędzie zapisu. Brak testu wizualnego w prawdziwej przeglądarce i testu online na realnej postaci. Po synchronizacji i Ctrl+F5 sprawdzić trzy zakładki; następnie Magazyn. Nie zmieniano Supabase ani zapisów postaci.
+
+
+## 2026-12-30 — Build 281 V31 — Magazyn Schronu 17
+- Marcin zaakceptował uproszczenie ekranu po analizie trzech zrzutów. Nagłówek na wzór Warsztatu pokazuje rzeczywisty poziom pomieszczenia, jego istniejącą scenę 1–5 i rzeczywistą premię do rozkładania (+0/10/20/30/40%). Zasady handlu i odzysku przeniesione pod przycisk i; usunięto puste pole, powtórzenia i ogólnikowe opisy.
+- Zachowano wszystkie 11 ilustracji oraz metalowe ramki. Dwie większe karty rdzeni i schematów; jedna grupa sześciu materiałów technicznych/użytkowych, trzy zasoby bytowe; na szerokim ekranie 3 kolumny zwykłych kart, na węższym 2 lub 1. Karty specjalne zachowują opis przeznaczenia.
+- Artefakty: licznik posiadanych, osadzonych i wolnych z tego samego state.artifactStock, bez powielania listy. Przeglądaj artefakty prowadzi do istniejącego Ekwipunku z filtrem wszystkich artefaktów, resetuje kryteria widoku (nie dane) i przewija do filtrów poza samouczkiem. Zachowano reguły dostępu; brak operacji na przedmiotach. Usunięto nieużywaną funkcję listy Magazynu, rezonans nadal w Ekwipunku.
+- Nie wprowadzano limitów pojemności, nowych kosztów, zmian odzysku, balansowania, zapisów ani Supabase. Docelowy prywatny magazyn grafik etapów nadal do wdrożenia.
+- Node: 10 plików regresji przeszło, w tym storage-v31 (5 poziomów i premii, wszystkie 11 zasobów, liczniki, reset filtrów, brak mutacji, kontrola ścieżki obsługi i CSS). Pięć istniejących grafik pomieszczenia 1–5 potwierdzono w repozytorium. Ocena kadrów, realnego przewijania i responsywności w przeglądarce do wykonania po synchronizacji i Ctrl+F5 (brak binarium Chromium). Następnie Handlarze.

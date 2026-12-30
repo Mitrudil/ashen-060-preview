@@ -4973,11 +4973,6 @@ function artifactFamilyProgressPanel(expanded=false,modal=false){
  }).join('');
  return `<details class="ashen-060-in-item" ${expanded?'open':''} style="margin:12px 0"><summary><strong>◈ Kolekcja artefaktów — 8 rodzin / 48 artefaktów</strong></summary><p class="small muted">Każdy z 48 artefaktów ma unikatową nazwę i rodzinę. Progi rezonansu: 3 i 6 egzemplarzy tej samej rodziny (także identycznych) osadzonych w aktualnie założonym wyposażeniu. Premie rezonansu są testowo aktywne tylko w lokalnych walkach PvE 0.6. PvP i łupy pozostają bez zmian, Nomadyczny nadal tylko w podglądzie.</p>${html}</details>`;
 }
-function artifactStockPanel(){
- const stock=state.artifactStock||[],free=stock.filter(x=>!x.socketItemUid),used=stock.length-free.length;
- const entries=stock.map(x=>`<div class="ashen-socket-lab-row"><button type="button" class="ashen-artifact-stock-entry item-view-name" data-artifact-stock-open="${escape(x.uid)}">${artifactArtMarkup(x.name)}<span>${escape(x.name)} · moc ${window.AshenZone106Power?.tier(x.powerTier)||1}/6</span></button><span class="small muted">${x.socketItemUid?'Osadzony':artifactCatalogName(x.name)?'Gotowy do osadzenia':'Zachowany · oczekuje na zgodny efekt'}</span></div>`).join('');
- return `<section class="panel section" aria-label="Magazyn artefaktów"><h3>✧ Magazyn artefaktów</h3><p class="small muted">Posiadane: ${stock.length} · wolne: ${free.length} · osadzone: ${used}. Stare egzemplarze zachowują pełne dane, ale bez zgodnego efektu nie można ich automatycznie osadzić. Rezonans rodziny liczy tylko artefakty osadzone w założonych przedmiotach.</p>${entries||'<p class="muted small">Magazyn jest pusty. Nowe artefakty będą znajdowane w Strefie Anomalii.</p>'}${artifactFamilyProgressPanel()}</section>`;
-}
 function grantArtifactTestPack(){
  if(state.artifactTestPack237)throw Error('Próbny przydział został już wykorzystany.');
  if(state.mission)throw Error('Nie można odbierać artefaktów podczas wyprawy.');
@@ -5521,45 +5516,51 @@ function ashenMerchantView(){
 function storage(){
  const storageLevel=roomLevel('storage'), salvageBonus=(storageLevel-1)*10;
  const resources=[
-  {id:'scrap',label:'Złom',source:'./assets/storage-v3/scrap.webp',fallback:'./assets/ui/resources/scrap.webp',group:'technical',note:'Podstawowy surowiec do prac i napraw.'},
-  {id:'czesci',label:'Części mechaniczne',source:'./assets/storage-v3/parts.webp',fallback:'./assets/ui/resources/parts.webp',group:'technical',note:'Elementy maszyn, broni i wyposażenia.'},
-  {id:'tworzywo',label:'Chemikalia',source:'./assets/storage-v3/chemicals.webp',fallback:'./assets/ui/resources/polymer.webp',group:'technical',note:'Materiał stosowany w ulepszeniach.'},
-  {id:'elektronika',label:'Elektronika',source:'./assets/storage-v3/electronics.webp',fallback:'./assets/ui/resources/electronics.webp',group:'technical',note:'Układy i podzespoły elektroniczne.'},
-  {id:'tkanina',label:'Tkanina',source:'./assets/storage-v3/fabric.webp',fallback:'./assets/ui/resources/fabric.webp',group:'utility',note:'Materiał do elementów ubioru.'},
-  {id:'skora',label:'Skóra',source:'./assets/storage-v3/leather.webp',fallback:'./assets/ui/resources/leather.webp',group:'utility',note:'Wytrzymały materiał użytkowy.'},
-  {id:'food',label:'Żywność',source:'./assets/storage-v3/food.webp',fallback:'./assets/ui/resources/food.webp',group:'survival',note:'Zapasy bytowe schronu.'},
-  {id:'water',label:'Czysta woda',source:'./assets/storage-v3/water.webp',fallback:'./assets/ui/resources/water.webp',group:'survival',note:'Zapas bezpiecznej wody.'},
-  {id:'medical',label:'Zaopatrzenie medyczne',source:'./assets/storage-v3/medical.webp',fallback:'./assets/ui/resources/medical.webp',group:'survival',note:'Materiały na potrzeby przetrwania.'}
+  {id:'scrap',label:'Złom',source:'./assets/storage-v3/scrap.webp',fallback:'./assets/ui/resources/scrap.webp',group:'technical'},
+  {id:'czesci',label:'Części mechaniczne',source:'./assets/storage-v3/parts.webp',fallback:'./assets/ui/resources/parts.webp',group:'technical'},
+  {id:'tworzywo',label:'Chemikalia',source:'./assets/storage-v3/chemicals.webp',fallback:'./assets/ui/resources/polymer.webp',group:'technical'},
+  {id:'elektronika',label:'Elektronika',source:'./assets/storage-v3/electronics.webp',fallback:'./assets/ui/resources/electronics.webp',group:'technical'},
+  {id:'tkanina',label:'Tkanina',source:'./assets/storage-v3/fabric.webp',fallback:'./assets/ui/resources/fabric.webp',group:'utility'},
+  {id:'skora',label:'Skóra',source:'./assets/storage-v3/leather.webp',fallback:'./assets/ui/resources/leather.webp',group:'utility'},
+  {id:'food',label:'Żywność',source:'./assets/storage-v3/food.webp',fallback:'./assets/ui/resources/food.webp',group:'survival'},
+  {id:'water',label:'Czysta woda',source:'./assets/storage-v3/water.webp',fallback:'./assets/ui/resources/water.webp',group:'survival'},
+  {id:'medical',label:'Zaopatrzenie medyczne',source:'./assets/storage-v3/medical.webp',fallback:'./assets/ui/resources/medical.webp',group:'survival'}
  ];
  const special=[
   {id:'cores',label:'Rdzenie technologiczne',source:'./assets/storage-v3/core.webp',fallback:'./assets/ui/resources/cores.webp',value:state.cores||0,note:'Rzadkie elementy używane przy zaawansowanym ulepszaniu wyposażenia.'},
   {id:'schematics',label:'Schematy przedwojenne',source:'./assets/storage-v3/schematics.webp',fallback:'./assets/ui/resources/schematics.webp',value:state.schematics||0,note:'Odnalezione projekty zachowane na przyszłe receptury.'}
  ];
  const fmt=n=>Number(n||0).toLocaleString('pl-PL');
- const card=x=>'<article class="ashen-storage-card" data-storage-resource="'+x.id+'"><div class="ashen-storage-resource-art"><img loading="lazy" decoding="async" src="'+x.source+'" data-storage-fallback="'+x.fallback+'" alt=""></div><div class="ashen-storage-resource-copy"><h4>'+escape(x.label)+'</h4><strong class="ashen-storage-number">'+fmt(getStock(x.id))+'</strong><p>'+escape(x.note)+'</p></div></article>';
- const specialCard=x=>'<article class="ashen-storage-card ashen-storage-special-card"><div class="ashen-storage-resource-art"><img loading="lazy" decoding="async" src="'+x.source+'" data-storage-fallback="'+x.fallback+'" alt=""></div><div class="ashen-storage-resource-copy"><h4>'+escape(x.label)+'</h4><strong class="ashen-storage-number">'+fmt(x.value)+'</strong><p>'+escape(x.note)+'</p></div></article>';
- const group=(id,title,sub)=>'<section class="ashen-storage-group"><div class="ashen-storage-group-title"><h3>'+title+'</h3><span>'+sub+'</span></div><div class="ashen-storage-resource-grid">'+resources.filter(x=>x.group===id).map(card).join('')+'</div></section>';
- const artifacts=artifactStockPanel();
- const stock=state.artifactStock||[],artifactFree=stock.filter(x=>!x.socketItemUid).length;
-
+ const card=(x,isSpecial=false)=>`<article class="s31-card s31-frame${isSpecial?' s31-special-card':''}" data-storage-resource="${x.id}"><div class="s31-art"><img loading="lazy" decoding="async" src="${x.source}" data-storage-fallback="${x.fallback}" alt=""></div><div class="s31-copy"><h4>${escape(x.label)}</h4><strong class="s31-number">${fmt(isSpecial?x.value:getStock(x.id))}</strong>${isSpecial?'<p>'+escape(x.note)+'</p>':''}</div></article>`;
+ const group=(id,title,entries,isSpecial=false)=>`<section class="s31-group" aria-labelledby="s31-${id}"><h3 id="s31-${id}">${title}</h3><div class="s31-grid${isSpecial?' s31-grid-special':''}">${entries.map(x=>card(x,isSpecial)).join('')}</div></section>`;
+ const stock=Array.isArray(state.artifactStock)?state.artifactStock:[],artifactFree=stock.filter(x=>!x.socketItemUid).length;
  return section('Magazyn Schronu 17',`
- <div class="ashen-storage-v1 ashen-storage-premium">
-  <header class="ashen-storage-hero">
-   <div class="ashen-storage-hero-copy"><span class="ashen-storage-kicker">SCHRON 17 · ZAPASY OCALAŁYCH</span><h2>Magazyn Schronu 17</h2><p>Centralne zapasy surowców, materiałów i zasobów potrzebnych do przetrwania oraz rozwoju wyposażenia.</p></div>
-  </header>
-  <div class="ashen-storage-status">
-   <div class="ashen-storage-status-part"><img src="./assets/emblems-v26/storage.webp" alt=""><div><small>MAGAZYN W KRYJÓWCE</small><strong>Poziom ${storageLevel} / 5</strong></div></div>
-   <div class="ashen-storage-status-part"><img src="./assets/ui/resources/parts.webp" alt=""><div><small>BONUS DO ODZYSKU MATERIAŁÓW</small><strong class="ashen-storage-bonus">+${salvageBonus}%</strong></div></div>
+ <div class="ashen-storage-v1 s31">
+  <div class="s31-header-wrap">
+   <header class="s31-hero s31-frame">
+    <img class="s31-header-art" src="./assets/bunker/rooms/storage-level${storageLevel}.webp" alt="">
+    <div class="s31-hero-copy"><h2>Magazyn Schronu 17</h2><p>Poziom ${storageLevel}/5 · Odzysk materiałów <strong>+${salvageBonus}%</strong></p></div>
+   </header>
+   <details class="s31-help"><summary aria-label="Informacje o magazynie" title="Informacje o magazynie">i</summary><div class="s31-help-body s31-frame"><h3>Magazyn i odzysk</h3><p>Poziom magazynu w Kryjówce zwiększa ilość materiałów otrzymywanych za rozkładanie przedmiotów. Aktualna premia: <strong>+${salvageBonus}%</strong>.</p><p>Sprzedaż daje kredyty, a rozkładanie materiały zależne od kategorii i jakości przedmiotu. Obie czynności wykonujesz w Ekwipunku. Założone i zabezpieczone przedmioty podlegają ograniczeniom.</p></div></details>
   </div>
-  <section class="ashen-storage-group ashen-storage-featured"><div class="ashen-storage-group-title"><h3>Zasoby specjalne</h3><span>Rzadkie znaleziska</span></div><div class="ashen-storage-special-grid">${special.map(specialCard).join('')}</div></section>
-  ${group('technical','Materiały techniczne','Surowce i podzespoły')}
-  <div class="ashen-storage-paired-groups">${group('utility','Materiały użytkowe','Ubrania i wyposażenie')}${group('survival','Zasoby bytowe','Przetrwanie schronu')}</div>
-  <div class="ashen-storage-bottom">
-   <section class="ashen-storage-artifacts"><div class="ashen-storage-bottom-heading"><img src="./assets/storage-v2/storage-artifact.webp" data-storage-fallback="./assets/ui/resources/cores.webp" alt=""><h3>Magazyn artefaktów</h3></div><div class="ashen-storage-artifact-summary"><span>Posiadane <strong>${stock.length}</strong></span><span>Osadzone <strong>${stock.length-artifactFree}</strong></span><span>Wolne <strong>${artifactFree}</strong></span></div><details class="ashen-storage-artifact-details"><summary>Przeglądaj artefakty</summary>${artifacts}</details></section>
-   <section class="ashen-storage-rules"><div class="ashen-storage-bottom-heading"><img src="./assets/ui/resources/scrap.webp" alt=""><h3>Handel i odzysk</h3></div><p>Sprzedaż niepotrzebnych przedmiotów zapewnia kredyty. Rozkładanie zwraca materiały zależne od kategorii i jakości przedmiotu.</p><p>Wyposażone i zabezpieczone przedmioty podlegają ograniczeniom. Zarządzanie przedmiotami odbywa się w Ekwipunku.</p><p class="ashen-storage-rules-bonus">Twój bonus do odzysku: <strong>+${salvageBonus}%</strong></p></section>
-   
-  </div>
+  ${group('special','Zasoby specjalne',special,true)}
+  ${group('materials','Materiały',resources.filter(x=>x.group!=='survival'))}
+  ${group('survival','Zasoby bytowe',resources.filter(x=>x.group==='survival'))}
+  <section class="s31-artifacts s31-frame" aria-label="Magazyn artefaktów">
+   <div class="s31-artifact-heading"><img src="./assets/storage-v2/storage-artifact.webp" data-storage-fallback="./assets/ui/resources/cores.webp" alt=""><h3>Artefakty</h3></div>
+   <div class="s31-counts"><span>Posiadane <strong>${stock.length}</strong></span><span>Osadzone <strong>${stock.length-artifactFree}</strong></span><span>Wolne <strong>${artifactFree}</strong></span></div>
+   <button type="button" class="s31-artifact-link" data-storage-artifacts31>Przeglądaj artefakty</button>
+  </section>
  </div>`);
+}
+function storageOpenArtifacts31(){
+ if(page!=='storage'||!state.created||state.storyOrigin&&!state.storyIntroSeen||!tutorialPageAllowed('inventory'))return;
+ arenaReportOpen=null;ashenTourDeferred=null;
+ setPage('inventory');
+ if(page!=='inventory')return;
+ invGroup='artifacts';invFilter='artifacts-all';inventoryQuality=inventoryFamily='all';inventorySearchQuery='';inventoryStatusFilter='all';inventoryPreSelectionView=null;inventoryPage=1;inventoryCriteria='';
+ message='';render();
+ if(!tutorialActive())document.querySelector('.inventory-controls-panel')?.scrollIntoView({block:'start'});
 }
 
 // Wersja 0.1.13: warsztat bez ryzyka porażki, koszt każdej kolejnej operacji rośnie.
@@ -7498,6 +7499,7 @@ if(b.hasAttribute('data-preset-rename')||b.hasAttribute('data-preset-save')||b.h
   if(action==='rename')equipmentPresetRename(i);else if(action==='save')equipmentPresetSave(i);else if(action==='load')equipmentPresetLoad(i);else equipmentPresetClear(i);
  }catch(err){message=err.message;render()}return;
 }
+if(b.hasAttribute('data-storage-artifacts31')){storageOpenArtifacts31();return}
 if(b.dataset.inventoryStatusReset!==undefined){invGroup=invFilter=inventoryQuality=inventoryFamily='all';inventorySearchQuery='';inventoryStatusFilter='all';inventoryPreSelectionView=null;render();return}if(b.dataset.invGroup){const groups={all:'all',sockets:'socketed',weapons:'weapons-all',clothing:'clothing-all',accessories:'accessories-all',artifacts:'artifacts-all'};if(Object.prototype.hasOwnProperty.call(groups,b.dataset.invGroup)){invGroup=b.dataset.invGroup;invFilter=groups[invGroup];inventoryFamily='all';
  if(invGroup==='artifacts'){
   inventoryQuality='all';
