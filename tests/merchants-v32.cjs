@@ -36,3 +36,43 @@ assert.equal(price('broker',items[9],1,'suffix',1),price('broker',items[9],1,'su
 state().armorer.level=1;time+=3*86400000;m=offer('armorer');credits=st.credits;saveOk=false;upgrade('armorer');assert.equal(m.level,1);assert.equal(st.credits,credits);
 assert.ok(src.includes('data-merchant-stamp=')&&src.includes('data-merchant-refresh'));
 console.log('V32: 2700 rotacji, limity jakości/gniazd, zakup, blokada, przeterminowanie, zachowanie dostawy, rollback i migracja schematów OK');
+
+// V32.1 — real UI rendering with synthetic data; no reroll or extra mutation.
+Object.assign(sandbox,{
+ escape:v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),
+ fmt17:n=>String(n),def:inst=>sandbox.item(inst.id),categoryOf:()=> 'weapon',
+ findModifier:(defs,id)=>defs.find(d=>d.id===id),
+ prefixDefs:[{id:'pweapon',name:'Precyzyjny'}],suffixDefs:[{id:'sweapon',name:'Strażnika'}],
+ ashenV52Glyph:(mod,kind)=>'<img data-test-glyph="'+kind+'" alt="">',
+ artifactSocketVisuals:inst=>inst.socketCapacity?'<span class="ashen-socket-symbol empty">◇</span>':'',
+ itemIcon:()=>'<div class="iconbox"></div>',rarity:inst=>({color:'#aaa',name:['Zwykły','Rzadki','Epicki'][inst.rarity]}),
+ ashenV74RichItemName:inst=>'<span>'+inst.id+'</span>',section:(_,body)=>body,
+ merchantArtFiles:{scrapper:Array(5).fill('scrapper.webp'),armorer:Array(5).fill('armorer.webp'),broker:Array(5).fill('broker.webp')},
+ materialLabels:Object.fromEntries(sandbox.materialKeys.map(id=>[id,id]))
+});
+vm.runInContext(src.slice(src.indexOf('function shopClock17('),src.indexOf('function storage()')),sandbox);
+saveOk=true; state().broker.level=5; time+=3*86400000;
+m=offer('broker');
+const gear=(key,prefix,suffix,socketCapacity,sold=false)=>({key,type:'equipment',id:'i0',rarity:1,quality:'rzadki',qualitySchema:'ashen-v06',prefix,suffix,socketCapacity,price:200,sold});
+m.offers=[gear('p','pweapon',null,1),gear('s',null,'sweapon',0),gear('n',null,null,0,true)];
+vm.runInContext("ashenMerchantSelected='broker'",sandbox);
+let before=JSON.stringify(st),html=sandbox.ashenMerchantView();
+assert.equal(JSON.stringify(st),before);
+assert.match(html,/2 \/ 3 dostępnych/);
+assert.match(html,/3 z 5 przewidzianych/);
+assert.match(html,/58%/);assert.match(html,/2%/);assert.match(html,/20%/);
+assert.match(html,/każdego przedmiotu osobno/);assert.match(html,/Odśwież widok/);
+assert.match(html,/data-test-glyph="prefix"/);assert.match(html,/data-test-glyph="suffix"/);
+assert.equal((html.match(/ashen-socket-symbol empty/g)||[]).length,1);
+assert.match(html,/Kupione/);
+assert.doesNotMatch(html,/Bez gniazd|SEKTOR 17 · HANDEL|Maksymalny poziom placówki/);
+assert.doesNotMatch(html,/Broń jednoręczna|Obrażenia|Pancerz/);
+assert.equal(sandbox.merchantTraits321(preview('broker','n')),'');
+m.offers.push(gear('n2',null,null,0),gear('n3',null,null,0));
+html=sandbox.ashenMerchantView();assert.doesNotMatch(html,/przewidzianych pozycji/);
+state().scrapper.level=5;time+=3*86400000;m=offer('scrapper');vm.runInContext("ashenMerchantSelected='scrapper'",sandbox);
+html=sandbox.ashenMerchantView();assert.match(html,/9 \/ 9 dostępnych/);assert.match(html,/Masz /);assert.match(html,/kr\.\/szt\./);
+assert.doesNotMatch(html,/m321-traits/);
+state().armorer.level=2;time+=3*86400000;m=offer('armorer');vm.runInContext("ashenMerchantSelected='armorer'",sandbox);
+html=sandbox.ashenMerchantView();assert.match(html,/Następny poziom · 3\/5/);assert.match(html,/15%/);
+console.log('V32.1: ikony tylko istniejących cech, brak powielonych statystyk, liczniki i krótka dostawa, następny poziom, zakupione i bez mutacji: OK');

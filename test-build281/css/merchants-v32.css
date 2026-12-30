@@ -27,3 +27,37 @@
 .ashen-premium-shell .ashen-merchant-modal-purchase button[data-merchant-buy]:hover:not(:disabled){filter:hue-rotate(95deg) saturate(1.65) brightness(1.26)!important}
 @container(max-width:850px){.ashen-premium-shell .m32 .ashen-merchant-shop{grid-template-columns:1fr}.ashen-premium-shell .m32 .ashen-merchant-stock{grid-template-columns:1fr}}
 @container(max-width:520px){.ashen-premium-shell .m32 .ashen-merchant-tabs{grid-template-columns:1fr}.ashen-premium-shell .m32 .ashen-merchant-offer{flex-wrap:wrap}.ashen-premium-shell .m32 .ashen-merchant-offer-actions{width:100%;align-items:stretch!important}.ashen-premium-shell .m32 .ashen-merchant-offer-actions button{width:100%}}
+
+/* V32.1: jawne parametry dostawy, bez powielania statystyk przedmiotu. */
+.ashen-premium-shell .m32 .ashen-merchant-development .m321-delivery-params{display:grid;gap:0;margin:0;padding:0}
+.m32 .m321-delivery-params>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #75614640}
+.m32 .m321-delivery-params dt{font-size:13px;color:#c5cfce;min-width:0}
+.m32 .m321-delivery-params dd{margin:0;white-space:nowrap;font-size:13px;font-weight:700;color:#f1d7ae}
+.m32 .m321-delivery-params dd.rare{color:#8fbeed}
+.m32 .m321-delivery-params dd.epic{color:#c8a4ec}
+.ashen-premium-shell .m32 .ashen-merchant-development .m321-odds-note{font-size:12px;color:#aab8bb;margin:7px 0 0}
+.m32 .m321-delivery-meta{display:grid;gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid #75614680;font-size:13px}
+.m32 .m321-delivery-meta>strong{color:#f2d5a0}
+.m32 .m321-delivery-meta>span{display:flex;justify-content:space-between;gap:6px}
+.m32 .m321-next{padding:10px 0 0;margin-top:12px;border-top:1px solid #75614680}
+.m32 .m321-next>strong{color:#f1d7ae}
+.ashen-premium-shell .m32 .ashen-merchant-development .m321-next p{margin:7px 0 0;font-size:12px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-levels{margin:10px 0 12px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-scene-caption{padding:24px 24px 19px}
+.ashen-premium-shell .m32 .ashen-merchant-scene-caption h3{margin:0 0 5px}
+.ashen-premium-shell .m32 .ashen-merchant-scene-caption p{margin:0}
+.m32 .m321-traits{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0;margin-top:4px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer-rarity{align-self:center;align-items:center;min-height:26px;padding:3px 8px;font-size:12px;line-height:1.3}
+.m32 .m321-traits .ashen-mod-badges,.m32 .m321-traits .ashen-socket-line{display:inline-flex;align-items:center;gap:4px;margin:0!important}
+.m32 .m321-traits .ashen-mod-icon,.m32 .m321-traits .ashen-socket-symbol{width:32px!important;height:32px!important;flex:0 0 32px}
+.m32 .m321-traits .ashen-mod-icon svg{width:24px;height:24px}
+.m32 .m321-traits .ashen-socket-symbol.empty{opacity:1;color:#e0bd79;border-color:#bc9a65;background:#172024;font-size:24px}
+.m32 .m321-sockets{display:inline-flex;align-items:center}
+/* Zrównaj rozmiar klikanej ikony z pozostałymi, także po zakupie. */
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer-image{flex:0 0 72px;min-width:72px;min-height:72px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer-image .iconbox{width:72px;height:72px;max-width:72px;max-height:72px}
+@container(max-width:520px){
+ .ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer-image{flex:0 0 60px;min-width:60px;min-height:60px}
+ .ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer .iconbox,
+ .ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer .ashen-merchant-thumb{width:60px;height:60px;flex-basis:60px;max-width:60px;max-height:60px}
+}

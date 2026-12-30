@@ -5396,10 +5396,34 @@ const MERCHANT_RULES32={
  armorer:{counts:[4,5,6,7,8],rare:[0,0,.15,.25,.35],epic:[0,0,0,0,0],affix:[0,0,.15,.25,.35],sockets:[0,0,0,0,0]},
  broker:{counts:[3,3,4,4,5],rare:[.25,.30,.40,.50,.58],epic:[0,0,0,0,.02],affix:[.15,.20,.25,.30,.35],sockets:[0,0,.10,.15,.20]}
 };
-function merchantStock32(id,l){
- const r=MERCHANT_RULES32[id],i=l-1;
- if(id==='scrapper')return r.counts[i]+' paczek · po '+(4+3*l)+'–'+(10+3*l)+' szt.';
- return r.counts[i]+' szt. wyposażenia · '+(r.rare[i]?'rzadkie '+Math.round(r.rare[i]*100)+'%':'zwykłe')+(r.epic[i]?' · epickie '+Math.round(r.epic[i]*100)+'%':'')+(r.affix[i]?' · '+(id==='armorer'?'sufiks':'prefiks albo sufiks')+' '+Math.round(r.affix[i]*100)+'%':'')+(r.sockets[i]?' · 1 gniazdo '+Math.round(r.sockets[i]*100)+'%':' · bez gniazd');
+// V32.1: parametry dostawy wynikają z tej samej tabeli co generator.
+function merchantStockRows321(id,l){
+ const r=MERCHANT_RULES32[id],i=l-1,percent=n=>Math.round(n*100)+'%';
+ if(id==='scrapper')return [['Paczki na dostawę',r.counts[i]],['Sztuk w paczce',(4+3*l)+'–'+(10+3*l)]];
+ return [['Przedmioty na dostawę',r.counts[i]],['Rzadki przedmiot',percent(r.rare[i]),'rare'],...(id==='broker'?[['Epicki przedmiot',percent(r.epic[i]),'epic']]:[]),[id==='armorer'?'Sufiks':'Prefiks albo sufiks',percent(r.affix[i])],['Jedno gniazdo artefaktu',percent(r.sockets[i])]];
+}
+function merchantStockRowsHtml321(id,l){
+ return '<dl class="m321-delivery-params">'+merchantStockRows321(id,l).map(([label,value,tone])=>`<div><dt>${escape(label)}</dt><dd class="${tone||''}">${escape(String(value))}</dd></div>`).join('')+'</dl>';
+}
+function merchantVisibleOffers321(id,m){
+ return m.offers.filter(o=>merchantOfferAllowed32(id,o));
+}
+function merchantDeliveryNote321(id,m){
+ const expected=MERCHANT_RULES32[id].counts[m.deliveryLevel-1],actual=merchantVisibleOffers321(id,m).length;
+ return [m.deliveryLevel!==m.level?'Korzyści z rozbudowy od następnej dostawy.':'',actual<expected?'Bieżąca dostawa ma '+actual+' z '+expected+' przewidzianych pozycji. Nie uzupełniamy jej przed terminem.':''].filter(Boolean).map(t=>'<p class="m32-note">'+escape(t)+'</p>').join('');
+}
+// Ikony z Ekwipunku, tylko obecne cechy; parametry w pełnym podglądzie.
+function merchantTraits321(inst){
+ if(!inst)return '';
+ const d=def(inst),badges=[['prefix',inst.prefix,prefixDefs,'Prefiks'],['suffix',inst.suffix,suffixDefs,'Sufiks']].map(([kind,id,defs,label])=>{
+  const mod=id&&findModifier(defs,id);
+  if(!mod)return '';
+  const title=label+': '+mod.name;
+  return `<span class="ashen-mod-icon ${kind} ${categoryOf(d||{})}" role="img" aria-label="${escape(title)}" title="${escape(title)}">${ashenV52Glyph(mod,kind)}</span>`;
+ }).join('');
+ const capacity=inst.socketCapacity||0;
+ const sockets=capacity?'<span class="m321-sockets" title="Puste gniazda artefaktów: '+capacity+'">'+artifactSocketVisuals(inst)+'</span>':'';
+ return (badges?'<span class="ashen-mod-badges">'+badges+'</span>':'')+sockets;
 }
 function merchantPrice32(id,d,q,affix,socket){
  const base=window.Ashen060BaseCatalog.entries().find(x=>(x.matchStatus==='missing'?x.modernId:x.legacyId)===d.id);
@@ -5512,7 +5536,9 @@ setInterval(()=>document.querySelectorAll('[data-u17-delivery]').forEach(el=>{
 }),30000);
 function shopInfo17(id,m){
  const end=(m.cycle+1)*(id==='broker'?3:1)*86400000;
- return `<div class="u17-market"><span>${merchantStock32(id,m.level)}</span><strong data-u17-delivery="${end}">${shopClock17(end)}</strong><span>Saldo · ${fmt17(state.credits)} kr.</span></div>${m.deliveryLevel!==m.level?'<p class="m32-note">Nowe możliwości od następnej dostawy.</p>':''}${m.level<5?`<p><strong>Poziom ${m.level+1}:</strong> ${merchantStock32(id,m.level+1)}<br><small>Aktualna dostawa pozostaje bez zmian.</small></p>`:''}`;
+ return merchantStockRowsHtml321(id,m.level)+(id==='scrapper'?'':'<p class="m321-odds-note">Szanse dotyczą każdego przedmiotu osobno.</p>')+
+ `<div class="m321-delivery-meta"><strong data-u17-delivery="${end}">${shopClock17(end)}</strong><span>Saldo <strong>${fmt17(state.credits)} kr.</strong></span></div>`+merchantDeliveryNote321(id,m)+
+ (m.level<5?`<div class="m321-next"><strong>Następny poziom · ${m.level+1}/5</strong>${merchantStockRowsHtml321(id,m.level+1)}<p class="small muted">Aktualna dostawa pozostaje bez zmian.</p></div>`:'');
 }
 document.addEventListener('keydown',e=>{
  if(e.target.matches?.('[data-companion-preview]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}
@@ -5520,7 +5546,8 @@ document.addEventListener('keydown',e=>{
 function ashenMerchantView(){
  const shops=ashenMerchantState(),id=ashenMerchantSelected,cfg=ASHEN_MERCHANTS[id],m=ashenMerchantOffer(id);
  const tabs=Object.entries(ASHEN_MERCHANTS).map(([k,v])=>'<button type="button" class="ashen-merchant-tab '+(k===id?'active':'')+'" aria-pressed="'+(k===id)+'" data-merchant-select="'+k+'"><img src="./assets/merchants-v1/'+merchantArtFiles[k][shops[k].level-1]+'" alt=""><span>'+escape(v.name)+'</span><small>Poziom '+shops[k].level+' / 5</small></button>').join('');
- const offers=m.offers.filter(o=>merchantOfferAllowed32(id,o)).map(o=>{
+ const visibleOffers=merchantVisibleOffers321(id,m);
+ const offers=visibleOffers.map(o=>{
   const label=o.type==='material'?materialLabels[o.id]+' × '+o.quantity:item(o.id)?.name||o.id;
   const materialArts={scrap:'scrap',czesci:'parts',tworzywo:'chemicals',elektronika:'electronics',tkanina:'fabric',skora:'leather',food:'food',water:'water',medical:'medical'};
   const art=o.type==='material'?'./assets/storage-v3/'+materialArts[o.id]+'.webp':null;
@@ -5530,7 +5557,7 @@ function ashenMerchantView(){
   const stamp=' data-merchant-stamp="'+escape(merchantOfferStamp32(id,m,o))+'"';
   const viewAttrs=preview&&!o.sold?' data-merchant-view="'+id+':'+o.key+'"'+stamp+' title="Pokaż parametry i porównaj" aria-label="Podgląd: '+escape(label)+'"':'';
   const locked=preview&&zone255EquipmentLocked();
-  return '<div class="ashen-merchant-offer'+(o.sold?' m32-sold':'')+'"><div class="ashen-merchant-offer-info">'+(viewAttrs?'<button type="button" class="ashen-merchant-offer-image"'+viewAttrs+'>'+thumb+'</button>':thumb)+'<div class="ashen-merchant-offer-desc">'+(viewAttrs?'<button type="button" class="ashen-merchant-offer-title"'+viewAttrs+'>'+ashenV74RichItemName(preview)+'</button>':'<strong>'+ (preview?ashenV74RichItemName(preview):escape(label))+'</strong>')+'<small>'+(preview?escape(weaponFamilyLabel(item(o.id)))+' · '+(preview.socketCapacity?'1 gniazdo':'Bez gniazd'):'Masz '+fmt17(o.id==='scrap'?state.scrap:state.materials[o.id]||0)+' · '+fmt17(o.price/o.quantity)+' kr./szt.')+'</small>'+rarityBadge+'</div></div><div class="ashen-merchant-offer-actions"><button type="button" data-merchant-buy="'+id+':'+o.key+'"'+stamp+' '+(o.sold||locked||state.credits<o.price?'disabled':'')+'>'+(o.sold?'Wykupiono':locked?'Blokada sprzętu':(state.credits<o.price?'Brakuje '+fmt17(o.price-state.credits):'Kup · '+fmt17(o.price))+' kr.')+'</button></div></div>';
+  return '<div class="ashen-merchant-offer'+(o.sold?' m32-sold':'')+'"><div class="ashen-merchant-offer-info">'+(viewAttrs?'<button type="button" class="ashen-merchant-offer-image"'+viewAttrs+'>'+thumb+'</button>':thumb)+'<div class="ashen-merchant-offer-desc">'+(viewAttrs?'<button type="button" class="ashen-merchant-offer-title"'+viewAttrs+'>'+ashenV74RichItemName(preview)+'</button>':'<strong>'+ (preview?ashenV74RichItemName(preview):escape(label))+'</strong>')+(preview?'<div class="m321-traits">'+rarityBadge+merchantTraits321(preview)+'</div>':'<small>Masz '+fmt17(o.id==='scrap'?state.scrap:state.materials[o.id]||0)+' · '+fmt17(o.price/o.quantity)+' kr./szt.</small>')+'</div></div><div class="ashen-merchant-offer-actions"><button type="button" data-merchant-buy="'+id+':'+o.key+'"'+stamp+' '+(o.sold||locked||state.credits<o.price?'disabled':'')+'>'+(o.sold?'Kupione':locked?'Blokada sprzętu':(state.credits<o.price?'Brakuje '+fmt17(o.price-state.credits):'Kup · '+fmt17(o.price))+' kr.')+'</button></div></div>';
  }).join('');
  const previewLevel=m.level;
 
@@ -5538,7 +5565,7 @@ function ashenMerchantView(){
  const selectedArt=merchantArtFiles[id]?.[previewLevel-1]||null;
  const previewArt=selectedArt?'<img class="ashen-merchant-scene-photo" alt="" src="./assets/merchants-v1/'+selectedArt+'?v=broker-five-20261212" decoding="async">':'<div class="ashen-merchant-no-art">Ilustracja poziomu '+previewLevel+' w przygotowaniu</div>';
  const cost=m.level<5?cfg.cost[m.level]:0,scrap=Math.round(cost*.16);
- return section('Handlarze Pustkowi', '<div class="ashen-merchant-page m32"><header class="m32-header"><h2>Handlarze Pustkowi</h2><p>Każdą placówkę rozwijasz osobno. Najcenniejsze wyposażenie znajdziesz na wyprawach.</p></header><div class="ashen-merchant-tabs">'+tabs+'</div><div class="ashen-merchant-shop"><div class="ashen-merchant-scene merchant-'+id+' level-'+previewLevel+'">'+previewArt+'<div class="ashen-merchant-scene-caption"><span>SEKTOR 17 · HANDEL</span><h3>'+escape(cfg.name)+'</h3><p>'+escape(cfg.subtitle)+'</p><strong>'+escape(cfg.place[previewLevel-1])+'</strong></div></div><div class="ashen-merchant-development"><div class="ashen-merchant-development-head"><strong>Rozwój placówki</strong><span>POZIOM '+m.level+' / 5</span></div><div class="ashen-merchant-levels">'+Array.from({length:5},(_,i)=>'<span class="'+(i<m.level?'filled':'')+'"></span>').join('')+'</div>'+shopInfo17(id,m)+(m.level<5?'<button class="primary" data-merchant-upgrade="'+id+'" '+(state.credits<cost||state.scrap<scrap?'disabled':'')+'>Rozbuduj · '+cost.toLocaleString('pl-PL')+' kredytów + '+scrap+' złomu</button>':'<p class="good">Maksymalny poziom placówki.</p>')+'</div><div class="ashen-merchant-stock"><div class="m32-stock-head"><h3>Aktualna oferta · '+m.offers.filter(o=>!o.sold&&merchantOfferAllowed32(id,o)).length+' / '+m.offers.filter(o=>merchantOfferAllowed32(id,o)).length+' dostępnych</h3><button type="button" data-merchant-refresh>Odśwież</button></div><p class="small muted">'+(id==='broker'?'Nowa oferta co 72 godziny.':'Nowa oferta codziennie.')+' Każdy towar można kupić tylko raz w danej rotacji.</p>'+ (offers||'<p>Brak dostępnych pozycji w tej dostawie.</p>')+'</div></div></div>');
+ return section('Handlarze Pustkowi', '<div class="ashen-merchant-page m32"><header class="m32-header"><h2>Handlarze Pustkowi</h2><p>Każdą placówkę rozwijasz osobno. Najcenniejsze wyposażenie znajdziesz na wyprawach.</p></header><div class="ashen-merchant-tabs">'+tabs+'</div><div class="ashen-merchant-shop"><div class="ashen-merchant-scene merchant-'+id+' level-'+previewLevel+'">'+previewArt+'<div class="ashen-merchant-scene-caption"><h3>'+escape(cfg.name)+'</h3><p>'+escape(cfg.subtitle)+'</p></div></div><div class="ashen-merchant-development"><div class="ashen-merchant-development-head"><strong>Rozwój placówki</strong><span>POZIOM '+m.level+' / 5</span></div><div class="ashen-merchant-levels">'+Array.from({length:5},(_,i)=>'<span class="'+(i<m.level?'filled':'')+'"></span>').join('')+'</div>'+shopInfo17(id,m)+(m.level<5?'<button class="primary" data-merchant-upgrade="'+id+'" '+(state.credits<cost||state.scrap<scrap?'disabled':'')+'>Rozbuduj · '+cost.toLocaleString('pl-PL')+' kredytów + '+scrap+' złomu</button>':'')+'</div><div class="ashen-merchant-stock"><div class="m32-stock-head"><h3>Aktualna oferta · '+visibleOffers.filter(o=>!o.sold).length+' / '+visibleOffers.length+' dostępnych</h3><button type="button" data-merchant-refresh title="Odświeżenie widoku nie losuje towarów ponownie ani nie kosztuje kredytów.">Odśwież widok</button></div><p class="small muted">'+(id==='broker'?'Nowa oferta co 72 godziny.':'Nowa oferta codziennie.')+' Każdy towar można kupić raz w danej rotacji. Odświeżenie widoku nie losuje towarów ponownie w tej samej rotacji.</p>'+ (offers||'<p>Brak dostępnych pozycji w tej dostawie.</p>')+'</div></div></div>');
 }
 
 function storage(){
