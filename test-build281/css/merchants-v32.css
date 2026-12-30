@@ -1,0 +1,29 @@
+/* V32 — Handlarze: zachowane grafiki placówek i wspólne metalowe ramki. */
+.ashen-premium-shell .section:has(>.m32)>h2{display:none}
+.ashen-premium-shell .ashen-merchant-page.m32{gap:12px;container-type:inline-size}
+.m32 .m32-header{position:relative;padding:16px 21px;background:#1a2224;border:1px solid #67533c;border-radius:4px}
+.m32 .m32-header:after{content:'';position:absolute;inset:0;pointer-events:none;border:solid transparent;border-width:9px 11px;border-image:var(--merchant-metal) 48 69 48 69 / 9px 11px stretch}
+.ashen-premium-shell .m32 .m32-header h2{font:800 clamp(24px,3vw,34px)/1.2 system-ui,sans-serif;color:#f5dcad;margin:0 0 6px}
+.m32 .m32-header p{margin:0;color:#c4c9c1;font-size:13px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-tab{min-height:98px;justify-content:flex-end;gap:4px;padding:12px 15px!important;text-shadow:0 2px 4px #000}
+.m32 .ashen-merchant-tab img{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-2!important;pointer-events:none}
+.m32 .ashen-merchant-tab:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b1014f0,#0b101440 90%);z-index:-1;pointer-events:none}
+.ashen-premium-shell .m32 .ashen-merchant-tab.active{outline:2px solid #d5af6c;outline-offset:-3px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-scene{min-height:280px}
+.ashen-premium-shell .m32 .ashen-merchant-development{padding:18px 22px!important}
+.ashen-premium-shell .m32 .ashen-merchant-development .m32-note{color:#dfc18d}
+.m32 .m32-stock-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ashen-premium-shell .m32 .m32-stock-head h3{margin:0}
+.ashen-premium-shell .m32 .m32-stock-head button{min-height:36px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer{padding:11px 13px!important;min-height:88px}
+.ashen-premium-shell .m32 .ashen-merchant-offer .ashen-merchant-thumb,
+.ashen-premium-shell .m32 .ashen-merchant-offer .iconbox{width:72px;height:72px;flex-basis:72px}
+.ashen-premium-shell .m32 .ashen-merchant-offer .ashen-merchant-offer-title{text-align:left;overflow-wrap:anywhere;white-space:normal;line-height:1.35}
+.ashen-premium-shell .m32 .ashen-merchant-offer small{font-size:12px}
+.ashen-premium-shell .m32 .ashen-merchant-offer.m32-sold{opacity:.68}
+.ashen-premium-shell .ashen-merchant-page.m32 button[data-merchant-buy]:not(:disabled),
+.ashen-premium-shell .ashen-merchant-modal-purchase button[data-merchant-buy]:not(:disabled){border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;filter:hue-rotate(95deg) saturate(1.45) brightness(1.12)!important}
+.ashen-premium-shell .ashen-merchant-page.m32 button[data-merchant-buy]:hover:not(:disabled),
+.ashen-premium-shell .ashen-merchant-modal-purchase button[data-merchant-buy]:hover:not(:disabled){filter:hue-rotate(95deg) saturate(1.65) brightness(1.26)!important}
+@container(max-width:850px){.ashen-premium-shell .m32 .ashen-merchant-shop{grid-template-columns:1fr}.ashen-premium-shell .m32 .ashen-merchant-stock{grid-template-columns:1fr}}
+@container(max-width:520px){.ashen-premium-shell .m32 .ashen-merchant-tabs{grid-template-columns:1fr}.ashen-premium-shell .m32 .ashen-merchant-offer{flex-wrap:wrap}.ashen-premium-shell .m32 .ashen-merchant-offer-actions{width:100%;align-items:stretch!important}.ashen-premium-shell .m32 .ashen-merchant-offer-actions button{width:100%}}

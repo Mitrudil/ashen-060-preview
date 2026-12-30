@@ -5159,7 +5159,7 @@ function itemDetailContent(){if(!openItemDetail)return '';
  if(openItemDetail.kind==='artifact-stock')return artifactStockDetail(openItemDetail.id);
  if(openItemDetail.kind==='zone-artifact-report')return artifactStockDetail(null,openItemDetail.snapshot);
  const merchantPreview=openItemDetail.kind==='merchant';
- if(merchantPreview&&openItemDetail.cycle!==ashenMerchantCycle(openItemDetail.shop)){openItemDetail=null;return ''}
+ if(merchantPreview&&!merchantOfferForAction32(openItemDetail.shop,openItemDetail.key,openItemDetail.stamp)){openItemDetail=null;return ''}
  const preview=merchantPreview?ashenMerchantPreviewInstance(openItemDetail.shop,openItemDetail.key):null;
  const owned=openItemDetail.kind==='owned'?instance(openItemDetail.id):preview;
  const defn=owned?def(owned):item(openItemDetail.id);
@@ -5171,8 +5171,8 @@ function itemDetailContent(){if(!openItemDetail)return '';
  const facts=itemStats2171(o,defn,owned);
  const sets=owned&&!merchantPreview?itemSetPanel(owned):'';
  const removeOnly=wornSlot&&defn.slot!=='hand1';
- const merchantOffer=merchantPreview?ashenMerchantOffer(openItemDetail.shop).offers.find(x=>x.key===openItemDetail.key):null;
- const merchantBuyPanel=merchantOffer?'<div class="ashen-merchant-modal-purchase"><span>Oferta: '+escape(ASHEN_MERCHANTS[openItemDetail.shop].name)+' · '+merchantOffer.price.toLocaleString('pl-PL')+' kr.<br><small>'+(merchantOffer.sold?'Wykupiono':state.credits>=merchantOffer.price?'Pozostanie '+fmt17(state.credits-merchantOffer.price)+' kr.':'Brakuje '+fmt17(merchantOffer.price-state.credits)+' kr.')+'</small></span><button type="button" data-merchant-buy="'+openItemDetail.shop+':'+openItemDetail.key+'" '+(merchantOffer.sold||state.credits<merchantOffer.price?'disabled':'')+'>'+(merchantOffer.sold?'Wykupiono':'Kup przedmiot')+'</button></div>':'';
+ const merchantOffer=merchantPreview?merchantOfferForAction32(openItemDetail.shop,openItemDetail.key,openItemDetail.stamp):null;
+ const merchantBuyPanel=merchantOffer?'<div class="ashen-merchant-modal-purchase"><span>Oferta: '+escape(ASHEN_MERCHANTS[openItemDetail.shop].name)+' · '+merchantOffer.price.toLocaleString('pl-PL')+' kr.<br><small>Gniazda artefaktów: '+merchantOffer.socketCapacity+'<br>'+(merchantOffer.sold?'Wykupiono':state.credits>=merchantOffer.price?'Pozostanie '+fmt17(state.credits-merchantOffer.price)+' kr.':'Brakuje '+fmt17(merchantOffer.price-state.credits)+' kr.')+'</small></span><button type="button" data-merchant-buy="'+openItemDetail.shop+':'+openItemDetail.key+'" data-merchant-stamp="'+escape(openItemDetail.stamp)+'" '+(merchantOffer.sold||state.credits<merchantOffer.price||zone255EquipmentLocked()?'disabled':'')+'>'+(merchantOffer.sold?'Wykupiono':'Kup przedmiot')+'</button></div>':'';
  return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal item215" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><header class="heading215"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${owned?ashenV74RichItemName(owned):escape(o.name)}</h2></header><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${itemDetailImage(defn)}</div>${defn.flavor?`<p class="ashen-v34-item-flavor">${escape(defn.flavor)}</p>`:''}${owned&&!merchantPreview?itemSocketPanel(owned):''}</div><div class="ashen-item-facts">${facts}</div></div>${sets}${equipActions&&!removeOnly?`<div class="actions ashen-modal-equip-actions ashen-258-equip-first">${!wornSlot&&!merchantPreview&&owned&&itemEquipSlots(owned).length?'<button type="button" data-jump-compare>Porównaj</button>':''}${equipActions}</div>`:''}${merchantPreview&&owned?merchantEquipped17(owned):''}${merchantBuyPanel}${owned&&!merchantPreview&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}<div class="actions ashen-modal-equip-actions">${removeOnly?equipActions:''}${owned&&!merchantPreview&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
 }
 function slotChip(slot,uid){
@@ -5364,7 +5364,7 @@ document.addEventListener('error',e=>{
 const ASHEN_MERCHANTS={
  scrapper:{name:'Złomiarz',subtitle:'Handel surowcami',icon:'⚙',cost:[0,300,800,1900,4500],place:['Prowizoryczne stoisko','Skład odzysku','Punkt sortowania','Magazyn techniczny','Centrala surowców']},
  armorer:{name:'Kwatermistrz Pustkowi',subtitle:'Wyposażenie bojowe i ochronne',icon:'⚙',cost:[0,500,1400,3200,7500],place:['Prowizoryczny punkt zaopatrzenia','Punkt napraw wyposażenia','Warsztat bojowy','Zbrojownia Pustkowi','Centrum zaopatrzenia']},
- broker:{name:'Czarnorynkowy Pośrednik',subtitle:'Rzadkie znaleziska i technologie',icon:'◈',cost:[0,900,2400,5500,13000],place:['Ukryta kryjówka','Sekretny kantor','Skład kontrabandy','Bunkier handlowy','Archiwum tajemnic']}
+ broker:{name:'Czarnorynkowy Pośrednik',subtitle:'Rzadkie i specjalistyczne wyposażenie',icon:'◈',cost:[0,900,2400,5500,13000],place:['Ukryta kryjówka','Sekretny kantor','Skład kontrabandy','Bunkier handlowy','Archiwum tajemnic']}
 };
 let ashenMerchantSelected='scrapper';
 // Tymczasowy podglad artow: wylacznie UI, nie jest zapisywany w stanie postaci.
@@ -5391,81 +5391,109 @@ function ashenMerchantRng(id,cycle,level){
  for(let i=0;i<identity.length;i++)seed=Math.imul(seed^identity.charCodeAt(i),16777619)>>>0;
  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
 }
+const MERCHANT_RULES32={
+ scrapper:{counts:[4,5,6,7,9]},
+ armorer:{counts:[4,5,6,7,8],rare:[0,0,.15,.25,.35],epic:[0,0,0,0,0],affix:[0,0,.15,.25,.35],sockets:[0,0,0,0,0]},
+ broker:{counts:[3,3,4,4,5],rare:[.25,.30,.40,.50,.58],epic:[0,0,0,0,.02],affix:[.15,.20,.25,.30,.35],sockets:[0,0,.10,.15,.20]}
+};
+function merchantStock32(id,l){
+ const r=MERCHANT_RULES32[id],i=l-1;
+ if(id==='scrapper')return r.counts[i]+' paczek · po '+(4+3*l)+'–'+(10+3*l)+' szt.';
+ return r.counts[i]+' szt. wyposażenia · '+(r.rare[i]?'rzadkie '+Math.round(r.rare[i]*100)+'%':'zwykłe')+(r.epic[i]?' · epickie '+Math.round(r.epic[i]*100)+'%':'')+(r.affix[i]?' · '+(id==='armorer'?'sufiks':'prefiks albo sufiks')+' '+Math.round(r.affix[i]*100)+'%':'')+(r.sockets[i]?' · 1 gniazdo '+Math.round(r.sockets[i]*100)+'%':' · bez gniazd');
+}
+function merchantPrice32(id,d,q,affix,socket){
+ const base=window.Ashen060BaseCatalog.entries().find(x=>(x.matchStatus==='missing'?x.modernId:x.legacyId)===d.id);
+ return Math.round((id==='broker'?846:259)*(1+.075*Math.max(0,(base?.requiredLevel||1)-1))*(1+q*1.35)*(affix?1.4:1)*(socket?1.25:1));
+}
+function merchantOfferAllowed32(id,o){
+ if(o.type==='material')return id==='scrapper'&&materialKeys.includes(o.id);
+ if(o.type!=='equipment'||id==='scrapper'||!COMMON_EXPEDITION_DROPS.some(d=>d.id===o.id))return false;
+ return Number.isInteger(o.rarity)&&o.rarity>=0&&o.rarity<=(id==='broker'?2:1)&&!(o.prefix&&o.suffix)&&!(id==='armorer'&&o.prefix)&&Number.isInteger(o.socketCapacity)&&o.socketCapacity>=0&&o.socketCapacity<=(id==='broker'?1:0);
+}
 function ashenMerchantOffer(id){
  const m=ashenMerchantState()[id],cycle=ashenMerchantCycle(id);
  if(m.cycle===cycle){
-  m.offers=m.offers.filter(o=>o.type!=='equipment'||COMMON_EXPEDITION_DROPS.some(d=>d.id===o.id));
-  for(const offer of m.offers)if(offer.type==='equipment'&&offer.qualitySchema!=='ashen-v06')Object.assign(offer,modernGear185(offer));
+  if(m.offerVersion!==32){
+   const old={...m};
+   m.deliveryLevel=m.level;m.offerVersion=32;
+   m.offers=m.offers.filter(Boolean).map(o=>o.type==='equipment'?{...modernGear185(o),socketCapacity:o.socketCapacity??0}:o).filter(o=>o&& (o.sold||merchantOfferAllowed32(id,o)));
+   if(!save())Object.assign(m,old);
+  }
   return m;
  }
  const rnd=ashenMerchantRng(id,cycle,m.level);
- const offers=[];
+ const offers=[],r=MERCHANT_RULES32[id],i=m.level-1;
  if(id==='scrapper'){
   const pool=['scrap','czesci','tworzywo','elektronika','tkanina','skora','food','water','medical'];
-  const count=Math.min(pool.length,3+m.level);
-  for(let i=0;i<count;i++){
-   const k=pool.splice(Math.floor(rnd()*pool.length),1)[0];
-   const qty=4+m.level*3+Math.floor(rnd()*7);
-   offers.push({key:'s'+i,type:'material',id:k,quantity:qty,price:Math.ceil(qty*(k==='scrap'?2:k==='elektronika'?10:6)),sold:false});
+  for(let n=0;n<r.counts[i];n++){
+   const k=pool.splice(Math.floor(rnd()*pool.length),1)[0],qty=4+m.level*3+Math.floor(rnd()*7);
+   offers.push({key:'s'+n,type:'material',id:k,quantity:qty,price:Math.ceil(qty*(k==='scrap'?2:k==='elektronika'?10:6)),sold:false});
   }
  }else{
-  const catalog=COMMON_EXPEDITION_DROPS.map(row=>item(row.id)).filter(d=>itemArtUrl(d));
-  const count=id==='broker'?2+Math.ceil(m.level/2):3+m.level;
-  for(let i=0;i<count&&catalog.length;i++){
+  const catalog=COMMON_EXPEDITION_DROPS.map(row=>item(row.id)).filter(d=>d&&itemArtUrl(d));
+  for(let n=0;n<r.counts[i]&&catalog.length;n++){
    const d=catalog.splice(Math.floor(rnd()*catalog.length),1)[0];
-   const qualityCap=id==='broker'?Math.min(3,Math.floor((m.level+1)/2)):Math.min(2,Math.floor(m.level/2));
-   const rarity=window.Ashen060Quality.legacyIndex06[Math.floor(rnd()*(qualityCap+1))];
-   const isWeapon=['weapon','hand1','hand2'].includes(d.slot);
-   const family=isWeapon?'weapon':d.slot==='extra'?'accessory':'clothing';
-   // Używamy tylko istniejących rodzin modyfikatorów; nie tworzymy nowych bonusów.
-   const prefPool=newPrefixDefs.filter(a=>a.on===family);
-   const sufPool=newSuffixDefs.filter(a=>a.on===family);
-   const prefix=m.level>=3&&prefPool.length&&rnd()<(.13+m.level*.04)?prefPool[Math.floor(rnd()*prefPool.length)].id:null;
-   const suffix=m.level>=4&&sufPool.length&&rnd()<(.10+m.level*.035)?sufPool[Math.floor(rnd()*sufPool.length)].id:null;
-   const price=Math.round((id==='broker'?360:110)*(1+m.level*.45)*(1+rarity*1.35)*(prefix?1.4:1)*(suffix?1.4:1));
-   offers.push({key:'e'+i,type:'equipment',id:d.id,...window.Ashen060Quality.gearQuality(rarity),prefix,suffix,price,sold:false});
+   const roll=rnd(),rarity=roll<r.epic[i]?2:roll<r.epic[i]+r.rare[i]?1:0;
+   const family=['weapon','hand1','hand2'].includes(d.slot)?'weapon':d.slot==='extra'?'accessory':'clothing';
+   let prefix=null,suffix=null;
+   if(rnd()<r.affix[i]){
+    const usePrefix=id==='broker'&&rnd()<.5;
+    const pool=(usePrefix?newPrefixDefs:newSuffixDefs).filter(a=>a.on===family);
+    const affix=pool.length?pool[Math.floor(rnd()*pool.length)].id:null;
+    if(usePrefix)prefix=affix;else suffix=affix;
+   }
+   const socketCapacity=rnd()<r.sockets[i]?1:0;
+   const price=merchantPrice32(id,d,rarity,prefix||suffix,socketCapacity);
+   offers.push({key:'e'+n,type:'equipment',id:d.id,...window.Ashen060Quality.gearQuality(rarity),prefix,suffix,socketCapacity,price,sold:false});
   }
  }
- if(id==='broker'&&m.level>=3)offers.push({key:'scheme',type:'scheme',quantity:1+m.level-3,price:700*m.level,sold:false});
- m.offers=offers;m.cycle=cycle;save();return m;
+ const old={...m};
+ Object.assign(m,{offers,cycle,deliveryLevel:m.level,offerVersion:32});
+ if(!save())Object.assign(m,old);
+ return m;
 }
 function ashenMerchantUpgrade(id){
- const cfg=ASHEN_MERCHANTS[id],m=ashenMerchantState()[id];if(!cfg||!m)return;
+ if(!Object.hasOwn(ASHEN_MERCHANTS,id))return;
+ const cfg=ASHEN_MERCHANTS[id],m=ashenMerchantOffer(id);
+ if(m.cycle!==ashenMerchantCycle(id)||m.offerVersion!==32){message='Nie udało się zapisać aktualnej dostawy.';render();return;}
  if(m.level>=5){message='Placówka osiągnęła poziom maksymalny.';render();return;}
  const cost=cfg.cost[m.level],scrap=Math.round(cost*.16);
  if(state.credits<cost||state.scrap<scrap){message='Brakuje kredytów lub złomu na rozbudowę.';render();return;}
- state.credits-=cost;state.scrap-=scrap;m.level++;m.cycle=null;m.offers=[];
- message=cfg.name+': osiągnięto poziom '+m.level+'.';save();render();
+ state.credits-=cost;state.scrap-=scrap;m.level++;
+ if(!save()){state.credits+=cost;state.scrap+=scrap;m.level--;render();return;}
+ message=cfg.name+': osiągnięto poziom '+m.level+'. Lepsza oferta od następnej dostawy.';render();
+}
+function merchantOfferStamp32(id,m,o){
+ return encodeURIComponent(JSON.stringify([devActiveId(),id,m.cycle,m.offerVersion,o.key,o.type,o.id,o.rarity??null,o.prefix??null,o.suffix??null,o.socketCapacity??null,o.quantity??null,o.price,!!o.sold]));
+}
+function merchantOfferForAction32(id,key,stamp){
+ if(!Object.hasOwn(ASHEN_MERCHANTS,id))return null;
+ const m=ashenMerchantState()[id],o=m.offers.find(x=>x.key===key);
+ return m.cycle===ashenMerchantCycle(id)&&m.offerVersion===32&&o&&!o.sold&&merchantOfferAllowed32(id,o)&&stamp===merchantOfferStamp32(id,m,o)?o:null;
 }
 function ashenMerchantPreviewInstance(id,key){
- // Read-only instance built from the *same saved offer* as the purchase operation.
- // Nothing is granted to inventory until a successful ashenMerchantBuy().
- if(!Object.prototype.hasOwnProperty.call(ASHEN_MERCHANTS,id))return null;
- const offer=ashenMerchantOffer(id).offers.find(x=>x.key===key);
+ if(!Object.hasOwn(ASHEN_MERCHANTS,id))return null;
+ const offer=ashenMerchantState()[id].offers.find(x=>x.key===key);
  if(!offer||offer.type!=='equipment'||!items.some(x=>x.id===offer.id))return null;
- return {id:offer.id,...window.Ashen060Quality.gearQuality(offer.rarity),prefix:offer.prefix||undefined,suffix:offer.suffix||undefined,upgrade:0,locked:false,uid:'shop-preview-'+id+'-'+key};
+ return {id:offer.id,...window.Ashen060Quality.gearQuality(offer.rarity),prefix:offer.prefix||undefined,suffix:offer.suffix||undefined,socketCapacity:offer.socketCapacity??0,socketedArtifacts:[],socketArtifactUids:[],upgrade:0,locked:false,uid:'shop-preview-'+id+'-'+key};
 }
-function ashenMerchantBuy(id,key){
- if(!Object.prototype.hasOwnProperty.call(ASHEN_MERCHANTS,id))return;
- const m=ashenMerchantOffer(id),o=m.offers.find(x=>x.key===key);
- if(!o||o.sold)return;
- if(openItemDetail?.kind==='merchant'&&openItemDetail.shop===id&&openItemDetail.key===key)openItemDetail=null;
- if(!Number.isFinite(o.price)||o.price<0||state.credits<o.price){message='Nie masz wystarczającej liczby kredytów.';render();return;}
+function ashenMerchantBuy(id,key,stamp){
+ const o=merchantOfferForAction32(id,key,stamp);
+ if(!o){openItemDetail=null;message='Oferta już nieaktualna. Sprawdź aktualną dostawę.';render();return;}
+ if(!Number.isSafeInteger(o.price)||o.price<=0||state.credits<o.price){message='Nie masz wystarczającej liczby kredytów.';render();return;}
  if(o.type==='equipment'&&zone255EquipmentLocked()){message='Wyposażenie jest zablokowane podczas aktywnej wyprawy lub ekspedycji.';render();return;}
- if(o.type==='material'&&!materialKeys.includes(o.id))return;
- if(o.type==='equipment'&&!items.some(x=>x.id===o.id))return;
- if(!['equipment','material','scheme'].includes(o.type))return;
+ if(o.type==='material'&&(!Number.isSafeInteger(o.quantity)||o.quantity<=0))return;
+ const before={credits:state.credits,scrap:state.scrap,materials:{...state.materials},length:state.inventory.length};
+ const preview=o.type==='equipment'?ashenMerchantPreviewInstance(id,key):null;
+ if(o.type==='equipment'&&!preview)return;
  state.credits-=o.price;o.sold=true;
  if(o.type==='material'){
   if(o.id==='scrap')state.scrap+=o.quantity;
   else state.materials[o.id]=(state.materials[o.id]||0)+o.quantity;
- }else if(o.type==='scheme'){
-  state.schematics=(Number(state.schematics)||0)+o.quantity;
- }else{
-  state.inventory.push({uid:'merchant-'+Date.now()+'-'+Math.floor(Math.random()*1e8),id:o.id,...window.Ashen060Quality.gearQuality(o.rarity),prefix:o.prefix||undefined,suffix:o.suffix||undefined,upgrade:0,locked:o.rarity>=3});
- }
- message='Transakcja zakończona. Towar trafił do '+(o.type==='equipment'?'Ekwipunku.':'Magazynu.');
- save();render();
+ }else state.inventory.push({...preview,uid:'merchant-'+Date.now()+'-'+Math.floor(Math.random()*1e8),locked:false});
+ if(!save()){state.credits=before.credits;state.scrap=before.scrap;state.materials=before.materials;state.inventory.length=before.length;o.sold=false;render();return;}
+ openItemDetail=null;
+ message='Transakcja zakończona. Towar trafił do '+(o.type==='equipment'?'Ekwipunku.':'Magazynu.');render();
 }
 function merchantEquipped17(inst){
  const slots=itemEquipSlots(inst);
@@ -5484,25 +5512,25 @@ setInterval(()=>document.querySelectorAll('[data-u17-delivery]').forEach(el=>{
 }),30000);
 function shopInfo17(id,m){
  const end=(m.cycle+1)*(id==='broker'?3:1)*86400000;
- const stock=l=>id==='scrapper'?`${3+l} paczek · po ${4+3*l}–${10+3*l} szt.`:id==='broker'?`${2+Math.ceil(l/2)} szt. wyposażenia${l>=3?' · schematy × '+(l-2):''}`:`${3+l} szt. wyposażenia`;
- return `<div class="u17-market"><span>${stock(m.level)}</span><strong data-u17-delivery="${end}">${shopClock17(end)}</strong><span>Saldo · ${fmt17(state.credits)} kr.</span></div>${m.level<5?`<p>Po rozbudowie · ${stock(m.level+1)}<br><small>Rozbudowa zastąpi obecną ofertę.</small></p>`:''}`;
+ return `<div class="u17-market"><span>${merchantStock32(id,m.level)}</span><strong data-u17-delivery="${end}">${shopClock17(end)}</strong><span>Saldo · ${fmt17(state.credits)} kr.</span></div>${m.deliveryLevel!==m.level?'<p class="m32-note">Nowe możliwości od następnej dostawy.</p>':''}${m.level<5?`<p><strong>Poziom ${m.level+1}:</strong> ${merchantStock32(id,m.level+1)}<br><small>Aktualna dostawa pozostaje bez zmian.</small></p>`:''}`;
 }
 document.addEventListener('keydown',e=>{
  if(e.target.matches?.('[data-companion-preview]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}
 });
 function ashenMerchantView(){
  const shops=ashenMerchantState(),id=ashenMerchantSelected,cfg=ASHEN_MERCHANTS[id],m=ashenMerchantOffer(id);
- const tabs=Object.entries(ASHEN_MERCHANTS).map(([k,v])=>'<button type="button" class="ashen-merchant-tab '+(k===id?'active':'')+'" aria-pressed="'+(k===id)+'" data-merchant-select="'+k+'"><span>'+v.icon+' '+escape(v.name)+'</span><small>POZIOM '+shops[k].level+' / 5</small></button>').join('');
- const offers=m.offers.map(o=>{
-  const label=o.type==='material'?materialLabels[o.id]+' × '+o.quantity:o.type==='scheme'?'Schematy przedwojenne × '+o.quantity:(()=>{try{return statsOf({id:o.id,...window.Ashen060Quality.gearQuality(o.rarity),prefix:o.prefix,suffix:o.suffix,upgrade:0})?.name||item(o.id)?.name||o.id}catch{return item(o.id)?.name||o.id}})();
+ const tabs=Object.entries(ASHEN_MERCHANTS).map(([k,v])=>'<button type="button" class="ashen-merchant-tab '+(k===id?'active':'')+'" aria-pressed="'+(k===id)+'" data-merchant-select="'+k+'"><img src="./assets/merchants-v1/'+merchantArtFiles[k][shops[k].level-1]+'" alt=""><span>'+escape(v.name)+'</span><small>Poziom '+shops[k].level+' / 5</small></button>').join('');
+ const offers=m.offers.filter(o=>merchantOfferAllowed32(id,o)).map(o=>{
+  const label=o.type==='material'?materialLabels[o.id]+' × '+o.quantity:item(o.id)?.name||o.id;
   const materialArts={scrap:'scrap',czesci:'parts',tworzywo:'chemicals',elektronika:'electronics',tkanina:'fabric',skora:'leather',food:'food',water:'water',medical:'medical'};
-  const art=o.type==='equipment'?itemArtUrl(item(o.id)):o.type==='scheme'?'./assets/storage-v3/schematics.webp':materialArts[o.id]?'./assets/storage-v3/'+materialArts[o.id]+'.webp':null;
+  const art=o.type==='material'?'./assets/storage-v3/'+materialArts[o.id]+'.webp':null;
   const preview=o.type==='equipment'?ashenMerchantPreviewInstance(id,o.key):null;
-  const thumb=o.type==='equipment'&&preview?itemIcon(preview):art?'<div class="ashen-merchant-thumb"><img src="'+escape(art)+'" alt="" loading="lazy" decoding="async"></div>':'';
+  const thumb=preview?itemIcon(preview):art?'<div class="ashen-merchant-thumb"><img src="'+escape(art)+'" alt="" loading="lazy" decoding="async"></div>':'';
   const rarityBadge=preview?'<span class="ashen-merchant-offer-rarity" style="--merchant-rarity:'+rarity(preview).color+'">'+escape(rarity(preview).name)+'</span>':'';
-  const viewAttrs=preview?' data-merchant-view="'+id+':'+o.key+'" title="Pokaż pełne parametry i modyfikatory" aria-label="Podgląd: '+escape(label)+'"':'';
-  const previewButton=preview?'<button type="button" class="ashen-merchant-view-button"'+viewAttrs+'>Szczegóły</button>':'';
-  return '<div class="ashen-merchant-offer"><div class="ashen-merchant-offer-info">'+(preview?'<button type="button" class="ashen-merchant-offer-image"'+viewAttrs+'>'+thumb+'</button>':thumb)+'<div class="ashen-merchant-offer-desc">'+(preview?'<button type="button" class="ashen-merchant-offer-title"'+viewAttrs+'>'+ashenV74RichItemName(preview)+'</button>':'<strong>'+escape(label)+'</strong>')+'<small>'+(preview?escape(weaponFamilyLabel(item(o.id))):'Masz '+fmt17(o.type==='scheme'?state.schematics||0:o.id==='scrap'?state.scrap:state.materials[o.id]||0)+(o.type==='material'?' · '+fmt17(o.price/o.quantity)+' kr./szt.':''))+'</small>'+rarityBadge+'</div></div><div class="ashen-merchant-offer-actions">'+previewButton+'<button type="button" data-merchant-buy="'+id+':'+o.key+'" '+(o.sold||state.credits<o.price?'disabled':'')+'>'+(o.sold?'Wykupiono':(state.credits<o.price?'Brakuje '+fmt17(o.price-state.credits):'Kup · '+fmt17(o.price))+' kr.')+'</button></div></div>';
+  const stamp=' data-merchant-stamp="'+escape(merchantOfferStamp32(id,m,o))+'"';
+  const viewAttrs=preview&&!o.sold?' data-merchant-view="'+id+':'+o.key+'"'+stamp+' title="Pokaż parametry i porównaj" aria-label="Podgląd: '+escape(label)+'"':'';
+  const locked=preview&&zone255EquipmentLocked();
+  return '<div class="ashen-merchant-offer'+(o.sold?' m32-sold':'')+'"><div class="ashen-merchant-offer-info">'+(viewAttrs?'<button type="button" class="ashen-merchant-offer-image"'+viewAttrs+'>'+thumb+'</button>':thumb)+'<div class="ashen-merchant-offer-desc">'+(viewAttrs?'<button type="button" class="ashen-merchant-offer-title"'+viewAttrs+'>'+ashenV74RichItemName(preview)+'</button>':'<strong>'+ (preview?ashenV74RichItemName(preview):escape(label))+'</strong>')+'<small>'+(preview?escape(weaponFamilyLabel(item(o.id)))+' · '+(preview.socketCapacity?'1 gniazdo':'Bez gniazd'):'Masz '+fmt17(o.id==='scrap'?state.scrap:state.materials[o.id]||0)+' · '+fmt17(o.price/o.quantity)+' kr./szt.')+'</small>'+rarityBadge+'</div></div><div class="ashen-merchant-offer-actions"><button type="button" data-merchant-buy="'+id+':'+o.key+'"'+stamp+' '+(o.sold||locked||state.credits<o.price?'disabled':'')+'>'+(o.sold?'Wykupiono':locked?'Blokada sprzętu':(state.credits<o.price?'Brakuje '+fmt17(o.price-state.credits):'Kup · '+fmt17(o.price))+' kr.')+'</button></div></div>';
  }).join('');
  const previewLevel=m.level;
 
@@ -5510,7 +5538,7 @@ function ashenMerchantView(){
  const selectedArt=merchantArtFiles[id]?.[previewLevel-1]||null;
  const previewArt=selectedArt?'<img class="ashen-merchant-scene-photo" alt="" src="./assets/merchants-v1/'+selectedArt+'?v=broker-five-20261212" decoding="async">':'<div class="ashen-merchant-no-art">Ilustracja poziomu '+previewLevel+' w przygotowaniu</div>';
  const cost=m.level<5?cfg.cost[m.level]:0,scrap=Math.round(cost*.16);
- return section('Handlarze Pustkowi', '<div class="ashen-merchant-page"><p class="muted">Każdą placówkę rozwijasz osobno. Najcenniejsze wyposażenie znajdziesz na wyprawach.</p><div class="ashen-merchant-tabs">'+tabs+'</div><div class="ashen-merchant-shop"><div class="ashen-merchant-scene merchant-'+id+' level-'+previewLevel+'">'+previewArt+'<div class="ashen-merchant-scene-caption"><span>SEKTOR 17 · HANDEL</span><h3>'+escape(cfg.name)+'</h3><p>'+escape(cfg.subtitle)+'</p><strong>'+escape(cfg.place[previewLevel-1])+'</strong></div></div><div class="ashen-merchant-development"><div class="ashen-merchant-development-head"><strong>Rozwój placówki</strong><span>POZIOM '+m.level+' / 5</span></div><div class="ashen-merchant-levels">'+Array.from({length:5},(_,i)=>'<span class="'+(i<m.level?'filled':'')+'"></span>').join('')+'</div>'+shopInfo17(id,m)+(m.level<5?'<button class="primary" data-merchant-upgrade="'+id+'" '+(state.credits<cost||state.scrap<scrap?'disabled':'')+'>Rozbuduj · '+cost.toLocaleString('pl-PL')+' kredytów + '+scrap+' złomu</button>':'<p class="good">Maksymalny poziom placówki.</p>')+'</div><div class="ashen-merchant-stock"><h3>Aktualna oferta</h3><p class="small muted">'+(id==='broker'?'Nowa oferta co 72 godziny.':'Nowa oferta codziennie.')+' Każdy towar można kupić tylko raz w danej rotacji.</p>'+offers+'</div></div></div>');
+ return section('Handlarze Pustkowi', '<div class="ashen-merchant-page m32"><header class="m32-header"><h2>Handlarze Pustkowi</h2><p>Każdą placówkę rozwijasz osobno. Najcenniejsze wyposażenie znajdziesz na wyprawach.</p></header><div class="ashen-merchant-tabs">'+tabs+'</div><div class="ashen-merchant-shop"><div class="ashen-merchant-scene merchant-'+id+' level-'+previewLevel+'">'+previewArt+'<div class="ashen-merchant-scene-caption"><span>SEKTOR 17 · HANDEL</span><h3>'+escape(cfg.name)+'</h3><p>'+escape(cfg.subtitle)+'</p><strong>'+escape(cfg.place[previewLevel-1])+'</strong></div></div><div class="ashen-merchant-development"><div class="ashen-merchant-development-head"><strong>Rozwój placówki</strong><span>POZIOM '+m.level+' / 5</span></div><div class="ashen-merchant-levels">'+Array.from({length:5},(_,i)=>'<span class="'+(i<m.level?'filled':'')+'"></span>').join('')+'</div>'+shopInfo17(id,m)+(m.level<5?'<button class="primary" data-merchant-upgrade="'+id+'" '+(state.credits<cost||state.scrap<scrap?'disabled':'')+'>Rozbuduj · '+cost.toLocaleString('pl-PL')+' kredytów + '+scrap+' złomu</button>':'<p class="good">Maksymalny poziom placówki.</p>')+'</div><div class="ashen-merchant-stock"><div class="m32-stock-head"><h3>Aktualna oferta · '+m.offers.filter(o=>!o.sold&&merchantOfferAllowed32(id,o)).length+' / '+m.offers.filter(o=>merchantOfferAllowed32(id,o)).length+' dostępnych</h3><button type="button" data-merchant-refresh>Odśwież</button></div><p class="small muted">'+(id==='broker'?'Nowa oferta co 72 godziny.':'Nowa oferta codziennie.')+' Każdy towar można kupić tylko raz w danej rotacji.</p>'+ (offers||'<p>Brak dostępnych pozycji w tej dostawie.</p>')+'</div></div></div>');
 }
 
 function storage(){
@@ -7339,7 +7367,7 @@ function updateZoneResonator(){
  const fill=bar?.querySelector('span');if(fill)fill.style.width=pct+'%';
 }
 
-function act(e){if(ashenCinemaTransitioning)return;if(state.created&&state.storyOrigin&&!state.storyIntroSeen&&!e.target?.closest?.('[data-ashen-cinema]'))return;if(e.target?.matches?.('[data-companion-gallery-overlay]')||e.target?.closest?.('[data-companion-gallery-close]')){companionGalleryOpen=null;render();return;}const gallery=e.target?.closest?.('[data-companion-preview]');if(gallery){const id=gallery.dataset.companionPreview;if(COMPANIONS[id]){companionGalleryOpen=id;render();}return;}const mb=e.target.closest?.('[data-merchant-view],[data-merchant-buy],[data-merchant-select],[data-merchant-upgrade]');if(mb){if(mb.dataset.merchantView&&ashenMerchantState()[ashenMerchantSelected].cycle!==ashenMerchantCycle(ashenMerchantSelected)){message='Nowa dostawa. Wybierz przedmiot z aktualnej oferty.';render();return}if(mb.dataset.merchantView){const [id,key]=mb.dataset.merchantView.split(':');if(ashenMerchantPreviewInstance(id,key)){openItemDetail={kind:'merchant',shop:id,key,cycle:ashenMerchantCycle(id)};itemCompareSlot=null;render();}return;}if(mb.dataset.merchantSelect){if(ASHEN_MERCHANTS[mb.dataset.merchantSelect])ashenMerchantSelected=mb.dataset.merchantSelect;render();return;}if(mb.dataset.merchantUpgrade){ashenMerchantUpgrade(mb.dataset.merchantUpgrade);return;}if(mb.dataset.merchantBuy){const [id,key]=mb.dataset.merchantBuy.split(':');if(ashenMerchantState()[id]?.cycle!==ashenMerchantCycle(id)){openItemDetail=null;message='Dostawa zmieniła ofertę. Sprawdź ją ponownie.';render();return}ashenMerchantBuy(id,key);return;}}
+function act(e){if(ashenCinemaTransitioning)return;if(state.created&&state.storyOrigin&&!state.storyIntroSeen&&!e.target?.closest?.('[data-ashen-cinema]'))return;if(e.target?.matches?.('[data-companion-gallery-overlay]')||e.target?.closest?.('[data-companion-gallery-close]')){companionGalleryOpen=null;render();return;}const gallery=e.target?.closest?.('[data-companion-preview]');if(gallery){const id=gallery.dataset.companionPreview;if(COMPANIONS[id]){companionGalleryOpen=id;render();}return;}const mb=e.target.closest?.('[data-merchant-view],[data-merchant-buy],[data-merchant-select],[data-merchant-upgrade],[data-merchant-refresh]');if(mb){if(mb.disabled)return;if(mb.hasAttribute('data-merchant-refresh')){openItemDetail=null;render();return;}if(mb.dataset.merchantView){const [id,key]=mb.dataset.merchantView.split(':');if(merchantOfferForAction32(id,key,mb.dataset.merchantStamp)&&ashenMerchantPreviewInstance(id,key)){openItemDetail={kind:'merchant',shop:id,key,stamp:mb.dataset.merchantStamp};itemCompareSlot=null;render();}else{message='Oferta już nieaktualna. Sprawdź aktualną dostawę.';render();}return;}if(mb.dataset.merchantSelect){if(Object.hasOwn(ASHEN_MERCHANTS,mb.dataset.merchantSelect))ashenMerchantSelected=mb.dataset.merchantSelect;render();return;}if(mb.dataset.merchantUpgrade){ashenMerchantUpgrade(mb.dataset.merchantUpgrade);return;}if(mb.dataset.merchantBuy){const [id,key]=mb.dataset.merchantBuy.split(':');ashenMerchantBuy(id,key,mb.dataset.merchantStamp);return;}}
 if(zone255EquipmentLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-preset-rename],[data-preset-save],[data-preset-clear],[data-lock],[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie jest zablokowane podczas aktywnej wyprawy, historii Strefy lub po potwierdzonym przyjęciu do ekspedycji klanowej.';render();return}if(e.target?.matches?.('[data-workshop-help-close-overlay]')){workshopHelpOpen=false;render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();showStoryPending();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.regionCooldownMs(window.AshenZone239.regionOfStory(previous.story)):null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:Math.min(15,explorationStats().luck)}));page='zone';render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-result-close')){try{zoneDismissReport();zoneRefreshView()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-artifact-report')){
