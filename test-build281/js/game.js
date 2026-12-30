@@ -424,6 +424,7 @@ if(typeof state.factionTestPackGranted!=='boolean')state.factionTestPackGranted=
 for(const inst of state.inventory){if(!Number.isInteger(inst.upgrade)||inst.upgrade<0||inst.upgrade>5)inst.upgrade=0;}
 // ASHEN 0.1.24: trwały rozwój modułów schronu, niezależny od dekoracji.
 function roomLevel(id){const n=state.rooms?.[id];return Number.isInteger(n)&&n>=1&&n<=5?n:1}
+function workshopDiscount29(level=roomLevel('workshop')){return [0,2,5,10,15,20][level]||0;}
 if(!state.rooms||typeof state.rooms!=='object'||Array.isArray(state.rooms))state.rooms={};
 for(const id of ['bedroom','storage','workshop','sanctuary','garage','infirmary'])state.rooms[id]=roomLevel(id);
 // Testy Kryjówki: zapamiętujemy najwyższy kiedykolwiek opłacony etap.
@@ -445,7 +446,7 @@ const ROOM_COSTS={
 const ROOM_BONUSES={
  bedroom:['Brak premii','+3% doświadczenia z wypraw','+6% doświadczenia z wypraw','+9% doświadczenia z wypraw','+12% doświadczenia z wypraw'],
  storage:['Standardowy odzysk materiałów','+10% materiałów przy rozkładaniu','+20% materiałów przy rozkładaniu','+30% materiałów przy rozkładaniu','+40% materiałów przy rozkładaniu'],
- workshop:['Standardowy koszt ulepszeń','−5% kosztów ulepszeń (poza rdzeniami)','−10% kosztów ulepszeń (poza rdzeniami)','−15% kosztów ulepszeń (poza rdzeniami)','−20% kosztów ulepszeń (poza rdzeniami)'],
+ workshop:[1,2,3,4,5].map(level=>`Ulepszanie do +${level} · −${workshopDiscount29(level)}% kosztów (poza rdzeniami)`),
  sanctuary:['Standardowy bonus aktywnego towarzysza','+2,5% do efektu aktywnego towarzysza','+5% do efektu aktywnego towarzysza','+7,5% do efektu aktywnego towarzysza','+10% do efektu aktywnego towarzysza'],
  garage:['Standardowy czas zwykłych wypraw','−2,5% czasu zwykłych wypraw','−5% czasu zwykłych wypraw','−7,5% czasu zwykłych wypraw','−10% czasu zwykłych wypraw'],
  infirmary:['Standardowe maksymalne PŻ','+2,5% maksymalnych PŻ','+5% maksymalnych PŻ','+7,5% maksymalnych PŻ','+10% maksymalnych PŻ']
@@ -5568,9 +5569,10 @@ const WORKSHOP_COST=[
  {credits:1400,base:110,special:30,cores:2},
  {credits:3000,base:210,special:60,cores:3}
 ];
+function workshopCanUpgrade29(inst){return !!statsOf(inst)&&def(inst)?.slot!=='material'&&(Number(inst.upgrade)||0)<roomLevel('workshop');}
 function upgradeRecipe(inst){
  const o=statsOf(inst);if(!o||o.slot==='material')return null;
- const lvl=Number(inst.upgrade)||0;if(lvl>=5)return null;
+ const lvl=Number(inst.upgrade)||0;if(!Number.isInteger(lvl)||lvl<0||lvl>=5)return null;
  const cfg=WORKSHOP_COST[lvl],mul=1+Math.min(4,Math.max(0,Number(inst.rarity)||0))*.35;
  const materials={};
  const add=(key,value)=>{materials[key]=(materials[key]||0)+Math.ceil(value*mul)};
@@ -5582,7 +5584,7 @@ function upgradeRecipe(inst){
  else if(fam==='metalarmor'){add('scrap',cfg.base);add('tworzywo',cfg.special)}
  else if(fam==='electronics'){add('elektronika',cfg.base);add('tworzywo',cfg.special)}
  else {add('tworzywo',cfg.base);add('elektronika',cfg.special)}
- const discount=1-0.05*(roomLevel('workshop')-1);
+ const discount=1-workshopDiscount29()/100;
  for(const key of Object.keys(materials))materials[key]=Math.max(1,Math.ceil(materials[key]*discount));
  return {credits:Math.ceil(cfg.credits*mul*discount),materials,cores:cfg.cores,level:lvl+1};
 }
@@ -5591,33 +5593,50 @@ function upgradeCanAfford(recipe){return !!recipe&&state.credits>=recipe.credits
 let workshopHelpOpen=false;
 // Jakość pobieramy ze schematu danego przedmiotu (0.6 lub historycznego 0.5).
 function workshopQualityLabel(inst){return window.Ashen060Quality.describe(inst).label;}
-let workshopFilter={query:'',category:'all',rarity:'all',upgrade:'all'};
+let workshopFilter={query:'',category:'all',rarity:'all',upgrade:'all',equipped:'all'};
+let workshopPlanTarget29=5;
 function workshopGroup(inst){
  const slot=statsOf(inst)?.slot||def(inst)?.slot;
  if(weaponSlot(slot))return 'weapon';
  if(['extra','extra2','extra3'].includes(slot))return 'accessory';
  if(['head','shirt','outer','hands','pants','boots'].includes(slot))return 'clothing';
- // Rzeczywista kategoria bazuje na katalogu, nie zmienia mechaniki przedmiotu.
  return /akcesori|naszyjnik|pierście|amulet/i.test(slotName(slot))?'accessory':'clothing';
+}
+function workshopEquipped29(inst){return Object.values(state.equip||{}).includes(inst.uid);}
+function workshopAvailable29(){
+ const rank=i=>workshopCanUpgrade29(i)?(workshopEquipped29(i)?0:1):(workshopEquipped29(i)?2:3);
+ return state.inventory.filter(x=>statsOf(x)&&def(x)?.slot!=='material').sort((a,b)=>rank(a)-rank(b)||(b.upgrade||0)-(a.upgrade||0));
+}
+function workshopMatches29(inst){
+ const lv=Number(inst.upgrade)||0,f=workshopFilter,name=String(statsOf(inst)?.name||'').toLocaleLowerCase('pl-PL');
+ return (!f.query.trim()||name.includes(f.query.trim().toLocaleLowerCase('pl-PL')))&&(f.category==='all'||workshopGroup(inst)===f.category)&&(f.rarity==='all'||workshopQualityLabel(inst)===f.rarity)&&(f.upgrade==='all'||(f.upgrade==='not-max'?workshopCanUpgrade29(inst):String(lv)===f.upgrade))&&(f.equipped==='all'||workshopEquipped29(inst));
 }
 function workshopApplyFilters(){
  const root=document.querySelector('.ashen-workshop-v2');if(!root)return;
- const q=workshopFilter.query.trim().toLocaleLowerCase('pl-PL');
- let count=0;
- for(const node of root.querySelectorAll('.work-item[data-workshop-category]')){
-  const match=(!q||node.dataset.workshopName.includes(q))&&(workshopFilter.category==='all'||node.dataset.workshopCategory===workshopFilter.category)&&(workshopFilter.rarity==='all'||node.dataset.workshopRarity===workshopFilter.rarity)&&(workshopFilter.upgrade==='all'||(workshopFilter.upgrade==='max'?node.dataset.workshopLevel==='5':workshopFilter.upgrade==='not-max'?node.dataset.workshopLevel!=='5':node.dataset.workshopLevel===workshopFilter.upgrade));
-  node.hidden=!match;if(match)count++;
+ let count=0,first=null,selectedVisible=false;
+ for(const node of root.querySelectorAll('.work-item[data-workshop-uid]')){
+  const inst=instance(node.dataset.workshopUid),match=!!inst&&workshopMatches29(inst);
+  node.hidden=!match;if(match){count++;if(!first)first=inst.uid;if(inst.uid===workshopUid)selectedVisible=true;}
  }
- const counter=root.querySelector('[data-workshop-count]');if(counter)counter.textContent=count+' pasujących / '+root.querySelectorAll('.work-item[data-workshop-category]').length+' przedmiotów';
+ if(!selectedVisible)workshopUid=first;
+ for(const node of root.querySelectorAll('.work-item[data-workshop-uid]')){
+  const selected=node.dataset.workshopUid===workshopUid;
+  node.classList.toggle('selected',selected);node.querySelector('[data-workshop-select]')?.setAttribute('aria-pressed',String(selected));
+ }
+ const counter=root.querySelector('[data-workshop-count]');if(counter)counter.textContent=count+' pasujących / '+root.querySelectorAll('.work-item[data-workshop-uid]').length+' przedmiotów';
  const empty=root.querySelector('[data-workshop-empty]');if(empty)empty.hidden=count!==0;
+ const station=root.querySelector('[data-workshop-station-body]');if(station)station.innerHTML=workshopStation29(instance(workshopUid));
 }
 document.addEventListener('input',e=>{
  if(e.target?.id!=='ashen-workshop-query')return;
  workshopFilter.query=e.target.value;workshopApplyFilters();
 });
 document.addEventListener('change',e=>{
+ if(e.target?.matches?.('[data-workshop-plan-target]')){
+  const n=Number(e.target.value);if(Number.isInteger(n)&&n>=1&&n<=5){workshopPlanTarget29=n;const box=document.querySelector('[data-workshop-plan-cost]');if(box)box.innerHTML=workshopPlanCost29(instance(workshopUid),n);}return;
+ }
  const type=e.target?.dataset?.workshopFilter;
- if(!['category','rarity','upgrade'].includes(type))return;
+ if(!['category','rarity','upgrade','equipped'].includes(type))return;
  workshopFilter[type]=e.target.value;workshopApplyFilters();
 });
 function workshopStatsPreview(cur,next){
@@ -5636,38 +5655,65 @@ function workshopCurrentStats(cur){
  const rows=weaponSlot(cur.slot)?[['Obrażenia minimalne',cur.min],['Obrażenia maksymalne',cur.max]]:[['Pancerz',cur.armor||0]];
  return '<div class="workshop-preview-heading">Aktualne statystyki przedmiotu</div><div class="workshop-current-stats">'+rows.map(([name,value])=>'<div class="workshop-current-stat"><span>'+escape(name)+'</span><strong>'+Number(value||0).toLocaleString('pl-PL')+'</strong></div>').join('')+'</div>';
 }
+function workshopPlan29(inst,target){
+ if(!inst||!Number.isInteger(target)||target>5||target<1||target<=(Number(inst.upgrade)||0))return null;
+ const sum={credits:0,cores:0,materials:{}};
+ for(let level=Number(inst.upgrade)||0;level<target;level++){
+  const step=upgradeRecipe({...inst,upgrade:level});if(!step)return null;
+  sum.credits+=step.credits;sum.cores+=step.cores;
+  for(const [key,value] of Object.entries(step.materials))sum.materials[key]=(sum.materials[key]||0)+value;
+ }
+ return sum;
+}
+function workshopCosts29(cost){
+ if(!cost)return '';
+ const icons={credits:'credits',cores:'cores',scrap:'scrap',tkanina:'fabric',skora:'leather',tworzywo:'polymer',elektronika:'electronics',czesci:'parts'};
+ const row=(key,name,need,owned)=>`<div class="work-cost ${owned>=need?'work-ok':'work-short'}"><span><img src="./assets/ui/resources/${icons[key]}.webp" alt="">${escape(name)}</span><strong>${Number(need).toLocaleString('pl-PL')} / ${Number(owned).toLocaleString('pl-PL')}</strong></div>`;
+ return '<p class="small muted w29-cost-legend">Potrzeba / posiadasz</p>'+row('credits','Kredyty',cost.credits,state.credits)+Object.entries(cost.materials).map(([k,v])=>row(k,materialLabels[k],v,getStock(k))).join('')+(cost.cores?row('cores','Rdzenie technologiczne',cost.cores,state.cores):'');
+}
+function workshopPlanCost29(inst,target){
+ if(roomLevel('workshop')<3)return '';
+ const cost=workshopPlan29(inst,target);if(!cost)return '';
+ return workshopCosts29(cost)+`<p class="small ${upgradeCanAfford(cost)?'good':'muted'}">${upgradeCanAfford(cost)?'Masz wszystkie wymagane zasoby.':'Brakuje wymaganych zasobów.'}</p>${target>roomLevel('workshop')?'<p class="small muted">Cel wymaga rozbudowy Warsztatu. Szacunek używa obecnej zniżki; nie obejmuje kosztu rozbudowy.</p>':''}`;
+}
+function workshopPlanPanel29(inst){
+ const lv=Number(inst.upgrade)||0;if(roomLevel('workshop')<3||lv>=5)return '';
+ const target=Math.max(lv+1,Math.min(5,workshopPlanTarget29));
+ return `<div class="w29-plan"><h4>Plan ulepszeń</h4><label>Cel <select data-workshop-plan-target>${Array.from({length:5-lv},(_,i)=>lv+i+1).map(n=>`<option value="${n}" ${n===target?'selected':''}>+${n}</option>`).join('')}</select></label><div data-workshop-plan-cost>${workshopPlanCost29(inst,target)}</div><p class="small muted">Podgląd łącznych kosztów, bez zakupu.</p></div>`;
+}
+function workshopStation29(current){
+ const cur=statsOf(current);if(!current||!cur)return '<p class="muted">Wybierz przedmiot z listy.</p>';
+ const lv=Number(current.upgrade)||0,cost=upgradeRecipe(current),allowed=workshopCanUpgrade29(current),locked=zone255EquipmentLocked();
+ const next=cost?statsOf({...current,upgrade:cost.level}):null;
+ const details=`<div class="work-selected"><button type="button" class="item-view-icon" data-item-open="${escape(current.uid)}" aria-label="Otwórz opis">${itemIcon(current)}</button><div><button type="button" class="item-view-name" data-item-open="${escape(current.uid)}" style="color:${rarity(current).color}">${ashenV74RichItemName(current)}</button>${ashenV74LuckTag(current)}<div class="muted small">Aktualnie: +${lv} / +5${workshopEquipped29(current)?' · Założony':''}</div></div></div>`;
+ if(!cost)return details+workshopCurrentStats(cur)+'<div class="notice workshop-max-notice">Maksymalny poziom ulepszenia +5 — przedmiot jest gotowy.</div>';
+ const afford=upgradeCanAfford(cost),status=!allowed?'Rozbuduj Warsztat do poziomu '+cost.level+'/5.':locked?'Wyposażenie jest obecnie zablokowane.':afford?'Masz wszystkie wymagane zasoby.':'Brakuje wymaganych zasobów.';
+ return details+`<div class="workshop-preview-heading">Zmiana statystyk po ulepszeniu do +${cost.level}</div>${workshopStatsPreview(cur,next)}<p class="small muted">Pozostałe atrybuty i efekty przedmiotu pozostają bez zmian.</p><div class="work-need"><h4>Koszt ulepszenia</h4>${workshopCosts29(cost)}</div><p class="small ${allowed&&afford&&!locked?'good':'muted'}">${status}</p>${!allowed?'<button type="button" class="ashen-graphic-inventory-button" data-workshop-bunker>Rozbuduj Warsztat</button>':''}<button type="button" class="primary workshop-upgrade-button" data-workshop-upgrade="${escape(current.uid)}" ${allowed&&afford&&!locked?'':'disabled'}>Ulepsz do +${cost.level} · 100% sukcesu</button>${workshopPlanPanel29(current)}`;
+}
 function workshop(){
- const available=state.inventory.filter(x=>statsOf(x)&&def(x)?.slot!=='material').sort((a,b)=>(b.upgrade||0)-(a.upgrade||0));
- if(!instance(workshopUid)&&available.length)workshopUid=available[0].uid;
- const current=instance(workshopUid),cur=statsOf(current),cost=current?upgradeRecipe(current):null;
- const next=current&&cost?statsOf({...current,upgrade:cost.level}):null;
- const costRow=(name,need,owned)=>'<div class="work-cost '+(owned>=need?'work-ok':'work-short')+'"><span>'+escape(name)+'</span><strong>'+owned.toLocaleString('pl-PL')+' / '+need.toLocaleString('pl-PL')+'</strong></div>';
- const requirements=cost?costRow('Kredyty',cost.credits,state.credits)+Object.entries(cost.materials).map(([key,value])=>costRow(materialLabels[key],value,getStock(key))).join('')+(cost.cores?costRow('Rdzenie technologiczne',cost.cores,state.cores):''):'';
- const discount=(roomLevel('workshop')-1)*5;
- const sel=(key,choices)=>'<select aria-label="Filtr: '+key+'" data-workshop-filter="'+key+'">'+choices.map(([value,label])=>'<option value="'+value+'" '+(workshopFilter[key]===value?'selected':'')+'>'+label+'</option>').join('')+'</select>';
- const filterUi='<div class="workshop-filters"><label class="workshop-search-label" for="ashen-workshop-query">Szukaj przedmiotu<input id="ashen-workshop-query" type="search" value="'+escape(workshopFilter.query)+'" placeholder="Nazwa przedmiotu…" autocomplete="off"></label><div class="workshop-filter-row">'+sel('category',[['all','Wszystkie typy'],['weapon','Broń'],['clothing','Odzież i pancerze'],['accessory','Akcesoria']])+sel('rarity',[['all','Każda jakość'],...window.Ashen060Quality.NEW.map(label=>[label,label])])+sel('upgrade',[['all','Każde ulepszenie'],['0','+0'],['1','+1'],['2','+2'],['3','+3'],['4','+4'],['5','+5'],['not-max','Do ulepszenia']])+'</div><p class="small muted" data-workshop-count>'+available.length+' pasujących / '+available.length+' przedmiotów</p></div>';
- const list=available.map(inst=>{
-  const st=statsOf(inst),lv=Number(inst.upgrade)||0;
-  const name=String(st?.name||def(inst)?.name||'').toLocaleLowerCase('pl-PL');
-  const match=(!workshopFilter.query||name.includes(workshopFilter.query.trim().toLocaleLowerCase('pl-PL')))&&(workshopFilter.category==='all'||workshopGroup(inst)===workshopFilter.category)&&(workshopFilter.rarity==='all'||workshopQualityLabel(inst)===workshopFilter.rarity)&&(workshopFilter.upgrade==='all'||(workshopFilter.upgrade==='not-max'&&lv!==5)||workshopFilter.upgrade===String(lv));
-  return '<button class="work-item '+(inst.uid===workshopUid?'selected':'')+'" data-workshop-select="'+escape(inst.uid)+'" data-workshop-name="'+escape(name)+'" data-workshop-category="'+workshopGroup(inst)+'" data-workshop-rarity="'+escape(workshopQualityLabel(inst))+'" data-workshop-level="'+lv+'" '+(match?'':'hidden')+'>'+itemIcon(inst,'sm')+'<span class="grow"><strong style="color:'+rarity(inst).color+'">'+ashenV74RichItemName(inst)+'</strong>'+ashenV74LuckTag(inst)+'<small>'+escape(slotName(st.slot))+'</small></span><span class="workshop-upgrade-pill">+'+lv+'</span></button>';
- }).join('');
- const help=workshopHelpOpen?'<div class="workshop-help-overlay" data-workshop-help-close-overlay><div class="workshop-help-modal" role="dialog" aria-modal="true" aria-label="Zasady ulepszania"><div class="workshop-help-head"><h3>Zasady ulepszania</h3><button data-workshop-help-close type="button" aria-label="Zamknij opis">✕</button></div><p>Każde ulepszenie jest skuteczne — szansa sukcesu wynosi 100%. Przedmioty można ulepszać do +5.</p><p>Koszty zależą od rodzaju, jakości i bieżącego ulepszenia przedmiotu. Etapy +3, +4 i +5 wymagają także rdzeni technologicznych (1, 2 i 3).</p><p>Rozbudowa pomieszczenia Warsztat daje 5%, 10%, 15% lub 20% zniżki na materiały i kredyty, lecz nie na rdzenie.</p><p>Rdzenie technologiczne (8% szans) i schematy przedwojenne (3%) można znaleźć podczas dalekich wypraw. Schematy pozostają na przyszłe receptury.</p><p>Premie i balans ulepszeń dopracujemy później.</p><button class="primary" data-workshop-help-close type="button">Zamknij</button></div></div>':'';
- return section('Warsztat Wędrowca','<div class="ashen-workshop-v2"><div class="panel workshop-header"><div><div class="tag">SCHRON 17 · ULEPSZENIA WYPOSAŻENIA</div><h2>Warsztat <span class="workshop-header-level">Poziom '+roomLevel('workshop')+'/5</span></h2><p class="small muted">Sukces gwarantowany · Zniżka na materiały i kredyty: <strong>'+discount+'%</strong></p></div><button type="button" class="workshop-info-button" data-workshop-help-open aria-label="Otwórz zasady ulepszania" title="Zasady ulepszania">i</button></div><div class="work-layout"><div class="panel workshop-catalog"><h3>Wybierz przedmiot <small>('+available.length+')</small></h3>'+filterUi+'<div class="work-list" data-workshop-list>'+list+'</div><p data-workshop-empty class="small muted" hidden>Brak przedmiotów spełniających filtry.</p></div><div class="panel workshop-station"><h3>Stanowisko ulepszeń</h3>'+(current&&cur?'<div class="work-selected"><button class="item-view-icon" data-item-open="'+escape(current.uid)+'" aria-label="Otwórz opis">'+itemIcon(current)+'</button><div><button class="item-view-name" data-item-open="'+escape(current.uid)+'" style="color:'+rarity(current).color+'">'+ashenV74RichItemName(current)+'</button>'+ashenV74LuckTag(current)+'<div class="muted small">Aktualnie: +'+(cur.upgrade||0)+' / +5</div></div></div>'+(cost?'<div class="workshop-preview-heading">Zmiana statystyk po ulepszeniu do +'+cost.level+'</div>'+workshopStatsPreview(cur,next)+'<p class="small muted">Pozostałe atrybuty i efekty przedmiotu pozostają bez zmian.</p><div class="work-need"><h4>Koszt ulepszenia</h4>'+requirements+'</div><p class="small muted">'+(upgradeCanAfford(cost)?'Masz wszystkie wymagane zasoby.':'Brakuje wymaganych zasobów. Możesz je zdobyć przez odzysk niepotrzebnego wyposażenia.')+'</p><button class="primary workshop-upgrade-button" data-workshop-upgrade="'+escape(current.uid)+'" '+(upgradeCanAfford(cost)?'':'disabled')+'>Ulepsz do +'+cost.level+' · 100% sukcesu</button>':workshopCurrentStats(cur)+'<div class="notice workshop-max-notice">Maksymalny poziom ulepszenia +5 — przedmiot jest gotowy.</div>'):'<p class="muted">Wybierz przedmiot z listy.</p>')+'</div></div><div class="workshop-foot">'+(state.workshopTestGranted?'<span class="small muted">Pakiet testowy odebrany.</span>':'<button data-action="workshop-test">Odbierz pakiet testowy</button>')+'</div>'+help+'</div>');
+ const available=workshopAvailable29(),matched=available.filter(workshopMatches29);
+ if(!matched.some(x=>x.uid===workshopUid))workshopUid=matched[0]?.uid||null;
+ const level=roomLevel('workshop'),discount=workshopDiscount29();
+ const sel=(key,choices)=>`<select aria-label="Filtr: ${key}" data-workshop-filter="${key}">${choices.map(([value,label])=>`<option value="${value}" ${workshopFilter[key]===value?'selected':''}>${label}</option>`).join('')}</select>`;
+ const filterUi=`<div class="workshop-filters"><label class="workshop-search-label" for="ashen-workshop-query">Szukaj przedmiotu<input id="ashen-workshop-query" type="search" value="${escape(workshopFilter.query)}" placeholder="Nazwa przedmiotu…" autocomplete="off"></label><div class="workshop-filter-row">${sel('category',[['all','Wszystkie typy'],['weapon','Broń'],['clothing','Odzież i pancerze'],['accessory','Akcesoria']])}${sel('rarity',[['all','Każda jakość'],...window.Ashen060Quality.NEW.map(label=>[label,label])])}${sel('upgrade',[['all','Każde ulepszenie'],['not-max','Możliwe do ulepszenia'],...Array.from({length:6},(_,n)=>[String(n),'+'+n])])}${sel('equipped',[['all','Cały ekwipunek'],['equipped','Założone']])}</div><p class="small muted" data-workshop-count aria-live="polite">${matched.length} pasujących / ${available.length} przedmiotów</p></div>`;
+ const visible=new Set(matched.map(x=>x.uid));
+ const list=available.map(inst=>`<div class="work-item ${inst.uid===workshopUid?'selected':''}" data-workshop-uid="${escape(inst.uid)}" ${visible.has(inst.uid)?'':'hidden'}><button type="button" class="item-view-icon" data-item-open="${escape(inst.uid)}" aria-label="Otwórz opis: ${escape(statsOf(inst).name)}">${itemIcon(inst,'sm')}</button><button type="button" class="w29-select" data-workshop-select="${escape(inst.uid)}" aria-pressed="${inst.uid===workshopUid}"><span class="grow"><strong style="color:${rarity(inst).color}">${ashenV74RichItemName(inst)}</strong>${ashenV74LuckTag(inst)}<small>${escape(slotName(statsOf(inst).slot))}${workshopEquipped29(inst)?' · Założony':''}</small></span><span class="workshop-upgrade-pill">+${Number(inst.upgrade)||0}</span></button></div>`).join('');
+ const help=workshopHelpOpen?'<div class="workshop-help-overlay" data-workshop-help-close-overlay><div class="workshop-help-modal" role="dialog" aria-modal="true" aria-label="Zasady ulepszania"><div class="workshop-help-head"><h3>Zasady ulepszania</h3><button data-workshop-help-close type="button" aria-label="Zamknij opis">✕</button></div><p>Każde ulepszenie jest skuteczne. Poziom Warsztatu ogranicza nowe ulepszenia do +1…+5; wcześniej ulepszone przedmioty pozostają bez zmian. Jakość przedmiotu nie zmienia się.</p><p>Koszty zależą od rodzaju, jakości i bieżącego ulepszenia przedmiotu. Etapy +3, +4 i +5 wymagają 1, 2 i 3 rdzeni technologicznych.</p><p>Zniżki na kredyty i materiały: 2%, 5%, 10%, 15%, 20%. Nie obejmują rdzeni. Od poziomu 3 dostępny jest plan kosztów bez zakupu.</p><button class="primary" data-workshop-help-close type="button">Zamknij</button></div></div>':'';
+ return `<section class="section ashen-workshop-v2 w29"><header class="panel workshop-header w29-header" ><img class="w29-header-art" src="./assets/bunker/rooms/workshop-level${level}.webp?v=warsztat-nowa-seria-20261210" alt=""><div><h2>Warsztat Wędrowca</h2><p>Poziom ${level}/5 · Ulepszanie do +${level} · Zniżka ${discount}%</p></div><button type="button" class="workshop-info-button" data-workshop-help-open aria-label="Otwórz zasady ulepszania" title="Zasady ulepszania">i</button></header><div class="work-layout"><div class="panel workshop-catalog"><h3>Wybierz przedmiot</h3>${filterUi}<div class="work-list" data-workshop-list>${list}</div><p data-workshop-empty class="small muted" ${matched.length?'hidden':''}>Brak przedmiotów spełniających filtry.</p></div><div class="panel workshop-station"><h3>Stanowisko ulepszeń</h3><div data-workshop-station-body>${workshopStation29(instance(workshopUid))}</div></div></div><div class="workshop-foot">${state.workshopTestGranted?'':'<button data-action="workshop-test">Odbierz pakiet testowy</button>'}</div>${help}</section>`;
 }
 function applyUpgrade(uid){
- if(zone255EquipmentLocked()){message="Nie można ulepszać przedmiotów podczas aktywnej wyprawy lub historii Strefy.";render();return}
+ if(zone255EquipmentLocked()){message='Nie można ulepszać przedmiotów podczas blokady wyposażenia.';render();return;}
  const inst=instance(uid),recipe=upgradeRecipe(inst);
- if(!inst||!recipe){message='Ten przedmiot nie może być dalej ulepszany.';render();return}
- if(!upgradeCanAfford(recipe)){message='Nie masz wystarczających zasobów na to ulepszenie.';render();return}
+ if(!inst||!recipe){message='Ten przedmiot nie może być dalej ulepszany.';render();return;}
+ if(!workshopCanUpgrade29(inst)){message='Rozbuduj Warsztat do poziomu '+recipe.level+'/5.';render();return;}
+ if(!upgradeCanAfford(recipe)){message='Nie masz wystarczających zasobów na to ulepszenie.';render();return;}
  const name=statsOf(inst).name;
  if(!confirm(`Ulepszyć ${name} do +${recipe.level}?\nKoszt: ${recipe.credits} kredytów, ${Object.entries(recipe.materials).map(([k,v])=>v+' × '+materialLabels[k]).join(', ')}${recipe.cores?', '+recipe.cores+' × rdzeń technologiczny':''}.\nSukces gwarantowany.`))return;
- if(!upgradeCanAfford(recipe))return;
+ const recheck=upgradeRecipe(instance(uid));
+ if(zone255EquipmentLocked()||instance(uid)!==inst||!workshopCanUpgrade29(inst)||JSON.stringify(recheck)!==JSON.stringify(recipe)||!upgradeCanAfford(recipe)){message='Warunki ulepszenia uległy zmianie. Sprawdź koszt ponownie.';render();return;}
  state.credits-=recipe.credits;state.cores-=recipe.cores;
- for(const [key,amount] of Object.entries(recipe.materials)){
-  if(key==='scrap')state.scrap-=amount;else state.materials[key]-=amount;
- }
- inst.upgrade=recipe.level;
+ for(const [key,amount] of Object.entries(recipe.materials)){if(key==='scrap')state.scrap-=amount;else state.materials[key]-=amount;}
+ inst.upgrade=recipe.level;workshopUid=uid;
  message='Ulepszono: '+statsOf(inst).name+'. Operacja zakończona sukcesem.';save();render();
 }
 function grantWorkshopTest(){
@@ -6603,7 +6649,7 @@ if(typeof state.factionTestPackGranted!=='boolean')state.factionTestPackGranted=
  convertGear185(state);
  normalizeEquip();
  reconcileArtifactStock();
- bulkSelected.clear();selectedUid=null;workshopUid=null;
+ bulkSelected.clear();selectedUid=null;workshopUid=null;workshopFilter={query:'',category:'all',rarity:'all',upgrade:'all',equipped:'all'};workshopPlanTarget29=5;
  setPage(state.created?'home':'bunker');
  message=`${source}: „${state.name}”, poziom ${state.level}. Postać jest już aktywna.`;
  render();
@@ -6870,6 +6916,7 @@ document.addEventListener('keydown',event=>{
 });
 
 function render(){
+const workshopScroll29=page==='workshop'?document.querySelector('[data-workshop-list]')?.scrollTop:null;
 const zonePrevious=document.querySelector('.zone-v23-screen');
 if(page!=='zone'&&zonePrevious?.querySelector('.v10-zone-result')){try{zoneDismissReport()}catch(err){console.warn('ASHEN: nie udało się zamknąć raportu Strefy.',err)}}
 const zoneViewKey=page==='zone'&&zonePrevious?zonePrevious.dataset.viewKey:null;
@@ -6889,6 +6936,7 @@ const arenaReportPosition=arenaReportScroll?{report:arenaReportOpen,inside:arena
 // nie zachowaną pozycję przewijania przy przycisku rozpoczęcia wyprawy.
 const showNewMissionReport=page==='missions'&&!!state.missionOutcomePending&&!document.getElementById('mission-result-now');
 sync();if(state.created&&state.storyOrigin&&!state.storyIntroSeen)page='character';if(state.created&&state.storyIntroSeen&&!tutorialPageAllowed(page))page='character';let views={character,chronicle,companion,transport,missions,arena,laboratory,zone:()=>window.AshenZone239?.html(zone244Reconcile(),zoneV23Context())||'<section class="section"><h2>Strefa Anomalii</h2><p>Moduł nie został wczytany.</p></section>',pvp:()=>window.ASHEN_ONLINE?.pvpHtml()||'<section class="section"><h2>PvP online</h2><p>Wczytywanie modułu PvP…</p></section>',messages:()=>window.ASHEN_ONLINE?.mailHtml()||section('Wiadomości',`<div class="panel"><h3>Skrzynka ocalałego</h3><p>Wiadomości graczy, powiadomienia PvP i raporty ekspedycji frakcyjnych pojawią się po połączeniu z kontem online.</p><p class="small muted">To lokalny podgląd samouczka. Raporty zwykłych wypraw znajdziesz w zakładce Wyprawy — tutaj nie są wysyłane.</p></div>`),clans:()=>window.ASHEN_CLANS?.html()||'<p>Wczytywanie klanów…</p>',players:()=>window.ASHEN_PLAYERS?.html()||'<p>Wczytywanie graczy…</p>',expeditions:()=>window.ASHEN_EXPEDITIONS?.html()||'<p>Wczytywanie ekspedycji…</p>',inventory,workshop,storage,merchants:ashenMerchantView,reports,bunker};$('app').innerHTML=`<div class="shell ashen-wide-shell ${page==='missions'?'ashen-missions-shell':''} ${page==='character'?'ashen-character-shell':''} ${page==='laboratory'?'ashen-laboratory-shell':''} ashen-premium-shell"><header class="header"><div><div class="brand">ASHEN</div><div class="sub">KRONIKI UPADKU <span class="ashen-build-tag">BUILD ${APP_BUILD_NUMBER}</span> <span class="ashen-engine-version">Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)}</span></div></div><div class="dev-profile-header"><small>TRYB LOKALNY + OPCJONALNY ZAPIS ONLINE</small><div class="ashen-cloud-header-actions">${window.ASHEN_ONLINE?.reportResumeButton?.()||''}<button type="button" data-cloud-open="1">☁ Konto online</button><button type="button" data-dev-panel="1">☷ Profil: ${escape(devCurrentLabel())}</button></div></div></header>${devPanelOpen?devPanel():''}<div class="layout"><aside class="sidebar ashen-main-sidebar"><div class="ashen-sidebar-profile"><div class="ashen-sidebar-kicker">SCHRON OCALAŁEGO</div><strong class="ashen-sidebar-name">${escape(state.name)}</strong><p class="muted ashen-sidebar-origin">Poziom ${state.level} · ${originTitle(state.origin,state.gender)}</p><div class="ashen-sidebar-strip"><span class="ashen-sidebar-pill energy">Energia: ∞</span></div></div><div class="ashen-sidebar-nav-head"><span class="ashen-sidebar-nav-label">NAWIGACJA</span><span class="ashen-sidebar-nav-line" aria-hidden="true"></span></div><nav class="nav">${state.created?nav():''}</nav></aside><main class="main">${state.created?resourceBar():''}${message&&!(page==='arena'&&arenaReportOpen!==null)&&!(page==='expeditions'&&window.ASHEN_EXPEDITIONS?.isReportOpen?.())?`<div class="notice" style="margin-bottom:12px">${escape(message)}</div>`:''}${state.created?views[page]():creation()}${itemDetailContent()}<div class="footer">ASHEN · Build ${APP_BUILD_NUMBER} · Silnik v${APP_VERSION} · ${escape(APP_BUILD_LABEL)} · 5 profili lokalnych · Opcjonalna chmura</div><input id="ashen-import-file" type="file" accept=".json,application/json" hidden aria-label="Plik zapisu gry JSON"></main></div></div>${window.ASHEN_PLAYERS?.dialog?.()||''}${window.ASHEN_ONLINE?.reportDialog?.()||''}${storyPrologueIntro()}`;
+if(workshopScroll29!=null){const list=document.querySelector('[data-workshop-list]');if(list)list.scrollTop=workshopScroll29;}
 requestAnimationFrame(()=>{
  if(ashenPresetOpenIndex!==null)positionPresetPreview();
  // Nie przewijaj podczas ponownego renderu już otwartego raportu.
@@ -7399,7 +7447,7 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(page==='clans')void window.ASHEN_CLANS?.refresh?.();
  if(page==='messages'||page==='pvp')void window.ASHEN_ONLINE?.refresh?.();
  if(page==='players')void window.ASHEN_PLAYERS?.refresh?.();
- return}if(b.dataset.action==='story-archive-open'){if(!state.storyIntroSeen)return;ashenComicFirstShownAt=0;ashenChronicleComicStep=0;render();return}if(b.dataset.action==='story-archive-next'){if(ashenChronicleComicStep!==null&&ashenComicFirstShownAt&&Date.now()-ashenComicFirstShownAt>=ASHEN_COMIC_MIN_READ_MS){ashenChronicleComicStep=1;render()}return}if(b.dataset.action==='story-archive-close'){ashenChronicleComicStep=null;render();return}if(b.dataset.action==='story-intro-prev'){if(!state.created||state.storyIntroSeen&&ashenChronicleComicStep===null)return;if(ashenChronicleComicStep!==null)ashenChronicleComicStep=0;else{state.storyIntroStep=0;save()}render();return}if(b.dataset.action==='story-intro-next'){if(!state.created||state.storyIntroSeen||!state.storyOrigin||Number(state.storyIntroStep)!==0||!ashenComicFirstShownAt||Date.now()-ashenComicFirstShownAt<ASHEN_COMIC_MIN_READ_MS)return;state.storyIntroStep=1;save();render();return}if(b.dataset.action==='story-intro-dismiss'){if(!state.created||Number(state.storyIntroStep)!==1)return;state.storyIntroSeen=true;state.storyIntroStep=0;ashenTourDeferred=null;setPage('character');save();render();return}if(b.dataset.action==='create'){let n=$('hero-name')?.value.trim();if(!n||n.length<2||n.length>24){message='Podaj imię od 2 do 24 znaków.';render();return}state.name=n;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(!state.storyOrigin){message='Wybierz pochodzenie postaci.';render();return}state.created=true;state.storyIntroSeen=false;state.storyIntroStep=0;state.tutorial={step:'character',basicFinished:false,fullUnlocked:false,openCombat:false,guides:{}};let bonus=origins[state.origin]?.bonus||{};for(const [k,v] of Object.entries(bonus))state.attrs[k]+=v;message='Witaj na Pustkowiach, '+n+'!';setPage('character');save();render();return}if(b.hasAttribute('data-workshop-help-open')){workshopHelpOpen=true;render();return}if(b.hasAttribute('data-workshop-help-close')){workshopHelpOpen=false;render();return}if(b.dataset.workshopSelect){workshopUid=b.dataset.workshopSelect;render();return}if(b.dataset.workshopUpgrade){applyUpgrade(b.dataset.workshopUpgrade);return}if(b.dataset.action==='workshop-test'){grantWorkshopTest();return}if(b.dataset.action==='faction-test-pack'){grantFactionTestPack();return}if(b.dataset.attr){showAttributeConfirm(b.dataset.attr);return}if(b.dataset.mission){let l=locations.find(x=>x.id===b.dataset.mission);if(!l||state.mission)return;if(state.tutorial?.step==='mission'&&l.id!=='ruins')return;/* Testy: energia nie jest zużywana */if(tutorialActive()&&!state.tutorial.firstMissionStarted){state.tutorial.firstMissionStarted=true;state.tutorial.step='waiting';ashenTourDeferred=null;}state.missionOutcomePending=false;state.mission={id:l.id,started:Date.now(),durationMs:travelSeconds(l)*1000,ends:Date.now()+travelSeconds(l)*1000,exploration:explorationStats(),equipmentSnapshot:zone255MissionSnapshot()};message='';save();render();if(b.hasAttribute('data-mission-repeat'))document.querySelector('.mission-active-strip')?.scrollIntoView({block:'center'});return}if(b.dataset.lock){const inst=instance(b.dataset.lock);if(inst){inst.locked=!inst.locked;message=inst.locked?'Przedmiot zabezpieczony.':'Zdjęto zabezpieczenie.';save();render()}return}
+ return}if(b.dataset.action==='story-archive-open'){if(!state.storyIntroSeen)return;ashenComicFirstShownAt=0;ashenChronicleComicStep=0;render();return}if(b.dataset.action==='story-archive-next'){if(ashenChronicleComicStep!==null&&ashenComicFirstShownAt&&Date.now()-ashenComicFirstShownAt>=ASHEN_COMIC_MIN_READ_MS){ashenChronicleComicStep=1;render()}return}if(b.dataset.action==='story-archive-close'){ashenChronicleComicStep=null;render();return}if(b.dataset.action==='story-intro-prev'){if(!state.created||state.storyIntroSeen&&ashenChronicleComicStep===null)return;if(ashenChronicleComicStep!==null)ashenChronicleComicStep=0;else{state.storyIntroStep=0;save()}render();return}if(b.dataset.action==='story-intro-next'){if(!state.created||state.storyIntroSeen||!state.storyOrigin||Number(state.storyIntroStep)!==0||!ashenComicFirstShownAt||Date.now()-ashenComicFirstShownAt<ASHEN_COMIC_MIN_READ_MS)return;state.storyIntroStep=1;save();render();return}if(b.dataset.action==='story-intro-dismiss'){if(!state.created||Number(state.storyIntroStep)!==1)return;state.storyIntroSeen=true;state.storyIntroStep=0;ashenTourDeferred=null;setPage('character');save();render();return}if(b.dataset.action==='create'){let n=$('hero-name')?.value.trim();if(!n||n.length<2||n.length>24){message='Podaj imię od 2 do 24 znaków.';render();return}state.name=n;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(!state.storyOrigin){message='Wybierz pochodzenie postaci.';render();return}state.created=true;state.storyIntroSeen=false;state.storyIntroStep=0;state.tutorial={step:'character',basicFinished:false,fullUnlocked:false,openCombat:false,guides:{}};let bonus=origins[state.origin]?.bonus||{};for(const [k,v] of Object.entries(bonus))state.attrs[k]+=v;message='Witaj na Pustkowiach, '+n+'!';setPage('character');save();render();return}if(b.hasAttribute('data-workshop-help-open')){workshopHelpOpen=true;render();return}if(b.hasAttribute('data-workshop-help-close')){workshopHelpOpen=false;render();return}if(b.hasAttribute('data-workshop-bunker')){activeBunkerFloor=1;activeBunkerRoom='workshop';bunkerPreviewReset28();setPage('bunker');render();return}if(b.dataset.workshopSelect){workshopUid=b.dataset.workshopSelect;if(page==='workshop'){workshopApplyFilters();}else{workshopFilter={query:'',category:'all',rarity:'all',upgrade:'all',equipped:'all'};setPage('workshop');render();}return}if(b.dataset.workshopUpgrade){applyUpgrade(b.dataset.workshopUpgrade);return}if(b.dataset.action==='workshop-test'){grantWorkshopTest();return}if(b.dataset.action==='faction-test-pack'){grantFactionTestPack();return}if(b.dataset.attr){showAttributeConfirm(b.dataset.attr);return}if(b.dataset.mission){let l=locations.find(x=>x.id===b.dataset.mission);if(!l||state.mission)return;if(state.tutorial?.step==='mission'&&l.id!=='ruins')return;/* Testy: energia nie jest zużywana */if(tutorialActive()&&!state.tutorial.firstMissionStarted){state.tutorial.firstMissionStarted=true;state.tutorial.step='waiting';ashenTourDeferred=null;}state.missionOutcomePending=false;state.mission={id:l.id,started:Date.now(),durationMs:travelSeconds(l)*1000,ends:Date.now()+travelSeconds(l)*1000,exploration:explorationStats(),equipmentSnapshot:zone255MissionSnapshot()};message='';save();render();if(b.hasAttribute('data-mission-repeat'))document.querySelector('.mission-active-strip')?.scrollIntoView({block:'center'});return}if(b.dataset.lock){const inst=instance(b.dataset.lock);if(inst){inst.locked=!inst.locked;message=inst.locked?'Przedmiot zabezpieczony.':'Zdjęto zabezpieczenie.';save();render()}return}
 
 
 

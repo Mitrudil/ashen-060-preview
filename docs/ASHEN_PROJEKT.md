@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-30 — Build 281 V28.8 (zgodność importu starszych zapisów). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-30 — Build 281 V29 (Warsztat Wędrowca). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -81,6 +81,7 @@
 
 ## 8. Kryjówka, magazyn i handel
 - Kryjówka: magazyn, sypialnia, warsztat, legowisko, garaż, ambulatorium — po 5 etapów rozbudowy. V28: podgląd 1–5 jak we Frakcjach, bez modyfikacji zapisu, odblokowań, premii i zasobów. Poziom schronu II nadal zablokowany dla gry, odrębny od poziomów pomieszczeń; V28.2–V28.7 pozwalają oglądać wszystkie sześć modułów: Centrum łączności, Zbrojownię, Laboratorium Anomalii, Hydroponikę, Centrum dowodzenia i Elektrownię, nie odblokowują mechanik. V28.1: pełny podgląd przed narzędziami, nazwy Poziom I/II, zapis i bezpieczeństwo w panelu Profil.
+- **Warsztat V29 — ZATWIERDZONE:** rzeczywisty poziom modułu 1–5 ogranicza ulepszenie do +1…+5; rabaty odpowiednio 2/5/10/15/20% na kredyty i materiały, nie rdzenie. Sukces gwarantowany, bez utraty przedmiotu i zmiany jakości. Od poziomu 3 dostępny kalkulator łącznego kosztu do wybranego +1…+5 (bez wydawania środków; przy celu ponad poziomem modułu szacunek według obecnego rabatu, bez rozbudowy pomieszczenia). Ceny i rabaty do końcowego balansu. Zachować wcześniej istniejące ulepszenia ponad limit.
 - Sypialnia: 5 różnych, stylistycznie zgodnych z ASHEN ilustracji; unikać powtarzalnych kadrów i identycznego ustawienia łóżka.
 - Magazyn: niedawne poprawki kafelków i teł; szczegółowy stan po V63 wymaga inspekcji.
 - Kafelek „Materiały testowe” przeznaczony do usunięcia (decyzja użytkownika).
@@ -127,9 +128,10 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
-- V28.8: po synchronizacji i kopiach obu zapisów sprawdzić pobranie chmury (Mitrudil, rewizja 217); porównać zasoby 19779 żywności / 19855 wody oraz postęp. Trwałe rozliczanie zwrotów ekspedycji bez konfliktów pozostaje odrębnym zadaniem.
+- V29: po synchronizacji sprawdzić wygląd Warsztatu, filtrowanie, przewijanie, kalkulator bez zakupu i prawidłowe limity na różnych poziomach modułu. Końcowy balans rabatów odłożony.
+- V28.8: pobranie chmury rew. 217 potwierdzone; 165/165 rekordów, 172 widoczne w Ekwipunku (165 − 2 dawne ID baton + 9 artefaktów). Jedyna różnica porównania lastRegen. Trwałe rozliczanie zwrotów ekspedycji bez konfliktów pozostaje odrębnym zadaniem.
 - V28.7: sprawdzić w grze trzydzieści grafik wszystkich sześciu modułów Poziomu II, niezależne przełączanie podglądów oraz niezmieniony poziom I i responsywność. Katalog wizualny gotowy; osobno zaprojektować mechaniki Poziomu II z Marcinem. Mechaniki, wymagania budowy/odblokowania, koszty, premie i balans wszystkich nowych modułów pozostają do ustalenia.
-- V27.3: #51 anulowana technicznie i rozliczona. Po synchronizacji sprawdzić różnice lokalny/chmura Mitrudil (zwrot), nową płatną ekspedycję, stan migawki w oknie blokady i raport po pełnej godzinie. Nadal porównywać i zabezpieczać oba zapisy przy rzeczywistych różnicach.
+- V27.3: #51 anulowana technicznie i rozliczona. Zwrot potwierdzony; nowa ekspedycja #53 zakończyła się prawidłowo remisem. Przy dalszych testach sprawdzać stan migawki i raport po pełnej godzinie. Nadal porównywać i zabezpieczać oba zapisy przy rzeczywistych różnicach.
 - V23.10 Po synchronizacji sprawdzić czytelnię, marginesy kart, pasek próby i przycisk kolejnej próby. Następnie lekkie poprawki wybranych grafik zgodnie z nowym poleceniem Marcina. Osobne ilustracje scen i przeciwników, balans i ewentualne rozszerzenie do 60 historii odłożone.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
 2. Przetestować wszystkie 10 gatunków; zatwierdzić grafiki nowej szóstki oraz wartości premii.
@@ -1304,3 +1306,11 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 - Błąd „Nieprawidłowy przedmiot w pliku zapisu” przy pobieraniu chmury Mitrudila po wyrównaniu zwrotu #51. Odczyt zapisu wykazał dwa dawne egzemplarze ID baton, nieobecne w aktualnym katalogu i niezałożone, bez powiązania z presetami/artefaktami. Pozostałe identyfikatory rozpoznane.
 - Decyzja techniczna: wąska lista dopuszczonych dawnych ID wyłącznie w walidatorze importu. Zachować rekordy, UID, jakość i pozostałe dane; nie przywracać przedmiotu do łupów ani statystyk. Nieznane ID poza listą i wadliwe zapisy pozostają odrzucane. Walidacja przed zapisem jest zachowana. Bez zmian bazy, zwrotów, mechanik i katalogu.
 - Test save-import-v288: 165 rekordów w syntetycznym zapisie (w tym 2 baton), brak zmian przez walidator, odrzucenie nieznanych ID, zduplikowanych UID i wadliwej jakości/ulepszenia, kolejność walidacji przed zapisem w ścieżce chmury. Test ręczny w przeglądarce do wykonania po synchronizacji.
+
+
+## 2026-12-30 — Build 281 V29 — Warsztat Wędrowca
+- Marcin zaakceptował ujednolicenie interfejsu i zasad. Jeden nagłówek z istniejącą grafiką pomieszczenia dla rzeczywistego poziomu, aktualny limit i rabat. Katalog po lewej, stanowisko po prawej, większa ikona z istniejącym modalem przedmiotu, ikony surowców, potrzeba/posiadasz, bez powielania oznaczeń +n. Na węższych ekranach kolumny jedna pod drugą.
+- Sortowanie: najpierw założone możliwe do ulepszenia, następnie pozostałe możliwe; filtry typu, jakości, poziomu i założenia; aktualny licznik, zachowanie wyboru i przewijania przy odświeżeniu, wybór pierwszego pasującego gdy poprzedni został odfiltrowany, pusty stan bez pasujących.
+- Wspólny rabat poziomu modułu: 2/5/10/15/20%, kredyty i materiały, bez rdzeni; wyświetlany także w Kryjówce. Faktyczna blokada ulepszenia ponad poziomem modułu sprawdzana przed potwierdzeniem i bezpośrednio przed pobraniem kosztu, także dla zmiany kosztu lub sprzętu między tymi etapami. Nie obniża istniejących ulepszeń, nie zmienia jakości, nie ma ryzyka zniszczenia. Nie zmieniono bazowych receptur ani zasad blokady sprzętu.
+- Kalkulator od poziomu 3 sumuje faktyczne receptury pojedynczych kroków z ich zaokrągleniami; nie kupuje ani nie modyfikuje zapisu. Cel ponad poziomem Warsztatu jest szacunkiem według obecnego rabatu i nie obejmuje kosztów pomieszczenia; prawdziwe dalsze rabaty zależą od rozbudowy. Wartości robocze, docelowy balans później.
+- Node: składnia oraz dziewięć plików testów regresji przeszło, w tym workshop-v29 (poziomy i rabaty, blokady, starsze przedmioty, niezmienność przy odrzuceniu, zakup, kalkulator i filtry). Pełny test graficzny w przeglądarce do wykonania po synchronizacji: lokalnie brak binarium Chromium. Żadnej zmiany Supabase, chmury, zapisów ani assetów.
