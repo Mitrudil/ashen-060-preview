@@ -5674,7 +5674,9 @@ function workshopCosts29(cost){
 function workshopPlanCost29(inst,target){
  if(roomLevel('workshop')<3)return '';
  const cost=workshopPlan29(inst,target);if(!cost)return '';
- return workshopCosts29(cost)+`<p class="small ${upgradeCanAfford(cost)?'good':'muted'}">${upgradeCanAfford(cost)?'Masz wszystkie wymagane zasoby.':'Brakuje wymaganych zasobów.'}</p>${target>roomLevel('workshop')?'<p class="small muted">Cel wymaga rozbudowy Warsztatu. Szacunek używa obecnej zniżki; nie obejmuje kosztu rozbudowy.</p>':''}`;
+ const cur=statsOf(inst),goal=statsOf({...inst,upgrade:target});
+ const preview=cur&&goal?`<div class="w291-plan-stats"><div class="workshop-preview-heading">Statystyki po ulepszeniu do +${target}</div>${workshopStatsPreview(cur,goal)}</div>`:'';
+ return preview+workshopCosts29(cost)+`<p class="small ${upgradeCanAfford(cost)?'good':'muted'}">${upgradeCanAfford(cost)?'Masz wszystkie wymagane zasoby.':'Brakuje wymaganych zasobów.'}</p>${target>roomLevel('workshop')?'<p class="small muted">Cel wymaga rozbudowy Warsztatu. Szacunek używa obecnej zniżki; nie obejmuje kosztu rozbudowy.</p>':''}`;
 }
 function workshopPlanPanel29(inst){
  const lv=Number(inst.upgrade)||0;if(roomLevel('workshop')<3||lv>=5)return '';

@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-30 — Build 281 V29 (Warsztat Wędrowca). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-30 — Build 281 V29.1 (Warsztat Wędrowca — dopracowanie). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -82,6 +82,7 @@
 ## 8. Kryjówka, magazyn i handel
 - Kryjówka: magazyn, sypialnia, warsztat, legowisko, garaż, ambulatorium — po 5 etapów rozbudowy. V28: podgląd 1–5 jak we Frakcjach, bez modyfikacji zapisu, odblokowań, premii i zasobów. Poziom schronu II nadal zablokowany dla gry, odrębny od poziomów pomieszczeń; V28.2–V28.7 pozwalają oglądać wszystkie sześć modułów: Centrum łączności, Zbrojownię, Laboratorium Anomalii, Hydroponikę, Centrum dowodzenia i Elektrownię, nie odblokowują mechanik. V28.1: pełny podgląd przed narzędziami, nazwy Poziom I/II, zapis i bezpieczeństwo w panelu Profil.
 - **Warsztat V29 — ZATWIERDZONE:** rzeczywisty poziom modułu 1–5 ogranicza ulepszenie do +1…+5; rabaty odpowiednio 2/5/10/15/20% na kredyty i materiały, nie rdzenie. Sukces gwarantowany, bez utraty przedmiotu i zmiany jakości. Od poziomu 3 dostępny kalkulator łącznego kosztu do wybranego +1…+5 (bez wydawania środków; przy celu ponad poziomem modułu szacunek według obecnego rabatu, bez rozbudowy pomieszczenia). Ceny i rabaty do końcowego balansu. Zachować wcześniej istniejące ulepszenia ponad limit.
+- V29.1: ramki wierszy i złoty wybór, nagłówki zgodne z Frakcjami/Ekspedycjami; kalkulator pokazuje bieżący → docelowy pancerz albo obrażenia min./maks. z rzeczywistej funkcji statystyk, bez zakupu.
 - Sypialnia: 5 różnych, stylistycznie zgodnych z ASHEN ilustracji; unikać powtarzalnych kadrów i identycznego ustawienia łóżka.
 - Magazyn: niedawne poprawki kafelków i teł; szczegółowy stan po V63 wymaga inspekcji.
 - Kafelek „Materiały testowe” przeznaczony do usunięcia (decyzja użytkownika).
@@ -128,7 +129,7 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
-- V29: po synchronizacji sprawdzić wygląd Warsztatu, filtrowanie, przewijanie, kalkulator bez zakupu i prawidłowe limity na różnych poziomach modułu. Końcowy balans rabatów odłożony.
+- V29: zrzuty Marcina potwierdzają nagłówek, filtrowanie wizualne, 163 przedmioty i kalkulator kosztu. V29.1: po synchronizacji ocenić ramki, nagłówki i wynik statystyk przy zmianie celu, następnie Magazyn. Ręczne testy zakupu i limitów na różnych poziomach nadal otwarte; końcowy balans rabatów odłożony.
 - V28.8: pobranie chmury rew. 217 potwierdzone; 165/165 rekordów, 172 widoczne w Ekwipunku (165 − 2 dawne ID baton + 9 artefaktów). Jedyna różnica porównania lastRegen. Trwałe rozliczanie zwrotów ekspedycji bez konfliktów pozostaje odrębnym zadaniem.
 - V28.7: sprawdzić w grze trzydzieści grafik wszystkich sześciu modułów Poziomu II, niezależne przełączanie podglądów oraz niezmieniony poziom I i responsywność. Katalog wizualny gotowy; osobno zaprojektować mechaniki Poziomu II z Marcinem. Mechaniki, wymagania budowy/odblokowania, koszty, premie i balans wszystkich nowych modułów pozostają do ustalenia.
 - V27.3: #51 anulowana technicznie i rozliczona. Zwrot potwierdzony; nowa ekspedycja #53 zakończyła się prawidłowo remisem. Przy dalszych testach sprawdzać stan migawki i raport po pełnej godzinie. Nadal porównywać i zabezpieczać oba zapisy przy rzeczywistych różnicach.
@@ -1314,3 +1315,9 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 - Wspólny rabat poziomu modułu: 2/5/10/15/20%, kredyty i materiały, bez rdzeni; wyświetlany także w Kryjówce. Faktyczna blokada ulepszenia ponad poziomem modułu sprawdzana przed potwierdzeniem i bezpośrednio przed pobraniem kosztu, także dla zmiany kosztu lub sprzętu między tymi etapami. Nie obniża istniejących ulepszeń, nie zmienia jakości, nie ma ryzyka zniszczenia. Nie zmieniono bazowych receptur ani zasad blokady sprzętu.
 - Kalkulator od poziomu 3 sumuje faktyczne receptury pojedynczych kroków z ich zaokrągleniami; nie kupuje ani nie modyfikuje zapisu. Cel ponad poziomem Warsztatu jest szacunkiem według obecnego rabatu i nie obejmuje kosztów pomieszczenia; prawdziwe dalsze rabaty zależą od rozbudowy. Wartości robocze, docelowy balans później.
 - Node: składnia oraz dziewięć plików testów regresji przeszło, w tym workshop-v29 (poziomy i rabaty, blokady, starsze przedmioty, niezmienność przy odrzuceniu, zakup, kalkulator i filtry). Pełny test graficzny w przeglądarce do wykonania po synchronizacji: lokalnie brak binarium Chromium. Żadnej zmiany Supabase, chmury, zapisów ani assetów.
+
+
+## 2026-12-30 — Build 281 V29.1 — ostatnie poprawki Warsztatu
+- Po zrzutach Marcina V29 zaakceptowano trzy drobne poprawki: cienkie ramki wierszy katalogu, złota ramka aktywnego przedmiotu, mocniejsze nagłówki sekcji w stylu Frakcji/Ekspedycji, a także przewidywane statystyki przy wybranym celu kalkulatora.
+- Podgląd używa statsOf dla rzeczywistego przedmiotu i kopii z wybranym ulepszeniem; dla broni obrażenia min./maks., dla pozostałego wyposażenia pancerz. Przy zmianie celu aktualizuje się razem z sumą kosztów, bez zakupu lub zmiany zapisu. Brak zmian receptur, zasad rozbudowy i balansu.
+- Testy regresji Node: dziewięć plików, w tym aktualizacja workshop-v29 (broń/pancerz, cel, błędny cel, blokada poziomu kalkulatora, brak mutacji, kontrola CSS). Pełny test wyglądu po synchronizacji w grze; następnie Magazyn.

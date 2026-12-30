@@ -40,3 +40,20 @@
  .ashen-premium-shell .w29 .work-selected .item-view-icon,.ashen-premium-shell .w29 .work-selected .iconbox{width:80px;height:80px;}
  .ashen-premium-shell .w29 .workshop-catalog,.ashen-premium-shell .w29 .workshop-station{padding:13px;}
 }
+
+
+/* V29.1 — cienkie obramowania i czytelny wybór po zmianie przycisku na wiersz. */
+.ashen-premium-shell .w29 .work-item{
+ border:1px solid #52514b;border-radius:6px;
+}
+.ashen-premium-shell .w29 .work-item.selected{
+ border-color:#c9a16a;background:#342d22;box-shadow:inset 0 0 0 1px #b18b5433;
+}
+.ashen-premium-shell .w29 .work-item:hover:not(.selected){border-color:#97815e}
+.ashen-premium-shell .w29 .work-item:focus-within{border-color:#d6ad70}
+.ashen-premium-shell .w29 .workshop-catalog>h3,
+.ashen-premium-shell .w29 .workshop-station>h3{
+ font-size:19px;font-weight:800;line-height:1.28;color:#edce9b;margin:0 0 12px;
+}
+.w29 .w291-plan-stats{margin:12px 0 14px;}
+.w29 .w291-plan-stats .workshop-preview-heading{margin:0 0 6px;}

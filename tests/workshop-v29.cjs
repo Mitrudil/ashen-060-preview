@@ -8,7 +8,7 @@ const def=x=>x?.id==='gun'?{slot:'hand1'}:x?.id==='armor'?{slot:'outer'}:undefin
 const statsOf=x=>{const d=def(x);return d?{...d,name:x.id,upgrade:x.upgrade,min:10+x.upgrade,max:20+x.upgrade,armor:2+x.upgrade}:null};
 const ctx={state,document:{addEventListener(){},querySelector(){return null}},window:{Ashen060Quality:{NEW:['Zwykły','Rzadki','Epicki'],describe:x=>({label:['Zwykły','Rzadki','Epicki'][x.rarity]})}},def,statsOf,instance:uid=>ctx.state.inventory.find(x=>x.uid===uid),weaponSlot:x=>x==='hand1',slotName:x=>x,rarity:()=>({color:'#ddd'}),itemIcon:()=>'<i></i>',ashenV74RichItemName:x=>x.id,ashenV74LuckTag:()=>'',escape:x=>String(x),materialFamily:d=>d.slot==='hand1'?'gun':'cloth',materialLabels:{scrap:'Złom',czesci:'Części',tkanina:'Tkanina',skora:'Skóra'},getStock:k=>k==='scrap'?ctx.state.scrap:ctx.state.materials[k],workshopUid:null,message:'',zone255EquipmentLocked:()=>locked,confirm:()=>{confirmations++;return confirmHook()},render:()=>{},save:()=>{writes++}};
 vm.createContext(ctx);
-vm.runInContext(range('function roomLevel(id)','\nif(!state.rooms')+range('const WORKSHOP_COST=','function grantWorkshopTest()')+'\nglobalThis.api={workshop,workshopDiscount29,workshopAvailable29,workshopMatches29,workshopCanUpgrade29,upgradeRecipe,workshopPlan29,workshopStation29,applyUpgrade,filter:f=>{workshopFilter={query:"",category:"all",rarity:"all",upgrade:"all",equipped:"all",...f}}};',ctx);
+vm.runInContext(range('function roomLevel(id)','\nif(!state.rooms')+range('const WORKSHOP_COST=','function grantWorkshopTest()')+'\nglobalThis.api={workshop,workshopDiscount29,workshopAvailable29,workshopMatches29,workshopCanUpgrade29,upgradeRecipe,workshopPlan29,workshopPlanCost29,workshopStation29,applyUpgrade,filter:f=>{workshopFilter={query:"",category:"all",rarity:"all",upgrade:"all",equipped:"all",...f}}};',ctx);
 const a=ctx.api;
 for(let level=1;level<=5;level++){
  ctx.state.rooms.workshop=level;
@@ -33,4 +33,20 @@ assert(a.workshopStation29(ctx.state.inventory[0]).includes('Szacunek używa obe
 confirmHook=()=>{ctx.state.rooms.workshop=1;return true};a.applyUpgrade('a');assert.equal(writes,1);assert.equal(ctx.state.inventory[0].upgrade,1);
 assert.deepEqual(ctx.state.inventory[1],inv[1]);assert.deepEqual(ctx.state.inventory[2],inv[2]);assert.equal(ctx.state.equip.outer,'b');
 assert(game.includes("if(workshopScroll29!=null)"));assert(game.includes("if(page==='workshop'){workshopApplyFilters();}"));
-console.log('PASS V29: five limits/discounts, legacy gear, no costs on rejection, plan, filters, visible selection, stale confirmation, lock.');
+// V29.1 — cel używa pełnego silnika statystyk; nie symuluje zakupu.
+const frozen=JSON.stringify(ctx.state);ctx.state.rooms.workshop=5;
+const armor=ctx.state.inventory[2],gun=ctx.state.inventory[0];
+const armorHtml=a.workshopPlanCost29(armor,5);
+assert(armorHtml.includes('Statystyki po ulepszeniu do +5'));
+assert(armorHtml.includes('Pancerz'));assert(armorHtml.includes('4 <span class="workshop-stat-arrow">→</span> <em>7</em>'));
+const gunHtml=a.workshopPlanCost29(gun,4);
+assert(gunHtml.includes('Obrażenia minimalne'));assert(gunHtml.includes('Obrażenia maksymalne'));
+assert(gunHtml.includes('11 <span class="workshop-stat-arrow">→</span> <em>14</em>'));
+assert(gunHtml.includes('21 <span class="workshop-stat-arrow">→</span> <em>24</em>'));
+assert(!gunHtml.includes('Pancerz'));
+assert.equal(a.workshopPlanCost29(gun,1),'');assert.equal(a.workshopPlanCost29(gun,6),'');
+ctx.state.rooms.workshop=1;assert.equal(a.workshopPlanCost29(gun,5),'');
+assert.equal(JSON.stringify(ctx.state),frozen);assert.equal(writes,1);
+const css=fs.readFileSync('test-build281/css/workshop-v29.css','utf8');
+assert(css.includes('.work-item.selected'));assert(css.includes('border-color:#c9a16a'));assert(css.includes('font-size:19px;font-weight:800'));
+console.log('PASS V29.1: five limits/discounts, legacy gear, no costs on rejection, plan, filters, visible selection, stale confirmation, lock.');
