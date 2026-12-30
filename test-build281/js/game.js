@@ -6530,6 +6530,9 @@ function exportSave(data=state,label='ashen-zapis'){
  a.href=url;a.download=label+'-'+stamp+'.json';document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+// Zachowaj nieaktywne egzemplarze z dawnych zapisów bez przywracania ich do katalogu łupów.
+const legacyImportOnlyIds288=new Set(['baton']);
+function knownImportItem288(id){return typeof id==='string'&&(!!item(id)||retired215.has(id)||legacyImportOnlyIds288.has(id));}
 function validImport(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Plik nie zawiera poprawnego zapisu ASHEN.');
  if(raw.version!==1)throw Error('Nieobsługiwana wersja zapisu.');
@@ -6543,8 +6546,8 @@ function validImport(raw){
  if(!Array.isArray(raw.reports)||raw.reports.length>2000)throw Error('Nieprawidłowe raporty.');
  const uidSet=new Set();
  for(const x of raw.inventory){
-  if(typeof x==='string'){if(!item(x)&&!retired215.has(x))throw Error('Nieznany przedmiot w starszym zapisie.');continue;}
-  if(!x||typeof x!=='object'||Array.isArray(x)||typeof x.uid!=='string'||x.uid.length>200||(!item(x.id)&&!retired215.has(x.id))||!Number.isInteger(x.rarity)||x.rarity<0||x.rarity>4)throw Error('Nieprawidłowy przedmiot w pliku zapisu.');
+  if(typeof x==='string'){if(!knownImportItem288(x))throw Error('Nieznany przedmiot w starszym zapisie.');continue;}
+  if(!x||typeof x!=='object'||Array.isArray(x)||typeof x.uid!=='string'||x.uid.length>200||!knownImportItem288(x.id)||!Number.isInteger(x.rarity)||x.rarity<0||x.rarity>4)throw Error('Nieprawidłowy przedmiot w pliku zapisu.');
   if(uidSet.has(x.uid))throw Error('W pliku są zduplikowane identyfikatory przedmiotów.');uidSet.add(x.uid);
   if(x.upgrade!==undefined&&(!Number.isInteger(x.upgrade)||x.upgrade<0||x.upgrade>5))throw Error('Nieprawidłowe ulepszenie przedmiotu.');
  }

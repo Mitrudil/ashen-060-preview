@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-30 — Build 281 V28.7 (Kryjówka — kompletny podgląd Poziomu II). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-30 — Build 281 V28.8 (zgodność importu starszych zapisów). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -127,6 +127,7 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
+- V28.8: po synchronizacji i kopiach obu zapisów sprawdzić pobranie chmury (Mitrudil, rewizja 217); porównać zasoby 19779 żywności / 19855 wody oraz postęp. Trwałe rozliczanie zwrotów ekspedycji bez konfliktów pozostaje odrębnym zadaniem.
 - V28.7: sprawdzić w grze trzydzieści grafik wszystkich sześciu modułów Poziomu II, niezależne przełączanie podglądów oraz niezmieniony poziom I i responsywność. Katalog wizualny gotowy; osobno zaprojektować mechaniki Poziomu II z Marcinem. Mechaniki, wymagania budowy/odblokowania, koszty, premie i balans wszystkich nowych modułów pozostają do ustalenia.
 - V27.3: #51 anulowana technicznie i rozliczona. Po synchronizacji sprawdzić różnice lokalny/chmura Mitrudil (zwrot), nową płatną ekspedycję, stan migawki w oknie blokady i raport po pełnej godzinie. Nadal porównywać i zabezpieczać oba zapisy przy rzeczywistych różnicach.
 - V23.10 Po synchronizacji sprawdzić czytelnię, marginesy kart, pasek próby i przycisk kolejnej próby. Następnie lekkie poprawki wybranych grafik zgodnie z nowym poleceniem Marcina. Osobne ilustracje scen i przeciwników, balans i ewentualne rozszerzenie do 60 historii odłożone.
@@ -1297,3 +1298,9 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 - Marcin zaakceptował pięć oddzielnych scen Elektrowni: od odzyskanego generatora, przez rozbudowę akumulatorów i rozdzielni, cyfrowe sterowanie oraz przeszkloną antresolę, po w pełni odnowioną profesjonalną stację energetyczną. Odrębna wysoka hala ze schodami, antresolą i drzwiami pod nią. WebP 1439 × 810 w assets/bunker/rooms/power-level1…5.webp.
 - Sześć gotowych podglądów po pięć poziomów, brak pustych kafelków. Niezależne przełączanie, duża ilustracja, robocze opisy planowanej funkcji. Poziom II pozostaje zablokowany dla gry; brak zmiany rzeczywistych mechanik, zakupu, odblokowań, premii, zapisów i Supabase.
 - Testy Node: 30 ścieżek grafik planowanych modułów, niezależność poziomów, reset po zmianie postaci, odrzucenie niewłaściwego identyfikatora i zakupu, brak mutacji zapisu; regresje poprzednich ekranów sprawdzone. Ocena kadrów i responsywności po synchronizacji i Ctrl+F5. Kolejno osobne ustalenie mechanik, progów odblokowania, kosztów i balansu Poziomu II.
+
+
+## 2026-12-30 — Build 281 V28.8 — zgodność importu starych zapisów
+- Błąd „Nieprawidłowy przedmiot w pliku zapisu” przy pobieraniu chmury Mitrudila po wyrównaniu zwrotu #51. Odczyt zapisu wykazał dwa dawne egzemplarze ID baton, nieobecne w aktualnym katalogu i niezałożone, bez powiązania z presetami/artefaktami. Pozostałe identyfikatory rozpoznane.
+- Decyzja techniczna: wąska lista dopuszczonych dawnych ID wyłącznie w walidatorze importu. Zachować rekordy, UID, jakość i pozostałe dane; nie przywracać przedmiotu do łupów ani statystyk. Nieznane ID poza listą i wadliwe zapisy pozostają odrzucane. Walidacja przed zapisem jest zachowana. Bez zmian bazy, zwrotów, mechanik i katalogu.
+- Test save-import-v288: 165 rekordów w syntetycznym zapisie (w tym 2 baton), brak zmian przez walidator, odrzucenie nieznanych ID, zduplikowanych UID i wadliwej jakości/ulepszenia, kolejność walidacji przed zapisem w ścieżce chmury. Test ręczny w przeglądarce do wykonania po synchronizacji.
