@@ -988,7 +988,7 @@ function itemStats2171(o,d,inst){
    const values=attrs(m.bonus)+bonus('Szczęście',(m.luck||0)+(m.bonus?.luck||0)+ashenV71SuffixLuck(inst,m))+
     bonus('Pancerz',m.armorPct,'%')+bonus('Obrażenia',m.damagePct,'%')+bonus('Celność',m.accuracy,' pkt')+
     bonus('Szansa na krytyk',m.critPp,' p.p.')+bonus('Przebicie pancerza',m.armorPen,' pkt')+bonus('Ataki na rundę w PvE',m.extraAttacks);
-   sources+=`<div class="origin2171 ${kind}"><strong>${modifierGlyph(kind,d,m,kind==='prefix'?equippedSetBonusHint(inst):'')}${label} · ${escape(name)}</strong>${values?`<dl>${values}</dl>`:'<small>Premia po skompletowaniu zestawu</small>'}</div>`;
+   sources+=`<div class="origin2171 ${kind}"><strong>${modifierGlyph(kind,d,m,kind==='prefix'?equippedSetBonusHint(inst):'',inst)}${label} · ${escape(name)}</strong>${values?`<dl>${values}</dl>`:'<small>Premia po skompletowaniu zestawu</small>'}</div>`;
   }
  }
  return `<section class="stats2171"><h3 class="ashen-v34-item-title">Łączne statystyki przedmiotu</h3><dl class="total2171">${total}</dl>${meta.length?`<div class="meta2171">${meta.map(x=>escape(x)).join(' · ')}</div>`:''}${sources?`<h3 class="ashen-v34-item-title">Składniki premii</h3>${sources}`:''}</section>`;
@@ -4703,16 +4703,17 @@ function setTooltipHtml(rows){
   ).join('')+'</span>'
  ).join('')+'</span>';
 }
-function modifierGlyph(kind,d,mod=null,setHint=''){
+function modifierGlyph(kind,d,mod=null,setHint='',inst=null){
  const cat=categoryOf(d||{});
  const title=(kind==='prefix'?'Prefiks':'Sufiks')+(mod?': '+mod.name:'');
- const bonus=mod?modifierText(mod):'';
- const tip=(bonus?title+' — '+bonus:title)+(setHint?' | '+setHint.flatMap(row=>row.lines.map(line=>[line.text,line.gap].filter(Boolean).join(' · '))).join(' | '):'');
- return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" role="img" aria-label="${escape(tip)}">${ashenV52Glyph(mod,kind)}<span class="ashen-mod-tooltip"><span class="ashen-v51-tooltip-art ${(ASHEN_V58_ART[String(mod?.id||'')]||ASHEN_V57_ART[String(mod?.id||'')]||ASHEN_V56_ART[String(mod?.id||'')]||ASHEN_V55_ART[String(mod?.id||'')]||ASHEN_V54_ART[String(mod?.id||'')]||ASHEN_V53_ART[String(mod?.id||'')]||ASHEN_V52_ART[String(mod?.id||'')])?'ashen-v52-art-frame':''}">${ashenV52Glyph(mod,kind,'large')}</span><strong>${escape(title)}</strong><span>${escape(bonus||'Modyfikator wyposażenia')}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
+ const bonus=mod?modifierText(mod,inst):'';
+ const description=bonus||(mod?.setId?'Premia po skompletowaniu zestawu':'Modyfikator wyposażenia');
+ const tip=title+' — '+description+(setHint?' | '+setHint.flatMap(row=>row.lines.map(line=>[line.text,line.gap].filter(Boolean).join(' · '))).join(' | '):'');
+ return `<span class="ashen-mod-icon ${kind} ${cat}" tabindex="0" role="img" aria-label="${escape(tip)}">${ashenV52Glyph(mod,kind)}<span class="ashen-mod-tooltip"><span class="ashen-v51-tooltip-art ${(ASHEN_V58_ART[String(mod?.id||'')]||ASHEN_V57_ART[String(mod?.id||'')]||ASHEN_V56_ART[String(mod?.id||'')]||ASHEN_V55_ART[String(mod?.id||'')]||ASHEN_V54_ART[String(mod?.id||'')]||ASHEN_V53_ART[String(mod?.id||'')]||ASHEN_V52_ART[String(mod?.id||'')])?'ashen-v52-art-frame':''}">${ashenV52Glyph(mod,kind,'large')}</span><strong>${escape(title)}</strong><span>${escape(description)}</span>${setHint?setTooltipHtml(setHint):''}</span></span>`;
 }
 function itemAffixBadges(o,d,inst=null){
  if(!o?.prefixName&&!o?.suffixName)return '';
- return `<span class="ashen-mod-badges" aria-label="Modyfikatory przedmiotu">${o.prefixName?modifierGlyph('prefix',d,findModifier(prefixDefs,inst?.prefix),inst?equippedSetBonusHint(inst):''):''}${o.suffixName?modifierGlyph('suffix',d,findModifier(suffixDefs,inst?.suffix)):''}</span>`;
+ return `<span class="ashen-mod-badges" aria-label="Modyfikatory przedmiotu">${o.prefixName?modifierGlyph('prefix',d,findModifier(prefixDefs,inst?.prefix),inst?equippedSetBonusHint(inst):'',inst):''}${o.suffixName?modifierGlyph('suffix',d,findModifier(suffixDefs,inst?.suffix),'',inst):''}</span>`;
 }
 // Sumaryczne parametry walki zapisywane przy ukończeniu wyprawy. Historyczne
 // raporty pozbawione statystyk odczytujemy z ich tekstu, bez zgadywania krytyków wroga.
@@ -5094,9 +5095,13 @@ function equippedSetBonusHint(inst){
  if(active)return activeSetTooltipRows(active);
  const name=(clothingId?SETS:ACCESSORY_SETS)[id].name;
  const missing=3-result.count;
- const labels=Object.keys(evolutionSetFromQuality(id,category,[0,0,0]).effects).map(k=>SET_V05_LABELS[k]||k);
+ const minimum=evolutionSetFromQuality(id,category,[0,0,0]).effects;
+ const labels=Object.entries(minimum).map(([k,v])=>{
+  const label=SET_V05_LABELS[k]||k;
+  return label.replace(/ *%$/,'')+' +'+Math.round(v)+(label.endsWith('%')?'%':'');
+ });
  return [{tone:'is-title',lines:[{text:`Zestaw ${name} · ${result.count}/${clothingId?6:3}`}]},
-  {tone:'is-locked',lines:[{text:`Synergia · ${labels.join(' i ')}`,gap:`brakuje ${missing} części`}]}];
+  {tone:'is-locked',lines:[{text:`Synergia (3 zwykłe części) · ${labels.join(' i ')}`,gap:`brakuje ${missing} części`}]}];
 }
 // Build 233: read-only icons for actual socket contents, never simulated artifact choices.
 function artifactSocketVisuals(inst){
@@ -5418,7 +5423,9 @@ function merchantTraits321(inst){
  const d=def(inst),badges=[['prefix',inst.prefix,prefixDefs],['suffix',inst.suffix,suffixDefs]].map(([kind,id,defs])=>{
   const mod=id&&findModifier(defs,id);
   if(!mod)return '';
-  return modifierGlyph(kind,d,mod);
+  const hint=kind==='prefix'&&mod.setId?equippedSetBonusHint(inst):'';
+  if(hint)hint[0].lines[0].text+=' · aktualnie założone';
+  return modifierGlyph(kind,d,mod,hint,inst);
  }).join('');
  const capacity=inst.socketCapacity||0;
  const sockets=capacity?'<span class="m321-sockets" title="Puste gniazda artefaktów: '+capacity+'">'+artifactSocketVisuals(inst)+'</span>':'';
