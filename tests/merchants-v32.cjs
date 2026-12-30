@@ -43,13 +43,16 @@ Object.assign(sandbox,{
  fmt17:n=>String(n),def:inst=>sandbox.item(inst.id),categoryOf:()=> 'weapon',
  findModifier:(defs,id)=>defs.find(d=>d.id===id),
  prefixDefs:[{id:'pweapon',name:'Precyzyjny'}],suffixDefs:[{id:'sweapon',name:'Strażnika'}],
- ashenV52Glyph:(mod,kind)=>'<img data-test-glyph="'+kind+'" alt="">',
+ ashenV52Glyph:(mod,kind,size='small')=>'<img data-test-size="'+size+'" data-test-glyph="'+kind+'" alt="">',
  artifactSocketVisuals:inst=>inst.socketCapacity?'<span class="ashen-socket-symbol empty">◇</span>':'',
  itemIcon:()=>'<div class="iconbox"></div>',rarity:inst=>({color:'#aaa',name:['Zwykły','Rzadki','Epicki'][inst.rarity]}),
  ashenV74RichItemName:inst=>'<span>'+inst.id+'</span>',section:(_,body)=>body,
  merchantArtFiles:{scrapper:Array(5).fill('scrapper.webp'),armorer:Array(5).fill('armorer.webp'),broker:Array(5).fill('broker.webp')},
  materialLabels:Object.fromEntries(sandbox.materialKeys.map(id=>[id,id]))
 });
+Object.assign(sandbox,{modifierText:mod=>mod.id==='pweapon'?'Premia +2':'Premia +3'});
+for(const v of [52,53,54,55,56,57,58])sandbox['ASHEN_V'+v+'_ART']={};
+vm.runInContext(src.slice(src.indexOf('function modifierGlyph('),src.indexOf('function itemAffixBadges(')),sandbox);
 vm.runInContext(src.slice(src.indexOf('function shopClock17('),src.indexOf('function storage()')),sandbox);
 saveOk=true; state().broker.level=5; time+=3*86400000;
 m=offer('broker');
@@ -76,3 +79,18 @@ assert.doesNotMatch(html,/m321-traits/);
 state().armorer.level=2;time+=3*86400000;m=offer('armorer');vm.runInContext("ashenMerchantSelected='armorer'",sandbox);
 html=sandbox.ashenMerchantView();assert.match(html,/Następny poziom · 3\/5/);assert.match(html,/15%/);
 console.log('V32.1: ikony tylko istniejących cech, brak powielonych statystyk, liczniki i krótka dostawa, następny poziom, zakupione i bez mutacji: OK');
+
+// V32.2 — wspólny dymek, bez duplikatów jakości i pustej belki cech.
+state().broker.level=5;time+=3*86400000;m=offer('broker');
+m.offers=[gear('p','pweapon',null,1),gear('s',null,'sweapon',0),gear('n',null,null,0)];
+vm.runInContext("ashenMerchantSelected='broker'",sandbox);
+before=JSON.stringify(st);html=sandbox.ashenMerchantView();
+assert.equal(JSON.stringify(st),before);
+assert.equal((html.match(/class="ashen-mod-tooltip"/g)||[]).length,2);
+assert.match(html,/Prefiks: Precyzyjny/);assert.match(html,/Sufiks: Strażnika/);
+assert.match(html,/Premia \+2/);assert.match(html,/Premia \+3/);
+assert.match(html,/data-test-size="large"/);assert.match(html,/tabindex="0" role="img"/);
+assert.doesNotMatch(html,/ashen-merchant-offer-rarity/);
+assert.equal((html.match(/class="m321-traits"/g)||[]).length,2);
+assert.equal(sandbox.merchantTraits321(preview('broker','n')),'');
+console.log('V32.2: wspólne dymki z grafiką i premią, bez powtórzonej jakości ani pustego rzędu cech: OK');

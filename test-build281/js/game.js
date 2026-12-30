@@ -5412,14 +5412,13 @@ function merchantDeliveryNote321(id,m){
  const expected=MERCHANT_RULES32[id].counts[m.deliveryLevel-1],actual=merchantVisibleOffers321(id,m).length;
  return [m.deliveryLevel!==m.level?'Korzyści z rozbudowy od następnej dostawy.':'',actual<expected?'Bieżąca dostawa ma '+actual+' z '+expected+' przewidzianych pozycji. Nie uzupełniamy jej przed terminem.':''].filter(Boolean).map(t=>'<p class="m32-note">'+escape(t)+'</p>').join('');
 }
-// Ikony z Ekwipunku, tylko obecne cechy; parametry w pełnym podglądzie.
+// Ikony i podglądy modyfikatorów z Ekwipunku, tylko faktyczne cechy towaru.
 function merchantTraits321(inst){
  if(!inst)return '';
- const d=def(inst),badges=[['prefix',inst.prefix,prefixDefs,'Prefiks'],['suffix',inst.suffix,suffixDefs,'Sufiks']].map(([kind,id,defs,label])=>{
+ const d=def(inst),badges=[['prefix',inst.prefix,prefixDefs],['suffix',inst.suffix,suffixDefs]].map(([kind,id,defs])=>{
   const mod=id&&findModifier(defs,id);
   if(!mod)return '';
-  const title=label+': '+mod.name;
-  return `<span class="ashen-mod-icon ${kind} ${categoryOf(d||{})}" role="img" aria-label="${escape(title)}" title="${escape(title)}">${ashenV52Glyph(mod,kind)}</span>`;
+  return modifierGlyph(kind,d,mod);
  }).join('');
  const capacity=inst.socketCapacity||0;
  const sockets=capacity?'<span class="m321-sockets" title="Puste gniazda artefaktów: '+capacity+'">'+artifactSocketVisuals(inst)+'</span>':'';
@@ -5553,11 +5552,11 @@ function ashenMerchantView(){
   const art=o.type==='material'?'./assets/storage-v3/'+materialArts[o.id]+'.webp':null;
   const preview=o.type==='equipment'?ashenMerchantPreviewInstance(id,o.key):null;
   const thumb=preview?itemIcon(preview):art?'<div class="ashen-merchant-thumb"><img src="'+escape(art)+'" alt="" loading="lazy" decoding="async"></div>':'';
-  const rarityBadge=preview?'<span class="ashen-merchant-offer-rarity" style="--merchant-rarity:'+rarity(preview).color+'">'+escape(rarity(preview).name)+'</span>':'';
+  const traits=merchantTraits321(preview);
   const stamp=' data-merchant-stamp="'+escape(merchantOfferStamp32(id,m,o))+'"';
   const viewAttrs=preview&&!o.sold?' data-merchant-view="'+id+':'+o.key+'"'+stamp+' title="Pokaż parametry i porównaj" aria-label="Podgląd: '+escape(label)+'"':'';
   const locked=preview&&zone255EquipmentLocked();
-  return '<div class="ashen-merchant-offer'+(o.sold?' m32-sold':'')+'"><div class="ashen-merchant-offer-info">'+(viewAttrs?'<button type="button" class="ashen-merchant-offer-image"'+viewAttrs+'>'+thumb+'</button>':thumb)+'<div class="ashen-merchant-offer-desc">'+(viewAttrs?'<button type="button" class="ashen-merchant-offer-title"'+viewAttrs+'>'+ashenV74RichItemName(preview)+'</button>':'<strong>'+ (preview?ashenV74RichItemName(preview):escape(label))+'</strong>')+(preview?'<div class="m321-traits">'+rarityBadge+merchantTraits321(preview)+'</div>':'<small>Masz '+fmt17(o.id==='scrap'?state.scrap:state.materials[o.id]||0)+' · '+fmt17(o.price/o.quantity)+' kr./szt.</small>')+'</div></div><div class="ashen-merchant-offer-actions"><button type="button" data-merchant-buy="'+id+':'+o.key+'"'+stamp+' '+(o.sold||locked||state.credits<o.price?'disabled':'')+'>'+(o.sold?'Kupione':locked?'Blokada sprzętu':(state.credits<o.price?'Brakuje '+fmt17(o.price-state.credits):'Kup · '+fmt17(o.price))+' kr.')+'</button></div></div>';
+  return '<div class="ashen-merchant-offer'+(o.sold?' m32-sold':'')+'"><div class="ashen-merchant-offer-info">'+(viewAttrs?'<button type="button" class="ashen-merchant-offer-image"'+viewAttrs+'>'+thumb+'</button>':thumb)+'<div class="ashen-merchant-offer-desc">'+(viewAttrs?'<button type="button" class="ashen-merchant-offer-title"'+viewAttrs+'>'+ashenV74RichItemName(preview)+'</button>':'<strong>'+ (preview?ashenV74RichItemName(preview):escape(label))+'</strong>')+(preview?(traits?'<div class="m321-traits">'+traits+'</div>':''):'<small>Masz '+fmt17(o.id==='scrap'?state.scrap:state.materials[o.id]||0)+' · '+fmt17(o.price/o.quantity)+' kr./szt.</small>')+'</div></div><div class="ashen-merchant-offer-actions"><button type="button" data-merchant-buy="'+id+':'+o.key+'"'+stamp+' '+(o.sold||locked||state.credits<o.price?'disabled':'')+'>'+(o.sold?'Kupione':locked?'Blokada sprzętu':(state.credits<o.price?'Brakuje '+fmt17(o.price-state.credits):'Kup · '+fmt17(o.price))+' kr.')+'</button></div></div>';
  }).join('');
  const previewLevel=m.level;
 
