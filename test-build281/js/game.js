@@ -4483,14 +4483,14 @@ function resourceBar(){
   {icon:'leather',label:'Skóra',value:getStock('skora')},
   {icon:'polymer',label:'Chemikalia',value:getStock('tworzywo')},
   {icon:'electronics',label:'Elektronika',value:getStock('elektronika')},
-  {icon:'parts',label:'Części',value:getStock('czesci')},
+  {icon:'parts',label:'Części',fullLabel:'Części mechaniczne',value:getStock('czesci')},
   {icon:'food',label:'Żywność',value:getStock('food')},
-  {icon:'water',label:'Woda',value:getStock('water')},
-  {icon:'medical',label:'Medyczne',value:getStock('medical')},
-  {icon:'cores',label:'Rdzenie',value:state.cores},
-  {icon:'schematics',label:'Schematy',value:state.schematics}
+  {icon:'water',label:'Woda',fullLabel:'Czysta woda',value:getStock('water')},
+  {icon:'medical',label:'Medyczne',fullLabel:'Zaopatrzenie medyczne',value:getStock('medical')},
+  {icon:'cores',label:'Rdzenie',fullLabel:'Rdzenie technologiczne',value:state.cores},
+  {icon:'schematics',label:'Schematy',fullLabel:'Schematy przedwojenne',value:state.schematics}
  ];
- return `<div class="mission-topbar ashen-global-resources is-compact" aria-label="Wszystkie zasoby postaci">${all.map(r=>`<div class="mission-resource" title="${escape(r.label)}: ${Number(r.value||0).toLocaleString('pl-PL')}"><div class="ico">${r.icon?`<img src="./assets/ui/resources/${r.icon}.webp" alt="">`:`<span aria-hidden="true">${r.emoji}</span>`}</div><div class="resource-copy"><div class="lab">${r.label}</div><div class="num">${Number(r.value||0).toLocaleString('pl-PL')}</div></div></div>`).join('')}</div>`;
+ return `<div class="mission-topbar ashen-global-resources is-compact" aria-label="Wszystkie zasoby postaci">${all.map(r=>`<div class="mission-resource" title="${escape(r.fullLabel||r.label)}: ${Number(r.value||0).toLocaleString('pl-PL')}"><div class="ico">${r.icon?`<img src="./assets/ui/resources/${r.icon}.webp" alt="">`:`<span aria-hidden="true">${r.emoji}</span>`}</div><div class="resource-copy"><div class="lab">${r.label}</div><div class="num">${Number(r.value||0).toLocaleString('pl-PL')}</div></div></div>`).join('')}</div>`;
 }
 // V88: tylko zaokraglenie wyswietlania; silnik korzysta z niezmienionych wag.
 function expeditionPercentLabel(value){
@@ -5527,12 +5527,12 @@ function storage(){
   {id:'medical',label:'Zaopatrzenie medyczne',source:'./assets/storage-v3/medical.webp',fallback:'./assets/ui/resources/medical.webp',group:'survival'}
  ];
  const special=[
-  {id:'cores',label:'Rdzenie technologiczne',source:'./assets/storage-v3/core.webp',fallback:'./assets/ui/resources/cores.webp',value:state.cores||0,note:'Rzadkie elementy używane przy zaawansowanym ulepszaniu wyposażenia.'},
-  {id:'schematics',label:'Schematy przedwojenne',source:'./assets/storage-v3/schematics.webp',fallback:'./assets/ui/resources/schematics.webp',value:state.schematics||0,note:'Odnalezione projekty zachowane na przyszłe receptury.'}
+  {id:'cores',label:'Rdzenie technologiczne',source:'./assets/storage-v3/core.webp',fallback:'./assets/ui/resources/cores.webp',value:state.cores||0,note:'Do zaawansowanych ulepszeń wyposażenia.'},
+  {id:'schematics',label:'Schematy przedwojenne',source:'./assets/storage-v3/schematics.webp',fallback:'./assets/ui/resources/schematics.webp',value:state.schematics||0,note:'Do przyszłych receptur tworzenia wyposażenia. Obecnie niewykorzystywane.'}
  ];
  const fmt=n=>Number(n||0).toLocaleString('pl-PL');
  const card=(x,isSpecial=false)=>`<article class="s31-card s31-frame${isSpecial?' s31-special-card':''}" data-storage-resource="${x.id}"><div class="s31-art"><img loading="lazy" decoding="async" src="${x.source}" data-storage-fallback="${x.fallback}" alt=""></div><div class="s31-copy"><h4>${escape(x.label)}</h4><strong class="s31-number">${fmt(isSpecial?x.value:getStock(x.id))}</strong>${isSpecial?'<p>'+escape(x.note)+'</p>':''}</div></article>`;
- const group=(id,title,entries,isSpecial=false)=>`<section class="s31-group" aria-labelledby="s31-${id}"><h3 id="s31-${id}">${title}</h3><div class="s31-grid${isSpecial?' s31-grid-special':''}">${entries.map(x=>card(x,isSpecial)).join('')}</div></section>`;
+ const group=(id,title,entries,isSpecial=false)=>`<section class="s31-group" aria-labelledby="s31-${id}"><div class="s31-group-head"><h3 id="s31-${id}">${title}</h3>${id==='materials'&&tutorialPageAllowed('workshop')?'<button type="button" class="s31-workshop-link" data-page="workshop">Przejdź do Warsztatu</button>':''}</div><div class="s31-grid${isSpecial?' s31-grid-special':''}">${entries.map(x=>card(x,isSpecial)).join('')}</div></section>`;
  const stock=Array.isArray(state.artifactStock)?state.artifactStock:[],artifactFree=stock.filter(x=>!x.socketItemUid).length;
  return section('Magazyn Schronu 17',`
  <div class="ashen-storage-v1 s31">
@@ -5541,14 +5541,14 @@ function storage(){
     <img class="s31-header-art" src="./assets/bunker/rooms/storage-level${storageLevel}.webp" alt="">
     <div class="s31-hero-copy"><h2>Magazyn Schronu 17</h2><p>Poziom ${storageLevel}/5 · Odzysk materiałów <strong>+${salvageBonus}%</strong></p></div>
    </header>
-   <details class="s31-help"><summary aria-label="Informacje o magazynie" title="Informacje o magazynie">i</summary><div class="s31-help-body s31-frame"><h3>Magazyn i odzysk</h3><p>Poziom magazynu w Kryjówce zwiększa ilość materiałów otrzymywanych za rozkładanie przedmiotów. Aktualna premia: <strong>+${salvageBonus}%</strong>.</p><p>Sprzedaż daje kredyty, a rozkładanie materiały zależne od kategorii i jakości przedmiotu. Obie czynności wykonujesz w Ekwipunku. Założone i zabezpieczone przedmioty podlegają ograniczeniom.</p></div></details>
+   <details class="s31-help"><summary aria-label="Informacje o magazynie" title="Informacje o magazynie">i</summary><div class="s31-help-body s31-frame"><h3>Magazyn i odzysk</h3><p>Poziom magazynu w Kryjówce zwiększa ilość materiałów otrzymywanych za rozkładanie przedmiotów. Aktualna premia: <strong>+${salvageBonus}%</strong>.</p><p>Sprzedaż daje kredyty, a rozkładanie materiały zależne od kategorii i jakości przedmiotu. Obie czynności wykonujesz w Ekwipunku. Założone i zabezpieczone przedmioty podlegają ograniczeniom.</p><h3>Artefakty</h3><p>Posiadane: wszystkie egzemplarze. Osadzone: także w niezałożonym sprzęcie. Wolne: bez przypisanego przedmiotu. Rezonans liczy tylko artefakty osadzone w aktualnie założonym wyposażeniu.</p></div></details>
   </div>
   ${group('special','Zasoby specjalne',special,true)}
   ${group('materials','Materiały',resources.filter(x=>x.group!=='survival'))}
   ${group('survival','Zasoby bytowe',resources.filter(x=>x.group==='survival'))}
   <section class="s31-artifacts s31-frame" aria-label="Magazyn artefaktów">
    <div class="s31-artifact-heading"><img src="./assets/storage-v2/storage-artifact.webp" data-storage-fallback="./assets/ui/resources/cores.webp" alt=""><h3>Artefakty</h3></div>
-   <div class="s31-counts"><span>Posiadane <strong>${stock.length}</strong></span><span>Osadzone <strong>${stock.length-artifactFree}</strong></span><span>Wolne <strong>${artifactFree}</strong></span></div>
+   <div class="s31-counts"><span title="Wszystkie posiadane egzemplarze artefaktów.">Posiadane <strong>${stock.length}</strong></span><span title="Artefakty osadzone w przedmiotach, także tych niezałożonych.">Osadzone <strong>${stock.length-artifactFree}</strong></span><span title="Artefakty nieosadzone w żadnym przedmiocie.">Wolne <strong>${artifactFree}</strong></span></div>
    <button type="button" class="s31-artifact-link" data-storage-artifacts31>Przeglądaj artefakty</button>
   </section>
  </div>`);

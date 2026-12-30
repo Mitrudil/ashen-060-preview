@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-30 — Build 281 V31 (Magazyn Schronu 17). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-30 — Build 281 V31.1 (Magazyn — końcowa recenzja). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -85,7 +85,7 @@
 - V29.1: ramki wierszy i złoty wybór, nagłówki zgodne z Frakcjami/Ekspedycjami; kalkulator pokazuje bieżący → docelowy pancerz albo obrażenia min./maks. z rzeczywistej funkcji statystyk, bez zakupu.
 - **Odkrywanie Kryjówki (ZATWIERDZONE 30.12):** grafika tylko obecnego poziomu, dla zablokowanego pokoju wyszarzona wersja poziomu 1; następny etap opisany przez bonus, bez jego ilustracji. II piętro wymaga rozbudowania wszystkich sześciu pomieszczeń I do progu z balansu (roboczo 3, rozważyć 2/4). Zastępuje wcześniejszą propozycję swobodnego wizualnego podglądu oraz braku wymogu rozwoju pierwszego piętra. Nie wdrożono.
 - Sypialnia: 5 różnych, stylistycznie zgodnych z ASHEN ilustracji; unikać powtarzalnych kadrów i identycznego ustawienia łóżka.
-- Magazyn V31: zwięzły nagłówek rzeczywistego poziomu i premii, 11 istniejących ilustracji w grupach 2/6/3, liczniki artefaktów i skrót do Ekwipunku. Bez limitów lub zmian mechanik; test wizualny po synchronizacji.
+- Magazyn V31: zwięzły nagłówek rzeczywistego poziomu i premii, 11 istniejących ilustracji w grupach 2/6/3, liczniki artefaktów i skrót do Ekwipunku. Bez limitów lub zmian mechanik; V31.1 doprecyzowuje opisy, podpowiedzi i skrót do Warsztatu. Test wizualny po synchronizacji.
 - Kafelek „Materiały testowe” przeznaczony do usunięcia (decyzja użytkownika).
 - Handel: rozważano jednego lub kilku handlarzy zamiast bezsensownego sklepu z samymi zwykłymi przedmiotami. Mechanika **nie jest jeszcze zatwierdzona**.
 - Do decyzji: magazyn artefaktów w Kryjówce czy wyłącznie w Ekwipunku.
@@ -1352,3 +1352,13 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 - Artefakty: licznik posiadanych, osadzonych i wolnych z tego samego state.artifactStock, bez powielania listy. Przeglądaj artefakty prowadzi do istniejącego Ekwipunku z filtrem wszystkich artefaktów, resetuje kryteria widoku (nie dane) i przewija do filtrów poza samouczkiem. Zachowano reguły dostępu; brak operacji na przedmiotach. Usunięto nieużywaną funkcję listy Magazynu, rezonans nadal w Ekwipunku.
 - Nie wprowadzano limitów pojemności, nowych kosztów, zmian odzysku, balansowania, zapisów ani Supabase. Docelowy prywatny magazyn grafik etapów nadal do wdrożenia.
 - Node: 10 plików regresji przeszło, w tym storage-v31 (5 poziomów i premii, wszystkie 11 zasobów, liczniki, reset filtrów, brak mutacji, kontrola ścieżki obsługi i CSS). Pięć istniejących grafik pomieszczenia 1–5 potwierdzono w repozytorium. Ocena kadrów, realnego przewijania i responsywności w przeglądarce do wykonania po synchronizacji i Ctrl+F5 (brak binarium Chromium). Następnie Handlarze.
+
+
+## 2026-12-30 — Build 281 V31.1 — końcowe poprawki Magazynu po recenzji
+- Marcin zaakceptował pięć poprawek bez przebudowy układu V31: większy (13 px), jaśniejszy i krótszy opis rdzeni/schematów, pełne nazwy zasobów w podpowiedziach górnego paska (Części mechaniczne, Czysta woda, Zaopatrzenie medyczne, Rdzenie technologiczne i Schematy przedwojenne), zachowując skróty HUD.
+- Liczniki artefaktów mają wyjaśnienia po najechaniu, również dostępne przez istniejący panel informacji dla urządzeń dotykowych. Osadzone obejmują egzemplarze w niezałożonym sprzęcie; do rezonansu liczą się tylko osadzone w aktualnie założonych przedmiotach. Nie zmieniono liczenia ani danych.
+- Przy sekcji Materiały skrót Przejdź do Warsztatu, korzystający ze standardowej nawigacji i widoczny wyłącznie po dopuszczeniu przez tutorialPageAllowed. Nie pomija odblokowań fabularnych.
+- Schematy: opis jasno wskazuje przyszłe receptury tworzenia wyposażenia i brak obecnego wykorzystania. Inspekcja kodu klienta: zdobywane na wyprawie i kupowane u handlarza czarnorynkowego od poziomu 3; decyzję o tej ofercie odłożyć do analizy Handlarzy. Nie zmieniać licznika, zakupów ani wprowadzać craftingu bez osobnej decyzji. Rdzenie już służą zaawansowanym ulepszeniom, materiały rozbudowie i ulepszaniu.
+- Potwierdzono w kodzie salvageValue: +0/10/20/30/40% do materiałów na poziomach 1–5, z zaokrąglaniem każdej wartości; z tej funkcji korzystają operacje pojedyncze i zbiorcze. Nie wpływa na sprzedaż ani łupy z wypraw. Nie zmieniono ekonomii; końcowy balans później.
+- Odrzucono usunięcie krótkich opisów zasobów specjalnych, odłożono historię/trend przyrostów do ewentualnego późniejszego projektu; bez nowych limitów pojemności. 
+- Node: 10 plików regresji przeszło, rozszerzony storage-v31 sprawdza pełne podpowiedzi przy krótkich etykietach, treść objaśnień, warunkową widoczność skrótu i brak mutacji zapisu. Brak testu wizualnego w prawdziwej przeglądarce; po synchronizacji i Ctrl+F5 sprawdzić podpowiedzi oraz przejście. Następnie Handlarze.
