@@ -1,6 +1,6 @@
 # ASHEN — Kroniki Upadku: dokument główny projektu
 
-> Stan wiedzy: 2026-12-29 — Build 281 V28.3 (Kryjówka — podgląd Zbrojowni). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
+> Stan wiedzy: 2026-12-30 — Build 281 V28.4 (Kryjówka — podgląd Laboratorium Anomalii). Dokument jest źródłem ustaleń projektowych; NIE zastępuje testów kodu. Każda aktualizacja gry powinna aktualizować ten plik w tym samym pakiecie zmian.
 >
 > Oznaczenia: **ZATWIERDZONE** = decyzja projektowa; **WDROŻONE (commit)** = potwierdzone historią repozytorium; **DO WERYFIKACJI** = nie sprawdzono obecnego zachowania kodu; **PLAN** = jeszcze nieukończone.
 
@@ -25,6 +25,7 @@
 - Podglądy przedmiotów i opisy bonusów otwierają się w oknach nakładanych, bez niszczenia układu i przewijania.
 - W Zestawach aktywny zestaw jest podświetlany na zielono; możliwość wyświetlenia pełnych bonusów poprzez „i” w osobnym oknie.
 - W osadzie budynki muszą mieścić się w przeznaczonych miejscach (nie na drogach), zachowywać odpowiednią skalę i dawać wyraźnie inne wizualnie poziomy rozbudowy.
+- **30.12.2026:** w kolejnych pomieszczeniach Kryjówki różnicować architekturę, umiejscowienie i wygląd drzwi, ustawienie kamery i wyposażenia między modułami. Zachować wspólny styl Schronu 17 oraz spójną perspektywę poziomów jednego pomieszczenia. W Laboratorium od poziomu 3 wykorzystywać referencje zatwierdzonych artefaktów ASHEN, nie przypadkowe minerały.
 - Grafiki bossów: spójne rozmiary, generowane osobno, bez wycinania z kolaży; czytelne sylwetki i ograniczony szum.
 
 ## 3. Postać, przedmioty i zestawy — ZATWIERDZONE
@@ -79,7 +80,7 @@
 - Szczególnie: #11 Sąd Czerwonego Placu (Sędzia, Kat, Łowca); #12 Marszałek Bezprawia (pancerz wspomagany, czerwone mechaniczne oko, futrzany kołnierz i płaszcz).
 
 ## 8. Kryjówka, magazyn i handel
-- Kryjówka: magazyn, sypialnia, warsztat, legowisko, garaż, ambulatorium — po 5 etapów rozbudowy. V28: podgląd 1–5 jak we Frakcjach, bez modyfikacji zapisu, odblokowań, premii i zasobów. Poziom schronu II nadal zablokowany dla gry, odrębny od poziomów pomieszczeń; V28.2/V28.3 pozwalają oglądać Centrum łączności i Zbrojownię, nie odblokowują mechanik. V28.1: pełny podgląd przed narzędziami, nazwy Poziom I/II, zapis i bezpieczeństwo w panelu Profil.
+- Kryjówka: magazyn, sypialnia, warsztat, legowisko, garaż, ambulatorium — po 5 etapów rozbudowy. V28: podgląd 1–5 jak we Frakcjach, bez modyfikacji zapisu, odblokowań, premii i zasobów. Poziom schronu II nadal zablokowany dla gry, odrębny od poziomów pomieszczeń; V28.2–V28.4 pozwalają oglądać Centrum łączności, Zbrojownię i Laboratorium Anomalii, nie odblokowują mechanik. V28.1: pełny podgląd przed narzędziami, nazwy Poziom I/II, zapis i bezpieczeństwo w panelu Profil.
 - Sypialnia: 5 różnych, stylistycznie zgodnych z ASHEN ilustracji; unikać powtarzalnych kadrów i identycznego ustawienia łóżka.
 - Magazyn: niedawne poprawki kafelków i teł; szczegółowy stan po V63 wymaga inspekcji.
 - Kafelek „Materiały testowe” przeznaczony do usunięcia (decyzja użytkownika).
@@ -126,7 +127,7 @@
 - Kod katalogu i efektów: commit `07f6fa3`; aktualizacja cache strony `6b64c11`.
 
 ## 10. Aktualny backlog
-- V28.3: sprawdzić w grze dziesięć grafik Centrum łączności i Zbrojowni na Poziomie II, niezależne przełączanie podglądów oraz niezmieniony poziom I i responsywność. Kolejny moduł: Laboratorium Anomalii. Mechaniki, wymagania budowy/odblokowania, koszty, premie i balans wszystkich nowych modułów pozostają do ustalenia.
+- V28.4: sprawdzić w grze piętnaście grafik Centrum łączności, Zbrojowni i Laboratorium Anomalii na Poziomie II, niezależne przełączanie podglądów oraz niezmieniony poziom I i responsywność. Kolejny moduł: Hydroponika. Mechaniki, wymagania budowy/odblokowania, koszty, premie i balans wszystkich nowych modułów pozostają do ustalenia.
 - V27.3: #51 anulowana technicznie i rozliczona. Po synchronizacji sprawdzić różnice lokalny/chmura Mitrudil (zwrot), nową płatną ekspedycję, stan migawki w oknie blokady i raport po pełnej godzinie. Nadal porównywać i zabezpieczać oba zapisy przy rzeczywistych różnicach.
 - V23.10 Po synchronizacji sprawdzić czytelnię, marginesy kart, pasek próby i przycisk kolejnej próby. Następnie lekkie poprawki wybranych grafik zgodnie z nowym poleceniem Marcina. Osobne ilustracje scen i przeciwników, balans i ewentualne rozszerzenie do 60 historii odłożone.
 1. Wykonać trzy finalne, spójne grafiki Szczura kanałowego (pysk w prawo), stopniowanie sylwetki i wyposażenia, podłączyć po akceptacji.
@@ -1271,3 +1272,10 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 - Marcin zaakceptował pięć oddzielnych scen: 1 prowizoryczny stojak, 2 poprawiona wersja z widocznym uzbrojeniem zamiast magazynu, 3 podświetlone regały i stanowisko przygotowania, 4 renowacja architektury, 5 kompletna zbrojownia z centralną wyspą. Zatwierdzony kierunek: odrębna tożsamość od Magazynu i Warsztatu, zachowana perspektywa. Grafiki WebP 1439 × 810 w assets/bunker/rooms/armory-level1…5.webp.
 - Dwa dostępne podglądy, cztery zapowiedzi; niezależne poziomy obu modułów, podgląd bez odblokowań, kosztów, premii i zapisu. Robocze opisy: przygotowanie, proste modyfikacje, specjalizacja, zaawansowane i unikatowe modyfikacje. Nie są zatwierdzonymi mechanikami ani balansem, nie zwiększają limitu ulepszeń Warsztatu (+1…+5). Zbrojownia klanowa to odrębny plan.
 - Testy Node: 10 ścieżek grafik, niezależność poziomów, reset przy zmianie postaci, blokada nieaktywnych modułów i zakupu, brak mutacji zapisu. Ocena kadrów i responsywności po synchronizacji i Ctrl+F5. Kolejno Laboratorium Anomalii.
+
+
+## 2026-12-30 — Build 281 V28.4 — Laboratorium Anomalii, katalog wizualny poziomu II
+- Marcin zaakceptował komplet pięciu osobnych scen, 1439 × 810 WebP w assets/bunker/rooms/anomalyLab-level1…5.webp. Od poziomu 3 sceny wykorzystują oryginalne referencje: Okruch Dalszego Wzroku, Żar Bez Płomienia, Kompas Popiołu, Węzeł Oporu, Krąg Nieruchomego Czasu, Łza Burzowego Serca, Serce Schronienia. Poziomy 1–2 zachowane bez zmian.
+- Trzy gotowe podglądy i trzy nieaktywne zapowiedzi, niezależne przełączanie 1–5. Robocze opisy: obserwacja, analiza właściwości, pomiary energii, porównanie rezonansu, zaawansowane badania. Nie wdrażano nowych mechanik, parametrów, odblokowań, kosztów ani zmian w systemie rodzin/rezonansu, zapisach lub Supabase.
+- Marcin polecił bardziej różnicować pomieszczenia: od Hydroponiki odrębna geometria, położenie i wygląd drzwi, inny kadr, bez kopiowania układu poprzednich modułów. W obrębie jednego modułu zachować spójną ciągłość architektury 1–5.
+- Testy Node: 15 ścieżek grafik, niezależność poziomów, reset przy zmianie postaci, blokada nieaktywnych modułów i zakupu, brak mutacji zapisu. Regresje poprzednich ekranów sprawdzone. Ocena kadrów i responsywności po synchronizacji i Ctrl+F5. Kolejno Hydroponika.
