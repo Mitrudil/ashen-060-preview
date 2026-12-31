@@ -36,6 +36,27 @@ sandbox.locked=true;const locked=JSON.stringify(st);sandbox.acquireVehicle('foot
 assert.doesNotMatch(src,/function selectVehicleStage|function vehicleStageControls|data-vehicle-stage/);
 const css=fs.readFileSync(path.join(__dirname,'../test-build281/css/transport-v34.css'),'utf8'),index=fs.readFileSync(path.join(__dirname,'../test-build281/index.html'),'utf8');
 for(const name of ['normal','hover','pressed','disabled','selected'])assert.ok(css.includes('buttons-v121/'+name+'.webp'));
-assert.ok(index.includes('transport-v34.css?v=281-v34'));assert.ok(index.includes('game.js?v=281-v34'));
+assert.ok(index.includes('transport-v34.css?v=281-v34-1"'));assert.ok(index.includes('game.js?v=281-v34-1"'));
+// V34.1: czytelne premie, porównanie bez modyfikacji i bez ujawniania etapu.
+assert.match(html,/t34-bonus-summary/);assert.match(html,/Złom<\/span><strong>\+15%/);assert.match(html,/Pancerz na wyprawie<\/span><strong>\+6/);
+assert.match(html,/naliczane są kolejno od pozostałego czasu/);assert.match(html,/Garaż w Kryjówce/);
+assert.doesNotMatch(html,/Maksymalny poziom/);assert.match(html,/t34-soon-art" aria-hidden="true"><span>⌁<\/span>/);
+sandbox.locked=false;sandbox.acquireVehicle('apc');
+const cstate=JSON.stringify(st),csaves=sandbox.saves;
+vm.runInContext("transportDetail34='bike'",sandbox);
+const cmp=sandbox.transportDetails34();assert.match(cmp,/Transporter pancerny → Rower szabrownika/);assert.match(cmp,/Porównanie z aktywnym transportem/);assert.match(cmp,/class="t34-loss">−15 p.p./);assert.match(cmp,/class="t34-loss">−6/);
+vm.runInContext("transportDetail34='foot'",sandbox);
+const footCmp=sandbox.transportDetails34();assert.match(footCmp,/Transporter pancerny → Pieszo/);assert.match(footCmp,/77,4%<\/td><td>0%/);assert.match(footCmp,/15%<\/td><td>0%/);assert.match(footCmp,/>6<\/td><td>0<\/td>/);
+vm.runInContext("transportDetail34='truck'",sandbox);
+assert.match(sandbox.transportDetails34(),/po zdobyciu, etap 1, bez modułów/);
+assert.doesNotMatch(sandbox.transportDetails34(),/vehicle-truck-[23]\.webp/);
+vm.runInContext("transportDetail34='apc'",sandbox);assert.doesNotMatch(sandbox.transportDetails34(),/Porównanie z aktywnym transportem/);
+assert.equal(JSON.stringify(st),cstate);assert.equal(sandbox.saves,csaves);
+st.vehicleUpgrades.truck=2;st.vehicleModules.truck={engine:3,cargo:3,armor:3};
+const truck=vm.runInContext("VEHICLES.find(v=>v.id==='truck')",sandbox),unowned=sandbox.vehicleBenefits341(truck);
+assert.ok(Math.abs(unowned.time-65.8)<1e-10);assert.equal(unowned.cargo,0);assert.equal(unowned.armor,0);
+sandbox.acquireVehicle('foot');assert.doesNotMatch(show(),/t34-bonus-summary/);
+vm.runInContext("transportDetail34='apc'",sandbox);assert.match(sandbox.transportDetails34(),/class="t34-gain">\+77,4 p.p./);
+console.log('V34.1: podsumowanie efektów, porównanie z aktywnym, pieszo i podgląd zablokowanego, brak mutacji: OK');
 if(process.env.FIXTURE){fs.writeFileSync(path.join(__dirname,'../test-build281/fixture-transport-v34.html'),'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/panel-texture-preview.css"><link rel="stylesheet" href="css/transport-v34.css"><div class="ashen-premium-shell"><main class="main" style="max-width:1260px;margin:12px auto">'+html+'</main></div>')}
 console.log('V34: trwałe etapy, migracja, pieszo bez premii, zmiana pojazdu, koszty, moduły, blokady, filtry i podgląd: OK');
