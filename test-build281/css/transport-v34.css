@@ -1,0 +1,113 @@
+/* V34: wyłącznie Transport, istniejące ilustracje i metalowe obramowania. */
+.ashen-premium-shell .section:has(>.t34)>h2{display:none}
+.t34{display:grid;gap:14px;min-width:0;container-type:inline-size}
+.t34 [hidden]{display:none!important}
+.t34-frame{position:relative;min-width:0;border:1px solid #6f563b;border-radius:4px;background:#1c2427;box-shadow:inset 0 0 0 1px #0a0c0d}
+.t34-frame::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border:solid transparent;border-width:9px 11px;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 / 9px 11px stretch}
+.t34 .t34-header-wrap{position:relative;z-index:4}
+.t34 .t34-hero{min-height:148px;display:flex;align-items:center;padding:22px 78px 22px 28px;overflow:hidden;isolation:isolate}
+.t34 .t34-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;z-index:-2}
+.t34 .t34-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#10171bf5 0%,#10171bdc 32%,#10171b27 77%,#10171b50 100%);z-index:-1}
+.ashen-premium-shell .t34 .t34-hero h2{font:800 clamp(24px,3vw,34px)/1.15 system-ui,sans-serif;color:#f5dcad;margin:0 0 9px}
+.t34 .t34-hero p{margin:0;color:#f1d7ae;font-weight:650;font-size:14px}
+.t34 .t34-hero p strong{color:#a5e0a7}
+.t34 .t34-help{position:absolute;right:22px;top:50%;transform:translateY(-21px);z-index:5}
+.t34 .t34-help summary{display:grid;place-items:center;cursor:pointer;list-style:none;border:1px solid #bba475;border-radius:50%;background:#172023;color:#f5dcad;font:700 23px/1 Georgia,serif;width:42px;height:42px;padding:0}
+.t34 .t34-help summary::-webkit-details-marker{display:none}
+.t34 .t34-help-copy{position:absolute;right:0;top:50px;width:min(410px,calc(100cqw - 30px));padding:17px 20px;box-shadow:0 12px 30px #000b}
+.t34 .t34-help-copy h3,.t34 .t34-help-copy p{margin:0 0 9px}
+.t34 .t34-help-copy p:last-child{margin-bottom:0}
+.t34 .t34-active{display:grid;grid-template-columns: minmax(0, .95fr) minmax(0,1.05fr);gap:20px;align-items:center;padding:20px}
+.t34 .t34-active-copy,.t34 .t34-dialog-copy{display:grid;gap:9px;min-width:0}
+.t34 .t34-kicker{color:#d9aa72;font-size:12px;letter-spacing:.08em;font-weight:750;text-transform:uppercase}
+.ashen-premium-shell .t34 .t34-active-copy h3{margin:0;font:800 clamp(23px,2.4vw,30px)/1.2 system-ui,sans-serif;color:#f5dcad}
+.ashen-premium-shell .t34 button:is(.t34-active-image,.t34-card-image,.t34-name){display:block;position:relative;padding:0!important;margin:0!important;border:0!important;border-image:none!important;box-shadow:none!important;border-radius:0!important;min-width:0!important;min-height:0!important;width:100%;max-width:none!important;white-space:normal;overflow:hidden;background:#101719!important;filter:none!important;transform:none!important;cursor:pointer}
+.ashen-premium-shell .t34 :is(.t34-active-image,.t34-card-image,.t34-dialog-art) img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center;max-width:100%;max-height:100%}
+.t34 .t34-active-image{aspect-ratio:760/460}
+.t34 .t34-costs{display:grid;gap:3px;border-top:1px solid #594d3b80;padding-top:5px;font-size:12px}
+.t34 .t34-costs>div{display:flex;justify-content:space-between;gap:7px}
+.t34 .t34-missing{color:#f3b49a}
+.t34 .t34-collection-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #685237;padding:5px 3px 8px}
+.ashen-premium-shell .t34 .t34-collection-head h3{font:750 22px/1.2 system-ui,sans-serif;color:#e9cc9b;margin:0}
+.t34 .t34-collection-head>span{font-size:13px;color:#b9c3c4}
+.t34 .t34-filters,.t34 .t34-filters>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.t34 .t34-filters{justify-content:flex-start}
+/* V121: wspólne graficzne przyciski V121 ze wszystkich pozostałych zakładek.
+   Obraz i nazwa pojazdu pozostają przyciskami podglądu bez metalowej ramki. */
+.ashen-premium-shell .t34 button:not([data-vehicle-preview]){
+ display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;
+ border:solid transparent!important;border-width:9px 13px!important;
+ border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;
+ border-image-slice:60 105 60 105 fill!important;border-image-width:9px 13px!important;
+ border-image-repeat:stretch!important;border-image-outset:0!important;
+ background:transparent!important;background-image:none!important;box-shadow:none!important;
+ border-radius:0!important;clip-path:none!important;min-height:40px!important;
+ padding:3px 8px!important;color:#efd9b1!important;font:700 14px/1.2 Georgia,serif!important;
+ text-align:center;text-shadow:0 2px 3px #000!important;white-space:normal;
+ max-width:100%;overflow-wrap:anywhere;filter:none!important;opacity:1!important;
+}
+.ashen-premium-shell .t34 button:not([data-vehicle-preview])::before,
+.ashen-premium-shell .t34 button:not([data-vehicle-preview])::after{content:none!important;display:none!important}
+.ashen-premium-shell .t34 button:not([data-vehicle-preview]):is([aria-pressed=true],.primary):not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;color:#ffebbe!important;
+}
+.ashen-premium-shell .t34 button:not([data-vehicle-preview]):hover:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important;transform:translateY(-1px);
+}
+.ashen-premium-shell .t34 button:not([data-vehicle-preview]):active:not(:disabled){
+ border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important;transform:translateY(1px);
+}
+.ashen-premium-shell .t34 button:not([data-vehicle-preview]):disabled{
+ border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;
+ background:transparent!important;color:#a6a097!important;cursor:not-allowed!important;transform:none!important;
+}
+.ashen-premium-shell .t34 .t34-filters button{min-height:36px!important;padding:2px 6px!important}
+
+.t34 .t34-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.t34 .t34-card{display:flex;flex-direction:column;padding:9px;gap:8px;overflow:hidden}
+.t34 .t34-selected{outline:2px solid #d5af6c;outline-offset:-4px}
+.t34 .t34-card-image{aspect-ratio:760/460;flex:none}
+.t34 .t34-active-mark{position:absolute;top:8px;left:8px;z-index:2;background:#172b24ec;color:#b9e8ba;border:1px solid #8caf87;padding:4px 9px;border-radius:3px;font:700 12px/1.3 system-ui,sans-serif;text-shadow:0 1px 2px #000;pointer-events:none}
+.t34 .t34-card-body{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;padding:2px 6px 6px}
+.ashen-premium-shell .t34 button.t34-name{background:transparent!important;color:#f3d9aa;font:750 17px/1.25 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
+.t34 .t34-card-body>button[data-vehicle]{margin-top:auto;min-height:35px;white-space:normal}
+.t34 .t34-locked-art img{filter:saturate(.35) brightness(.65)}
+.t34 .t34-upcoming{display:grid;gap:10px}
+.t34 .t34-soon{padding:12px;min-height:110px;display:grid;gap:9px;min-width:0;align-content:start}
+.t34 .t34-soon-art{min-height:74px;padding:8px;display:grid;place-content:center;justify-items:center;gap:6px;background:#101719;color:#b8a47a}
+.t34 .t34-soon-art span{font-size:24px}
+.t34 .t34-soon h4{font-size:15px;margin:0 4px 4px;color:#c5bbaa;line-height:1.35;overflow-wrap:anywhere}
+.t34 .t34-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#05090cdb;padding:14px;overflow:auto}
+.t34 .t34-dialog{width:min(900px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:20px;overscroll-behavior:contain}
+.t34 .t34-dialog>header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.t34 .t34-dialog>header h3{margin:0;color:#f3d9aa;font-size:24px}
+.t34 .t34-dialog-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:16px}
+.t34 .t34-dialog-art{aspect-ratio:760/460;background:#101719;width:100%;overflow:hidden}
+.t34 .t34-dialog-copy p{margin:0;line-height:1.45}
+.t34 button:focus-visible,.t34 summary:focus-visible{outline:2px solid #edc58b!important;outline-offset:1px}
+@container(max-width:850px){.t34 .t34-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:650px){.t34 .t34-active{grid-template-columns:1fr;padding:14px;gap:12px}.t34 .t34-active-image{max-height:280px}.t34 .t34-hero{min-height:134px;padding:18px 60px 18px 15px}.t34 .t34-help{right:12px}.t34 .t34-help summary{width:36px;height:36px}}
+@container(max-width:420px){.t34 .t34-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.t34 .t34-dialog-grid{grid-template-columns:1fr}.t34 .t34-dialog{padding:14px}.t34 .t34-dialog-art{max-height:240px}}
+.t34 .t34-muted{color:#bac4c6;font-size:13px;line-height:1.45;margin:0}
+.t34 .t34-benefit{color:#a6dca5;font-size:14px;line-height:1.4}
+.t34 .t34-stage{display:grid;gap:7px;padding:12px;background:#11191d;border:1px solid #6c5a40;border-radius:4px}
+.t34 .t34-stage h4,.t34 .t34-module h4{margin:0;color:#e0ba81;font-size:15px}
+.t34 .t34-stage small,.t34 .t34-module-next small{color:#bac4c6;font-size:12px}
+.t34 .t34-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.t34 .t34-times>div{display:grid;gap:3px;padding:9px;background:#101719;min-width:0}
+.t34 .t34-times span{color:#bac4c6;font-size:12px;overflow-wrap:anywhere}
+.t34 .t34-times b{color:#f3d9aa;font-size:17px;font-variant-numeric:tabular-nums}
+.t34 .t34-cost-row{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.t34 .t34-costs b.good{color:#a6dca5}
+.t34 .t34-costs small{color:#bac4c6}
+.t34 .t34-modules{padding:18px;display:grid;gap:12px}
+.t34 .t34-modules>h3{margin:0;color:#e9cc9b;font-size:18px}
+.t34 .t34-module{padding:12px;display:flex;flex-direction:column;gap:8px;background:#11191d;border:1px solid #685237;border-radius:4px;min-width:0}
+.t34 .t34-module-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#d9aa72;font-size:13px}
+.t34 .t34-module-next{display:grid;gap:7px;margin-top:auto}
+.t34 .t34-max{margin-top:auto;color:#d9aa72;font-size:12px}
+.t34 .t34-card-body>button[data-vehicle]{margin-top:auto}
+.t34 .t34-active-copy>button[data-transport-garage34]{justify-self:start}
+.t34 .t34-soon-art{font-size:30px}
+

@@ -6,7 +6,7 @@ const run=(a,b)=>vm.runInContext(src.slice(src.indexOf(a),src.indexOf(b)),sandbo
 run('const COMPANIONS=','function vehicleArt(');
 run('function companionId(){','function vehicleDef()');
 run('let companionGalleryOpen=null;','function vehicleTestSelect(');
-run('// V33 — widok Towarzyszy','function transport()');
+run('// V33 — widok Towarzyszy','// V34 — Transport');
 run('function chooseCompanion(id){','function acquireVehicle(');
 const st=sandbox.state,show=()=>sandbox.companion();
 const before=JSON.stringify(st),html=show();
@@ -67,7 +67,7 @@ assert.match(html,/Zwykłe wyprawy · zwiększa Szczęście/);
 assert.match(html,/Po treningu I: 16,7% szans na dodatkowe materiały/);
 assert.doesNotMatch(html,/Dostępne wkrótce/);
 assert.match(html,/3 gatunki · w przygotowaniu/);
-assert.ok(c33index.includes('game.js?v=281-v33-2"'));
+assert.match(c33index,/game\.js\?v=281-v[^"]+"/);
 st.companion='fox';st.companionLevels.fox=1;st.companionExperience.fox={level:5,xp:23};st.level=19;
 const foxBefore=JSON.stringify(st),fox=show();
 assert.match(fox,/\+4 Szczęścia/);assert.match(fox,/\+7 Szczęścia/);
