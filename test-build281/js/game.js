@@ -4241,12 +4241,21 @@ function companionAcquireLabel33(id){
  return 'Przygarnij'+(state.ownedCompanions?.length?' · 500 kr.':' · za darmo');
 }
 function companionScope33(id){
- const planned=['owl','monitor'].includes(id);
- return `<p class="c33-scope">${planned?'Zdolność w przygotowaniu — obecnie nie daje aktywnej premii.':['dog','cat','raven','rat','fox'].includes(id)?'Premia zwykłych wypraw.':'Premia lokalnych walk PvE.'}</p>`;
+ const scopes={dog:'Zwykłe wyprawy · szansa na dodatkowy przedmiot po zwycięstwie.',cat:'Zwykłe wyprawy · więcej zdobytego złomu.',raven:'Zwykłe wyprawy · więcej doświadczenia postaci.',rat:'Zwykłe wyprawy · szansa na dodatkowe materiały po zwycięstwie.',fox:'Zwykłe wyprawy · zwiększa Szczęście wpływające na jakość znalezisk, nie obrażenia.',hawk:'Walki PvE · zwiększa celność.',boar:'Walki PvE · zwiększa pancerz i unik.',wolf:'Walki PvE · zwiększa obrażenia.',phantom:'Lokalne walki PvE · osłabia pancerz i unik przeciwnika po trafieniu.',crusher:'Lokalne walki PvE · szansa na cios wspierający.',owl:'Wywiad i szpiegowanie w przygotowaniu — obecnie bez aktywnej premii.',monitor:'Ochrona przed anomaliami w przygotowaniu — obecnie bez aktywnej premii.'};
+ return '<p class="c33-scope">'+escape(scopes[id]||'')+'</p>';
 }
 function companionEffect33(id,power){
  const n=fmt17(power),cap=(max)=>fmt17(Math.min(max,power));
  return ({dog:cap(100)+'% szans na dodatkowy przedmiot',cat:'+'+n+'% złomu',raven:'+'+n+'% doświadczenia',rat:cap(100)+'% szans na dodatkowe materiały',fox:'+'+Math.floor(power)+' Szczęścia',hawk:'+'+n+' pkt celności',wolf:'+'+n+'% obrażeń',owl:'Wywiad i szpiegowanie (planowane)',monitor:'Ochrona przed anomaliami (planowana)',boar:'+'+n+' pancerza i uniku',phantom:'−'+Math.max(1,Math.floor(power))+' pancerza i uniku wroga',crusher:cap(45)+'% szans na Miażdżący Cios'})[id]||'';
+}
+// Podgląd realnie osiągalnego następnego treningu, bez zmieniania danych.
+function companionProjectedPower33(id,step){
+ const level=Math.max(isCompanionOwned(id)?companionLevel(id):1,COMPANION_TRAIN_PET_LEVEL[step]);
+ return PET_BONUSES[id][step]*(1+0.025*(roomLevel('sanctuary')-1))*(1+0.015*(level-1));
+}
+function companionRequirement33(label,current,required){
+ const ok=current!==null&&current>=required;
+ return `<div class="c33-requirement ${ok?'good':'c33-missing'}"><span><span aria-hidden="true">${ok?'✓':'✕'}</span> ${label}</span><b>${current===null?'—':fmt17(current)} / ${fmt17(required)}</b></div>`;
 }
 function companionTrainingDetails(id,preview=false){
  if(!COMPANIONS[id]||(!isCompanionOwned(id)&&!preview))return '';
@@ -4255,24 +4264,23 @@ function companionTrainingDetails(id,preview=false){
  const req=owned?companionTrainRequirements(id):{step:0,character:COMPANION_TRAIN_LEVEL[id][0],pet:COMPANION_TRAIN_PET_LEVEL[0],cost:COMPANION_TRAIN_COST[0]};
  if(!req)return '';
  const planned=['owl','monitor'].includes(id);
- const projected=PET_BONUSES[id][step]*(1+0.025*(roomLevel('sanctuary')-1))*(1+0.015*((owned?companionLevel(id):1)-1));
- const meetsChar=state.level>=req.character,meetsPet=owned&&companionLevel(id)>=req.pet;
+ const projected=companionProjectedPower33(id,step);
  const costs=[['Kredyty',req.cost.credits,state.credits],['Złom',req.cost.scrap,state.scrap],['Części',req.cost.parts,getStock('czesci')]];
- return `<div class="c33-training"><h4>Następny trening · ${step+1}/3</h4><strong class="c33-next-effect">${planned?'Zdolność w przygotowaniu':escape(companionEffect33(id,projected))}</strong>${planned?'':'<small>Premia po treningu przy obecnym poziomie i Legowisku.</small>'}<div class="c33-requirements"><span class="${meetsChar?'good':'c33-missing'}">${meetsChar?'✓':'○'} Postać poz. ${req.character}</span><span class="${meetsPet?'good':'c33-missing'}">${meetsPet?'✓':'○'} Towarzysz poz. ${req.pet}</span></div><div class="c33-costs"><small>Potrzeba / posiadasz</small>${costs.map(([name,need,have])=>`<div><span>${name}</span><b class="${have>=need?'good':'c33-missing'}">${fmt17(need)} / ${fmt17(have||0)}</b></div>`).join('')}</div></div>`;
+ return `<div class="c33-training"><h4>Następny trening · ${step+1}/3</h4><strong class="c33-next-effect">${planned?'Zdolność w przygotowaniu':escape(companionEffect33(id,projected))}</strong>${planned?'':'<small>Premia po treningu przy co najmniej wymaganym poziomie towarzysza i obecnym Legowisku.</small>'}<div class="c33-requirements"><small>Poziom obecny / wymagany</small>${companionRequirement33('Poziom postaci',state.level,req.character)}${companionRequirement33('Poziom towarzysza',owned?companionLevel(id):null,req.pet)}</div><div class="c33-costs"><small>Potrzeba / posiadasz</small>${costs.map(([name,need,have])=>`<div><span>${name}</span><b class="${have>=need?'good':'c33-missing'}">${fmt17(need)} / ${fmt17(have||0)}</b></div>`).join('')}</div></div>`;
 }
 function fmt17(n){return n.toLocaleString('pl-PL',{maximumFractionDigits:1})}
-function petSummary(id){
+function petSummary(id,compact=false){
  const count=companionStage(id)+1,planned=['owl','monitor'].includes(id);
- const effect=planned?'Zdolność w przygotowaniu':count?companionEffect33(id,petPower(id)):'Premia po pierwszym treningu';
- return `<div class="c33-meta"><span>Poziom <b>${companionLevel(id)}</b></span><span title="Trening ${count}/3" aria-label="Trening ${count} z 3">Trening ${count}/3 <span aria-hidden="true" class="c33-stars">${'★'.repeat(count)}${'☆'.repeat(3-count)}</span></span></div><strong class="c33-effect ${planned?'muted':''}">${escape(effect)}</strong>`;
+ const effect=planned?'Zdolność w przygotowaniu':count?companionEffect33(id,petPower(id)):compact?'Po treningu I: '+companionEffect33(id,companionProjectedPower33(id,0)):'Premia po pierwszym treningu';
+ return `<div class="c33-meta"><span>Poziom <b>${companionLevel(id)}</b></span><span title="Trening ${count}/3" aria-label="Trening ${count} z 3">Trening ${count}/3 <span aria-hidden="true" class="c33-stars">${'★'.repeat(count)}${'☆'.repeat(3-count)}</span></span></div><strong class="c33-effect ${planned||!count?'muted':''}">${escape(effect)}</strong>`;
 }
-function companionXpBar33(id){
+function companionXpBar33(id,compact=false){
  const xp=companionExp(id),need=companionXpNeed(companionLevel(id));
- return `<div class="c33-xp"><span>PD ${xp} / ${need}</span><progress value="${xp}" max="${need}" aria-label="Postęp poziomu towarzysza"></progress></div>`;
+ return `<div class="c33-xp">${compact?'':`<span>PD ${xp} / ${need}</span>`}<progress value="${xp}" max="${need}" aria-label="Postęp poziomu towarzysza"></progress></div>`;
 }
 function companionCard33(id,c,selected,blocked){
  const status=companionStatus33(id),has=status==='owned',locked=status==='locked',chosen=has&&selected===id,visible=companionFilter33==='all'||companionFilter33===status;
- return `<article class="c33-card c33-frame ${chosen?'c33-selected':''}" data-c33-status="${status}" ${visible?'':'hidden'}><button type="button" class="c33-card-image ${locked?'c33-locked-art':''}" data-companion-preview="${id}" aria-label="Podgląd: ${escape(c.name)}">${companionArt(id,has?companionStage(id):-1)}</button><div class="c33-card-body"><button type="button" class="c33-name" data-companion-preview="${id}">${escape(c.name)}</button>${has?petSummary(id)+companionXpBar33(id):`<span class="c33-availability">${locked?'Wymagany poziom '+COMPANION_UNLOCK_LEVEL[id]:'Możesz pozyskać'}</span>`}<button type="button" data-companion="${id}" ${chosen||blocked||locked?'disabled':''} class="${chosen?'premium-outline':'primary'}">${chosen?'✓ Aktywny':has?'Aktywuj':locked?'Zablokowany':companionAcquireLabel33(id)}</button></div></article>`;
+ return `<article class="c33-card c33-frame ${chosen?'c33-selected':''}" data-c33-status="${status}" ${visible?'':'hidden'}><button type="button" class="c33-card-image ${locked?'c33-locked-art':''}" data-companion-preview="${id}" aria-label="Podgląd: ${escape(c.name)}">${companionArt(id,has?companionStage(id):-1)}${chosen?'<span class="c33-active-mark" aria-hidden="true">✓ Aktywny</span>':''}</button><div class="c33-card-body"><button type="button" class="c33-name" data-companion-preview="${id}">${escape(c.name)}</button>${has?petSummary(id,true)+companionXpBar33(id,true):`<span class="c33-availability">${locked?'Wymagany poziom '+COMPANION_UNLOCK_LEVEL[id]:'Możesz pozyskać'}</span>`}<button type="button" data-companion="${id}" ${chosen||blocked||locked?'disabled':''} class="${chosen?'premium-outline':'primary'}">${chosen?'✓ Aktywny':has?'Aktywuj':locked?'Zablokowany':companionAcquireLabel33(id)}</button></div></article>`;
 }
 function companionFilterCount33(filter=companionFilter33){return companionCatalogOrdered().filter(([id])=>filter==='all'||companionStatus33(id)===filter).length}
 function companionSetFilter33(filter){
@@ -4282,7 +4290,6 @@ function companionSetFilter33(filter){
  for(const card of root.querySelectorAll('[data-c33-status]'))card.hidden=filter!=='all'&&card.dataset.c33Status!==filter;
  for(const button of root.querySelectorAll('[data-companion-filter33]'))button.setAttribute('aria-pressed',String(button.dataset.companionFilter33===filter));
  const count=companionFilterCount33(filter);
- root.querySelector('[data-c33-counter]').textContent=count+' / '+Object.keys(COMPANIONS).length;
  root.querySelector('[data-c33-empty]').hidden=count!==0;
  root.querySelector('[data-c33-upcoming]').hidden=filter!=='all';
 }
@@ -4295,10 +4302,10 @@ function companion(){
  const count=companionFilterCount33();
  return section('Towarzysze Pustkowi',`<div class="c33"><div class="c33-header-wrap"><header class="c33-hero c33-frame"><img src="./assets/bunker/rooms/sanctuary-level${level}.webp?v=legowisko-nowa-seria-20261210" alt=""><div><h2>Towarzysze Pustkowi</h2><p>Legowisko ${level}/5 · Premia do siły zdolności <strong>+${fmt17(2.5*(level-1))}%</strong></p></div></header><details class="c33-help"><summary aria-label="Jak rozwijać towarzysza?" title="Jak rozwijać towarzysza?">i</summary><div class="c33-frame c33-help-copy"><h3>Rozwój towarzysza</h3><p>Aktywny towarzysz zdobywa PD za zwycięskie wyprawy i Starcia. Powtórzone Starcie daje 25% PD (minimum 1).</p><p>Każdy kolejny poziom dodaje 1,5% bazowej premii. Poziomy są bez limitu. Trzy treningi uruchamiasz ręcznie.</p><p>Premię zapewnia tylko aktywny towarzysz. Legowisko wzmacnia jego zdolność.</p></div></details></div>
  ${blocked?'<p class="notice">Zmiana towarzysza i trening są obecnie zablokowane.</p>':''}
- <section class="c33-active c33-frame">${active?`<button type="button" class="c33-active-image" data-companion-preview="${selected}" aria-label="Powiększ ilustrację i zobacz zdolność">${companionArt(selected)}</button><div class="c33-active-copy"><span class="c33-kicker">Aktywny towarzysz</span><h3>${escape(active.name)}</h3>${petSummary(selected)}${companionXpBar33(selected)}${companionTrainingDetails(selected)}${req?`<button type="button" class="primary c33-train-btn" data-companion-upgrade ${blocked||block||!afford?'disabled':''}>Rozwiń trening ${req.step+1}/3</button>`:'<button type="button" data-page="bunker">Zobacz Legowisko</button>'}</div>`:'<div class="c33-no-active"><h3>Brak aktywnego towarzysza</h3><p>Wybierz towarzysza z kolekcji.</p></div>'}</section>
- <div class="c33-collection-head"><h3>Twoja kolekcja</h3><span>${owned} / ${Object.keys(COMPANIONS).length} gatunków</span></div><div class="c33-filters"><div role="group" aria-label="Filtr towarzyszy">${Object.entries(COMPANION_FILTERS33).map(([id,label])=>`<button type="button" data-companion-filter33="${id}" aria-pressed="${companionFilter33===id}">${label}</button>`).join('')}</div><span data-c33-counter aria-live="polite">${count} / ${Object.keys(COMPANIONS).length}</span></div>
- <div class="c33-grid">${companionCatalogOrdered().map(([id,c])=>companionCard33(id,c,selected,blocked)).join('')}</div><p data-c33-empty ${count?'hidden':''}>Brak towarzyszy spełniających filtr.</p>
- <section data-c33-upcoming ${companionFilter33==='all'?'':'hidden'}><div class="c33-collection-head"><h3>Przyszłe bestie Anomalii</h3><span>3 miejsca · w przygotowaniu</span></div><div class="c33-grid">${[1,2,3].map(n=>`<article class="c33-frame c33-soon"><div class="c33-soon-art"><span aria-hidden="true">⌁</span><small>Dostępne wkrótce</small></div><h4>Nieodkryta bestia ${String(n).padStart(2,'0')}</h4></article>`).join('')}</div></section>
+ <section class="c33-active c33-frame">${active?`<button type="button" class="c33-active-image" data-companion-preview="${selected}" aria-label="Powiększ ilustrację i zobacz zdolność">${companionArt(selected)}</button><div class="c33-active-copy"><span class="c33-kicker">Aktywny towarzysz</span><h3>${escape(active.name)}</h3>${petSummary(selected)}${companionScope33(selected)}${companionXpBar33(selected)}${companionTrainingDetails(selected)}${req?`<button type="button" class="primary c33-train-btn" data-companion-upgrade ${blocked||block||!afford?'disabled':''}>Rozwiń trening ${req.step+1}/3</button>`:'<button type="button" data-page="bunker">Zobacz Legowisko</button>'}</div>`:'<div class="c33-no-active"><h3>Brak aktywnego towarzysza</h3><p>Wybierz towarzysza z kolekcji.</p></div>'}</section>
+ <div class="c33-collection-head"><h3>Twoja kolekcja</h3><span>Posiadane: ${owned} / ${Object.keys(COMPANIONS).length} gatunków</span></div><div class="c33-filters"><div role="group" aria-label="Filtr towarzyszy">${Object.entries(COMPANION_FILTERS33).map(([id,label])=>`<button type="button" data-companion-filter33="${id}" aria-pressed="${companionFilter33===id}">${label}</button>`).join('')}</div></div>
+ <div class="c33-grid">${companionCatalogOrdered().map(([id,c])=>companionCard33(id,c,selected,blocked)).join('')}</div><p data-c33-empty role="status" ${count?'hidden':''}>Brak towarzyszy spełniających filtr.</p>
+ <section data-c33-upcoming ${companionFilter33==='all'?'':'hidden'}><div class="c33-collection-head"><h3>Przyszłe bestie Anomalii</h3><span>3 gatunki · w przygotowaniu</span></div><div class="c33-grid">${[1,2,3].map(n=>`<article class="c33-frame c33-soon"><div class="c33-soon-art" aria-hidden="true"><span>⌁</span></div><h4>Nieodkryta bestia ${String(n).padStart(2,'0')}</h4></article>`).join('')}</div></section>
  ${companionGalleryPanel()}</div>`);
 }
 function transport(){

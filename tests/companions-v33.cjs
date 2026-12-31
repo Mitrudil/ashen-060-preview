@@ -43,12 +43,6 @@ assert.equal(sandbox.companionXpNeed(100),4030);
 assert.match(src,/companionSetFilter33\(cf33.dataset.companionFilter33\)/);
 assert.match(src,/if\(zone255EquipmentLocked\(\).*\[data-companion\]/);
 console.log('V33: 12 gatunków, 3 zapowiedzi, 4 filtry, stan/PD, rzeczywiste etapy, premia i koszty, modal, blokady, trening i aktywacja, brak mutacji w widoku: OK');
-if(process.argv.includes('--fixture')){
- st.companion='fox';st.companionLevels.fox=1;st.credits=61928;st.scrap=60246;st.materials.czesci=19314;st.ownedCompanions.push('hawk');st.ownedCompanions=Array.from(new Set(st.ownedCompanions));
- st.companionExperience.fox={level:5,xp:23};st.companionLevels.hawk=-1;
- const doc='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/panel-texture-preview.css"><link rel="stylesheet" href="css/companions-v33.css"><div class="ashen-premium-shell"><main class="main" style="max-width:1260px;margin:12px auto">'+show()+'</main></div>';
- fs.writeFileSync(path.join(__dirname,'../test-build281/fixture-companions-v33.html'),doc);
-}
 // V33.1: w całej zakładce wspólna grafika V121, także po wyłączeniu akcji.
 // Klikalne zdjęcia/nazwy nadal bez stylu przycisku akcji.
 const c33css=fs.readFileSync(path.join(__dirname,'../test-build281/css/companions-v33.css'),'utf8');
@@ -61,4 +55,48 @@ for (const [pseudo,asset] of [['','normal'],[':is([aria-pressed=true],.primary):
  const rule=c33css.split(c33selector+pseudo+'{')[1]?.split('}')[0]||'';
  assert.ok(rule.includes('buttons-v121/'+asset+'.webp'),asset+' button skin');
 }
-assert.ok(c33index.includes('companions-v33.css?v=281-v33-1"'));
+assert.ok(c33index.includes('companions-v33.css?v=281-v33-2"'));
+
+// V33.2: dokładny osiągalny próg treningu oraz czytelny stan kolekcji.
+assert.match(html,/Posiadane: 6 \/ 12 gatunków/);
+assert.doesNotMatch(html,/data-c33-counter|12 \/ 12/);
+assert.equal((html.match(/PD 23 \/ 230/g)||[]).length,1);
+assert.doesNotMatch(html,/PD 0 \/ 70/);
+assert.equal((html.match(/class="c33-active-mark"/g)||[]).length,1);
+assert.match(html,/Zwykłe wyprawy · zwiększa Szczęście/);
+assert.match(html,/Po treningu I: 16,7% szans na dodatkowe materiały/);
+assert.doesNotMatch(html,/Dostępne wkrótce/);
+assert.match(html,/3 gatunki · w przygotowaniu/);
+assert.ok(c33index.includes('game.js?v=281-v33-2"'));
+st.companion='fox';st.companionLevels.fox=1;st.companionExperience.fox={level:5,xp:23};st.level=19;
+const foxBefore=JSON.stringify(st),fox=show();
+assert.match(fox,/\+4 Szczęścia/);assert.match(fox,/\+7 Szczęścia/);
+assert.match(fox,/✕<\/span> Poziom postaci<\/span><b>19 \/ 24/);
+assert.match(fox,/✕<\/span> Poziom towarzysza<\/span><b>5 \/ 6/);
+assert.match(fox,/data-companion-upgrade disabled/);assert.equal(JSON.stringify(st),foxBefore);
+st.level=24;st.companionExperience.fox.level=6;
+let trained=show();
+assert.match(trained,/✓<\/span> Poziom postaci<\/span><b>24 \/ 24/);
+assert.match(trained,/✓<\/span> Poziom towarzysza<\/span><b>6 \/ 6/);
+assert.match(trained,/\+7 Szczęścia/);
+st.companionLevels.fox=2;assert.match(show(),/Trening ukończony · 3\/3/);
+assert.doesNotMatch(show(),/data-companion-upgrade/);
+// W pełni rozwinięte dane testowe pozostają niezmienione; poziom ponad progiem też działa.
+st.companionLevels.fox=1;st.companionExperience.fox.level=20;
+assert.equal(sandbox.companionEffect33('fox',sandbox.companionProjectedPower33('fox',2)), '+8 Szczęścia');
+assert.equal(sandbox.companionEffect33('hawk',sandbox.companionProjectedPower33('hawk',0)), '+2,2 pkt celności');
+assert.match(sandbox.companionTrainingDetails('hawk',true),/— \/ 2/);
+// Filtry aktualizują DOM bez brakującego licznika i bez danych zapisu.
+const cards=[{dataset:{c33Status:'owned'}},{dataset:{c33Status:'available'}},{dataset:{c33Status:'locked'}}],empty={},upcoming={},filterButtons=[{dataset:{companionFilter33:'owned'},setAttribute(k,v){this[k]=v}}];
+sandbox.document.querySelector=()=>({querySelectorAll:s=>s==='[data-c33-status]'?cards:filterButtons,querySelector:s=>s==='[data-c33-empty]'?empty:s==='[data-c33-upcoming]'?upcoming:null});
+const filterBefore=JSON.stringify(st);sandbox.companionSetFilter33('owned');
+assert.deepEqual(cards.map(c=>c.hidden),[false,true,true]);assert.equal(filterButtons[0]['aria-pressed'],'true');assert.equal(upcoming.hidden,true);assert.equal(empty.hidden,true);
+assert.equal(JSON.stringify(st),filterBefore);
+console.log('V33.2: jeden licznik, skrócone PD, oznaczenie, zakres zdolności, podgląd progu i status filtrów: OK');
+
+if(process.argv.includes('--fixture')){
+ sandbox.document.querySelector=()=>null;sandbox.companionSetFilter33('all');st.level=19;st.companion='fox';st.companionLevels.fox=1;st.credits=61928;st.scrap=60246;st.materials.czesci=19314;st.ownedCompanions.push('hawk');st.ownedCompanions=Array.from(new Set(st.ownedCompanions));
+ st.companionExperience.fox={level:5,xp:23};st.companionLevels.hawk=-1;
+ const doc='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/panel-texture-preview.css"><link rel="stylesheet" href="css/companions-v33.css"><div class="ashen-premium-shell"><main class="main" style="max-width:1260px;margin:12px auto">'+show()+'</main></div>';
+ fs.writeFileSync(path.join(__dirname,'../test-build281/fixture-companions-v33.html'),doc);
+}
