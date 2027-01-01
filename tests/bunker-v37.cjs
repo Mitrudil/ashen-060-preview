@@ -22,7 +22,7 @@ for(const [target,lvl] of [[2,30],[3,40],[4,50],[5,60]]){
  assert.equal(a.status().capacity,target*5);assert(a.html().includes('power-level'+target+'.webp'));if(target<5)assert(!a.html().includes('power-level'+(target+1)+'.webp'));
 }
 assert(!a.upgrade(6));assert(!a.html().includes('data-bunker-power37'));assert.equal(a.status().free,25);
-for(const id of ['armory','command']){a.select(id);assert(a.html().includes('Moduł w przygotowaniu'));assert(!a.html().includes('data-bunker-power37'));assert(!a.html().includes(id+'-level2.webp'));}
+for(const id of ['armory']){a.select(id);assert(a.html().includes('Moduł w przygotowaniu'));assert(!a.html().includes('data-bunker-power37'));assert(!a.html().includes(id+'-level2.webp'));}
 ctx.state.rooms.garage=1;assert(a.status().open);assert.equal(a.status().power,5);
 const persisted=JSON.parse(JSON.stringify(ctx.state));ctx.state=persisted;assert.equal(a.status().power,5);assert.deepEqual(ctx.state,persisted);
 assert.equal(saved,6);assert.equal(renders,6);

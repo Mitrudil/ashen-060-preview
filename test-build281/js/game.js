@@ -3782,7 +3782,7 @@ const ATTRIBUTE_HELP={
  dex:'Zwiększa uniki o 1,1 pkt na punkt oraz inicjatywę (k20 + Zręczność). Decyduje o celności lekkiej broni białej, pomaga ciężkiej, palnej i dystansowej; zwiększa obrażenia broni białej i dystansowej niepalnej.',
  end:'Każdy punkt Wytrzymałości zwiększa bazową liczbę PŻ o 10. Co 4 punkty zyskujesz 1 punkt pancerza.',
  per:'Kluczowa dla broni palnej i dystansowej: zwiększa ich celność i obrażenia. Daje też 0,5 punktu procentowego szansy na trafienie krytyczne na punkt (maks. 35%).',
- int:'Obecnie służy jako atrybut wyposażenia i premii; bez bezpośredniego wpływu na aktualną symulację walki. Rozwój zdolności technicznych jest planowany.',
+ int:'Obecnie służy jako atrybut wyposażenia i premii; bez bezpośredniego wpływu na aktualną symulację walki. Od poziomu 3 Centrum dowodzenia umożliwia porównanie 2, 3 lub 4 zapisanych zestawów (odpowiednio poniżej 10, od 10 i od 20 Inteligencji).',
  cha:'Obecnie służy jako atrybut wyposażenia i premii; bez bezpośredniego wpływu na aktualną symulację walki. Od poziomu 3 Centrum łączności zwiększa kredytowe wynagrodzenie zleceń radiowych o 1% za punkt powyżej 5 (maks. 20%).',
  luck:'Szczęście zwiększa szanse na znalezienie przedmiotów lepszej jakości podczas zwykłych wypraw. Wartość jest ustalana przy rozpoczęciu wyprawy i uwzględnia aktualnie założone wyposażenie, modyfikatory, aktywne zestawy, osadzone artefakty i premię aktywnego Lisa pustkowi.'
 };
@@ -4663,6 +4663,7 @@ function missions(){
   <div class="ashen-v86-readout ashen-v127-readout">${missionReadout22('./assets/emblems-v26/arena.webp','SZANSA EKSPLORACJI',stats.chance+'%','missionExplore')}${missionReadout22('./assets/ui-281/icons/luck.webp','SZCZĘŚCIE','+'+stats.rawLuck,'luck')}${missionReadout22('./assets/emblems-v26/inventory.webp','ŁUPY','1–3','missionLoot')}</div>
   ${active?`<div class="mission-active-strip ashen-v86-active" role="status"><div class="mission-active-main"><div><span class="mission-active-label">⌛ TRWA WYPRAWA</span><strong>${escape(locations.find(l=>l.id===active.id)?.name||'Nieznana lokacja')}</strong></div><div class="mission-active-time">Pozostało <strong id="countdown">${Math.max(0,Math.ceil((active.ends-Date.now())/1000))} s</strong></div></div><div class="mission-active-track"><div id="mission-progress-fill" style="width:${Math.max(0,Math.min(100,100*(1-(active.ends-Date.now())/(active.durationMs||travelSeconds(locations.find(l=>l.id===active.id)||locations[0])*1000))))}%"></div></div></div>`:''}
   ${radioMissionHtml40()}
+  ${commandLevel41()?'<div class="b41-missions"><button class="ashen-graphic-inventory-button" data-command-open41>Centrum dowodzenia · rozpoznanie</button></div>':''}
   <div class="ashen-v86-sites">${cards}</div>
   <div class="mission-latest ashen-v86-latest ashen-frame-major"><h3>OSTATNIA WYPRAWA</h3>${lastMissionCard()}</div>
   ${missionArchiveView()}
@@ -6791,7 +6792,7 @@ function validRadio40(c){
  return true;
 }
 function validBunkerII38(b){
- if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).some(k=>!['power','hydroponics','anomalyLab','communications'].includes(k))||!Number.isInteger(b.power)||b.power<0||b.power>5)return false;
+ if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).some(k=>!['power','hydroponics','anomalyLab','communications','command'].includes(k))||!Number.isInteger(b.power)||b.power<0||b.power>5)return false;
  const l=b.anomalyLab;
  if(l!==undefined){
   if(!l||typeof l!=='object'||Array.isArray(l)||Object.keys(l).some(k=>!['level','essence','tuning'].includes(k))||!Number.isInteger(l.level)||l.level<1||l.level>5)return false;
@@ -6799,7 +6800,8 @@ function validBunkerII38(b){
   const t=l.tuning;
   if(t!==undefined&&t!==null&&(!t||typeof t!=='object'||Array.isArray(t)||Object.keys(t).length!==3||typeof t.id!=='string'||!/^lab39:[0-9]+:[a-z0-9]*$/.test(t.id)||t.id.length>100||l.level<3||![2,3].includes(t.options)||![2,3].includes(t.cost)||t.options===3&&(l.level!==5||t.cost!==2)||t.cost===2&&l.level<4))return false;
  }
- const h=b.hydroponics;if(!validRadio40(b.communications)||(l?.level||0)+(h?.level||0)+(b.communications?.level||0)>b.power*5)return false;
+ const c=b.command;if(c!==undefined&&(!c||typeof c!=='object'||Array.isArray(c)||Object.keys(c).length!==1||!Number.isInteger(c.level)||c.level<1||c.level>3))return false;
+ const h=b.hydroponics;if(!validRadio40(b.communications)||(l?.level||0)+(h?.level||0)+(b.communications?.level||0)+(c?.level||0)>b.power*5)return false;
  if(h===undefined)return true;
  return !!h&&typeof h==='object'&&!Array.isArray(h)&&Object.keys(h).every(k=>['level','at','buffer'].includes(k))&&Number.isInteger(h.level)&&h.level>=1&&h.level<=5&&h.level<=b.power*5&&Number.isSafeInteger(h.at)&&h.at>=0&&!!h.buffer&&typeof h.buffer==='object'&&!Array.isArray(h.buffer)&&Object.keys(h.buffer).length===3&&HYDRO_KEYS38.every((k,i)=>Number.isSafeInteger(h.buffer[k])&&h.buffer[k]>=0&&h.buffer[k]<=3*HYDRO_DAY38*HYDRO_RATES38[h.level][i]);
 }
@@ -7134,11 +7136,101 @@ function radioPanel40(b){
  return html+'<div class="b37-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Centrum łączności')+' · '+n+'/5</h4><p>Moc: '+lv+' → '+n+' · wolne: '+b.free+'</p><p>'+['Jedna oferta dziennie','Wybór z dwóch ofert','Negocjacje: premia z Charyzmy','Wybór z trzech ofert','Zachowanie jednej oferty na jutro'][lv]+'</p>'+(cfg.level?'<p>Poziom postaci: '+state.level+' / '+cfg.level+'</p>':'')+'<div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v+' / '+(Number(bunkerPowerStock37(k))||0)+'</strong></div>').join('')+'<button class="b37-build" data-radio-upgrade40="'+n+'" '+(radioUpgradeAllowed40(n)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+n:'Zbuduj Centrum łączności')+'</button></div>';
 }
 
+const COMMAND_COST41=[
+ {level:0,credits:1600,scrap:550,czesci:75,elektronika:70},
+ {level:30,credits:3800,scrap:1250,czesci:150,elektronika:150},
+ {level:40,credits:7600,scrap:2450,czesci:260,elektronika:280,schematics:2}
+];
+function commandLevel41(){return validBunkerII38(state.bunkerII)?state.bunkerII.command?.level||0:0;}
+function commandCost41(n){return Object.entries(COMMAND_COST41[n-1]||{}).filter(([k])=>k!=='level');}
+function commandAllowed41(n){
+ const b=bunkerIIStatus37(),cfg=COMMAND_COST41[n-1];
+ return bunkerHydroContext38()&&Number.isInteger(n)&&n===b.command+1&&!!cfg&&b.free>=1&&state.level>=cfg.level&&commandCost41(n).every(([k,v])=>Number.isFinite(bunkerPowerStock37(k))&&bunkerPowerStock37(k)>=v);
+}
+function commandUpgrade41(n){
+ if(!commandAllowed41(n))return false;
+ const owner=state,cost=commandCost41(n);
+ if(!confirm((n===1?'Zbudować Centrum dowodzenia?':'Rozbudować Centrum dowodzenia do poziomu '+n+'?')+'\nKoszt: '+cost.map(([k,v])=>BUNKER_POWER_LABEL37[k]+' '+v).join(' · ')+'\nMoc: '+n))return false;
+ if(owner!==state||!commandAllowed41(n))return false;
+ const old=state.bunkerII,materials=state.materials,stocks=Object.fromEntries(cost.map(([k])=>[k,bunkerPowerStock37(k)]));
+ state.materials={...materials};
+ for(const [k,v] of cost){if(['czesci','elektronika'].includes(k))state.materials[k]-=v;else state[k]-=v;}
+ state.bunkerII={...old,command:{level:n}};
+ let ok=false;try{ok=save()===true;}catch{}
+ if(!ok){state.bunkerII=old;state.materials=materials;for(const [k] of cost)if(!['czesci','elektronika'].includes(k))state[k]=stocks[k];message='Nie udało się zapisać Centrum dowodzenia. Cofnięto rozbudowę i koszt.';render();return false;}
+ message='Centrum dowodzenia · poziom '+n+'/5.';render();return true;
+}
+let commandOwner41=null,commandLoc41='ruins',commandView41='recon',commandChosen41=[];
+function commandUiSync41(){
+ if(commandOwner41!==state){commandOwner41=state;commandLoc41='ruins';commandView41='recon';commandChosen41=[];}
+ if(commandLevel41()<3)commandView41='recon';
+ if(!locations.some(l=>l.id===commandLoc41))commandLoc41=locations[0]?.id||'ruins';
+}
+function commandLimit41(int){return int>=20?4:int>=10?3:2;}
+function commandPreset41(i){
+ const p=Array.isArray(state.equipmentPresets)&&Number.isInteger(i)&&i>=0&&i<10?state.equipmentPresets[i]:null;
+ if(!p||!p.equip||typeof p.equip!=='object'||Array.isArray(p.equip))return null;
+ const next=emptyEquipment(),used=new Set();
+ for(const slot of Object.keys(next)){
+  const uid=p.equip[slot];if(uid===null||uid===undefined||uid==='')continue;
+  const inst=instance(uid);
+  if(!inst||used.has(uid)||!itemEquipSlots(inst).includes(slot))return {name:p.name||'Zestaw '+(i+1),invalid:true};
+  used.add(uid);next[slot]=uid;
+ }
+ if(next.left&&next.right&&def(instance(next.right))?.slot==='hand2')return {name:p.name||'Zestaw '+(i+1),invalid:true};
+ return {name:p.name||'Zestaw '+(i+1),equip:next};
+}
+function commandSelection41(){
+ commandUiSync41();
+ const limit=commandLimit41(attrs().int);
+ commandChosen41=commandChosen41.filter(i=>{const p=commandPreset41(i);return p&&!p.invalid;}).slice(0,limit);
+ return {limit,chosen:commandChosen41};
+}
+function commandSelect41(i){
+ if(!bunkerHydroContext38()||commandLevel41()<3)return false;
+ const {limit,chosen}=commandSelection41(),p=commandPreset41(i);
+ if(!p||p.invalid)return false;
+ if(chosen.includes(i))commandChosen41=chosen.filter(x=>x!==i);
+ else if(chosen.length<limit)commandChosen41=[...chosen,i];else return false;
+ render();return true;
+}
+function commandRecon41(lv){
+ const loc=locations.find(l=>l.id===commandLoc41)||locations[0];
+ return '<div class="b41-content"><h4>Rozpoznanie Pustkowi</h4><div class="b41-locations">'+locations.map(l=>'<button data-command-loc41="'+l.id+'" aria-pressed="'+(l.id===loc.id)+'">'+escape(l.name.split(' — ').pop())+'</button>').join('')+'</div><div class="b41-location"><img src="'+missionImage(loc.id)+'" alt=""><div><h4>'+escape(loc.name)+'</h4><p>Zalecany poziom: '+loc.level+'+ · obecny czas wyprawy: '+travelSeconds(loc)+' s</p><p>Możliwi przeciwnicy: '+loc.enemies.length+'</p></div></div><div class="b41-enemies">'+loc.enemies.map(e=>'<article><strong>'+escape(e.name)+'</strong>'+(lv>=2?'<dl><div><dt>PŻ</dt><dd>'+e.hp+'</dd></div><div><dt>Pancerz</dt><dd>'+e.armor+'</dd></div><div><dt>Obrażenia</dt><dd>'+e.atk[0]+'–'+e.atk[1]+'</dd></div><div><dt>Celność</dt><dd>'+e.acc+'</dd></div><div><dt>Unik</dt><dd>'+e.dodge+'</dd></div></dl>':'')+'</article>').join('')+'</div><p class="small muted">To lista możliwych spotkań, nie wskazanie następnego przeciwnika. Wybór przeciwnika pozostaje losowy.</p><button class="ashen-graphic-inventory-button" data-command-missions41>Przejdź do Wypraw</button></div>';
+}
+function commandMetrics41(equip){
+ // Use the same pure preview as the existing inventory comparison. It restores the
+ // original equipment reference synchronously even if the calculator throws.
+ const x=itemCompareSnapshot(equip),c=x.combat;
+ return {hp:c.hp,armor:c.armor,dodge:c.dodge,accuracy:c.accuracy,crit:c.crit,attacks:c.attacks,low:c.range.low,high:c.range.high,luck:x.luck,int:x.attributes.int,sets:x.sets.active.map(s=>s.name)};
+}
+function commandCompare41(){
+ const {limit,chosen}=commandSelection41();
+ const options=Array.from({length:10},(_,i)=>{const p=commandPreset41(i),selected=chosen.includes(i);return p?'<button data-command-preset41="'+i+'" aria-pressed="'+selected+'" '+(p.invalid||!selected&&chosen.length>=limit?'disabled':'')+'><span>'+String(i+1).padStart(2,'0')+' · '+escape(p.name)+'</span>'+(p.invalid?'<small>Brak lub niezgodność przedmiotów</small>':'')+'</button>':'';}).join('');
+ const rows=[{name:'Aktualny ekwipunek',equip:state.equip},...chosen.map(i=>commandPreset41(i))];
+ let table='';
+ try{
+  const columns=rows.map(r=>({...r,m:commandMetrics41(r.equip)}));
+  const labels=[['PŻ','hp'],['Pancerz','armor'],['Unik','dodge'],['Celność głównej broni','accuracy'],['Szansa krytyka głównej broni','crit'],['Ataki na rundę','attacks'],['Obrażenia na rundę (przed pancerzem)','range'],['Szczęście','luck'],['Inteligencja','int'],['Aktywne zestawy','sets']];
+  const f=(m,k)=>k==='range'?m.low+'–'+m.high:k==='sets'?m.sets.join(', ')||'—':itemCompareNum(m[k])+(k==='crit'?'%':'');
+  table='<div class="b41-table-wrap"><table class="b41-table"><thead><tr><th>Parametr</th>'+columns.map(c=>'<th>'+escape(c.name)+'</th>').join('')+'</tr></thead><tbody>'+labels.map(([label,k])=>'<tr><th>'+label+'</th>'+columns.map(c=>'<td>'+escape(f(c.m,k))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ }catch{table='<p class="notice">Nie udało się obliczyć zestawów. Sprawdź ich wyposażenie.</p>';}
+ return '<div class="b41-content"><h4>Porównanie zapisanych zestawów</h4><p>Inteligencja: '+itemCompareNum(attrs().int)+' · wybrane '+chosen.length+'/'+limit+' dodatkowych zestawów. Wybierz zestawy do porównania z aktualnym wyposażeniem.</p><div class="b41-presets">'+(options||'<p class="muted">Nie masz jeszcze zapisanych zestawów.</p>')+'</div>'+table+'<p class="small muted">Porównanie parametrów PvE z obecnym towarzyszem, bez warunkowych efektów przebiegu walki i dodatkowej ochrony pojazdu na wyprawie. Nie zakłada wyposażenia, nie uruchamia walki i nie gwarantuje zwycięstwa.</p></div>';
+}
+function commandPanel41(b){
+ if(!validBunkerII38(state.bunkerII))return '<p class="notice">Najpierw uruchom Elektrownię.</p>';
+ const lv=b.command;commandUiSync41();
+ let html=lv?'<div class="b41-tabs"><button data-command-view41="recon" aria-pressed="'+(commandView41==='recon')+'">Rozpoznanie</button>'+(lv>=3?'<button data-command-view41="compare" aria-pressed="'+(commandView41==='compare')+'">Porównaj zestawy</button>':'')+'</div>'+(commandView41==='compare'?commandCompare41():commandRecon41(lv)):'';
+ if(lv>=3)return html+'<div class="notice">Następny poziom · planowanie tras między lokacjami (w przygotowaniu).</div>';
+ const n=lv+1,cfg=COMMAND_COST41[lv],cost=commandCost41(n);
+ return html+'<div class="b37-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Centrum dowodzenia')+' · '+n+'/5</h4><p>Moc: '+lv+' → '+n+' · wolne: '+b.free+'</p><p>'+['Rozpoznanie możliwych przeciwników','Szczegółowe parametry przeciwników','Porównanie zapisanych zestawów · limit zależny od Inteligencji'][lv]+'</p>'+(cfg.level?'<p>Poziom postaci: '+state.level+' / '+cfg.level+'</p>':'')+'<div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v.toLocaleString('pl-PL')+' / '+(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')+'</strong></div>').join('')+'<button class="b37-build" data-command-build41="'+n+'" '+(commandAllowed41(n)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+n:'Zbuduj Centrum dowodzenia')+'</button></div>';
+}
+
 function bunkerIIStatus37(){
  const n=state.bunkerII?.power,power=Number.isInteger(n)&&n>=0&&n<=5?n:0;
  const ready=Object.keys(BUNKER_ROOMS).filter(id=>roomLevel(id)>=3).length;
- const hydroponics=bunkerHydroLevel38(),anomalyLab=validBunkerII38(state.bunkerII)?state.bunkerII.anomalyLab?.level||0:0,communications=radioLevel40(),used=hydroponics+anomalyLab+communications;
- return {ready,open:!!state.created&&(ready===6||power>0),power,hydroponics,anomalyLab,communications,capacity:power*5,used,free:power*5-used};
+ const hydroponics=bunkerHydroLevel38(),anomalyLab=validBunkerII38(state.bunkerII)?state.bunkerII.anomalyLab?.level||0:0,communications=radioLevel40(),command=commandLevel41(),used=hydroponics+anomalyLab+communications+command;
+ return {ready,open:!!state.created&&(ready===6||power>0),power,hydroponics,anomalyLab,communications,command,capacity:power*5,used,free:power*5-used};
 }
 function bunkerPowerStock37(k){return ['czesci','elektronika'].includes(k)?state.materials?.[k]:state[k];}
 function bunkerPowerCost37(target){return Object.entries(BUNKER_POWER_COST37[target-1]||{}).filter(([k])=>k!=='level');}
@@ -7172,9 +7264,9 @@ function bunkerPowerPanel37(b){
 }
 function bunkerActualII37(){
  const b=bunkerIIStatus37(),rooms=BUNKER_UPCOMING_ROOMS,selected=rooms.find(r=>r.id===bunkerUpcomingSelected282);
- const cards=rooms.map(room=>{const lv=room.id==='power'?b.power:room.id==='hydroponics'?b.hydroponics:room.id==='anomalyLab'?b.anomalyLab:room.id==='communications'?b.communications:0,built=lv>0;return `<button type="button" class="bunker-module ashen-v145-plain ${built?'':'b30-locked-room'} ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,built?lv:1)}<span class="b28-room-caption"><strong>${room.name}</strong><span>${built?'Poziom '+lv+'/5':(room.id==='power'&&b.open||['hydroponics','anomalyLab','communications'].includes(room.id)&&b.power>0)?'Do zbudowania':'Nieodblokowane'}</span></span></button>`}).join('');
- const detailLevel=selected?.id==='power'?b.power:selected?.id==='hydroponics'?b.hydroponics:selected?.id==='anomalyLab'?b.anomalyLab:selected?.id==='communications'?b.communications:0;
- const details=selected? `<div class="bunker-focused b28-focused ${detailLevel?'':'b37-locked-detail'}" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button></div>${bunkerUpcomingImage282(selected,Math.max(1,detailLevel))}<p class="bunker-room-description">${selected.detail}</p>${selected.id==='power'?bunkerPowerPanel37(b):selected.id==='hydroponics'?bunkerHydroPanel38(b):selected.id==='anomalyLab'?labPanel39(b):selected.id==='communications'?radioPanel40(b):'<p class="notice">Moduł w przygotowaniu. Nie można go jeszcze budować.</p>'}</div>`:'';
+ const cards=rooms.map(room=>{const lv=room.id==='power'?b.power:room.id==='hydroponics'?b.hydroponics:room.id==='anomalyLab'?b.anomalyLab:room.id==='communications'?b.communications:room.id==='command'?b.command:0,built=lv>0;return `<button type="button" class="bunker-module ashen-v145-plain ${built?'':'b30-locked-room'} ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,built?lv:1)}<span class="b28-room-caption"><strong>${room.name}</strong><span>${built?'Poziom '+lv+'/5':(room.id==='power'&&b.open||['hydroponics','anomalyLab','communications','command'].includes(room.id)&&b.power>0)?'Do zbudowania':'Nieodblokowane'}</span></span></button>`}).join('');
+ const detailLevel=selected?.id==='power'?b.power:selected?.id==='hydroponics'?b.hydroponics:selected?.id==='anomalyLab'?b.anomalyLab:selected?.id==='communications'?b.communications:selected?.id==='command'?b.command:0;
+ const details=selected? `<div class="bunker-focused b28-focused ${detailLevel?'':'b37-locked-detail'}" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button></div>${bunkerUpcomingImage282(selected,Math.max(1,detailLevel))}<p class="bunker-room-description">${selected.detail}</p>${selected.id==='power'?bunkerPowerPanel37(b):selected.id==='hydroponics'?bunkerHydroPanel38(b):selected.id==='anomalyLab'?labPanel39(b):selected.id==='communications'?radioPanel40(b):selected.id==='command'?commandPanel41(b):'<p class="notice">Moduł w przygotowaniu. Nie można go jeszcze budować.</p>'}</div>`:'';
  return `<div class="bunker-overview bunker-level-two" id="b30-room-grid"><div class="hideout-title"><h3>Pomieszczenia poziomu II</h3><span class="b28-count">${b.open?'Odblokowany':'Zablokowany'}</span></div>${b.open?`<div class="b37-power-grid"><div><small>Moc Elektrowni</small><strong>${b.capacity}</strong></div><div><small>Wykorzystana moc</small><strong>${b.used}</strong></div><div><small>Wolna moc</small><strong>${b.free}</strong></div></div><p class="small muted">Każdy poziom działającego modułu zajmuje 1 jednostkę mocy. Elektrownia nie zużywa paliwa ani zasobów na utrzymanie.</p>`:`<div class="notice">Odblokowanie poziomu II: wszystkie pomieszczenia poziomu I na co najmniej 3/5 · ${b.ready}/6</div><div class="b37-requirements">${Object.entries(BUNKER_ROOMS).map(([id,r])=>`<div class="${roomLevel(id)>=3?'good':'muted'}">${roomLevel(id)>=3?'✓':'✕'} ${r.name} · ${roomLevel(id)}/5</div>`).join('')}</div>`}<div class="bunker-cutaway">${cards}</div></div>${details}`;
 }
 function bunkerUpcomingOverview(){
@@ -8100,6 +8192,12 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(b.hasAttribute('data-bunker-upcoming-select')){if(page==='bunker'&&activeBunkerFloor===2&&bunkerUpcomingSelect282(b.dataset.bunkerUpcomingSelect)){render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});}return}
  if(b.hasAttribute('data-hydro-upgrade38')){bunkerHydroUpgrade38(Number(b.getAttribute('data-hydro-upgrade38')));return}
  if(b.hasAttribute('data-hydro-collect38')){bunkerHydroCollect38();return}
+ if(b.hasAttribute('data-command-build41')){commandUpgrade41(Number(b.dataset.commandBuild41));return}
+ if(b.hasAttribute('data-command-open41')){if(!commandLevel41())return;bunkerTestExit30();activeBunkerFloor=2;bunkerUpcomingSelect282('command');commandUiSync41();commandView41='recon';setPage('bunker');render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});return}
+ if(b.hasAttribute('data-command-missions41')){if(!bunkerHydroContext38()||!commandLevel41())return;setPage('missions');render();return}
+ if(b.hasAttribute('data-command-view41')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();const v=b.dataset.commandView41;if(v==='recon'||v==='compare'&&commandLevel41()>=3){commandView41=v;render()}return}
+ if(b.hasAttribute('data-command-loc41')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();const id=b.dataset.commandLoc41;if(locations.some(l=>l.id===id)){commandLoc41=id;render()}return}
+ if(b.hasAttribute('data-command-preset41')){commandSelect41(Number(b.dataset.commandPreset41));return}
  if(b.hasAttribute('data-radio-open40')){if(!radioLevel40())return;bunkerTestExit30();activeBunkerFloor=2;bunkerUpcomingSelect282('communications');setPage('bunker');render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});return}
  if(b.hasAttribute('data-radio-upgrade40')){radioUpgrade40(Number(b.dataset.radioUpgrade40));return}
  if(b.hasAttribute('data-radio-accept40')){radioAccept40(Number(b.dataset.radioAccept40));return}
