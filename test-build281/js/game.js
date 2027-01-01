@@ -454,7 +454,7 @@ const ROOM_BONUSES={
 const roomBonusText=id=>ROOM_BONUSES[id]?.[roomLevel(id)-1]||'Brak premii';
 function roomUpgrade(id){
  if(!Object.prototype.hasOwnProperty.call(ROOM_COSTS,id))return;
- if(page==='bunker'&&(activeBunkerFloor===2||bunkerPreviewActive28()))return;
+ if(page==='bunker'&&(activeBunkerFloor===2||bunkerTestActive30()||bunkerPreviewActive28()))return;
  const current=roomLevel(id),unlocked=state.roomUnlocked[id]||current;
  if(current<unlocked){state.rooms[id]=current+1;message=`Przywrócono opłacony poziom ${current+1}: ${BUNKER_ROOMS[id].name}.`;save();render();return;}
  const cfg=ROOM_COSTS[id]?.[current];if(!cfg)return;
@@ -6714,7 +6714,7 @@ function bunkerSimDetails28(id){
  return `<div class="room-upgrade-panel b28-sim-details"><div><h3>Symulacja rozwoju</h3><p>Rzeczywisty poziom: <strong>${actual}/5</strong> · Podgląd: <strong>${level}/5</strong></p><p>Aktywna premia: <strong>${roomBonusText(id)}</strong></p><p>Premia w symulacji: <strong>${ROOM_BONUSES[id][level-1]}</strong></p>${cfg?`<p class="small muted">Kolejny poziom podglądu: ${level+1}/5 · Wymagany poziom postaci: ${cfg.level} · Koszt katalogowy: ${cfg.credits} kredytów · ${cfg.scrap} złomu · ${cfg.qty} × ${materialLabels[cfg.mat]}</p>`:'<p class="small muted">Maksymalny poziom podglądu.</p>'}</div></div>`;
 }
 
-// V28.2: planned modules have their own visual catalogue, NEVER joined to BUNKER_ROOMS or save state.
+// V28.2: visual catalogue separate from BUNKER_ROOMS; V37 adds actual power progression below.
 const BUNKER_UPCOMING_ROOMS=[
  {id:'communications',name:'Centrum łączności',detail:'Nasłuch i łączność z Pustkowiami',art:true,
   stages:['Lokalny nasłuch radiowy','Odbieranie próśb o pomoc i zleceń','Przechwytywanie zakodowanych transmisji','Lokalizowanie odległych źródeł sygnału','Odkrywanie rzadkich wydarzeń i tajemnic Pustkowi']},
@@ -6734,7 +6734,7 @@ function bunkerUpcomingSync282(){
  if(bunkerUpcomingOwner282!==state){
   bunkerUpcomingOwner282=state;bunkerUpcomingSelected282=null;bunkerUpcomingLevels282={};
  }
- if(!BUNKER_UPCOMING_ROOMS.some(r=>r.art&&r.id===bunkerUpcomingSelected282))bunkerUpcomingSelected282=BUNKER_UPCOMING_ROOMS.find(r=>r.art)?.id||null;
+ if(!BUNKER_UPCOMING_ROOMS.some(r=>r.art&&r.id===bunkerUpcomingSelected282))bunkerUpcomingSelected282=bunkerTestActive30()?BUNKER_UPCOMING_ROOMS.find(r=>r.art)?.id||null:'power';
 }
 function bunkerUpcomingLevel282(id){bunkerUpcomingSync282();return bunkerUpcomingLevels282[id]||1;}
 function bunkerUpcomingSelect282(id){
@@ -6748,17 +6748,64 @@ function bunkerUpcomingSet282(id,level){
 function bunkerUpcomingImage282(room,level){
  return `<img class="b282-art" src="./assets/bunker/rooms/${room.id}-level${level}.webp?v=281-v28-7" alt="${room.name} — wizualizacja poziomu ${level}/5" width="1439" height="810">`;
 }
+// V37: actual floor II progression. Only power is implemented; preview never changes it.
+const BUNKER_POWER_COST37=[
+ {level:0,credits:1800,scrap:650,czesci:90,elektronika:60},
+ {level:30,credits:4200,scrap:1400,czesci:180,elektronika:120},
+ {level:40,credits:8500,scrap:2800,czesci:320,elektronika:200,schematics:1},
+ {level:50,credits:15000,scrap:4800,czesci:500,elektronika:350,schematics:2},
+ {level:60,credits:25000,scrap:7500,czesci:700,elektronika:500,schematics:4}
+];
+const BUNKER_POWER_LABEL37={credits:'Kredyty',scrap:'Złom',czesci:'Części mechaniczne',elektronika:'Elektronika',schematics:'Schematy przedwojenne'};
+function bunkerIIStatus37(){
+ const n=state.bunkerII?.power,power=Number.isInteger(n)&&n>=0&&n<=5?n:0;
+ const ready=Object.keys(BUNKER_ROOMS).filter(id=>roomLevel(id)>=3).length;
+ return {ready,open:!!state.created&&(ready===6||power>0),power,capacity:power*5,used:0,free:power*5};
+}
+function bunkerPowerStock37(k){return ['czesci','elektronika'].includes(k)?state.materials?.[k]:state[k];}
+function bunkerPowerCost37(target){return Object.entries(BUNKER_POWER_COST37[target-1]||{}).filter(([k])=>k!=='level');}
+function bunkerPowerAllowed37(target){
+ const b=bunkerIIStatus37(),cfg=BUNKER_POWER_COST37[target-1];
+ return page==='bunker'&&activeBunkerFloor===2&&!bunkerTestActive30()&&b.open&&Number.isInteger(target)&&target===b.power+1&&!!cfg&&Number.isFinite(state.level)&&state.level>=cfg.level&&bunkerPowerCost37(target).every(([k,v])=>Number.isFinite(bunkerPowerStock37(k))&&bunkerPowerStock37(k)>=v);
+}
+function bunkerPowerUpgrade37(target){
+ if(!bunkerPowerAllowed37(target))return false;
+ const owner=state,cost=bunkerPowerCost37(target);
+ if(!confirm((target===1?'Zbudować Elektrownię?':'Rozbudować Elektrownię do poziomu '+target+'?')+'\nKoszt: '+cost.map(([k,v])=>BUNKER_POWER_LABEL37[k]+' '+v).join(' · ')+'\nMoc po rozbudowie: '+target*5))return false;
+ if(owner!==state||!bunkerPowerAllowed37(target))return false;
+ const previous=state.bunkerII,had=Object.prototype.hasOwnProperty.call(state,'bunkerII'),materials=state.materials;
+ const stocks=Object.fromEntries(cost.map(([k])=>[k,bunkerPowerStock37(k)]));
+ state.materials={...materials};
+ for(const [k,v] of cost){if(['czesci','elektronika'].includes(k))state.materials[k]-=v;else state[k]-=v;}
+ state.bunkerII={power:target};
+ let ok=false;try{ok=save()===true;}catch{}
+ if(!ok){
+  state.materials=materials;for(const [k] of cost)if(!['czesci','elektronika'].includes(k))state[k]=stocks[k];
+  if(had)state.bunkerII=previous;else delete state.bunkerII;
+  message='Nie udało się zapisać Elektrowni. Cofnięto koszt i rozbudowę; wyeksportuj zapis i sprawdź pamięć przeglądarki.';render();return false;
+ }
+ message='Elektrownia · poziom '+target+'/5 · dostępna moc '+target*5+'.';render();return true;
+}
+function bunkerPowerPanel37(b){
+ if(!b.open)return '<p class="notice">Budowa dostępna po rozbudowie wszystkich 6 pomieszczeń poziomu I do co najmniej 3/5.</p>';
+ if(b.power===5)return '<p class="notice">Maksymalny poziom · 25 jednostek mocy.</p>';
+ const next=b.power+1,cfg=BUNKER_POWER_COST37[b.power],cost=bunkerPowerCost37(next),enough=cost.every(([k,v])=>Number.isFinite(bunkerPowerStock37(k))&&bunkerPowerStock37(k)>=v);
+ return `<div class="b37-upgrade"><h4>${b.power?'Następny poziom':'Budowa Elektrowni'} · ${next}/5</h4><p>Moc: <strong>${b.capacity} → ${next*5} (+5)</strong></p>${cfg.level?`<p class="${state.level>=cfg.level?'good':'muted'}">${state.level>=cfg.level?'✓':'✕'} Poziom postaci: ${state.level} / ${cfg.level}</p>`:''}<div class="b37-cost-label">Potrzeba / posiadasz</div>${cost.map(([k,v])=>`<div class="b37-cost-row"><span>${BUNKER_POWER_LABEL37[k]}</span><strong class="${bunkerPowerStock37(k)>=v?'good':'b37-short'}">${v.toLocaleString('pl-PL')} / ${(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')}</strong></div>`).join('')}<p class="small muted">${enough?'Masz wszystkie wymagane zasoby.':'Brakuje wymaganych zasobów.'}</p><button type="button" class="b37-build" data-bunker-power37="${next}" ${bunkerPowerAllowed37(next)?'':'disabled'}>${b.power?'Rozbuduj do poziomu '+next:'Zbuduj Elektrownię'}</button></div>`;
+}
+function bunkerActualII37(){
+ const b=bunkerIIStatus37(),rooms=BUNKER_UPCOMING_ROOMS,selected=rooms.find(r=>r.id===bunkerUpcomingSelected282);
+ const cards=rooms.map(room=>{const built=room.id==='power'&&b.power>0;return `<button type="button" class="bunker-module ashen-v145-plain ${built?'':'b30-locked-room'} ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,built?b.power:1)}<span class="b28-room-caption"><strong>${room.name}</strong><span>${built?'Poziom '+b.power+'/5':room.id==='power'&&b.open?'Do zbudowania':'Nieodblokowane'}</span></span></button>`}).join('');
+ const details=selected? `<div class="bunker-focused b28-focused ${selected.id==='power'&&b.power?'':'b37-locked-detail'}" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button></div>${bunkerUpcomingImage282(selected,selected.id==='power'?Math.max(1,b.power):1)}<p class="bunker-room-description">${selected.detail}</p>${selected.id==='power'?bunkerPowerPanel37(b):'<p class="notice">Moduł w przygotowaniu. Nie można go jeszcze budować.</p>'}</div>`:'';
+ return `<div class="bunker-overview bunker-level-two" id="b30-room-grid"><div class="hideout-title"><h3>Pomieszczenia poziomu II</h3><span class="b28-count">${b.open?'Odblokowany':'Zablokowany'}</span></div>${b.open?`<div class="b37-power-grid"><div><small>Moc Elektrowni</small><strong>${b.capacity}</strong></div><div><small>Wykorzystana moc</small><strong>${b.used}</strong></div><div><small>Wolna moc</small><strong>${b.free}</strong></div></div><p class="small muted">Moc służy przyszłym modułom poziomu II. Elektrownia nie zużywa paliwa ani zasobów na utrzymanie.</p>`:`<div class="notice">Odblokowanie poziomu II: wszystkie pomieszczenia poziomu I na co najmniej 3/5 · ${b.ready}/6</div><div class="b37-requirements">${Object.entries(BUNKER_ROOMS).map(([id,r])=>`<div class="${roomLevel(id)>=3?'good':'muted'}">${roomLevel(id)>=3?'✓':'✕'} ${r.name} · ${roomLevel(id)}/5</div>`).join('')}</div>`}<div class="bunker-cutaway">${cards}</div></div>${details}`;
+}
 function bunkerUpcomingOverview(){
  bunkerUpcomingSync282();
- if(!bunkerTestActive30()){
-  const rooms=BUNKER_UPCOMING_ROOMS,selected=rooms.find(r=>r.id===bunkerUpcomingSelected282);
-  return `<div class="bunker-overview bunker-level-two" id="b30-room-grid"><div class="hideout-title"><h3>Pomieszczenia poziomu II</h3></div><div class="notice">Nowy sektor jest w przygotowaniu. Otwarcie będzie wymagało rozbudowy wszystkich pomieszczeń poziomu I.</div><div class="bunker-cutaway">${rooms.map(room=>`<button class="bunker-module ashen-v145-plain b30-locked-room ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,1)}<span class="b28-room-caption"><strong>${room.name}</strong><span>Nieodblokowane</span></span></button>`).join('')}</div></div>${selected?`<div class="bunker-focused b28-focused b30-locked-room" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button></div>${bunkerUpcomingImage282(selected,1)}<p class="bunker-room-description">${selected.detail} · Planowana funkcja: ${selected.stages[0]}. Niedostępne.</p></div>`:''}`;
- }
+ if(!bunkerTestActive30())return bunkerActualII37();
  const rooms=BUNKER_UPCOMING_ROOMS,selected=rooms.find(r=>r.art&&r.id===bunkerUpcomingSelected282),available=rooms.filter(r=>r.art).length;
  const cards=rooms.map(room=>room.art?`<button type="button" class="bunker-module ashen-v145-plain b282-preview-card ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,bunkerUpcomingLevel282(room.id))}<span class="b28-room-caption"><strong>${room.name}</strong><span class="bunker-state b28-sim-label">Podgląd: ${bunkerUpcomingLevel282(room.id)}/5</span></span></button>`:`<div class="bunker-module bunker-soon" aria-label="${room.name}, dostępne wkrótce"><div class="bunker-soon-preview"><span class="bunker-soon-lock" aria-hidden="true">⌁</span><span class="bunker-soon-label">DOSTĘPNE WKRÓTCE</span></div><strong>${room.name}</strong><span class="bunker-state">${room.detail}</span></div>`).join('');
  const level=selected?bunkerUpcomingLevel282(selected.id):1;
- const detail=selected?`<div class="bunker-focused b28-focused b282-focused" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><span class="b28-sim-label">Podgląd: ${level}/5 · Nieodblokowane</span></div><div class="b282-levels" role="group" aria-label="Poziom podglądu">${[1,2,3,4,5].map(n=>`<button type="button" data-bunker-upcoming-level="${selected.id}:${n}" aria-pressed="${n===level}">Poziom ${n}</button>`).join('')}</div>${bunkerUpcomingImage282(selected,level)}<p class="bunker-room-description"><strong>Planowana funkcja na tym poziomie:</strong> ${selected.stages[level-1]}. Mechanika nie jest jeszcze dostępna.</p></div>`:'';
- return `<div class="bunker-overview bunker-level-two"><div class="hideout-title"><h3>Pomieszczenia poziomu II</h3><span class="b28-count">${available}/6 gotowych podglądów</span></div><div class="notice">Podgląd planowanych pomieszczeń. Poziom II pozostaje zablokowany — nie zmienia zapisu ani premii.</div><div class="bunker-cutaway">${cards}</div></div>${detail}`;
+ const detail=selected?`<div class="bunker-focused b28-focused b282-focused" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><span class="b28-sim-label">Podgląd: ${level}/5 · Bez zmian zapisu</span></div><div class="b282-levels" role="group" aria-label="Poziom podglądu">${[1,2,3,4,5].map(n=>`<button type="button" data-bunker-upcoming-level="${selected.id}:${n}" aria-pressed="${n===level}">Poziom ${n}</button>`).join('')}</div>${bunkerUpcomingImage282(selected,level)}<p class="bunker-room-description"><strong>Planowana funkcja na tym poziomie:</strong> ${selected.stages[level-1]}. ${selected.id==='power'?'Moc w podglądzie: '+level*5+' jednostek.':'Mechanika nie jest jeszcze dostępna.'}</p></div>`:'';
+ return `<div class="bunker-overview bunker-level-two"><div class="hideout-title"><h3>Pomieszczenia poziomu II</h3><span class="b28-count">${available}/6 gotowych podglądów</span></div><div class="notice">Podgląd grafik poziomu II — nie zmienia zapisu ani rzeczywistej mocy.</div><div class="bunker-cutaway">${cards}</div></div>${detail}`;
 }
 
 function bunkerRoomSvg(type,h,compact=false,level=roomLevel(type)){
@@ -6810,6 +6857,7 @@ function validImport(raw){
  }
  if(raw.materials!==undefined){if(!raw.materials||typeof raw.materials!=='object'||Array.isArray(raw.materials))throw Error('Nieprawidłowe materiały.');for(const v of Object.values(raw.materials)){if(!Number.isFinite(v)||v<0||v>1e12)throw Error('Nieprawidłowe ilości materiałów.');}}
  if(raw.hideout!==undefined&&(!raw.hideout||typeof raw.hideout!=='object'||Array.isArray(raw.hideout)))throw Error('Nieprawidłowe dane kryjówki.');
+ if(raw.bunkerII!==undefined&&(!raw.bunkerII||typeof raw.bunkerII!=='object'||Array.isArray(raw.bunkerII)||Object.keys(raw.bunkerII).some(k=>k!=='power')||!Number.isInteger(raw.bunkerII.power)||raw.bunkerII.power<0||raw.bunkerII.power>5))throw Error('Nieprawidłowe dane poziomu II kryjówki.');
  const json=JSON.stringify(raw);if(json.length>5*1024*1024)throw Error('Plik zapisu jest zbyt duży.');
  return raw;
 }
@@ -6927,7 +6975,7 @@ function bunker(){
  const h=null,r=BUNKER_ROOMS[activeBunkerRoom]||BUNKER_ROOMS.bedroom,active=bunkerPreviewActive28(),actual=roomLevel(activeBunkerRoom),view=bunkerViewLevel28(activeBunkerRoom);
  const links={storage:['storage','Otwórz magazyn surowców'],workshop:['workshop','Przejdź do warsztatu'],sanctuary:['companion','Zobacz towarzyszy'],garage:['transport','Zobacz pojazdy'],infirmary:['character','Zobacz postać']};
  const link=links[activeBunkerRoom];
- return `<section class="section b281-page"><header class="b281-hero"><div><h2>Kryjówka</h2><p>Schron 17 · Twoja baza</p></div></header><div class="hideout-screen b28-screen"><div class="bunker-floor-tabs" role="group" aria-label="Wybór poziomu schronu"><button type="button" class="${activeBunkerFloor===1?'is-active':''}" data-bunker-floor="1" aria-pressed="${activeBunkerFloor===1}">Poziom I <small>6 pomieszczeń</small></button><button type="button" class="${activeBunkerFloor===2?'is-active':''}" data-bunker-floor="2" aria-pressed="${activeBunkerFloor===2}">Poziom II <small>${bunkerTestActive30()?'Podgląd testowy':'W przygotowaniu'}</small></button></div>${bunkerTestActive30()?'<div class="notice b28-sim-notice">Tryb testowy · grafiki i premie podglądu nie zmieniają zapisu. <button data-bunker-test-exit30>Wyłącz podgląd testowy</button></div>':''}${bunkerBonuses30()}${active&&activeBunkerFloor===1?' <div class="notice b28-sim-notice" role="status">Podgląd testowy · rzeczywiste poziomy i premie nie zmieniają się. <button type="button" data-bunker-preview-reset="1">Wróć do stanu bazy</button></div>':''}${activeBunkerFloor===1?`${bunkerRoomsOverview(h)}<div class="bunker-focused b28-focused" id="b28-room-detail"><div class="bunker-focused-head"><h3>${r.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button><span class="${active?'b28-sim-label':'b28-count'}">${active?`Symulacja: ${view}/5 · Rzeczywisty: ${actual}/5`:`Poziom ${actual}/5`}</span></div>${bunkerRoomSvg(activeBunkerRoom,h,false,view)}<p class="bunker-room-description">${activeBunkerRoom==='bedroom'?'Osobiste pomieszczenie Wędrowca. Rozbudowa zwiększa doświadczenie zdobywane podczas wypraw.':r.desc}</p>${active?bunkerSimDetails28(activeBunkerRoom):roomUpgradePanel(activeBunkerRoom)}${!active&&link?`<div class="bunker-links"><button type="button" data-page="${link[0]}">${link[1]}</button></div>`:''}</div>${bunkerTestActive30()?bunkerPreviewPanel28():''}`:bunkerUpcomingOverview()}</div></section>`;
+ return `<section class="section b281-page"><header class="b281-hero"><div><h2>Kryjówka</h2><p>Schron 17 · Twoja baza</p></div></header><div class="hideout-screen b28-screen"><div class="bunker-floor-tabs" role="group" aria-label="Wybór poziomu schronu"><button type="button" class="${activeBunkerFloor===1?'is-active':''}" data-bunker-floor="1" aria-pressed="${activeBunkerFloor===1}">Poziom I <small>6 pomieszczeń</small></button><button type="button" class="${activeBunkerFloor===2?'is-active':''}" data-bunker-floor="2" aria-pressed="${activeBunkerFloor===2}">Poziom II <small>${bunkerTestActive30()?'Podgląd testowy':bunkerIIStatus37().open?'Odblokowany':'Zablokowany'}</small></button></div>${bunkerTestActive30()?'<div class="notice b28-sim-notice">Tryb testowy · grafiki i premie podglądu nie zmieniają zapisu. <button data-bunker-test-exit30>Wyłącz podgląd testowy</button></div>':''}${bunkerBonuses30()}${active&&activeBunkerFloor===1?' <div class="notice b28-sim-notice" role="status">Podgląd testowy · rzeczywiste poziomy i premie nie zmieniają się. <button type="button" data-bunker-preview-reset="1">Wróć do stanu bazy</button></div>':''}${activeBunkerFloor===1?`${bunkerRoomsOverview(h)}<div class="bunker-focused b28-focused" id="b28-room-detail"><div class="bunker-focused-head"><h3>${r.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button><span class="${active?'b28-sim-label':'b28-count'}">${active?`Symulacja: ${view}/5 · Rzeczywisty: ${actual}/5`:`Poziom ${actual}/5`}</span></div>${bunkerRoomSvg(activeBunkerRoom,h,false,view)}<p class="bunker-room-description">${activeBunkerRoom==='bedroom'?'Osobiste pomieszczenie Wędrowca. Rozbudowa zwiększa doświadczenie zdobywane podczas wypraw.':r.desc}</p>${bunkerTestActive30()?bunkerSimDetails28(activeBunkerRoom):roomUpgradePanel(activeBunkerRoom)}${!bunkerTestActive30()&&link?`<div class="bunker-links"><button type="button" data-page="${link[0]}">${link[1]}</button></div>`:''}</div>${bunkerTestActive30()?bunkerPreviewPanel28():''}`:bunkerUpcomingOverview()}</div></section>`;
 }
 
 // Skrzynka lokalna zachowana wyłącznie dla zgodności zapisów; PvP odbywa się na serwerze.
@@ -7653,6 +7701,7 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(b.hasAttribute('data-bunker-preview-step')){if(page==='bunker'&&activeBunkerFloor===1){const [id,delta]=b.dataset.bunkerPreviewStep.split(':');bunkerPreviewStep28(id,Number(delta));render()}return}
  if(b.hasAttribute('data-bunker-preview-reset')){bunkerPreviewReset28();render();return}
  if(b.hasAttribute('data-bunker-upcoming-select')){if(page==='bunker'&&activeBunkerFloor===2&&bunkerUpcomingSelect282(b.dataset.bunkerUpcomingSelect)){render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});}return}
+ if(b.hasAttribute('data-bunker-power37')){bunkerPowerUpgrade37(Number(b.getAttribute('data-bunker-power37')));return}
  if(b.hasAttribute('data-bunker-upcoming-level')){if(page==='bunker'&&activeBunkerFloor===2){const [id,level]=b.dataset.bunkerUpcomingLevel.split(':');if(bunkerUpcomingSet282(id,Number(level)))render();}return}
  if(b.hasAttribute('data-bunker-floor')){const floor=Number(b.dataset.bunkerFloor);if(floor===1||floor===2){activeBunkerFloor=floor;message='';render()}return}if(b.dataset.bunkerRoom&&BUNKER_ROOMS[b.dataset.bunkerRoom]){activeBunkerRoom=b.dataset.bunkerRoom;message='';render();document.getElementById('b28-room-detail')?.scrollIntoView({block:'start'});return;}if(b.dataset.roomTestLevel){if(!b.closest('.ashen-281-v8-bunker-lab'))return;const [id,level]=b.dataset.roomTestLevel.split(':');if(!BUNKER_ROOMS[id]||![1,2,3,4,5].includes(Number(level)))return;roomTestSet(id,Number(level));return}if(b.dataset.roomUpgrade){roomUpgrade(b.dataset.roomUpgrade);return}if(b.dataset.roomDowngrade){return}if(b.dataset.action==='hideout-reset'){if(confirm('Przywrócić początkowe wyposażenie i oświetlenie kryjówki?')){state.hideout=hideoutDefault();message='Przywrócono podstawowy wygląd schronu.';save();render()}return}if(b.dataset.page){if(!state.created||state.storyOrigin&&!state.storyIntroSeen||!tutorialPageAllowed(b.dataset.page))return;arenaReportOpen=null;ashenTourDeferred=null;setPage(b.dataset.page);if(b.dataset.workshopSelect)workshopUid=b.dataset.workshopSelect;message='';render();
  if(page==='expeditions')void window.ASHEN_EXPEDITIONS?.refresh?.();

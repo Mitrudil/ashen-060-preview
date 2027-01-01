@@ -24,7 +24,7 @@ assert(!html.includes('data-bunker-preview-reset'));assert(!html.includes('data-
 assert.equal(a.bunkerUpcomingLevel282('communications'),1);
 for(let n=1;n<=5;n++){
  assert(a.bunkerUpcomingSet282('communications',n));html=a.bunker();assert.equal((html.match(new RegExp('communications-level'+n+'\\.webp','g'))||[]).length,2);
- assert(html.includes('Podgląd: '+n+'/5 · Nieodblokowane'));assert(html.includes('data-bunker-upcoming-level="communications:'+n+'" aria-pressed="true"'));
+ assert(html.includes('Podgląd: '+n+'/5 · Bez zmian zapisu'));assert(html.includes('data-bunker-upcoming-level="communications:'+n+'" aria-pressed="true"'));
  assert(fs.existsSync('test-build281/assets/bunker/rooms/communications-level'+n+'.webp'));assert.deepEqual(ctx.state,state);assert.equal(saved,0);
 }
 assert.equal(a.bunkerUpcomingSet282('communications',6),false);
@@ -33,7 +33,7 @@ for(let n=1;n<=5;n++){
  assert(a.bunkerUpcomingSet282('armory',n));html=a.bunker();
  assert.equal((html.match(new RegExp('armory-level'+n+'\\.webp','g'))||[]).length,2);
  assert(html.includes('data-bunker-upcoming-level="armory:'+n+'" aria-pressed="true"'));
- assert(html.includes('Podgląd: '+n+'/5 · Nieodblokowane'));
+ assert(html.includes('Podgląd: '+n+'/5 · Bez zmian zapisu'));
  assert(fs.existsSync('test-build281/assets/bunker/rooms/armory-level'+n+'.webp'));
  assert.equal(a.bunkerUpcomingLevel282('communications'),5);
  assert.deepEqual(ctx.state,state);assert.equal(saved,0);
@@ -45,7 +45,7 @@ for(let n=1;n<=5;n++){
  assert(a.bunkerUpcomingSet282('anomalyLab',n));html=a.bunker();
  assert.equal((html.match(new RegExp('anomalyLab-level'+n+'\\.webp','g'))||[]).length,2);
  assert(html.includes('data-bunker-upcoming-level="anomalyLab:'+n+'" aria-pressed="true"'));
- assert(html.includes('Podgląd: '+n+'/5 · Nieodblokowane'));
+ assert(html.includes('Podgląd: '+n+'/5 · Bez zmian zapisu'));
  assert(fs.existsSync('test-build281/assets/bunker/rooms/anomalyLab-level'+n+'.webp'));
  assert.equal(a.bunkerUpcomingLevel282('communications'),5);
  assert.equal(a.bunkerUpcomingLevel282('armory'),5);
@@ -58,7 +58,7 @@ for(let n=1;n<=5;n++){
  assert(a.bunkerUpcomingSet282('hydroponics',n));html=a.bunker();
  assert.equal((html.match(new RegExp('hydroponics-level'+n+'\\.webp','g'))||[]).length,2);
  assert(html.includes('data-bunker-upcoming-level="hydroponics:'+n+'" aria-pressed="true"'));
- assert(html.includes('Podgląd: '+n+'/5 · Nieodblokowane'));
+ assert(html.includes('Podgląd: '+n+'/5 · Bez zmian zapisu'));
  assert(fs.existsSync('test-build281/assets/bunker/rooms/hydroponics-level'+n+'.webp'));
  for(const id of ['communications','armory','anomalyLab'])assert.equal(a.bunkerUpcomingLevel282(id),5);
  assert.deepEqual(ctx.state,state);assert.equal(saved,0);
@@ -70,7 +70,7 @@ for(let n=1;n<=5;n++){
  assert(a.bunkerUpcomingSet282('command',n));html=a.bunker();
  assert.equal((html.match(new RegExp('command-level'+n+'\\.webp','g'))||[]).length,2);
  assert(html.includes('data-bunker-upcoming-level="command:'+n+'" aria-pressed="true"'));
- assert(html.includes('Podgląd: '+n+'/5 · Nieodblokowane'));
+ assert(html.includes('Podgląd: '+n+'/5 · Bez zmian zapisu'));
  assert(fs.existsSync('test-build281/assets/bunker/rooms/command-level'+n+'.webp'));
  for(const id of ['communications','armory','anomalyLab','hydroponics'])assert.equal(a.bunkerUpcomingLevel282(id),5);
  assert.deepEqual(ctx.state,state);assert.equal(saved,0);
@@ -83,7 +83,7 @@ for(let n=1;n<=5;n++){
  assert(a.bunkerUpcomingSet282('power',n));html=a.bunker();
  assert.equal((html.match(new RegExp('power-level'+n+'\\.webp','g'))||[]).length,2);
  assert(html.includes('data-bunker-upcoming-level="power:'+n+'" aria-pressed="true"'));
- assert(html.includes('Podgląd: '+n+'/5 · Nieodblokowane'));
+ assert(html.includes('Podgląd: '+n+'/5 · Bez zmian zapisu'));
  assert(fs.existsSync('test-build281/assets/bunker/rooms/power-level'+n+'.webp'));
  for(const id of ['communications','armory','anomalyLab','hydroponics','command'])assert.equal(a.bunkerUpcomingLevel282(id),5);
  assert.deepEqual(ctx.state,state);assert.equal(saved,0);
@@ -100,7 +100,7 @@ assert(a.bunkerUpcomingSelect282('communications'));assert.equal(a.bunkerUpcomin
 assert(a.bunkerUpcomingSelect282('armory'));assert.equal(a.bunkerUpcomingLevel282('armory'),5);
 assert.equal(a.bunkerViewLevel28('bedroom'),2);
 
-a.floor(1);a.bunkerPreviewReset28();a.select('storage');html=a.bunker();assert(html.includes('data-room-upgrade="storage"'));assert(!html.includes('Symulacja:'));
+a.floor(1);a.bunkerPreviewReset28();a.select('storage');html=a.bunker();assert(!html.includes('data-room-upgrade="storage"'));assert(!html.includes('Symulacja:'));
 a.bunkerPreviewAll28(1);ctx.state=structuredClone(state);assert.equal(a.bunkerUpcomingLevel282('communications'),1);assert.equal(a.bunkerUpcomingLevel282('armory'),1);assert.equal(a.bunkerUpcomingLevel282('anomalyLab'),1);assert.equal(a.bunkerUpcomingLevel282('hydroponics'),1);assert.equal(a.bunkerUpcomingLevel282('command'),1);assert.equal(a.bunkerUpcomingLevel282('power'),1);assert(!a.bunkerPreviewActive28());html=a.bunker();assert(!html.includes('Symulacja:'));assert(html.includes('storage-level4.webp'));assert.deepEqual(ctx.state,state);
 assert.equal(saved,0);assert.equal(rendered,0);
 a.open();html=a.bunker();

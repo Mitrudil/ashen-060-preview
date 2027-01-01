@@ -17,6 +17,8 @@ for(const bad of badCases){
  assert.equal(backups,0);assert.equal(activations,0);
 }
 assert.throws(()=>ctx.validate({...raw,inventory:['unknown']}));
+for(let power=0;power<=5;power++)assert.equal(ctx.validate({...raw,bunkerII:{power}}).bunkerII.power,power);
+for(const bunkerII of [null,[],{}, {power:6},{power:-1},{power:1.5},{power:'1'},{power:1,command:5}])assert.throws(()=>ctx.validate({...raw,bunkerII}));
 ctx.window.ASHEN_APPLY_CLOUD_SAVE(raw);
 assert.equal(backups,1);assert.equal(activations,1);
 assert.deepEqual(JSON.parse(stored),unchanged);
