@@ -1,0 +1,41 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const src=fs.readFileSync(path.join(__dirname,'../test-build281/js/players.js'),'utf8');
+const ally={user_id:'u2',name:'Kowal',level:5,rank:2,origin:'tech',faction_tag:'SP',faction_name:'Strażnicy Pustkowi',same_faction:true};
+const own={user_id:'u1',name:'Mitrudil',level:19,rank:1,origin:'fighter',faction_tag:'SP',faction_name:'Strażnicy Pustkowi'};
+let calls=[],handlers={},inputs={},pvp=0;
+const directory=Array.from({length:21},(_,i)=>i===0?own:i===1?ally:{user_id:'u'+(i+1),name:'Gracz '+(i+1),rank:i+1,level:1});
+const rpc=async(name,args)=>{calls.push({name,args});switch(name){
+case 'ashen_player_directory_v35':return {data:{entries:args.p_query?[ally]:directory.slice((args.p_page-1)*20,args.p_page*20),total:args.p_query?1:21,page:args.p_page}};
+case 'ashen_player_profile':return {data:args.p_user_id==='u1'?own:ally};
+case 'ashen_player_boss_badges':return {data:[]};
+case 'ashen_player_bio_get':return {data:{description:'Historia & <test>'}};
+case 'ashen_player_bio_set':return {data:{description:args.p_description}};
+default:throw Error(name);
+}};
+const document={addEventListener:(name,f)=>handlers[name]=f,querySelector:s=>s==='button[data-page="pvp"]'?{click:()=>pvp++}:null,getElementById:id=>inputs[id]||null};
+const window={ASHEN_CLOUD:{getClient:()=>({rpc}),getSession:()=>({user:{id:'u1'}}),getProjectUrl:()=> 'test'},ASHEN_ORIGIN_TITLE:o=>o,ASHEN_FORCE_RENDER:()=>{}};
+vm.runInNewContext(src,{window,document});
+const api=window.ASHEN_PLAYERS,wait=()=>new Promise(r=>setImmediate(r));
+function click(attr,dataset={},disabled=false){handlers.click({target:{closest:()=>({hasAttribute:a=>a===attr,dataset,disabled})}})}
+(async()=>{
+api.html();await wait();let html=api.html();
+assert.match(html,/Poz\. 19/);assert.match(html,/\[SP\]/);assert.match(html,/1–20 z 21/);
+assert.equal((html.match(/data-ashen-player-open=/g)||[]).length,20);
+click('data-p35-page',{p35Page:'2'});await wait();
+assert.match(api.html(),/21–21 z 21/);
+inputs={'ashen-player-query':{value:'Kowal'},'p35-origin':{value:'tech'},'p35-min':{value:'2'},'p35-max':{value:'10'}};
+await handlers.submit({target:{id:'ashen-player-search-form'},preventDefault(){}});await wait();
+assert.equal(calls.at(-1).args.p_page,1);assert.equal(calls.at(-1).args.p_min_level,2);
+assert.match(api.html(),/#2/);assert.match(api.html(),/Wyczyść filtry/);
+await api.open('u2');assert.match(api.dialog(),/PvP niedostępne · sojusznik/);assert.match(api.dialog(),/disabled title="Wspólna frakcja"/);
+assert.match(api.dialog(),/Historia &amp; &lt;test&gt;/);
+assert.doesNotMatch(api.dialog(),/Edytuj opis/);
+click('data-ashen-player-pvp');assert.equal(pvp,0);
+await api.open('u1');assert.match(api.dialog(),/Poziom 19/);assert.match(api.dialog(),/Edytuj opis/);
+click('data-ashen-bio-edit');assert.match(api.dialog(),/maxlength="500"/);
+await handlers.submit({target:{id:'ashen-bio-form',querySelector:()=>({value:'Nowa historia'})},preventDefault(){}});
+assert.match(api.dialog(),/Opis postaci zapisany/);assert.match(api.dialog(),/Nowa historia/);
+api.close();assert.equal(api.dialog(),'');
+console.log('PASS players V35 directory, filters, global ranking, pagination, profiles, allies, biography');
+})().catch(err=>{console.error(err);process.exitCode=1});
