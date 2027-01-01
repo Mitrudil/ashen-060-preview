@@ -5284,7 +5284,7 @@ function artifactStockDetail(uid,snapshot=null){
   const unit=op==='percent'||op==='conditional'?'%':op==='percentage_points'?' p.p.':'';
   return '<tr><th scope="row">'+escape(e.slot_category)+'</th><td>'+escape(labels[key]||e.key)+'</td><td class="good">'+(value>0?'+':'')+fmt(value)+unit+'</td><td>'+escape(artifactCondition218(e)|| (passive?'Premia stała':'Efekt katalogowy · testowy'))+'</td></tr>';
  }).join('');
- const facts=[['Rodzina',family],['Moc',power+'/6'],['Status',snapshot?.catalogRecord?'Rekord odkrycia':snapshot?'Zapis w raporcie':a.socketItemUid?(worn?'Osadzony · aktywne wyposażenie':'Osadzony'):'Wolny'],['Źródło',snapshot?.catalogRecord?'Laboratorium Anomalii':snapshot?'Strefa Anomalii':a.zoneRewardId?'Strefa Anomalii':a.test?'Egzemplarz testowy':'Magazyn artefaktów']].map(([k,v])=>'<div class="detail-stat ashen-v34-stat-card"><span>'+escape(k)+'</span><strong>'+escape(v)+'</strong></div>').join('');
+ const facts=[['Rodzina',family],['Moc',power+'/6'],['Status',snapshot?.labSignal?'Potencjalne znalezisko':snapshot?.catalogRecord?'Rekord odkrycia':snapshot?'Zapis w raporcie':a.socketItemUid?(worn?'Osadzony · aktywne wyposażenie':'Osadzony'):'Wolny'],['Źródło',snapshot?.labSignal?'Nastrojony Rezonator':snapshot?.catalogRecord?'Laboratorium Anomalii':snapshot?'Strefa Anomalii':a.zoneRewardId?'Strefa Anomalii':a.test?'Egzemplarz testowy':'Magazyn artefaktów']].map(([k,v])=>'<div class="detail-stat ashen-v34-stat-card"><span>'+escape(k)+'</span><strong>'+escape(v)+'</strong></div>').join('');
  const bonuses=arr=>Array.isArray(arr)?arr.map(v=>escape(v.stat)+' +'+escape(String(v.value))+escape(v.unit||'')).join(' · '):'Brak danych';
  return '<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal ashen-artifact-stock-modal" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">Artefakt · '+escape(family)+'</div><h2 id="ashen-item-title">'+escape(name)+'</h2><div class="ashen-item-modal-grid"><div class="ashen-item-art">'+(artifactArtDescription(name)?artifactArtMarkup(name,'large'):'<div class="ashen-artifact-stock-placeholder" aria-label="Brak ilustracji archiwalnego artefaktu">✧</div>')+'</div><div class="ashen-item-facts"><section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Najważniejsze parametry</h3><div class="ashen-v34-item-stats">'+facts+'</div></section>'+(artifactArtDescription(name)?'<p class="ashen-artifact-flavor">'+escape(artifactArtDescription(name))+'</p>':'')+(snapshot?'':artifactStockSocketActions(a,mounted))+'</div></div><section class="ashen-item-compare"><h3>Efekty w zależności od wyposażenia</h3>'+(effectRows?'<div class="ashen-compare-table-wrap"><table class="ashen-compare-table"><thead><tr><th>Slot</th><th>Efekt</th><th>Wartość</th><th>Warunek / status</th></tr></thead><tbody>'+effectRows+'</tbody></table></div><p class="small muted">Premie stałe uwzględniają moc egzemplarza według aktualnego kalkulatora. Pozostałe efekty są danymi katalogowymi, nie gwarancją aktywnej premii we wszystkich trybach.</p>':'<p class="muted">Brak zgodnych efektów w katalogu 0.6.</p>')+'</section><section class="ashen-item-compare"><h3>Rezonans · '+escape(family)+'</h3><p>Osadzone w założonym wyposażeniu: <strong>'+count+'/6</strong> · '+(count>=6?'Rezonans pełny':count>=3?'Rezonans podstawowy':'Brak aktywnego rezonansu')+'</p>'+(plan?'<p>'+escape(plan.description)+'</p>':'')+(numeric?'<p>Próg 3/6: '+bonuses(numeric.at3)+'</p><p>Próg 6/6: '+bonuses(numeric.at6)+'</p>':'')+'<p class="small muted">Progi nie sumują się. Liczą się maksymalnie sześć najmocniejszych osadzonych egzemplarzy tej rodziny, także identycznych. Premie rezonansu: wartości bazowe, testowy PvE 0.6.</p></section><div class="actions ashen-modal-equip-actions"><button data-item-close>Zamknij</button></div></div></div>';
 }
@@ -6771,7 +6771,12 @@ const HYDRO_COST38=[
 function validBunkerII38(b){
  if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).some(k=>!['power','hydroponics','anomalyLab'].includes(k))||!Number.isInteger(b.power)||b.power<0||b.power>5)return false;
  const l=b.anomalyLab;
- if(l!==undefined&&(!l||typeof l!=='object'||Array.isArray(l)||Object.keys(l).length!==1||!Number.isInteger(l.level)||l.level<1||l.level>2))return false;
+ if(l!==undefined){
+  if(!l||typeof l!=='object'||Array.isArray(l)||Object.keys(l).some(k=>!['level','essence','tuning'].includes(k))||!Number.isInteger(l.level)||l.level<1||l.level>5)return false;
+  if(l.essence!==undefined&&(!Number.isSafeInteger(l.essence)||l.essence<0||l.essence>1000000000||l.level<3&&l.essence!==0))return false;
+  const t=l.tuning;
+  if(t!==undefined&&t!==null&&(!t||typeof t!=='object'||Array.isArray(t)||Object.keys(t).length!==3||typeof t.id!=='string'||!/^lab39:[0-9]+:[a-z0-9]*$/.test(t.id)||t.id.length>100||l.level<3||![2,3].includes(t.options)||![2,3].includes(t.cost)||t.options===3&&(l.level!==5||t.cost!==2)||t.cost===2&&l.level<4))return false;
+ }
  const h=b.hydroponics;if((l?.level||0)+(h?.level||0)>b.power*5)return false;
  if(h===undefined)return true;
  return !!h&&typeof h==='object'&&!Array.isArray(h)&&Object.keys(h).every(k=>['level','at','buffer'].includes(k))&&Number.isInteger(h.level)&&h.level>=1&&h.level<=5&&h.level<=b.power*5&&Number.isSafeInteger(h.at)&&h.at>=0&&!!h.buffer&&typeof h.buffer==='object'&&!Array.isArray(h.buffer)&&Object.keys(h.buffer).length===3&&HYDRO_KEYS38.every((k,i)=>Number.isSafeInteger(h.buffer[k])&&h.buffer[k]>=0&&h.buffer[k]<=3*HYDRO_DAY38*HYDRO_RATES38[h.level][i]);
@@ -6836,7 +6841,10 @@ function bunkerHydroRefresh38(){
 // Laboratory: discovered catalogue and read-only simulation of real owned tokens.
 const LAB_COST39=[
  {level:0,credits:1500,scrap:500,czesci:75,elektronika:80},
- {level:30,credits:3500,scrap:1200,czesci:150,elektronika:160}
+ {level:30,credits:3500,scrap:1200,czesci:150,elektronika:160},
+ {level:40,credits:7500,scrap:2400,czesci:260,elektronika:280,schematics:2},
+ {level:50,credits:13000,scrap:4200,czesci:420,elektronika:450,schematics:3},
+ {level:60,credits:22000,scrap:6500,czesci:620,elektronika:680,schematics:5}
 ];
 let labView39='catalog',labOwner39=null,labPlan39=null;
 const labOpenFamilies39=new Set();
@@ -6859,7 +6867,7 @@ function labDiscoveries39(){
   const at=Number.isSafeInteger(a.discoveredAt)?a.discoveredAt:(r[name]?.firstAt??null);
   r=labRemember39(r,name,a.powerTier,at);
  }
- for(const s of Object.values(state.zoneStoryReports||{}))if(s?.rewardClaimed&&!s.testMode&&s.reward?.artifactName)r=labRemember39(r,s.reward.artifactName,s.reward.powerTier,s.finishedAt);
+ for(const s of Object.values(state.zoneStoryReports||{}))if(s?.rewardClaimed&&!s.testMode&&!s.labRewardTest39&&s.reward?.artifactName)r=labRemember39(r,s.reward.artifactName,s.reward.powerTier,s.finishedAt);
  return r;
 }
 function labContext39(){return bunkerHydroContext38();}
@@ -6877,7 +6885,7 @@ function labUpgrade39(n){
  const discoveries=labDiscoveries39();
  state.materials={...materials};
  for(const [k,v] of cost){if(['czesci','elektronika'].includes(k))state.materials[k]-=v;else state[k]-=v;}
- state.bunkerII={...old,anomalyLab:{level:n}};
+ state.bunkerII={...old,anomalyLab:{...old?.anomalyLab,level:n,...(n>=3?{essence:old?.anomalyLab?.essence||0}:{})}};
  state.artifactDiscoveries39=discoveries;
  let ok=false;try{ok=save()===true;}catch{}
  if(!ok){state.bunkerII=old;state.materials=materials;for(const [k] of cost)if(!['czesci','elektronika'].includes(k))state[k]=stocks[k];if(records===undefined)delete state.artifactDiscoveries39;else state.artifactDiscoveries39=records;message='Nie udało się zapisać Laboratorium. Cofnięto rozbudowę i koszty.';render();return false;}
@@ -6922,16 +6930,111 @@ function labSimHtml39(){
  const display=g=>!g?'0/6 · nieaktywny':g.count+'/6 · '+(g.active?'aktywny '+g.active+'/6':'nieaktywny')+' · średnia moc '+g.averagePower.toLocaleString('pl-PL',{maximumFractionDigits:2})+'/6'+(g.active?'<div class="ashen-281-v5-effect-chips">'+artifactResonanceBonusChips(g.active===6?g.cfg?.at6:g.cfg?.at3,'active',g.averagePower)+'</div>':'');
  return '<h4>Symulacja rezonansu</h4><p class="small muted">Tylko posiadane egzemplarze i gniazda aktualnie założonych przedmiotów. Usuń artefakt z wirtualnego gniazda, aby umieścić go w innym. Zapis, zasoby i wyposażenie nie zmienią się.</p><button data-lab-reset39>Przywróć rzeczywiste osadzenie</button><div class="b39-sim">'+p.slots.map((s,i)=>'<label><span>'+escape(slotName(s.slot))+' · '+escape(s.item)+' · gniazdo '+(s.index+1)+'</span><select data-lab-sim39="'+i+'"><option value="">Puste</option>'+p.tokens.filter(a=>s.allowed.includes(artifactCatalogName(a.name))&& !p.assign.some((x,j)=>j!==i&&x===a.uid)).map(a=>'<option value="'+escape(a.uid)+'" '+(p.assign[i]===a.uid?'selected':'')+'>'+escape(a.name)+' · moc '+labPower39(a.powerTier)+'/6 · '+escape(a.uid.slice(-8))+'</option>').join('')+'</select></label>').join('')+'</div>'+(p.slots.length?'':'<p class="notice">Brak gniazd w aktualnie założonym wyposażeniu.</p>')+'<h4>Porównanie rezonansu</h4><p class="small muted">Liczy się sześć najmocniejszych egzemplarzy z rodziny, również identycznych. Próg 6/6 zastępuje 3/6. Pokazane premie dotyczą lokalnego PvE.</p>'+groups.map(f=>'<div class="b39-family"><strong>'+escape(f)+'</strong><div class="b39-compare"><div><small>Obecnie</small><div>'+display(before.find(g=>g.family===f))+'</div></div><div><small>Symulacja</small><div>'+display(after.find(g=>g.family===f))+'</div></div></div></div>').join('')+(groups.length?'':'<p class="muted">Brak artefaktów w porównaniu.</p>');
 }
+// V39.1: only real, free, canonical specimens may be dismantled.
+function labAction39(){return labContext39()&&bunkerIIStatus37().anomalyLab>=3&&!zone255EquipmentLocked()&&!labPendingChoice39(zone239Read());}
+function labFreeToken39(uid){
+ const stock=state.artifactStock||[],found=stock.filter(a=>a?.uid===uid);
+ if(typeof uid!=='string'||found.length!==1)return null;
+ const a=found[0];
+ if(!artifactCatalogName(a.name)||a.socketItemUid||a.archived||a.legacyItem||a.migratedFrom236||a.test||/^(legacy-artifact:|socket237:|socket215:|artifact237:)/.test(uid))return null;
+ if((state.inventory||[]).some(i=>Array.isArray(i?.socketArtifactUids)&&i.socketArtifactUids.includes(uid)))return null;
+ return a;
+}
+function labEssence39(){return state.bunkerII?.anomalyLab?.essence||0;}
+function labTuneSpec39(level){return level>=3&&level<=5?{cost:level===3?3:2,options:level===5?3:2}:null;}
+function labChance39(){return Math.max(0,Math.min(25,Math.floor(Number(attrs().int)||0)-5));}
+function labSaveAction39(lab,stock,discoveries,label){
+ const old=state.bunkerII,oldStock=state.artifactStock,oldRecords=state.artifactDiscoveries39;
+ state.bunkerII={...old,anomalyLab:lab};
+ if(stock!==undefined)state.artifactStock=stock;
+ if(discoveries!==undefined)state.artifactDiscoveries39=discoveries;
+ let ok=false;try{ok=save()===true;}catch{}
+ if(!ok){state.bunkerII=old;if(oldStock===undefined)delete state.artifactStock;else state.artifactStock=oldStock;if(oldRecords===undefined)delete state.artifactDiscoveries39;else state.artifactDiscoveries39=oldRecords;message='Nie udało się zapisać zmiany w Laboratorium. Operacja cofnięta.';render();return false;}
+ message=label;render();return true;
+}
+function labProtect39(uid){
+ if(!labAction39())return false;
+ const a=labFreeToken39(uid);if(!a||a.protected)return false;
+ return labSaveAction39({...state.bunkerII.anomalyLab},state.artifactStock.map(x=>x===a?{...x,locked:!a.locked}:x),undefined,a.locked?'Zniesiono zabezpieczenie.':'Zabezpieczono artefakt przed rozłożeniem.');
+}
+function labDismantle39(uid,random=Math.random){
+ if(!labAction39())return false;
+ const a=labFreeToken39(uid);if(!a||a.locked||a.protected)return false;
+ const name=artifactCatalogName(a.name),power=labPower39(a.powerTier),chance=labChance39(),owner=state;
+ const last=(state.artifactStock||[]).filter(x=>!x.archived&&artifactCatalogName(x.name)===name).length===1;
+ if(labEssence39()+power+1>1000000000)return false;
+ if(!confirm('Nieodwracalnie rozłożyć: '+name+' · moc '+power+'/6?\nOdzysk: '+power+' esencji'+(chance?' · '+chance+'% szansy na dodatkową esencję':'')+'.'+(last?'\nUWAGA: to ostatni posiadany egzemplarz tego rodzaju.':'')+'\nRekord odkrycia pozostanie w katalogu.'))return false;
+ if(owner!==state||!labAction39()||labFreeToken39(uid)!==a||a.locked||a.protected||labPower39(a.powerTier)!==power||labEssence39()+power+1>1000000000)return false;
+ const received=power+(labChance39()>0&&random()<labChance39()/100?1:0);
+ return labSaveAction39({...state.bunkerII.anomalyLab,essence:labEssence39()+received},state.artifactStock.filter(x=>x!==a),labDiscoveries39(),'Rozłożono '+name+' · Esencja Anomalii +'+received+'.');
+}
+function labTune39(){
+ if(!labAction39())return false;
+ const lab=state.bunkerII.anomalyLab,spec=labTuneSpec39(lab.level),owner=state;
+ if(lab.tuning||!spec||labEssence39()<spec.cost)return false;
+ if(!confirm('Nastroić Rezonator za '+spec.cost+' esencji?\nPo następnym udanym odkryciu wybierzesz jeden z '+spec.options+' artefaktów. Jeśli nie odnajdziesz artefaktu, strojenie pozostanie aktywne.'))return false;
+ if(owner!==state||!labAction39()||state.bunkerII.anomalyLab!==lab||labEssence39()<spec.cost||lab.tuning)return false;
+ const id='lab39:'+Date.now()+':'+Math.random().toString(36).slice(2);
+ return labSaveAction39({...lab,essence:labEssence39()-spec.cost,tuning:{id,...spec}},undefined,undefined,'Rezonator nastrojony. Strojenie pozostanie do pierwszego znaleziska.');
+}
+function labEssenceHtml39(){
+ const lab=state.bunkerII.anomalyLab,spec=labTuneSpec39(lab.level),t=lab.tuning,can=labAction39();
+ const rows=(state.artifactStock||[]).filter(a=>a&&labFreeToken39(a.uid)===a);
+ const excluded=(state.artifactStock||[]).length-rows.length;
+ return '<div class="b39-essence"><h4>Esencja Anomalii <strong>'+labEssence39().toLocaleString('pl-PL')+'</strong></h4><p>Odzysk: 1–6 esencji według mocy. Inteligencja: '+labChance39()+'% szansy na dodatkową esencję.</p><div class="b39-tuning"><strong>'+(t?'Rezonator nastrojony':'Strojenie Rezonatora')+'</strong><p>'+(t?'Wybór 1 z '+t.options+' przy następnym udanym odkryciu.':'Koszt '+spec.cost+' esencji · wybór 1 z '+spec.options+' przy udanym odkryciu.')+'</p><p class="small muted">Nie zmienia szansy znalezienia ani mocy. Brak znaleziska nie zużywa strojenia.</p><button class="b37-build" data-lab-tune39 '+(!t&&can&&labEssence39()>=spec.cost?'':'disabled')+'>'+(t?'Strojenie aktywne':'Nastrój Rezonator')+'</button></div><h4>Odzysk z artefaktów</h4><p class="small muted">Rozłożenie jest nieodwracalne. Osadzone, archiwalne, testowe i inne nieuprawnione egzemplarze są wyłączone ('+excluded+'). '+(!can?'Operacje czasowo zablokowane.':'')+'</p><div class="b39-salvage">'+rows.map(a=>'<article><button data-lab-stock-preview39="'+escape(a.uid)+'">'+artifactArtMarkup(a.name,'small')+'<span><strong>'+escape(a.name)+'</strong><small>Moc '+labPower39(a.powerTier)+'/6 · odzysk '+labPower39(a.powerTier)+'</small></span></button><div><button data-lab-protect39="'+escape(a.uid)+'" '+(can&&!a.protected?'':'disabled')+'>'+(a.locked||a.protected?'Zabezpieczony'+(a.protected?'':' · odblokuj'):'Zabezpiecz')+'</button><button data-lab-dismantle39="'+escape(a.uid)+'" '+(can&&!a.locked&&!a.protected?'':'disabled')+'>Rozłóż</button></div></article>').join('')+'</div>'+(rows.length?'':'<p class="muted">Brak wolnych artefaktów nadających się do odzysku.</p>')+'</div>';
+}
+// Frozen choice contains the original roll and distinct alternate names, never additional power rolls.
+function labPendingChoice39(s){return !!(s?.reward?.labChoice39&&!s.rewardClaimed);}
+function labAttachTuning39(session){
+ const lab=state.bunkerII?.anomalyLab;
+ if(session?.status==='playing'&&!session.testMode&&!session.labRewardTest39&&validBunkerII38(state.bunkerII)&&lab?.tuning)session.labTuning39={...lab.tuning};
+}
+function labPrepareChoice39(session,names,random=Math.random){
+ const r=session?.reward,t=session?.labTuning39,l=state.bunkerII?.anomalyLab?.tuning;
+ if(session?.status!=='finished'||!r?.artifactName||r.labChoice39||session.testMode||session.labRewardTest39||!t||!l||t.id!==l.id||t.options!==l.options||t.cost!==l.cost)return false;
+ const name=artifactCatalogName(r.artifactName);
+ const pool=[...new Set(names.map(artifactCatalogName).filter(n=>n&&n!==name))];
+ if(!name||pool.length<t.options-1)return false;
+ const options=[name];while(options.length<t.options){options.push(pool.splice(Math.floor(random()*pool.length),1)[0]);}
+ // Shuffle positions so the first entry does not disclose which was the original.
+ for(let i=options.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[options[i],options[j]]=[options[j],options[i]];}
+ r.labChoice39={tuningId:t.id,options,selected:null};r.artifactName=null;return true;
+}
+function labChoiceValid39(s,requireSelected=false){
+ const r=s?.reward,c=r?.labChoice39,t=state.bunkerII?.anomalyLab?.tuning,attached=s?.labTuning39;
+ return !!(s?.status==='finished'&&!s.testMode&&!s.labRewardTest39&&validBunkerII38(state.bunkerII)&&t&&attached&&c&&c.tuningId===t.id&&attached.id===t.id&&attached.cost===t.cost&&attached.options===t.options&&Array.isArray(c.options)&&c.options.length===t.options&&new Set(c.options).size===c.options.length&&c.options.every(n=>typeof n==='string'&&artifactCatalogName(n)===n)&&Number.isInteger(r.powerTier)&&r.powerTier>=1&&r.powerTier<=6&&(c.selected===null?!requireSelected&&r.artifactName===null:Number.isInteger(c.selected)&&c.selected>=0&&c.selected<c.options.length&&r.artifactName===c.options[c.selected]));
+}
+function labChoiceHtml39(s){
+ if(!labChoiceValid39(s))return '<p class="notice">Nie można potwierdzić strojenia w zapisie. Nie przyznano nagród. Sprawdź zapis postaci.</p>';
+ const c=s.reward.labChoice39,p=s.reward.powerTier;
+ if(c.selected!==null)return '<p class="notice">Wybrano '+escape(c.options[c.selected])+'. Oczekiwanie na zapis nagrody.</p>';
+ return '<div class="b39-choice"><strong class="good">Rezonator wykrył '+c.options.length+' sygnatury</strong><p>Wybierz dokładnie jeden artefakt · wspólna moc '+p+'/6. Pozostałe sygnatury zanikną. Nagrody zostaną zapisane po wyborze.</p>'+c.options.map((n,i)=>'<article><button class="b39-choice-preview" data-lab-zone-preview39="'+i+'">'+artifactArtMarkup(n,'small')+'<strong>'+escape(n)+'</strong><span>Parametry · moc '+p+'/6</span></button><button class="b37-build" data-lab-zone-choice39="'+i+'">Wybierz</button></article>').join('')+'</div>';
+}
+function labChoose39(index){
+ if(page!=='zone')return false;
+ const session=zone239Read(),owner=state,c=session?.reward?.labChoice39;
+ if(!labPendingChoice39(session)||!labChoiceValid39(session)||c.selected!==null||!Number.isInteger(index)||index<0||index>=c.options.length)return false;
+ if(!confirm('Zabezpieczyć '+c.options[index]+' · moc '+session.reward.powerTier+'/6? Pozostałe sygnatury zanikną.'))return false;
+ const live=zone239Read();
+ if(owner!==state||live?.reward?.id!==session.reward.id||!labChoiceValid39(live)||live.reward.labChoice39.selected!==null||JSON.stringify(live.reward.labChoice39.options)!==JSON.stringify(c.options))return false;
+ live.reward.labChoice39.selected=index;live.reward.artifactName=c.options[index];
+ zone239Write(live); // durable choice before awarding anything
+ zone244Claim(live);return true;
+}
+function labBeforeNewZone39(s){
+ if(s?.reward&&!s.rewardClaimed){zone244Claim(s);if(!s.rewardClaimed)throw Error('Najpierw wybierz artefakt z nastrojonego Rezonatora i zakończ rozliczenie poprzedniej historii.');}
+}
+
 function labPanel39(b){
  if(!b.open||!b.power)return '<p class="notice">Najpierw odblokuj poziom II i zbuduj Elektrownię.</p>';
  if(!validBunkerII38(state.bunkerII))return '<p class="notice">Nieprawidłowy zapis poziomu II.</p>';
  const lv=b.anomalyLab;
  if(labOwner39!==state){labOwner39=state;labView39='catalog';labPlan39=null;labOpenFamilies39.clear();}
- if(lv<2)labView39='catalog';
- const tabs=lv?'<div class="b39-tabs"><button data-lab-view39="catalog" aria-pressed="'+(labView39==='catalog')+'">Katalog odkryć</button>'+(lv>=2?'<button data-lab-view39="sim" aria-pressed="'+(labView39==='sim')+'">Symulacja rezonansu</button>':'')+'</div>'+ (labView39==='sim'?labSimHtml39():labCatalogueHtml39()):'';
- if(lv>=2)return tabs+'<p class="notice">Kolejny poziom: odzysk Esencji Anomalii i strojenie Rezonatora (w przygotowaniu).</p>';
+ if(lv<2||lv<3&&labView39==='essence')labView39='catalog';
+ const tabs=lv?'<div class="b39-tabs"><button data-lab-view39="catalog" aria-pressed="'+(labView39==='catalog')+'">Katalog odkryć</button>'+(lv>=2?'<button data-lab-view39="sim" aria-pressed="'+(labView39==='sim')+'">Symulacja rezonansu</button>':'')+(lv>=3?'<button data-lab-view39="essence" aria-pressed="'+(labView39==='essence')+'">Esencja i strojenie</button>':'')+'</div>'+ (labView39==='sim'?labSimHtml39():labView39==='essence'?labEssenceHtml39():labCatalogueHtml39()):'';
+ if(lv>=5)return tabs+'<p class="notice">Maksymalny poziom · 5 jednostek mocy.</p>';
  const next=lv+1,cfg=LAB_COST39[lv],cost=labCost39(next);
- return tabs+'<div class="b37-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Laboratorium')+' · '+next+'/5</h4><p>Moc: '+lv+' → <strong>'+next+'</strong> · wolne: '+b.free+'</p><p>'+ (next===1?'Katalog odkryć artefaktów':'Bezpłatna symulacja rezonansu')+'</p>'+(cfg.level?'<p class="'+(state.level>=cfg.level?'good':'muted')+'">Poziom postaci: '+state.level+' / '+cfg.level+'</p>':'')+'<div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v.toLocaleString('pl-PL')+' / '+(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')+'</strong></div>').join('')+'<button class="b37-build" data-lab-upgrade39="'+next+'" '+(labAllowed39(next)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+next:'Zbuduj Laboratorium')+'</button></div>';
+ return tabs+'<div class="b37-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Laboratorium')+' · '+next+'/5</h4><p>Moc: '+lv+' → <strong>'+next+'</strong> · wolne: '+b.free+'</p><p>'+ (['Katalog odkryć artefaktów','Bezpłatna symulacja rezonansu','Odzysk Esencji Anomalii · strojenie: 3 esencje, wybór 1 z 2','Strojenie: 2 esencje, wybór 1 z 2','Strojenie: 2 esencje, wybór 1 z 3'][next-1])+'</p>'+(cfg.level?'<p class="'+(state.level>=cfg.level?'good':'muted')+'">Poziom postaci: '+state.level+' / '+cfg.level+'</p>':'')+'<div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v.toLocaleString('pl-PL')+' / '+(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')+'</strong></div>').join('')+'<button class="b37-build" data-lab-upgrade39="'+next+'" '+(labAllowed39(next)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+next:'Zbuduj Laboratorium')+'</button></div>';
 }
 
 function bunkerIIStatus37(){
@@ -7559,7 +7662,7 @@ function zone103Context(){
   session.zone103Recorded=true;localStorage.setItem(zone239StorageKey(),JSON.stringify(session));save();
  }
  const active=!!session&&session.status!=='finished';
- const trial=active?session.regionTrial===true:zoneTrialEnabled();
+ const trial=labPendingChoice39(session)?false:active?session.regionTrial===true:zoneTrialEnabled();
  const completed=window.AshenZone239.regions.map(region=>window.AshenZone239.fullStories.filter(s=>s.region===region&&zone103StoryCompleted(s)).length);
  if(trial)return {showRegions:true,completed,highest:arenaData().highest,trial:true,active,unlocked:window.AshenZone239.regions.map(()=>true),cooldowns:{}};
  return {showRegions:true,completed,highest:arenaData().highest,active:!!session&&session.status!=='finished',unlocked:window.AshenZone239.regions.map((_,i)=>zone103RegionUnlocked(i)),cooldowns};
@@ -7572,9 +7675,11 @@ function zoneV23ArtifactSnapshot(session){
 }
 function zoneV23Context(){
  const context=zone103Context(),session=zone239Read(),snap=zoneV23ArtifactSnapshot(session);
- context.missionBusy=!!state.mission;
+ context.missionBusy=!!state.mission;context.pendingChoice=labPendingChoice39(session);
+ if(!context.trial&&state.bunkerII?.anomalyLab?.tuning){const t=state.bunkerII.anomalyLab.tuning;context.labTuningHtml='<p class="notice b39-tune-status">Rezonator nastrojony · wybór 1 z '+t.options+' przy następnym udanym odkryciu.</p>';}
  if(session?.combat)context.combatHtml=damageReportPanel({damageSummary:session.combat.report,lines:session.combat.lines});
- if(snap){
+ if(labPendingChoice39(session))context.artifactHtml=labChoiceHtml39(session);
+ else if(snap){
   const family=window.Ashen060Catalog?.artifact_effects?.find(x=>x.artifact===snap.name)?.family;
   const owned=(state.artifactStock||[]).some(a=>a.uid===snap.uid);
   context.artifactHtml=`<article class="zone-v23-artifact"><button type="button" class="item-view-icon zone-v23-artifact-image" data-zone-artifact-report aria-label="Podgląd: ${escape(snap.name)}">${artifactArtMarkup(snap.name,'large')}</button><div><strong class="good">Zdobyto artefakt</strong><h3>${escape(snap.name)}</h3><span>${family?escape(family)+' · ':''}Moc ${snap.powerTier}/6</span>${owned?'':'<p class="small muted">Zapis archiwalny · brak w magazynie</p>'}<button type="button" class="ashen-graphic-inventory-button" data-zone-artifact-report>Parametry artefaktu</button></div></article>`;
@@ -7586,6 +7691,10 @@ function zone239StorageKey(){return KEY+':zone239:'+devActiveId()}
 function zone239Read(){
  const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
  const normal=read(zone239StorageKey());
+ if(normal?.reward&&!normal.rewardClaimed&&(state.zoneRewardClaimIds||[]).includes(normal.reward.id)){
+  // The primary profile is authoritative if only the secondary session marker failed.
+  normal.rewardClaimed=true;return normal;
+ }
  if(normal&&(normal.status!=='finished'||(normal.reward&&!normal.rewardClaimed)))return normal;
  const trial=read(zoneTrialKey());
  return trial?.regionTrial===true&&trial.testMode===true?trial:normal;
@@ -7601,12 +7710,12 @@ function zone245StartRewardTest(){
  if(!zone245CanRewardTest())throw Error('Jednorazowy test nagrod jest juz wykorzystany albo niedostepny.');
  if(state.mission)throw Error('Nie mozna wejsc do Strefy podczas wyprawy.');
  const previous=zone239Read();
- if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);
+ labBeforeNewZone39(previous);
  const key=zone245UnlockKey(), value='used';
  // Najpierw zapisujemy prawo do jednorazowej proby, potem sesje.
  localStorage.setItem(key,value);
  if(localStorage.getItem(key)!==value)throw Error('Nie mozna zapisac zuzycia testowego wejscia.');
- try {zone239Write(window.AshenZone239.initial({luck:Math.min(15,explorationStats().luck)}));}
+ try {zone239Write({...window.AshenZone239.initial({luck:Math.min(15,explorationStats().luck)}),labRewardTest39:true});}
  catch(err){localStorage.removeItem(key);throw err;}
 }
 
@@ -7620,10 +7729,10 @@ function zone246StartRewardTest(){
  if(!zone246CanRewardTest())throw Error('Jednorazowy test nagrod Build 246 jest juz wykorzystany albo niedostepny.');
  if(state.mission)throw Error('Nie mozna wejsc do Strefy podczas wyprawy.');
  const previous=zone239Read();
- if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);
+ labBeforeNewZone39(previous);
  const key=zone246UnlockKey();localStorage.setItem(key,'used');
  if(localStorage.getItem(key)!=='used')throw Error('Nie mozna zapisac zuzycia testowego wejscia 246.');
- try{zone239Write(window.AshenZone239.initial({luck:Math.min(15,explorationStats().luck)}));}
+ try{zone239Write({...window.AshenZone239.initial({luck:Math.min(15,explorationStats().luck)}),labRewardTest39:true});}
  catch(err){localStorage.removeItem(key);throw err;}
 }
 // Build 251: jednorazowe wejście do nowej opowieści z realnym losowaniem, również przy cooldownie.
@@ -7635,9 +7744,9 @@ function zone252StartTest(story){
  if(!zone252CanTest())throw Error('Jednorazowy test Build 252 jest już wykorzystany lub niedostępny.');
  if(!window.AshenZone239.fullStories.some(s=>s.id===story))throw Error('Nieznana historia Strefy.');
  if(state.mission)throw Error('Nie można wejść do Strefy podczas wyprawy.');
- const previous=zone239Read();if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);
+ const previous=zone239Read();labBeforeNewZone39(previous);
  localStorage.setItem(zone252TestKey(),'used');
- try{zone239Write(window.AshenZone239.initial({story,luck:Math.min(15,explorationStats().luck)}));}
+ try{zone239Write({...window.AshenZone239.initial({story,luck:Math.min(15,explorationStats().luck)}),labRewardTest39:true});}
  catch(err){localStorage.removeItem(zone252TestKey());throw err;}
 }
 function zone251UnlockKey(){return zone239StorageKey()+':new-story-unlock-251'}
@@ -7647,30 +7756,33 @@ function zone251CanTest(){
 function zone251StartTest(){
  if(!zone251CanTest())throw Error('Jednorazowy test nowej historii jest już wykorzystany lub niedostępny.');
  if(state.mission)throw Error('Nie można wejść do Strefy podczas wyprawy.');
- const previous=zone239Read();if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);
+ const previous=zone239Read();labBeforeNewZone39(previous);
  const key=zone251UnlockKey();localStorage.setItem(key,'used');
  if(localStorage.getItem(key)!=='used')throw Error('Nie udało się potwierdzić wejścia testowego.');
- try{zone239Write(window.AshenZone239.initial({story:'dom-pod-korzeniami',luck:Math.min(15,explorationStats().luck)}));}
+ try{zone239Write({...window.AshenZone239.initial({story:'dom-pod-korzeniami',luck:Math.min(15,explorationStats().luck)}),labRewardTest39:true});}
  catch(err){localStorage.removeItem(key);throw err;}
 }
 function zone239Write(x){if(x&&x.status==='finished'&&!x.testMode&&Number.isFinite(x.finishedAt)){const region=window.AshenZone239.regionOfStory(x.story);if(!x.zone103Recorded){const cooldowns=zone105Cooldowns();cooldowns[region]=Math.max(Number(cooldowns[region])||0,x.finishedAt+window.AshenZone239.regionCooldownMs(region));x.zone103Recorded=true;save();}}if(x&&(x.status==='playing'||x.status==='combat_pending')&&!x.equipmentSnapshot)x.equipmentSnapshot=zone254Snapshot();if(x&&x.equipmentSnapshot&&!x.startAttributes)x.startAttributes=attrs();const key=x?.regionTrial&&x.testMode?zoneTrialKey():zone239StorageKey();const str=JSON.stringify(x);localStorage.setItem(key,str);if(localStorage.getItem(key)!==str)throw Error('Nie udało się potwierdzić zapisu sceny Strefy.')}
 // Build 244: rozliczenie tylko raz. Idempotencja w tym samym zapisie co magazyn i zlom.
 // Po awarii pomiedzy zapisem wyniku a nadaniem nagrody mozna bezpiecznie wznowic.
 function zone244Claim(session){
- if(!session?.reward||session.testMode||session.rewardSystemVersion!==244)return;
+ if(!session?.reward||session.testMode||session.status!=='finished'||session.rewardSystemVersion!==244)return false;
+ if(session.rewardClaimed)return true;
  const reward=session.reward,id=reward.id;
  if(typeof id!=='string'||!id.startsWith('zone244:'))throw Error('Nieprawidlowy identyfikator nagrody.');
  const claimed=Array.isArray(state.zoneRewardClaimIds)?state.zoneRewardClaimIds:[];
- if(claimed.includes(id)){if(!session.rewardClaimed){session.rewardClaimed=true;zone239Write(session)}return;}
- const previous=JSON.stringify(state);
+ if(claimed.includes(id)){if(!session.rewardClaimed){session.rewardClaimed=true;zone239Write(session)}return true;}
+ if(reward.labChoice39){if(!labChoiceValid39(session))throw Error('Nieprawidłowy zapis strojenia Rezonatora.');if(reward.labChoice39.selected===null)return false;if(!labChoiceValid39(session,true))throw Error('Nieprawidłowy wybór artefaktu.');}
+ const previous=JSON.stringify(state);let committed=false;
  try{
+  if(reward.labChoice39)state.bunkerII={...state.bunkerII,anomalyLab:{...state.bunkerII.anomalyLab,tuning:null}};
   const stock=state.artifactStock||(state.artifactStock=[]);
   if(reward.artifactName){
    const canonical=artifactCatalogName(reward.artifactName);
    if(!canonical)throw Error('Nieznany artefakt z nagrody Strefy.');
    const uid='zone244-reward:'+id;
-   if(!stock.some(x=>x.uid===uid))stock.push({uid,name:canonical,powerTier:window.AshenZone106Power?.tier(reward.powerTier)||1,socketItemUid:null,zoneRewardId:id,...(Number.isSafeInteger(session.finishedAt)&&session.finishedAt>0?{discoveredAt:session.finishedAt}:{})});
-   state.artifactDiscoveries39=labRemember39(labDiscoveries39(),canonical,reward.powerTier,session.finishedAt);
+   if(!stock.some(x=>x.uid===uid))stock.push({uid,name:canonical,powerTier:window.AshenZone106Power?.tier(reward.powerTier)||1,socketItemUid:null,zoneRewardId:id,...(session.labRewardTest39?{test:true}:{}),...(Number.isSafeInteger(session.finishedAt)&&session.finishedAt>0?{discoveredAt:session.finishedAt}:{})});
+   if(!session.labRewardTest39)state.artifactDiscoveries39=labRemember39(labDiscoveries39(),canonical,reward.powerTier,session.finishedAt);
   }
   state.scrap=Math.max(0,Number(state.scrap)||0)+Math.max(0,Math.floor(Number(reward.scrap)||0));
   if(reward.lootVersion===246){
@@ -7700,10 +7812,10 @@ function zone244Claim(session){
   const encoded=JSON.stringify(state);
   localStorage.setItem(KEY,encoded);
   if(localStorage.getItem(KEY)!==encoded)throw Error('Nie mozna potwierdzic zapisu nagrody.');
-  // Nie zapisuj ponownie kopii lustrzanej glownej postaci.
-  window.ASHEN_ONLINE?.localChanged?.();
-  session.rewardClaimed=true;zone239Write(session);
- }catch(err){state=JSON.parse(previous);throw err;}
+  committed=true;
+  try{window.ASHEN_ONLINE?.localChanged?.();}catch(err){console.warn('Synchronizacja nagrody odroczona.',err);}
+  session.rewardClaimed=true;zone239Write(session);return true;
+ }catch(err){if(!committed)state=JSON.parse(previous);throw err;}
 }
 // V23.9 — last genuine result per discovered story, separate from the transient result panel.
 function zoneArchiveReport(session,persist=true){
@@ -7712,7 +7824,7 @@ function zoneArchiveReport(session,persist=true){
  if(!story||!zone103StoryCompleted(story)||!(state.zoneRewardClaimIds||[]).includes(session.reward.id))return false;
  const old=state.zoneStoryReports?.[story.id];
  if(old&&old.finishedAt>=session.finishedAt)return false;
- const snapshot=JSON.parse(JSON.stringify({story:session.story,status:'finished',testMode:false,finishedAt:session.finishedAt,history:session.history,combat:session.combat,reward:session.reward,rewardClaimed:true}));
+ const snapshot=JSON.parse(JSON.stringify({story:session.story,status:'finished',testMode:false,labRewardTest39:session.labRewardTest39===true,finishedAt:session.finishedAt,history:session.history,combat:session.combat,reward:session.reward,rewardClaimed:true}));
  state.zoneStoryReports={...(state.zoneStoryReports||{}),[story.id]:snapshot};
  if(persist)save();
  return true;
@@ -7727,9 +7839,12 @@ function zoneDismissReport(){
 }
 function zone244Reconcile(){
  const session=zone239Read();
- if(session?.reward&&!session.rewardClaimed)zone244Claim(session);
+ if(session?.reward&&!session.rewardClaimed){try{zone244Claim(session);}catch(err){message=err.message;}}
  // Recover the existing real result even if a test run currently owns the visible screen.
  let normal=null;try{normal=JSON.parse(localStorage.getItem(zone239StorageKey()))}catch{}
+ if(normal?.reward&&!normal.rewardClaimed&&(state.zoneRewardClaimIds||[]).includes(normal.reward.id)){
+  normal.rewardClaimed=true;try{zone239Write(normal);}catch(err){console.warn('Znacznik raportu wymaga ponownego zapisu.',err);}
+ }
  zoneArchiveReport(normal);
  return session;
 }
@@ -7761,8 +7876,10 @@ function updateZoneResonator(){
 }
 
 function act(e){if(ashenCinemaTransitioning)return;if(state.created&&state.storyOrigin&&!state.storyIntroSeen&&!e.target?.closest?.('[data-ashen-cinema]'))return;if(e.target?.matches?.('[data-transport-overlay]')||e.target?.closest?.('[data-transport-close]')){transportClose34();return}if(e.target?.closest?.('[data-transport-garage34]')){activeBunkerFloor=1;activeBunkerRoom='garage';setPage('bunker');render();document.getElementById('b28-room-detail')?.scrollIntoView({block:'start'});return}const tf34=e.target?.closest?.('[data-transport-filter34]');if(tf34){transportSetFilter34(tf34.dataset.transportFilter34);return}const tv34=e.target?.closest?.('[data-vehicle-preview]');if(tv34){const id=tv34.dataset.vehiclePreview;if(VEHICLES.some(v=>v.id===id)){transportDetail34=id;render();document.querySelector('[data-transport-close]')?.focus({preventScroll:true})}return}if(e.target?.matches?.('[data-companion-gallery-overlay]')||e.target?.closest?.('[data-companion-gallery-close]')){const id=companionGalleryOpen;companionGalleryOpen=null;render();document.querySelector('[data-companion-preview=+id+]')?.focus({preventScroll:true});return;}const cf33=e.target?.closest?.('[data-companion-filter33]');if(cf33){companionSetFilter33(cf33.dataset.companionFilter33);return;}const gallery=e.target?.closest?.('[data-companion-preview]');if(gallery){const id=gallery.dataset.companionPreview;if(COMPANIONS[id]){companionGalleryOpen=id;render();document.querySelector('[data-companion-gallery-close]')?.focus({preventScroll:true});}return;}const mb=e.target.closest?.('[data-merchant-view],[data-merchant-buy],[data-merchant-select],[data-merchant-upgrade],[data-merchant-refresh]');if(mb){if(mb.disabled)return;if(mb.hasAttribute('data-merchant-refresh')){openItemDetail=null;render();return;}if(mb.dataset.merchantView){const [id,key]=mb.dataset.merchantView.split(':');if(merchantOfferForAction32(id,key,mb.dataset.merchantStamp)&&ashenMerchantPreviewInstance(id,key)){openItemDetail={kind:'merchant',shop:id,key,stamp:mb.dataset.merchantStamp};itemCompareSlot=null;render();}else{message='Oferta już nieaktualna. Sprawdź aktualną dostawę.';render();}return;}if(mb.dataset.merchantSelect){if(Object.hasOwn(ASHEN_MERCHANTS,mb.dataset.merchantSelect))ashenMerchantSelected=mb.dataset.merchantSelect;render();return;}if(mb.dataset.merchantUpgrade){ashenMerchantUpgrade(mb.dataset.merchantUpgrade);return;}if(mb.dataset.merchantBuy){const [id,key]=mb.dataset.merchantBuy.split(':');ashenMerchantBuy(id,key,mb.dataset.merchantStamp);return;}}
-if(zone255EquipmentLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-preset-rename],[data-preset-save],[data-preset-clear],[data-lock],[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie jest zablokowane podczas aktywnej wyprawy, historii Strefy lub po potwierdzonym przyjęciu do ekspedycji klanowej.';render();return}if(e.target?.matches?.('[data-workshop-help-close-overlay]')){workshopHelpOpen=false;render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();showStoryPending();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');if(previous?.reward&&!previous.rewardClaimed)zone244Claim(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.regionCooldownMs(window.AshenZone239.regionOfStory(previous.story)):null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:Math.min(15,explorationStats().luck)}));page='zone';render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-result-close')){try{zoneDismissReport();zoneRefreshView()}catch(err){message=err.message;render()}return}
+if(zone255EquipmentLocked()&&e.target?.closest?.('[data-equip],[data-unequip],[data-socket-install],[data-socket-remove],[data-preset-load],[data-preset-rename],[data-preset-save],[data-preset-clear],[data-lock],[data-sale],[data-salvage],[data-action="bulk-sell"],[data-action="bulk-salvage"],[data-workshop-upgrade],[data-zlab-generate],[data-zlab-restore],[data-attr],[data-dominant],[data-companion],[data-companion-upgrade],[data-vehicle],[data-vehicle-upgrade],[data-vehicle-module],[data-room-upgrade],[data-room-downgrade],[data-mission],[data-action="heal"],[data-action="import"],[data-action="restore-backup"],[data-action="reset"]')){message='🔒 Wyposażenie jest zablokowane podczas aktywnej wyprawy, historii Strefy lub po potwierdzonym przyjęciu do ekspedycji klanowej.';render();return}if(e.target?.matches?.('[data-workshop-help-close-overlay]')){workshopHelpOpen=false;render();return}if(e.target?.matches?.('.ashen-item-overlay')){openItemDetail=null;itemCompareSlot=null;render();return}if(e.target.closest?.('[data-zlab-other-test]')){try{zLabOtherMasteryTest(e.target.closest('[data-zlab-other-test]').dataset.zlabOtherTest)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-warden-test]')){try{zLabWardenTest()}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-generate]')){try{const family=$('zlab-family')?.value;const qualities=[0,1,2].map(i=>Number($('zlab-quality-'+i)?.value));zLabGenerate(family,qualities)}catch(err){message=err.message;render()}return}if(e.target.closest?.('[data-zlab-restore]')){try{zLabRestore()}catch(err){message=err.message;render()}return}if(e.target?.matches?.('[data-arena-overlay]')){arenaReportOpen=null;render();showStoryPending();return}let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-zone-test-253')){try{const selected=document.getElementById('zone-253-story')?.value;if(!window.AshenZone239.fullStories.some(story=>story.id===selected))throw Error('Nieznana historia do testowania.');if(state.mission)throw Error('Nie możesz rozpocząć testu podczas zwykłej wyprawy.');const previous=zone239Read();if(previous&&previous.status!=='finished')throw Error('Najpierw ukończ aktywną historię.');labBeforeNewZone39(previous);const cooldownUntil=previous?.testMode&&Number.isFinite(previous.testCooldownUntil)?previous.testCooldownUntil:previous?.finishedAt?previous.finishedAt+window.AshenZone239.regionCooldownMs(window.AshenZone239.regionOfStory(previous.story)):null;zone239Write(window.AshenZone239.initial({testMode:true,cooldownUntil,story:selected,luck:Math.min(15,explorationStats().luck)}));page='zone';render()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-zone-result-close')){try{if(labPendingChoice39(zone239Read()))throw Error('Najpierw wybierz artefakt.');zoneDismissReport();zoneRefreshView()}catch(err){message=err.message;render()}return}
+if(b.hasAttribute('data-lab-zone-choice39')){try{labChoose39(Number(b.dataset.labZoneChoice39));}catch(err){message=err.message;}render();return}
+if(b.hasAttribute('data-lab-zone-preview39')){const s=zone239Read(),i=Number(b.dataset.labZonePreview39);if(page==='zone'&&labPendingChoice39(s)&&labChoiceValid39(s)&&Number.isInteger(i)&&s.reward.labChoice39.options[i]){openItemDetail={kind:'lab-catalog',snapshot:{name:s.reward.labChoice39.options[i],powerTier:s.reward.powerTier,labSignal:true}};render();}return}
 if(b.hasAttribute('data-zone-artifact-report')){
  const snap=zoneV23ArtifactSnapshot(zone239Read());if(!snap)return;
  openItemDetail={kind:'zone-artifact-report',snapshot:snap};itemCompareSlot=null;render();return;
@@ -7770,6 +7887,7 @@ if(b.hasAttribute('data-zone-artifact-report')){
 if(b.hasAttribute('data-zone-trial')){
  try{
   const current=zone239Read();
+  if(labPendingChoice39(current))throw Error('Najpierw wybierz artefakt.');
   if(current&&current.status!=='finished'){
    if(!current.regionTrial||!current.testMode)return;
    if(!confirm('Przerwać próbę i wrócić do wyboru regionu?'))return;
@@ -7791,16 +7909,16 @@ if(b.hasAttribute('data-zone-region')){try{
  if(state.mission)throw Error('Nie można wejść do Strefy podczas wyprawy.');
  const current=zone239Read();if(current&&current.status!=='finished')throw Error('Dokończ rozpoczętą historię.');
  const region=regions[i];if(!trial&&(Number(zone105Cooldowns()[region])||0)>Date.now())throw Error('Wybrany region nadal się regeneruje. Możesz wybrać inny gotowy region.');
- if(current?.reward&&!current.rewardClaimed)zone244Claim(current);
+ labBeforeNewZone39(current);
  const story=window.AshenZone239.randomStory(region);
  const session=window.AshenZone239.initial({story,testMode:trial,luck:Math.min(15,explorationStats().luck)});
- if(trial)session.regionTrial=true;
+ if(trial)session.regionTrial=true;else labAttachTuning39(session);
  zone239Write(session);message='';zoneRefreshView();
  }catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-start')){message='W Strefie wybierz region, a Rezonator wylosuje historię. Ręczny wybór historii jest w Laboratorium.';render();return}
 if(b.hasAttribute('data-zone-test-252')){try{zone252StartTest(document.getElementById('zone-252-test-story')?.value);page='zone';render()}catch(err){message=err.message;render()}return}
 if(b.hasAttribute('data-zone-test-251')){try{zone251StartTest();page='zone';render()}catch(err){message=err.message;render()}return}
-if(b.hasAttribute('data-zone-choice')){try{if(state.mission)throw Error('Nie można testować Strefy podczas wyprawy.');const session=zone239Read();zone254VerifySnapshot(session);window.AshenZone239.pick(session,Number(b.dataset.zoneChoice),session.startAttributes||attrs());if(session.status==='finished'&&session.rewardSystemVersion===244&&!session.testMode){const catalog=window.Ashen060Catalog?.artifact_effects||[];const names=[...new Set(catalog.map(x=>x.artifact).filter(Boolean))];window.AshenZone244Rewards.roll(session,{names});window.AshenZone244Rewards.enrich(session);}zone239Write(session);if(session.reward)zone244Claim(session);render();
+if(b.hasAttribute('data-zone-choice')){try{if(state.mission)throw Error('Nie można testować Strefy podczas wyprawy.');const session=zone239Read();zone254VerifySnapshot(session);window.AshenZone239.pick(session,Number(b.dataset.zoneChoice),session.startAttributes||attrs());if(session.status==='finished'&&session.rewardSystemVersion===244&&!session.testMode){const catalog=window.Ashen060Catalog?.artifact_effects||[];const names=[...new Set(catalog.map(x=>x.artifact).filter(Boolean))];window.AshenZone244Rewards.roll(session,{names});window.AshenZone244Rewards.enrich(session);labPrepareChoice39(session,names);}zone239Write(session);if(session.reward)zone244Claim(session);render();
  if(session.status==='finished'){
   const result=document.querySelector('.v10-zone-result');
   result?.focus({preventScroll:true});
@@ -7886,7 +8004,11 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(b.hasAttribute('data-hydro-upgrade38')){bunkerHydroUpgrade38(Number(b.getAttribute('data-hydro-upgrade38')));return}
  if(b.hasAttribute('data-hydro-collect38')){bunkerHydroCollect38();return}
  if(b.hasAttribute('data-lab-upgrade39')){labUpgrade39(Number(b.dataset.labUpgrade39));return}
- if(b.hasAttribute('data-lab-view39')&&labContext39()&&bunkerIIStatus37().anomalyLab){labOwner39=state;labView39=b.dataset.labView39==='sim'&&bunkerIIStatus37().anomalyLab>=2?'sim':'catalog';render();return}
+ if(b.hasAttribute('data-lab-view39')&&labContext39()&&bunkerIIStatus37().anomalyLab){labOwner39=state;labView39=b.dataset.labView39==='sim'&&bunkerIIStatus37().anomalyLab>=2?'sim':b.dataset.labView39==='essence'&&bunkerIIStatus37().anomalyLab>=3?'essence':'catalog';render();return}
+ if(b.hasAttribute('data-lab-tune39')){labTune39();return}
+ if(b.hasAttribute('data-lab-dismantle39')){labDismantle39(b.dataset.labDismantle39);return}
+ if(b.hasAttribute('data-lab-protect39')){labProtect39(b.dataset.labProtect39);return}
+ if(b.hasAttribute('data-lab-stock-preview39')&&labContext39()&&bunkerIIStatus37().anomalyLab>=3){const a=labFreeToken39(b.dataset.labStockPreview39);if(a){openItemDetail={kind:'artifact-stock',id:a.uid};render();}return}
  if(b.hasAttribute('data-lab-reset39')&&labContext39()){labPlan39=null;render();return}
  if(b.hasAttribute('data-lab-catalog39')&&labContext39()&&bunkerIIStatus37().anomalyLab){const name=artifactCatalogName(b.dataset.labCatalog39),d=labDiscoveries39()[name];if(name&&d){openItemDetail={kind:'lab-catalog',snapshot:{name,powerTier:d.power,catalogRecord:true}};render();}return}
  if(b.hasAttribute('data-bunker-power37')){bunkerPowerUpgrade37(Number(b.getAttribute('data-bunker-power37')));return}

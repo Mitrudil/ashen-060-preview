@@ -316,15 +316,15 @@ function storyArt(story,cls='zone-story-art'){const url=storyArtUrl(story.id);re
 function regionImage(i){return './assets/ui-281/anomaly-regions-v131/'+ZONE_REGION_ART[i]+'.webp';}
 function regionReadouts(context,now=Date.now()){
  const unlocked=context.unlocked||[true,false,false,false,false];
- const ready=regions.filter((region,i)=>unlocked[i]&&!context.active&&!context.missionBusy&&(Number(context.cooldowns?.[region])||0)<=now).length;
+ const ready=regions.filter((region,i)=>unlocked[i]&&!context.active&&!context.pendingChoice&&!context.missionBusy&&(Number(context.cooldowns?.[region])||0)<=now).length;
  const count=(context.completed||[]).reduce((a,b)=>a+(Number(b)||0),0);
  const box=(icon,label,value,cls='')=>`<div class="zone-v23-readout"><img src="${icon}" alt=""><div><small>${label}</small><strong class="${cls}">${value}</strong></div></div>`;
- return `<div class="zone-v23-readouts">${box('./assets/emblems-v26/zone.webp','REZONATOR',context.active?'Aktywny':context.missionBusy?'Trwa wyprawa':ready?'Gotowy':'Regeneracja',ready?'good':'')}${box('./assets/emblems-v26/arena.webp','GOTOWE REGIONY',ready+' / '+regions.length)}${box('./assets/emblems-v26/inventory.webp','ODKRYTE HISTORIE',count+' / '+fullStories.length)}</div>`;
+ return `<div class="zone-v23-readouts">${box('./assets/emblems-v26/zone.webp','REZONATOR',context.pendingChoice?'Oczekuje na wybór':context.active?'Aktywny':context.missionBusy?'Trwa wyprawa':ready?'Gotowy':'Regeneracja',ready?'good':'')}${box('./assets/emblems-v26/arena.webp','GOTOWE REGIONY',ready+' / '+regions.length)}${box('./assets/emblems-v26/inventory.webp','ODKRYTE HISTORIE',count+' / '+fullStories.length)}</div>`;
 }
 function regionCards(context={}){
  const unlocked=Array.isArray(context.unlocked)?context.unlocked:[true,false,false,false,false];
  const cooldowns=context.cooldowns&&typeof context.cooldowns==='object'?context.cooldowns:{};
- const active=context.active===true;
+ const active=context.active===true||context.pendingChoice===true;
  const now=Date.now();
  return `<div class="ashen-zone-v103-regions ashen-zone-v131-regions">${regions.map((region,i)=>{
   const count=fullStories.filter(s=>s.region===region).length;
@@ -342,7 +342,7 @@ function regionCards(context={}){
     <span class="ashen-zone-v131-metric ashen-zone-v133-chance">Bazowa szansa na artefakt: <b>${REGION_BASE_CHANCES[i]}%</b></span>
     ${locked?`<span class="ashen-zone-v131-metric ashen-zone-v133-requirement"><b>Wymagania</b><span class="zone-v23-requirements">${req(context.highest>=i*10,'Ukończ Starcie '+i*10)}${req(!!context.completed?.[i-1],'Ukończ historię w poprzednim regionie')}</span></span>`:''}
    </div>
-   <button class="ashen-zone-v131-action" type="button" data-zone-region="${i}" ${disabled?'disabled':''}>${locked?'🔒 Region zablokowany':active?'Historia trwa':context.missionBusy?'Trwa wyprawa':left>0?'Regeneracja · '+cooldownLabel(left):context.trial?'◈ Uruchom próbę':'◈ Szukaj sygnału'}</button>
+   <button class="ashen-zone-v131-action" type="button" data-zone-region="${i}" ${disabled?'disabled':''}>${locked?'🔒 Region zablokowany':context.pendingChoice?'Wybierz artefakt':active?'Historia trwa':context.missionBusy?'Trwa wyprawa':left>0?'Regeneracja · '+cooldownLabel(left):context.trial?'◈ Uruchom próbę':'◈ Szukaj sygnału'}</button>
   </div>`;
  }).join('')}</div>`;
 }
@@ -407,7 +407,7 @@ function ending(session){
  ];
  const selected=NARRATIVE_V232[session.story]&&typeof final.choiceText==='string'?
   {title:storyData(session).scenes[4].name,text:final.text}:(endings[final.option]||endings[0]);
- const aftermath=session.reward?(session.reward.artifactName?'Udało ci się zabezpieczyć artefakt.':'Rezonator nie potwierdził artefaktu w zabezpieczonych znaleziskach.'):(detected?'Rezonator wykrył możliwy ślad artefaktu. To wynik fabularnej próby, nie fizyczny łup.':'Rezonator nie potwierdził obecności artefaktu. Nie oznacza to, że wybrana droga była błędna.');
+ const aftermath=session.reward?(session.reward.labChoice39&&!session.rewardClaimed?'Rezonator wykrył kilka sygnatur. Wybierz jedną.':session.reward.artifactName?'Udało ci się zabezpieczyć artefakt.':'Rezonator nie potwierdził artefaktu w zabezpieczonych znaleziskach.'):(detected?'Rezonator wykrył możliwy ślad artefaktu. To wynik fabularnej próby, nie fizyczny łup.':'Rezonator nie potwierdził obecności artefaktu. Nie oznacza to, że wybrana droga była błędna.');
  const combatNote=session.combat?.won===false?'Porażka w walce utrudniła poszukiwania, ale udało ci się wydostać z komory. ':'';
  const clueNote=c.clues>=2?'Zebrane wcześniej wskazówki pomogły ci zinterpretować sygnał. ':'';
  return {title:selected.title,text:combatNote+selected.text+' '+clueNote+aftermath};
@@ -470,7 +470,7 @@ function anomalyResult(session,context={}){
  }
  return `<section class="${archive?'zone-journal-report':'panel v10-zone-result'}" tabindex="-1" aria-labelledby="${archive?'zone-archive-result-heading':'zone-result-heading'}">
   ${archive?'':`<div class="tag">${session.testMode?'Wynik próby':'Ostatnia historia'} · ${esc(story.region)}</div>`}
-  <div class="zone-story-result-head"><h3 id="${archive?'zone-archive-result-heading':'zone-result-heading'}">${archive?'Ostatni przebieg historii':esc(story.title)}</h3>${archive?'':`<div class="zone-result-actions">${session.testMode&&session.regionTrial&&context.trial&&!context.missionBusy?`<button type="button" class="ashen-graphic-inventory-button" data-zone-repeat data-zone-region="${regions.indexOf(story.region)}">Kolejna próba w regionie</button>`:''}<button type="button" class="ashen-graphic-inventory-button" data-zone-result-close>Zamknij raport</button></div>`}</div>
+  <div class="zone-story-result-head"><h3 id="${archive?'zone-archive-result-heading':'zone-result-heading'}">${archive?'Ostatni przebieg historii':esc(story.title)}</h3>${archive?'':`<div class="zone-result-actions">${session.testMode&&session.regionTrial&&context.trial&&!context.missionBusy?`<button type="button" class="ashen-graphic-inventory-button" data-zone-repeat data-zone-region="${regions.indexOf(story.region)}">Kolejna próba w regionie</button>`:''}<button type="button" class="ashen-graphic-inventory-button" data-zone-result-close ${r?.labChoice39&&!session.rewardClaimed?'disabled':''}>Zamknij raport</button></div>`}</div>
   ${archive&&Number.isFinite(session.finishedAt)?`<p class="small muted">${esc(new Date(session.finishedAt).toLocaleString('pl-PL'))}</p>`:''}
   <div class="zone-story-result-layout ${!archive&&storyArtUrl(story.id)?'zone-story-result-illustrated':''}">${archive?'':storyArt(story,'zone-story-result-art')}
   <div class="zone-v23-result-grid"><div><h4>Historia</h4><p>${esc(ending(session).text)}</p>${battleOverview(session,archive)}</div><div><h4>Znalezisko Strefy</h4>${context.artifactHtml||`<p class="zone-v23-outcome">${outcome}</p>`}${!session.testMode&&session.rewardClaimed&&Number.isFinite(r?.chance)?`<p class="small muted">Szansa na artefakt podczas tej historii: ${(r.chance*100).toLocaleString('pl-PL',{maximumFractionDigits:2})}%</p>`:''}</div></div></div>
@@ -490,11 +490,11 @@ function decisionTrace(session){
 }
 function html(session,context={}){
  const test=context.trial===true;
- const trialButton=`<button type="button" class="ashen-graphic-inventory-button" data-zone-trial="1">${test?'Wróć do zwykłej gry':'Testuj wszystkie regiony'}</button>`;
+ const trialButton=`<button type="button" class="ashen-graphic-inventory-button" data-zone-trial="1" ${context.pendingChoice?'disabled':''}>${test?'Wróć do zwykłej gry':'Testuj wszystkie regiony'}</button>`;
  if(!session||session.status==='finished'&&context.showRegions){
   const done=session?.status==='finished';
   const completed=done&&!session.zoneReportDismissed&&(!test||session.regionTrial)?anomalyResult(session,context):'';
-  return `<section class="section ashen-zone-239 zone-v23-screen"><header class="zone-v23-header ashen-overview-banner"><img class="ashen-overview-art" src="./assets/ui-281/headers-v246/strefa.webp" alt="" aria-hidden="true"><h2>STREFA ANOMALII <button type="button" class="ashen-281-help-trigger zone-v23-help" data-attr-help="zoneRules" aria-label="Zasady Strefy Anomalii" aria-expanded="false">i</button></h2><p>Nie wszystko, co przetrwało Upadek, powinno zostać odnalezione.</p></header>${test?trialBanner(trialButton):''}${completed}${regionReadouts(context)}${test?'':`<div class="zone-v23-test">${trialButton}</div>`}${regionCards(context)}</section>`;
+  return `<section class="section ashen-zone-239 zone-v23-screen"><header class="zone-v23-header ashen-overview-banner"><img class="ashen-overview-art" src="./assets/ui-281/headers-v246/strefa.webp" alt="" aria-hidden="true"><h2>STREFA ANOMALII <button type="button" class="ashen-281-help-trigger zone-v23-help" data-attr-help="zoneRules" aria-label="Zasady Strefy Anomalii" aria-expanded="false">i</button></h2><p>Nie wszystko, co przetrwało Upadek, powinno zostać odnalezione.</p></header>${test?trialBanner(trialButton):''}${context.labTuningHtml||''}${completed}${regionReadouts(context)}${test?'':`<div class="zone-v23-test">${trialButton}</div>`}${regionCards(context)}</section>`;
  }
  const selectedStory=storyData(session),storyScenes=selectedStory.scenes;
  const n=session.status==='combat_pending'?3:Math.min(4,session.scene),scene=storyScenes[n],done=session.status==='finished';

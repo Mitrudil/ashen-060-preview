@@ -15,7 +15,7 @@ accepted=false;const old=plain(ctx.state);assert(!a.upgrade(1));assert.deepEqual
 successful=false;assert(!a.upgrade(1));assert.deepEqual(plain(ctx.state),old);successful=true;
 assert(a.upgrade(1));assert.equal(ctx.state.credits,old.credits-1500);assert.equal(a.status().used,1);assert(a.catalog().includes('4 / 48'));assert(!a.catalog().includes('Artifact47'));assert(a.catalog().includes('Artifact0'));assert.equal(a.discover()[names[0]].power,4);assert(!a.assign(1,'b'));
 assert(a.hydro(1));assert.equal(a.status().used,2);assert(!a.upgrade(2));ctx.state.level=30;assert(a.upgrade(2));assert.equal(a.status().used,3);
-assert(a.valid(ctx.state.bunkerII));assert(!a.valid({power:0,anomalyLab:{level:1}}));assert(!a.valid({power:1,anomalyLab:{level:3}}));assert(a.validate(ctx.state.artifactDiscoveries39));assert(!a.validate({fake:{power:7,firstAt:null}}));
+assert(a.valid(ctx.state.bunkerII));assert(!a.valid({power:0,anomalyLab:{level:1}}));assert(!a.valid({power:1,anomalyLab:{level:6}}));assert(a.validate(ctx.state.artifactDiscoveries39));assert(!a.validate({fake:{power:7,firstAt:null}}));
 const before=plain(ctx.state),count=saves;
 assert(a.assign(1,'b'));assert(!a.assign(2,'b'));assert(!a.assign(2,'d'));assert(!a.assign(2,'e'));assert(a.assign(2,'c'));assert(a.sim().includes('aktywny 3/6'));assert(a.assign(0,''));assert(a.assign(1,'a'));assert(!a.sim().includes('aktywny 3/6'));assert.deepEqual(plain(ctx.state),before);assert.equal(saves,count);
 a.test();assert(!a.assign(0,'b'));assert(!a.upgrade(3));a.exit();ctx.state.artifactStock=ctx.state.artifactStock.filter(x=>x.uid!=='b');assert.equal(a.discover()[names[0]].power,4);assert.deepEqual(plain(a.plan().assign),['a','','']);
