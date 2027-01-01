@@ -1,0 +1,38 @@
+/* V36 · narzędzia testowe */
+.ashen-premium-shell .l36{max-width:none;width:100%;margin:0 auto 20px;display:grid;gap:12px}
+.ashen-premium-shell .l36 .ashen-281-v6-lab-hero{min-height:145px;display:grid;align-content:center;padding:24px 28px;background-image:linear-gradient(90deg,#0b1115ef,#0b1115a6 55%,#0b11154d),url('../assets/ui-281/ruiny-atrybuty.webp');background-size:cover;background-position:center 55%;border:solid transparent;border-width:9px 11px;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 / 9px 11px stretch;border-radius:0}
+.ashen-premium-shell .l36 .ashen-281-v6-lab-hero h3{margin:0;font:800 clamp(25px,3vw,36px)/1.16 system-ui,sans-serif}
+.ashen-premium-shell .l36 .ashen-281-v6-lab-hero p{margin:8px 0 0}
+.ashen-premium-shell .l36 .l36-group{margin:0}
+.l36 .l36-content{padding:10px 14px;min-width:0}
+.l36 .l36-content>h4{margin:16px 0 8px;color:#e5c28a}
+.l36 .l36-memory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.l36-memory>div{display:grid;gap:4px;padding:12px;background:#111b20;border:1px solid #61563f}
+.l36-memory h3,.l36-memory h4{margin:0;font-size:15px}
+.l36-memory strong{font-size:clamp(20px,3vw,29px);color:#eacc93;font-variant-numeric:tabular-nums}
+.l36-memory small{color:#c3bdb3}
+.l36 .l36-alert{color:#f7b478!important}
+.l36-meter{height:9px;background:#10171a;border:1px solid #5b5140;border-radius:5px;margin:12px 0;overflow:hidden}
+.l36-meter span{display:block;height:100%;background:#79b797}
+.l36-meter span.l36-alert{background:#d59550}
+.l36 .l36-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.l36-proof{display:grid;gap:6px;padding:12px;background:#111b20;border:1px solid #675c44}
+.l36-proof input{max-width:100%;color:#e8d8ba}
+.l36-audit-group{margin:9px 0;padding:8px 10px;border:1px solid #665b43;background:#171d20}
+.l36-audit-group summary{cursor:pointer;color:#e6c591;font-weight:650}
+.l36-table-wrap{overflow:auto}
+.l36-table-wrap table{border-collapse:collapse;width:100%;margin-top:8px;font-size:13px}
+.l36-table-wrap td,.l36-table-wrap th{text-align:left;padding:7px;border-bottom:1px solid #3b3d3c}
+.l36-table-wrap td:first-child{width:64%;overflow-wrap:anywhere}
+.l36-table-wrap td small{display:block;color:#a8b3b4;font-size:11px;overflow-wrap:anywhere}
+.l36-table-wrap td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.l36 .l36-warning,.l36 .ashen-tools-risk>summary{color:#ebaaa0!important}
+.ashen-premium-shell .l36 button{display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;border:solid transparent!important;border-width:9px 13px!important;border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;border-image-slice:60 105 60 105 fill!important;border-image-width:9px 13px!important;border-image-repeat:stretch!important;border-image-outset:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;border-radius:0!important;clip-path:none!important;min-height:36px!important;padding:3px 8px!important;color:#efd9b1!important;font:700 13px/1.2 Georgia,serif!important;text-align:center;text-shadow:0 2px 3px #000!important;white-space:normal;max-width:100%;overflow-wrap:anywhere;filter:none!important;opacity:1!important}
+.ashen-premium-shell .l36 button::before,.ashen-premium-shell .l36 button::after{content:none!important;display:none!important}
+.ashen-premium-shell .l36 button:is([aria-pressed=true],.primary):not(:disabled){border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;color:#ffebbe!important}
+.ashen-premium-shell .l36 button:hover:not(:disabled){border-image-source:url('../assets/ui/buttons-v121/hover.webp')!important}
+.ashen-premium-shell .l36 button:active:not(:disabled){border-image-source:url('../assets/ui/buttons-v121/pressed.webp')!important}
+.ashen-premium-shell .l36 button:disabled{border-image-source:url('../assets/ui/buttons-v121/disabled.webp')!important;color:#a6a097!important;cursor:not-allowed!important}
+.ashen-premium-shell .l36 button.l36-danger:not(:disabled),.ashen-premium-shell .l36 .ashen-tools-risk button:not(:disabled){color:#f0a99b!important}
+.l36 .u17-art-test{margin-top:8px}
+@media(max-width:650px){.l36 .l36-memory{grid-template-columns:1fr}.ashen-premium-shell .l36 .ashen-281-v6-lab-hero{padding:18px}.l36 .l36-content{padding:8px}.l36-table-wrap table{min-width:430px}}

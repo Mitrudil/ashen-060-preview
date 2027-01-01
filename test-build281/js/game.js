@@ -3050,7 +3050,7 @@ function weaponLabHtml(){
 // Zwykła rozbudowa pozostaje w Kryjówce i nadal pobiera zasoby.
 function bunkerLabPanel(){
  return `<div class="ashen-281-v8-bunker-lab" aria-label="Testowanie poziomów Kryjówki">
- <div class="notice"><strong>Podgląd wizualny bez kosztów</strong><p>Obejrzyj wszystkie etapy obu pięter. Nie zmienia zapisu ani premii.</p><button type="button" data-bunker-test30>Otwórz symulator Kryjówki</button></div><div class="notice" role="note"><strong>UWAGA · Zmiana prawdziwego zapisu testowego</strong><p>To nie jest podgląd bez skutków. Wybrany poziom pomieszczenia zostaje zapisany i wpływa na aktywne bonusy. Przed testami wyeksportuj zapis JSON w Kryjówce. Test trwale odblokowuje również wszystkie pięć poziomów wskazanego pomieszczenia bez kosztów. Cofnięcie nie zwraca surowców. Przed testami wyeksportuj JSON.</p><button type="button" data-page="bunker">Przejdź do Kryjówki i eksportu JSON</button></div>
+ <div class="notice" role="note"><strong>UWAGA · Zmiana prawdziwego zapisu testowego</strong><p>To nie jest podgląd bez skutków. Wybrany poziom pomieszczenia zostaje zapisany i wpływa na aktywne bonusy. Przed testami wyeksportuj zapis JSON w Kryjówce. Test trwale odblokowuje również wszystkie pięć poziomów wskazanego pomieszczenia bez kosztów. Cofnięcie nie zwraca surowców.</p><button type="button" data-page="bunker">Przejdź do Kryjówki i eksportu JSON</button></div>
  <div class="ashen-281-v8-bunker-grid">${Object.entries(BUNKER_ROOMS).map(([id,room])=>{
   const lvl=roomLevel(id),max=Number(state.roomUnlocked?.[id]||lvl);
   return `<section class="ashen-281-v8-bunker-card"><span class="tag">KRYJÓWKA · TEST 1–5</span><h4>${escape(room.name)}</h4><p>Aktywny poziom: <strong>${lvl}/5</strong> · najwyższy odblokowany: ${max}/5</p><p class="small muted">${escape(roomBonusText(id))}</p><div class="ashen-room-level-buttons">${[1,2,3,4,5].map(n=>`<button type="button" data-room-test-level="${id}:${n}" class="${n===lvl?'primary is-current':''}" aria-pressed="${n===lvl}" title="Zmienia zapis i bonusy: poziom ${n}">${n}</button>`).join('')}</div></section>`;
@@ -3070,81 +3070,109 @@ function zoneLaboratoryPanel(){
  if(zone246CanRewardTest())tests.push('<button type="button" data-zone-reward-test-246="1">Jednorazowy test nagród Build 246</button>');
  if(zone251CanTest())tests.push('<button type="button" data-zone-test-251="1">Jednorazowy test historii Build 251</button>');
  if(zone252CanTest())tests.push(`<label for="zone-252-test-story">Historia do próby z nagrodami</label><select id="zone-252-test-story">${options}</select><button type="button" data-zone-test-252="1">Jednorazowy test Build 252 z nagrodami</button>`);
- return `<div class="ashen-zone-lab-controls">${noReward}<details class="panel"><summary>Zaawansowane testy nagród — mogą zmienić zapis postaci</summary><p class="small muted">Próby uruchamiają rzeczywiste rozliczenia i mogą uruchomić regenerację odpowiednią dla regionu. Korzystaj z kont testowych.</p>${tests.join('')||'<p class="small muted">Brak obecnie dostępnych jednorazowych testów.</p>'}</details><button type="button" data-page="zone">Przejdź do Strefy Anomalii</button></div>`;
+ return `<div class="ashen-zone-lab-controls">${noReward}<details class="panel l36-warning"><summary>Zaawansowane testy nagród — mogą zmienić zapis postaci</summary><p class="small muted">Próby uruchamiają rzeczywiste rozliczenia i mogą uruchomić regenerację odpowiednią dla regionu. Korzystaj z kont testowych.</p>${tests.join('')||'<p class="small muted">Brak obecnie dostępnych jednorazowych testów.</p>'}</details><button type="button" data-page="zone">Przejdź do Strefy Anomalii</button></div>`;
 }
-/* ASHEN 281 — audyt miejsca oraz reczne, potwierdzane usuwanie starych kopii reconnect. */
-let reconnectBackupExported=false;
-const ASHEN_RECONNECT_OLD=/^ashen-cloud-reconnect-v152:[0-9a-f-]{36}:[0-9]{10,16}$/i;
-function ashenOldReconnectEntries(){
- const result=[];
- for(let i=0;i<localStorage.length;i++){
-  const key=localStorage.key(i);
-  if(key&&ASHEN_RECONNECT_OLD.test(key)){
-   const value=localStorage.getItem(key);
-   if(value!==null)result.push({key,bytes:(key.length+value.length)*2});
-  }
+/* V36 — audyt kopii. Domyślnie odczyt; usuwanie tylko znanych kopii po weryfikacji pliku. */
+const ASHEN_RECONNECT_OLD=/^ashen-cloud-reconnect-v152:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9]{10,16}$/i;
+const storageV36Verified=new Map();
+let storageV36Verification='',storageV36ProofOrigin='';
+function storageV36Character(raw){
+ try{const x=JSON.parse(raw);return !!x&&x.version===1&&typeof x.name==='string'&&Array.isArray(x.inventory)&&typeof x.equip==='object'&&x.equip!==null}catch{return false}
+}
+function storageV36Class(key,value){
+ // All registered slots and the main legacy/mirror remain protected. Unknown slots never removable.
+ const protectedKeys=new Set([KEY,LEGACY_KEY,DEV_ACTIVE,DEV_PROFILES,devProfileSaveKey('main'),...devProfileList().map(p=>devProfileSaveKey(p.id))]);
+ if(protectedKeys.has(key))return {kind:'profile',label:key===KEY?'Aktywny zapis':key===DEV_ACTIVE||key===DEV_PROFILES?'Konfiguracja profili':'Chroniony zapis / kopia główna',removable:false};
+ const old=key.match(/^(ashen-save-v010|ashen-dev-slot-v021:(?:main|test-[a-z0-9]+-[a-z0-9]+))-(backup-before-import|before-quality-185|backup-before-237-artifacts|backup-before-reset)$/);
+ if(old){
+  const live=old[1]==='ashen-dev-slot-v021:main'?LEGACY_KEY:old[1];
+  const current=localStorage.getItem(live);
+  const known=protectedKeys.has(live);
+  return {kind:'backup',label:old[2]==='backup-before-import'?'Kopia przed importem (przywracanie)':old[2]==='backup-before-reset'?'Kopia przed resetem':'Kopia migracji',removable:known&&storageV36Character(current)&&storageV36Character(value)};
  }
- return result;
-}
-function ashenRemoveOldReconnect(){
- if(!reconnectBackupExported){message='Najpierw wyeksportuj pelna kopie pamieci JSON i sprawdz pobrany plik.';render();return;}
- const matches=ashenOldReconnectEntries();
- if(!matches.length){message='Brak historycznych kopii reconnect do usuniecia.';render();return;}
- const total=(matches.reduce((n,x)=>n+x.bytes,0)/1048576).toFixed(2).replace('.',',');
- const answer=prompt(`Znaleziono ${matches.length} kopii reconnect-v152 (ok. ${total} MiB).\nSprawdz, czy pobrano pelna kopie JSON.\nNie beda usuwane zapisy postaci ani inne klucze.\nAby potwierdzic, wpisz: USUN KOPIE`,'');
- if(answer!=='USUN KOPIE')return;
- if(!confirm(`Ostateczne potwierdzenie: usunac ${matches.length} historycznych kopii reconnect-v152?\nNie mozna cofnac bez kopii JSON.`))return;
- const currentKeys=new Set(ashenOldReconnectEntries().map(x=>x.key));
- if(matches.some(x=>!currentKeys.has(x.key))||currentKeys.size!==matches.length){message='Zawartosc pamieci ulegla zmianie. Powtorz audyt.';render();return;}
- let removed=0;
- try{for(const entry of matches){localStorage.removeItem(entry.key);if(localStorage.getItem(entry.key)===null)removed++;else throw Error('Nie udalo sie usunac wpisu.')}}
- catch(err){message=`Usunieto ${removed} z ${matches.length} wpisow. Blad: ${err.message}`;render();return;}
- reconnectBackupExported=false;
- message=`Usunieto ${removed} historycznych kopii reconnect (ok. ${total} MiB). Inne zapisy pozostaly bez zmian. Sprawdz zapis postaci.`;
- render();
+ if(ASHEN_RECONNECT_OLD.test(key))return {kind:'backup',label:'Historyczna kopia reconnect',removable:typeof value==='string'&&value.length>0};
+ if(/^ashen-060-before-online-loot:/.test(key)||/(?:backup-before|before-quality|before-237)/.test(key))return {kind:'backup',label:'Kopia niezweryfikowanego typu · chroniona',removable:false};
+ if(/^ashen-(?:weapon-(?:lab|balance|kits|normal|candidate|stress)-v\d+|set-(?:planner|compare|design)|all-sets|evolution)/.test(key))return {kind:'test',label:'Dane dawnych narzędzi',removable:false};
+ return {kind:'other',label:'Pozostałe dane · chronione',removable:false};
 }
 function ashenStorageAudit(){
  const entries=[];
  try{
   for(let i=0;i<localStorage.length;i++){
-   const key=localStorage.key(i);
-   if(key===null)continue;
-   const value=localStorage.getItem(key)||'';
-   // Liczba bajtow przy zalozeniu 2 B/jednostke UTF-16 (szacunek).
-   entries.push({key,bytes:(key.length+value.length)*2,owned:key.startsWith('ashen-')||key.startsWith('ASHEN')});
+   const key=localStorage.key(i);if(key===null)continue;
+   const value=localStorage.getItem(key);if(value===null)continue;
+   entries.push({key,bytes:(key.length+value.length)*2,owned:key.startsWith('ashen-')||key.startsWith('ASHEN'),...storageV36Class(key,value)});
   }
  }catch(err){return {error:'Odczyt danych przeglądarki jest zablokowany: '+String(err?.message||err)}}
  entries.sort((a,b)=>b.bytes-a.bytes);
  return {entries,bytes:entries.reduce((sum,e)=>sum+e.bytes,0),ashenBytes:entries.filter(e=>e.owned).reduce((sum,e)=>sum+e.bytes,0)};
 }
+function storageV36CanRemove(key){
+ const value=localStorage.getItem(key);
+ return storageV36ProofOrigin===location.origin&&value!==null&&storageV36Verified.has(key)&&storageV36Verified.get(key)===value&&storageV36Class(key,value).removable;
+}
+function storageV36Verify(data){
+ storageV36Verified.clear();storageV36ProofOrigin='';
+ if(!data||data.format!=='ashen-localstorage-audit-v1'||data.origin!==location.origin||!data.entries||typeof data.entries!=='object'||Array.isArray(data.entries))throw Error('To nie jest pełna kopia pamięci z tego adresu gry.');
+ const audit=ashenStorageAudit();if(audit.error)throw Error(audit.error);
+ // Require the backup to contain every currently stored registered character, too.
+ for(const k of new Set([KEY,LEGACY_KEY,...devProfileList().map(p=>p.id==='main'?LEGACY_KEY:devProfileSaveKey(p.id))])){
+  if(localStorage.getItem(k)!==null&&(!Object.prototype.hasOwnProperty.call(data.entries,k)||!storageV36Character(data.entries[k])))throw Error('Kopia nie zawiera wszystkich zapisanych profili postaci.');
+ }
+ for(const e of audit.entries){
+  if(!e.removable)continue;
+  const current=localStorage.getItem(e.key);
+  if(Object.prototype.hasOwnProperty.call(data.entries,e.key)&&typeof data.entries[e.key]==='string'&&current!==null&&data.entries[e.key]===current&&storageV36Class(e.key,current).removable)storageV36Verified.set(e.key,current);
+ }
+ storageV36ProofOrigin=location.origin;
+ return storageV36Verified.size;
+}
+let storageV36ReadId=0;
+async function storageV36VerifyFile(file){
+ const id=++storageV36ReadId;storageV36Verified.clear();storageV36ProofOrigin='';storageV36Verification='';
+ try{
+  if(!file||file.size>32*1024*1024)throw Error('Wybierz pełną kopię JSON (maks. 32 MiB).');
+  const data=JSON.parse(await file.text());if(id!==storageV36ReadId)return;
+  const n=storageV36Verify(data);storageV36Verification=n?'Zweryfikowano '+n+' kopii. Możesz usuwać wyłącznie ich niezmienione odpowiedniki.':'Brak zgodnych kopii możliwych do usunięcia. Wykonaj aktualny eksport.';
+ }catch(err){if(id!==storageV36ReadId)return;storageV36Verified.clear();storageV36ProofOrigin='';storageV36Verification='Weryfikacja nieudana: '+String(err.message||err)}
+ render();
+}
+function storageV36Remove(key){
+ if(page!=='laboratory'||!storageV36CanRemove(key))return false;
+ const label=storageV36Class(key,localStorage.getItem(key)).label;
+ if(!confirm('Usunąć wyłącznie tę kopię lokalną?\n'+key+'\n'+label+'\nJeśli jest to kopia importu, opcja przywrócenia z tej lokalnej kopii przestanie działać. Zachowaj wyeksportowany plik JSON.'))return false;
+ // Re-check the exact current bytes, eligibility and protection after confirmation.
+ if(!storageV36CanRemove(key)){storageV36Verification='Kopia zmieniła się. Wykonaj nowy eksport i weryfikację.';render();return false}
+ try{
+  localStorage.removeItem(key);
+  if(localStorage.getItem(key)!==null)throw Error('Nie udało się usunąć kopii.');
+  storageV36Verified.delete(key);storageV36Verification='Usunięto wybraną kopię. Aktywne zapisy pozostają nietknięte.';
+ }catch(err){storageV36Verification='Błąd usuwania: '+String(err.message||err);render();return false}
+ render();return true;
+}
 function ashenStorageAuditHtml(){
- const data=ashenStorageAudit();
- if(data.error)return `<div class="notice">${escape(data.error)}</div>`;
+ const data=ashenStorageAudit();if(data.error)return '<div class="notice">'+escape(data.error)+'</div>';
  const mib=bytes=>(bytes/1048576).toFixed(2).replace('.',',')+' MiB';
- const size=data.entries.slice(0,12);
  const percent=Math.round(data.bytes/(5*1048576)*100);
- const reconnect=ashenOldReconnectEntries();
- const reconnectMiB=(reconnect.reduce((sum,e)=>sum+e.bytes,0)/1048576).toFixed(2).replace('.',',');
+ const eligible=data.entries.filter(e=>e.removable),possible=eligible.reduce((n,e)=>n+e.bytes,0);
+ const groups=[['profile','Zapisy i konfiguracja profili'],['backup','Kopie zapasowe'],['test','Dawne dane testowe'],['other','Pozostałe wpisy']];
+ const rows=(entries)=>entries.map(e=>`<tr><td><strong>${escape(e.label)}</strong><small>${escape(e.key)}</small></td><td>${mib(e.bytes)}</td><td>${e.removable?`<button type="button" class="l36-danger" data-storage-v36-remove="${escape(e.key)}" ${storageV36CanRemove(e.key)?'':'disabled'}>Usuń kopię</button>`:'Chronione'}</td></tr>`).join('');
  return `<div class="panel section ashen-storage-audit">
-  <h3>Stan pamięci lokalnej</h3>
-  <p>Szacunkowa zajętość <strong>${mib(data.bytes)}</strong> (w tym dane ASHEN: <strong>${mib(data.ashenBytes)}</strong>), łącznie ${data.entries.length} wpisów. Typowy limit localStorage to około 5 MiB. To przybliżony rozmiar tekstu UTF-16, nie dokładny pomiar limitu Chrome.</p>
-  <p class="small muted">${percent>=80?'Uwaga: prawdopodobnie zbliżasz się do limitu zapisów. Zrób eksport JSON.':'To zestawienie służy wyłącznie do odczytu. Nie usuwa ani nie modyfikuje zapisów.'}</p>
-  <h4>Największe wpisy w pamięci</h4>
-  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Klucz danych</th><th style="text-align:right">Rozmiar (szac.)</th></tr></thead><tbody>${size.map(e=>`<tr><td style="padding:6px;border-bottom:1px solid #49433b;overflow-wrap:anywhere">${escape(e.key)}</td><td style="padding:6px;border-bottom:1px solid #49433b;text-align:right;white-space:nowrap">${mib(e.bytes)}</td></tr>`).join('')}</tbody></table></div>
-  <p class="small muted">Nie czyścimy tych wpisów automatycznie. Część to zapisy postaci i kopie z poprzednich wersji. Przed usunięciem jakichkolwiek danych należy sprawdzić kopię JSON.</p>
-  <button type="button" class="primary" data-action="export">Eksportuj aktywną postać (JSON)</button>
-  <button type="button" class="primary" data-action="export-storage-audit">Eksportuj pełną kopię pamięci (JSON)</button>
-  ${reconnect.length?`<div class="panel" style="margin-top:12px"><strong>Historyczne kopie ponownego łączenia: ${reconnect.length} (ok. ${reconnectMiB} MiB)</strong><p class="small muted">Usuwanie tylko wpisów ashen-cloud-reconnect-v152 z identyfikatorem i znacznikiem czasu. Przed usunięciem pobierz i sprawdź pełną kopię pamięci JSON. Kopie nie zostaną usunięte automatycznie.</p><button type="button" data-action="remove-old-reconnect">Usuń stare kopie reconnect (po potwierdzeniu)</button></div>`:'<p class="small muted">Brak historycznych kopii reconnect-v152.</p>'}
+ <div class="l36-memory"><div><h3>Stan pamięci lokalnej</h3><strong class="l36-usage ${percent>=80?'l36-alert':''}">${mib(data.bytes)}</strong><small>Dane ASHEN: ${mib(data.ashenBytes)} · ${data.entries.length} wpisów</small></div><div><h4>Znane kopie do ewentualnego usunięcia</h4><strong>${mib(possible)}</strong><small>${eligible.length} kopii · po weryfikacji pliku i potwierdzeniu</small></div></div>
+ <div class="l36-meter" role="progressbar" aria-label="Orientacyjna zajętość pamięci" aria-valuenow="${Math.min(100,percent)}" aria-valuemin="0" aria-valuemax="100"><span class="${percent>=80?'l36-alert':''}" style="width:${Math.max(0,Math.min(100,percent))}%"></span></div>
+ <p class="${percent>=80?'l36-alert':'muted'}">${percent>=80?'Uwaga: pamięć prawdopodobnie zbliża się do limitu. Zabezpiecz postać przed dalszymi testami.':'Pamięć poniżej orientacyjnego progu ostrzeżenia.'} Szacunek UTF-16 względem 5 MiB, nie pomiar rzeczywistego limitu przeglądarki.</p>
+ <div class="l36-actions"><button type="button" class="primary" data-action="export">Eksportuj aktywną postać (JSON)</button><button type="button" class="primary" data-action="export-storage-audit">Eksportuj pełną kopię pamięci (JSON)</button></div>
+ <p class="small muted">Pełna kopia może zawierać dane sesji. Zachowaj ją prywatnie. Nic nie jest usuwane automatycznie.</p>
+ <label class="l36-proof">Zweryfikuj pobraną pełną kopię JSON <input type="file" id="l36-backup-file" accept=".json,application/json"></label>
+ <p role="status" class="small">${escape(storageV36Verification||'Wybierz pobrany plik. Gra lokalnie porówna zawartość kopii przed udostępnieniem usuwania.')}</p>
+ ${groups.map(([kind,title])=>{const subset=data.entries.filter(e=>e.kind===kind);return `<details class="l36-audit-group" data-l36-group="${kind}" ${laboratoryOpen36.has('audit-'+kind)?'open':''}><summary>${title} · ${subset.length} · ${mib(subset.reduce((n,e)=>n+e.bytes,0))}</summary>${subset.length?`<div class="l36-table-wrap"><table><thead><tr><th>Wpis</th><th>Rozmiar (szac.)</th><th>Akcja</th></tr></thead><tbody>${rows(subset)}</tbody></table></div>`:'<p class="small muted">Brak wpisów.</p>'}</details>`}).join('')}
  </div>`;
 }
 function exportStorageAudit(){
- const data={format:'ashen-localstorage-audit-v1',savedAt:new Date().toISOString(),origin:location.origin,entries:{}};
- for(let i=0;i<localStorage.length;i++){
-  const key=localStorage.key(i);
-  if(key!==null)data.entries[key]=localStorage.getItem(key);
- }
+ const data={format:'ashen-localstorage-audit-v1',savedAt:new Date().toISOString(),origin:location.origin,entries:Object.create(null)};
+ for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key!==null)data.entries[key]=localStorage.getItem(key);}
  exportSave(data,'ashen-pelna-kopia-pamieci');
- reconnectBackupExported=true;
+ // Download initiation alone is not proof; a matching local file is required.
 }
  const merchantArtFiles={scrapper:['scrapper-01.webp','scrapper-02.webp','scrapper-03.webp','scrapper-04.webp','scrapper-05.webp'],armorer:['quartermaster-01.webp','quartermaster-02.webp','quartermaster-03.webp','quartermaster-04.webp','quartermaster-05.webp'],broker:['broker-01.webp','broker-02.webp','broker-03.webp','broker-04.webp','broker-05.webp']};
 function artTestCards(){
@@ -3157,46 +3185,41 @@ function artTestCards(){
   return card(c.name,[0,1,2].map(n=>{template.innerHTML=companionArt(id,n);return template.content.querySelector('img')?.getAttribute('src')||''}));
  }).join('');
 }
+function vehicleArtTestCards36(){
+ return VEHICLES.map(v=>{const template=document.createElement('template');const urls=(v.id==='foot'?[0]:[0,1,2]).map(n=>{template.innerHTML=vehicleArt(v.id,n);return template.content.querySelector('img')?.getAttribute('src')||''});
+ return `<label>${escape(v.name)}<img loading="lazy" src="${escape(urls[0])}" alt=""><select class="input" data-u17-art aria-label="Etap pojazdu ${escape(v.name)}">${urls.map((url,i)=>`<option value="${escape(url)}">Etap ${i+1}</option>`).join('')}</select></label>`;
+ }).join('');
+}
 document.addEventListener('change',e=>{if(e.target.matches('[data-u17-art]'))e.target.previousElementSibling.src=e.target.value});
+const laboratoryOpen36=new Set(['memory']);
+function labGroup36(id,title,description,body,risk=false){
+ return `<details class="ashen-tools-details l36-group ${risk?'ashen-tools-risk':''}" data-l36-section="${id}" ${laboratoryOpen36.has(id)?'open':''}><summary>${title}</summary><div class="l36-content">${description?'<p class="small muted">'+description+'</p>':''}${body}</div></details>`;
+}
 function laboratory(){
- return section('Narzędzia testowe',`<div class="ashen-281-v6-laboratory ashen-tools-clean">
-  <div class="ashen-281-v6-lab-hero"><span>ASHEN · BUILD 281 · NARZĘDZIA TESTERA</span><h3>Kontrola gry</h3>
-   <p>Potrzebne narzędzia do sprawdzania funkcji gry i bezpieczeństwa zapisów. Dawne symulatory balansu zostały wycofane z widoku; właściwy balans wykonamy ponownie po ukończeniu mechanik.</p>
-   <div class="ashen-281-v6-lab-tags"><span>◈ Bez automatycznego kasowania zapisów</span><span>⌖ LocalStorage bez nowych usług</span></div></div>
-  <div class="ashen-281-v6-lab-head"><span>01 · BEZPIECZEŃSTWO POSTACI</span><h3>Pamięć przeglądarki</h3><p>Sprawdź zajęte miejsce, największe zapisy i wykonaj eksport JSON przed dalszymi testami.</p></div>
-  <div class="ashen-281-v6-lab-section">${ashenStorageAuditHtml()}</div>
-  <div class="ashen-281-v6-lab-head"><span>02 · KONTROLA POSTĘPU</span><h3>Testowe Starcia</h3><p>Sprawdzanie późniejszych etapów bez potrzeby wcześniejszego zwycięstwa. Próby testowe nie przyznają nagród.</p></div>
-  <div class="ashen-281-v6-lab-section"><div class="arena-test-controls ${arenaTestMode?'is-active':''}"><div><strong>${arenaTestMode?'Tryb testowy aktywny':'Tryb testowy wyłączony'}</strong><p>Można wybierać niedostępne etapy. Wyniki nie odblokowują postępu i nie przyznają XP ani łupów.</p></div><button type="button" data-arena-test-toggle="1" aria-pressed="${arenaTestMode}" class="${arenaTestMode?'primary':''}">${arenaTestMode?'✓ Wyłącz tryb testowy':'Włącz tryb testowy'}</button><button type="button" data-page="arena">Przejdź do Starć</button></div></div>
-  <details class="ashen-tools-details"><summary>Podgląd grafik · Handlarze i Towarzysze</summary>
-   <div class="u17-art-test">${artTestCards()}</div></details>
-  <details class="ashen-tools-details">
-   <summary>Strefa Anomalii · próby i powtórki</summary>
-   <p class="small muted">Powtórki są oddzielone od prób z nagrodami. Testy przyznające nagrody mogą zmieniać zapis postaci.</p>
-   <div class="ashen-281-v6-lab-section">${zoneLaboratoryPanel()}</div>
-  </details>
-  <details class="ashen-tools-details">
-   <summary>Diagnostyka PvP online</summary>
-   <p class="small muted">Kontrola raportów, synchronizacji i bonusów. Narzędzia audytu pozostają dostępne do testowania PvP.</p>
-   <div class="ashen-281-v6-lab-section">${window.ASHEN_ONLINE?.pvpLaboratoryHtml?.()||'<p class="muted">Moduł PvP nie jest jeszcze dostępny.</p>'}</div>
-  </details>
-  <details class="ashen-tools-details ashen-tools-risk">
-   <summary>Zaawansowane testy · mogą zmieniać zapis postaci</summary>
-   <div class="notice" role="note"><strong>UWAGA · Zmiana zapisanej postaci</strong><p>Przed użyciem wykonaj eksport JSON. Testy Kryjówki i Setów Z mogą trwale zmieniać bonusy lub stan wyposażenia. Nie są symulacjami balansu.</p></div>
-   <h4>Transport · odblokowanie bez kosztów</h4>
-   ${VEHICLES.filter(v=>v.id!=='foot'&&!state.ownedVehicles?.includes(v.id)).map(v=>`<button data-vehicle-test-unlock="${v.id}">Odblokuj · ${v.name}</button>`).join('')||'Wszystkie pojazdy są w garażu.'}
-   <h4>Poziomy pomieszczeń Kryjówki</h4>
-   <div class="ashen-281-v6-lab-section">${bunkerLabPanel()}</div>
-   <h4>Sety Z i Mistrzostwo</h4>
-   <div class="ashen-281-v6-lab-section">${zLabPanel()}</div>
-  </details>
-  <details class="ashen-tools-details">
-   <summary>Audyt katalogu 100 przedmiotów</summary>
-   <p class="small muted">Tylko diagnostyka katalogu; bez przydzielania przedmiotów.</p>
-   <div class="ashen-281-v6-lab-section">${equipmentCatalogPanel()}</div>
-  </details>
-  <p class="small muted ashen-tools-footnote">Planery zestawów, stare symulacje walk i modele broni nie są już wyświetlane. Zapisane wcześniej wyniki pozostają nietknięte do bezpiecznego audytu pamięci.</p>
+ return section('Narzędzia testowe',`<div class="ashen-281-v6-laboratory ashen-tools-clean l36">
+ <div class="ashen-281-v6-lab-hero"><h3>Kontrola gry</h3><p>Diagnostyka, kopie zapasowe i testy rozgrywki.</p></div>
+ ${labGroup36('memory','Bezpieczeństwo zapisów','',ashenStorageAuditHtml())}
+ ${labGroup36('play','Testowanie rozgrywki','Próby bez nagród nie odblokowują postępu.',`
+  <h4>Starcia</h4><div class="arena-test-controls ${arenaTestMode?'is-active':''}"><div><strong>${arenaTestMode?'Tryb testowy aktywny':'Tryb testowy wyłączony'}</strong><p>Można wybierać niedostępne etapy bez PD i łupów.</p></div><button type="button" data-arena-test-toggle="1" aria-pressed="${arenaTestMode}" class="${arenaTestMode?'primary':''}">${arenaTestMode?'✓ Wyłącz tryb testowy':'Włącz tryb testowy'}</button><button type="button" data-page="arena">Przejdź do Starć</button></div>
+  <h4>Strefa Anomalii</h4>${zoneLaboratoryPanel()}
+  <h4>PvP online</h4><p class="small muted">Diagnostyka oraz testy Z; sprawdzaj ostrzeżenia poszczególnych operacji.</p>${window.ASHEN_ONLINE?.pvpLaboratoryHtml?.()||'<p class="muted">Moduł PvP niedostępny.</p>'}`)}
+ ${labGroup36('visual','Symulatory wizualne','Podglądy nie zmieniają zapisów ani premii.',`
+ <div class="l36-actions"><button type="button" data-bunker-test30>Otwórz symulator Kryjówki</button><button type="button" data-page="clans">Frakcje · narzędzia testowe osady</button></div><p class="small muted">Symulator osady znajduje się w zakładce Frakcje.</p>
+ <details><summary>Handlarze i Towarzysze</summary><div class="u17-art-test">${artTestCards()}</div></details>
+ <details><summary>Transport</summary><div class="u17-art-test">${vehicleArtTestCards36()}</div></details>`)}
+ ${labGroup36('diagnostic','Diagnostyka katalogu','Audyt katalogu 100 przedmiotów bez przyznawania wyposażenia.',equipmentCatalogPanel())}
+ ${labGroup36('mutate','Modyfikacja postaci testowej','',`<div class="notice l36-warning" role="note"><strong>UWAGA · Zmiana zapisanej postaci</strong><p>Przed użyciem wykonaj eksport JSON. Testy mogą trwale zmieniać bonusy, poziomy i wyposażenie.</p></div>
+ <h4>Transport · odblokowanie bez kosztów</h4>${VEHICLES.filter(v=>v.id!=='foot'&&!state.ownedVehicles?.includes(v.id)).map(v=>`<button data-vehicle-test-unlock="${v.id}">Odblokuj · ${v.name}</button>`).join('')||'Wszystkie pojazdy są w garażu.'}
+ <h4>Poziomy pomieszczeń Kryjówki</h4>${bunkerLabPanel()}<h4>Sety Z i Mistrzostwo</h4>${zLabPanel()}`,true)}
  </div>`);
 }
+document.addEventListener('toggle',e=>{
+ const t=e.target;if(!t?.isConnected)return;
+ const key=t.dataset?.l36Section||(t.dataset?.l36Group?'audit-'+t.dataset.l36Group:'');
+ if(key){if(t.open)laboratoryOpen36.add(key);else laboratoryOpen36.delete(key)}
+},true);
+document.addEventListener('change',e=>{if(e.target?.id==='l36-backup-file'&&page==='laboratory'&&e.target.files?.[0])void storageV36VerifyFile(e.target.files[0])});
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-storage-v36-remove]');if(b&&!b.disabled)storageV36Remove(b.dataset.storageV36Remove)});
 function arena(){
  const a=arenaData(),max=Math.min(ARENA_STAGES.length,a.highest+1);
  if(!arenaChapter||!arenaTestMode&&(arenaSelected>max||arenaChapter>Math.ceil(max/10))){
@@ -7700,7 +7723,7 @@ if(b.dataset.equip!==undefined){
   try{render()}catch(renderErr){console.error('[ASHEN] Błąd odświeżania ekwipunku',renderErr);alert(message)}
  }
  return;
-}if(b.dataset.action==='heal'){if(state.scrap>=20&&state.hp<maxHp()){state.scrap-=20;message='Zdrowie przywrócone.';save();render()}return}if(b.dataset.action==='import'){$('ashen-import-file')?.click();return}if(b.dataset.action==='restore-backup'){restoreSaveBackup();return}if(b.dataset.action==='reset'){if(confirm('Rozpocząć nową grę? Bieżący postęp zostanie zastąpiony, ale zapiszemy jego kopię w tej przeglądarce.')){try{backupCurrentAndReplace(fresh());location.reload()}catch(err){message=err.message;render()}}return}if(b.dataset.action==='export'){exportSave();return}if(b.dataset.action==='export-storage-audit'){exportStorageAudit();return}if(b.dataset.action==='remove-old-reconnect'){ashenRemoveOldReconnect();return}}
+}if(b.dataset.action==='heal'){if(state.scrap>=20&&state.hp<maxHp()){state.scrap-=20;message='Zdrowie przywrócone.';save();render()}return}if(b.dataset.action==='import'){$('ashen-import-file')?.click();return}if(b.dataset.action==='restore-backup'){restoreSaveBackup();return}if(b.dataset.action==='reset'){if(confirm('Rozpocząć nową grę? Bieżący postęp zostanie zastąpiony, ale zapiszemy jego kopię w tej przeglądarce.')){try{backupCurrentAndReplace(fresh());location.reload()}catch(err){message=err.message;render()}}return}if(b.dataset.action==='export'){exportSave();return}if(b.dataset.action==='export-storage-audit'){exportStorageAudit();return}}
 document.addEventListener('toggle',e=>{
  const t=e.target;
  // Ignore toggle events from discarded nodes during innerHTML replacement.
