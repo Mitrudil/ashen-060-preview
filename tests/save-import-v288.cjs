@@ -4,7 +4,7 @@ const range=(a,b)=>{const i=game.indexOf(a),j=game.indexOf(b,i);assert(i>=0&&j>i
 let backups=0,activations=0,stored=null;
 const ctx={window:{},attrNames:{str:'Siła'},item:id=>id==='knife'?{id}:undefined,retired215:new Map([['old-art','Old']]),KEY:'test',state:{name:'Test',level:19,scrap:80},backupCurrentAndReplace:data=>{backups++;stored=JSON.stringify(data)},activateImportedSave:()=>{activations++},localStorage:{getItem:()=>stored}};
 vm.createContext(ctx);
-vm.runInContext(range('const legacyImportOnlyIds288=','function backupCurrentAndReplace(')+range('window.ASHEN_APPLY_CLOUD_SAVE=function(raw){','async function importSaveFile(')+'\nglobalThis.validate=validImport;',ctx);
+vm.runInContext(range('const HYDRO_DAY38=','function bunkerHydroLevel38()')+range('const legacyImportOnlyIds288=','function backupCurrentAndReplace(')+range('window.ASHEN_APPLY_CLOUD_SAVE=function(raw){','async function importSaveFile(')+'\nglobalThis.validate=validImport;',ctx);
 const raw={version:1,name:'Test',created:true,level:19,attrs:{str:5},inventory:[...Array.from({length:163},(_,i)=>({id:'knife',uid:'i'+i,rarity:0})),{id:'baton',uid:'old1',rarity:2,upgrade:0},{id:'baton',uid:'old2',rarity:3,upgrade:0,locked:true}],equip:{},reports:[],scrap:80,materials:{food:19779,water:19855}};
 const unchanged=structuredClone(raw);
 assert.equal(ctx.validate(raw),raw);
@@ -19,6 +19,9 @@ for(const bad of badCases){
 assert.throws(()=>ctx.validate({...raw,inventory:['unknown']}));
 for(let power=0;power<=5;power++)assert.equal(ctx.validate({...raw,bunkerII:{power}}).bunkerII.power,power);
 for(const bunkerII of [null,[],{}, {power:6},{power:-1},{power:1.5},{power:'1'},{power:1,command:5}])assert.throws(()=>ctx.validate({...raw,bunkerII}));
+const hydro={power:1,hydroponics:{level:1,at:1800000000000,buffer:{food:123,water:0,medical:0}}};
+assert.deepEqual(ctx.validate({...raw,bunkerII:hydro}).bunkerII,hydro);
+for(const bad of [{...hydro,power:0},{...hydro,hydroponics:{...hydro.hydroponics,at:-1}},{...hydro,hydroponics:{...hydro.hydroponics,buffer:{food:1e12,water:0,medical:0}}}])assert.throws(()=>ctx.validate({...raw,bunkerII:bad}));
 ctx.window.ASHEN_APPLY_CLOUD_SAVE(raw);
 assert.equal(backups,1);assert.equal(activations,1);
 assert.deepEqual(JSON.parse(stored),unchanged);

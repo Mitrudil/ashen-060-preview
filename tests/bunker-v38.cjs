@@ -1,0 +1,35 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const game=fs.readFileSync('test-build281/js/game.js','utf8');
+const range=(a,b)=>{const i=game.indexOf(a),j=game.indexOf(b,i);assert(i>=0&&j>i);return game.slice(i,j)};
+const DAY=86400000,ids=['bedroom','storage','workshop','sanctuary','garage','infirmary'];
+const base={created:true,level:19,rooms:Object.fromEntries(ids.map(k=>[k,3])),credits:100000,scrap:100000,schematics:100,materials:{czesci:10000,elektronika:10000,food:90,water:40,medical:10}};
+let now=1800000000000,saves=0,accepted=true,successful=true,throwSave=false;
+const ctx={state:structuredClone(base),page:'bunker',roomLevel:id=>ctx.state.rooms[id]||1,save:()=>{saves++;if(throwSave)throw Error('quota');return successful},confirm:()=>accepted,render:()=>{},message:'',Date:{now:()=>now},materialLabels:{food:'Żywność',water:'Woda',medical:'Medyczne'}};
+vm.createContext(ctx);
+vm.runInContext(range('const BUNKER_ROOMS=','\nconst BACKUP_KEY')+'\nglobalThis.api={status:bunkerIIStatus37,valid:validBunkerII38,at:bunkerHydroAt38,counts:()=>bunkerHydroCounts38(bunkerHydroAt38()),html:bunkerUpcomingOverview,select:bunkerUpcomingSelect282,power:bunkerPowerUpgrade37,upgrade:bunkerHydroUpgrade38,collect:bunkerHydroCollect38,allowed:bunkerHydroAllowed38,test:()=>{bunkerTestOwner30=state},exit:bunkerTestExit30,preview:bunkerUpcomingSet282,floor:n=>{activeBunkerFloor=n}}',ctx);
+const a=ctx.api,plain=x=>JSON.parse(JSON.stringify(x));
+a.floor(2);a.select('hydroponics');assert(a.html().includes('Najpierw odblokuj'));assert(!a.upgrade(1));assert(!a.collect());assert.deepEqual(plain(ctx.state),base);
+assert(a.power(1));assert(a.allowed(1));assert(a.html().includes('data-hydro-upgrade38="1"'));assert(!a.html().includes('hydroponics-level2.webp'));
+accepted=false;const old=structuredClone(ctx.state);assert(!a.upgrade(1));assert.deepEqual(plain(ctx.state),old);accepted=true;
+successful=false;assert(!a.upgrade(1));assert.deepEqual(plain(ctx.state),old);successful=true;
+assert(a.upgrade(1));assert.equal(ctx.state.credits,old.credits-1200);assert.equal(ctx.state.materials.czesci,old.materials.czesci-60);assert.equal(a.status().used,1);assert.equal(a.status().free,4);assert(!a.collect());
+now+=DAY/2;assert.deepEqual(plain(a.counts()),{food:2,water:0,medical:0});
+const before=structuredClone(ctx.state),saveCount=saves;assert(a.html().includes('2 / 15'));assert.deepEqual(plain(ctx.state),before);assert.equal(saves,saveCount);
+a.test();a.preview('hydroponics',5);assert(!a.collect());assert(!a.upgrade(2));assert(a.html().includes('hydroponics-level5.webp'));a.exit();assert(!a.html().includes('hydroponics-level5.webp'));assert.deepEqual(plain(ctx.state),before);
+successful=false;assert(!a.collect());assert.deepEqual(plain(ctx.state),before);successful=true;throwSave=true;assert(!a.collect());assert.deepEqual(plain(ctx.state),before);throwSave=false;
+assert(a.collect());assert.equal(ctx.state.materials.food,92);assert.equal(ctx.state.bunkerII.hydroponics.buffer.food,DAY/2);assert(!a.collect());
+now+=DAY/10;assert.deepEqual(plain(a.counts()),{food:1,water:0,medical:0});assert(a.collect());assert.equal(ctx.state.materials.food,93);
+assert(!a.upgrade(2));now+=DAY;ctx.state.level=30;assert(a.upgrade(2));assert.deepEqual(plain(a.counts()),{food:5,water:0,medical:0});now+=DAY;assert.deepEqual(plain(a.counts()),{food:15,water:5,medical:0});
+const keep=structuredClone(ctx.state.bunkerII.hydroponics);assert(a.power(2));assert.deepEqual(plain(ctx.state.bunkerII.hydroponics),keep);assert.equal(a.status().free,8);
+now+=DAY*10;assert.deepEqual(plain(a.counts()),{food:30,water:15,medical:0});
+const full=structuredClone(ctx.state);ctx.state=plain(ctx.state);a.select("hydroponics");assert.deepEqual(plain(a.counts()),{food:30,water:15,medical:0});assert(a.collect());assert.equal(ctx.state.materials.food,full.materials.food+30);assert.equal(ctx.state.materials.water,full.materials.water+15);assert(!a.collect());
+const last=ctx.state.bunkerII.hydroponics.at;now-=DAY;assert(!a.collect());assert.equal(a.at().at,last);now=last;
+for(const [target,lvl,rate] of [[3,40,[15,10,2]],[4,50,[20,15,4]],[5,60,[25,20,6]]]){
+ ctx.state.level=lvl;assert(a.upgrade(target));now+=DAY;
+ assert.deepEqual(plain(a.counts()),{food:rate[0],water:rate[1],medical:rate[2]});assert(a.collect());assert.equal(a.status().used,target);assert.equal(a.status().free,10-target);
+ assert(a.html().includes('hydroponics-level'+target+'.webp'));if(target<5)assert(!a.html().includes('hydroponics-level'+(target+1)+'.webp'));
+}
+assert(!a.upgrade(6));assert(a.html().includes('Maksymalny poziom'));assert(!a.html().includes('data-hydro-upgrade38'));
+assert(a.valid(ctx.state.bunkerII));for(const bad of [{power:0,hydroponics:ctx.state.bunkerII.hydroponics},{power:2,hydroponics:{level:1,at:0,buffer:{food:1,water:1,medical:0}}},{power:2,hydroponics:{level:3,at:-1,buffer:{food:0,water:0,medical:0}}}])assert(!a.valid(bad));
+ctx.state=structuredClone(base);assert(!a.collect());assert.equal(a.status().hydroponics,0);
+console.log('PASS V38: passive production, exact fractions, 72h capacity, old-rate settlement, power reservation, persisted state, rollback, clock reversal, import validation, no preview mutations.');

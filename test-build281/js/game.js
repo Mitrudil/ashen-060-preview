@@ -6757,16 +6757,87 @@ const BUNKER_POWER_COST37=[
  {level:60,credits:25000,scrap:7500,czesci:700,elektronika:500,schematics:4}
 ];
 const BUNKER_POWER_LABEL37={credits:'Kredyty',scrap:'Złom',czesci:'Części mechaniczne',elektronika:'Elektronika',schematics:'Schematy przedwojenne'};
+// V38: passive production. Buffer units are resource × 86,400,000, so no fractional loss.
+const HYDRO_DAY38=86400000;
+const HYDRO_KEYS38=['food','water','medical'];
+const HYDRO_RATES38=[[0,0,0],[5,0,0],[10,5,0],[15,10,2],[20,15,4],[25,20,6]];
+const HYDRO_COST38=[
+ {level:0,credits:1200,scrap:400,czesci:60,elektronika:40},
+ {level:30,credits:2800,scrap:900,czesci:120,elektronika:80},
+ {level:40,credits:5500,scrap:1800,czesci:220,elektronika:140},
+ {level:50,credits:10000,scrap:3200,czesci:360,elektronika:240,schematics:1},
+ {level:60,credits:17000,scrap:5000,czesci:540,elektronika:360,schematics:2}
+];
+function validBunkerII38(b){
+ if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).some(k=>!['power','hydroponics'].includes(k))||!Number.isInteger(b.power)||b.power<0||b.power>5)return false;
+ const h=b.hydroponics;if(h===undefined)return true;
+ return !!h&&typeof h==='object'&&!Array.isArray(h)&&Object.keys(h).every(k=>['level','at','buffer'].includes(k))&&Number.isInteger(h.level)&&h.level>=1&&h.level<=5&&h.level<=b.power*5&&Number.isSafeInteger(h.at)&&h.at>=0&&!!h.buffer&&typeof h.buffer==='object'&&!Array.isArray(h.buffer)&&Object.keys(h.buffer).length===3&&HYDRO_KEYS38.every((k,i)=>Number.isSafeInteger(h.buffer[k])&&h.buffer[k]>=0&&h.buffer[k]<=3*HYDRO_DAY38*HYDRO_RATES38[h.level][i]);
+}
+function bunkerHydroLevel38(){return validBunkerII38(state.bunkerII)?state.bunkerII.hydroponics?.level||0:0;}
+function bunkerHydroAt38(now=Date.now()){
+ const h=state.bunkerII?.hydroponics;if(!h||!validBunkerII38(state.bunkerII))return null;
+ const at=Math.max(h.at,now),elapsed=Math.min(3*HYDRO_DAY38,at-h.at),rates=HYDRO_RATES38[h.level];
+ return {level:h.level,at,buffer:Object.fromEntries(HYDRO_KEYS38.map((k,i)=>[k,Math.min(3*HYDRO_DAY38*rates[i],h.buffer[k]+elapsed*rates[i])]))};
+}
+function bunkerHydroCounts38(h){return Object.fromEntries(HYDRO_KEYS38.map(k=>[k,Math.floor((h?.buffer[k]||0)/HYDRO_DAY38)]));}
+function bunkerHydroStockOK38(counts){return HYDRO_KEYS38.every(k=>{const v=state.materials?.[k]??0;return Number.isFinite(v)&&v>=0&&v+counts[k]<=1e12;});}
+function bunkerHydroContext38(){return page==='bunker'&&activeBunkerFloor===2&&!bunkerTestActive30()&&bunkerIIStatus37().open&&validBunkerII38(state.bunkerII)&&state.bunkerII.power>=1;}
+function bunkerHydroCost38(target){return Object.entries(HYDRO_COST38[target-1]||{}).filter(([k])=>k!=='level');}
+function bunkerHydroAllowed38(target){
+ const b=bunkerIIStatus37(),cfg=HYDRO_COST38[target-1];
+ return bunkerHydroContext38()&&Number.isInteger(target)&&target===b.hydroponics+1&&!!cfg&&b.free>=1&&Number.isFinite(state.level)&&state.level>=cfg.level&&bunkerHydroCost38(target).every(([k,v])=>Number.isFinite(bunkerPowerStock37(k))&&bunkerPowerStock37(k)>=v);
+}
+function bunkerHydroSave38(next,cost,counts,label){
+ const old=state.bunkerII,materials=state.materials,stocks=Object.fromEntries(cost.map(([k])=>[k,bunkerPowerStock37(k)]));
+ state.materials={...materials};
+ for(const [k,v] of cost){if(['czesci','elektronika'].includes(k))state.materials[k]-=v;else state[k]-=v;}
+ for(const k of HYDRO_KEYS38)if(counts[k])state.materials[k]=(state.materials[k]??0)+counts[k];
+ state.bunkerII={...old,hydroponics:next};
+ let ok=false;try{ok=save()===true;}catch{}
+ if(!ok){state.bunkerII=old;state.materials=materials;for(const [k] of cost)if(!['czesci','elektronika'].includes(k))state[k]=stocks[k];message='Nie udało się zapisać Hydroponiki. Cofnięto zmianę i wszystkie koszty/nagrody.';render();return false;}
+ message=label;render();return true;
+}
+function bunkerHydroUpgrade38(target){
+ if(!bunkerHydroAllowed38(target))return false;
+ const owner=state,cost=bunkerHydroCost38(target);
+ if(!confirm((target===1?'Zbudować Hydroponikę?':'Rozbudować Hydroponikę do poziomu '+target+'?')+'\nKoszt: '+cost.map(([k,v])=>BUNKER_POWER_LABEL37[k]+' '+v).join(' · ')+'\nZapotrzebowanie na moc: '+target))return false;
+ if(owner!==state||!bunkerHydroAllowed38(target))return false;
+ const current=bunkerHydroAt38()||{at:Date.now(),buffer:{food:0,water:0,medical:0}};
+ return bunkerHydroSave38({...current,level:target},cost,{food:0,water:0,medical:0},'Hydroponika · poziom '+target+'/5.');
+}
+function bunkerHydroCollect38(){
+ if(!bunkerHydroContext38())return false;
+ const h=bunkerHydroAt38(),counts=bunkerHydroCounts38(h);if(!h||!HYDRO_KEYS38.some(k=>counts[k]>0)||!bunkerHydroStockOK38(counts))return false;
+ const next={...h,buffer:Object.fromEntries(HYDRO_KEYS38.map(k=>[k,h.buffer[k]-counts[k]*HYDRO_DAY38]))};
+ return bunkerHydroSave38(next,[],counts,'Zebrano produkcję: '+HYDRO_KEYS38.filter(k=>counts[k]).map(k=>materialLabels[k]+' +'+counts[k]).join(' · ')+'.');
+}
+function bunkerHydroPanel38(b){
+ if(!b.open||!b.power)return '<p class="notice">Najpierw odblokuj poziom II i zbuduj Elektrownię.</p>';
+ if(!validBunkerII38(state.bunkerII))return '<p class="notice">Nieprawidłowy stan Hydroponiki. Sprawdź zapis postaci.</p>';
+ const level=b.hydroponics,h=bunkerHydroAt38(),counts=bunkerHydroCounts38(h),rates=HYDRO_RATES38[level];
+ const production=level?`<div class="b38-production"><h4>Produkcja</h4><p class="small muted">Także poza grą · pojemność do 72 godzin produkcji</p><div class="b38-stock-grid">${HYDRO_KEYS38.map((k,i)=>`<div><small>${materialLabels[k]}</small><strong data-hydro-stock38="${k}">${counts[k]} / ${rates[i]*3}</strong><span>+${rates[i]} / dobę</span></div>`).join('')}</div><button type="button" class="b37-build" data-hydro-collect38 ${HYDRO_KEYS38.some(k=>counts[k]>0)&&bunkerHydroStockOK38(counts)?'':'disabled'}>Zbierz produkcję</button><p class="small muted">Zasoby trafią bezpośrednio do Magazynu.</p></div>`:'';
+ if(level===5)return production+'<p class="notice">Maksymalny poziom · 5 jednostek mocy.</p>';
+ const next=level+1,cfg=HYDRO_COST38[level],cost=bunkerHydroCost38(next);
+ return production+`<div class="b37-upgrade"><h4>${level?'Następny poziom':'Budowa Hydroponiki'} · ${next}/5</h4><p>Moc: ${level} → <strong>${next}</strong> · wolne: ${b.free}</p>${cfg.level?`<p class="${state.level>=cfg.level?'good':'muted'}">${state.level>=cfg.level?'✓':'✕'} Poziom postaci: ${state.level} / ${cfg.level}</p>`:''}<div class="b38-next">${HYDRO_KEYS38.map((k,i)=>`<span>${materialLabels[k]}: <strong>${rates[i]} → ${HYDRO_RATES38[next][i]} / dobę</strong></span>`).join('')}</div><div class="b37-cost-label">Potrzeba / posiadasz</div>${cost.map(([k,v])=>`<div class="b37-cost-row"><span>${BUNKER_POWER_LABEL37[k]}</span><strong class="${bunkerPowerStock37(k)>=v?'good':'b37-short'}">${v.toLocaleString('pl-PL')} / ${(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')}</strong></div>`).join('')}<button type="button" class="b37-build" data-hydro-upgrade38="${next}" ${bunkerHydroAllowed38(next)?'':'disabled'}>${level?'Rozbuduj do poziomu '+next:'Zbuduj Hydroponikę'}</button></div>`;
+}
+function bunkerHydroRefresh38(){
+ if(page!=='bunker'||activeBunkerFloor!==2||bunkerTestActive30())return;
+ const button=document.querySelector('[data-hydro-collect38]');if(!button)return;
+ const h=bunkerHydroAt38(),counts=bunkerHydroCounts38(h);if(!h){button.disabled=true;return;}
+ document.querySelectorAll('[data-hydro-stock38]').forEach(el=>{const k=el.getAttribute('data-hydro-stock38'),i=HYDRO_KEYS38.indexOf(k);if(i>=0)el.textContent=counts[k]+' / '+3*HYDRO_RATES38[h.level][i];});
+ button.disabled=!bunkerHydroContext38()||!HYDRO_KEYS38.some(k=>counts[k]>0)||!bunkerHydroStockOK38(counts);
+}
 function bunkerIIStatus37(){
  const n=state.bunkerII?.power,power=Number.isInteger(n)&&n>=0&&n<=5?n:0;
  const ready=Object.keys(BUNKER_ROOMS).filter(id=>roomLevel(id)>=3).length;
- return {ready,open:!!state.created&&(ready===6||power>0),power,capacity:power*5,used:0,free:power*5};
+ const hydroponics=bunkerHydroLevel38();
+ return {ready,open:!!state.created&&(ready===6||power>0),power,hydroponics,capacity:power*5,used:hydroponics,free:power*5-hydroponics};
 }
 function bunkerPowerStock37(k){return ['czesci','elektronika'].includes(k)?state.materials?.[k]:state[k];}
 function bunkerPowerCost37(target){return Object.entries(BUNKER_POWER_COST37[target-1]||{}).filter(([k])=>k!=='level');}
 function bunkerPowerAllowed37(target){
  const b=bunkerIIStatus37(),cfg=BUNKER_POWER_COST37[target-1];
- return page==='bunker'&&activeBunkerFloor===2&&!bunkerTestActive30()&&b.open&&Number.isInteger(target)&&target===b.power+1&&!!cfg&&Number.isFinite(state.level)&&state.level>=cfg.level&&bunkerPowerCost37(target).every(([k,v])=>Number.isFinite(bunkerPowerStock37(k))&&bunkerPowerStock37(k)>=v);
+ return page==='bunker'&&activeBunkerFloor===2&&!bunkerTestActive30()&&b.open&&(state.bunkerII===undefined||validBunkerII38(state.bunkerII))&&Number.isInteger(target)&&target===b.power+1&&!!cfg&&Number.isFinite(state.level)&&state.level>=cfg.level&&bunkerPowerCost37(target).every(([k,v])=>Number.isFinite(bunkerPowerStock37(k))&&bunkerPowerStock37(k)>=v);
 }
 function bunkerPowerUpgrade37(target){
  if(!bunkerPowerAllowed37(target))return false;
@@ -6777,7 +6848,7 @@ function bunkerPowerUpgrade37(target){
  const stocks=Object.fromEntries(cost.map(([k])=>[k,bunkerPowerStock37(k)]));
  state.materials={...materials};
  for(const [k,v] of cost){if(['czesci','elektronika'].includes(k))state.materials[k]-=v;else state[k]-=v;}
- state.bunkerII={power:target};
+ state.bunkerII={...previous,power:target};
  let ok=false;try{ok=save()===true;}catch{}
  if(!ok){
   state.materials=materials;for(const [k] of cost)if(!['czesci','elektronika'].includes(k))state[k]=stocks[k];
@@ -6794,9 +6865,10 @@ function bunkerPowerPanel37(b){
 }
 function bunkerActualII37(){
  const b=bunkerIIStatus37(),rooms=BUNKER_UPCOMING_ROOMS,selected=rooms.find(r=>r.id===bunkerUpcomingSelected282);
- const cards=rooms.map(room=>{const built=room.id==='power'&&b.power>0;return `<button type="button" class="bunker-module ashen-v145-plain ${built?'':'b30-locked-room'} ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,built?b.power:1)}<span class="b28-room-caption"><strong>${room.name}</strong><span>${built?'Poziom '+b.power+'/5':room.id==='power'&&b.open?'Do zbudowania':'Nieodblokowane'}</span></span></button>`}).join('');
- const details=selected? `<div class="bunker-focused b28-focused ${selected.id==='power'&&b.power?'':'b37-locked-detail'}" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button></div>${bunkerUpcomingImage282(selected,selected.id==='power'?Math.max(1,b.power):1)}<p class="bunker-room-description">${selected.detail}</p>${selected.id==='power'?bunkerPowerPanel37(b):'<p class="notice">Moduł w przygotowaniu. Nie można go jeszcze budować.</p>'}</div>`:'';
- return `<div class="bunker-overview bunker-level-two" id="b30-room-grid"><div class="hideout-title"><h3>Pomieszczenia poziomu II</h3><span class="b28-count">${b.open?'Odblokowany':'Zablokowany'}</span></div>${b.open?`<div class="b37-power-grid"><div><small>Moc Elektrowni</small><strong>${b.capacity}</strong></div><div><small>Wykorzystana moc</small><strong>${b.used}</strong></div><div><small>Wolna moc</small><strong>${b.free}</strong></div></div><p class="small muted">Moc służy przyszłym modułom poziomu II. Elektrownia nie zużywa paliwa ani zasobów na utrzymanie.</p>`:`<div class="notice">Odblokowanie poziomu II: wszystkie pomieszczenia poziomu I na co najmniej 3/5 · ${b.ready}/6</div><div class="b37-requirements">${Object.entries(BUNKER_ROOMS).map(([id,r])=>`<div class="${roomLevel(id)>=3?'good':'muted'}">${roomLevel(id)>=3?'✓':'✕'} ${r.name} · ${roomLevel(id)}/5</div>`).join('')}</div>`}<div class="bunker-cutaway">${cards}</div></div>${details}`;
+ const cards=rooms.map(room=>{const lv=room.id==='power'?b.power:room.id==='hydroponics'?b.hydroponics:0,built=lv>0;return `<button type="button" class="bunker-module ashen-v145-plain ${built?'':'b30-locked-room'} ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,built?lv:1)}<span class="b28-room-caption"><strong>${room.name}</strong><span>${built?'Poziom '+lv+'/5':(room.id==='power'&&b.open||room.id==='hydroponics'&&b.power>0)?'Do zbudowania':'Nieodblokowane'}</span></span></button>`}).join('');
+ const detailLevel=selected?.id==='power'?b.power:selected?.id==='hydroponics'?b.hydroponics:0;
+ const details=selected? `<div class="bunker-focused b28-focused ${detailLevel?'':'b37-locked-detail'}" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button></div>${bunkerUpcomingImage282(selected,Math.max(1,detailLevel))}<p class="bunker-room-description">${selected.detail}</p>${selected.id==='power'?bunkerPowerPanel37(b):selected.id==='hydroponics'?bunkerHydroPanel38(b):'<p class="notice">Moduł w przygotowaniu. Nie można go jeszcze budować.</p>'}</div>`:'';
+ return `<div class="bunker-overview bunker-level-two" id="b30-room-grid"><div class="hideout-title"><h3>Pomieszczenia poziomu II</h3><span class="b28-count">${b.open?'Odblokowany':'Zablokowany'}</span></div>${b.open?`<div class="b37-power-grid"><div><small>Moc Elektrowni</small><strong>${b.capacity}</strong></div><div><small>Wykorzystana moc</small><strong>${b.used}</strong></div><div><small>Wolna moc</small><strong>${b.free}</strong></div></div><p class="small muted">Każdy poziom działającego modułu zajmuje 1 jednostkę mocy. Elektrownia nie zużywa paliwa ani zasobów na utrzymanie.</p>`:`<div class="notice">Odblokowanie poziomu II: wszystkie pomieszczenia poziomu I na co najmniej 3/5 · ${b.ready}/6</div><div class="b37-requirements">${Object.entries(BUNKER_ROOMS).map(([id,r])=>`<div class="${roomLevel(id)>=3?'good':'muted'}">${roomLevel(id)>=3?'✓':'✕'} ${r.name} · ${roomLevel(id)}/5</div>`).join('')}</div>`}<div class="bunker-cutaway">${cards}</div></div>${details}`;
 }
 function bunkerUpcomingOverview(){
  bunkerUpcomingSync282();
@@ -6804,7 +6876,7 @@ function bunkerUpcomingOverview(){
  const rooms=BUNKER_UPCOMING_ROOMS,selected=rooms.find(r=>r.art&&r.id===bunkerUpcomingSelected282),available=rooms.filter(r=>r.art).length;
  const cards=rooms.map(room=>room.art?`<button type="button" class="bunker-module ashen-v145-plain b282-preview-card ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,bunkerUpcomingLevel282(room.id))}<span class="b28-room-caption"><strong>${room.name}</strong><span class="bunker-state b28-sim-label">Podgląd: ${bunkerUpcomingLevel282(room.id)}/5</span></span></button>`:`<div class="bunker-module bunker-soon" aria-label="${room.name}, dostępne wkrótce"><div class="bunker-soon-preview"><span class="bunker-soon-lock" aria-hidden="true">⌁</span><span class="bunker-soon-label">DOSTĘPNE WKRÓTCE</span></div><strong>${room.name}</strong><span class="bunker-state">${room.detail}</span></div>`).join('');
  const level=selected?bunkerUpcomingLevel282(selected.id):1;
- const detail=selected?`<div class="bunker-focused b28-focused b282-focused" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><span class="b28-sim-label">Podgląd: ${level}/5 · Bez zmian zapisu</span></div><div class="b282-levels" role="group" aria-label="Poziom podglądu">${[1,2,3,4,5].map(n=>`<button type="button" data-bunker-upcoming-level="${selected.id}:${n}" aria-pressed="${n===level}">Poziom ${n}</button>`).join('')}</div>${bunkerUpcomingImage282(selected,level)}<p class="bunker-room-description"><strong>Planowana funkcja na tym poziomie:</strong> ${selected.stages[level-1]}. ${selected.id==='power'?'Moc w podglądzie: '+level*5+' jednostek.':'Mechanika nie jest jeszcze dostępna.'}</p></div>`:'';
+ const detail=selected?`<div class="bunker-focused b28-focused b282-focused" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><span class="b28-sim-label">Podgląd: ${level}/5 · Bez zmian zapisu</span></div><div class="b282-levels" role="group" aria-label="Poziom podglądu">${[1,2,3,4,5].map(n=>`<button type="button" data-bunker-upcoming-level="${selected.id}:${n}" aria-pressed="${n===level}">Poziom ${n}</button>`).join('')}</div>${bunkerUpcomingImage282(selected,level)}<p class="bunker-room-description"><strong>Planowana funkcja na tym poziomie:</strong> ${selected.stages[level-1]}. ${selected.id==='power'?'Moc w podglądzie: '+level*5+' jednostek.':selected.id==='hydroponics'?'Produkcja w podglądzie: '+HYDRO_RATES38[level].join(' / ')+' (żywność, woda, medyczne na dobę).':'Mechanika nie jest jeszcze dostępna.'}</p></div>`:'';
  return `<div class="bunker-overview bunker-level-two"><div class="hideout-title"><h3>Pomieszczenia poziomu II</h3><span class="b28-count">${available}/6 gotowych podglądów</span></div><div class="notice">Podgląd grafik poziomu II — nie zmienia zapisu ani rzeczywistej mocy.</div><div class="bunker-cutaway">${cards}</div></div>${detail}`;
 }
 
@@ -6857,7 +6929,7 @@ function validImport(raw){
  }
  if(raw.materials!==undefined){if(!raw.materials||typeof raw.materials!=='object'||Array.isArray(raw.materials))throw Error('Nieprawidłowe materiały.');for(const v of Object.values(raw.materials)){if(!Number.isFinite(v)||v<0||v>1e12)throw Error('Nieprawidłowe ilości materiałów.');}}
  if(raw.hideout!==undefined&&(!raw.hideout||typeof raw.hideout!=='object'||Array.isArray(raw.hideout)))throw Error('Nieprawidłowe dane kryjówki.');
- if(raw.bunkerII!==undefined&&(!raw.bunkerII||typeof raw.bunkerII!=='object'||Array.isArray(raw.bunkerII)||Object.keys(raw.bunkerII).some(k=>k!=='power')||!Number.isInteger(raw.bunkerII.power)||raw.bunkerII.power<0||raw.bunkerII.power>5))throw Error('Nieprawidłowe dane poziomu II kryjówki.');
+ if(raw.bunkerII!==undefined&&!validBunkerII38(raw.bunkerII))throw Error('Nieprawidłowe dane poziomu II kryjówki.');
  const json=JSON.stringify(raw);if(json.length>5*1024*1024)throw Error('Plik zapisu jest zbyt duży.');
  return raw;
 }
@@ -7701,6 +7773,8 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(b.hasAttribute('data-bunker-preview-step')){if(page==='bunker'&&activeBunkerFloor===1){const [id,delta]=b.dataset.bunkerPreviewStep.split(':');bunkerPreviewStep28(id,Number(delta));render()}return}
  if(b.hasAttribute('data-bunker-preview-reset')){bunkerPreviewReset28();render();return}
  if(b.hasAttribute('data-bunker-upcoming-select')){if(page==='bunker'&&activeBunkerFloor===2&&bunkerUpcomingSelect282(b.dataset.bunkerUpcomingSelect)){render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});}return}
+ if(b.hasAttribute('data-hydro-upgrade38')){bunkerHydroUpgrade38(Number(b.getAttribute('data-hydro-upgrade38')));return}
+ if(b.hasAttribute('data-hydro-collect38')){bunkerHydroCollect38();return}
  if(b.hasAttribute('data-bunker-power37')){bunkerPowerUpgrade37(Number(b.getAttribute('data-bunker-power37')));return}
  if(b.hasAttribute('data-bunker-upcoming-level')){if(page==='bunker'&&activeBunkerFloor===2){const [id,level]=b.dataset.bunkerUpcomingLevel.split(':');if(bunkerUpcomingSet282(id,Number(level)))render();}return}
  if(b.hasAttribute('data-bunker-floor')){const floor=Number(b.dataset.bunkerFloor);if(floor===1||floor===2){activeBunkerFloor=floor;message='';render()}return}if(b.dataset.bunkerRoom&&BUNKER_ROOMS[b.dataset.bunkerRoom]){activeBunkerRoom=b.dataset.bunkerRoom;message='';render();document.getElementById('b28-room-detail')?.scrollIntoView({block:'start'});return;}if(b.dataset.roomTestLevel){if(!b.closest('.ashen-281-v8-bunker-lab'))return;const [id,level]=b.dataset.roomTestLevel.split(':');if(!BUNKER_ROOMS[id]||![1,2,3,4,5].includes(Number(level)))return;roomTestSet(id,Number(level));return}if(b.dataset.roomUpgrade){roomUpgrade(b.dataset.roomUpgrade);return}if(b.dataset.roomDowngrade){return}if(b.dataset.action==='hideout-reset'){if(confirm('Przywrócić początkowe wyposażenie i oświetlenie kryjówki?')){state.hideout=hideoutDefault();message='Przywrócono podstawowy wygląd schronu.';save();render()}return}if(b.dataset.page){if(!state.created||state.storyOrigin&&!state.storyIntroSeen||!tutorialPageAllowed(b.dataset.page))return;arenaReportOpen=null;ashenTourDeferred=null;setPage(b.dataset.page);if(b.dataset.workshopSelect)workshopUid=b.dataset.workshopSelect;message='';render();
@@ -7901,7 +7975,7 @@ document.addEventListener('keydown',event=>{
  document.querySelectorAll('.ashen-preset-tile').forEach(el=>{el.classList.remove('is-open');el.querySelector('.ashen-preset-trigger')?.setAttribute('aria-expanded','false')});
  document.querySelectorAll('.ashen-preset-trigger')[index]?.focus({preventScroll:true});
 });
-document.addEventListener('click',act);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&arenaReportOpen!==null){arenaReportOpen=null;render();showStoryPending()} });if(!state.created)setPage('character');render();setInterval(()=>{updateZoneResonator();let prev=state.mission?.id;sync();if(prev&&!state.mission){if(page!=='missions')message='Wyprawa zakończona. Raport i znaleziska czekają w zakładce Wyprawy.';render();}else{let c=$('countdown');if(c&&state.mission)c.textContent=Math.max(0,Math.ceil((state.mission.ends-Date.now())/1000))+' s';let f=$('mission-progress-fill');if(f&&state.mission){const loc=locations.find(l=>l.id===state.mission.id)||locations[0];const duration=state.mission.durationMs||travelSeconds(loc)*1000;f.style.width=Math.max(0,Math.min(100,100*(1-(state.mission.ends-Date.now())/duration)))+'%'}}},1000);
+document.addEventListener('click',act);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&arenaReportOpen!==null){arenaReportOpen=null;render();showStoryPending()} });if(!state.created)setPage('character');render();setInterval(()=>{bunkerHydroRefresh38();updateZoneResonator();let prev=state.mission?.id;sync();if(prev&&!state.mission){if(page!=='missions')message='Wyprawa zakończona. Raport i znaleziska czekają w zakładce Wyprawy.';render();}else{let c=$('countdown');if(c&&state.mission)c.textContent=Math.max(0,Math.ceil((state.mission.ends-Date.now())/1000))+' s';let f=$('mission-progress-fill');if(f&&state.mission){const loc=locations.find(l=>l.id===state.mission.id)||locations[0];const duration=state.mission.durationMs||travelSeconds(loc)*1000;f.style.width=Math.max(0,Math.min(100,100*(1-(state.mission.ends-Date.now())/duration)))+'%'}}},1000);
 // Build 281 V60: actual tooltip dimensions, viewport-aware vertical placement,
 // and touch/focus parity. Only presentation changes; no state/save mutations.
 function positionPremiumTooltip(target){

@@ -36,7 +36,7 @@ sandbox.locked=true;const locked=JSON.stringify(st);sandbox.acquireVehicle('foot
 assert.doesNotMatch(src,/function selectVehicleStage|function vehicleStageControls|data-vehicle-stage/);
 const css=fs.readFileSync(path.join(__dirname,'../test-build281/css/transport-v34.css'),'utf8'),index=fs.readFileSync(path.join(__dirname,'../test-build281/index.html'),'utf8');
 for(const name of ['normal','hover','pressed','disabled','selected'])assert.ok(css.includes('buttons-v121/'+name+'.webp'));
-assert.ok(index.includes('transport-v34.css?v=281-v34-1"'));assert.ok(/game\.js\?v=281-v(?:34-1|36|37)"/.test(index));
+assert.ok(index.includes('transport-v34.css?v=281-v34-1"'));assert.ok(/game\.js\?v=281-v(?:34-1|36|37|38)"/.test(index));
 // V34.1: czytelne premie, porównanie bez modyfikacji i bez ujawniania etapu.
 assert.match(html,/t34-bonus-summary/);assert.match(html,/Złom<\/span><strong>\+15%/);assert.match(html,/Pancerz na wyprawie<\/span><strong>\+6/);
 assert.match(html,/naliczane są kolejno od pozostałego czasu/);assert.match(html,/Garaż w Kryjówce/);
