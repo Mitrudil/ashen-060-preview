@@ -1,0 +1,15 @@
+.b39-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.b39-tabs button[aria-pressed=true]{border-color:#d6b574;color:#f6d69d;background:#423725}
+.b39-family{border:1px solid #625746;border-radius:6px;padding:12px;margin:9px 0;background:#171f22}
+.b39-family summary{cursor:pointer;color:#e3c28e;font-weight:700;display:flex;justify-content:space-between}
+.b39-catalog,.b39-compare,.b39-sim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.b39-discovered,.b39-unknown{display:flex;align-items:center;text-align:left;gap:10px;padding:10px;border:1px solid #5e5140;border-radius:5px;background:#22282a;color:#ddd;min-width:0}
+.b39-discovered img{width:48px;height:48px;object-fit:contain;flex:0 0 48px}
+.b39-discovered span{min-width:0;display:grid;gap:3px}
+.b39-discovered small,.b39-compare small{color:#aab8bc}
+.b39-unknown{background:#121719;color:#9aa0a0;min-height:64px}
+.b39-unknown span{font-size:26px;color:#798082}
+.b39-sim label{display:grid;gap:4px;font-size:12px;min-width:0}
+.b39-sim select{width:100%;min-width:0;background:#141e22;color:#e1d7c6;padding:8px;border:1px solid #697271;border-radius:4px}
+.b39-compare>div{background:#10191c;padding:10px;border-radius:4px}
+@media(max-width:650px){.b39-catalog,.b39-sim,.b39-compare{grid-template-columns:1fr}}

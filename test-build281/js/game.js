@@ -5284,7 +5284,7 @@ function artifactStockDetail(uid,snapshot=null){
   const unit=op==='percent'||op==='conditional'?'%':op==='percentage_points'?' p.p.':'';
   return '<tr><th scope="row">'+escape(e.slot_category)+'</th><td>'+escape(labels[key]||e.key)+'</td><td class="good">'+(value>0?'+':'')+fmt(value)+unit+'</td><td>'+escape(artifactCondition218(e)|| (passive?'Premia stała':'Efekt katalogowy · testowy'))+'</td></tr>';
  }).join('');
- const facts=[['Rodzina',family],['Moc',power+'/6'],['Status',snapshot?'Zapis w raporcie':a.socketItemUid?(worn?'Osadzony · aktywne wyposażenie':'Osadzony'):'Wolny'],['Źródło',snapshot?'Strefa Anomalii':a.zoneRewardId?'Strefa Anomalii':a.test?'Egzemplarz testowy':'Magazyn artefaktów']].map(([k,v])=>'<div class="detail-stat ashen-v34-stat-card"><span>'+escape(k)+'</span><strong>'+escape(v)+'</strong></div>').join('');
+ const facts=[['Rodzina',family],['Moc',power+'/6'],['Status',snapshot?.catalogRecord?'Rekord odkrycia':snapshot?'Zapis w raporcie':a.socketItemUid?(worn?'Osadzony · aktywne wyposażenie':'Osadzony'):'Wolny'],['Źródło',snapshot?.catalogRecord?'Laboratorium Anomalii':snapshot?'Strefa Anomalii':a.zoneRewardId?'Strefa Anomalii':a.test?'Egzemplarz testowy':'Magazyn artefaktów']].map(([k,v])=>'<div class="detail-stat ashen-v34-stat-card"><span>'+escape(k)+'</span><strong>'+escape(v)+'</strong></div>').join('');
  const bonuses=arr=>Array.isArray(arr)?arr.map(v=>escape(v.stat)+' +'+escape(String(v.value))+escape(v.unit||'')).join(' · '):'Brak danych';
  return '<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal ashen-artifact-stock-modal" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">Artefakt · '+escape(family)+'</div><h2 id="ashen-item-title">'+escape(name)+'</h2><div class="ashen-item-modal-grid"><div class="ashen-item-art">'+(artifactArtDescription(name)?artifactArtMarkup(name,'large'):'<div class="ashen-artifact-stock-placeholder" aria-label="Brak ilustracji archiwalnego artefaktu">✧</div>')+'</div><div class="ashen-item-facts"><section class="ashen-v34-item-section"><h3 class="ashen-v34-item-title">Najważniejsze parametry</h3><div class="ashen-v34-item-stats">'+facts+'</div></section>'+(artifactArtDescription(name)?'<p class="ashen-artifact-flavor">'+escape(artifactArtDescription(name))+'</p>':'')+(snapshot?'':artifactStockSocketActions(a,mounted))+'</div></div><section class="ashen-item-compare"><h3>Efekty w zależności od wyposażenia</h3>'+(effectRows?'<div class="ashen-compare-table-wrap"><table class="ashen-compare-table"><thead><tr><th>Slot</th><th>Efekt</th><th>Wartość</th><th>Warunek / status</th></tr></thead><tbody>'+effectRows+'</tbody></table></div><p class="small muted">Premie stałe uwzględniają moc egzemplarza według aktualnego kalkulatora. Pozostałe efekty są danymi katalogowymi, nie gwarancją aktywnej premii we wszystkich trybach.</p>':'<p class="muted">Brak zgodnych efektów w katalogu 0.6.</p>')+'</section><section class="ashen-item-compare"><h3>Rezonans · '+escape(family)+'</h3><p>Osadzone w założonym wyposażeniu: <strong>'+count+'/6</strong> · '+(count>=6?'Rezonans pełny':count>=3?'Rezonans podstawowy':'Brak aktywnego rezonansu')+'</p>'+(plan?'<p>'+escape(plan.description)+'</p>':'')+(numeric?'<p>Próg 3/6: '+bonuses(numeric.at3)+'</p><p>Próg 6/6: '+bonuses(numeric.at6)+'</p>':'')+'<p class="small muted">Progi nie sumują się. Liczą się maksymalnie sześć najmocniejszych osadzonych egzemplarzy tej rodziny, także identycznych. Premie rezonansu: wartości bazowe, testowy PvE 0.6.</p></section><div class="actions ashen-modal-equip-actions"><button data-item-close>Zamknij</button></div></div></div>';
 }
@@ -5292,7 +5292,7 @@ function artifactStockDetail(uid,snapshot=null){
 function itemDetailContent(){if(!openItemDetail)return '';
  if(openItemDetail.kind==='socket-picker-item'||openItemDetail.kind==='socket-picker-artifact')return socketPickerModal(openItemDetail);
  if(openItemDetail.kind==='artifact-stock')return artifactStockDetail(openItemDetail.id);
- if(openItemDetail.kind==='zone-artifact-report')return artifactStockDetail(null,openItemDetail.snapshot);
+ if(openItemDetail.kind==='zone-artifact-report'||openItemDetail.kind==='lab-catalog')return artifactStockDetail(null,openItemDetail.snapshot);
  const merchantPreview=openItemDetail.kind==='merchant';
  if(merchantPreview&&!merchantOfferForAction32(openItemDetail.shop,openItemDetail.key,openItemDetail.stamp)){openItemDetail=null;return ''}
  const preview=merchantPreview?ashenMerchantPreviewInstance(openItemDetail.shop,openItemDetail.key):null;
@@ -6769,9 +6769,15 @@ const HYDRO_COST38=[
  {level:60,credits:17000,scrap:5000,czesci:540,elektronika:360,schematics:2}
 ];
 function validBunkerII38(b){
- if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).some(k=>!['power','hydroponics'].includes(k))||!Number.isInteger(b.power)||b.power<0||b.power>5)return false;
- const h=b.hydroponics;if(h===undefined)return true;
+ if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).some(k=>!['power','hydroponics','anomalyLab'].includes(k))||!Number.isInteger(b.power)||b.power<0||b.power>5)return false;
+ const l=b.anomalyLab;
+ if(l!==undefined&&(!l||typeof l!=='object'||Array.isArray(l)||Object.keys(l).length!==1||!Number.isInteger(l.level)||l.level<1||l.level>2))return false;
+ const h=b.hydroponics;if((l?.level||0)+(h?.level||0)>b.power*5)return false;
+ if(h===undefined)return true;
  return !!h&&typeof h==='object'&&!Array.isArray(h)&&Object.keys(h).every(k=>['level','at','buffer'].includes(k))&&Number.isInteger(h.level)&&h.level>=1&&h.level<=5&&h.level<=b.power*5&&Number.isSafeInteger(h.at)&&h.at>=0&&!!h.buffer&&typeof h.buffer==='object'&&!Array.isArray(h.buffer)&&Object.keys(h.buffer).length===3&&HYDRO_KEYS38.every((k,i)=>Number.isSafeInteger(h.buffer[k])&&h.buffer[k]>=0&&h.buffer[k]<=3*HYDRO_DAY38*HYDRO_RATES38[h.level][i]);
+}
+function validLabDiscoveries39(r){
+ return !!r&&typeof r==='object'&&!Array.isArray(r)&&Object.keys(r).length<=48&&Object.entries(r).every(([k,v])=>k.length>0&&k.length<=100&&!['__proto__','constructor','prototype'].includes(k)&&!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===2&&Number.isInteger(v.power)&&v.power>=1&&v.power<=6&&(v.firstAt===null||Number.isSafeInteger(v.firstAt)&&v.firstAt>0&&v.firstAt<=8640000000000000));
 }
 function bunkerHydroLevel38(){return validBunkerII38(state.bunkerII)?state.bunkerII.hydroponics?.level||0:0;}
 function bunkerHydroAt38(now=Date.now()){
@@ -6827,11 +6833,112 @@ function bunkerHydroRefresh38(){
  document.querySelectorAll('[data-hydro-stock38]').forEach(el=>{const k=el.getAttribute('data-hydro-stock38'),i=HYDRO_KEYS38.indexOf(k);if(i>=0)el.textContent=counts[k]+' / '+3*HYDRO_RATES38[h.level][i];});
  button.disabled=!bunkerHydroContext38()||!HYDRO_KEYS38.some(k=>counts[k]>0)||!bunkerHydroStockOK38(counts);
 }
+// Laboratory: discovered catalogue and read-only simulation of real owned tokens.
+const LAB_COST39=[
+ {level:0,credits:1500,scrap:500,czesci:75,elektronika:80},
+ {level:30,credits:3500,scrap:1200,czesci:150,elektronika:160}
+];
+let labView39='catalog',labOwner39=null,labPlan39=null;
+const labOpenFamilies39=new Set();
+function labCatalog39(){
+ return [...new Map((window.Ashen060Catalog?.artifact_effects||[]).map(e=>[e.artifact,e.family])).entries()];
+}
+function labPower39(x){return Number.isInteger(x)&&x>=1&&x<=6?x:1;}
+function labRemember39(records,name,power,at=null){
+ const canonical=artifactCatalogName(name);if(!canonical)return records;
+ const old=Object.hasOwn(records,canonical)?records[canonical]:null;
+ const date=Number.isSafeInteger(at)&&at>0?at:null;
+ const firstAt=old?old.firstAt===null?null:date===null?old.firstAt:Math.min(old.firstAt,date):date;
+ return {...records,[canonical]:{power:Math.max(old?.power||0,labPower39(power)),firstAt}};
+}
+function labDiscoveries39(){
+ let r=Object.fromEntries(Object.entries(state.artifactDiscoveries39||{}).filter(([k,v])=>artifactCatalogName(k)===k&&v&&Number.isInteger(v.power)&&v.power>=1&&v.power<=6));
+ for(const a of state.artifactStock||[])if(a&&!a.archived&&artifactCatalogName(a.name)){
+  const name=artifactCatalogName(a.name);
+  // A known date in the ledger survives later observations of the same stock.
+  const at=Number.isSafeInteger(a.discoveredAt)?a.discoveredAt:(r[name]?.firstAt??null);
+  r=labRemember39(r,name,a.powerTier,at);
+ }
+ for(const s of Object.values(state.zoneStoryReports||{}))if(s?.rewardClaimed&&!s.testMode&&s.reward?.artifactName)r=labRemember39(r,s.reward.artifactName,s.reward.powerTier,s.finishedAt);
+ return r;
+}
+function labContext39(){return bunkerHydroContext38();}
+function labCost39(n){return Object.entries(LAB_COST39[n-1]||{}).filter(([k])=>k!=='level');}
+function labAllowed39(n){
+ const b=bunkerIIStatus37(),cfg=LAB_COST39[n-1];
+ return labContext39()&&Number.isInteger(n)&&n===b.anomalyLab+1&&!!cfg&&b.free>=1&&state.level>=cfg.level&&labCost39(n).every(([k,v])=>Number.isFinite(bunkerPowerStock37(k))&&bunkerPowerStock37(k)>=v);
+}
+function labUpgrade39(n){
+ if(!labAllowed39(n))return false;
+ const owner=state,cost=labCost39(n);
+ if(!confirm((n===1?'Zbudować Laboratorium Anomalii?':'Rozbudować Laboratorium do poziomu '+n+'?')+'\nKoszt: '+cost.map(([k,v])=>BUNKER_POWER_LABEL37[k]+' '+v).join(' · ')+'\nMoc: '+n))return false;
+ if(owner!==state||!labAllowed39(n))return false;
+ const old=state.bunkerII,materials=state.materials,records=state.artifactDiscoveries39,stocks=Object.fromEntries(cost.map(([k])=>[k,bunkerPowerStock37(k)]));
+ const discoveries=labDiscoveries39();
+ state.materials={...materials};
+ for(const [k,v] of cost){if(['czesci','elektronika'].includes(k))state.materials[k]-=v;else state[k]-=v;}
+ state.bunkerII={...old,anomalyLab:{level:n}};
+ state.artifactDiscoveries39=discoveries;
+ let ok=false;try{ok=save()===true;}catch{}
+ if(!ok){state.bunkerII=old;state.materials=materials;for(const [k] of cost)if(!['czesci','elektronika'].includes(k))state[k]=stocks[k];if(records===undefined)delete state.artifactDiscoveries39;else state.artifactDiscoveries39=records;message='Nie udało się zapisać Laboratorium. Cofnięto rozbudowę i koszty.';render();return false;}
+ message='Laboratorium Anomalii · poziom '+n+'/5.';render();return true;
+}
+function labCatalogueHtml39(){
+ const entries=labCatalog39(),r=labDiscoveries39(),families=[...new Set(entries.map(x=>x[1]))],stock=state.artifactStock||[];
+ return '<h4>Katalog odkryć · '+entries.filter(([n])=>r[n]).length+' / '+entries.length+'</h4><p class="small muted">Odkrywaj artefakty w Strefie Anomalii. Nieznane sygnatury pozostają ukryte. Rekord mocy to najwyższa odnotowana moc danego typu.</p>'+families.map(f=>{
+  const list=entries.filter(x=>x[1]===f),known=list.filter(([n])=>r[n]),unknown=list.length-known.length;
+  return '<details class="b39-family" data-lab-family39="'+escape(f)+'" '+(labOpenFamilies39.has(f)?'open':'')+'><summary>'+escape(f)+' <b>'+known.length+'/'+list.length+'</b></summary><div class="b39-catalog">'+known.map(([n])=>{
+   const d=r[n],qty=stock.filter(a=>!a.archived&&artifactCatalogName(a.name)===n).length;
+   return '<button class="b39-discovered" data-lab-catalog39="'+escape(n)+'">'+artifactArtMarkup(n,'small')+'<span><strong>'+escape(n)+'</strong><small>Rekord '+d.power+'/6 · posiadane '+qty+'</small><small>'+ (d.firstAt?new Date(d.firstAt).toLocaleDateString('pl-PL'):'Data odkrycia nieznana')+'</small></span></button>';
+  }).join('')+Array.from({length:unknown},()=>'<div class="b39-unknown"><span aria-hidden="true">?</span> Nieodkryty artefakt</div>').join('')+'</div></details>';
+ }).join('');
+}
+function labPlanData39(){
+ const sources=equippedArtifactSources(),real=new Set(sources.map(x=>x.uid)),slots=[],seen=new Set();
+ const stock=(state.artifactStock||[]).filter(a=>a&&typeof a.uid==='string'&&!a.archived&&artifactCatalogName(a.name));
+ const backlinks=new Set((state.inventory||[]).flatMap(a=>Array.isArray(a?.socketArtifactUids)?a.socketArtifactUids:[]));
+ const tokens=stock.filter(a=>real.has(a.uid)||(!a.socketItemUid&&!backlinks.has(a.uid)));
+ const counts=new Map();for(const t of stock)counts.set(t.uid,(counts.get(t.uid)||0)+1);
+ const unique=tokens.filter(a=>counts.get(a.uid)===1);
+ for(const [slot,uid] of Object.entries(state.equip||{})){
+  if(!uid||seen.has(uid))continue;seen.add(uid);
+  const a=instance(uid);if(!a||!Number.isInteger(a.socketCapacity)||a.socketCapacity<1||a.socketCapacity>3)continue;
+  const choices=window.Ashen060EquipmentPreview?.artifactChoices(window.Ashen060Catalog,slot,window.Ashen060Bonuses)||[];
+  for(let i=0;i<a.socketCapacity;i++)slots.push({slot,item:statsOf(a)?.name||a.id,index:i,initial:real.has(a.socketArtifactUids?.[i])?a.socketArtifactUids[i]:'',allowed:choices.map(x=>x.name)});
+ }
+ const signature=JSON.stringify([state.equip,slots,unique.map(a=>[a.uid,a.name,a.powerTier,a.socketItemUid])]);
+ if(labOwner39!==state||labPlan39?.signature!==signature){labOwner39=state;labPlan39={signature,assign:slots.map(s=>s.initial)};}
+ return {slots,tokens:unique,sources,assign:labPlan39.assign};
+}
+function labAssign39(index,uid){
+ if(!labContext39()||bunkerIIStatus37().anomalyLab<2)return false;
+ const p=labPlanData39(),slot=p.slots[index],token=p.tokens.find(x=>x.uid===uid);
+ if(!Number.isInteger(index)||!slot||uid&&(!token||!slot.allowed.includes(artifactCatalogName(token.name))||p.assign.some((x,i)=>i!==index&&x===uid)))return false;
+ p.assign[index]=uid;return true;
+}
+function labSimHtml39(){
+ const p=labPlanData39(),before=artifactResonanceOfEquipped(p.sources),after=artifactResonanceOfEquipped(p.assign.flatMap((uid,i)=>{const a=p.tokens.find(t=>t.uid===uid);return a?[{uid,name:artifactCatalogName(a.name),powerTier:labPower39(a.powerTier),slot:p.slots[i].slot}]:[]}));
+ const groups=[...new Set([...before,...after].map(g=>g.family))];
+ const display=g=>!g?'0/6 · nieaktywny':g.count+'/6 · '+(g.active?'aktywny '+g.active+'/6':'nieaktywny')+' · średnia moc '+g.averagePower.toLocaleString('pl-PL',{maximumFractionDigits:2})+'/6'+(g.active?'<div class="ashen-281-v5-effect-chips">'+artifactResonanceBonusChips(g.active===6?g.cfg?.at6:g.cfg?.at3,'active',g.averagePower)+'</div>':'');
+ return '<h4>Symulacja rezonansu</h4><p class="small muted">Tylko posiadane egzemplarze i gniazda aktualnie założonych przedmiotów. Usuń artefakt z wirtualnego gniazda, aby umieścić go w innym. Zapis, zasoby i wyposażenie nie zmienią się.</p><button data-lab-reset39>Przywróć rzeczywiste osadzenie</button><div class="b39-sim">'+p.slots.map((s,i)=>'<label><span>'+escape(slotName(s.slot))+' · '+escape(s.item)+' · gniazdo '+(s.index+1)+'</span><select data-lab-sim39="'+i+'"><option value="">Puste</option>'+p.tokens.filter(a=>s.allowed.includes(artifactCatalogName(a.name))&& !p.assign.some((x,j)=>j!==i&&x===a.uid)).map(a=>'<option value="'+escape(a.uid)+'" '+(p.assign[i]===a.uid?'selected':'')+'>'+escape(a.name)+' · moc '+labPower39(a.powerTier)+'/6 · '+escape(a.uid.slice(-8))+'</option>').join('')+'</select></label>').join('')+'</div>'+(p.slots.length?'':'<p class="notice">Brak gniazd w aktualnie założonym wyposażeniu.</p>')+'<h4>Porównanie rezonansu</h4><p class="small muted">Liczy się sześć najmocniejszych egzemplarzy z rodziny, również identycznych. Próg 6/6 zastępuje 3/6. Pokazane premie dotyczą lokalnego PvE.</p>'+groups.map(f=>'<div class="b39-family"><strong>'+escape(f)+'</strong><div class="b39-compare"><div><small>Obecnie</small><div>'+display(before.find(g=>g.family===f))+'</div></div><div><small>Symulacja</small><div>'+display(after.find(g=>g.family===f))+'</div></div></div></div>').join('')+(groups.length?'':'<p class="muted">Brak artefaktów w porównaniu.</p>');
+}
+function labPanel39(b){
+ if(!b.open||!b.power)return '<p class="notice">Najpierw odblokuj poziom II i zbuduj Elektrownię.</p>';
+ if(!validBunkerII38(state.bunkerII))return '<p class="notice">Nieprawidłowy zapis poziomu II.</p>';
+ const lv=b.anomalyLab;
+ if(labOwner39!==state){labOwner39=state;labView39='catalog';labPlan39=null;labOpenFamilies39.clear();}
+ if(lv<2)labView39='catalog';
+ const tabs=lv?'<div class="b39-tabs"><button data-lab-view39="catalog" aria-pressed="'+(labView39==='catalog')+'">Katalog odkryć</button>'+(lv>=2?'<button data-lab-view39="sim" aria-pressed="'+(labView39==='sim')+'">Symulacja rezonansu</button>':'')+'</div>'+ (labView39==='sim'?labSimHtml39():labCatalogueHtml39()):'';
+ if(lv>=2)return tabs+'<p class="notice">Kolejny poziom: odzysk Esencji Anomalii i strojenie Rezonatora (w przygotowaniu).</p>';
+ const next=lv+1,cfg=LAB_COST39[lv],cost=labCost39(next);
+ return tabs+'<div class="b37-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Laboratorium')+' · '+next+'/5</h4><p>Moc: '+lv+' → <strong>'+next+'</strong> · wolne: '+b.free+'</p><p>'+ (next===1?'Katalog odkryć artefaktów':'Bezpłatna symulacja rezonansu')+'</p>'+(cfg.level?'<p class="'+(state.level>=cfg.level?'good':'muted')+'">Poziom postaci: '+state.level+' / '+cfg.level+'</p>':'')+'<div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v.toLocaleString('pl-PL')+' / '+(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')+'</strong></div>').join('')+'<button class="b37-build" data-lab-upgrade39="'+next+'" '+(labAllowed39(next)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+next:'Zbuduj Laboratorium')+'</button></div>';
+}
+
 function bunkerIIStatus37(){
  const n=state.bunkerII?.power,power=Number.isInteger(n)&&n>=0&&n<=5?n:0;
  const ready=Object.keys(BUNKER_ROOMS).filter(id=>roomLevel(id)>=3).length;
- const hydroponics=bunkerHydroLevel38();
- return {ready,open:!!state.created&&(ready===6||power>0),power,hydroponics,capacity:power*5,used:hydroponics,free:power*5-hydroponics};
+ const hydroponics=bunkerHydroLevel38(),anomalyLab=validBunkerII38(state.bunkerII)?state.bunkerII.anomalyLab?.level||0:0,used=hydroponics+anomalyLab;
+ return {ready,open:!!state.created&&(ready===6||power>0),power,hydroponics,anomalyLab,capacity:power*5,used,free:power*5-used};
 }
 function bunkerPowerStock37(k){return ['czesci','elektronika'].includes(k)?state.materials?.[k]:state[k];}
 function bunkerPowerCost37(target){return Object.entries(BUNKER_POWER_COST37[target-1]||{}).filter(([k])=>k!=='level');}
@@ -6865,9 +6972,9 @@ function bunkerPowerPanel37(b){
 }
 function bunkerActualII37(){
  const b=bunkerIIStatus37(),rooms=BUNKER_UPCOMING_ROOMS,selected=rooms.find(r=>r.id===bunkerUpcomingSelected282);
- const cards=rooms.map(room=>{const lv=room.id==='power'?b.power:room.id==='hydroponics'?b.hydroponics:0,built=lv>0;return `<button type="button" class="bunker-module ashen-v145-plain ${built?'':'b30-locked-room'} ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,built?lv:1)}<span class="b28-room-caption"><strong>${room.name}</strong><span>${built?'Poziom '+lv+'/5':(room.id==='power'&&b.open||room.id==='hydroponics'&&b.power>0)?'Do zbudowania':'Nieodblokowane'}</span></span></button>`}).join('');
- const detailLevel=selected?.id==='power'?b.power:selected?.id==='hydroponics'?b.hydroponics:0;
- const details=selected? `<div class="bunker-focused b28-focused ${detailLevel?'':'b37-locked-detail'}" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button></div>${bunkerUpcomingImage282(selected,Math.max(1,detailLevel))}<p class="bunker-room-description">${selected.detail}</p>${selected.id==='power'?bunkerPowerPanel37(b):selected.id==='hydroponics'?bunkerHydroPanel38(b):'<p class="notice">Moduł w przygotowaniu. Nie można go jeszcze budować.</p>'}</div>`:'';
+ const cards=rooms.map(room=>{const lv=room.id==='power'?b.power:room.id==='hydroponics'?b.hydroponics:room.id==='anomalyLab'?b.anomalyLab:0,built=lv>0;return `<button type="button" class="bunker-module ashen-v145-plain ${built?'':'b30-locked-room'} ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,built?lv:1)}<span class="b28-room-caption"><strong>${room.name}</strong><span>${built?'Poziom '+lv+'/5':(room.id==='power'&&b.open||['hydroponics','anomalyLab'].includes(room.id)&&b.power>0)?'Do zbudowania':'Nieodblokowane'}</span></span></button>`}).join('');
+ const detailLevel=selected?.id==='power'?b.power:selected?.id==='hydroponics'?b.hydroponics:selected?.id==='anomalyLab'?b.anomalyLab:0;
+ const details=selected? `<div class="bunker-focused b28-focused ${detailLevel?'':'b37-locked-detail'}" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button></div>${bunkerUpcomingImage282(selected,Math.max(1,detailLevel))}<p class="bunker-room-description">${selected.detail}</p>${selected.id==='power'?bunkerPowerPanel37(b):selected.id==='hydroponics'?bunkerHydroPanel38(b):selected.id==='anomalyLab'?labPanel39(b):'<p class="notice">Moduł w przygotowaniu. Nie można go jeszcze budować.</p>'}</div>`:'';
  return `<div class="bunker-overview bunker-level-two" id="b30-room-grid"><div class="hideout-title"><h3>Pomieszczenia poziomu II</h3><span class="b28-count">${b.open?'Odblokowany':'Zablokowany'}</span></div>${b.open?`<div class="b37-power-grid"><div><small>Moc Elektrowni</small><strong>${b.capacity}</strong></div><div><small>Wykorzystana moc</small><strong>${b.used}</strong></div><div><small>Wolna moc</small><strong>${b.free}</strong></div></div><p class="small muted">Każdy poziom działającego modułu zajmuje 1 jednostkę mocy. Elektrownia nie zużywa paliwa ani zasobów na utrzymanie.</p>`:`<div class="notice">Odblokowanie poziomu II: wszystkie pomieszczenia poziomu I na co najmniej 3/5 · ${b.ready}/6</div><div class="b37-requirements">${Object.entries(BUNKER_ROOMS).map(([id,r])=>`<div class="${roomLevel(id)>=3?'good':'muted'}">${roomLevel(id)>=3?'✓':'✕'} ${r.name} · ${roomLevel(id)}/5</div>`).join('')}</div>`}<div class="bunker-cutaway">${cards}</div></div>${details}`;
 }
 function bunkerUpcomingOverview(){
@@ -6930,6 +7037,7 @@ function validImport(raw){
  if(raw.materials!==undefined){if(!raw.materials||typeof raw.materials!=='object'||Array.isArray(raw.materials))throw Error('Nieprawidłowe materiały.');for(const v of Object.values(raw.materials)){if(!Number.isFinite(v)||v<0||v>1e12)throw Error('Nieprawidłowe ilości materiałów.');}}
  if(raw.hideout!==undefined&&(!raw.hideout||typeof raw.hideout!=='object'||Array.isArray(raw.hideout)))throw Error('Nieprawidłowe dane kryjówki.');
  if(raw.bunkerII!==undefined&&!validBunkerII38(raw.bunkerII))throw Error('Nieprawidłowe dane poziomu II kryjówki.');
+ if(raw.artifactDiscoveries39!==undefined&&!validLabDiscoveries39(raw.artifactDiscoveries39))throw Error('Nieprawidłowy katalog odkryć.');
  const json=JSON.stringify(raw);if(json.length>5*1024*1024)throw Error('Plik zapisu jest zbyt duży.');
  return raw;
 }
@@ -7245,6 +7353,7 @@ document.addEventListener('keydown',event=>{
 });
 
 function render(){
+if(page==='bunker'&&document.querySelector('[data-lab-family39]')){labOpenFamilies39.clear();document.querySelectorAll('[data-lab-family39][open]').forEach(x=>labOpenFamilies39.add(x.dataset.labFamily39));}
 const workshopScroll29=page==='workshop'?document.querySelector('[data-workshop-list]')?.scrollTop:null;
 const zonePrevious=document.querySelector('.zone-v23-screen');
 if(page!=='zone'&&zonePrevious?.querySelector('.v10-zone-result')){try{zoneDismissReport()}catch(err){console.warn('ASHEN: nie udało się zamknąć raportu Strefy.',err)}}
@@ -7560,7 +7669,8 @@ function zone244Claim(session){
    const canonical=artifactCatalogName(reward.artifactName);
    if(!canonical)throw Error('Nieznany artefakt z nagrody Strefy.');
    const uid='zone244-reward:'+id;
-   if(!stock.some(x=>x.uid===uid))stock.push({uid,name:canonical,powerTier:window.AshenZone106Power?.tier(reward.powerTier)||1,socketItemUid:null,zoneRewardId:id});
+   if(!stock.some(x=>x.uid===uid))stock.push({uid,name:canonical,powerTier:window.AshenZone106Power?.tier(reward.powerTier)||1,socketItemUid:null,zoneRewardId:id,...(Number.isSafeInteger(session.finishedAt)&&session.finishedAt>0?{discoveredAt:session.finishedAt}:{})});
+   state.artifactDiscoveries39=labRemember39(labDiscoveries39(),canonical,reward.powerTier,session.finishedAt);
   }
   state.scrap=Math.max(0,Number(state.scrap)||0)+Math.max(0,Math.floor(Number(reward.scrap)||0));
   if(reward.lootVersion===246){
@@ -7775,6 +7885,10 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(b.hasAttribute('data-bunker-upcoming-select')){if(page==='bunker'&&activeBunkerFloor===2&&bunkerUpcomingSelect282(b.dataset.bunkerUpcomingSelect)){render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});}return}
  if(b.hasAttribute('data-hydro-upgrade38')){bunkerHydroUpgrade38(Number(b.getAttribute('data-hydro-upgrade38')));return}
  if(b.hasAttribute('data-hydro-collect38')){bunkerHydroCollect38();return}
+ if(b.hasAttribute('data-lab-upgrade39')){labUpgrade39(Number(b.dataset.labUpgrade39));return}
+ if(b.hasAttribute('data-lab-view39')&&labContext39()&&bunkerIIStatus37().anomalyLab){labOwner39=state;labView39=b.dataset.labView39==='sim'&&bunkerIIStatus37().anomalyLab>=2?'sim':'catalog';render();return}
+ if(b.hasAttribute('data-lab-reset39')&&labContext39()){labPlan39=null;render();return}
+ if(b.hasAttribute('data-lab-catalog39')&&labContext39()&&bunkerIIStatus37().anomalyLab){const name=artifactCatalogName(b.dataset.labCatalog39),d=labDiscoveries39()[name];if(name&&d){openItemDetail={kind:'lab-catalog',snapshot:{name,powerTier:d.power,catalogRecord:true}};render();}return}
  if(b.hasAttribute('data-bunker-power37')){bunkerPowerUpgrade37(Number(b.getAttribute('data-bunker-power37')));return}
  if(b.hasAttribute('data-bunker-upcoming-level')){if(page==='bunker'&&activeBunkerFloor===2){const [id,level]=b.dataset.bunkerUpcomingLevel.split(':');if(bunkerUpcomingSet282(id,Number(level)))render();}return}
  if(b.hasAttribute('data-bunker-floor')){const floor=Number(b.dataset.bunkerFloor);if(floor===1||floor===2){activeBunkerFloor=floor;message='';render()}return}if(b.dataset.bunkerRoom&&BUNKER_ROOMS[b.dataset.bunkerRoom]){activeBunkerRoom=b.dataset.bunkerRoom;message='';render();document.getElementById('b28-room-detail')?.scrollIntoView({block:'start'});return;}if(b.dataset.roomTestLevel){if(!b.closest('.ashen-281-v8-bunker-lab'))return;const [id,level]=b.dataset.roomTestLevel.split(':');if(!BUNKER_ROOMS[id]||![1,2,3,4,5].includes(Number(level)))return;roomTestSet(id,Number(level));return}if(b.dataset.roomUpgrade){roomUpgrade(b.dataset.roomUpgrade);return}if(b.dataset.roomDowngrade){return}if(b.dataset.action==='hideout-reset'){if(confirm('Przywrócić początkowe wyposażenie i oświetlenie kryjówki?')){state.hideout=hideoutDefault();message='Przywrócono podstawowy wygląd schronu.';save();render()}return}if(b.dataset.page){if(!state.created||state.storyOrigin&&!state.storyIntroSeen||!tutorialPageAllowed(b.dataset.page))return;arenaReportOpen=null;ashenTourDeferred=null;setPage(b.dataset.page);if(b.dataset.workshopSelect)workshopUid=b.dataset.workshopSelect;message='';render();
@@ -7873,7 +7987,7 @@ document.addEventListener('click',e=>{
  else if(preset==='clear'){setPlanner.clothing=Array(6).fill('none');setPlanner.accessories=Array(3).fill('none')}
  saveSetPlan();setPlannerOpen=true;render();
 });
-document.addEventListener('change',e=>{if(e.target?.id==='ashen-v41-rarity'){if(['0','1','2','3'].includes(e.target.value))bulkRarityThreshold=e.target.value;return}if(e.target.closest?.('.weapon-lab-config')){weaponLabReadControls();return}if(['kind216','family216','quality216'].includes(e.target.id)){
+document.addEventListener('change',e=>{if(e.target?.hasAttribute('data-lab-sim39')){labAssign39(Number(e.target.dataset.labSim39),e.target.value);render();return}if(e.target?.id==='ashen-v41-rarity'){if(['0','1','2','3'].includes(e.target.value))bulkRarityThreshold=e.target.value;return}if(e.target.closest?.('.weapon-lab-config')){weaponLabReadControls();return}if(['kind216','family216','quality216'].includes(e.target.id)){
  const {id,value}=e.target;
  if(id==='kind216')invFilter=value;
  if(id==='family216')inventoryFamily=value;
