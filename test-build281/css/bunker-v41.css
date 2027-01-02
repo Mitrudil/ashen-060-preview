@@ -41,7 +41,16 @@
 .ashen-premium-shell .b42-armory .b421-item{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px;padding:8px;border:1px solid #525957;border-radius:6px;background:linear-gradient(110deg,#343738,#272c2e);min-width:0}
 .ashen-premium-shell .b42-armory .b421-item.is-selected{border-color:#d6ad70;background:linear-gradient(110deg,#464035,#303438)}
 .ashen-premium-shell .b42-armory .b421-item:hover,.ashen-premium-shell .b42-armory .b421-item:focus-within{border-color:#af9062}
-.ashen-premium-shell .b42-armory .b421-item button,.ashen-premium-shell .b42-armory .b421-selected button{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;padding:0!important;min-height:0;white-space:normal;color:inherit;text-align:left}
+/* V42.2: explicitly remove border-image including its filled centre. */
+.ashen-premium-shell .b28-screen .b42-armory :is(.b421-item,.b421-selected) button:is(.item-view-icon,.item-view-name,.b421-select),
+.ashen-premium-shell .b42-armory :is(.b421-item,.b421-selected) button:is(.item-view-icon,.item-view-name,.b421-select){
+ background:none!important;background-image:none!important;border:0!important;border-width:0!important;border-image:none!important;border-image-source:none!important;
+ border-radius:0!important;box-shadow:none!important;text-shadow:none!important;padding:0!important;margin:0!important;
+ min-height:0!important;min-width:0!important;white-space:normal;color:inherit!important;text-align:left!important;transform:none!important;filter:none!important;line-height:1.35;
+}
+.b42-armory :is(.b421-item,.b421-selected) button:is(.item-view-icon,.item-view-name,.b421-select):focus-visible{outline:2px solid #e6ba76;outline-offset:2px}
+.ashen-premium-shell .b42-armory .b421-item .item-view-icon{width:52px!important;height:52px!important}
+.ashen-premium-shell .b42-armory .b421-selected .item-view-icon{width:84px!important;height:84px!important}
 .ashen-premium-shell .b42-armory .b421-item button::before,.ashen-premium-shell .b42-armory .b421-item button::after,.ashen-premium-shell .b42-armory .b421-selected button::before,.ashen-premium-shell .b42-armory .b421-selected button::after{display:none!important}
 .ashen-premium-shell .b42-armory .b421-select{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;width:100%;min-width:0;overflow-wrap:anywhere;align-self:stretch}
 .b421-select small{font-size:.74rem;line-height:1.35;color:#a5b4b8;font-weight:400}

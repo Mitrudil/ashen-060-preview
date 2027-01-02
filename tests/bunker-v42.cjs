@@ -35,5 +35,16 @@ if(process.env.FIXTURE){
  api.select('armory');
  const html=api.view();const part=html.slice(html.indexOf('<section class="b42-armory">'),html.indexOf('</section>',html.indexOf('<section class="b42-armory">'))+10);
  assert(part.includes('b421-station'));
- fs.writeFileSync('test-build281/fixture-armory-v421.html','<!doctype html><meta charset="utf-8">'+['style','panel-texture-preview','bunker-v28','bunker-v37','bunker-v41'].map(x=>'<link rel="stylesheet" href="css/'+x+'.css">').join('')+'<div class="ashen-premium-shell"><main class="main" style="max-width:1220px;margin:12px auto">'+part+'</main></div>');
+ fs.writeFileSync('test-build281/fixture-armory-v421.html','<!doctype html><meta charset="utf-8">'+['style','panel-texture-preview','bunker-v28','bunker-v37','bunker-v41'].map(x=>'<link rel="stylesheet" href="css/'+x+'.css">').join('')+'<div class="ashen-premium-shell"><main class="main b28-screen" style="max-width:1220px;margin:12px auto">'+part+'</main></div>');
 }
+
+// V42.2: actual shelter container applied two blanket border-image rules to
+// item buttons; both must exempt them, while the action buttons retain the skin.
+const shelterCss=fs.readFileSync('test-build281/css/bunker-v28.css','utf8');
+const armoryCss=fs.readFileSync('test-build281/css/bunker-v41.css','utf8');
+const blanket=shelterCss.split('\n').filter(l=>l.startsWith('.ashen-premium-shell :is(.b28-screen,.b28-security) button')&&!l.includes(':disabled'));
+assert.equal(blanket.length,2);
+assert(blanket.every(x=>x.includes(':not(.b42-armory :is(.item-view-icon,.item-view-name,.b421-select))')));
+assert(armoryCss.includes('border-image:none!important;border-image-source:none!important'));
+assert(armoryCss.includes('.b28-screen .b42-armory :is(.b421-item,.b421-selected) button:is(.item-view-icon,.item-view-name,.b421-select)'));
+console.log('PASS V42.2: armory item controls excluded from both shelter border-image rules.');

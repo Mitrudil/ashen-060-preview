@@ -1488,3 +1488,8 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 ### V42.1 — Zbrojownia: ergonomia wyboru przedmiotu
 - Zgłoszenie użytkownika po teście V42: siatka tekstowych, ciężkich graficznych przycisków wygląda nienaturalnie. Zastąpiono ją układem znanym z Warsztatu: po lewej sześć wierszy wyposażenia na stronę, faktyczna ikona i kolorowa nazwa, informacja o dostępnej zmianie; klik ikony otwiera istniejący opis. Po prawej stanowisko z wybranym przedmiotem, bieżącym afiksem i jego efektem, kosztami i przyciskiem losowania. Wybór pierwszego widocznego przedmiotu automatycznie; bez żadnego losowania ani zapisu. Na małym ekranie kolumny jedna pod drugą. W oczekującym wyniku również ikona przedmiotu.
 - Bez zmian w zasadach, balansie, zapisie, dostępności, losowaniu i kosztach. Testy 23 zestawów Node; dodatkowa asercja układu i ikon. Wizualna kontrola w rzeczywistej grze do wykonania (brak działającego Chromium w środowisku testowym).
+
+### V42.2 — Zbrojownia: usunięcie podwójnych ramek
+- Po zrzucie 509 ustalono przyczynę: globalne style przycisków Kryjówki w bunker-v28.css nadal nakładały wypełniony border-image na ikony i nazwy wierszy oraz podgląd stanowiska. Samo wyłączenie tła i border-width nie wykluczało tej warstwy.
+- Obie reguły (stan zwykły i zaznaczony) wykluczają wyłącznie trzy typy przycisków wewnątrz Zbrojowni. Dodatkowo jawne border-image:none, zerowe obramowanie/margines, rozmiary ikon 52/84 px i widoczny focus. Przycisk losowania, rozbudowy i pozostałe przyciski zachowują oprawę.
+- Żadnych zmian w logice ani zapisie. Test regresji CSS, fixture uzupełniony o rzeczywisty kontener b28-screen; 23 zestawy testów. Wygląd nadal do weryfikacji na stronie gry.
