@@ -11,3 +11,34 @@
 .b37-short{color:#efa18b}
 .b37-build{width:100%;margin-top:8px}
 @media(max-width:650px){.b37-requirements{grid-template-columns:repeat(2,minmax(0,1fr))}.b37-power-grid>div{padding:7px}.b37-power-grid strong{font-size:1.2rem}}
+
+/* V49 — power station is a capacity dashboard, not a resource producer. */
+.b49-balance{container-type:inline-size}
+.b49-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.b49-head h3{margin:0;color:#e9c38b}
+.b49-help{position:relative;flex:none}
+.b49-help summary{display:grid;place-items:center;list-style:none;border:1px solid #9a8256;border-radius:50%;width:34px;height:34px;color:#e9c38b;font:bold 21px Georgia;cursor:pointer;background:#172225}
+.b49-help summary::-webkit-details-marker{display:none}
+.b49-help div{position:absolute;right:0;top:42px;width:min(360px,75vw);padding:14px;z-index:5;background:#172225;border:1px solid #9a8256;border-radius:5px;line-height:1.55;box-shadow:0 6px 20px #0008}
+.b49-metrics,.b49-next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.b49-metrics>div,.b49-next>div{background:#1b2528;border:1px solid #4d4c40;border-radius:4px;padding:12px}
+.b49-metrics small,.b49-next small{display:block;color:#aebdbb}
+.b49-metrics strong{display:block;margin-top:4px;font-size:1.65rem;color:#e9c38b}
+.b49-metrics strong.good{color:#a7d0ac}.b49-metrics strong.b37-short{color:#efa18b}
+.b49-power-meter{display:grid;grid-template-columns:repeat(var(--b49-capacity),minmax(0,1fr));gap:4px;margin:15px 0 6px}
+.b49-power-meter span{height:13px;border:1px solid #888c74;border-radius:2px}
+.b49-power-meter .is-used,.b49-consumer-meter .is-used{background:linear-gradient(180deg,#c59e63,#82633a);border-color:#d6b17c}
+.b49-power-meter .is-free{background:linear-gradient(180deg,#6e9178,#3c5a48);border-color:#8bab93}
+.b49-meter-key{display:flex;justify-content:flex-end;gap:16px;font-size:.77rem;color:#b9c9c4}
+.b49-meter-key span::before{content:'';display:inline-block;width:10px;height:10px;background:#a88755;border:1px solid #d6b17c;vertical-align:baseline;margin-right:6px;border-radius:1px}
+.b49-meter-key span:last-child::before{background:#5b7d65;border-color:#8bab93}
+.b49-consumers{margin-top:12px}
+.b49-consumer{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,25%) 24px;align-items:center;gap:12px;border-top:1px solid #354044;padding:9px 0}
+.b49-consumer strong{text-align:right;color:#e9c38b}
+.b49-consumer-meter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.b49-consumer-meter span{height:7px;background:#121b20;border:1px solid #53595a;border-radius:1px}
+.b49-full{color:#edbb8d;font-size:.86rem;margin:10px 0 0}
+.b49-next{grid-template-columns:repeat(2,minmax(0,1fr))}
+.b49-next strong{display:block;color:#e9c38b;margin-top:6px;font-size:1.07rem}
+.b49-upgrade .b37-build{display:block;width:auto;min-width:190px;max-width:100%;margin-left:auto;margin-top:14px}
+@container(max-width:480px){.b49-metrics>div{padding:8px}.b49-metrics strong{font-size:1.3rem}.b49-power-meter{gap:2px}.b49-consumer{gap:7px}}

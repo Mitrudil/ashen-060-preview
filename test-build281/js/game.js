@@ -7640,11 +7640,22 @@ function bunkerPowerUpgrade37(target){
  }
  message='Elektrownia · poziom '+target+'/5 · dostępna moc '+target*5+'.';render();return true;
 }
+function bunkerPowerBalance49(b){
+ if(!b.power)return '';
+ const rooms=[['communications','Centrum łączności'],['armory','Zbrojownia'],['anomalyLab','Laboratorium Anomalii'],['hydroponics','Hydroponika'],['command','Centrum dowodzenia']];
+ const cells=Array.from({length:b.capacity},(_,i)=>'<span class="'+(i<b.used?'is-used':'is-free')+'"></span>').join('');
+ const rows=rooms.map(([id,name])=>{
+  const n=b[id]||0;
+  return '<div class="b49-consumer"><span>'+name+'</span><div class="b49-consumer-meter" aria-hidden="true">'+Array.from({length:5},(_,i)=>'<span class="'+(i<n?'is-used':'')+'"></span>').join('')+'</div><strong>'+n+'</strong></div>';
+ }).join('');
+ return '<section class="b37-upgrade b49-balance"><div class="b49-head"><h3>Bilans mocy</h3><details class="b49-help"><summary aria-label="Zasady zasilania">i</summary><div>Każdy poziom pomieszczenia na II poziomie Kryjówki rezerwuje 1 jednostkę stałej mocy. Rozbudowa Elektrowni zwiększa pojemność o 5. Moc nie jest wydawana w czasie, nie wymaga paliwa ani opłat za utrzymanie i nie jest energią postaci.</div></details></div><div class="b49-metrics"><div><small>Moc całkowita</small><strong>'+b.capacity+'</strong></div><div><small>Wykorzystana</small><strong>'+b.used+'</strong></div><div><small>Wolna</small><strong class="'+(b.free>0?'good':'b37-short')+'">'+b.free+'</strong></div></div><div class="b49-power-meter" role="img" aria-label="Wykorzystana moc '+b.used+' z '+b.capacity+'" style="--b49-capacity:'+b.capacity+'">'+cells+'</div><div class="b49-meter-key"><span>Wykorzystana</span><span>Wolna</span></div><div class="b49-consumers">'+rows+'</div>'+(b.free===0?'<p class="b49-full">'+(b.power===5?'Wszystkie pomieszczenia wykorzystują pełną moc Elektrowni.':'Brak wolnej mocy — rozbuduj Elektrownię, aby rozwijać pozostałe pomieszczenia.')+'</p>':'')+'</section>';
+}
 function bunkerPowerPanel37(b){
  if(!b.open)return '<p class="notice">Budowa dostępna po rozbudowie wszystkich 6 pomieszczeń poziomu I do co najmniej 3/5.</p>';
- if(b.power===5)return '<p class="notice">Maksymalny poziom · 25 jednostek mocy.</p>';
- const next=b.power+1,cfg=BUNKER_POWER_COST37[b.power],cost=bunkerPowerCost37(next),enough=cost.every(([k,v])=>Number.isFinite(bunkerPowerStock37(k))&&bunkerPowerStock37(k)>=v);
- return `<div class="b37-upgrade"><h4>${b.power?'Następny poziom':'Budowa Elektrowni'} · ${next}/5</h4><p>Moc: <strong>${b.capacity} → ${next*5} (+5)</strong></p>${cfg.level?`<p class="${state.level>=cfg.level?'good':'muted'}">${state.level>=cfg.level?'✓':'✕'} Poziom postaci: ${state.level} / ${cfg.level}</p>`:''}<div class="b37-cost-label">Potrzeba / posiadasz</div>${cost.map(([k,v])=>`<div class="b37-cost-row"><span>${BUNKER_POWER_LABEL37[k]}</span><strong class="${bunkerPowerStock37(k)>=v?'good':'b37-short'}">${v.toLocaleString('pl-PL')} / ${(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')}</strong></div>`).join('')}<p class="small muted">${enough?'Masz wszystkie wymagane zasoby.':'Brakuje wymaganych zasobów.'}</p><button type="button" class="b37-build" data-bunker-power37="${next}" ${bunkerPowerAllowed37(next)?'':'disabled'}>${b.power?'Rozbuduj do poziomu '+next:'Zbuduj Elektrownię'}</button></div>`;
+ const balance=bunkerPowerBalance49(b);
+ if(b.power===5)return balance;
+ const next=b.power+1,cfg=BUNKER_POWER_COST37[b.power],cost=bunkerPowerCost37(next),levelOK=state.level>=cfg.level;
+ return balance+`<div class="b37-upgrade b49-upgrade"><h4>${b.power?'Następny poziom':'Budowa Elektrowni'} · ${next}/5</h4><div class="b49-next"><div><small>Moc całkowita</small><strong>${b.capacity} → ${next*5} <span class="good">(+5)</span></strong></div><div><small>Wolna moc po rozbudowie</small><strong>${b.free} → ${next*5-b.used}</strong></div></div>${cfg.level?`<p class="${levelOK?'good':'b37-short'}">${levelOK?'✓':'✕'} Poziom postaci: ${state.level} / ${cfg.level}</p>`:''}<div class="b37-cost-label">Potrzeba / posiadasz</div>${cost.map(([k,v])=>`<div class="b37-cost-row"><span>${BUNKER_POWER_LABEL37[k]}</span><strong class="${bunkerPowerStock37(k)>=v?'good':'b37-short'}">${v.toLocaleString('pl-PL')} / ${(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')}</strong></div>`).join('')}<button type="button" class="b37-build" data-bunker-power37="${next}" ${bunkerPowerAllowed37(next)?'':'disabled'}>${b.power?'Rozbuduj do poziomu '+next:'Zbuduj Elektrownię'}</button></div>`;
 }
 function bunkerActualII37(){
  const b=bunkerIIStatus37(),rooms=BUNKER_UPCOMING_ROOMS,selected=rooms.find(r=>r.id===bunkerUpcomingSelected282);
