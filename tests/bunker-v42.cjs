@@ -5,13 +5,13 @@ const prefixDefs=['p','q','r','s','t','bad'].map(id=>({id,name:id})),suffixDefs=
 const a={uid:'a',id:'coat',rarity:2,prefix:'p',suffix:'x',upgrade:5,sockets:[{artifact:'a1'}]};
 const base={created:true,level:60,credits:100000,scrap:100000,schematics:100,materials:{czesci:10000,elektronika:10000},bunkerII:{power:5},inventory:[a],equip:{head:null}};
 let saved=true,accepted=true,locked=false,confirmText='';
-const ctx={state:structuredClone(base),page:'bunker',roomLevel:()=>3,save:()=>saved,confirm:x=>{confirmText=x;return accepted},render:()=>{},message:'',zone255EquipmentLocked:()=>locked,instance:uid=>ctx.state.inventory.find(x=>x.uid===uid),def:x=>x&&{id:x.id,slot:'coat',name:x.id},statsOf:x=>({name:x.id}),ashenV74RichItemName:x=>x.id,ashenV71QualityIndex:x=>x.rarity,COMMON_EXPEDITION_DROPS:[{id:'coat'}],prefixDefs,suffixDefs,suitable:m=>m.id!=='bad',escape:String,modifierText:m=>m.name};
+const ctx={state:structuredClone(base),page:'bunker',roomLevel:()=>3,save:()=>saved,confirm:x=>{confirmText=x;return accepted},render:()=>{},message:'',zone255EquipmentLocked:()=>locked,instance:uid=>ctx.state.inventory.find(x=>x.uid===uid),def:x=>x&&{id:x.id,slot:'coat',name:x.id},statsOf:x=>({name:x.id}),ashenV74RichItemName:x=>x.id,itemIcon:x=>'<div class="iconbox">'+x.id+'</div>',ashenV71QualityIndex:x=>x.rarity,COMMON_EXPEDITION_DROPS:[{id:'coat'}],prefixDefs,suffixDefs,suitable:m=>m.id!=='bad',escape:String,modifierText:m=>m.name};
 vm.createContext(ctx);
 vm.runInContext(range('const BUNKER_ROOMS=','\nconst BACKUP_KEY')+'\nglobalThis.api={floor:n=>{activeBunkerFloor=n},status:bunkerIIStatus37,valid:validBunkerII38,mark:validArmoryMark42,build:armoryBuild42,cost:armoryCost42,start:armoryStart42,choose:armoryChoose42,can:armoryCanStart42,options:armoryOptions42,select:bunkerUpcomingSelect282,view:bunkerUpcomingOverview}',ctx);
 const api=ctx.api,plain=x=>JSON.parse(JSON.stringify(x));api.floor(2);api.select('armory');
 assert(api.view().includes('data-armory-build42="1"'));assert(!api.start('a','prefix'));accepted=false;assert(!api.build(1));assert.deepEqual(plain(ctx.state),base);accepted=true;saved=false;assert(!api.build(1));assert.deepEqual(plain(ctx.state),base);saved=true;
 assert(api.build(1));assert.equal(api.status().used,1);assert(!api.start('a','suffix'));assert(api.can(ctx.state.inventory[0],'prefix'));
-assert(api.build(2));assert(api.build(3));assert(api.build(4));assert(api.build(5));assert(!api.build(6));assert.equal(api.status().used,5);assert(!api.valid({power:0,armory:{level:1}}));
+assert(api.view().includes('b421-select'));assert(api.view().includes('class="iconbox"'));assert(api.view().includes('Stanowisko adaptacji'));assert(api.view().includes('data-armory-start42="prefix"'));assert(api.build(2));assert(api.build(3));assert(api.build(4));assert(api.build(5));assert(!api.build(6));assert.equal(api.status().used,5);assert(!api.valid({power:0,armory:{level:1}}));
 assert.equal(Object.fromEntries(api.cost(a,5)).credits,1440);assert.equal(Object.fromEntries(api.cost(a,5)).schematics,3);
 const item=ctx.state.inventory[0];item.locked=true;assert(!api.can(item,'prefix'));item.locked=false;ctx.state.equip.head=item.uid;assert(!api.can(item,'prefix'));ctx.state.equip.head=null;locked=true;assert(!api.can(item,'prefix'));locked=false;item.id='unique';assert(!api.can(item,'prefix'));item.id='coat';item.prefix=null;assert(!api.can(item,'prefix'));item.prefix='p';
 let nulls=0;
@@ -24,3 +24,16 @@ assert(!api.mark({...ctx.state.inventory[0],armory42:{...ctx.state.inventory[0].
 const idx=ctx.state.inventory[0].armory42.options.indexOf(null);assert(idx>=0);saved=false;assert(!api.choose(idx));assert.deepEqual(plain(ctx.state),pending);saved=true;assert(api.choose(idx));const x=ctx.state.inventory[0];assert.equal(x.prefix,null);assert.equal(x.suffix,'x');assert.equal(x.upgrade,5);assert.deepEqual(plain(x.sockets),a.sockets);assert.equal(x.rarity,a.rarity);assert.equal(x.armory42,true);assert(!x.locked);assert(!api.start(x.uid,'suffix'));assert(!api.choose(0));
 ctx.state.inventory.push({...a,uid:'keep'});assert(api.start('keep','suffix'));assert(api.choose(-1));assert.equal(ctx.state.inventory[1].suffix,'x');assert.equal(ctx.state.inventory[1].armory42,true);assert(!api.start('keep','prefix'));
 console.log('PASS V42: build, power, eligibility, costs, deterministic legal unique choices, missing affix, saved pending, rollback, one attempt, keep old, preserved item.');
+if(process.env.FIXTURE){
+ ctx.state=structuredClone(base);
+ ctx.state.bunkerII={power:1,armory:{level:1}};
+ ctx.state.inventory=Array.from({length:10},(_,i)=>({...a,uid:'item-'+i}));
+ const names=['Rzadkie pancerne spodnie z kevlaru','Rzadkie spostrzegawcze gogle obserwacyjne','Rzadkie elastyczne karwasze formacji Zero Ocalonego','Rzadki stabilny młot kowalski','Rzadkie wzmocnione spodnie izolacyjne','Rzadka pancerna koszulka ochronna Zwiadowcy'];
+ ctx.ashenV74RichItemName=x=>'<span class="ashen-v74-name" style="--ashen-v74-quality:#70afe6"><span class="ashen-v74-quality">'+names[Number(x.uid.split('-')[1])%6]+'</span></span>';
+ ctx.itemIcon=x=>'<div class="iconbox ashen-rarity-1" style="display:grid;place-items:center">◆</div>';
+ ctx.modifierText=()=>'+4 pancerza';
+ api.select('armory');
+ const html=api.view();const part=html.slice(html.indexOf('<section class="b42-armory">'),html.indexOf('</section>',html.indexOf('<section class="b42-armory">'))+10);
+ assert(part.includes('b421-station'));
+ fs.writeFileSync('test-build281/fixture-armory-v421.html','<!doctype html><meta charset="utf-8">'+['style','panel-texture-preview','bunker-v28','bunker-v37','bunker-v41'].map(x=>'<link rel="stylesheet" href="css/'+x+'.css">').join('')+'<div class="ashen-premium-shell"><main class="main" style="max-width:1220px;margin:12px auto">'+part+'</main></div>');
+}

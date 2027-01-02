@@ -31,3 +31,29 @@
 .b42-options button span{display:block;color:#b9c9cc;font-size:.85em;margin-top:5px}
 .b42-list button[aria-pressed=true]{border-color:#e4b574;background:#3a3122}
 .b42-armory .b37-build{margin-top:8px}
+
+/* V42.1 — equipment selection follows the Workshop, not graphic action buttons. */
+.b421-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:14px;margin-top:12px}
+.b421-catalog,.b421-station{min-width:0;padding:13px;border:1px solid #625541;border-radius:6px;background:linear-gradient(145deg,#27292a,#192023)}
+.b421-layout h4{margin:0 0 10px;color:#e8c48e;font-size:1.04rem}
+.b421-layout h4 small{font-size:.76em;color:#aab8bc;font-weight:400}
+.b42-armory .b42-list{display:flex;flex-direction:column;gap:6px;margin:0}
+.ashen-premium-shell .b42-armory .b421-item{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px;padding:8px;border:1px solid #525957;border-radius:6px;background:linear-gradient(110deg,#343738,#272c2e);min-width:0}
+.ashen-premium-shell .b42-armory .b421-item.is-selected{border-color:#d6ad70;background:linear-gradient(110deg,#464035,#303438)}
+.ashen-premium-shell .b42-armory .b421-item:hover,.ashen-premium-shell .b42-armory .b421-item:focus-within{border-color:#af9062}
+.ashen-premium-shell .b42-armory .b421-item button,.ashen-premium-shell .b42-armory .b421-selected button{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;padding:0!important;min-height:0;white-space:normal;color:inherit;text-align:left}
+.ashen-premium-shell .b42-armory .b421-item button::before,.ashen-premium-shell .b42-armory .b421-item button::after,.ashen-premium-shell .b42-armory .b421-selected button::before,.ashen-premium-shell .b42-armory .b421-selected button::after{display:none!important}
+.ashen-premium-shell .b42-armory .b421-select{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;width:100%;min-width:0;overflow-wrap:anywhere;align-self:stretch}
+.b421-select small{font-size:.74rem;line-height:1.35;color:#a5b4b8;font-weight:400}
+.b421-item .item-view-icon,.b421-item .iconbox{width:52px;height:52px;display:block;flex-shrink:0}
+.b421-selected{display:flex;align-items:center;gap:12px;margin:8px 0 16px;min-width:0}
+.b421-selected .item-view-icon,.b421-selected .iconbox{width:84px;height:84px;display:block;flex-shrink:0}
+.b421-selected>div{min-width:0;overflow-wrap:anywhere}
+.b421-affixes{display:grid;gap:6px;margin:10px 0}
+.b421-affixes>div{display:grid;gap:4px;padding:9px 10px;background:#121c20;border:1px solid #4f5956;border-radius:4px}
+.b421-affixes small,.b421-affixes span{font-size:.79rem;color:#aab9bc}
+.b421-affixes strong{color:#edcf98}
+.b421-cost{margin-top:14px}
+.b421-pages{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:12px}
+.b421-pages button{min-width:42px}
+@media(max-width:850px){.b421-layout{grid-template-columns:minmax(0,1fr)}}
