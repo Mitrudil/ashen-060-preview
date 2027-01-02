@@ -126,3 +126,17 @@
 .mission-failure471{margin:0 0 18px;padding:12px 16px}
 .mission-failure471 p{margin:6px 0}
 .mission-failure-actions471{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* V48: compact repeat count, without a separate row of five generic buttons. */
+.b48-route-counter,.b48-route-plan-head,.b48-command-limit{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.b48-route-counter>span{font-size:.82rem;color:#d4c7b1}
+.b48-route-stepper{display:flex;align-items:center;gap:5px;margin-left:auto}
+.b48-route-stepper strong{min-width:49px;color:#edcf98;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ashen-premium-shell .b48-route-stepper button{min-width:30px;min-height:32px;padding:4px 8px;font-size:.85rem}
+.b48-command-limit{padding:10px 14px;background:#172125;border:1px solid #554b3c;border-radius:5px;margin:12px 0;color:#d5c7b1}
+.b48-command-limit strong{color:#e9c38b;font-size:1.35rem}
+.b48-route-plan-head h4{margin:0}
+.b48-route-runs{padding-left:22px}
+.b48-route-runs li{padding-right:4px}
+.b48-route-runs li>span{display:inline-block;margin-right:8px}
+.b48-route-runs button{padding:4px 10px;min-width:32px}

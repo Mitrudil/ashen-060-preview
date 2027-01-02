@@ -5,12 +5,12 @@ let now=100000,failFight=false,garage=2,command=3,tutorial=false,saveOK=true,loc
 const initial={created:true,mission:null,missionOutcomePending:false,reports:[],xp:0,scrap:0,battles:0,wins:0,materials:{},cores:0,schematics:0,credits:0,inventory:[]};
 const ctx={state:structuredClone(initial),Date:class extends Date{static now(){return now}},locations:['ruins','hospital','outpost'].map((id,i)=>({id,name:id,cost:5*(i+1),xp:[20,20],scrap:[10,10],enemies:[{name:'Enemy'}]})),roomLevel:id=>id==='garage'?garage:1,tutorialActive:()=>tutorial,zone255EquipmentLocked:()=>!!ctx.state.mission||!!lock.locked,commandLevel41:()=>command,bunkerHydroContext38:()=>true,window:{ASHEN_EXPEDITIONS:{equipmentLock:()=>lock}},travelSeconds:l=>l.cost/5+1,explorationStats:()=>({chance:0,luck:0}),zone255MissionSnapshot:()=>snapshot,save:()=>{saveCount++;return saveOK},setPage:()=>{},render:()=>{},message:'',escape:s=>String(s).replace(/</g,"&lt;"),lastSaveError471:null,storyUnlockFirstMission:()=>{},missionArchiveItem:0,missionArchivePage:0,missionExpand:{},rand:(a)=>a,fight:()=>{if(failFight)throw Error('test engine error');return {won:resultSeq.shift()??true,lines:[]}},companionId:()=>null,activeVehicleModule:()=>0,rollAnomaly:()=>null,clamp:(n,a,b)=>Math.max(a,Math.min(b,n)),modernRarityWeightsFor:()=>[100],pickLoot:(l,e,n,t)=>{lootCalls.push(t);const x={name:'Loot'};ctx.state.inventory.push(x);return [x]},lootRecord210:x=>x,gainCompanionXp:()=>{},radioResolve40:(m,won)=>{stageCalls.push({id:m.id,start:m.started,end:m.ends,won});if(won)ctx.state.credits++;return null},levelUp:()=>0,storyForExpedition:()=>({text:'Story',id:'s'}),Math:Object.assign(Object.create(Math),{random:()=>.99})};
 vm.createContext(ctx);
-vm.runInContext(range('function operationLabel47','function validBunkerII38')+range('function resolveMissionStage411','function sync()')+range('let routeOwner411','function missions()')+'globalThis.api={start:missionStart411,finish,valid:validMissionRoute411,validOperation:validMissionOperation47,failure:missionFailure471,html:missionFailureHtml471,eq:missionSnapshotEqual471,saved:validSavedRoutes411,label:missionStageLabel411,total:routeTotal411}',ctx);
+vm.runInContext(range('function operationLabel47','function validBunkerII38')+range('function resolveMissionStage411','function sync()')+range('let routeOwner411','function missions()')+'globalThis.api={start:missionStart411,finish,valid:validMissionRoute411,validOperation:validMissionOperation47,failure:missionFailure471,html:missionFailureHtml471,eq:missionSnapshotEqual471,saved:validSavedRoutes411,label:missionStageLabel411,total:routeTotal411,limit:routeLimit48,count:routeCountHtml411,runs:routeRuns48,ids:validRouteIds411}',ctx);
 const api=ctx.api,plain=x=>JSON.parse(JSON.stringify(x));
-assert(!api.start(['ruins','ruins']));garage=3;assert(!api.start(['ruins','hospital']));assert(!api.start(Array(6).fill('ruins')));tutorial=true;assert(!api.start(['ruins','ruins']));tutorial=false;
+command=0;assert.equal(api.limit(),1);assert(!api.start(['ruins','ruins']));assert.equal(api.count(ctx.locations[0]),'');command=1;garage=1;assert(!api.start(['ruins','hospital']));assert(!api.start(Array(6).fill('ruins')));tutorial=true;assert(!api.start(['ruins','ruins']));tutorial=false;
 lock={nextLockAt:103999};assert(!api.start(['ruins','ruins']));lock={};saveOK=false;assert(!api.start(['ruins','ruins']));assert.deepEqual(plain(ctx.state),initial);saveOK=true;
 assert(api.start(['ruins','ruins']));assert(api.valid(ctx.state.mission));assert(!api.valid({...ctx.state.mission,ends:1}));assert(!api.valid({...ctx.state.mission,route411:[null,null]}));
-assert.equal(api.label(ctx.state.mission,102001),'Etap 2/2 · ruins');now=103999;api.finish();assert.equal(ctx.state.reports.length,0);assert.equal(ctx.state.xp,0);assert(!api.start(['ruins']));
+assert.equal(api.label(ctx.state.mission,102001),'Wyprawa 2/2 · ruins');now=103999;api.finish();assert.equal(ctx.state.reports.length,0);assert.equal(ctx.state.xp,0);assert(!api.start(['ruins']));
 now=104001;const before=plain(ctx.state);saveOK=false;api.finish();assert.deepEqual(plain(ctx.state),before);saveOK=true;stageCalls=[];resultSeq=[true,false];snapshot={slots:{a:'y'}};api.finish();assert.deepEqual(plain(ctx.state),before);snapshot={slots:{a:'x'}};api.finish();
 assert.equal(ctx.state.mission,null);assert.equal(ctx.state.reports.length,1);const r=ctx.state.reports[0];assert.equal(r.route411.length,2);assert.equal(r.xp,23);assert.equal(r.scrap,10);assert.equal(r.drops.length,1);assert.equal(ctx.state.credits,1);assert.equal(ctx.state.battles,2);assert.equal(ctx.state.wins,1);
 assert.deepEqual(stageCalls,[{id:'ruins',start:100000,end:102000,won:true},{id:'ruins',start:102000,end:104000,won:false}]);api.finish();assert.equal(ctx.state.reports.length,1);
@@ -41,3 +41,34 @@ saveOK=true;ctx.lastSaveError471=null;failFight=true;api.finish();assert.deepEqu
 failFight=false;snapshot.slots.a.uid='changed';api.finish();assert.equal(api.failure(ctx.state.mission).code,'snapshot');assert.deepEqual(plain(ctx.state),active);
 snapshot.slots.a.uid='x';api.finish();assert.equal(ctx.state.mission,null);assert.equal(ctx.state.reports.length,reportsBefore+1);assert.equal(api.failure(active.mission),null);api.finish();assert.equal(ctx.state.reports.length,reportsBefore+1);
 console.log('PASS V47.1: real mismatch blocked; reordered object accepted; quota and engine diagnostics, retry, no duplication.');
+
+// V48: Command centre grants 5/10/15/20/25 repeat slots, not the garage.
+garage=0;
+for(let level=1;level<=5;level++){
+ command=level;
+ const max=level*5,ids=Array(max).fill('ruins');
+ assert.equal(api.limit(),max);
+ assert(api.count(ctx.locations[0]).includes('Liczba wypraw'));
+ assert(api.count(ctx.locations[0]).includes('1 / '+max));
+ assert(api.count(ctx.locations[0]).includes('data-route-count411="ruins:'+max+'"'));
+ assert(!api.start([...ids,'ruins']));
+ if(level<4)assert(!api.start(['ruins','hospital']));
+ else ids[max-1]='hospital';
+ assert(api.start(ids));assert(api.valid(ctx.state.mission));
+ assert.equal(ctx.state.mission.route411.length,max);
+ const active=plain(ctx.state.mission),before=ctx.state.reports.length,battles=ctx.state.battles;
+ assert.equal(api.total(ids).energy,level>=4?max*5+5:max*5);
+ assert.equal(api.total(ids).ms,active.durationMs);
+ now=active.ends+1;stageCalls=[];resultSeq=[];api.finish();
+ assert.equal(ctx.state.mission,null);assert.equal(ctx.state.reports.length,before+1);
+ assert.equal(ctx.state.reports[0].route411.length,max);assert.equal(stageCalls.length,max);
+ assert.equal(ctx.state.battles,battles+max);api.finish();assert.equal(ctx.state.battles,battles+max);
+ if(level===5)console.log('25-stage stub report JSON bytes:',Buffer.byteLength(JSON.stringify(ctx.state.reports[0])));
+}
+assert(api.saved({level:5,routes:[{name:'Max',ids:Array(25).fill('ruins')}]}));
+assert(!api.saved({level:5,routes:[{name:'Too long',ids:Array(26).fill('ruins')}]}));
+assert.deepEqual(plain(api.runs(['ruins','ruins','hospital','ruins'])),[{id:'ruins',count:2,end:1},{id:'hospital',count:1,end:2},{id:'ruins',count:1,end:3}]);
+// Old active route must finish even without newly required facility.
+command=5;assert(api.start(['ruins','ruins']));command=0;now=ctx.state.mission.ends+1;api.finish();assert.equal(ctx.state.mission,null);
+assert(!api.start(['ruins','ruins']));assert(!api.ids(Array(26).fill('ruins')));
+console.log('PASS V48: command-gated limits, no garage gate, 25 independent offline results, mixed order, old active route, saved route cap and no duplicate rewards.');
