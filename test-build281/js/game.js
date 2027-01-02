@@ -7385,15 +7385,85 @@ function armoryChoose42(i){
  if(!armoryTransact42([],()=>{inst[m.part]=newId;inst.armory42=true;inst.locked=false;},()=>{inst[m.part]=m.old;inst.armory42=m;inst.locked=true;}))return false;
  message='Adaptacja zakończona: '+label+'.';render();return true;
 }
+const ARMORY_QUALITY423=['Zwykły','Rzadki','Epicki','Legendarny','Mityczny'];
+function armoryDefaultFilters423(){return {query:'',scope:'equipped',type:'all',quality:'all',prefix:'all',suffix:'all'};}
+let armoryFilters423=armoryDefaultFilters423();
+function armoryEquipped423(x){return Object.values(state.equip||{}).includes(x.uid);}
+function armoryParts423(x,lv){return ['prefix','suffix'].filter(p=>lv>=(p==='suffix'?2:1)&&armoryCommon42(x,p));}
+function armoryItems423(){return (state.inventory||[]).filter(x=>{const d=def(x);return d&&d.slot!=='material'&&!d.artifact;});}
+function armoryType423(x){return def(x)?.slot||'';}
+function armoryTypeLabel423(type){return ['extra','extra2','extra3'].includes(type)?'Akcesoria':slotName(type)||type;}
+function armoryNorm423(v){return String(v??'').toLocaleLowerCase('pl-PL').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');}
+function armoryReason423(x,lv){
+ if(x.armory42)return 'Próba adaptacji wykorzystana';
+ if(!armoryParts423(x,lv).length)return lv===1&&armoryCommon42(x,'suffix')?'Sufiks dostępny od poziomu 2':'Brak afiksu możliwego do zmiany';
+ if(armoryEquipped423(x))return 'Założony · zdejmij przed adaptacją';
+ if(x.locked)return 'Zabezpieczony · odbezpiecz przed adaptacją';
+ if(!armoryParts423(x,lv).some(p=>armoryEligible42(x,p,lv)))return 'Przedmiot niedostępny do adaptacji';
+ return '';
+}
+function armoryMatches423(x,lv,f=armoryFilters423){
+ if(f.scope==='equipped'&&!armoryEquipped423(x)||f.scope==='available'&&!['prefix','suffix'].some(p=>armoryEligible42(x,p,lv)))return false;
+ if(f.type!=='all'&&armoryType423(x)!==f.type)return false;
+ if(f.quality!=='all'&&String(ashenV71QualityIndex(x))!==f.quality)return false;
+ for(const part of ['prefix','suffix']){
+  if(f[part]==='none'&&x[part]||!['all','none'].includes(f[part])&&x[part]!==f[part])return false;
+ }
+ const words=armoryNorm423(f.query).trim().split(/\s+/).filter(Boolean);
+ if(!words.length)return true;
+ const d=def(x),p=armoryDefs42('prefix').find(m=>m.id===x.prefix),s=armoryDefs42('suffix').find(m=>m.id===x.suffix);
+ const searchable=armoryNorm423([statsOf(x)?.name,d?.name,armoryTypeLabel423(armoryType423(x)),ARMORY_QUALITY423[ashenV71QualityIndex(x)],p?.name,s?.name].filter(Boolean).join(' '));
+ return words.every(w=>searchable.includes(w));
+}
+function armoryFilterHtml423(items){
+ const f=armoryFilters423;
+ const sel=(key,title,choices)=>'<label>'+title+'<select data-armory-filter423="'+key+'">'+choices.map(([v,label])=>'<option value="'+escape(v)+'" '+(f[key]===v?'selected':'')+'>'+escape(label)+'</option>').join('')+'</select></label>';
+ const types=[...new Set(items.map(armoryType423).filter(Boolean))].map(t=>[t,armoryTypeLabel423(t)]).sort((a,b)=>a[1].localeCompare(b[1],'pl'));
+ const affix=p=>[['all','Dowolny'],['none','Brak'],...armoryDefs42(p).filter(m=>items.some(x=>x[p]===m.id)||f[p]===m.id).map(m=>[m.id,m.name]).sort((a,b)=>a[1].localeCompare(b[1],'pl'))];
+ return '<div class="b423-filters"><label class="b423-search">Szukaj przedmiotu<input type="search" id="ashen-armory-query423" autocomplete="off" placeholder="Nazwa, rodzaj lub afiks…" value="'+escape(f.query)+'"></label><div class="b423-filter-grid">'+sel('scope','Ekwipunek',[['equipped','Założone'],['all','Cały ekwipunek'],['available','Możliwe do adaptacji']])+sel('type','Rodzaj',[['all','Wszystkie rodzaje'],...types])+sel('quality','Jakość',[['all','Każda jakość'],...ARMORY_QUALITY423.map((q,i)=>[String(i),q])])+sel('prefix','Prefiks',affix('prefix'))+sel('suffix','Sufiks',affix('suffix'))+'</div><button type="button" class="b423-reset" data-armory-reset423>Resetuj filtry</button></div>';
+}
+function armoryView423(lv,all=armoryItems423()){
+ const items=all.filter(x=>armoryMatches423(x,lv)).sort((a,b)=>Number(armoryEquipped423(b))-Number(armoryEquipped423(a)));
+ const pageSize=6,pages=Math.max(1,Math.ceil(items.length/pageSize));armoryPage42=Math.max(0,Math.min(pages-1,armoryPage42));
+ const visible=items.slice(armoryPage42*pageSize,(armoryPage42+1)*pageSize);
+ const selected=visible.find(x=>x.uid===armorySelected42)||visible[0]||null;
+ armorySelected42=selected?.uid||null;
+ const label=p=>p==='prefix'?'Prefiks':'Sufiks';
+ const parts=x=>armoryParts423(x,lv);
+ const count=items.length+' / '+all.length;
+ const list='<div class="b42-list">'+visible.map(x=>{
+  const reason=armoryReason423(x,lv),status=reason||'Można zmienić: '+parts(x).map(p=>label(p).toLowerCase()).join(' lub ');
+  return '<div class="b421-item '+(x===selected?'is-selected':'')+'"><button type="button" class="item-view-icon" data-item-open="'+escape(x.uid)+'" aria-label="Szczegóły: '+escape(statsOf(x)?.name||def(x).name)+'">'+itemIcon(x,'sm')+'</button><button type="button" class="b421-select" data-armory-select42="'+escape(x.uid)+'" aria-pressed="'+(x===selected)+'"><strong>'+ashenV74RichItemName(x)+'</strong><small>'+escape(status)+'</small></button></div>';
+ }).join('')+'</div>'+(pages>1?'<div class="b421-pages"><button data-armory-page42="-1" aria-label="Poprzednia strona" '+(armoryPage42===0?'disabled':'')+'>‹</button><span>'+(armoryPage42+1)+' / '+pages+'</span><button data-armory-page42="1" aria-label="Następna strona" '+(armoryPage42+1===pages?'disabled':'')+'>›</button></div>':'')+(!items.length?'<p class="muted">Brak przedmiotów spełniających filtry. Zmień zakres lub zresetuj filtry.</p>':'');
+ let station='<h4>Stanowisko adaptacji</h4>';
+ if(selected){
+  const reason=armoryReason423(selected,lv);
+  station+='<div class="b421-selected"><button type="button" class="item-view-icon" data-item-open="'+escape(selected.uid)+'" aria-label="Otwórz opis przedmiotu">'+itemIcon(selected)+'</button><div><button type="button" class="item-view-name" data-item-open="'+escape(selected.uid)+'">'+ashenV74RichItemName(selected)+'</button>'+(armoryEquipped423(selected)?'<small class="b423-worn">Założony</small>':'')+'</div></div>';
+  if(parts(selected).length&&!selected.armory42){
+   station+='<div class="b421-affixes">'+parts(selected).map(p=>{const mod=armoryDefs42(p).find(m=>m.id===selected[p]);return '<div><small>'+label(p)+' do zmiany</small><strong>'+escape(armoryChoiceName42(p,selected[p]))+'</strong><span>'+escape(mod?modifierText(mod,selected):'')+'</span></div>';}).join('')+'</div><div class="b421-cost"><h4>Koszt jednorazowej próby</h4>'+armoryCostHtml42(armoryCost42(selected,lv))+'</div>';
+   if(reason)station+='<p class="notice">'+escape(reason)+'</p>';
+   station+=parts(selected).map(p=>'<button class="b37-build" data-armory-start42="'+p+'" '+(armoryCanStart42(selected,p)?'':'disabled')+'>Losuj '+(p==='prefix'?'prefiks':'sufiks')+'</button>').join('');
+  }else if(reason)station+='<p class="notice">'+escape(reason)+'</p>';
+ }else station+='<p class="muted">Wybierz przedmiot z listy.</p>';
+ return {count,list,station};
+}
+function armoryRefresh423(){
+ const root=document.querySelector('.b42-armory');if(!root)return;
+ const list=root.querySelector('[data-armory-list423]'),station=root.querySelector('[data-armory-station423]'),count=root.querySelector('[data-armory-count423]');
+ if(!list||!station||!count)return;
+ const view=armoryView423(armoryLevel42());
+ list.innerHTML=view.list;station.innerHTML=view.station;count.textContent=view.count;
+}
+
 let armoryUiOwner42=null,armorySelected42=null,armoryPage42=0,armoryHelp42=false;
-function armoryUiSync42(){if(armoryUiOwner42!==state){armoryUiOwner42=state;armorySelected42=null;armoryPage42=0;armoryHelp42=false;}}
+function armoryUiSync42(){if(armoryUiOwner42!==state){armoryUiOwner42=state;armorySelected42=null;armoryPage42=0;armoryHelp42=false;armoryFilters423=armoryDefaultFilters423();}}
 function armoryCostHtml42(cost){return '<div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v+' / '+(Number(bunkerPowerStock37(k))||0)+'</strong></div>').join('');}
 function armoryPanel42(b){
  armoryUiSync42();
  if(!b.open||!b.power)return '<p class="notice">Zbuduj Elektrownię, aby uruchomić Zbrojownię.</p>';
  const lv=b.armory;let html='';
  if(lv){
-  html='<section class="b42-armory"><div class="b42-head"><h3>Adaptacja wyposażenia</h3><button data-armory-help42 aria-label="Zasady adaptacji" aria-expanded="'+armoryHelp42+'">i</button></div><p>'+ARMORY_STAGE42[lv-1]+'</p><p class="b42-warning">Jednorazowa próba · możliwy brak afiksu · bez zwrotu kosztu.</p>'+(armoryHelp42?'<p class="notice">'+ARMORY_RISK42+' Zmieniasz tylko już istniejący afiks zwykłego egzemplarza katalogowego. Jakość, ulepszenie, gniazda, artefakty i drugi afiks pozostają bez zmian. Unikaty, założone i zabezpieczone przedmioty są wyłączone.</p>':'');
+  html='<section class="b42-armory"><div class="b42-head"><h3>Adaptacja wyposażenia</h3><button data-armory-help42 aria-label="Zasady adaptacji" aria-expanded="'+armoryHelp42+'">i</button></div><p>'+ARMORY_STAGE42[lv-1]+'</p><p class="b42-warning">Jednorazowa próba · możliwy brak afiksu · bez zwrotu kosztu.</p>'+(armoryHelp42?'<p class="notice">'+ARMORY_RISK42+' Zmieniasz tylko już istniejący afiks zwykłego egzemplarza katalogowego. Jakość, ulepszenie, gniazda, artefakty i drugi afiks pozostają bez zmian. Unikaty nie podlegają adaptacji; założone lub zabezpieczone przedmioty można przeglądać, lecz przed próbą trzeba je zdjąć lub odbezpieczyć.</p>':'');
   const pending=armoryFindPending42();
   if(pending){
    const m=pending.armory42;
@@ -7403,20 +7473,8 @@ function armoryPanel42(b){
     html+='<div class="b421-selected"><button type="button" class="item-view-icon" data-item-open="'+escape(pending.uid)+'" aria-label="Otwórz opis przedmiotu">'+itemIcon(pending)+'</button><h4>'+ashenV74RichItemName(pending)+'</h4></div><p>Dotychczas: '+escape(armoryChoiceName42(m.part,m.old))+'</p><div class="b42-options">'+m.options.map((id,i)=>{const mod=armoryDefs42(m.part).find(x=>x.id===id);return '<button data-armory-choose42="'+i+'" '+disabled+'><strong>'+escape(armoryChoiceName42(m.part,id))+'</strong><span>'+escape(mod?modifierText(mod,pending):'Usuwa wybrany afiks')+'</span></button>';}).join('')+'</div><button data-armory-choose42="-1" '+disabled+'>Zachowaj dotychczasowy afiks (bez zwrotu)</button>';
    }
   }else{
-   const items=(state.inventory||[]).filter(x=>armoryEligible42(x,'prefix',lv)||armoryEligible42(x,'suffix',lv));
-   const pageSize=6,pages=Math.max(1,Math.ceil(items.length/pageSize));armoryPage42=Math.max(0,Math.min(pages-1,armoryPage42));
-   const visible=items.slice(armoryPage42*pageSize,(armoryPage42+1)*pageSize);
-   const selected=visible.find(x=>x.uid===armorySelected42)||visible[0]||null;
-   armorySelected42=selected?.uid||null;
-   const label=p=>p==='prefix'?'Prefiks':'Sufiks';
-   const parts=x=>['prefix','suffix'].filter(p=>armoryEligible42(x,p,lv));
-   html+='<div class="b421-layout"><div class="b421-catalog"><h4>Wybierz przedmiot <small>('+items.length+')</small></h4><div class="b42-list">'+visible.map(x=>'<div class="b421-item '+(x===selected?'is-selected':'')+'"><button type="button" class="item-view-icon" data-item-open="'+escape(x.uid)+'" aria-label="Szczegóły: '+escape(statsOf(x)?.name||def(x).name)+'">'+itemIcon(x,'sm')+'</button><button type="button" class="b421-select" data-armory-select42="'+escape(x.uid)+'" aria-pressed="'+(x===selected)+'"><strong>'+ashenV74RichItemName(x)+'</strong><small>Można zmienić: '+parts(x).map(p=>label(p).toLowerCase()).join(' lub ')+'</small></button></div>').join('')+'</div>'+(pages>1?'<div class="b421-pages"><button data-armory-page42="-1" aria-label="Poprzednia strona" '+(armoryPage42===0?'disabled':'')+'>‹</button><span>'+(armoryPage42+1)+' / '+pages+'</span><button data-armory-page42="1" aria-label="Następna strona" '+(armoryPage42+1===pages?'disabled':'')+'>›</button></div>':'');
-   if(!items.length)html+='<p class="muted">Brak wolnych, niezabezpieczonych przedmiotów z odpowiednim, jeszcze nieadaptowanym afiksem.</p>';
-   html+='</div><div class="b421-station"><h4>Stanowisko adaptacji</h4>';
-   if(selected){
-    html+='<div class="b421-selected"><button type="button" class="item-view-icon" data-item-open="'+escape(selected.uid)+'" aria-label="Otwórz opis przedmiotu">'+itemIcon(selected)+'</button><div><button type="button" class="item-view-name" data-item-open="'+escape(selected.uid)+'">'+ashenV74RichItemName(selected)+'</button></div></div><div class="b421-affixes">'+parts(selected).map(p=>{const mod=armoryDefs42(p).find(m=>m.id===selected[p]);return '<div><small>'+label(p)+' do zmiany</small><strong>'+escape(armoryChoiceName42(p,selected[p]))+'</strong><span>'+escape(mod?modifierText(mod,selected):'')+'</span></div>';}).join('')+'</div><div class="b421-cost"><h4>Koszt jednorazowej próby</h4>'+armoryCostHtml42(armoryCost42(selected,lv))+'</div>'+parts(selected).map(p=>'<button class="b37-build" data-armory-start42="'+p+'" '+(armoryCanStart42(selected,p)?'':'disabled')+'>Losuj '+(p==='prefix'?'prefiks':'sufiks')+'</button>').join('');
-   }else html+='<p class="muted">Wybierz przedmiot z listy.</p>';
-   html+='</div></div>';
+   const all=armoryItems423(),view=armoryView423(lv,all);
+   html+='<div class="b421-layout"><div class="b421-catalog"><h4>Wybierz przedmiot <small data-armory-count423 aria-live="polite">'+view.count+'</small></h4>'+armoryFilterHtml423(all)+'<div data-armory-list423>'+view.list+'</div></div><div class="b421-station" data-armory-station423>'+view.station+'</div></div>';
   }
   html+='</section>';
  }
@@ -8406,9 +8464,10 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
   }render();return;
  }
  if(b.hasAttribute('data-armory-build42')){armoryBuild42(Number(b.dataset.armoryBuild42));return}
- if(b.hasAttribute('data-armory-help42')||b.hasAttribute('data-armory-select42')||b.hasAttribute('data-armory-page42')||b.hasAttribute('data-armory-start42')||b.hasAttribute('data-armory-choose42')){
+ if(b.hasAttribute('data-armory-reset423')||b.hasAttribute('data-armory-help42')||b.hasAttribute('data-armory-select42')||b.hasAttribute('data-armory-page42')||b.hasAttribute('data-armory-start42')||b.hasAttribute('data-armory-choose42')){
   if(!bunkerHydroContext38()||!armoryLevel42())return;armoryUiSync42();
-  if(b.hasAttribute('data-armory-help42'))armoryHelp42=!armoryHelp42;
+  if(b.hasAttribute('data-armory-reset423')){armoryFilters423=armoryDefaultFilters423();armoryPage42=0;armorySelected42=null;}
+  else if(b.hasAttribute('data-armory-help42'))armoryHelp42=!armoryHelp42;
   else if(b.hasAttribute('data-armory-select42'))armorySelected42=b.dataset.armorySelect42;
   else if(b.hasAttribute('data-armory-page42'))armoryPage42+=Number(b.dataset.armoryPage42)>0?1:-1;
   else if(b.hasAttribute('data-armory-start42')){armoryStart42(armorySelected42,b.dataset.armoryStart42);return;}
@@ -8530,6 +8589,15 @@ document.addEventListener('click',e=>{
  else if(preset==='partial')setPlanner.clothing=['armor_warden','armor_warden','armor_warden','armor_warden','armor_nomad','armor_nomad'];
  else if(preset==='clear'){setPlanner.clothing=Array(6).fill('none');setPlanner.accessories=Array(3).fill('none')}
  saveSetPlan();setPlannerOpen=true;render();
+});
+document.addEventListener('input',e=>{
+ if(e.target?.id!=='ashen-armory-query423'||page!=='bunker')return;
+ armoryUiSync42();armoryFilters423.query=e.target.value;armoryPage42=0;armorySelected42=null;armoryRefresh423();
+});
+document.addEventListener('change',e=>{
+ const k=e.target?.dataset?.armoryFilter423;
+ if(page!=='bunker'||!['scope','type','quality','prefix','suffix'].includes(k))return;
+ armoryUiSync42();armoryFilters423[k]=e.target.value;armoryPage42=0;armorySelected42=null;armoryRefresh423();
 });
 document.addEventListener('change',e=>{if(e.target?.hasAttribute('data-lab-sim39')){labAssign39(Number(e.target.dataset.labSim39),e.target.value);render();return}if(e.target?.id==='ashen-v41-rarity'){if(['0','1','2','3'].includes(e.target.value))bulkRarityThreshold=e.target.value;return}if(e.target.closest?.('.weapon-lab-config')){weaponLabReadControls();return}if(['kind216','family216','quality216'].includes(e.target.id)){
  const {id,value}=e.target;

@@ -66,3 +66,13 @@
 .b421-pages{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:12px}
 .b421-pages button{min-width:42px}
 @media(max-width:850px){.b421-layout{grid-template-columns:minmax(0,1fr)}}
+
+/* V42.3 — searchable armory catalog, same control language as Workshop. */
+.b423-filters{display:grid;gap:8px;margin:0 0 12px}
+.b423-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.b423-filters label{display:grid;gap:4px;min-width:0;color:#b9c9c8;font-size:.75rem}
+.ashen-premium-shell .b423-filters input,.ashen-premium-shell .b423-filters select{display:block;width:100%;min-width:0;box-sizing:border-box;padding:8px 10px;min-height:36px;border:1px solid #525e60;border-radius:4px;background:#141e22;color:#e3e7e1;font:inherit;font-size:.83rem}
+.ashen-premium-shell .b423-filters input:focus,.ashen-premium-shell .b423-filters select:focus{outline:2px solid #cba66a;outline-offset:1px}
+.b423-filters .b423-reset{justify-self:end}
+.b423-worn{display:block;color:#a6c4b5;margin-top:3px;font-size:.76rem}
+@media(max-width:480px){.b423-filter-grid{grid-template-columns:minmax(0,1fr)}}
