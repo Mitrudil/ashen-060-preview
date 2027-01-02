@@ -7204,26 +7204,45 @@ function radioReport40(r){
  const x=r.radio40,o=x&&Number.isInteger(x.id)&&radioOffer40(x.id);if(!o||!Number.isInteger(x.progress)||x.progress<1||x.progress>o.wins||x.total!==o.wins||!Number.isInteger(x.credits)||x.credits<0||x.credits>Math.floor(o.credits*1.2))return '';
  return '<div class="b40-radio"><strong>Zlecenie radiowe · '+o.name+'</strong><p>'+x.progress+'/'+o.wins+' zwycięstw'+(x.credits?' · ukończone · +'+x.credits+' kredytów':'')+'</p></div>';
 }
+function radioNumber43(n){return Number(n).toLocaleString('pl-PL');}
+function radioWins43(n){return n===1?'1 zwycięstwo':n+' zwycięstwa';}
+function radioReward43(o,bonus){return '<div class="b43-radio-reward"><span>Nagroda</span><strong class="good">'+radioNumber43(Math.floor(o.credits*(100+bonus)/100))+' kr.</strong>'+(bonus?'<small>Charyzma +'+bonus+'%</small>':'')+'</div>';}
+function radioCard43(o,body,bonus,actions='',status=''){
+ return '<article class="b40-radio b43-radio-card"><img class="b43-radio-location" src="'+missionImage(o.loc)+'" alt="" loading="lazy"><div class="b43-radio-card-body">'+(status?'<small class="b43-radio-status">'+status+'</small>':'')+'<h4>'+o.name+'</h4><p class="muted">'+escape(locations.find(l=>l.id===o.loc)?.name||o.loc)+'</p>'+body+'</div>'+radioReward43(o,bonus)+(actions?'<div class="b43-radio-actions">'+actions+'</div>':'')+'</article>';
+}
 function radioActiveHtml40(c,day){
  const a=c?.day===day?c.active:null,o=a&&radioOffer40(a.id);
  if(!o)return '';
- return '<div class="b40-radio"><strong>'+o.name+'</strong><p>'+escape(locations.find(l=>l.id===o.loc)?.name||o.loc)+' · zwycięstwa '+a.progress+'/'+o.wins+'</p><p class="good">Wynagrodzenie: '+Math.floor(o.credits*(100+a.bonus)/100)+' kredytów'+(a.bonus?' (Charyzma +'+a.bonus+'%)':'')+'</p></div>';
+ return radioCard43(o,'<div class="b43-radio-progress-label"><span>Postęp zlecenia</span><strong>'+a.progress+' / '+o.wins+'</strong></div><progress class="b43-radio-progress" value="'+a.progress+'" max="'+o.wins+'" aria-label="Postęp zlecenia"></progress>',a.bonus,'','W trakcie');
 }
 function radioMissionHtml40(){
  const c=radioLevel40()?state.bunkerII.communications:null;
  const html=radioActiveHtml40(c,radioDay40());
  return c?'<div class="b40-mission">'+html+'<button data-radio-open40 class="ashen-graphic-inventory-button">Centrum łączności · zlecenia radiowe</button></div>':'';
 }
-function radioPanel40(b){
+function radioPanel40(b,now=Date.now()){
  if(!validBunkerII38(state.bunkerII))return '<p class="notice">Najpierw uruchom Elektrownię.</p>';
- const c=state.bunkerII.communications,lv=b.communications,day=radioDay40(),bonus=radioBonus40(lv,lv?attrs().cha:0);
- let html=lv?'<div class="b40-radio"><h4>Zlecenia radiowe</h4><p>Jedno ukończone zlecenie na dobę (reset 00:00 UTC). Zwycięstwa w zwykłych wyprawach, bez osobnego kosztu energii. Zlecenie wygasa z końcem doby.</p>'+(lv>=3?'<p>Negocjacje · Charyzma: +'+bonus+'% kredytów, ustalane przy przyjęciu.</p>':'')+(c.carry?.day===day+1?'<p>Oferta zachowana na jutro: '+radioOffer40(c.carry.id).name+'.</p>':'')+'</div>':'';
- if(c&&c.day===day&&c.done)html+='<p class="notice good">Dzisiejsze zlecenie ukończone.</p>';
- else if(c&&c.day===day&&c.active)html+=radioActiveHtml40(c,day);
- else if(lv)html+=radioOffers40(c,day).map(id=>{const o=radioOffer40(id),disabled=state.mission||zone255EquipmentLocked()?'disabled':'';return '<div class="b40-radio"><strong>'+o.name+(c.carry?.day===day&&c.carry.id===id?' · zachowane':'')+'</strong><p>'+escape(locations.find(l=>l.id===o.loc)?.name||o.loc)+' · '+o.wins+' zwycięstw</p><p class="good">'+Math.floor(o.credits*(100+bonus)/100)+' kredytów</p><button class="b37-build" data-radio-accept40="'+id+'" '+disabled+'>Przyjmij</button>'+(lv===5&&c.carry?.day!==day+1?'<button data-radio-carry40="'+id+'" '+disabled+'>Zachowaj na jutro</button>':'')+'</div>';}).join('');
+ const c=state.bunkerII.communications,lv=b.communications,day=radioDay40(now),bonus=radioBonus40(lv,lv?attrs().cha:0);
+ let html='';
+ if(lv){
+  const done=c.day===day&&c.done,active=c.day===day&&c.active,offers=radioOffers40(c,day),locked=state.mission||zone255EquipmentLocked(),disabled=locked?'disabled':'';
+  const reset=new Date((day+1)*86400000).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+  html='<section class="b43-radio"><header class="b43-radio-head"><div><h3>Zlecenia radiowe</h3><span class="muted">Ukończone dzisiaj: '+(done?1:0)+' / 1 · Nowa doba: '+reset+' (czas lokalny)</span></div><details class="b43-radio-help"><summary aria-label="Jak działają zlecenia radiowe">i</summary><div>Możesz ukończyć jedno zlecenie na dobę. Liczą się wyłącznie zwycięstwa w odpowiednich zwykłych wyprawach rozpoczętych po przyjęciu zlecenia. Nie pobieramy dodatkowej energii. Zlecenie wygasa z końcem doby (00:00 UTC).'+(lv>=3?' Premia z Charyzmy (maks. 20%) jest ustalana przy przyjęciu zlecenia.':'')+(lv===5?' Jedną ofertę możesz zachować na jutro zamiast przyjmować ją dzisiaj.':'')+'</div></details></header>';
+  if(lv>=3)html+='<p class="b43-radio-note">Negocjacje · aktualna premia z Charyzmy: <strong class="good">+'+bonus+'%</strong></p>';
+  if(c.carry?.day===day+1)html+='<p class="b43-radio-note">Zachowano na jutro: <strong>'+radioOffer40(c.carry.id).name+'</strong></p>';
+  if(done)html+='<div class="b43-radio-done good">✓ Dzisiejsze zlecenie ukończone. Kolejna oferta po resecie doby.</div>';
+  else if(active)html+=radioActiveHtml40(c,day)+'<div class="b43-radio-footer"><button data-radio-missions43 class="ashen-graphic-inventory-button">Przejdź do wypraw</button></div>';
+  else {
+   html+='<div class="b43-radio-list-title">Dostępne oferty <strong>'+offers.length+'</strong></div>';
+   if(!offers.length)html+='<p class="notice">Brak dostępnych ofert w tej dobie.</p>';
+   if(locked&&offers.length)html+='<p class="b43-radio-note">Zakończ trwającą wyprawę lub aktywność w Strefie Anomalii, aby przyjąć zlecenie.</p>';
+   html+=offers.map(id=>{const o=radioOffer40(id);return radioCard43(o,'<p class="b43-radio-objective">Cel: '+radioWins43(o.wins)+'</p>',bonus,'<button class="ashen-graphic-inventory-button" data-radio-accept40="'+id+'" '+disabled+'>Przyjmij</button>'+(lv===5&&c.carry?.day!==day+1?'<button data-radio-carry40="'+id+'" '+disabled+'>Zachowaj na jutro</button>':''),c.carry?.day===day&&c.carry.id===id?'Zachowane z poprzedniej doby':'');}).join('');
+  }
+  html+='</section>';
+ }
  if(lv===5)return html+'<p class="notice">Maksymalny poziom · 5 jednostek mocy.</p>';
- const n=lv+1,cfg=RADIO_COST40[lv],cost=radioCost40(n);
- return html+'<div class="b37-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Centrum łączności')+' · '+n+'/5</h4><p>Moc: '+lv+' → '+n+' · wolne: '+b.free+'</p><p>'+['Jedna oferta dziennie','Wybór z dwóch ofert','Negocjacje: premia z Charyzmy','Wybór z trzech ofert','Zachowanie jednej oferty na jutro'][lv]+'</p>'+(cfg.level?'<p>Poziom postaci: '+state.level+' / '+cfg.level+'</p>':'')+'<div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v+' / '+(Number(bunkerPowerStock37(k))||0)+'</strong></div>').join('')+'<button class="b37-build" data-radio-upgrade40="'+n+'" '+(radioUpgradeAllowed40(n)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+n:'Zbuduj Centrum łączności')+'</button></div>';
+ const n=lv+1,cfg=RADIO_COST40[lv],cost=radioCost40(n),levelOK=state.level>=cfg.level,powerOK=b.free>=1;
+ return html+'<div class="b37-upgrade b43-radio-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Centrum łączności')+' · '+n+'/5</h4><p class="b43-radio-next">'+['Jedna oferta dziennie','Wybór z dwóch ofert','Negocjacje: premia z Charyzmy','Wybór z trzech ofert','Zachowanie jednej oferty na jutro'][lv]+'</p><div class="b43-radio-requirements"><span class="'+(powerOK?'good':'b37-short')+'">'+(powerOK?'✓':'✕')+' Moc: '+lv+' → '+n+' · wolne: '+b.free+'</span>'+(cfg.level?'<span class="'+(levelOK?'good':'b37-short')+'">'+(levelOK?'✓':'✕')+' Poziom postaci: '+state.level+' / '+cfg.level+'</span>':'')+'</div><div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+radioNumber43(v)+' / '+radioNumber43(Number(bunkerPowerStock37(k))||0)+'</strong></div>').join('')+'<button class="b37-build" data-radio-upgrade40="'+n+'" '+(radioUpgradeAllowed40(n)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+n:'Zbuduj Centrum łączności')+'</button></div>';
 }
 
 const COMMAND_COST41=[
@@ -8488,6 +8507,7 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(b.hasAttribute('data-command-loc41')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();const id=b.dataset.commandLoc41;if(locations.some(l=>l.id===id)){commandLoc41=id;render()}return}
  if(b.hasAttribute('data-command-preset41')){commandSelect41(Number(b.dataset.commandPreset41));return}
  if(b.hasAttribute('data-radio-open40')){if(!radioLevel40())return;bunkerTestExit30();activeBunkerFloor=2;bunkerUpcomingSelect282('communications');setPage('bunker');render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});return}
+ if(b.hasAttribute('data-radio-missions43')){if(!radioLevel40())return;setPage('missions');render();return}
  if(b.hasAttribute('data-radio-upgrade40')){radioUpgrade40(Number(b.dataset.radioUpgrade40));return}
  if(b.hasAttribute('data-radio-accept40')){radioAccept40(Number(b.dataset.radioAccept40));return}
  if(b.hasAttribute('data-radio-carry40')){radioAccept40(Number(b.dataset.radioCarry40),true);return}
