@@ -4739,9 +4739,8 @@ function missions(){
   <div class="ashen-v86-readout ashen-v127-readout">${missionReadout22('./assets/emblems-v26/arena.webp','SZANSA EKSPLORACJI',stats.chance+'%','missionExplore')}${missionReadout22('./assets/ui-281/icons/luck.webp','SZCZĘŚCIE','+'+stats.rawLuck,'luck')}${missionReadout22('./assets/emblems-v26/inventory.webp','ŁUPY','1–3','missionLoot')}</div>
   ${active?`<div class="mission-active-strip ashen-v86-active" role="status"><div class="mission-active-main"><div><span class="mission-active-label" id="mission-status471">${missionFailure471(active)?'ROZLICZENIE WSTRZYMANE':Date.now()>=active.ends?'ROZLICZANIE WYPRAWY':'⌛ TRWA WYPRAWA'}</span><strong id="mission-stage411">${escape(missionStageLabel411(active))}</strong></div><div class="mission-active-time">Pozostało <strong id="countdown">${Math.max(0,Math.ceil((active.ends-Date.now())/1000))} s</strong></div></div><div class="mission-active-track"><div id="mission-progress-fill" style="width:${Math.max(0,Math.min(100,100*(1-(active.ends-Date.now())/(active.durationMs||travelSeconds(locations.find(l=>l.id===active.id)||locations[0])*1000))))}%"></div></div></div>`:''}
   <div id="mission-failure471-live">${active?missionFailureHtml471(active):''}</div>
-  ${radioMissionHtml40()}
-  ${commandLevel41()?'<div class="b41-missions"><button class="ashen-graphic-inventory-button" data-command-open41>Centrum dowodzenia · operacje i trasy</button></div>':''}
   <div class="ashen-v86-sites">${cards}</div>
+  ${radioMissionHtml40()}
   <div class="mission-latest ashen-v86-latest ashen-frame-major"><h3>OSTATNIA WYPRAWA</h3>${lastMissionCard()}</div>
   ${missionArchiveView()}
  </section>`;
@@ -7303,10 +7302,10 @@ function radioActiveHtml40(c,day){
  if(!o)return '';
  return radioCard43(o,'<div class="b43-radio-progress-label"><span>Postęp zlecenia</span><strong>'+a.progress+' / '+o.wins+'</strong></div><progress class="b43-radio-progress" value="'+a.progress+'" max="'+o.wins+'" aria-label="Postęp zlecenia"></progress>',a.bonus,'','W trakcie');
 }
-function radioMissionHtml40(){
+function radioMissionHtml40(now=Date.now()){
  const c=radioLevel40()?state.bunkerII.communications:null;
- const html=radioActiveHtml40(c,radioDay40());
- return c?'<div class="b40-mission">'+html+'<button data-radio-open40 class="ashen-graphic-inventory-button">Centrum łączności · zlecenia radiowe</button></div>':'';
+ const html=radioActiveHtml40(c,radioDay40(now));
+ return html?'<div class="b40-mission">'+html+'</div>':'';
 }
 function radioPanel40(b,now=Date.now()){
  if(!validBunkerII38(state.bunkerII))return '<p class="notice">Najpierw uruchom Elektrownię.</p>';
@@ -8603,7 +8602,6 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(b.hasAttribute('data-operation-start47')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();missionStart411([commandLoc41],commandGroup47);return}
  if(b.hasAttribute('data-command-loc41')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();const id=b.dataset.commandLoc41;if(locations.some(l=>l.id===id)){commandLoc41=id;render()}return}
  if(b.hasAttribute('data-command-preset41')){commandSelect41(Number(b.dataset.commandPreset41));return}
- if(b.hasAttribute('data-radio-open40')){if(!radioLevel40())return;bunkerTestExit30();activeBunkerFloor=2;bunkerUpcomingSelect282('communications');bunkerViewRemember431();setPage('bunker');render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});return}
  if(b.hasAttribute('data-radio-missions43')){if(!radioLevel40())return;setPage('missions');render();return}
  if(b.hasAttribute('data-radio-upgrade40')){radioUpgrade40(Number(b.dataset.radioUpgrade40));return}
  if(b.hasAttribute('data-radio-accept40')){radioAccept40(Number(b.dataset.radioAccept40));return}

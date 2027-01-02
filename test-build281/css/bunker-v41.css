@@ -9,7 +9,7 @@
 .b41-enemies dl{margin:8px 0 0}.b41-enemies dl div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ffffff12}.b41-enemies dd{margin:0;color:#e9c38b}
 .b41-presets button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;max-width:100%;overflow-wrap:anywhere}
 .b41-table-wrap{overflow-x:auto;margin:12px 0}.b41-table{border-collapse:collapse;width:100%;min-width:420px;color:#e4dacb}.b41-table th,.b41-table td{padding:9px;border-bottom:1px solid #554d3d;text-align:left;overflow-wrap:anywhere}.b41-table thead th{color:#e9c38b}.b41-table tbody th{font-weight:500;min-width:145px}.b41-table tbody td{min-width:100px}
-.b41-missions{margin:10px 0}
+.ashen-v86-screen #mission-failure471-live:empty{display:none}
 @media(max-width:600px){.b41-location{grid-template-columns:1fr}}
 
 /* V41.1: route planner and multi-stage report */
