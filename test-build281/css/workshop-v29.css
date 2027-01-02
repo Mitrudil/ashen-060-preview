@@ -1,0 +1,67 @@
+/* ASHEN V29 — Warsztat: zachowane ramki gry, ilustracja rzeczywistego modułu. */
+.ashen-premium-shell .w29 .w29-header{
+ min-height:166px;margin:0 0 16px;padding:24px 28px;
+ isolation:isolate;overflow:hidden;
+}
+.ashen-premium-shell .w29 .w29-header>.w29-header-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 53%;z-index:0;pointer-events:none;}
+.ashen-premium-shell .w29 .w29-header::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#10171bef 0%,#10171bd9 31%,#10171b21 76%,#10171b60 100%);z-index:1;pointer-events:none;}
+.ashen-premium-shell .w29 .w29-header::before{z-index:2;border-image-slice:48 69 48 69!important;}
+.ashen-premium-shell .w29 .w29-header>div,.ashen-premium-shell .w29 .w29-header>button{z-index:3;}
+.ashen-premium-shell .w29 .w29-header h2{font:800 clamp(24px,3vw,34px)/1.15 system-ui,sans-serif;color:#f5dcad;margin:0 0 10px;text-shadow:0 2px 6px #000;}
+.ashen-premium-shell .w29 .w29-header p{color:#f1d7ae;font-weight:650;}
+.ashen-premium-shell .w29 .work-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;margin:0}
+.ashen-premium-shell .w29 .workshop-filter-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.ashen-premium-shell .w29 .work-item{padding:7px 9px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;cursor:default;}
+.ashen-premium-shell .w29 .work-item .item-view-icon{padding:0;background:none;border:0;box-shadow:none;}
+.ashen-premium-shell .w29 .work-item .w29-select{background:none;border:0;box-shadow:none;display:flex;align-items:center;text-align:left;gap:8px;min-width:0;width:100%;padding:3px 0;color:inherit;white-space:normal;}
+.ashen-premium-shell .w29 .w29-select .grow{flex:1;min-width:0;}
+.w29 .work-item .ashen-v74-upgrade{display:none;}
+.ashen-premium-shell .w29 .work-selected{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:14px;}
+.ashen-premium-shell .w29 .work-selected .item-view-icon{width:112px;height:112px;display:block;padding:0;border:0;box-shadow:none;background:none;}
+.ashen-premium-shell .w29 .work-selected .iconbox{width:112px;height:112px;max-width:100%;overflow:hidden;}
+.ashen-premium-shell .w29 .work-selected .iconbox img{width:100%;height:100%;object-fit:contain}
+.ashen-premium-shell .w29 .work-selected .item-view-name{white-space:normal;text-align:left;overflow-wrap:anywhere;line-height:1.35;font-size:16px;}
+.w29 .work-cost>span{display:flex;align-items:center;gap:8px;min-width:0;}
+.w29 .work-cost img{width:22px;height:22px;object-fit:contain;flex:none;}
+.w29 .w29-cost-legend{text-align:right;margin:4px 0;color:#aab8bc;}
+.w29 .w29-plan{margin:18px 0 0;padding:14px;border:1px solid #625541;border-radius:4px;background:#151d1f;}
+.w29 .w29-plan h4{margin:0 0 8px;color:#e4c28a;}
+.w29 .w29-plan label{display:flex;align-items:center;gap:10px;}
+.w29 .w29-plan select{padding:6px 12px;background:#151c20;border:1px solid #686354;border-radius:4px;color:#ead6b4;}
+.w29 .w29-plan .work-cost{margin-top:5px;}
+.w29 .w29-plan p{margin:8px 0 0;}
+.w29 [data-workshop-bunker]{margin-bottom:10px;}
+.w29 .workshop-foot:empty{display:none;}
+@media(max-width:1100px){.ashen-premium-shell .w29 .work-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:550px){
+ .ashen-premium-shell .w29 .w29-header{min-height:145px;padding:17px 14px;background-position:center,65% center}
+ .ashen-premium-shell .w29 .w29-header h2{font-size:23px}
+ .ashen-premium-shell .w29 .work-selected{grid-template-columns:80px minmax(0,1fr);gap:10px}
+ .ashen-premium-shell .w29 .work-selected .item-view-icon,.ashen-premium-shell .w29 .work-selected .iconbox{width:80px;height:80px;}
+ .ashen-premium-shell .w29 .workshop-catalog,.ashen-premium-shell .w29 .workshop-station{padding:13px;}
+}
+
+
+/* V29.1 — cienkie obramowania i czytelny wybór po zmianie przycisku na wiersz. */
+.ashen-premium-shell .w29 .work-item{
+ border:1px solid #52514b;border-radius:6px;
+}
+.ashen-premium-shell .w29 .work-item.selected{
+ border-color:#c9a16a;background:#342d22;box-shadow:inset 0 0 0 1px #b18b5433;
+}
+.ashen-premium-shell .w29 .work-item:hover:not(.selected){border-color:#97815e}
+.ashen-premium-shell .w29 .work-item:focus-within{border-color:#d6ad70}
+.ashen-premium-shell .w29 .workshop-catalog>h3,
+.ashen-premium-shell .w29 .workshop-station>h3{
+ font-size:19px;font-weight:800;line-height:1.28;color:#edce9b;margin:0 0 12px;
+}
+.w29 .w291-plan-stats{margin:12px 0 14px;}
+.w29 .w291-plan-stats .workshop-preview-heading{margin:0 0 6px;}
+/* V30 */
+.w29 .w30-item-status{display:grid;justify-items:end;gap:4px;flex-shrink:0}
+.w29 .w30-equipped{color:#8fbd9d;font-size:11px}
+.w29 .w30-old-cost{color:#a7a5a0;font-weight:400;margin-right:5px}
+.w29 .w29-plan{margin-top:12px;padding:12px}
+.w29 .w291-plan-stats{margin:8px 0}
+.w29 .w29-plan .workshop-upgrade-button{margin-top:9px}
+.w29 .work-cost strong{white-space:normal;text-align:right}

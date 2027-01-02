@@ -1,0 +1,85 @@
+.ashen-premium-shell .ashen-clan-page .clan-header{background:linear-gradient(90deg,#0d1216 22%,#0d1216ee 26%,transparent 42%,transparent 59%,#0d1216 78%),url('../assets/faction/v261/gate.webp') center 62%/auto 155% no-repeat,#0d1216!important;min-height:180px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ashen-clan-page .clan-header>div:first-child{flex:1;min-width:180px;overflow-wrap:anywhere;max-width:660px;text-shadow:0 2px 6px black}
+.ashen-clan-page .clan-header h3{margin:0;color:#edce9b}
+.ashen-clan-page .clan-header .meters26{margin-left:auto;min-width:210px}
+.nav26,.grid26,.meters26,.inspect26{display:grid;gap:12px}
+.nav26{grid-template-columns:repeat(4,1fr)}
+.ashen-premium-shell .ashen-clan-page :is(.nav26,.tools26) button[aria-pressed=true]:not(.ashen-v145-plain):not(.faction-scene-plot){border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;color:#ffdf91!important}
+.tools26,.tools26>div,.caption26{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tools26{margin:8px 0 14px}
+.grid26{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ashen-premium-shell .ashen-clan-page button.module26.ashen-v145-plain{display:block;width:100%;min-width:0;height:auto;cursor:pointer;white-space:normal;color:#f8e3bc!important;padding:0!important;border:7px solid transparent!important;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch!important;background:#101517!important}
+.module26 .art26{display:block;width:100%;aspect-ratio:2/1;overflow:hidden}
+.art26 img{display:block;width:100%;height:auto;aspect-ratio:2/1}
+.art26 img.future26{opacity:1;filter:grayscale(1) brightness(.59)}
+.caption26{padding:10px 12px;font:700 16px Georgia,serif;text-align:left}
+.caption26 span{font:600 12px system-ui;color:#d4be9e}
+.module26:is([aria-pressed=true],:hover,:focus-visible){outline:1px solid #eabb74;outline-offset:1px}
+.module26[aria-pressed=true] .caption26{background:#33281a}
+.ashen-clan-page .faction-base-scene .faction-scene-plot{transform:none;translate:none;left:calc(var(--faction-x) - var(--faction-width)/2);z-index:auto}
+.ashen-clan-page .faction-base-scene .faction-plot-caption{z-index:5}
+.inspect26{grid-template-columns:1fr 1.65fr;align-items:center;padding:14px 0;border-block:1px solid #b69a623f}
+.inspect26>*{min-width:0}.inspect26 p{color:#d8d1c4}.inspect26 table{width:100%}.inspect26 td{white-space:nowrap}
+.meters26{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px;margin:10px 0}
+.meters26>div{display:grid;align-content:center;justify-items:center;gap:4px;padding:8px 2px;border:solid transparent;border-width:5px 10px;border-image:url('../assets/ui-281/readout-metal-v128.webp') 26 58 fill stretch;color:#e5c28c;text-align:center}
+.meters26 strong{font:700 19px Georgia,serif;color:#f4dfb8}
+.ashen-clan-page img.res26{display:inline-block;width:32px;height:32px;object-fit:contain;vertical-align:middle;margin-right:4px}
+.ashen-clan-page .clan-member .v12-initial{width:56px;height:65px;border:5px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch}
+.ashen-clan-page .clan-member .v12-initial img{object-fit:contain;min-height:0}
+.ashen-premium-shell .ashen-clan-page .clan-member:has([data-clan-profile]) .actions{display:flex;flex-wrap:wrap;width:auto;align-items:center;gap:12px}
+.clan-member summary{cursor:pointer;color:#e5c28c}.clan-member button{white-space:nowrap}
+@media(max-width:850px){.grid26,.nav26{grid-template-columns:repeat(2,minmax(0,1fr))}.inspect26{grid-template-columns:1fr}.ashen-clan-page .clan-header .meters26{margin-left:0}.caption26{font-size:14px;padding:7px}.ashen-clan-page .faction-base-scene .faction-plot-caption{font-size:clamp(7px,1.9cqw,11px);white-space:normal;max-width:28cqw}.ashen-clan-page .clan-member{flex-wrap:wrap}}
+@media(max-width:480px){.grid26{gap:7px}.caption26{display:grid;font-size:13px;min-height:65px;align-content:space-between}.meters26{grid-template-columns:repeat(2,1fr)}.ashen-clan-page .faction-base-scene .faction-plot-caption{font-size:7px;padding:1px;bottom:-12px}.ashen-clan-page .faction-base-scene{margin-bottom:20px}}
+.ashen-clan-page button.help26{border:0!important;background:none!important;box-shadow:none!important;font:20px system-ui!important;color:#e5c28c;cursor:pointer}
+
+.ashen-premium-shell .ashen-clan-page .nav26 button[data-f26]{min-height:49px!important;white-space:normal;overflow-wrap:anywhere}
+.ashen-clan-page .faction-ranking .faction-ranking-table :is(td,th):not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
+.ashen-clan-page .tools26 h3{margin:0}
+.ashen-clan-page .faction-preview-panel .faction-base-scene{margin-bottom:16px}
+@media(max-width:1050px){
+.ashen-premium-shell .ashen-clan-page .clan-header{background-size:cover,auto 138%,auto!important}
+.ashen-clan-page .clan-header>div:first-child{max-width:36%}
+.grid26{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+.ashen-premium-shell .ashen-clan-page .clan-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:linear-gradient(0deg,#0d1216 25%,transparent 58%,#0d1216ef 98%),url('../assets/faction/v261/gate.webp') center 54%/auto 100% no-repeat,#0d1216!important;min-height:255px;padding:10px!important;align-content:space-between}
+.ashen-clan-page .clan-header>div:first-child{grid-column:1/-1;max-width:none;min-width:0}
+.ashen-clan-page .clan-header .meters26{grid-template-columns:1fr 1fr;min-width:0;margin:0}
+.ashen-clan-page .clan-header .meters26 strong{font-size:15px}
+.ashen-clan-page .clan-header .meters26>div{padding:3px 0}
+.ashen-clan-page .faction-ranking-scroll{max-width:100%;overflow-x:auto}
+
+.ashen-clan-page .grid26 .caption26{display:grid;align-content:space-between;min-height:70px}
+}
+@media(max-width:440px){
+.ashen-clan-page .grid26{grid-template-columns:1fr}
+.ashen-clan-page .grid26 .caption26{display:flex;min-height:38px}
+.ashen-clan-page .clan-header .meters26{grid-column:1/-1}
+.ashen-clan-page .clan-header>button{grid-column:1/-1}
+.ashen-premium-shell .ashen-clan-page .clan-header{min-height:300px;background-position:center,center 25%,center!important;background-size:cover,auto 78%,auto!important}
+}
+
+.board26 .scene26{box-sizing:border-box;width:100%;max-width:none;margin:16px 0 0;background:#101517;color:#f8e3bc;border:7px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch;scroll-margin-block:12px}
+.board26 .scene26 .caption26{display:flex;min-height:0;align-items:center;padding:12px 14px}
+.board26 .scene26 .caption26 strong{font-size:clamp(17px,2vw,22px)}
+.board26 .scene26 .caption26 span{font-size:14px}
+.board26 .scene26 .art26{width:100%;aspect-ratio:2/1}
+.board26 .scene26 .art26 img{width:100%;height:auto;max-width:none}
+.board26 .inspect26,.board26 .scene-details26{margin:0 0 16px;padding:14px 0;border-top:0;border-bottom:1px solid #b69a623f}
+.board26 .scene-details26 p{margin:0 0 8px;color:#d8d1c4}
+
+.ashen-clan-page .caption26 .sim-label26,.ashen-clan-page .compare26 .sim-label26{color:#f3be71;font-weight:650}
+.ashen-clan-page .scene-level26{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.ashen-clan-page .scene-level26 small{color:#c3b9ab;font-size:12px}
+.ashen-clan-page .compare26{gap:7px}
+.ashen-clan-page .compare26>span{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:6px;font-size:12px;width:100%}
+.ashen-clan-page .compare26 .actual26,.ashen-clan-page .compare26 .actual26 strong{color:#a7d4be}
+.ashen-clan-page .compare26 .sim-label26,.ashen-clan-page .compare26 .sim-label26 strong{color:#f3be71}
+.ashen-clan-page .compare26 .sim-label26{border-top:1px solid #b69a623f;padding-top:6px}
+.ashen-clan-page .deposit-notice26{margin:12px 0}
+.ashen-clan-page .form-locked26{opacity:.55}
+.ashen-clan-page .form-locked26 :is(input,select){cursor:not-allowed;filter:grayscale(.45)}
+.ashen-clan-page .faction-ranking .faction-ranking-table th{white-space:normal;vertical-align:middle}
+.ashen-clan-page .faction-ranking .faction-ranking-table th span{background:transparent;color:inherit}
+.ashen-clan-page .faction-ranking .faction-ranking-table th img.res26{width:24px;height:24px}
+.ashen-premium-shell .ashen-clan-page button[data-clan-leave]:disabled{opacity:.45!important;filter:grayscale(.85)!important}

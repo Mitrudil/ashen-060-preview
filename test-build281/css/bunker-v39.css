@@ -1,0 +1,27 @@
+.b39-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.b39-tabs button[aria-pressed=true]{border-color:#d6b574;color:#f6d69d;background:#423725}
+.b39-family{border:1px solid #625746;border-radius:6px;padding:12px;margin:9px 0;background:#171f22}
+.b39-family summary{cursor:pointer;color:#e3c28e;font-weight:700;display:flex;justify-content:space-between}
+.b39-catalog,.b39-compare,.b39-sim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.b39-discovered,.b39-unknown{display:flex;align-items:center;text-align:left;gap:10px;padding:10px;border:1px solid #5e5140;border-radius:5px;background:#22282a;color:#ddd;min-width:0}
+.b39-discovered img{width:48px;height:48px;object-fit:contain;flex:0 0 48px}
+.b39-discovered span{min-width:0;display:grid;gap:3px}
+.b39-discovered small,.b39-compare small{color:#aab8bc}
+.b39-unknown{background:#121719;color:#9aa0a0;min-height:64px}
+.b39-unknown span{font-size:26px;color:#798082}
+.b39-sim label{display:grid;gap:4px;font-size:12px;min-width:0}
+.b39-sim select{width:100%;min-width:0;background:#141e22;color:#e1d7c6;padding:8px;border:1px solid #697271;border-radius:4px}
+.b39-compare>div{background:#10191c;padding:10px;border-radius:4px}
+@media(max-width:650px){.b39-catalog,.b39-sim,.b39-compare{grid-template-columns:1fr}}
+.b39-essence h4{display:flex;justify-content:space-between;align-items:center}
+.b39-essence h4 strong{color:#92d2bc;font-size:1.5rem}
+.b39-tuning,.b39-choice{background:#121d21;border:1px solid #625746;border-radius:6px;padding:12px;margin:12px 0}
+.b39-salvage article,.b39-choice article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px;border-bottom:1px solid #555047}
+.b39-salvage article>button,.b39-choice-preview{display:flex;align-items:center;gap:8px;text-align:left;background:transparent;border:0;color:#ead4ac;min-width:0}
+.b39-salvage article>button img,.b39-choice-preview img{width:48px;height:48px;object-fit:contain;flex:0 0 48px}
+.b39-salvage article span{display:grid;gap:4px}
+.b39-salvage article>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.b39-salvage [data-lab-dismantle39]{color:#e8a091;border-color:#805448}
+.b39-choice-preview{flex-wrap:wrap}
+.b39-choice .b37-build{width:auto;min-width:90px}
+@media(max-width:650px){.b39-salvage article,.b39-choice article{align-items:flex-start;flex-direction:column}}

@@ -1,0 +1,67 @@
+/* V32 — Handlarze: zachowane grafiki placówek i wspólne metalowe ramki. */
+.ashen-premium-shell .section:has(>.m32)>h2{display:none}
+.ashen-premium-shell .ashen-merchant-page.m32{gap:12px;container-type:inline-size}
+.m32 .m32-header{position:relative;padding:16px 21px;background:#1a2224;border:1px solid #67533c;border-radius:4px}
+.m32 .m32-header:after{content:'';position:absolute;inset:0;pointer-events:none;border:solid transparent;border-width:9px 11px;border-image:var(--merchant-metal) 48 69 48 69 / 9px 11px stretch}
+.ashen-premium-shell .m32 .m32-header h2{font:800 clamp(24px,3vw,34px)/1.2 system-ui,sans-serif;color:#f5dcad;margin:0 0 6px}
+.m32 .m32-header p{margin:0;color:#c4c9c1;font-size:13px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-tab{min-height:98px;justify-content:flex-end;gap:4px;padding:12px 15px!important;text-shadow:0 2px 4px #000}
+.m32 .ashen-merchant-tab img{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-2!important;pointer-events:none}
+.m32 .ashen-merchant-tab:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b1014f0,#0b101440 90%);z-index:-1;pointer-events:none}
+.ashen-premium-shell .m32 .ashen-merchant-tab.active{outline:2px solid #d5af6c;outline-offset:-3px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-scene{min-height:280px}
+.ashen-premium-shell .m32 .ashen-merchant-development{padding:18px 22px!important}
+.ashen-premium-shell .m32 .ashen-merchant-development .m32-note{color:#dfc18d}
+.m32 .m32-stock-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ashen-premium-shell .m32 .m32-stock-head h3{margin:0}
+.ashen-premium-shell .m32 .m32-stock-head button{min-height:36px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer{padding:11px 13px!important;min-height:88px}
+.ashen-premium-shell .m32 .ashen-merchant-offer .ashen-merchant-thumb,
+.ashen-premium-shell .m32 .ashen-merchant-offer .iconbox{width:72px;height:72px;flex-basis:72px}
+.ashen-premium-shell .m32 .ashen-merchant-offer .ashen-merchant-offer-title{text-align:left;overflow-wrap:anywhere;white-space:normal;line-height:1.35}
+.ashen-premium-shell .m32 .ashen-merchant-offer small{font-size:12px}
+.ashen-premium-shell .m32 .ashen-merchant-offer.m32-sold{opacity:.68}
+.ashen-premium-shell .ashen-merchant-page.m32 button[data-merchant-buy]:not(:disabled),
+.ashen-premium-shell .ashen-merchant-modal-purchase button[data-merchant-buy]:not(:disabled){border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;filter:hue-rotate(95deg) saturate(1.45) brightness(1.12)!important}
+.ashen-premium-shell .ashen-merchant-page.m32 button[data-merchant-buy]:hover:not(:disabled),
+.ashen-premium-shell .ashen-merchant-modal-purchase button[data-merchant-buy]:hover:not(:disabled){filter:hue-rotate(95deg) saturate(1.65) brightness(1.26)!important}
+@container(max-width:850px){.ashen-premium-shell .m32 .ashen-merchant-shop{grid-template-columns:1fr}.ashen-premium-shell .m32 .ashen-merchant-stock{grid-template-columns:1fr}}
+@container(max-width:520px){.ashen-premium-shell .m32 .ashen-merchant-tabs{grid-template-columns:1fr}.ashen-premium-shell .m32 .ashen-merchant-offer{flex-wrap:wrap}.ashen-premium-shell .m32 .ashen-merchant-offer-actions{width:100%;align-items:stretch!important}.ashen-premium-shell .m32 .ashen-merchant-offer-actions button{width:100%}}
+
+/* V32.1: jawne parametry dostawy, bez powielania statystyk przedmiotu. */
+.ashen-premium-shell .m32 .ashen-merchant-development .m321-delivery-params{display:grid;gap:0;margin:0;padding:0}
+.m32 .m321-delivery-params>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #75614640}
+.m32 .m321-delivery-params dt{font-size:13px;color:#c5cfce;min-width:0}
+.m32 .m321-delivery-params dd{margin:0;white-space:nowrap;font-size:13px;font-weight:700;color:#f1d7ae}
+.m32 .m321-delivery-params dd.rare{color:#8fbeed}
+.m32 .m321-delivery-params dd.epic{color:#c8a4ec}
+.ashen-premium-shell .m32 .ashen-merchant-development .m321-odds-note{font-size:12px;color:#aab8bb;margin:7px 0 0}
+.m32 .m321-delivery-meta{display:grid;gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid #75614680;font-size:13px}
+.m32 .m321-delivery-meta>strong{color:#f2d5a0}
+.m32 .m321-delivery-meta>span{display:flex;justify-content:space-between;gap:6px}
+.m32 .m321-next{padding:10px 0 0;margin-top:12px;border-top:1px solid #75614680}
+.m32 .m321-next>strong{color:#f1d7ae}
+.ashen-premium-shell .m32 .ashen-merchant-development .m321-next p{margin:7px 0 0;font-size:12px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-levels{margin:10px 0 12px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-scene-caption{padding:24px 24px 19px}
+.ashen-premium-shell .m32 .ashen-merchant-scene-caption h3{margin:0 0 5px}
+.ashen-premium-shell .m32 .ashen-merchant-scene-caption p{margin:0}
+.m32 .m321-traits{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0;margin-top:4px}
+.m32 .m321-traits .ashen-mod-badges,.m32 .m321-traits .ashen-socket-line{display:inline-flex;align-items:center;gap:4px;margin:0!important}
+.m32 .m321-traits .ashen-mod-icon,.m32 .m321-traits .ashen-socket-symbol{width:32px!important;height:32px!important;flex:0 0 32px}
+.m32 .m321-traits .ashen-mod-icon>svg{width:24px;height:24px}
+.m32 .m321-traits .ashen-socket-symbol.empty{opacity:1;color:#e0bd79;border-color:#bc9a65;background:#172024;font-size:24px}
+.m32 .m321-sockets{display:inline-flex;align-items:center}
+/* Zrównaj rozmiar klikanej ikony z pozostałymi, także po zakupie. */
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer-image{flex:0 0 72px;min-width:72px;min-height:72px}
+.ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer-image .iconbox{width:72px;height:72px;max-width:72px;max-height:72px}
+@container(max-width:520px){
+ .ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer-image{flex:0 0 60px;min-width:60px;min-height:60px}
+ .ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer .iconbox,
+ .ashen-premium-shell .ashen-merchant-page.m32 .ashen-merchant-offer .ashen-merchant-thumb{width:60px;height:60px;flex-basis:60px;max-width:60px;max-height:60px}
+}
+
+/* V32.2 — istniejący dymek wyposażenia ma pierwszeństwo nad sąsiednimi kartami. */
+.ashen-premium-shell .m32 .ashen-merchant-offer:has(.ashen-mod-icon:is(:hover,:focus)){z-index:20;overflow:visible}
+.ashen-premium-shell .m32 .ashen-merchant-stock:has(.ashen-mod-icon:is(:hover,:focus)){z-index:20;overflow:visible}
+.m32 .m321-traits .ashen-mod-icon:focus-visible{outline:2px solid #e0bd79;outline-offset:2px}

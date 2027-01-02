@@ -1,0 +1,80 @@
+/* V28 — Schron 17: existing artwork and metal UI assets, temporary levels only. */
+.ashen-premium-shell .b28-screen{
+ border:8px solid transparent!important;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch!important;border-radius:0!important;
+ padding:18px!important;box-shadow:none;
+}
+.ashen-premium-shell .b28-screen .bunker-overview{padding:0!important;border:0!important;box-shadow:none;background:none!important;margin:16px 0}
+.ashen-premium-shell .b28-screen .bunker-cutaway{border:0!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ashen-premium-shell .b28-screen .bunker-module{
+ display:block!important;width:100%;height:auto;min-height:0!important;min-width:0;padding:0!important;white-space:normal;
+ border:6px solid transparent!important;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch!important;border-radius:0!important;
+ box-shadow:none!important;background:#101517!important;text-align:left!important;
+}
+.ashen-premium-shell .b28-screen .bunker-module svg{width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:0;display:block}
+.b28-room-caption{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:42px}
+.b28-room-caption strong{font:700 clamp(13px,1.05vw,17px) Georgia,serif;color:#f5dfb9}
+.b28-screen .bunker-state{font-size:12px;color:#d4be9e;text-align:right}
+.b28-screen .bunker-module.is-selected .b28-room-caption{background:#33281a}
+.b28-screen .bunker-module:is(.is-selected,:hover,:focus-visible){outline:1px solid #eabb74;outline-offset:1px}
+.b28-screen .bunker-level-two .bunker-module.bunker-soon{display:flex!important;flex-direction:column;justify-content:flex-start;padding:8px!important;gap:7px;min-height:0}
+.b28-screen .bunker-level-two .bunker-soon-preview{width:100%;height:auto;aspect-ratio:16/9}
+.b28-screen .bunker-level-two .bunker-soon .bunker-state{text-align:left}
+.b28-screen .bunker-floor{display:none}
+.ashen-premium-shell .b28-focused{border:7px solid transparent!important;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch!important;border-radius:0!important;background:#101517!important;padding:0!important;scroll-margin-block:14px;}
+.b28-focused .bunker-focused-head{padding:12px;margin:0;}
+.b28-focused .bunker-focused-head h3{font-weight:700;color:#f4dfb8;margin:0}
+.b28-focused svg{border-radius:0!important;aspect-ratio:16/9}
+.b28-focused .bunker-room-description,.b28-focused .bunker-links{margin:12px 14px}
+.b28-focused .room-upgrade-panel{margin:14px;border:1px solid #806c4b;border-radius:4px;padding:14px}
+.b28-count{font:600 13px system-ui;color:#d4be9e}
+.b28-sim-label{color:#f4cf90!important;font-weight:650}
+.b28-sim-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.b28-lab{border:1px solid #746347;border-radius:4px;background:#1a1e20;margin:14px 0 18px;padding:8px 12px}
+.b28-lab-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0}
+.b28-lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.b28-lab-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:8px 0;border-bottom:1px solid #a48d6333}
+.b28-step{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.b28-step strong{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+.b28-lab-body>.small{margin:12px 0 3px}
+.ashen-premium-shell :is(.b28-screen,.b28-security) button:not(.bunker-module):not(.b28-lab-toggle){
+ border:solid transparent!important;border-width:9px 13px!important;border-image-source:url('../assets/ui/buttons-v121/normal.webp')!important;border-image-slice:60 105 60 105 fill!important;border-image-width:9px 13px!important;border-image-repeat:stretch!important;border-radius:0!important;background:transparent!important;color:#f3dfb9!important;box-shadow:none!important;padding:3px 8px!important;min-height:34px!important;white-space:normal;
+}
+.ashen-premium-shell :is(.b28-screen,.b28-security) button:is(.primary,.is-active,[aria-pressed=true]):not(.bunker-module){
+ border-image-source:url('../assets/ui/buttons-v121/selected.webp')!important;color:#ffdf91!important
+}
+.ashen-premium-shell :is(.b28-screen,.b28-security) button:disabled{opacity:.45!important;cursor:not-allowed!important}
+.ashen-premium-shell .b28-screen .b28-lab-toggle{border:0!important;background:none!important;box-shadow:none!important;color:#eed1a1!important;font:600 14px system-ui;padding:6px 0!important;min-height:28px!important;text-align:left}
+.ashen-premium-shell .b28-security>.panel{border:7px solid transparent!important;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch!important;border-radius:0!important}
+@media(max-width:850px){.ashen-premium-shell .b28-screen .bunker-cutaway{grid-template-columns:repeat(2,minmax(0,1fr))}.b28-lab-grid{grid-template-columns:1fr}.b28-room-caption{padding:8px;display:grid;align-content:space-between;min-height:60px}.b28-screen .bunker-state{text-align:left}}
+@media(max-width:460px){.ashen-premium-shell .b28-screen{padding:8px!important}.ashen-premium-shell .b28-screen .bunker-cutaway{gap:7px}.b28-focused .room-upgrade-panel{margin:8px;padding:9px}.b28-lab-row{gap:4px}.b28-step{gap:3px}}
+
+/* V28.1 — dedicated shelter header; full room artwork precedes optional lab. */
+.ashen-premium-shell .b281-page .b281-hero{
+ display:flex;align-items:center;min-height:180px;padding:22px 26px;margin:0 0 16px;
+ border:8px solid transparent;border-image:url('../assets/ui-281/panel-metal.webp') 48 69 stretch;
+ background:linear-gradient(90deg,#101517 4%,#101517f2 19%,#10151777 40%,transparent 66%),url('../assets/bunker/header-v281.webp') right center/auto 100% no-repeat,#101517;
+ background-size:cover,cover,auto;
+}
+.b281-hero h2{color:#f4dfb8;margin:0 0 7px;font-size:clamp(25px,2.1vw,36px);line-height:1.15;text-shadow:0 2px 6px #000}
+.b281-hero p{margin:0;color:#e5c597;font-weight:650;text-shadow:0 2px 5px #000}
+.b281-page .b28-lab{margin:18px 0 0}
+.dev-profile-panel .b28-security{margin-top:16px}
+.dev-profile-panel .b28-security .actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:700px){.ashen-premium-shell .b281-page .b281-hero{min-height:155px;padding:18px;background-size:cover,auto 115%,auto;background-position:center,right center,center}}
+
+/* V28.2 — visual previews for planned floor-II rooms (no gameplay unlock). */
+.b282-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.b282-preview-card .b282-art{border:0;border-radius:0}
+.b282-focused .b282-art{border-radius:0}
+.b282-levels{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 12px}
+.b282-levels button{flex:1 1 92px}
+.b28-screen .bunker-level-two .bunker-cutaway{margin-top:12px}
+/* V30 — normalny widok gracza, bez przyszłych etapów */
+.b281-page .b30-locked-room .b282-art{filter:grayscale(1) brightness(.65)}
+.b281-page .b30-bonuses{padding:10px 12px;border:1px solid #625541;border-radius:4px;margin:12px 0;background:#141a1d}
+.b281-page .b30-bonuses summary{cursor:pointer;color:#dbc294;font-weight:700;padding:5px}
+.b281-page .b30-bonuses>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px}
+.b281-page .b30-bonuses section{display:grid;gap:4px;padding:8px;border:1px solid #444949}
+.b281-page .b30-bonuses small{color:#a6c4b5}
+.b281-page [data-bunker-grid30]{margin-left:auto}
+.b281-page .bunker-focused-head{flex-wrap:wrap;gap:8px}

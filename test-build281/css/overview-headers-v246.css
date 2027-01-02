@@ -1,0 +1,38 @@
+/* Nagłówki przeglądu Wypraw i Strefy Anomalii. Ilustracja oddzielna od ramki. */
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-intro.ashen-frame-major.ashen-overview-banner,
+.ashen-premium-shell .zone-v23-screen .zone-v23-header.ashen-overview-banner{
+ position:relative;isolation:isolate;box-sizing:border-box;min-height:180px!important;
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ padding:24px 28px!important;background:#101417!important;
+ border:solid transparent!important;border-width:11px 15px!important;
+ border-image:url('../assets/ui-281/panel-metal.webp') 48 69 48 69 stretch!important;
+ border-radius:0!important;overflow:hidden;
+ box-shadow:0 12px 25px #0008!important;
+}
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-intro.ashen-frame-major.ashen-overview-banner::before,
+.ashen-premium-shell .ashen-v86-screen .ashen-v86-intro.ashen-frame-major.ashen-overview-banner::after{
+ content:none!important;
+}
+.ashen-premium-shell .ashen-overview-banner img.ashen-overview-art{
+ position:absolute;inset:0 0 0 auto;width:76%;height:100%;
+ max-width:none;object-fit:cover;object-position:58% 50%;
+ mask-image:linear-gradient(90deg,transparent,#000 27%,#000);
+ z-index:-1;pointer-events:none;
+}
+.ashen-premium-shell .ashen-overview-banner h2,
+.ashen-premium-shell .ashen-overview-banner p{
+ position:relative;z-index:1;max-width:100%;text-shadow:0 1px 5px #000,0 1px 9px #000;
+}
+.ashen-premium-shell .ashen-overview-banner.ashen-v86-intro h2,
+.ashen-premium-shell .ashen-overview-banner.zone-v23-header h2{
+ font:900 clamp(23px,2.1vw,34px)/1.15 system-ui,sans-serif!important;
+ letter-spacing:0!important;margin:0 0 8px!important;color:#fff0d6;
+}
+.ashen-premium-shell .ashen-overview-banner p{margin:0!important;color:#f0dfc8}
+@media(max-width:760px){
+ .ashen-premium-shell .ashen-v86-screen .ashen-v86-intro.ashen-frame-major.ashen-overview-banner,
+ .ashen-premium-shell .zone-v23-screen .zone-v23-header.ashen-overview-banner{min-height:156px!important;padding:18px 14px!important}
+ .ashen-premium-shell .ashen-overview-banner img.ashen-overview-art{
+ width:100%;mask-image:linear-gradient(90deg,#0002,#0007 50%,#000a);object-position:67% 50%;
+ }
+}

@@ -721,15 +721,15 @@ h1, h2, h3, h4, h5, h6, button,
 .ashen-mod-icon.suffix.artifact{background:linear-gradient(145deg,#234348,#17202d);border-color:#74b8ba;color:#b1f4ee}
 .ashen-mod-badges{gap:7px;margin-top:5px}
 .ashen-premium-shell .item.ashen-rarity-0{border-color:#6b777e;box-shadow:inset 0 0 0 1px #afb5b51a,0 8px 24px #0004}
-.ashen-premium-shell .item.ashen-rarity-1{border-color:#6ebf82;box-shadow:inset 0 0 0 1px #8de7a344,0 0 16px #4bba6630}
-.ashen-premium-shell .item.ashen-rarity-2{border-color:#69a9ec;box-shadow:inset 0 0 0 1px #9fd4ff55,0 0 18px #3388ed3c}
-.ashen-premium-shell .item.ashen-rarity-3{border-color:#c278ef;box-shadow:inset 0 0 0 1px #e8b5ff66,0 0 20px #9c40df54}
-.ashen-premium-shell .item.ashen-rarity-4{border-color:#f7bf56;box-shadow:inset 0 0 0 1px #ffe1a777,0 0 22px #ffc15059}
+.ashen-premium-shell .item.ashen-rarity-1{border-color:#69a9ec;box-shadow:inset 0 0 0 1px #9fd4ff55,0 0 18px #3388ed3c}
+.ashen-premium-shell .item.ashen-rarity-2{border-color:#c278ef;box-shadow:inset 0 0 0 1px #e8b5ff66,0 0 20px #9c40df54}
+.ashen-premium-shell .item.ashen-rarity-3{border-color:#f7bf56;box-shadow:inset 0 0 0 1px #ffe1a777,0 0 22px #ffc15059}
+.ashen-premium-shell .item.ashen-rarity-4{border-color:#f080bc;box-shadow:inset 0 0 0 1px #ffabdb77,0 0 22px #f080bc59}
 .iconbox.ashen-rarity-0{border-color:#76818a!important}
-.iconbox.ashen-rarity-1{border-color:#6ebf82!important;box-shadow:0 0 0 1px #8de7a344,0 0 12px #4bba6630!important}
-.iconbox.ashen-rarity-2{border-color:#69a9ec!important;box-shadow:0 0 0 1px #9fd4ff55,0 0 12px #3388ed3c!important}
-.iconbox.ashen-rarity-3{border-color:#c278ef!important;box-shadow:0 0 0 1px #e8b5ff66,0 0 14px #9c40df54!important}
-.iconbox.ashen-rarity-4{border-color:#f7bf56!important;box-shadow:0 0 0 1px #ffe1a777,0 0 16px #ffc15059!important}
+.iconbox.ashen-rarity-1{border-color:#69a9ec!important;box-shadow:0 0 0 1px #9fd4ff55,0 0 12px #3388ed3c!important}
+.iconbox.ashen-rarity-2{border-color:#c278ef!important;box-shadow:0 0 0 1px #e8b5ff66,0 0 14px #9c40df54!important}
+.iconbox.ashen-rarity-3{border-color:#f7bf56!important;box-shadow:0 0 0 1px #ffe1a777,0 0 16px #ffc15059!important}
+.iconbox.ashen-rarity-4{border-color:#f080bc!important;box-shadow:0 0 0 1px #ffabdb77,0 0 16px #f080bc59!important}
 .ashen-artifact-affix{padding:9px 10px;border-radius:7px;border:1px solid #735767;margin-top:8px;background:#281d2a}
 .ashen-artifact-affix.is-active{border-color:#5fbd8c;background:#15281f;color:#9ee5b6}
 .ashen-artifact-affix.is-pending{color:#edacb9}
@@ -7085,3 +7085,39 @@ html:not(:has(.arena-report-overlay)){overflow-y:auto}
 .ashen-comic-transcript summary{cursor:pointer;color:#efc99b;font-weight:700}
 .ashen-comic-transcript p{margin:8px 0}
 @media(max-width:720px){.ashen-comic-stage{border-radius:0}.ashen-comic-transcript{font-size:14px}}
+
+/* Wspólny podgląd przedmiotu — pozycja graficznego przycisku zamknięcia. */
+.ashen-premium-shell .ashen-item-modal button.ashen-item-close.ashen-graphic-inventory-button{
+ position:absolute;right:14px;top:12px;
+ width:48px;min-width:48px;min-height:44px;
+ padding:2px 3px!important;border-width:9px 10px!important;
+ border-image-width:9px 10px!important;font-size:17px!important;
+}
+.ashen-premium-shell .ashen-item-modal h2{margin-right:58px}
+
+/* Artefakty 0.6: widok magazynu w Ekwipunku, bez kopiowania do zwykłych łupów. */
+.ashen-premium-shell .inventory-premium-list .ashen-inventory-artifact-row{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ box-sizing:border-box;min-width:0;padding:12px 16px;
+ border:solid transparent;border-width:9px 12px;border-radius:0;
+ border-image-source:url('../assets/ui-281/panel-metal.webp');
+ border-image-slice:48 69 48 69 fill;border-image-width:9px 12px;
+ border-image-repeat:stretch;background:transparent;
+}
+.ashen-premium-shell .inventory-premium-list .ashen-inventory-artifact-row[hidden]{display:none!important}
+.ashen-inventory-artifact-main{display:flex;align-items:center;gap:12px;min-width:0}
+.ashen-inventory-artifact-main strong{color:#e4c9f1;overflow-wrap:anywhere}
+.ashen-inventory-artifact-symbol{color:#c2a0e0;font-size:26px;flex-shrink:0}
+.ashen-inventory-artifact-row>div:last-child{text-align:right}
+.ashen-premium-shell .ashen-zone-239 .ashen-zone-choices button.ashen-graphic-inventory-button{
+ width:100%;justify-content:flex-start;text-align:left;min-height:44px;
+}
+@media(max-width:600px){.ashen-premium-shell .inventory-premium-list .ashen-inventory-artifact-row{flex-wrap:wrap}.ashen-inventory-artifact-row>div:last-child{text-align:left}}
+
+/* Artefakty — wspólny podgląd przedmiotu, miejsce na indywidualne ilustracje. */
+.ashen-artifact-stock-placeholder{font:400 96px/1 Georgia,serif;color:#bba0d6;text-shadow:0 0 24px #9473bd80;text-align:center;padding:24px}
+.ashen-premium-shell .ashen-inventory-artifact-main button.item-view-name{color:#e4c9f1;white-space:normal;text-align:left}
+.ashen-premium-shell .ashen-inventory-artifact-main button.item-view-icon{background:transparent;border:0;box-shadow:none;color:#bba0d6;font-size:26px}
+.ashen-premium-shell .ashen-inventory-artifact-row>div:last-child .ashen-graphic-inventory-button{margin-top:5px}
+.ashen-artifact-stock-modal .ashen-compare-table th:first-child{text-transform:capitalize}
+.ashen-artifact-stock-modal .ashen-compare-table td:last-child{white-space:normal;min-width:100px}

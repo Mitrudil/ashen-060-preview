@@ -1,0 +1,13 @@
+# ASHEN – Akt II, fabuła główna (18.12.2026)
+- Tester potwierdził działanie scen Aktu I po synchronizacji. V13: libfile_3ba99c2eb03c8191b8f846916f75bb1f.
+- Akt II Ziemie Bezprawia: nowe sceny po pierwszym zwycięstwie w Starciach 11, 13, 15, 17, 18, 20:
+  - 11: Północna Brama · Cena wody
+  - 13: Konwój · Nazwisko na liście
+  - 15: Czarna Linia · Świadek z peronu
+  - 17: Spalona karawana · Nie tylko woda
+  - 18: Obozowisko · Wątpliwości Nery
+  - 20: Dług Ostoi · Zerwane porozumienie
+- Straż Źródeł przejmuje dostawy wody i uzależnia osady. Świadkowie i dokumenty stopniowo łączą Karela z czasowym ograniczeniem dostaw wody w zamian za częściowe umorzenie długu Ostoi, a następnie jego próbą zerwania porozumienia. Nie zatwierdzał trwałego przejęcia ujęcia. Teren ostatni raz potwierdzony żywy w placówce Sektor C, los Karela nadal nieznany. Egzekutor pośredniczy w handlu i nadzorze karawan, nie jest ostatecznym antagonistą.
+- Akt III Skażona Strefa: kontynuować śledztwo w sprawie placówki Sektor C, a także związku między sprzętem wodociągów i badaniami; nie zdradzać wszystkiego od razu.
+- Wykorzystano działający mechanizm wpisów Kroniki i odzyskiwania starych odkryć. 22 testy logiki zaliczone; nie zmieniano game.js, przeciwników, balansu, nagród ani samouczka. Brak testu w przeglądarce.
+- Standardowy URUCHOM_SYNCHRONIZACJE.cmd oraz Ctrl+F5, cache 281-story-act2-20261218. 

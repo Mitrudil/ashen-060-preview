@@ -1,0 +1,13 @@
+# ASHEN – Akt V i domknięcie pierwszej kampanii (18.12.2026)
+- Kontynuacja Aktu IV: Karel i Teren przeżyli, rdzeń pozostaje czynny. V16: libfile_16da9421643481918f3491333aac888b.
+- Akt V Rdzeń Otchłani: nowe sceny po pierwszym zwycięstwie w Starciach 41, 43, 45, 46, 49, 50:
+  - 41: Szyb Delta · Studnia pod światem
+  - 43: Zawory · Uwolniony szlak
+  - 45: Kapłan Reaktora · Złamana obietnica
+  - 46: Analityk Rdzenia · Człowiek w maszynie
+  - 49: Przed ostatnimi wrotami
+  - 50: Ostoja · Woda pośród popiołów
+- Przywódca Straży Źródeł zespolił się z rdzeniem; niejasne, gdzie kończy się jego wola i zaczyna anomalia. Serce Otchłani zostaje pokonane; sieć Ostoi uwolniona od zakłóceń. Teren i Boran naprawiają wodociągi, Karel publicznie przyznaje się do błędu i rezygnuje z dowodzenia, Dagan pomaga rozwozić zapasy. Ostoja odzyskuje wodę. Zanieczyszczenia i pozostałe instalacje Straży Źródeł nie znikają: możliwość rozbudowy świata o następne akty, bez odbierania znaczenia finałowi.
+- 31 scen powiązanych ze zwycięstwami w Starciach, 42 wpisy/sceny w całym katalogu wraz z samouczkiem odkrywania i pierwszą wyprawą. 75 testów logiki (w tym wszystkie 50 Starć) zaliczone, zachowanie blokad spoilerów i odzyskiwania starych zapisów.
+- Nie zmieniano game.js, przeciwników, balansu, nagród ani samouczka. Epilog w trzech akapitach; brak testu w przeglądarce. Standardowy URUCHOM_SYNCHRONIZACJE.cmd oraz Ctrl+F5, cache 281-story-act5-20261218.
+- Dalej: test integracyjny i redakcja całej fabuły, szczególnie scen po raportach. Nie traktować opowiadania o odzyskaniu wody jako odrębnej wdrożonej mechaniki gospodarczej.

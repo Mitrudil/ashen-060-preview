@@ -1,0 +1,31 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const game=fs.readFileSync('test-build281/js/game.js','utf8');
+const range=(a,b)=>{const i=game.indexOf(a),j=game.indexOf(b,i);assert(i>=0&&j>i);return game.slice(i,j)};
+const day=20000,ms=86400000,t=day*ms+5000;
+let saved=true,locked=false,cha=25;
+const base={created:true,level:60,credits:100000,scrap:100000,schematics:100,materials:{czesci:10000,elektronika:10000},bunkerII:{power:2}};
+const ctx={state:structuredClone(base),page:'bunker',roomLevel:()=>3,save:()=>saved,confirm:()=>true,render:()=>{},message:'',attrs:()=>({cha}),zone255EquipmentLocked:()=>locked,escape:String,locations:[{id:'ruins',name:'Ruiny'},{id:'hospital',name:'Szpital'},{id:'outpost',name:'Posterunek'}]};
+vm.createContext(ctx);
+vm.runInContext(range('const BUNKER_ROOMS=','\nconst BACKUP_KEY')+'\nglobalThis.a={floor:n=>{activeBunkerFloor=n},status:bunkerIIStatus37,valid:validBunkerII38,upgrade:radioUpgrade40,accept:radioAccept40,resolve:radioResolve40,offers:radioOffers40,offer:radioOffer40,bonus:radioBonus40,report:radioReport40,test:()=>{bunkerTestOwner30=state},exit:bunkerTestExit30}',ctx);
+const a=ctx.a,plain=x=>JSON.parse(JSON.stringify(x));a.floor(2);
+saved=false;assert(!a.upgrade(1));assert.deepEqual(plain(ctx.state),base);saved=true;
+a.test();assert(!a.upgrade(1));a.exit();
+for(let n=1;n<=5;n++){assert(a.upgrade(n));assert(a.valid(ctx.state.bunkerII));assert.equal(a.status().used,n);assert.equal(a.offers(ctx.state.bunkerII.communications,day).length,n>=4?3:n>=2?2:1);}
+assert.equal(ctx.state.schematics,83);assert.equal(a.bonus(2,100),0);assert.equal(a.bonus(3,5),0);assert.equal(a.bonus(3,30),20);
+const c=()=>ctx.state.bunkerII.communications;
+const ids=plain(a.offers(c(),day)),id=ids[0],o=a.offer(id);
+locked=true;assert(!a.accept(id,false,t));locked=false;
+ctx.state.mission={};assert(!a.accept(id,false,t));delete ctx.state.mission;
+saved=false;assert(!a.accept(id,false,t));assert(!c().active);saved=true;
+assert(a.accept(id,false,t));assert.equal(c().active.bonus,20);assert(!a.accept(ids[1],false,t));cha=5;
+const balance=ctx.state.credits;
+assert.equal(a.resolve({id:o.loc,started:t-1,ends:t+1},true),null);
+assert.equal(a.resolve({id:o.loc,started:t,ends:(day+1)*ms},true),null);
+assert.equal(a.resolve({id:o.loc,started:t,ends:t+1},false),null);
+for(let n=1;n<=o.wins;n++){const r=a.resolve({id:o.loc,started:t+n,ends:t+n+1},true);assert.equal(r.progress,n);assert(a.report({radio40:r}).includes(o.name));}
+assert(c().done);assert.equal(ctx.state.credits,balance+Math.floor(o.credits*1.2));assert.equal(a.resolve({id:o.loc,started:t,ends:t+1},true),null);assert(!a.accept(ids[1],false,t));assert(a.valid(ctx.state.bunkerII));
+const tomorrow=day+1,offers=plain(a.offers(c(),tomorrow)),next=plain(a.offers(c(),tomorrow+1)),keep=offers.find(i=>!next.includes(i));assert(Number.isInteger(keep));
+assert(a.accept(keep,true,t+ms));assert(!a.accept(keep,true,t+ms));assert(!a.offers(c(),tomorrow).includes(keep));assert(a.offers(c(),tomorrow+1).includes(keep));assert.equal(a.offers(c(),tomorrow+1).length,3);assert(a.valid(ctx.state.bunkerII));
+assert(!a.valid({power:0,communications:{level:1}}));assert(!a.valid({power:2,communications:{level:5,day,active:{id:3,accepted:t,bonus:21,progress:0}}}));assert(!a.valid({power:1,communications:{level:5},anomalyLab:{level:1}}));
+assert(game.includes('radioResolve40(m,result.won)'));assert(game.includes('radioMissionHtml40()}'));assert(game.includes('radioReport40(r)}'));
+console.log('PASS V40: offers, permanent upgrades, power, save rollback, locks, daily cap, acceptance snapshot, offline deadline, carry, validation.');

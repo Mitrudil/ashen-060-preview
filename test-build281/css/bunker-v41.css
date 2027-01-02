@@ -1,0 +1,23 @@
+.b41-content{background:#121c20;border:1px solid #554d3d;border-radius:6px;padding:14px 16px;margin:12px 0}
+.b41-content h4,.b41-content strong{color:#e9c38b}
+.b41-tabs,.b41-locations,.b41-presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.b41-tabs button[aria-pressed=true],.b41-locations button[aria-pressed=true],.b41-presets button[aria-pressed=true]{border:1px solid #cfad75;background:#3a3124;color:#f5dc9e}
+.b41-location{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:16px;align-items:center;margin:15px 0}
+.b41-location img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.b41-enemies{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.b41-enemies article{padding:12px;background:#1a2225;border:1px solid #453d31;border-radius:5px}
+.b41-enemies dl{margin:8px 0 0}.b41-enemies dl div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ffffff12}.b41-enemies dd{margin:0;color:#e9c38b}
+.b41-presets button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;max-width:100%;overflow-wrap:anywhere}
+.b41-table-wrap{overflow-x:auto;margin:12px 0}.b41-table{border-collapse:collapse;width:100%;min-width:420px;color:#e4dacb}.b41-table th,.b41-table td{padding:9px;border-bottom:1px solid #554d3d;text-align:left;overflow-wrap:anywhere}.b41-table thead th{color:#e9c38b}.b41-table tbody th{font-weight:500;min-width:145px}.b41-table tbody td{min-width:100px}
+.b41-missions{margin:10px 0}
+@media(max-width:600px){.b41-location{grid-template-columns:1fr}}
+
+/* V41.1: route planner and multi-stage report */
+.b411-route{padding:9px 0;border-top:1px solid #62533d;margin:8px 0}
+.b411-route .b41-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.b411-route .b41-tabs button{flex:1;min-width:32px}
+.b411-route p{margin:4px 0;color:#ddd1b8;line-height:1.5}
+.b411-route-report>details{border:1px solid #62533d;border-radius:6px;margin:9px 0;padding:10px;background:#1a2225}
+.b411-route-report>details>summary{cursor:pointer;color:#f2d5a2;font-weight:700;padding:6px}
+.b411-saved{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.b41-content ol li{padding:6px 0}
