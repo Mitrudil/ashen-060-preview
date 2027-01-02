@@ -4932,6 +4932,7 @@ function itemEquipDefaultSlot(inst){
 // Ten sam układ slotów obsługuje podgląd i rzeczywiste zakładanie.
 // Etap 39 — oddzielny zestaw PvE. Bez ingerencji w wyposażenie publikowane w PvP.
 function itemEquipAfter(inst,slot){
+ if(armoryPending42(inst))return null;
  const d=def(inst);if(!d||!itemEquipSlots(inst).includes(slot))return null;
  const equip={...state.equip};
  for(const key of Object.keys(equip))if(equip[key]===inst.uid)equip[key]=null;
@@ -5355,7 +5356,7 @@ function itemDetailContent(){if(!openItemDetail)return '';
  const removeOnly=wornSlot&&defn.slot!=='hand1';
  const merchantOffer=merchantPreview?merchantOfferForAction32(openItemDetail.shop,openItemDetail.key,openItemDetail.stamp):null;
  const merchantBuyPanel=merchantOffer?'<div class="ashen-merchant-modal-purchase"><span>Oferta: '+escape(ASHEN_MERCHANTS[openItemDetail.shop].name)+' · '+merchantOffer.price.toLocaleString('pl-PL')+' kr.<br><small>Gniazda artefaktów: '+merchantOffer.socketCapacity+'<br>'+(merchantOffer.sold?'Wykupiono':state.credits>=merchantOffer.price?'Pozostanie '+fmt17(state.credits-merchantOffer.price)+' kr.':'Brakuje '+fmt17(merchantOffer.price-state.credits)+' kr.')+'</small></span><button type="button" data-merchant-buy="'+openItemDetail.shop+':'+openItemDetail.key+'" data-merchant-stamp="'+escape(openItemDetail.stamp)+'" '+(merchantOffer.sold||state.credits<merchantOffer.price||zone255EquipmentLocked()?'disabled':'')+'>'+(merchantOffer.sold?'Wykupiono':'Kup przedmiot')+'</button></div>':'';
- return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal item215" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><header class="heading215"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${owned?ashenV74RichItemName(owned):escape(o.name)}</h2></header><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${itemDetailImage(defn)}</div>${defn.flavor?`<p class="ashen-v34-item-flavor">${escape(defn.flavor)}</p>`:''}${owned&&!merchantPreview?itemSocketPanel(owned):''}</div><div class="ashen-item-facts">${facts}</div></div>${sets}${equipActions&&!removeOnly?`<div class="actions ashen-modal-equip-actions ashen-258-equip-first">${!wornSlot&&!merchantPreview&&owned&&itemEquipSlots(owned).length?'<button type="button" data-jump-compare>Porównaj</button>':''}${equipActions}</div>`:''}${merchantPreview&&owned?merchantEquipped17(owned):''}${merchantBuyPanel}${owned&&!merchantPreview&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}<div class="actions ashen-modal-equip-actions">${removeOnly?equipActions:''}${owned&&!merchantPreview&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
+ return `<div class="ashen-item-overlay" role="presentation"><div class="ashen-item-modal item215" role="dialog" aria-modal="true" aria-labelledby="ashen-item-title"><header class="heading215"><button class="ashen-item-close" data-item-close aria-label="Zamknij szczegóły">✕</button><div class="tag">${escape(weaponFamilyLabel(defn))}</div><h2 id="ashen-item-title">${owned?ashenV74RichItemName(owned):escape(o.name)}</h2></header><div class="ashen-item-modal-grid"><div class="ashen-item-art"><div class="ashen-item-art-stack">${itemDetailImage(defn)}</div>${defn.flavor?`<p class="ashen-v34-item-flavor">${escape(defn.flavor)}</p>`:''}${owned&&!merchantPreview?itemSocketPanel(owned):''}</div><div class="ashen-item-facts">${facts}${owned?.armory42===true?'<p class="muted">Adaptacja wykorzystana</p>':armoryPending42(owned)?'<p class="notice">Adaptacja w toku · zakończ w Zbrojowni</p>':''}</div></div>${sets}${equipActions&&!removeOnly?`<div class="actions ashen-modal-equip-actions ashen-258-equip-first">${!wornSlot&&!merchantPreview&&owned&&itemEquipSlots(owned).length?'<button type="button" data-jump-compare>Porównaj</button>':''}${equipActions}</div>`:''}${merchantPreview&&owned?merchantEquipped17(owned):''}${merchantBuyPanel}${owned&&!merchantPreview&&!wornSlot&&defn.slot!=='material'?itemComparePanel(owned):''}<div class="actions ashen-modal-equip-actions">${removeOnly?equipActions:''}${owned&&!merchantPreview&&defn.slot!=='material'?`<button data-lock="${escape(owned.uid)}">${owned.locked?'🔒 Odblokuj':'🔓 Zabezpiecz'}</button><button data-sale="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Sprzedaj · ${saleValue(owned)} kr.</button><button data-salvage="${escape(owned.uid)}" ${wornSlot||owned.locked||inventoryPresetNames(owned.uid).length?'disabled':''}>Zezłomuj · ${escape(salvageLabel(salvageValue(owned)))}</button>`:''}<button data-item-close>Zamknij</button></div></div></div>`
 }
 function slotChip(slot,uid){
  const inst=instance(uid),o=statsOf(inst),empty=!o,label=slotLabels[slot];
@@ -6473,6 +6474,7 @@ function equipmentPresetLoad(i){
   const uid=preset.equip[slot];if(!uid)continue;
   const inst=instance(uid);
   if(!inst)throw Error('W plecaku brakuje przedmiotu z zestawu. Nie zmieniono wyposażenia.');
+  if(armoryPending42(inst))throw Error('Przedmiot czeka na zakończenie adaptacji w Zbrojowni.');
   if(used.has(uid)||!itemEquipSlots(inst).includes(slot))throw Error('Zapisany zestaw zawiera niezgodne lub powtórzone przedmioty.');
   used.add(uid);next[slot]=uid;
  }
@@ -6766,7 +6768,7 @@ const BUNKER_UPCOMING_ROOMS=[
  {id:'communications',name:'Centrum łączności',detail:'Nasłuch i łączność z Pustkowiami',art:true,
   stages:['Lokalny nasłuch radiowy','Odbieranie próśb o pomoc i zleceń','Przechwytywanie zakodowanych transmisji','Lokalizowanie odległych źródeł sygnału','Odkrywanie rzadkich wydarzeń i tajemnic Pustkowi']},
  {id:'armory',name:'Zbrojownia',detail:'Przygotowanie i specjalizacja uzbrojenia',art:true,
-  stages:['Podstawowe przygotowanie uzbrojenia','Proste modyfikacje uzbrojenia','Specjalizacja uzbrojenia','Zaawansowane modyfikacje uzbrojenia','Unikatowe modyfikacje uzbrojenia']},
+  stages:['Jedna propozycja prefiksu','Prefiks albo sufiks','Dwie propozycje','Trzy propozycje','Trzy propozycje i zniżka']},
  {id:'anomalyLab',name:'Laboratorium Anomalii',detail:'Badania artefaktów i rezonansu',art:true,
   stages:['Podstawowa obserwacja artefaktów','Analiza właściwości artefaktów','Pomiary energii anomalnej','Porównywanie i analiza rezonansu','Zaawansowane badania artefaktów i rezonansu']},
  {id:'hydroponics',name:'Hydroponika',detail:'Podziemne uprawy',art:true,
@@ -6840,8 +6842,46 @@ function validMissionRoute411(m){
  return Array.isArray(r)&&validRouteIds411(r.map(x=>x?.id))&&r.every(x=>Number.isSafeInteger(x.durationMs)&&x.durationMs>=2000&&x.durationMs<=86400000)&&Number.isSafeInteger(m.started)&&m.started>0&&m.durationMs===r.reduce((n,x)=>n+x.durationMs,0)&&m.ends===m.started+m.durationMs&&Number.isSafeInteger(m.ends)&&m.id===r[0].id;
 }
 function validSavedRoutes411(c){return c.routes===undefined||c.level===5&&Array.isArray(c.routes)&&c.routes.length<=3&&c.routes.every(r=>r&&typeof r.name==='string'&&r.name.trim().length>0&&r.name.length<=32&&validRouteIds411(r.ids));}
+const ARMORY_COST42=[
+ {level:0,credits:1700,scrap:600,czesci:60,elektronika:70},
+ {level:30,credits:3800,scrap:1300,czesci:140,elektronika:160},
+ {level:40,credits:7600,scrap:2500,czesci:250,elektronika:270,schematics:2},
+ {level:50,credits:13000,scrap:4200,czesci:420,elektronika:450,schematics:5},
+ {level:60,credits:22000,scrap:6500,czesci:620,elektronika:680,schematics:10}
+];
+const ARMORY_STAGE42=['Jedna propozycja zmiany prefiksu','Możliwość zmiany prefiksu albo sufiksu','Dwie różne propozycje','Trzy różne propozycje','Trzy propozycje · 20% zniżki na adaptację (oprócz schematów)'];
+function armoryPending42(inst){return !!inst?.armory42&&typeof inst.armory42==='object';}
+function armoryDefs42(part){return part==='prefix'?prefixDefs:part==='suffix'?suffixDefs:[];}
+function armoryPool42(inst,part){
+ const d=def(inst),q=ashenV71QualityIndex(inst);
+ if(!d||!COMMON_EXPEDITION_DROPS.some(x=>x.id===inst.id)||!Number.isInteger(q)||!armoryDefs42(part).some(m=>m.id===inst[part]))return [];
+ return armoryDefs42(part).filter(m=>m.id!==inst[part]&&suitable(m,d,q)).map(m=>m.id);
+}
+// Stable per UID and original affix; refreshing or reopening cannot reroll a paid attempt.
+function armoryOptions42(inst,part,lv){
+ let h=2166136261;
+ for(const c of 'ashen-armory-v42:'+inst.uid+':'+part+':'+inst[part])h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+ const rand=()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};
+ const pool=armoryPool42(inst,part),out=[],count=lv>=4?3:lv===3?2:1;
+ let empty=true;
+ while(out.length<count&&(pool.length||empty)){
+  if(empty&&(!pool.length||rand()<.2)){out.push(null);empty=false;}
+  else out.push(pool.splice(Math.floor(rand()*pool.length),1)[0]);
+ }
+ return out;
+}
+function armoryCommon42(inst,part){
+ const d=def(inst),q=ashenV71QualityIndex(inst);
+ return !!d&&!d.artifact&&d.slot!=='material'&&COMMON_EXPEDITION_DROPS.some(x=>x.id===inst.id)&&Number.isInteger(q)&&q>=0&&q<=4&&armoryDefs42(part).some(m=>m.id===inst[part]&&suitable(m,d,q));
+}
+function validArmoryMark42(inst){
+ const m=inst.armory42;
+ if(m===undefined||m===true)return true;
+ return !!m&&typeof m==='object'&&!Array.isArray(m)&&Object.keys(m).length===4&&['prefix','suffix'].includes(m.part)&&Number.isInteger(m.level)&&m.level>=(m.part==='suffix'?2:1)&&m.level<=5&&m.old===inst[m.part]&&inst.locked===true&&armoryCommon42(inst,m.part)&&Array.isArray(m.options)&&JSON.stringify(m.options)===JSON.stringify(armoryOptions42(inst,m.part,m.level));
+}
+
 function validBunkerII38(b){
- if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).some(k=>!['power','hydroponics','anomalyLab','communications','command'].includes(k))||!Number.isInteger(b.power)||b.power<0||b.power>5)return false;
+ if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).some(k=>!['power','hydroponics','anomalyLab','communications','command','armory'].includes(k))||!Number.isInteger(b.power)||b.power<0||b.power>5)return false;
  const l=b.anomalyLab;
  if(l!==undefined){
   if(!l||typeof l!=='object'||Array.isArray(l)||Object.keys(l).some(k=>!['level','essence','tuning'].includes(k))||!Number.isInteger(l.level)||l.level<1||l.level>5)return false;
@@ -6850,7 +6890,8 @@ function validBunkerII38(b){
   if(t!==undefined&&t!==null&&(!t||typeof t!=='object'||Array.isArray(t)||Object.keys(t).length!==3||typeof t.id!=='string'||!/^lab39:[0-9]+:[a-z0-9]*$/.test(t.id)||t.id.length>100||l.level<3||![2,3].includes(t.options)||![2,3].includes(t.cost)||t.options===3&&(l.level!==5||t.cost!==2)||t.cost===2&&l.level<4))return false;
  }
  const c=b.command;if(c!==undefined&&(!c||typeof c!=='object'||Array.isArray(c)||Object.keys(c).some(k=>!["level","routes"].includes(k))||!Number.isInteger(c.level)||c.level<1||c.level>5||!validSavedRoutes411(c)))return false;
- const h=b.hydroponics;if(!validRadio40(b.communications)||(l?.level||0)+(h?.level||0)+(b.communications?.level||0)+(c?.level||0)>b.power*5)return false;
+ const ar=b.armory;if(ar!==undefined&&(!ar||typeof ar!=='object'||Array.isArray(ar)||Object.keys(ar).length!==1||!Number.isInteger(ar.level)||ar.level<1||ar.level>5))return false;
+ const h=b.hydroponics;if(!validRadio40(b.communications)||(l?.level||0)+(h?.level||0)+(b.communications?.level||0)+(c?.level||0)+(ar?.level||0)>b.power*5)return false;
  if(h===undefined)return true;
  return !!h&&typeof h==='object'&&!Array.isArray(h)&&Object.keys(h).every(k=>['level','at','buffer'].includes(k))&&Number.isInteger(h.level)&&h.level>=1&&h.level<=5&&h.level<=b.power*5&&Number.isSafeInteger(h.at)&&h.at>=0&&!!h.buffer&&typeof h.buffer==='object'&&!Array.isArray(h.buffer)&&Object.keys(h.buffer).length===3&&HYDRO_KEYS38.every((k,i)=>Number.isSafeInteger(h.buffer[k])&&h.buffer[k]>=0&&h.buffer[k]<=3*HYDRO_DAY38*HYDRO_RATES38[h.level][i]);
 }
@@ -7288,11 +7329,99 @@ function commandPanel41(b){
  return html+'<div class="b37-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Centrum dowodzenia')+' · '+n+'/5</h4><p>Moc: '+lv+' → '+n+' · wolne: '+b.free+'</p><p>'+['Rozpoznanie możliwych przeciwników','Szczegółowe parametry przeciwników','Porównanie zapisanych zestawów · limit zależny od Inteligencji','Planowanie tras między lokacjami · Garaż 3/5','Zapisywanie do 3 tras'][lv]+'</p>'+(cfg.level?'<p>Poziom postaci: '+state.level+' / '+cfg.level+'</p>':'')+'<div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v.toLocaleString('pl-PL')+' / '+(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')+'</strong></div>').join('')+'<button class="b37-build" data-command-build41="'+n+'" '+(commandAllowed41(n)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+n:'Zbuduj Centrum dowodzenia')+'</button></div>';
 }
 
+function armoryLevel42(){return validBunkerII38(state.bunkerII)?state.bunkerII.armory?.level||0:0;}
+function armoryBuildCost42(n){return Object.entries(ARMORY_COST42[n-1]||{}).filter(([k])=>k!=='level');}
+function armoryAfford42(cost){return cost.every(([k,v])=>Number.isFinite(bunkerPowerStock37(k))&&bunkerPowerStock37(k)>=v);}
+function armoryTransact42(cost,change,undo){
+ const materials=state.materials,stocks=Object.fromEntries(cost.map(([k])=>[k,bunkerPowerStock37(k)]));
+ state.materials={...materials};
+ for(const [k,v] of cost){if(['czesci','elektronika'].includes(k))state.materials[k]-=v;else state[k]-=v;}
+ let ok=false;try{change();ok=save()===true;}catch{}
+ if(!ok){undo();state.materials=materials;for(const [k] of cost)if(!['czesci','elektronika'].includes(k))state[k]=stocks[k];message='Nie udało się zapisać. Cofnięto zmianę i koszt.';render();return false;}
+ return true;
+}
+function armoryBuildAllowed42(n){
+ const b=bunkerIIStatus37(),cfg=ARMORY_COST42[n-1];
+ return bunkerHydroContext38()&&Number.isInteger(n)&&n===b.armory+1&&!!cfg&&b.free>=1&&state.level>=cfg.level&&armoryAfford42(armoryBuildCost42(n));
+}
+function armoryBuild42(n){
+ if(!armoryBuildAllowed42(n))return false;
+ const owner=state,cost=armoryBuildCost42(n),old=state.bunkerII;
+ if(!confirm('Zbrojownia · poziom '+n+'/5\nKoszt: '+cost.map(([k,v])=>BUNKER_POWER_LABEL37[k]+' '+v).join(' · ')))return false;
+ if(owner!==state||!armoryBuildAllowed42(n))return false;
+ if(!armoryTransact42(cost,()=>state.bunkerII={...old,armory:{level:n}},()=>state.bunkerII=old))return false;
+ message='Zbrojownia · poziom '+n+'/5.';render();return true;
+}
+function armoryCost42(inst,lv){
+ const q=ashenV71QualityIndex(inst)+1,discount=lv===5?.8:1;
+ return Object.entries({credits:Math.floor(600*q*discount),scrap:Math.floor(120*q*discount),czesci:Math.floor(20*q*discount),elektronika:Math.floor(10*q*discount),schematics:q});
+}
+function armoryFindPending42(){return (state.inventory||[]).find(armoryPending42);}
+function armoryEligible42(inst,part,lv){
+ return !!inst&&!inst.armory42&&!inst.locked&&!Object.values(state.equip||{}).includes(inst.uid)&&state.inventory.filter(x=>x.uid===inst.uid).length===1&&lv>=(part==='suffix'?2:1)&&armoryCommon42(inst,part);
+}
+function armoryCanStart42(inst,part){
+ const lv=armoryLevel42();
+ return bunkerHydroContext38()&&!state.mission&&!zone255EquipmentLocked()&&!armoryFindPending42()&&armoryEligible42(inst,part,lv)&&armoryAfford42(armoryCost42(inst,lv));
+}
+const ARMORY_RISK42='Jedna próba na egzemplarz, łącznie dla prefiksu i sufiksu. Każda propozycja może oznaczać brak afiksu (20% przy każdym losowaniu, póki brak nie został wylosowany; jeśli skończą się inne możliwości, pozostaje brak). Nie ma gwarancji lepszego wyniku. Możesz zachować stary afiks, ale koszt i jedyna próba przepadają. Usunięcie afiksu następuje wyłącznie po świadomym wyborze.';
+function armoryStart42(uid,part){
+ const inst=instance(uid),lv=armoryLevel42();
+ if(!armoryCanStart42(inst,part))return false;
+ const owner=state,cost=armoryCost42(inst,lv);
+ if(!confirm('Adaptacja: '+(statsOf(inst)?.name||def(inst).name)+'\n'+ARMORY_RISK42+'\nKoszt: '+cost.map(([k,v])=>BUNKER_POWER_LABEL37[k]+' '+v).join(' · ')+'\nRozpocząć jedyną próbę?'))return false;
+ if(owner!==state||instance(uid)!==inst||lv!==armoryLevel42()||!armoryCanStart42(inst,part))return false;
+ const oldLock=inst.locked,marker={part,level:lv,old:inst[part],options:armoryOptions42(inst,part,lv)};
+ if(!armoryTransact42(cost,()=>{inst.armory42=marker;inst.locked=true;},()=>{delete inst.armory42;if(oldLock===undefined)delete inst.locked;else inst.locked=oldLock;}))return false;
+ message='Wynik adaptacji zapisany. Wybierz propozycję lub zachowaj dotychczasowy afiks.';render();return true;
+}
+function armoryChoiceName42(part,id){return id===null?'Brak '+(part==='prefix'?'prefiksu':'sufiksu'):armoryDefs42(part).find(m=>m.id===id)?.name||id;}
+function armoryChoose42(i){
+ const inst=armoryFindPending42(),m=inst?.armory42;
+ if(!inst||!bunkerHydroContext38()||state.mission||zone255EquipmentLocked()||!validArmoryMark42(inst)||armoryLevel42()<m.level||Object.values(state.equip||{}).includes(inst.uid)||!Number.isInteger(i)||i< -1||i>=m.options.length)return false;
+ const owner=state,newId=i===-1?m.old:m.options[i],label=armoryChoiceName42(m.part,newId);
+ if(!confirm((i===-1?'Zachować dotychczasowy afiks?':'Zatwierdzić: '+label+'?')+'\nDecyzja jest ostateczna. Nie można ponownie adaptować tego egzemplarza.'))return false;
+ if(owner!==state||armoryFindPending42()!==inst||inst.armory42!==m||!bunkerHydroContext38()||state.mission||zone255EquipmentLocked()||!validArmoryMark42(inst))return false;
+ if(!armoryTransact42([],()=>{inst[m.part]=newId;inst.armory42=true;inst.locked=false;},()=>{inst[m.part]=m.old;inst.armory42=m;inst.locked=true;}))return false;
+ message='Adaptacja zakończona: '+label+'.';render();return true;
+}
+let armoryUiOwner42=null,armorySelected42=null,armoryPage42=0,armoryHelp42=false;
+function armoryUiSync42(){if(armoryUiOwner42!==state){armoryUiOwner42=state;armorySelected42=null;armoryPage42=0;armoryHelp42=false;}}
+function armoryCostHtml42(cost){return '<div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v+' / '+(Number(bunkerPowerStock37(k))||0)+'</strong></div>').join('');}
+function armoryPanel42(b){
+ armoryUiSync42();
+ if(!b.open||!b.power)return '<p class="notice">Zbuduj Elektrownię, aby uruchomić Zbrojownię.</p>';
+ const lv=b.armory;let html='';
+ if(lv){
+  html='<section class="b42-armory"><div class="b42-head"><h3>Adaptacja wyposażenia</h3><button data-armory-help42 aria-label="Zasady adaptacji" aria-expanded="'+armoryHelp42+'">i</button></div><p>'+ARMORY_STAGE42[lv-1]+'</p><p class="b42-warning">Jednorazowa próba · możliwy brak afiksu · bez zwrotu kosztu.</p>'+(armoryHelp42?'<p class="notice">'+ARMORY_RISK42+' Zmieniasz tylko już istniejący afiks zwykłego egzemplarza katalogowego. Jakość, ulepszenie, gniazda, artefakty i drugi afiks pozostają bez zmian. Unikaty, założone i zabezpieczone przedmioty są wyłączone.</p>':'');
+  const pending=armoryFindPending42();
+  if(pending){
+   const m=pending.armory42;
+   if(!validArmoryMark42(pending))html+='<p class="notice">Nieprawidłowy zapis adaptacji. Nie wykonano kolejnego losowania.</p>';
+   else{
+    const disabled=state.mission||zone255EquipmentLocked()?'disabled':'';
+    html+='<h4>'+ashenV74RichItemName(pending)+'</h4><p>Dotychczas: '+escape(armoryChoiceName42(m.part,m.old))+'</p><div class="b42-options">'+m.options.map((id,i)=>{const mod=armoryDefs42(m.part).find(x=>x.id===id);return '<button data-armory-choose42="'+i+'" '+disabled+'><strong>'+escape(armoryChoiceName42(m.part,id))+'</strong><span>'+escape(mod?modifierText(mod,pending):'Usuwa wybrany afiks')+'</span></button>';}).join('')+'</div><button data-armory-choose42="-1" '+disabled+'>Zachowaj dotychczasowy afiks (bez zwrotu)</button>';
+   }
+  }else{
+   const items=(state.inventory||[]).filter(x=>armoryEligible42(x,'prefix',lv)||armoryEligible42(x,'suffix',lv));
+   const pages=Math.max(1,Math.ceil(items.length/12));armoryPage42=Math.max(0,Math.min(pages-1,armoryPage42));
+   const selected=items.find(x=>x.uid===armorySelected42);
+   html+='<h4>Wybierz przedmiot · '+items.length+'</h4><div class="b42-list">'+items.slice(armoryPage42*12,armoryPage42*12+12).map(x=>'<button data-armory-select42="'+escape(x.uid)+'" aria-pressed="'+(x===selected)+'">'+ashenV74RichItemName(x)+'</button>').join('')+'</div>'+(pages>1?'<div class="b42-head"><button data-armory-page42="-1" '+(armoryPage42===0?'disabled':'')+'>‹</button><span>'+(armoryPage42+1)+' / '+pages+'</span><button data-armory-page42="1" '+(armoryPage42+1===pages?'disabled':'')+'>›</button></div>':'');
+   if(!items.length)html+='<p class="muted">Brak wolnych, niezabezpieczonych przedmiotów z odpowiednim, jeszcze nieadaptowanym afiksem.</p>';
+   if(selected)html+='<div class="b37-upgrade"><h4>'+ashenV74RichItemName(selected)+'</h4><button data-item-open="'+escape(selected.uid)+'">Szczegóły przedmiotu</button>'+armoryCostHtml42(armoryCost42(selected,lv))+['prefix','suffix'].filter(p=>armoryEligible42(selected,p,lv)).map(p=>'<button class="b37-build" data-armory-start42="'+p+'" '+(armoryCanStart42(selected,p)?'':'disabled')+'>Losuj '+(p==='prefix'?'prefiks':'sufiks')+' · '+escape(armoryChoiceName42(p,selected[p]))+'</button>').join('')+'</div>';
+  }
+  html+='</section>';
+ }
+ if(lv===5)return html;
+ const n=lv+1,cfg=ARMORY_COST42[lv];
+ return html+'<div class="b37-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Zbrojowni')+' · '+n+'/5</h4><p>Moc: '+lv+' → '+n+' · wolne: '+b.free+'</p><p>'+ARMORY_STAGE42[lv]+'</p>'+(cfg.level?'<p>Poziom postaci: '+state.level+' / '+cfg.level+'</p>':'')+armoryCostHtml42(armoryBuildCost42(n))+'<button class="b37-build" data-armory-build42="'+n+'" '+(armoryBuildAllowed42(n)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+n:'Zbuduj Zbrojownię')+'</button></div>';
+}
+
 function bunkerIIStatus37(){
  const n=state.bunkerII?.power,power=Number.isInteger(n)&&n>=0&&n<=5?n:0;
  const ready=Object.keys(BUNKER_ROOMS).filter(id=>roomLevel(id)>=3).length;
- const hydroponics=bunkerHydroLevel38(),anomalyLab=validBunkerII38(state.bunkerII)?state.bunkerII.anomalyLab?.level||0:0,communications=radioLevel40(),command=commandLevel41(),used=hydroponics+anomalyLab+communications+command;
- return {ready,open:!!state.created&&(ready===6||power>0),power,hydroponics,anomalyLab,communications,command,capacity:power*5,used,free:power*5-used};
+ const hydroponics=bunkerHydroLevel38(),anomalyLab=validBunkerII38(state.bunkerII)?state.bunkerII.anomalyLab?.level||0:0,communications=radioLevel40(),command=commandLevel41(),armory=armoryLevel42(),used=hydroponics+anomalyLab+communications+command+armory;
+ return {ready,open:!!state.created&&(ready===6||power>0),power,hydroponics,anomalyLab,communications,command,armory,capacity:power*5,used,free:power*5-used};
 }
 function bunkerPowerStock37(k){return ['czesci','elektronika'].includes(k)?state.materials?.[k]:state[k];}
 function bunkerPowerCost37(target){return Object.entries(BUNKER_POWER_COST37[target-1]||{}).filter(([k])=>k!=='level');}
@@ -7326,9 +7455,9 @@ function bunkerPowerPanel37(b){
 }
 function bunkerActualII37(){
  const b=bunkerIIStatus37(),rooms=BUNKER_UPCOMING_ROOMS,selected=rooms.find(r=>r.id===bunkerUpcomingSelected282);
- const cards=rooms.map(room=>{const lv=room.id==='power'?b.power:room.id==='hydroponics'?b.hydroponics:room.id==='anomalyLab'?b.anomalyLab:room.id==='communications'?b.communications:room.id==='command'?b.command:0,built=lv>0;return `<button type="button" class="bunker-module ashen-v145-plain ${built?'':'b30-locked-room'} ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,built?lv:1)}<span class="b28-room-caption"><strong>${room.name}</strong><span>${built?'Poziom '+lv+'/5':(room.id==='power'&&b.open||['hydroponics','anomalyLab','communications','command'].includes(room.id)&&b.power>0)?'Do zbudowania':'Nieodblokowane'}</span></span></button>`}).join('');
- const detailLevel=selected?.id==='power'?b.power:selected?.id==='hydroponics'?b.hydroponics:selected?.id==='anomalyLab'?b.anomalyLab:selected?.id==='communications'?b.communications:selected?.id==='command'?b.command:0;
- const details=selected? `<div class="bunker-focused b28-focused ${detailLevel?'':'b37-locked-detail'}" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button></div>${bunkerUpcomingImage282(selected,Math.max(1,detailLevel))}<p class="bunker-room-description">${selected.detail}</p>${selected.id==='power'?bunkerPowerPanel37(b):selected.id==='hydroponics'?bunkerHydroPanel38(b):selected.id==='anomalyLab'?labPanel39(b):selected.id==='communications'?radioPanel40(b):selected.id==='command'?commandPanel41(b):'<p class="notice">Moduł w przygotowaniu. Nie można go jeszcze budować.</p>'}</div>`:'';
+ const cards=rooms.map(room=>{const lv=room.id==='power'?b.power:room.id==='hydroponics'?b.hydroponics:room.id==='anomalyLab'?b.anomalyLab:room.id==='communications'?b.communications:room.id==='command'?b.command:room.id==='armory'?b.armory:0,built=lv>0;return `<button type="button" class="bunker-module ashen-v145-plain ${built?'':'b30-locked-room'} ${selected?.id===room.id?'is-selected':''}" data-bunker-upcoming-select="${room.id}" aria-pressed="${selected?.id===room.id}">${bunkerUpcomingImage282(room,built?lv:1)}<span class="b28-room-caption"><strong>${room.name}</strong><span>${built?'Poziom '+lv+'/5':(room.id==='power'&&b.open||['hydroponics','anomalyLab','communications','command','armory'].includes(room.id)&&b.power>0)?'Do zbudowania':'Nieodblokowane'}</span></span></button>`}).join('');
+ const detailLevel=selected?.id==='power'?b.power:selected?.id==='hydroponics'?b.hydroponics:selected?.id==='anomalyLab'?b.anomalyLab:selected?.id==='communications'?b.communications:selected?.id==='command'?b.command:selected?.id==='armory'?b.armory:0;
+ const details=selected? `<div class="bunker-focused b28-focused ${detailLevel?'':'b37-locked-detail'}" id="b282-room-detail"><div class="bunker-focused-head"><h3>${selected.name}</h3><button data-bunker-grid30>Wróć do pomieszczeń</button></div>${bunkerUpcomingImage282(selected,Math.max(1,detailLevel))}<p class="bunker-room-description">${selected.detail}</p>${selected.id==='power'?bunkerPowerPanel37(b):selected.id==='hydroponics'?bunkerHydroPanel38(b):selected.id==='anomalyLab'?labPanel39(b):selected.id==='communications'?radioPanel40(b):selected.id==='command'?commandPanel41(b):selected.id==='armory'?armoryPanel42(b):'<p class="notice">Moduł w przygotowaniu. Nie można go jeszcze budować.</p>'}</div>`:'';
  return `<div class="bunker-overview bunker-level-two" id="b30-room-grid"><div class="hideout-title"><h3>Pomieszczenia poziomu II</h3><span class="b28-count">${b.open?'Odblokowany':'Zablokowany'}</span></div>${b.open?`<div class="b37-power-grid"><div><small>Moc Elektrowni</small><strong>${b.capacity}</strong></div><div><small>Wykorzystana moc</small><strong>${b.used}</strong></div><div><small>Wolna moc</small><strong>${b.free}</strong></div></div><p class="small muted">Każdy poziom działającego modułu zajmuje 1 jednostkę mocy. Elektrownia nie zużywa paliwa ani zasobów na utrzymanie.</p>`:`<div class="notice">Odblokowanie poziomu II: wszystkie pomieszczenia poziomu I na co najmniej 3/5 · ${b.ready}/6</div><div class="b37-requirements">${Object.entries(BUNKER_ROOMS).map(([id,r])=>`<div class="${roomLevel(id)>=3?'good':'muted'}">${roomLevel(id)>=3?'✓':'✕'} ${r.name} · ${roomLevel(id)}/5</div>`).join('')}</div>`}<div class="bunker-cutaway">${cards}</div></div>${details}`;
 }
 function bunkerUpcomingOverview(){
@@ -7378,11 +7507,12 @@ function validImport(raw){
  if(!Array.isArray(raw.inventory)||raw.inventory.length>20000)throw Error('Nieprawidłowy lub zbyt duży ekwipunek.');
  if(!raw.equip||typeof raw.equip!=='object'||Array.isArray(raw.equip))throw Error('Brak informacji o wyposażeniu.');
  if(!Array.isArray(raw.reports)||raw.reports.length>2000)throw Error('Nieprawidłowe raporty.');
- const uidSet=new Set();
+ const uidSet=new Set();let pending42=0;
  for(const x of raw.inventory){
   if(typeof x==='string'){if(!knownImportItem288(x))throw Error('Nieznany przedmiot w starszym zapisie.');continue;}
   if(!x||typeof x!=='object'||Array.isArray(x)||typeof x.uid!=='string'||x.uid.length>200||!knownImportItem288(x.id)||!Number.isInteger(x.rarity)||x.rarity<0||x.rarity>4)throw Error('Nieprawidłowy przedmiot w pliku zapisu.');
   if(uidSet.has(x.uid))throw Error('W pliku są zduplikowane identyfikatory przedmiotów.');uidSet.add(x.uid);
+  if(!validArmoryMark42(x)||armoryPending42(x)&&(++pending42>1||Object.values(raw.equip).includes(x.uid)||!(raw.bunkerII?.armory?.level>=x.armory42.level)))throw Error('Nieprawidłowy zapis adaptacji Zbrojowni.');
   if(x.upgrade!==undefined&&(!Number.isInteger(x.upgrade)||x.upgrade<0||x.upgrade>5))throw Error('Nieprawidłowe ulepszenie przedmiotu.');
  }
  for(const key of ['xp','points','scrap','credits','cores','schematics','battles','wins']){
@@ -8267,6 +8397,16 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
    if(b.hasAttribute('data-route-delete411')&&r[Number(b.dataset.routeDelete411)]&&confirm('Usunąć zapisaną trasę?')){commandSaveRoutes411(r.filter((_,i)=>i!==Number(b.dataset.routeDelete411)));return;}
   }render();return;
  }
+ if(b.hasAttribute('data-armory-build42')){armoryBuild42(Number(b.dataset.armoryBuild42));return}
+ if(b.hasAttribute('data-armory-help42')||b.hasAttribute('data-armory-select42')||b.hasAttribute('data-armory-page42')||b.hasAttribute('data-armory-start42')||b.hasAttribute('data-armory-choose42')){
+  if(!bunkerHydroContext38()||!armoryLevel42())return;armoryUiSync42();
+  if(b.hasAttribute('data-armory-help42'))armoryHelp42=!armoryHelp42;
+  else if(b.hasAttribute('data-armory-select42'))armorySelected42=b.dataset.armorySelect42;
+  else if(b.hasAttribute('data-armory-page42'))armoryPage42+=Number(b.dataset.armoryPage42)>0?1:-1;
+  else if(b.hasAttribute('data-armory-start42')){armoryStart42(armorySelected42,b.dataset.armoryStart42);return;}
+  else if(b.hasAttribute('data-armory-choose42')){armoryChoose42(Number(b.dataset.armoryChoose42));return;}
+  render();return;
+ }
  if(b.hasAttribute('data-command-build41')){commandUpgrade41(Number(b.dataset.commandBuild41));return}
  if(b.hasAttribute('data-command-open41')){if(!commandLevel41())return;bunkerTestExit30();activeBunkerFloor=2;bunkerUpcomingSelect282('command');commandUiSync41();commandView41=commandLevel41()>=4?'routes':'recon';setPage('bunker');render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});return}
  if(b.hasAttribute('data-command-missions41')){if(!bunkerHydroContext38()||!commandLevel41())return;setPage('missions');render();return}
@@ -8292,7 +8432,7 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(page==='clans')void window.ASHEN_CLANS?.refresh?.();
  if(page==='messages'||page==='pvp')void window.ASHEN_ONLINE?.refresh?.();
  if(page==='players')void window.ASHEN_PLAYERS?.refresh?.();
- return}if(b.dataset.action==='story-archive-open'){if(!state.storyIntroSeen)return;ashenComicFirstShownAt=0;ashenChronicleComicStep=0;render();return}if(b.dataset.action==='story-archive-next'){if(ashenChronicleComicStep!==null&&ashenComicFirstShownAt&&Date.now()-ashenComicFirstShownAt>=ASHEN_COMIC_MIN_READ_MS){ashenChronicleComicStep=1;render()}return}if(b.dataset.action==='story-archive-close'){ashenChronicleComicStep=null;render();return}if(b.dataset.action==='story-intro-prev'){if(!state.created||state.storyIntroSeen&&ashenChronicleComicStep===null)return;if(ashenChronicleComicStep!==null)ashenChronicleComicStep=0;else{state.storyIntroStep=0;save()}render();return}if(b.dataset.action==='story-intro-next'){if(!state.created||state.storyIntroSeen||!state.storyOrigin||Number(state.storyIntroStep)!==0||!ashenComicFirstShownAt||Date.now()-ashenComicFirstShownAt<ASHEN_COMIC_MIN_READ_MS)return;state.storyIntroStep=1;save();render();return}if(b.dataset.action==='story-intro-dismiss'){if(!state.created||Number(state.storyIntroStep)!==1)return;state.storyIntroSeen=true;state.storyIntroStep=0;ashenTourDeferred=null;setPage('character');save();render();return}if(b.dataset.action==='create'){let n=$('hero-name')?.value.trim();if(!n||n.length<2||n.length>24){message='Podaj imię od 2 do 24 znaków.';render();return}state.name=n;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(!state.storyOrigin){message='Wybierz pochodzenie postaci.';render();return}state.created=true;state.storyIntroSeen=false;state.storyIntroStep=0;state.tutorial={step:'character',basicFinished:false,fullUnlocked:false,openCombat:false,guides:{}};let bonus=origins[state.origin]?.bonus||{};for(const [k,v] of Object.entries(bonus))state.attrs[k]+=v;message='Witaj na Pustkowiach, '+n+'!';setPage('character');save();render();return}if(b.hasAttribute('data-workshop-help-open')){workshopHelpOpen=true;render();return}if(b.hasAttribute('data-workshop-help-close')){workshopHelpOpen=false;render();return}if(b.hasAttribute('data-workshop-bunker')){activeBunkerFloor=1;activeBunkerRoom='workshop';bunkerPreviewReset28();setPage('bunker');render();return}if(b.dataset.workshopSelect){workshopUid=b.dataset.workshopSelect;if(page==='workshop'){workshopApplyFilters();}else{workshopFilter={query:'',category:'all',rarity:'all',upgrade:'all',equipped:'all',afford:'all'};setPage('workshop');render();}return}if(b.dataset.workshopUpgrade){applyUpgrade(b.dataset.workshopUpgrade,b.dataset.workshopTarget??null);return}if(b.dataset.action==='workshop-test'){grantWorkshopTest();return}if(b.dataset.action==='faction-test-pack'){grantFactionTestPack();return}if(b.dataset.attr){showAttributeConfirm(b.dataset.attr);return}if(b.dataset.mission){routeUiSync411();const n=b.hasAttribute('data-mission-repeat')||!routeCanRepeat411()?1:routeCounts411[b.dataset.mission]||1;if(missionStart411(Array(n).fill(b.dataset.mission))&&b.hasAttribute('data-mission-repeat'))document.querySelector('.mission-active-strip')?.scrollIntoView({block:'center'});return}if(b.dataset.lock){const inst=instance(b.dataset.lock);if(inst){inst.locked=!inst.locked;message=inst.locked?'Przedmiot zabezpieczony.':'Zdjęto zabezpieczenie.';save();render()}return}
+ return}if(b.dataset.action==='story-archive-open'){if(!state.storyIntroSeen)return;ashenComicFirstShownAt=0;ashenChronicleComicStep=0;render();return}if(b.dataset.action==='story-archive-next'){if(ashenChronicleComicStep!==null&&ashenComicFirstShownAt&&Date.now()-ashenComicFirstShownAt>=ASHEN_COMIC_MIN_READ_MS){ashenChronicleComicStep=1;render()}return}if(b.dataset.action==='story-archive-close'){ashenChronicleComicStep=null;render();return}if(b.dataset.action==='story-intro-prev'){if(!state.created||state.storyIntroSeen&&ashenChronicleComicStep===null)return;if(ashenChronicleComicStep!==null)ashenChronicleComicStep=0;else{state.storyIntroStep=0;save()}render();return}if(b.dataset.action==='story-intro-next'){if(!state.created||state.storyIntroSeen||!state.storyOrigin||Number(state.storyIntroStep)!==0||!ashenComicFirstShownAt||Date.now()-ashenComicFirstShownAt<ASHEN_COMIC_MIN_READ_MS)return;state.storyIntroStep=1;save();render();return}if(b.dataset.action==='story-intro-dismiss'){if(!state.created||Number(state.storyIntroStep)!==1)return;state.storyIntroSeen=true;state.storyIntroStep=0;ashenTourDeferred=null;setPage('character');save();render();return}if(b.dataset.action==='create'){let n=$('hero-name')?.value.trim();if(!n||n.length<2||n.length>24){message='Podaj imię od 2 do 24 znaków.';render();return}state.name=n;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(!state.storyOrigin){message='Wybierz pochodzenie postaci.';render();return}state.created=true;state.storyIntroSeen=false;state.storyIntroStep=0;state.tutorial={step:'character',basicFinished:false,fullUnlocked:false,openCombat:false,guides:{}};let bonus=origins[state.origin]?.bonus||{};for(const [k,v] of Object.entries(bonus))state.attrs[k]+=v;message='Witaj na Pustkowiach, '+n+'!';setPage('character');save();render();return}if(b.hasAttribute('data-workshop-help-open')){workshopHelpOpen=true;render();return}if(b.hasAttribute('data-workshop-help-close')){workshopHelpOpen=false;render();return}if(b.hasAttribute('data-workshop-bunker')){activeBunkerFloor=1;activeBunkerRoom='workshop';bunkerPreviewReset28();setPage('bunker');render();return}if(b.dataset.workshopSelect){workshopUid=b.dataset.workshopSelect;if(page==='workshop'){workshopApplyFilters();}else{workshopFilter={query:'',category:'all',rarity:'all',upgrade:'all',equipped:'all',afford:'all'};setPage('workshop');render();}return}if(b.dataset.workshopUpgrade){applyUpgrade(b.dataset.workshopUpgrade,b.dataset.workshopTarget??null);return}if(b.dataset.action==='workshop-test'){grantWorkshopTest();return}if(b.dataset.action==='faction-test-pack'){grantFactionTestPack();return}if(b.dataset.attr){showAttributeConfirm(b.dataset.attr);return}if(b.dataset.mission){routeUiSync411();const n=b.hasAttribute('data-mission-repeat')||!routeCanRepeat411()?1:routeCounts411[b.dataset.mission]||1;if(missionStart411(Array(n).fill(b.dataset.mission))&&b.hasAttribute('data-mission-repeat'))document.querySelector('.mission-active-strip')?.scrollIntoView({block:'center'});return}if(b.dataset.lock){const inst=instance(b.dataset.lock);if(inst){if(armoryPending42(inst)){message='Najpierw zakończ adaptację w Zbrojowni.';render();return;}inst.locked=!inst.locked;message=inst.locked?'Przedmiot zabezpieczony.':'Zdjęto zabezpieczenie.';save();render()}return}
 
 
 
