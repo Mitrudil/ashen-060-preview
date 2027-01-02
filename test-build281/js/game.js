@@ -6413,8 +6413,7 @@ const EQUIPMENT_PRESET_COUNT=10;
 // V28: opened preset preview is a UI-only state; no change to character save.
 let ashenPresetOpenIndex=null;
 function equipmentPresets(){
- if(!Array.isArray(state.equipmentPresets))state.equipmentPresets=[];
- return state.equipmentPresets;
+ return Array.isArray(state.equipmentPresets)?state.equipmentPresets:[];
 }
 // ASHEN 223 — odzyskany katalog 100 baz, wyłącznie do odczytu.
 // Diagnostyka nie tworzy obiektów w ekwipunku, nie mutuje zapisów ani nie zmienia dropów.
@@ -6434,19 +6433,56 @@ function equipmentPresetItemName(inst){
 
 // Build 281 V138: zielone oznaczenie wyłącznie zestawu identycznego z aktualnie założonym ekwipunkiem.
 // Porównujemy konkretne UID w każdym slocie (również puste sloty), nie samą nazwę presetu.
+// V50: zapisujemy wyłącznie identyfikatory, bez kopii poziomów, treningów i modułów.
+function equipmentPresetSupport50(p){
+ const has=(k)=>Object.prototype.hasOwnProperty.call(p||{},k);
+ const hasCompanion=has('companion'),hasVehicle=has('vehicle');
+ const companion=hasCompanion?p.companion:companionId(),vehicle=hasVehicle?p.vehicle:vehicleDef().id;
+ const petValid=companion===null||typeof companion==='string'&&Object.prototype.hasOwnProperty.call(COMPANIONS,companion)&&isCompanionOwned(companion);
+ const vehicleValid=typeof vehicle==='string'&&VEHICLES.some(v=>v.id===vehicle)&&vehicleOwned34(vehicle);
+ const error=hasCompanion&&!petValid?'Zapisany towarzysz jest niedostępny.':hasVehicle&&!vehicleValid?'Zapisany pojazd jest niedostępny.':'';
+ return {hasCompanion,hasVehicle,companion,vehicle,petValid,vehicleValid,error};
+}
+function presetSupportLabel50(config,key){
+ return key==='companion'?(config.companion===null?'Brak towarzysza':config.petValid?COMPANIONS[config.companion].name:'Niedostępny'):(config.vehicleValid?VEHICLES.find(v=>v.id===config.vehicle).name:'Niedostępny');
+}
+function equipmentPresetSupportPreview50(c){
+ return '<div class="p50-support">'+['companion','vehicle'].map(key=>{
+  const explicit=key==='companion'?c.hasCompanion:c.hasVehicle;
+  const valid=key==='companion'?c.petValid:c.vehicleValid;
+  const art=explicit&&valid&&c[key]!==null?(key==='companion'?companionArt(c[key]):vehicleArt(c[key],vehicleStage(c[key]))):'';
+  return '<div class="p50-support-row">'+(art?'<div class="p50-art">'+art+'</div>':'')+'<div><small>'+(key==='companion'?'Towarzysz':'Transport')+'</small><strong>'+escape(explicit?presetSupportLabel50(c,key):'Bez zmiany')+'</strong></div></div>';
+ }).join('')+'</div>';
+}
+function equipmentPresetCommitSlots50(next){
+ const previous=state.equipmentPresets,had=Object.prototype.hasOwnProperty.call(state,'equipmentPresets');
+ state.equipmentPresets=next;
+ try{if(save()!==true)throw Error('Nie udało się zapisać zestawu. Cofnięto zmianę.');}
+ catch(err){if(had)state.equipmentPresets=previous;else delete state.equipmentPresets;throw err;}
+}
+function equipmentPresetWithSupport50(config,fn){
+ const keys=['companion','vehicle'],previous=keys.map(k=>[k,Object.prototype.hasOwnProperty.call(state,k),state[k]]);
+ try{
+  if(config?.hasCompanion)state.companion=config.companion;
+  if(config?.hasVehicle)state.vehicle=config.vehicle;
+  return fn();
+ }finally{for(const [k,had,val] of previous){if(had)state[k]=val;else delete state[k];}}
+}
 function equipmentPresetCurrentlyWorn(preset){
  if(!preset?.equip||typeof preset.equip!=='object'||!state.equip)return false;
  const keys=Object.keys(slotLabels);
- if(!keys.some(key=>!!preset.equip[key]))return false;
- return keys.every(key=>(preset.equip[key]||null)===(state.equip[key]||null));
+ const c=equipmentPresetSupport50(preset);
+ if(c.error||!c.hasCompanion&&!c.hasVehicle&&!keys.some(key=>!!preset.equip[key]))return false;
+ return keys.every(key=>(preset.equip[key]||null)===(state.equip[key]||null))&&(!c.hasCompanion||c.companion===companionId())&&(!c.hasVehicle||c.vehicle===vehicleDef().id);
 }
 function equipmentPresetPanel(){
  const slots=equipmentPresets();
- return `<section class="panel section ashen-presets-panel ashen-258-presets ashen-v95-preset-frame"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy ekwipunku</h3><details class="preset212-info"><summary aria-label="Jak używać zestawów?">i</summary><p>Zatrzymaj kursor na numerze, aby podejrzeć zestaw w oknie nad ekwipunkiem. Kliknij go lub dotknij, aby przypiąć podgląd i zarządzać zestawem. Wybierz przedmiot, aby zobaczyć jego parametry. Zielony numer oznacza założony zestaw.</p></details></div>
+ return `<section class="panel section ashen-presets-panel ashen-258-presets ashen-v95-preset-frame"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy</h3><details class="preset212-info"><summary aria-label="Jak używać zestawów?">i</summary><p>Zatrzymaj kursor na numerze, aby podejrzeć zestaw w oknie nad ekwipunkiem. Kliknij go lub dotknij, aby przypiąć podgląd i zarządzać zestawem. Wybierz przedmiot, aby zobaczyć jego parametry. Zielony numer oznacza aktywny zestaw. Zapis obejmuje wyposażenie, towarzysza i transport; wczytanie nie cofa ich rozwoju i nie kosztuje zasobów. Starsze zestawy bez tych danych pozostawiają aktualnego towarzysza i pojazd.</p></details></div>
  <div class="ashen-presets-grid" role="group" aria-label="10 zestawów wyposażenia">${Array.from({length:EQUIPMENT_PRESET_COUNT},(_,i)=>{
  const preset=slots[i],name=preset?.name||`Zestaw ${i+1}`;
  const entries=preset?.equip?Object.entries(preset.equip).filter(([,uid])=>!!uid):[];
  const missing=entries.filter(([,uid])=>!instance(uid)).length;
+ const support=equipmentPresetSupport50(preset);
  const worn=!missing&&equipmentPresetCurrentlyWorn(preset);
  const presetGroups=[
   {id:'weapons',title:'BROŃ',icon:'⚔',slots:['right','left']},
@@ -6465,22 +6501,25 @@ function equipmentPresetPanel(){
   if(!rows)return '';
   return `<section class="ashen-v33-preset-group ashen-v33-group-${group.id}" aria-label="${group.title}"><h4 class="ashen-v33-group-label"><span aria-hidden="true">${group.icon}</span>${group.title}</h4><ul class="ashen-preset-items">${rows}</ul></section>`;
  }).join('');
- return `<div class="ashen-preset-tile ${preset?'saved':'empty'} ${missing?'missing':''} ${worn?'is-worn':''} ${ashenPresetOpenIndex===i?'is-open':''}">
+ return `<div class="ashen-preset-tile ${preset?'saved':'empty'} ${missing||support.error?'missing':''} ${worn?'is-worn':''} ${ashenPresetOpenIndex===i?'is-open':''}">
   <button type="button" class="ashen-preset-trigger" data-preset-preview="${i}" aria-expanded="${ashenPresetOpenIndex===i}" aria-controls="ashen-preset-preview-${i}" aria-label="${worn?'Założony zestaw: ':'Podgląd: '}${escape(name)}" ${worn?'aria-current="true"':''}><span>${i+1}</span>${preset?`<small>${escape(name)}</small>`:''}</button>
   <div class="ashen-preset-popover ashen-v90-presets" id="ashen-preset-preview-${i}" role="region" aria-label="Zawartość zestawu ${escape(name)}"><div class="ashen-v28-preview-head"><div class="ashen-v90-heading"><span class="ashen-v90-kicker">ASHEN / ARSENAŁ OCALAŁEGO · ZESTAW ${String(i+1).padStart(2,'0')}</span><strong>${escape(name)}</strong></div><button type="button" class="ashen-v28-preview-close" data-preset-preview-close aria-label="Zamknij podgląd">×</button></div>
-   <div class="actions ashen-v89-preset-actions"><button type="button" class="primary ashen-v90-equip" data-preset-load="${i}" ${!preset||missing||state.mission||zone255EquipmentLocked()?'disabled':''}>Załóż</button>
+   <div class="actions ashen-v89-preset-actions"><button type="button" class="primary ashen-v90-equip" data-preset-load="${i}" ${!preset||missing||support.error||state.mission||zone255EquipmentLocked()?'disabled':''}>Aktywuj</button>
    ${preset?`<button type="button" data-preset-rename="${i}" ${zone255EquipmentLocked()?'disabled':''}>Zmień nazwę</button>`:''}
    <button type="button" class="ashen-v90-overwrite" data-preset-save="${i}" ${state.mission||zone255EquipmentLocked()?'disabled':''}>${preset?'Nadpisz':'Zapisz'}</button>
    <button type="button" class="ashen-v90-delete" data-preset-clear="${i}" ${!preset||zone255EquipmentLocked()?'disabled':''}>Usuń</button></div>
    <div class="ashen-v90-counter">${preset?`${entries.length} ${entries.length===1?'zapisany przedmiot':entries.length>=2&&entries.length<=4?'zapisane przedmioty':'zapisanych przedmiotów'}`:'Pusty zestaw'} <span class="ashen-v90-legend">Modyfikatory: <b>prefiks</b> / <em>sufiks</em></span></div>
    ${missing?`<p class="bad small">Brak ${missing} przedmiotów — nie można założyć zestawu.</p>`:''}
-   ${preview?`<div class="ashen-v33-groups">${preview}</div>`:'<p class="small muted">Zapisz obecnie założony ekwipunek.</p>'}
+   ${support.error?`<p class="bad small">${escape(support.error)} Nie można aktywować zestawu.</p>`:''}
+   ${preset?equipmentPresetSupportPreview50(support):''}
+   ${preview?`<div class="ashen-v33-groups">${preview}</div>`:preset?'<p class="small muted">Brak zapisanych przedmiotów.</p>':'<p class="small muted">Zapisz aktualne wyposażenie, towarzysza i transport.</p>'}
   </div>
  </div>`;
  }).join('')}</div></section>`;
 }
 function equipmentPresetRename(i){
  zone254RequireUnlocked();
+ if(!Number.isInteger(i)||i<0||i>=EQUIPMENT_PRESET_COUNT)throw Error('Nieprawidłowy numer zestawu.');
  const preset=equipmentPresets()[i];
  if(!preset)return;
  const input=prompt('Nowa nazwa zestawu (maks. 32 znaki)',preset.name);
@@ -6488,14 +6527,13 @@ function equipmentPresetRename(i){
  const name=input.trim();
  if(!name||name.length>32)throw Error('Nazwa zestawu musi mieć od 1 do 32 znaków.');
  if(name===preset.name)return;
- const previous=preset.name;
- preset.name=name;
- try{save()}catch(err){preset.name=previous;throw err}
+ const next=equipmentPresets().slice();next[i]={...preset,name};equipmentPresetCommitSlots50(next);
  message='Zmieniono nazwę zestawu.';render();
  document.querySelector(`[data-preset-rename="${i}"]`)?.focus({preventScroll:true});
 }
 function equipmentPresetSave(i){
  zone254RequireUnlocked();
+ if(!Number.isInteger(i)||i<0||i>=EQUIPMENT_PRESET_COUNT)throw Error('Nieprawidłowy numer zestawu.');
  if(state.mission)throw Error('Nie możesz zmieniać ekwipunku podczas wyprawy.');
  const slots=equipmentPresets(),old=slots[i];
  const name=prompt('Nazwa zestawu (maks. 32 znaki):',old?.name||`Zestaw ${i+1}`);
@@ -6503,12 +6541,16 @@ function equipmentPresetSave(i){
  const clean=name.trim();if(!clean||clean.length>32)throw Error('Nazwa zestawu musi mieć od 1 do 32 znaków.');
  if(old&&!confirm(`Nadpisać zapisany zestaw „${old.name}”?`))return;
  const equip={};for(const slot of Object.keys(slotLabels))equip[slot]=state.equip[slot]||null;
- slots[i]={name:clean,equip};message=`Zapisano zestaw: ${clean}.`;save();ashenPresetOpenIndex=null;render();
+ const candidate={name:clean,equip,companion:companionId(),vehicle:vehicleDef().id};
+ const c=equipmentPresetSupport50(candidate);if(c.error)throw Error(c.error);
+ const next=slots.slice();next[i]=candidate;equipmentPresetCommitSlots50(next);message=`Zapisano zestaw: ${clean}.`;ashenPresetOpenIndex=null;render();
 }
 function equipmentPresetLoad(i){
  zone254RequireUnlocked();
+ if(!Number.isInteger(i)||i<0||i>=EQUIPMENT_PRESET_COUNT)throw Error('Nieprawidłowy numer zestawu.');
  if(state.mission)throw Error('Nie możesz zmieniać ekwipunku podczas wyprawy.');
  const preset=equipmentPresets()[i];if(!preset||!preset.equip)throw Error('Ten zestaw jest pusty.');
+ const config=equipmentPresetSupport50(preset);if(config.error)throw Error(config.error+' Nie zmieniono zestawu.');
  const next=emptyEquipment(),used=new Set();
  for(const slot of Object.keys(next)){
   const uid=preset.equip[slot];if(!uid)continue;
@@ -6519,15 +6561,19 @@ function equipmentPresetLoad(i){
   used.add(uid);next[slot]=uid;
  }
  if(next.left&&next.right&&def(instance(next.right))?.slot==='hand2')throw Error('Nieprawidłowy zestaw: broń dwuręczna blokuje lewą rękę.');
- const previous=state.equip;
- try{state.equip=next;pveCombatSummary();save();message=`Założono zestaw: ${preset.name}.`;ashenPresetOpenIndex=null;render()}
- catch(err){state.equip=previous;throw err;}
+ const previous=['equip','companion','vehicle'].map(k=>[k,Object.prototype.hasOwnProperty.call(state,k),state[k]]);
+ try{
+  state.equip=next;if(config.hasCompanion)state.companion=config.companion;if(config.hasVehicle)state.vehicle=config.vehicle;
+  pveCombatSummary();if(save()!==true)throw Error('Nie udało się zapisać postaci. Cofnięto aktywację zestawu.');
+ }catch(err){for(const [k,had,val] of previous){if(had)state[k]=val;else delete state[k];}throw err;}
+ message=`Aktywowano zestaw: ${preset.name}.`;ashenPresetOpenIndex=null;render();
 }
 function equipmentPresetClear(i){
  zone254RequireUnlocked();
+ if(!Number.isInteger(i)||i<0||i>=EQUIPMENT_PRESET_COUNT)throw Error('Nieprawidłowy numer zestawu.');
  const slots=equipmentPresets(),preset=slots[i];if(!preset)return;
  if(!confirm(`Usunąć zapis „${preset.name}”? Przedmioty pozostaną w plecaku.`))return;
- slots[i]=null;message='Usunięto zapis zestawu.';save();render();
+ const next=slots.slice();next[i]=null;equipmentPresetCommitSlots50(next);message='Usunięto zapis zestawu.';render();
 }
 
 function inventoryShowSelected(){
@@ -7375,15 +7421,16 @@ function commandLimit41(int){return int>=20?4:int>=10?3:2;}
 function commandPreset41(i){
  const p=Array.isArray(state.equipmentPresets)&&Number.isInteger(i)&&i>=0&&i<10?state.equipmentPresets[i]:null;
  if(!p||!p.equip||typeof p.equip!=='object'||Array.isArray(p.equip))return null;
+ const config=equipmentPresetSupport50(p);if(config.error)return {name:p.name||'Zestaw '+(i+1),invalid:true};
  const next=emptyEquipment(),used=new Set();
  for(const slot of Object.keys(next)){
   const uid=p.equip[slot];if(uid===null||uid===undefined||uid==='')continue;
   const inst=instance(uid);
-  if(!inst||used.has(uid)||!itemEquipSlots(inst).includes(slot))return {name:p.name||'Zestaw '+(i+1),invalid:true};
+  if(!inst||armoryPending42(inst)||used.has(uid)||!itemEquipSlots(inst).includes(slot))return {name:p.name||'Zestaw '+(i+1),invalid:true};
   used.add(uid);next[slot]=uid;
  }
  if(next.left&&next.right&&def(instance(next.right))?.slot==='hand2')return {name:p.name||'Zestaw '+(i+1),invalid:true};
- return {name:p.name||'Zestaw '+(i+1),equip:next};
+ return {name:p.name||'Zestaw '+(i+1),equip:next,config};
 }
 function commandSelection41(){
  commandUiSync41();
@@ -7409,24 +7456,24 @@ function commandOperations47(lv){
  const blocked=zone255EquipmentLocked()||tutorialActive();
  return '<section class="b41-content b46-recon"><header class="b46-recon-head"><div><h3>Operacje poszukiwawcze</h3><span class="muted">Ukierunkuj poszukiwanie wyposażenia</span></div><details class="b46-recon-help"><summary aria-label="Zasady operacji poszukiwawczych">i</summary><div>Operacja trwa o 50% dłużej (czas zaokrąglony w górę). Wybrana grupa ma większą wagę w losowaniu każdego przedmiotu: ×2 na poziomie 1, ×3 od poziomu 2. Pozostałe przedmioty nadal mogą wypaść. Jakość, afiksy, liczba łupów i zasady walk pozostają takie jak na zwykłej wyprawie. Bez dodatkowych opłat; docelowo standardowy koszt energii. Wybór obowiązuje do końca operacji.</div></details></header><div class="b46-location-grid">'+locations.map(l=>commandLocationCard46(l,'data-command-loc41="'+l.id+'"',l.id===loc.id)).join('')+'</div><div class="b46-recon-detail"><h4>Poszukiwane wyposażenie</h4><p class="small muted">Szansa na grupę przy każdym łupie: zwykła wyprawa → operacja</p><div class="b47-targets">'+['weapon','armor','accessory'].map(group=>{const t={group,tier};return '<button type="button" class="b47-target" data-operation-group47="'+group+'" aria-pressed="'+(group===commandGroup47)+'"><strong>'+operationLabel47(group)+'</strong><span>'+percent(operationChance47(pool,{...t,tier:0},item))+' → '+percent(operationChance47(pool,t,item))+'</span></button>';}).join('')+'</div><div class="b46-recon-title"><h4>'+escape(loc.name.split(' — ').pop())+'</h4><div class="b46-recon-metrics"><span>Czas zwykły <strong>'+travelSeconds(loc)+' s</strong></span><span>Czas operacji <strong>'+operationDuration47(travelSeconds(loc))/1000+' s</strong></span></div></div><p class="small muted">Czas +50% (zaokrąglony w górę) · zwykłe szanse jakości · brak gwarancji konkretnego łupu.</p><div class="b46-recon-footer">'+(blocked?'<span class="muted small">Zakończ bieżącą aktywność lub samouczek.</span>':'')+'<button class="ashen-graphic-inventory-button" data-operation-start47 '+(blocked?'disabled':'')+'>Rozpocznij operację</button></div></div></section>';
 }
-function commandMetrics41(equip){
+function commandMetrics41(equip,config=equipmentPresetSupport50(null)){
  // Use the same pure preview as the existing inventory comparison. It restores the
  // original equipment reference synchronously even if the calculator throws.
- const x=itemCompareSnapshot(equip),c=x.combat;
- return {hp:c.hp,armor:c.armor,dodge:c.dodge,accuracy:c.accuracy,crit:c.crit,attacks:c.attacks,low:c.range.low,high:c.range.high,luck:x.luck,int:x.attributes.int,sets:x.sets.active.map(s=>s.name)};
+ const x=equipmentPresetWithSupport50(config,()=>itemCompareSnapshot(equip)),c=x.combat;
+ return {companion:presetSupportLabel50(config,'companion'),vehicle:presetSupportLabel50(config,'vehicle'),hp:c.hp,armor:c.armor,dodge:c.dodge,accuracy:c.accuracy,crit:c.crit,attacks:c.attacks,low:c.range.low,high:c.range.high,luck:x.luck,int:x.attributes.int,sets:x.sets.active.map(s=>s.name)};
 }
 function commandCompare41(){
  const {limit,chosen}=commandSelection41();
- const options=Array.from({length:10},(_,i)=>{const p=commandPreset41(i),selected=chosen.includes(i);return p?'<button data-command-preset41="'+i+'" aria-pressed="'+selected+'" '+(p.invalid||!selected&&chosen.length>=limit?'disabled':'')+'><span>'+String(i+1).padStart(2,'0')+' · '+escape(p.name)+'</span>'+(p.invalid?'<small>Brak lub niezgodność przedmiotów</small>':'')+'</button>':'';}).join('');
- const rows=[{name:'Aktualny ekwipunek',equip:state.equip},...chosen.map(i=>commandPreset41(i))];
+ const options=Array.from({length:10},(_,i)=>{const p=commandPreset41(i),selected=chosen.includes(i);return p?'<button data-command-preset41="'+i+'" aria-pressed="'+selected+'" '+(p.invalid||!selected&&chosen.length>=limit?'disabled':'')+'><span>'+String(i+1).padStart(2,'0')+' · '+escape(p.name)+'</span>'+(p.invalid?'<small>Niedostępny element zestawu</small>':'')+'</button>':'';}).join('');
+ const rows=[{name:'Aktualna konfiguracja',equip:state.equip},...chosen.map(i=>commandPreset41(i))];
  let table='';
  try{
-  const columns=rows.map(r=>({...r,m:commandMetrics41(r.equip)}));
-  const labels=[['PŻ','hp'],['Pancerz','armor'],['Unik','dodge'],['Celność głównej broni','accuracy'],['Szansa krytyka głównej broni','crit'],['Ataki na rundę','attacks'],['Obrażenia na rundę (przed pancerzem)','range'],['Szczęście','luck'],['Inteligencja','int'],['Aktywne zestawy','sets']];
-  const f=(m,k)=>k==='range'?m.low+'–'+m.high:k==='sets'?m.sets.join(', ')||'—':itemCompareNum(m[k])+(k==='crit'?'%':'');
+  const columns=rows.map(r=>({...r,m:commandMetrics41(r.equip,r.config)}));
+  const labels=[['Towarzysz','companion'],['Transport','vehicle'],['PŻ','hp'],['Pancerz','armor'],['Unik','dodge'],['Celność głównej broni','accuracy'],['Szansa krytyka głównej broni','crit'],['Ataki na rundę','attacks'],['Obrażenia na rundę (przed pancerzem)','range'],['Szczęście','luck'],['Inteligencja','int'],['Aktywne zestawy','sets']];
+  const f=(m,k)=>k==='companion'||k==='vehicle'?m[k]:k==='range'?m.low+'–'+m.high:k==='sets'?m.sets.join(', ')||'—':itemCompareNum(m[k])+(k==='crit'?'%':'');
   table='<div class="b41-table-wrap"><table class="b41-table"><thead><tr><th>Parametr</th>'+columns.map(c=>'<th>'+escape(c.name)+'</th>').join('')+'</tr></thead><tbody>'+labels.map(([label,k])=>'<tr><th>'+label+'</th>'+columns.map(c=>'<td>'+escape(f(c.m,k))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }catch{table='<p class="notice">Nie udało się obliczyć zestawów. Sprawdź ich wyposażenie.</p>';}
- return '<div class="b41-content"><h4>Porównanie zapisanych zestawów</h4><p>Inteligencja: '+itemCompareNum(attrs().int)+' · wybrane '+chosen.length+'/'+limit+' dodatkowych zestawów. Wybierz zestawy do porównania z aktualnym wyposażeniem.</p><div class="b41-presets">'+(options||'<p class="muted">Nie masz jeszcze zapisanych zestawów.</p>')+'</div>'+table+'<p class="small muted">Porównanie parametrów PvE z obecnym towarzyszem, bez warunkowych efektów przebiegu walki i dodatkowej ochrony pojazdu na wyprawie. Nie zakłada wyposażenia, nie uruchamia walki i nie gwarantuje zwycięstwa.</p></div>';
+ return '<div class="b41-content"><h4>Porównanie zapisanych zestawów</h4><p>Inteligencja: '+itemCompareNum(attrs().int)+' · wybrane '+chosen.length+'/'+limit+' dodatkowych zestawów. Wybierz zestawy do porównania z aktualnym wyposażeniem.</p><div class="b41-presets">'+(options||'<p class="muted">Nie masz jeszcze zapisanych zestawów.</p>')+'</div>'+table+'<p class="small muted">Porównanie parametrów PvE z zapisanym towarzyszem i transportem (starsze zestawy używają aktualnie wybranych), bez warunkowych efektów przebiegu walki i dodatkowej ochrony pojazdu na wyprawie. Nie zakłada wyposażenia, nie uruchamia walki i nie gwarantuje zwycięstwa.</p></div>';
 }
 function commandRoutes411(lv){
  routeUiSync411();const enabled=routeCanRepeat411()&&lv>=4,ids=routeDraft411,max=routeLimit48();
