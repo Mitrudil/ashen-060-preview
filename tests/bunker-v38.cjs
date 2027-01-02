@@ -14,7 +14,7 @@ accepted=false;const old=structuredClone(ctx.state);assert(!a.upgrade(1));assert
 successful=false;assert(!a.upgrade(1));assert.deepEqual(plain(ctx.state),old);successful=true;
 assert(a.upgrade(1));assert.equal(ctx.state.credits,old.credits-1200);assert.equal(ctx.state.materials.czesci,old.materials.czesci-60);assert.equal(a.status().used,1);assert.equal(a.status().free,4);assert(!a.collect());
 const initialHtml=a.html();assert(initialHtml.includes('Następna jednostka za 4 godz. 48 min'));assert.equal((initialHtml.match(/class="b45-hydro-locked"/g)||[]).length,2);
-assert(!initialHtml.includes('0 / 0'));assert(initialHtml.includes('Odblokowanie · 5 / dobę'));assert(!initialHtml.includes('Zaopatrzenie medyczne</small>'));
+for(const k of ['food','water','medical'])assert(initialHtml.includes('src="./assets/storage-v3/'+k+'.webp" data-storage-fallback="./assets/ui/resources/'+k+'.webp"'));assert(initialHtml.includes('b451-hydro-copy'));assert(!initialHtml.includes('0 / 0'));assert(initialHtml.includes('Odblokowanie · 5 / dobę'));assert(!initialHtml.includes('Zaopatrzenie medyczne</small>'));
 assert(initialHtml.includes('data-hydro-collect38 disabled'));assert(initialHtml.includes('data-hydro-progress45="food" value="0" max="15"'));
 now+=DAY/2;assert.deepEqual(plain(a.counts()),{food:2,water:0,medical:0});
 const before=structuredClone(ctx.state),saveCount=saves;assert(a.html().includes('2 / 15'));assert.deepEqual(plain(ctx.state),before);assert.equal(saves,saveCount);
