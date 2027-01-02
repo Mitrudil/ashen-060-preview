@@ -832,7 +832,7 @@ function explorationStats(includeTransport=false){
  const rawLuck=calc.total+bonusLuck,sources=bonusLuck?[...calc.sources,{name:vehicleDef().name+' · '+spec.name,value:bonusLuck,slot:'vehicle',kind:'vehicle'}]:calc.sources;
  return {chance,luck:Math.max(0,Math.floor(rawLuck)),rawLuck,sources,
   per:a.per,int:a.int,dex:a.dex,
-  auditLuck:rawLuck,auditSources:sources,preCapLuck:rawLuck,...(includeTransport?{vehicle51:spec?.scope==='Wyprawy'?vehicleDef().id:null}: {})};
+  auditLuck:rawLuck,auditSources:sources,preCapLuck:rawLuck,...(includeTransport?{vehicle51:spec?.scope==='Wyprawy'?vehicleDef().id:null,...(spec?.scope==='Wyprawy'?{vehicleStage511:spec.stage}:{})}: {})};
 
 }
 function explorationRarityWeights(loc,luck=0){
@@ -3352,30 +3352,44 @@ const VEHICLES=[
  {id:'truck',name:'Ciężarówka opancerzona',level:35,credits:8000,scrap:1300,part:230,factor:.38,icon:'🚚'},
  {id:'apc',name:'Transporter pancerny',level:40,credits:11000,scrap:1800,part:320,factor:.34,icon:'🛡️'}
 ];
-// V51 — robocze specjalizacje, niezależne od etapów i modułów; wyłącznie określony tryb.
+// V51.1 — specjalizacja rośnie z trwałym etapem pojazdu, niezależnie od Garażu i modułów.
 const VEHICLE_SPECIALIZATIONS51=Object.freeze({
- bike:{name:'Szabrownik',scope:'Wyprawy',key:'scrapPct',value:30,label:'+30% złomu'},
- motorbike:{name:'Zwiad',scope:'Wyprawy',key:'explore',value:10,label:'+10 p.p. szansy eksploracji (maks. 90%)'},
- quad:{name:'Tropienie',scope:'Wyprawy',key:'luck',value:4,label:'+4 Szczęścia'},
- buggy:{name:'Manewrowość',scope:'Starcia',key:'dodge',value:6,label:'+6 uniku'},
- car:{name:'Wsparcie celowania',scope:'Starcia',key:'accuracy',value:5,label:'+5 celności'},
- van:{name:'Mobilne zaplecze',scope:'Wyprawy',key:'xpPct',value:20,label:'+20% PD za zwycięstwo'},
- truck:{name:'Osłona pancerna',scope:'Starcia',key:'armor',value:12,label:'+12 pancerza'},
- apc:{name:'Ochrona załogi',scope:'Starcia',key:'hpPct',value:8,label:'+8% maks. PŻ przed rezonansem'}
+ bike:{name:'Szabrownik',scope:'Wyprawy',key:'scrapPct',values:[10,20,30],unit:'% złomu'},
+ motorbike:{name:'Zwiad',scope:'Wyprawy',key:'explore',values:[4,7,10],unit:' p.p. szansy eksploracji (maks. 90%)'},
+ quad:{name:'Tropienie',scope:'Wyprawy',key:'luck',values:[2,3,4],unit:' Szczęścia'},
+ buggy:{name:'Manewrowość',scope:'Starcia',key:'dodge',values:[2,4,6],unit:' uniku'},
+ car:{name:'Wsparcie celowania',scope:'Starcia',key:'accuracy',values:[2,3,5],unit:' celności'},
+ van:{name:'Mobilne zaplecze',scope:'Wyprawy',key:'xpPct',values:[5,12,20],unit:'% PD za zwycięstwo'},
+ truck:{name:'Osłona pancerna',scope:'Starcia',key:'armor',values:[4,8,12],unit:' pancerza'},
+ apc:{name:'Ochrona załogi',scope:'Starcia',key:'hpPct',values:[3,5,8],unit:'% maks. PŻ przed rezonansem'}
 });
-function vehicleSpecialization51(id=vehicleDef().id,preview=false){
+function vehicleSpecialization51(id=vehicleDef().id,preview=false,stageOverride){
  if(!Object.hasOwn(VEHICLE_SPECIALIZATIONS51,id))return null;
- return preview||Array.isArray(state.ownedVehicles)&&state.ownedVehicles.includes(id)?VEHICLE_SPECIALIZATIONS51[id]:null;
+ const owned=Array.isArray(state.ownedVehicles)&&state.ownedVehicles.includes(id);
+ if(!preview&&!owned)return null;
+ const stage=stageOverride??(owned?vehicleStage(id):0);
+ if(!Number.isInteger(stage)||stage<0||stage>2)return null;
+ const spec=VEHICLE_SPECIALIZATIONS51[id],value=spec.values[stage];
+ return {name:spec.name,scope:spec.scope,key:spec.key,value,stage,label:'+'+value+spec.unit};
 }
 function vehicleEffect51(spec,key){return spec?.key===key?spec.value:0;}
 function vehicleMissionSpec51(m){
  const id=m?.exploration?.vehicle51;
- const spec=typeof id==='string'?vehicleSpecialization51(id):null;
+ // V51 przyznawała pełną premię na każdym etapie. Nie zmieniaj trwającej wyprawy.
+ const stage=m?.exploration?.vehicleStage511;
+ if(stage!==undefined&&(!Number.isInteger(stage)||stage<0||stage>2))return null;
+ const spec=typeof id==='string'?vehicleSpecialization51(id,false,stage??2):null;
  return spec?.scope==='Wyprawy'?spec:null;
 }
 function vehicleSpecializationHtml51(v){
  const spec=vehicleSpecialization51(v.id,true);
  return spec?'<div class="t51-spec"><small>'+escape(spec.name)+' · '+spec.scope+'</small><strong>'+escape(spec.label)+'</strong></div>':'';
+}
+function vehicleSpecializationProgress511(v){
+ const spec=vehicleSpecialization51(v.id,true);
+ if(!spec)return '';
+ const cfg=VEHICLE_SPECIALIZATIONS51[v.id];
+ return '<div class="t34-stage"><h4>Rozwój specjalizacji · '+escape(spec.name)+'</h4>'+cfg.values.map((value,i)=>'<div class="t34-cost-row"><span>Etap '+(i+1)+'/3'+(i===spec.stage?(vehicleOwned34(v.id)?' · obecny':' · po zdobyciu'):'')+'</span><b>'+escape('+'+value+cfg.unit)+'</b></div>').join('')+'</div>';
 }
 function companionId(){return COMPANIONS[state.companion]?state.companion:null}
 function vehicleDef(){return VEHICLES.find(v=>v.id===state.vehicle)||VEHICLES[0]}
@@ -3857,7 +3871,7 @@ function combatPanel(){
 const MISSION_HELP22={
  zoneRules:{title:'Zasady Strefy Anomalii',icon:'./assets/emblems-v26/arena.webp',text:'Każdy region regeneruje się niezależnie (12 / 24 / 36 / 48 / 72 h). Możesz prowadzić jedną historię naraz. Po jej zakończeniu wybierz inny gotowy region. Dalsze regiony wymagają postępu w Starciach i ukończenia historii w poprzednim regionie. Ekwipunek jest zablokowany podczas historii. Szansa na artefakt na karcie to wartość bazowa — decyzje, wynik walki i Szczęście wpływają na końcowe losowanie.'},
  missionRules:{title:'Zasady wypraw',icon:'./assets/emblems-v26/arena.webp',text:'Ekwipunek jest zablokowany na czas wyprawy. Szczęście jest zapisywane przy wyruszeniu; zdarzenie Rezonansu może zmienić je dla tej wyprawy. Łupy przyznawane są automatycznie po zakończeniu. Szanse jakości na kartach uwzględniają Szczęście, przed wpływem zjawisk. Centrum dowodzenia od poziomu 1 pozwala zaplanować kilka wypraw naraz (5 na poziom, maksymalnie 25). Od poziomu 4 można łączyć lokacje w trasie. Łączny czas i koszt energii to suma wypraw, a każda ma własne wyniki. Jeden raport po powrocie; bez pauzy i zmian wyposażenia w trakcie.'},
- missionExplore:{title:'Szansa eksploracji',icon:'./assets/emblems-v26/arena.webp',text:'Szansa na dodatkowy przedmiot PO zwycięstwie, przed wpływem zjawisk. Zależy od Percepcji, Inteligencji i Zręczności. Motocykl zwiadowcy daje +10 p.p. (do 90% przed zjawiskiem). Nie jest szansą zwycięstwa.'},
+ missionExplore:{title:'Szansa eksploracji',icon:'./assets/emblems-v26/arena.webp',text:'Szansa na dodatkowy przedmiot PO zwycięstwie, przed wpływem zjawisk. Zależy od Percepcji, Inteligencji i Zręczności. Motocykl zwiadowcy daje +4 / +7 / +10 p.p. zależnie od etapu (do 90% przed zjawiskiem). Nie jest szansą zwycięstwa.'},
  missionLoot:{title:'Łupy',icon:'./assets/emblems-v26/inventory.webp',text:'Po zwycięstwie otrzymujesz 1–3 przedmioty wyposażenia. Zapasy i materiały są liczone osobno. Łupy przyznawane są automatycznie.'},
  missionPhenomenon:{title:'Zjawisko Rezonansu',icon:'./assets/emblems-v26/arena.webp',text:'Szansa na losowe wydarzenie po zwycięstwie: może ułatwiać lub utrudniać eksplorację, zmieniać jakość znalezisk, liczbę łupów lub złom. To nie jest wejście do Strefy Anomalii.'}
 };
@@ -4453,7 +4467,7 @@ function vehicleStagePanel34(v,action=false){
  if(!owned)return '';
  if(stage>=2)return '<div class="t34-stage"><strong>Etap pojazdu 3/3 · maksimum</strong></div>';
  const cost=vehicleStageCost34(stage);
- return `<div class="t34-stage"><h4>Następny etap · ${stage+2}/3</h4><strong class="t34-benefit">${vehicleReduction34(v.id)} → ${vehicleReduction34(v.id,{stage:stage+1})} skrócenia czasu</strong>${vehicleCosts34(cost)}${action?`<button type="button" class="primary" data-vehicle-upgrade ${blocked||!vehicleCanAfford34(cost)?'disabled':''}>Rozwiń etap ${stage+2}/3</button>`:''}</div>`;
+ return `<div class="t34-stage"><h4>Następny etap · ${stage+2}/3</h4><strong class="t34-benefit">${vehicleReduction34(v.id)} → ${vehicleReduction34(v.id,{stage:stage+1})} skrócenia czasu</strong><p class="small t34-benefit">Specjalizacja: ${escape(vehicleSpecialization51(v.id,true,stage).label)} → ${escape(vehicleSpecialization51(v.id,true,stage+1).label)}</p>${vehicleCosts34(cost)}${action?`<button type="button" class="primary" data-vehicle-upgrade ${blocked||!vehicleCanAfford34(cost)?'disabled':''}>Rozwiń etap ${stage+2}/3</button>`:''}</div>`;
 }
 function vehicleCard34(v,selected,blocked){
  const status=vehicleStatus34(v),owned=status==='owned',locked=status==='locked',chosen=v.id===selected,
@@ -4471,7 +4485,7 @@ function transportSetFilter34(filter){
 function transportDetails34(){
  const v=VEHICLES.find(v=>v.id===transportDetail34);if(!v)return '';
  const owned=vehicleOwned34(v.id),stage=owned?vehicleStage(v.id):0,locked=vehicleStatus34(v)==='locked';
- return `<div class="t34-overlay" data-transport-overlay><section class="t34-dialog t34-frame" role="dialog" aria-modal="true" aria-labelledby="t34-dialog-title"><header><h3 id="t34-dialog-title">${escape(v.name)}</h3><button type="button" data-transport-close>✕ Zamknij</button></header><div class="t34-dialog-grid"><div class="t34-dialog-art ${locked?'t34-locked-art':''}">${vehicleArt(v.id,stage)}</div><div class="t34-dialog-copy">${v.id==='foot'?'':`<span class="t34-muted">${owned?'Etap '+(stage+1)+'/3':'Podgląd pierwszego etapu · wymagany poziom '+v.level}</span>`}${vehicleStats34(v,owned)}${vehicleSpecializationHtml51(v)}${vehicleTimes34(v,owned)}${vehicleComparison341(v,owned)}${v.id!=='foot'&&owned?`<div class="t34-stage">${Object.keys(VEHICLE_MODULES).map(key=>`<div class="t34-cost-row"><span>${VEHICLE_MODULES[key].name} ${vehicleModuleLevel(v.id,key)}/3</span><b>${vehicleModuleEffect34(key,vehicleModuleLevel(v.id,key))}</b></div>`).join('')}</div>${vehicleStagePanel34(v)}`:v.id!=='foot'?vehicleCosts34(vehicleCost34(v)):''}</div></div></section></div>`;
+ return `<div class="t34-overlay" data-transport-overlay><section class="t34-dialog t34-frame" role="dialog" aria-modal="true" aria-labelledby="t34-dialog-title"><header><h3 id="t34-dialog-title">${escape(v.name)}</h3><button type="button" data-transport-close>✕ Zamknij</button></header><div class="t34-dialog-grid"><div class="t34-dialog-art ${locked?'t34-locked-art':''}">${vehicleArt(v.id,stage)}</div><div class="t34-dialog-copy">${v.id==='foot'?'':`<span class="t34-muted">${owned?'Etap '+(stage+1)+'/3':'Podgląd pierwszego etapu · wymagany poziom '+v.level}</span>`}${vehicleStats34(v,owned)}${vehicleSpecializationHtml51(v)}${vehicleTimes34(v,owned)}${vehicleSpecializationProgress511(v)}${vehicleComparison341(v,owned)}${v.id!=='foot'&&owned?`<div class="t34-stage">${Object.keys(VEHICLE_MODULES).map(key=>`<div class="t34-cost-row"><span>${VEHICLE_MODULES[key].name} ${vehicleModuleLevel(v.id,key)}/3</span><b>${vehicleModuleEffect34(key,vehicleModuleLevel(v.id,key))}</b></div>`).join('')}</div>${vehicleStagePanel34(v)}`:v.id!=='foot'?vehicleCosts34(vehicleCost34(v)):''}</div></div></section></div>`;
 }
 function transportClose34(){
  const id=transportDetail34;transportDetail34=null;render();
@@ -4484,7 +4498,7 @@ document.addEventListener('keydown',e=>{
 });
 function transport(){
  const current=vehicleDef(),stage=vehicleStage(),owned=VEHICLES.filter(v=>v.id!=='foot'&&vehicleOwned34(v.id)).length,level=roomLevel('garage'),blocked=zone255EquipmentLocked();
- return section('Pojazdy Pustkowi',`<div class="t34"><div class="t34-header-wrap"><header class="t34-hero t34-frame"><img src="./assets/bunker/rooms/garage-level${level}.webp?v=garaz-nowa-seria-20261210" alt=""><div><h2>Pojazdy Pustkowi</h2><p>Garaż ${level}/5 · Skrócenie czasu wypraw pojazdem <strong>−${fmt17(2.5*(level-1))}%</strong></p></div></header><details class="t34-help"><summary aria-label="Jak działa transport?" title="Jak działa transport?">i</summary><div class="t34-frame t34-help-copy"><h3>Jak działa transport?</h3><p>Możesz zmieniać posiadany pojazd. Zakupione etapy są trwałe i nie można ich obniżyć.</p><p>Premie pojazdu, etapu, Garażu i silnika naliczane są kolejno od pozostałego czasu zwykłej wyprawy, a nie dodawane. Garaż nie wpływa na podróże piesze.</p><p>Moduły zachowują swoje poziomy po zmianie pojazdu. Nie działają w ekspedycjach frakcyjnych. Garaż 3/5 odblokowuje zapisywanie pojazdu w zestawach wyposażenia.</p><p>Każdy pojazd ma jedną stałą specjalizację od pierwszego etapu. Działa tylko w podanym trybie (Wyprawy albo Starcia), nie w PvP, Strefie Anomalii ani ekspedycjach frakcyjnych. Premie procentowe do złomu i PD mnożą się z dotychczasowymi premiami. W Starciach premia PŻ działa przed rezonansem.</p></div></details></div>
+ return section('Pojazdy Pustkowi',`<div class="t34"><div class="t34-header-wrap"><header class="t34-hero t34-frame"><img src="./assets/bunker/rooms/garage-level${level}.webp?v=garaz-nowa-seria-20261210" alt=""><div><h2>Pojazdy Pustkowi</h2><p>Garaż ${level}/5 · Skrócenie czasu wypraw pojazdem <strong>−${fmt17(2.5*(level-1))}%</strong></p></div></header><details class="t34-help"><summary aria-label="Jak działa transport?" title="Jak działa transport?">i</summary><div class="t34-frame t34-help-copy"><h3>Jak działa transport?</h3><p>Możesz zmieniać posiadany pojazd. Zakupione etapy są trwałe i nie można ich obniżyć.</p><p>Premie pojazdu, etapu, Garażu i silnika naliczane są kolejno od pozostałego czasu zwykłej wyprawy, a nie dodawane. Garaż nie wpływa na podróże piesze.</p><p>Moduły zachowują swoje poziomy po zmianie pojazdu. Nie działają w ekspedycjach frakcyjnych. Garaż 3/5 odblokowuje zapisywanie pojazdu w zestawach wyposażenia.</p><p>Każdy pojazd ma jedną specjalizację, która rośnie wraz z trzema trwałymi etapami pojazdu, niezależnie od Garażu i modułów. Pieszo brak specjalizacji. Działa tylko w podanym trybie (Wyprawy albo Starcia), nie w PvP, Strefie Anomalii ani ekspedycjach frakcyjnych. Premie procentowe do złomu i PD mnożą się z dotychczasowymi premiami. W Starciach premia PŻ działa przed rezonansem.</p></div></details></div>
  ${blocked?'<p class="notice">Zmiana transportu i ulepszanie są obecnie zablokowane.</p>':''}
  <section class="t34-frame t34-active"><button type="button" class="t34-active-image" data-vehicle-preview="${current.id}" aria-label="Powiększ ilustrację pojazdu">${vehicleArt(current.id,stage)}</button><div class="t34-active-copy"><span class="t34-kicker">${current.id==='foot'?'Aktywny tryb podróży':'Aktywny pojazd'}</span><h3>${escape(current.name)}</h3>${current.id!=='foot'?'<span class="t34-muted">Etap '+(stage+1)+'/3</span>':''}${vehicleStats34(current)}${vehicleBonusSummary341(current)}${vehicleSpecializationHtml51(current)}${vehicleTimes34(current,true)}${vehicleStagePanel34(current,true)}<button type="button" data-transport-garage34>Garaż w Kryjówce</button></div></section>
  ${vehicleModulesPanel()}

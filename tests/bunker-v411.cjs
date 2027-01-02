@@ -74,7 +74,7 @@ assert(!api.start(['ruins','ruins']));assert(!api.ids(Array(26).fill('ruins')));
 console.log('PASS V48: command-gated limits, no garage gate, 25 independent offline results, mixed order, old active route, saved route cap and no duplicate rewards.');
 // V51: frozen mission selection drives rewards, only on victory, no retroactive or unowned bonus.
 ctx.state.ownedVehicles=['foot','bike','van','apc'];
-const resolve=(id,won=true)=>{resultSeq=[won];ctx.state.vehicle='foot';ctx.testMission={id:'ruins',started:now,ends:now+2000,exploration:{chance:0,luck:0,...(id?{vehicle51:id}:{})}};return vm.runInContext('resolveMissionStage411(testMission)',ctx)};
+const resolve=(id,won=true,stage)=>{resultSeq=[won];ctx.state.vehicle='foot';ctx.testMission={id:'ruins',started:now,ends:now+2000,exploration:{chance:0,luck:0,...(id?{vehicle51:id}:{}),...(stage===undefined?{}:{vehicleStage511:stage})}};return vm.runInContext('resolveMissionStage411(testMission)',ctx)};
 assert.equal(resolve('bike').scrap,13);
 assert.equal(resolve('van').xp,24);
 assert.equal(resolve('van',false).xp,3);
@@ -84,3 +84,30 @@ assert.equal(resolve('motorbike').transport51,undefined);
 assert.equal(resolve('apc').scrap,10);
 assert.equal(resolve('bike').transport51.label,'+30% złomu');
 console.log('PASS V51 mission rewards: frozen selection, win only, ordinary missions and invalid/unowned ids.');
+
+// V51.1: stages fixed at start, V51 saves without stage preserve full rewards.
+ctx.state.vehicleUpgrades={bike:2,van:2};
+for(let stage=0;stage<3;stage++){
+ assert.equal(resolve('bike',true,stage).scrap,11+stage);
+ assert.equal(resolve('van',true,stage).xp,[21,23,24][stage]);
+ assert.equal(resolve('van',false,stage).xp,3);
+}
+assert.equal(resolve('bike',true).scrap,13);
+assert.equal(resolve('bike',true,9).scrap,10);
+ctx.state.vehicleUpgrades={bike:0};assert.equal(resolve('bike',true,2).scrap,13);
+console.log('PASS V51.1: stage snapshot, historical V51 rewards, invalid stages, no retroactive rebalancing.');
+// Real exploration snapshot on start, including mixed route / operation.
+ctx.attrs=()=>({per:10,int:10,dex:10});ctx.luckBreakdown=()=>({total:0,sources:[]});ctx.vehicleDef=()=>({id:ctx.state.vehicle,name:ctx.state.vehicle});
+vm.runInContext(range('function vehicleUnlockedStage(','function vehicleMigrateStages34(')+range('function explorationStats(','function explorationRarityWeights('),ctx);
+command=5;ctx.state.vehicle='bike';ctx.state.vehicleUpgrades={bike:0};
+assert(api.start(['ruins','hospital']));
+assert.equal(ctx.state.mission.exploration.vehicleStage511,0);
+ctx.state.vehicleUpgrades.bike=2; // deliberately simulate old state migration, not allowed through UI.
+now=ctx.state.mission.ends+1;resultSeq=[];api.finish();
+assert.equal(ctx.state.reports[0].route411.length,2);
+assert.equal(ctx.state.reports[0].route411[0].scrap,11);
+assert.equal(ctx.state.reports[0].route411[1].scrap,11);
+ctx.state.vehicle='van';ctx.state.vehicleUpgrades.van=1;
+assert(api.start(['ruins'],'weapon'));assert.equal(ctx.state.mission.exploration.vehicleStage511,1);
+now=ctx.state.mission.ends+1;resultSeq=[true];api.finish();assert.equal(ctx.state.reports[0].xp,23);
+console.log('PASS V51.1: actual mission start freezes stage through route and operation.');

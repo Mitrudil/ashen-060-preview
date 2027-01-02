@@ -36,7 +36,7 @@ sandbox.locked=true;const locked=JSON.stringify(st);sandbox.acquireVehicle('foot
 assert.doesNotMatch(src,/function selectVehicleStage|function vehicleStageControls|data-vehicle-stage/);
 const css=fs.readFileSync(path.join(__dirname,'../test-build281/css/transport-v34.css'),'utf8'),index=fs.readFileSync(path.join(__dirname,'../test-build281/index.html'),'utf8');
 for(const name of ['normal','hover','pressed','disabled','selected'])assert.ok(css.includes('buttons-v121/'+name+'.webp'));
-assert.ok(index.includes('transport-v34.css?v=281-v51"'));assert.ok(/game\.js\?v=281-v(?:34-1|36|37|38|39|39-1|40|41|41-1|42|42-1|42-3|42-4|43|43-1|44|45|45-1|46|47|47-1|47-2|48|49|50|50-1|51)"/.test(index));
+assert.ok(index.includes('transport-v34.css?v=281-v51-1"'));assert.ok(/game\.js\?v=281-v(?:34-1|36|37|38|39|39-1|40|41|41-1|42|42-1|42-3|42-4|43|43-1|44|45|45-1|46|47|47-1|47-2|48|49|50|50-1|51|51-1)"/.test(index));
 // V34.1: czytelne premie, porównanie bez modyfikacji i bez ujawniania etapu.
 assert.match(html,/t34-bonus-summary/);assert.match(html,/Złom<\/span><strong>\+15%/);assert.match(html,/Pancerz na wyprawie<\/span><strong>\+6/);
 assert.match(html,/naliczane są kolejno od pozostałego czasu/);assert.match(html,/Garaż w Kryjówce/);
@@ -64,3 +64,14 @@ assert.equal((html.match(/class="t51-spec"/g)||[]).length,9); // eight cards plu
 assert.match(html,/Szabrownik · Wyprawy/);assert.match(html,/Manewrowość · Starcia/);
 assert.match(cmp,/\+8% maks\. PŻ przed rezonansem → \+30% złomu/);
 console.log('PASS V51: specialization labels and comparison on transport cards.');
+
+// V51.1: prospective and actual stage effects, even with synthetic stale stage on unowned truck.
+assert.equal(sandbox.vehicleSpecialization51('truck',true).value,4);
+assert.equal(sandbox.vehicleSpecialization51('truck'),null);
+vm.runInContext("transportDetail34='truck'",sandbox);
+const specPreview=sandbox.transportDetails34();
+assert.match(specPreview,/Etap 1\/3 · po zdobyciu<\/span><b>\+4 pancerza/);
+assert.match(specPreview,/Etap 3\/3<\/span><b>\+12 pancerza/);
+assert.match(html,/\+20% złomu/);
+assert.equal(sandbox.vehicleSpecialization51('foot',true),null);
+console.log('PASS V51.1: actual and prospective stage UI, no foot specialization.');
