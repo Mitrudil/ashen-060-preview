@@ -6955,20 +6955,46 @@ function bunkerHydroCollect38(){
  const next={...h,buffer:Object.fromEntries(HYDRO_KEYS38.map(k=>[k,h.buffer[k]-counts[k]*HYDRO_DAY38]))};
  return bunkerHydroSave38(next,[],counts,'Zebrano produkcję: '+HYDRO_KEYS38.filter(k=>counts[k]).map(k=>materialLabels[k]+' +'+counts[k]).join(' · ')+'.');
 }
+function hydroDuration45(ms){
+ const sec=Math.max(0,Math.ceil(ms/1000));
+ if(sec<60)return sec+' s';
+ const min=Math.ceil(sec/60),hours=Math.floor(min/60);
+ return hours?hours+' godz. '+(min%60)+' min':min+' min';
+}
+function hydroProduction45(h,now){
+ return HYDRO_KEYS38.map((k,i)=>{
+  const rate=HYDRO_RATES38[h.level][i],capacity=rate*3,buffer=h.buffer[k],count=Math.floor(buffer/HYDRO_DAY38);
+  const full=rate>0&&count===capacity;
+  const wait=rate&&!full?Math.max(0,h.at-now)+Math.ceil((HYDRO_DAY38-buffer%HYDRO_DAY38)/rate):0;
+  return {k,rate,capacity,count,full,progress:rate?buffer/HYDRO_DAY38:0,status:!rate?'Produkcja nieaktywna':full?'Pełny bufor · zbierz produkcję':'Następna jednostka za '+hydroDuration45(wait)};
+ });
+}
+function hydroCollectStatus45(counts){
+ if(!HYDRO_KEYS38.some(k=>counts[k]>0))return 'Oczekiwanie na pełną jednostkę.';
+ return bunkerHydroStockOK38(counts)?'Zasoby gotowe do przeniesienia do Magazynu.':'Brak miejsca na zebranie produkcji.';
+}
 function bunkerHydroPanel38(b){
  if(!b.open||!b.power)return '<p class="notice">Najpierw odblokuj poziom II i zbuduj Elektrownię.</p>';
  if(!validBunkerII38(state.bunkerII))return '<p class="notice">Nieprawidłowy stan Hydroponiki. Sprawdź zapis postaci.</p>';
- const level=b.hydroponics,h=bunkerHydroAt38(),counts=bunkerHydroCounts38(h),rates=HYDRO_RATES38[level];
- const production=level?`<div class="b38-production"><h4>Produkcja</h4><p class="small muted">Także poza grą · pojemność do 72 godzin produkcji</p><div class="b38-stock-grid">${HYDRO_KEYS38.map((k,i)=>`<div><small>${materialLabels[k]}</small><strong data-hydro-stock38="${k}">${counts[k]} / ${rates[i]*3}</strong><span>+${rates[i]} / dobę</span></div>`).join('')}</div><button type="button" class="b37-build" data-hydro-collect38 ${HYDRO_KEYS38.some(k=>counts[k]>0)&&bunkerHydroStockOK38(counts)?'':'disabled'}>Zbierz produkcję</button><p class="small muted">Zasoby trafią bezpośrednio do Magazynu.</p></div>`:'';
+ const level=b.hydroponics,now=Date.now(),h=bunkerHydroAt38(now),counts=bunkerHydroCounts38(h),rates=HYDRO_RATES38[level];
+ const production=level?'<section class="b38-production b45-hydro"><header class="b45-hydro-head"><div><h3>Produkcja</h3><span class="muted">Działa również poza grą · bufor do 72 godzin</span></div><details class="b45-hydro-help"><summary aria-label="Jak działa produkcja">i</summary><div>Produkcja gromadzi się automatycznie, również po zamknięciu gry. Każdy zasób ma własny bufor odpowiadający trzem dobom produkcji. Po jego zapełnieniu dalsza produkcja tego zasobu zatrzymuje się do zebrania. Zbierasz pełne jednostki bezpośrednio do Magazynu; niepełna porcja pozostaje w buforze.</div></details></header><div class="b38-stock-grid">'+hydroProduction45(h,now).map(x=>{
+  return '<div class="b45-hydro-resource'+(!x.rate?' is-locked':x.full?' is-full':'')+'" data-hydro-card45="'+x.k+'"><div class="b45-resource-head"><img src="./assets/ui/resources/'+x.k+'.webp" alt=""><strong>'+materialLabels[x.k]+'</strong></div>'+(x.rate?'<div class="b45-hydro-amount"><strong data-hydro-stock38="'+x.k+'">'+x.count+' / '+x.capacity+'</strong><span>+'+x.rate+' / dobę</span></div><progress data-hydro-progress45="'+x.k+'" value="'+x.progress+'" max="'+x.capacity+'" aria-label="Zapełnienie bufora: '+materialLabels[x.k]+'"></progress><small data-hydro-status45="'+x.k+'">'+x.status+'</small>':'<div class="b45-hydro-locked">Zablokowane</div><small>Produkcja nieaktywna</small>')+'</div>';
+ }).join('')+'</div><footer class="b45-hydro-footer"><span data-hydro-collect-status45>'+hydroCollectStatus45(counts)+'</span><button type="button" class="b37-build" data-hydro-collect38 '+(HYDRO_KEYS38.some(k=>counts[k]>0)&&bunkerHydroStockOK38(counts)?'':'disabled')+'>Zbierz produkcję</button></footer></section>':'';
  if(level===5)return production+'<p class="notice">Maksymalny poziom · 5 jednostek mocy.</p>';
- const next=level+1,cfg=HYDRO_COST38[level],cost=bunkerHydroCost38(next);
- return production+`<div class="b37-upgrade"><h4>${level?'Następny poziom':'Budowa Hydroponiki'} · ${next}/5</h4><p>Moc: ${level} → <strong>${next}</strong> · wolne: ${b.free}</p>${cfg.level?`<p class="${state.level>=cfg.level?'good':'muted'}">${state.level>=cfg.level?'✓':'✕'} Poziom postaci: ${state.level} / ${cfg.level}</p>`:''}<div class="b38-next">${HYDRO_KEYS38.map((k,i)=>`<span>${materialLabels[k]}: <strong>${rates[i]} → ${HYDRO_RATES38[next][i]} / dobę</strong></span>`).join('')}</div><div class="b37-cost-label">Potrzeba / posiadasz</div>${cost.map(([k,v])=>`<div class="b37-cost-row"><span>${BUNKER_POWER_LABEL37[k]}</span><strong class="${bunkerPowerStock37(k)>=v?'good':'b37-short'}">${v.toLocaleString('pl-PL')} / ${(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')}</strong></div>`).join('')}<button type="button" class="b37-build" data-hydro-upgrade38="${next}" ${bunkerHydroAllowed38(next)?'':'disabled'}>${level?'Rozbuduj do poziomu '+next:'Zbuduj Hydroponikę'}</button></div>`;
+ const next=level+1,cfg=HYDRO_COST38[level],cost=bunkerHydroCost38(next),powerOK=b.free>=1,levelOK=state.level>=cfg.level;
+ return production+`<div class="b37-upgrade b45-hydro-upgrade"><h4>${level?'Następny poziom':'Budowa Hydroponiki'} · ${next}/5</h4><div class="b45-hydro-requirements"><span class="${powerOK?'good':'b37-short'}">${powerOK?'✓':'✕'} Moc: ${level} → ${next} · wolne: ${b.free}</span>${cfg.level?`<span class="${levelOK?'good':'b37-short'}">${levelOK?'✓':'✕'} Poziom postaci: ${state.level} / ${cfg.level}</span>`:''}</div><h4 class="b45-hydro-next-title">Produkcja po rozbudowie</h4><div class="b38-next">${HYDRO_KEYS38.map((k,i)=>HYDRO_RATES38[next][i]===rates[i]?'':`<span><small>${materialLabels[k]}</small><strong>${rates[i]?`${rates[i]} → `:'Odblokowanie · '}${HYDRO_RATES38[next][i]} / dobę</strong></span>`).join('')}</div><div class="b37-cost-label">Potrzeba / posiadasz</div>${cost.map(([k,v])=>`<div class="b37-cost-row"><span>${BUNKER_POWER_LABEL37[k]}</span><strong class="${bunkerPowerStock37(k)>=v?'good':'b37-short'}">${v.toLocaleString('pl-PL')} / ${(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')}</strong></div>`).join('')}<button type="button" class="b37-build" data-hydro-upgrade38="${next}" ${bunkerHydroAllowed38(next)?'':'disabled'}>${level?'Rozbuduj do poziomu '+next:'Zbuduj Hydroponikę'}</button></div>`;
 }
 function bunkerHydroRefresh38(){
  if(page!=='bunker'||activeBunkerFloor!==2||bunkerTestActive30())return;
  const button=document.querySelector('[data-hydro-collect38]');if(!button)return;
- const h=bunkerHydroAt38(),counts=bunkerHydroCounts38(h);if(!h){button.disabled=true;return;}
- document.querySelectorAll('[data-hydro-stock38]').forEach(el=>{const k=el.getAttribute('data-hydro-stock38'),i=HYDRO_KEYS38.indexOf(k);if(i>=0)el.textContent=counts[k]+' / '+3*HYDRO_RATES38[h.level][i];});
+ const now=Date.now(),h=bunkerHydroAt38(now),counts=bunkerHydroCounts38(h);if(!h){button.disabled=true;return;}
+ for(const x of hydroProduction45(h,now)){
+  const card=document.querySelector('[data-hydro-card45="'+x.k+'"]');if(!card||!x.rate)continue;
+  card.classList.toggle('is-full',x.full);
+  const amount=card.querySelector('[data-hydro-stock38]'),p=card.querySelector('[data-hydro-progress45]'),status=card.querySelector('[data-hydro-status45]');
+  if(amount)amount.textContent=x.count+' / '+x.capacity;if(p)p.value=x.progress;if(status)status.textContent=x.status;
+ }
+ const status=document.querySelector('[data-hydro-collect-status45]');if(status)status.textContent=hydroCollectStatus45(counts);
  button.disabled=!bunkerHydroContext38()||!HYDRO_KEYS38.some(k=>counts[k]>0)||!bunkerHydroStockOK38(counts);
 }
 // Laboratory: discovered catalogue and read-only simulation of real owned tokens.
