@@ -7390,14 +7390,21 @@ function armoryDefaultFilters423(){return {query:'',scope:'equipped',type:'all',
 let armoryFilters423=armoryDefaultFilters423();
 function armoryEquipped423(x){return Object.values(state.equip||{}).includes(x.uid);}
 function armoryParts423(x,lv){return ['prefix','suffix'].filter(p=>lv>=(p==='suffix'?2:1)&&armoryCommon42(x,p));}
-function armoryItems423(){return (state.inventory||[]).filter(x=>{const d=def(x);return d&&d.slot!=='material'&&!d.artifact;});}
+function armoryItems423(lv=armoryLevel42()){
+ const inventory=state.inventory||[],uids=new Map();
+ for(const x of inventory)if(x?.uid)uids.set(x.uid,(uids.get(x.uid)||0)+1);
+ return inventory.filter(x=>{
+  const d=def(x);
+  return !!d&&d.slot!=='material'&&!d.artifact&&!x.armory42&&uids.get(x.uid)===1&&armoryParts423(x,lv).length>0;
+ });
+}
 function armoryType423(x){return def(x)?.slot||'';}
 function armoryTypeLabel423(type){return ['extra','extra2','extra3'].includes(type)?'Akcesoria':slotName(type)||type;}
 function armoryNorm423(v){return String(v??'').toLocaleLowerCase('pl-PL').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');}
 function armoryReason423(x,lv){
  if(x.armory42)return 'Próba adaptacji wykorzystana';
  if(!armoryParts423(x,lv).length)return lv===1&&armoryCommon42(x,'suffix')?'Sufiks dostępny od poziomu 2':'Brak afiksu możliwego do zmiany';
- if(armoryEquipped423(x))return 'Założony · zdejmij przed adaptacją';
+ if(armoryEquipped423(x))return x.locked?'Założony i zabezpieczony · zdejmij i odbezpiecz':'Założony · zdejmij przed adaptacją';
  if(x.locked)return 'Zabezpieczony · odbezpiecz przed adaptacją';
  if(!armoryParts423(x,lv).some(p=>armoryEligible42(x,p,lv)))return 'Przedmiot niedostępny do adaptacji';
  return '';
@@ -7420,9 +7427,9 @@ function armoryFilterHtml423(items){
  const sel=(key,title,choices)=>'<label>'+title+'<select data-armory-filter423="'+key+'">'+choices.map(([v,label])=>'<option value="'+escape(v)+'" '+(f[key]===v?'selected':'')+'>'+escape(label)+'</option>').join('')+'</select></label>';
  const types=[...new Set(items.map(armoryType423).filter(Boolean))].map(t=>[t,armoryTypeLabel423(t)]).sort((a,b)=>a[1].localeCompare(b[1],'pl'));
  const affix=p=>[['all','Dowolny'],['none','Brak'],...armoryDefs42(p).filter(m=>items.some(x=>x[p]===m.id)||f[p]===m.id).map(m=>[m.id,m.name]).sort((a,b)=>a[1].localeCompare(b[1],'pl'))];
- return '<div class="b423-filters"><label class="b423-search">Szukaj przedmiotu<input type="search" id="ashen-armory-query423" autocomplete="off" placeholder="Nazwa, rodzaj lub afiks…" value="'+escape(f.query)+'"></label><div class="b423-filter-grid">'+sel('scope','Ekwipunek',[['equipped','Założone'],['all','Cały ekwipunek'],['available','Możliwe do adaptacji']])+sel('type','Rodzaj',[['all','Wszystkie rodzaje'],...types])+sel('quality','Jakość',[['all','Każda jakość'],...ARMORY_QUALITY423.map((q,i)=>[String(i),q])])+sel('prefix','Prefiks',affix('prefix'))+sel('suffix','Sufiks',affix('suffix'))+'</div><button type="button" class="b423-reset" data-armory-reset423>Resetuj filtry</button></div>';
+ return '<div class="b423-filters"><label class="b423-search">Szukaj przedmiotu<input type="search" id="ashen-armory-query423" autocomplete="off" placeholder="Nazwa, rodzaj lub afiks…" value="'+escape(f.query)+'"></label><div class="b423-filter-grid">'+sel('scope','Ekwipunek',[['equipped','Założone'],['all','Wszystkie kwalifikujące się'],['available','Gotowe do adaptacji']])+sel('type','Rodzaj',[['all','Wszystkie rodzaje'],...types])+sel('quality','Jakość',[['all','Każda jakość'],...ARMORY_QUALITY423.map((q,i)=>[String(i),q])])+sel('prefix','Prefiks',affix('prefix'))+sel('suffix','Sufiks',affix('suffix'))+'</div><button type="button" class="b423-reset" data-armory-reset423>Resetuj filtry</button></div>';
 }
-function armoryView423(lv,all=armoryItems423()){
+function armoryView423(lv,all=armoryItems423(lv)){
  const items=all.filter(x=>armoryMatches423(x,lv)).sort((a,b)=>Number(armoryEquipped423(b))-Number(armoryEquipped423(a)));
  const pageSize=6,pages=Math.max(1,Math.ceil(items.length/pageSize));armoryPage42=Math.max(0,Math.min(pages-1,armoryPage42));
  const visible=items.slice(armoryPage42*pageSize,(armoryPage42+1)*pageSize);
@@ -7430,11 +7437,11 @@ function armoryView423(lv,all=armoryItems423()){
  armorySelected42=selected?.uid||null;
  const label=p=>p==='prefix'?'Prefiks':'Sufiks';
  const parts=x=>armoryParts423(x,lv);
- const count=items.length+' / '+all.length;
+ const count=items.length+' / '+all.length+' kwalifikujących się';
  const list='<div class="b42-list">'+visible.map(x=>{
   const reason=armoryReason423(x,lv),status=reason||'Można zmienić: '+parts(x).map(p=>label(p).toLowerCase()).join(' lub ');
   return '<div class="b421-item '+(x===selected?'is-selected':'')+'"><button type="button" class="item-view-icon" data-item-open="'+escape(x.uid)+'" aria-label="Szczegóły: '+escape(statsOf(x)?.name||def(x).name)+'">'+itemIcon(x,'sm')+'</button><button type="button" class="b421-select" data-armory-select42="'+escape(x.uid)+'" aria-pressed="'+(x===selected)+'"><strong>'+ashenV74RichItemName(x)+'</strong><small>'+escape(status)+'</small></button></div>';
- }).join('')+'</div>'+(pages>1?'<div class="b421-pages"><button data-armory-page42="-1" aria-label="Poprzednia strona" '+(armoryPage42===0?'disabled':'')+'>‹</button><span>'+(armoryPage42+1)+' / '+pages+'</span><button data-armory-page42="1" aria-label="Następna strona" '+(armoryPage42+1===pages?'disabled':'')+'>›</button></div>':'')+(!items.length?'<p class="muted">Brak przedmiotów spełniających filtry. Zmień zakres lub zresetuj filtry.</p>':'');
+ }).join('')+'</div>'+(pages>1?'<div class="b421-pages"><button data-armory-page42="-1" aria-label="Poprzednia strona" '+(armoryPage42===0?'disabled':'')+'>‹</button><span>'+(armoryPage42+1)+' / '+pages+'</span><button data-armory-page42="1" aria-label="Następna strona" '+(armoryPage42+1===pages?'disabled':'')+'>›</button></div>':'')+(!items.length?'<p class="muted">Brak przedmiotów spełniających filtry na tym poziomie Zbrojowni. Zmień zakres lub zresetuj filtry.</p>':'');
  let station='<h4>Stanowisko adaptacji</h4>';
  if(selected){
   const reason=armoryReason423(selected,lv);
@@ -7463,7 +7470,7 @@ function armoryPanel42(b){
  if(!b.open||!b.power)return '<p class="notice">Zbuduj Elektrownię, aby uruchomić Zbrojownię.</p>';
  const lv=b.armory;let html='';
  if(lv){
-  html='<section class="b42-armory"><div class="b42-head"><h3>Adaptacja wyposażenia</h3><button data-armory-help42 aria-label="Zasady adaptacji" aria-expanded="'+armoryHelp42+'">i</button></div><p>'+ARMORY_STAGE42[lv-1]+'</p><p class="b42-warning">Jednorazowa próba · możliwy brak afiksu · bez zwrotu kosztu.</p>'+(armoryHelp42?'<p class="notice">'+ARMORY_RISK42+' Zmieniasz tylko już istniejący afiks zwykłego egzemplarza katalogowego. Jakość, ulepszenie, gniazda, artefakty i drugi afiks pozostają bez zmian. Unikaty nie podlegają adaptacji; założone lub zabezpieczone przedmioty można przeglądać, lecz przed próbą trzeba je zdjąć lub odbezpieczyć.</p>':'');
+  html='<section class="b42-armory"><div class="b42-head"><h3>Adaptacja wyposażenia</h3><button data-armory-help42 aria-label="Zasady adaptacji" aria-expanded="'+armoryHelp42+'">i</button></div><p>'+ARMORY_STAGE42[lv-1]+'</p><p class="b42-warning">Jednorazowa próba · możliwy brak afiksu · bez zwrotu kosztu.</p>'+(armoryHelp42?'<p class="notice">'+ARMORY_RISK42+' Zmieniasz tylko już istniejący afiks zwykłego egzemplarza katalogowego. Jakość, ulepszenie, gniazda, artefakty i drugi afiks pozostają bez zmian. Lista zawiera tylko egzemplarze z niewykorzystaną próbą i afiksem do zmiany na aktualnym poziomie. Unikaty nie podlegają adaptacji; założone lub zabezpieczone przedmioty trzeba przed próbą zdjąć lub odbezpieczyć.</p>':'');
   const pending=armoryFindPending42();
   if(pending){
    const m=pending.armory42;
@@ -7473,7 +7480,7 @@ function armoryPanel42(b){
     html+='<div class="b421-selected"><button type="button" class="item-view-icon" data-item-open="'+escape(pending.uid)+'" aria-label="Otwórz opis przedmiotu">'+itemIcon(pending)+'</button><h4>'+ashenV74RichItemName(pending)+'</h4></div><p>Dotychczas: '+escape(armoryChoiceName42(m.part,m.old))+'</p><div class="b42-options">'+m.options.map((id,i)=>{const mod=armoryDefs42(m.part).find(x=>x.id===id);return '<button data-armory-choose42="'+i+'" '+disabled+'><strong>'+escape(armoryChoiceName42(m.part,id))+'</strong><span>'+escape(mod?modifierText(mod,pending):'Usuwa wybrany afiks')+'</span></button>';}).join('')+'</div><button data-armory-choose42="-1" '+disabled+'>Zachowaj dotychczasowy afiks (bez zwrotu)</button>';
    }
   }else{
-   const all=armoryItems423(),view=armoryView423(lv,all);
+   const all=armoryItems423(lv),view=armoryView423(lv,all);
    html+='<div class="b421-layout"><div class="b421-catalog"><h4>Wybierz przedmiot <small data-armory-count423 aria-live="polite">'+view.count+'</small></h4>'+armoryFilterHtml423(all)+'<div data-armory-list423>'+view.list+'</div></div><div class="b421-station" data-armory-station423>'+view.station+'</div></div>';
   }
   html+='</section>';

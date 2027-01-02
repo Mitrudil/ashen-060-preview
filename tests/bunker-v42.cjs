@@ -57,20 +57,52 @@ ctx.state.equip={head:'large-0',right:'large-1'};
 ctx.statsOf=x=>({name:x.uid==='large-499'?'Rzadki Płaszcz terenowy':'Pancerz '+x.uid});
 api.filters({});
 let view=api.list(2);
-assert.equal(view.count,'2 / 500');
+assert.equal(view.count,'2 / 499 kwalifikujących się');
 assert(view.list.includes('large-0')&&view.list.includes('large-1')&&!view.list.includes('large-2'));
 assert(view.station.includes('zdejmij przed adaptacją'));
 assert(/data-armory-start42="prefix" disabled/.test(view.station));
 const beforeFilter=plain(ctx.state);
 api.filters({scope:'all',query:'plaszcz terenowy',type:'coat',prefix:'p',suffix:'x',quality:'4'});
-view=api.list(2);assert.equal(view.count,'1 / 500');assert(view.list.includes('large-499'));
+view=api.list(2);assert.equal(view.count,'1 / 499 kwalifikujących się');assert(view.list.includes('large-499'));
 assert.deepEqual(plain(ctx.state),beforeFilter);
 api.filters({scope:'available'});
-view=api.list(2);assert.equal(view.count,'497 / 500');assert(!view.list.includes('large-0'));assert(!view.list.includes('large-1'));assert(!view.list.includes('large-2'));
+view=api.list(2);assert.equal(view.count,'497 / 499 kwalifikujących się');assert(!view.list.includes('large-0'));assert(!view.list.includes('large-1'));assert(!view.list.includes('large-2'));
 api.filters({scope:'all',query:'nieistniejący'});
-view=api.list(2);assert.equal(view.count,'0 / 500');assert(view.station.includes('Wybierz przedmiot z listy.'));
+view=api.list(2);assert.equal(view.count,'0 / 499 kwalifikujących się');assert(view.station.includes('Wybierz przedmiot z listy.'));
 ctx.state.inventory[4].prefix=null;
 api.filters({scope:'all',prefix:'none'});
-assert.equal(api.list(2).count,'1 / 500');
+assert.equal(api.list(2).count,'1 / 499 kwalifikujących się');
 assert(game.includes("armoryFilters423.query=e.target.value;armoryPage42=0;armorySelected42=null;armoryRefresh423()"));
 console.log('PASS V42.3: 500 items, equipped default, blocked adaptations, combined normalized search, scopes, empty results, no state writes.');
+
+// V42.4: hide permanently ineligible items and ones needing a higher armory level.
+ctx.state=structuredClone(base);
+ctx.state.bunkerII={power:5,armory:{level:1}};
+ctx.state.inventory=[
+ {...a,uid:'ready',locked:false},
+ {...a,uid:'worn',locked:false},
+ {...a,uid:'protected',locked:true},
+ {...a,uid:'used',armory42:true},
+ {...a,uid:'plain',prefix:null,suffix:null},
+ {...a,uid:'suffix-only',prefix:null,suffix:'x'},
+ {...a,uid:'unique',id:'unique'},
+ {...a,uid:'duplicate'},
+ {...a,uid:'duplicate'}
+];
+ctx.state.equip={head:'worn',extra:'plain',right:'used'};
+api.filters({});
+assert.equal(api.list(1).count,'1 / 3 kwalifikujących się');
+assert(api.list(1).list.includes('worn'));assert(!api.list(1).list.includes('plain'));assert(!api.list(1).list.includes('used'));
+api.filters({scope:'all'});
+let scoped=api.list(1);
+assert.equal(scoped.count,'3 / 3 kwalifikujących się');
+assert(scoped.list.includes('ready')&&scoped.list.includes('protected')&&scoped.list.includes('worn'));
+for(const id of ['plain','used','suffix-only','unique','duplicate'])assert(!scoped.list.includes('data-armory-select42="'+id+'"'));
+assert(!api.can(ctx.state.inventory[1],'prefix'));assert(!api.can(ctx.state.inventory[2],'prefix'));
+api.filters({scope:'available'});
+assert.equal(api.list(1).count,'1 / 3 kwalifikujących się');
+ctx.state.bunkerII.armory.level=2;
+api.filters({scope:'all'});
+scoped=api.list(2);
+assert.equal(scoped.count,'4 / 4 kwalifikujących się');assert(scoped.list.includes('suffix-only'));
+console.log('PASS V42.4: eligible catalog only, higher level gating, used/unique/plain/duplicate excluded, worn/protected remain previewable.');
