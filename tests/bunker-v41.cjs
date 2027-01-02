@@ -15,8 +15,8 @@ accepted=false;assert(!api.upgrade(1));assert.deepEqual(plain(ctx.state),base);a
 api.test();assert(!api.upgrade(1));assert(!api.view().includes('data-command-build41'));api.exit();
 assert(api.upgrade(1));assert.equal(api.status().used,3);assert(api.view().includes('Enemy A'));assert(!api.view().includes('<dt>PŻ</dt>'));assert(!api.upgrade(2));
 ctx.state.level=30;assert(api.upgrade(2));assert(api.view().includes('<dt>PŻ</dt><dd>45'));assert(!api.choose(0));assert(!api.upgrade(3));
-ctx.state.level=40;assert(api.upgrade(3));assert.equal(ctx.state.schematics,98);assert.equal(api.status().used,5);assert(!api.upgrade(4));assert(api.view().includes('w przygotowaniu'));assert(!api.view().includes('command-level4.webp'));
-assert(api.valid(ctx.state.bunkerII));for(const bad of [{power:1,command:{level:4}},{power:0,command:{level:1}},{power:1,command:{level:1,foo:1}},{power:1,communications:{level:3},command:{level:3}}])assert(!api.valid(bad));
+ctx.state.level=40;assert(api.upgrade(3));assert.equal(ctx.state.schematics,98);assert.equal(api.status().used,5);assert(!api.upgrade(4));assert(api.view().includes('Planowanie tras między lokacjami'));assert(!api.view().includes('command-level4.webp'));
+assert(api.valid(ctx.state.bunkerII));for(const bad of [{power:1,command:{level:6}},{power:0,command:{level:1}},{power:1,command:{level:1,foo:1}},{power:1,communications:{level:3},command:{level:3}}])assert(!api.valid(bad));
 for(const i of [4,5,6,7]){assert(api.preset(i).invalid);assert(!api.choose(i));}
 const before=plain(ctx.state),equip=ctx.state.equip,prevSaves=saves;assert(api.choose(0));assert(api.choose(1));assert(!api.choose(2));assert.equal(api.selection().limit,2);
 assert(api.compare().includes('<td>20</td>'));assert(api.compare().includes('&lt;script&gt;'));assert.deepEqual(plain(ctx.state),before);assert.equal(ctx.state.equip,equip);assert.equal(saves,prevSaves);
@@ -24,4 +24,5 @@ int=10;assert(api.choose(2));assert(!api.choose(3));int=20;assert(api.choose(3))
 int=5;assert.equal(api.selection().chosen.length,2);
 failCalc=true;assert.throws(()=>api.metrics(api.preset(0).equip));assert.equal(ctx.state.equip,equip);assert(api.compare().includes('Nie udało'));failCalc=false;assert.deepEqual(plain(ctx.state),before);
 ctx.state=structuredClone(ctx.state);assert.equal(api.selection().chosen.length,0);api.test();assert(!api.choose(0));api.exit();
+ctx.state.level=45;assert(api.upgrade(4));api.select("command");assert(api.view().includes('data-command-view41="routes"'));assert.equal(api.status().used,6);ctx.state.level=50;assert(api.upgrade(5));assert.equal(api.status().used,7);assert(!api.upgrade(6));
 console.log('PASS V41: staged progression, shared capacity, recon, preset validation, INT limits, read-only snapshot incl error recovery, profile isolation, future graphics hidden.');

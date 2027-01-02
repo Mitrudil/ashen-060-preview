@@ -98,6 +98,7 @@ async function refresh(){if(!auth()){factionMateIds.clear();factionMembershipChe
   try{onlineTestZ=await rpc('ashen_pvp_test_z_status')}catch(_){onlineTestZ=null}
   void window.ASHEN_EXPEDITIONS?.autoGrantRewards?.();
  }catch(e){error='Nie można wczytać PvP online: '+msg(e)+'. Sprawdź, czy uruchomiono 003_online_pvp.sql w projekcie ASHEN.';}finally{busy=false;draw()}}
+function missionBusy411(){try{return !!JSON.parse(activeRaw()||"{}").mission}catch{return true}}
 function activeRaw(){const slot=cloud()?.currentSlot();if(!slot)return '';return localStorage.getItem(slot==='main'?'ashen-save-v010':'ashen-dev-slot-v021:'+slot)||''}
 function syncedOrIdle(raw){
  if(raw===lastSynced)return true;
@@ -640,7 +641,7 @@ function pvpLevelLabel(p){
 }
 function pvpHtml(){
  const signedIn=auth(),linked=bound();
- const entries=pvpLocalResults.map(p=>{const ally=factionMateIds.has(String(p.user_id));return `<article class="ashen-pvp141-row"><div class="ashen-pvp141-person"><img src="./assets/characters/${['tech','fighter'].includes(p.origin)?p.origin:'scout'}-${p.gender==='female'?'f':'m'}.webp" alt="" loading="lazy" onerror="this.style.display='none'"><div><strong>${esc(p.name)}</strong><small>${pvpLevelLabel(p)}</small>${ally?'<small class="pvp25-ally">Sojusznik · wspólna frakcja · atak niedostępny</small>':!linked?'<small>Atak niedostępny · przypisz postać online</small>':''}</div></div><div class="ashen-pvp141-row-actions"><button type="button" class="ashen-pvp139-btn" data-online-profile="${esc(p.user_id)}">Profil</button>${ally?'':`<button type="button" class="ashen-pvp139-btn primary"  data-online-attack="${esc(p.user_id)}" ${!bound()||busy||ally?'disabled':''} ${ally?'title="Nie można atakować członków własnej frakcji"':''}>${ally?'Sojusznik':'⚔ Atakuj'}</button>`}</div></article>`}).join('');
+ const entries=pvpLocalResults.map(p=>{const ally=factionMateIds.has(String(p.user_id));return `<article class="ashen-pvp141-row"><div class="ashen-pvp141-person"><img src="./assets/characters/${['tech','fighter'].includes(p.origin)?p.origin:'scout'}-${p.gender==='female'?'f':'m'}.webp" alt="" loading="lazy" onerror="this.style.display='none'"><div><strong>${esc(p.name)}</strong><small>${pvpLevelLabel(p)}</small>${ally?'<small class="pvp25-ally">Sojusznik · wspólna frakcja · atak niedostępny</small>':!linked?'<small>Atak niedostępny · przypisz postać online</small>':''}</div></div><div class="ashen-pvp141-row-actions"><button type="button" class="ashen-pvp139-btn" data-online-profile="${esc(p.user_id)}">Profil</button>${ally?'':`<button type="button" class="ashen-pvp139-btn primary"  data-online-attack="${esc(p.user_id)}" ${!bound()||busy||ally||missionBusy411()?'disabled':''} ${ally?'title="Nie można atakować członków własnej frakcji"':''}>${missionBusy411()?'Wyprawa w toku':ally?'Sojusznik':'⚔ Atakuj'}</button>`}</div></article>`}).join('');
  const start=pvpPage*PVP_PAGE_SIZE;
  const countLabel=pvpTotal===0?'Brak wyników':pvpTotal===1?'1 gracz':`${start+1}–${Math.min(start+pvpLocalResults.length,pvpTotal)} z ${pvpTotal}`;
  return `<section class="section ashen-pvp139-screen ashen-pvp141-screen"><header class="ashen-pvp139-hero ashen-pvp139-metal"><img class="pvp25-hero-art" src="./assets/ui-281/pvp-v25/duel.webp" alt=""><h2>PvP <button type="button" class="pvp25-info" data-pvp-info aria-label="Zasady PvP">ⓘ</button></h2><p>Pojedynki ocalałych</p></header>
@@ -829,6 +830,7 @@ document.addEventListener('click',async e=>{
   // it may also be stale. Verify the current profile before allowing an attack.
   try{
    const raw=activeRaw();if(!raw)throw Error('Nie znaleziono zapisu aktywnej postaci.');
+   if(missionBusy411())throw Error('Nie można atakować podczas wyprawy.');
    window.Ashen060PvpContract.assertOnlineAttackEligible(JSON.parse(raw),window.Ashen060Quality);
   }catch(err){error=msg(err);draw();return}
   if(!confirm(`Zaatakować gracza ${p.name} (poziom ${p.level})?\nWalka jest rozliczana na serwerze. Limit tymczasowo wyłączony.`))return;
@@ -837,6 +839,7 @@ document.addEventListener('click',async e=>{
    if(!await flushSync())throw Error('Nie udało się zsynchronizować profilu PvP. Spróbuj ponownie po zakończeniu zapisu.');
    if(!bound()||cloud()?.getSession()?.user?.id!==account||cloud()?.currentSlot()!==slot)
     throw Error('Konto lub postać zmieniły się podczas synchronizacji.');
+   if(missionBusy411())throw Error('Nie można atakować podczas wyprawy.');
    window.Ashen060PvpContract.assertOnlineAttackEligible(JSON.parse(activeRaw()),window.Ashen060Quality);
    const r=await rpc('ashen_online_attack',{p_defender:id});openedReport=r;openedBattleId=Number(String(r?.id||'').replace(/^online-/,''))||null;shareFeedback='';openedReportSide='attack';reportContext='pvp';reportMinimized=false;rememberOpenReport();notice='Walka zakończona. Raport trafił do obu kont.'
   });await refresh();return;

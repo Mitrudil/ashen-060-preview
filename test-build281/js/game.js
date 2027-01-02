@@ -2219,6 +2219,7 @@ function arenaOutcomeReason(entry){
  return 'Twoja postać straciła wszystkie PŻ, zanim zdołała pokonać przeciwnika.';
 }
 function startArenaFight(number){
+ if(state.mission){message="Nie można rozpocząć starcia podczas wyprawy.";render();return;}
  const stage=ARENA_STAGES.find(s=>s.level===number),progress=arenaData();
  if(!stage||!state.created||(!arenaTestMode&&number>Math.min(ARENA_STAGES.length,progress.highest+1)))return;
  if(!confirm(`${arenaTestMode?'TEST · bez nagród i zapisu postępu\n\n':''}Etap ${number}/${ARENA_STAGES.length}: ${stage.name}${stage.boss?' (BOSS)':''}\n\nWalka trwa maksymalnie 15 rund. Zwyciężysz, jeśli pokonasz przeciwnika. Jeśli po 15 rundach obie strony nadal żyją, nastąpi REMIS: bez nagród i odblokowania kolejnego etapu.\n\nRozpocząć starcie?`))return;
@@ -3244,7 +3245,7 @@ function arena(){
  <div class="arena-chapter-tabs" aria-label="Rozdziały Starć">${chapters.map(c=>!arenaTestMode&&c.start>max
  ?`<button type="button" disabled class="arena-chapter-tab" data-chapter-state="locked" aria-pressed="false">${chapterPicture(c.id)}<span>${c.tag}</span><strong>Nieodkryty</strong><small>Ukończ etap ${c.start-1}</small></button>`
  :`<button type="button" data-arena-chapter="${c.id}" data-chapter-state="${a.highest>=c.end?'completed':'available'}" class="arena-chapter-tab ${arenaChapter===c.id?'selected':''}" aria-pressed="${arenaChapter===c.id}" ${arenaChapter===c.id?'aria-current="true"':''}>${chapterPicture(c.id)}<span>${c.tag}</span><strong>${c.title}</strong><small>Etapy ${c.start}–${c.end} ${a.highest>=c.end?'· ✓ ukończony':arenaTestMode?'· TEST':'· '+Math.max(0,a.highest-c.start+1)+'/10'}</small></button>`).join('')}</div><div class="arena-level-grid" aria-label="Wybór poziomu Starć">${shownStages.map(s=>{const done=s.level<=a.highest,isLocked=!arenaTestMode&&s.level>max;return `<button type="button" ${isLocked?'disabled':'data-arena-select="'+s.level+'"'} class="arena-level-btn ${s.boss?'boss':''} ${done?'completed':''} ${isLocked?'locked':''} ${arenaSelected===s.level?'selected':''}" aria-pressed="${arenaSelected===s.level}" title="${isLocked?'Ukończ etap '+(s.level-1):escape(s.name)}">${s.boss&&!isLocked?'♛ ':''}${s.level}${done?' ✓':isLocked?' 🔒':''}</button>`}).join('')}</div>
- <div class="arena-layout"><article class="arena-enemy-card ${stage.boss?'boss':''}"><div class="arena-portrait-wrap"><img src="${arenaArt(stage.level)}" alt="${escape(stage.name)}" loading="eager"><div class="arena-portrait-number">ETAP ${stage.level} / ${ARENA_STAGES.length} ${stage.boss?'· BOSS':''}</div></div><div class="arena-enemy-details"><span class="tag">${stage.boss?'⚔ WALKA Z BOSSEM':'PRZECIWNIK'}</span><h3>${escape(stage.name)}</h3><p class="arena-epithet">${escape(stage.epithet)}</p><p>${escape(stage.description)}</p><p class="arena-story">${escape(stage.story)}</p><div class="arena-stat-grid">${[['PŻ',stage.hp],['Obrażenia',stage.atk.join('–')],['Celność',stage.acc],['Unik',stage.dodge],['Pancerz',stage.armor],['Próby na etapie',Number(a.attempts[stage.level])||0]].map(([name,value])=>`<div><span>${name}</span><strong>${value}</strong></div>`).join('')}</div><div class="arena-enemy-actions"><button class="primary" data-arena-fight="${stage.level}" ${locked?'disabled':''}>${locked?'🔒 Pokonaj poprzedniego przeciwnika':arenaTestMode?'🧪 Testuj starcie':stage.boss?'Zmierz się z bossem':'Rozpocznij starcie'}</button>${arenaTestMode?'<span class="tag">Bez nagród i postępu</span>':stage.level<=a.highest?'<span class="tag">✓ Pokonany · można powtórzyć</span>':''}</div><small class="a244-limit">Jeśli po 15 rundach obie strony mają PŻ, walka kończy się remisem.</small></div></article>
+ <div class="arena-layout"><article class="arena-enemy-card ${stage.boss?'boss':''}"><div class="arena-portrait-wrap"><img src="${arenaArt(stage.level)}" alt="${escape(stage.name)}" loading="eager"><div class="arena-portrait-number">ETAP ${stage.level} / ${ARENA_STAGES.length} ${stage.boss?'· BOSS':''}</div></div><div class="arena-enemy-details"><span class="tag">${stage.boss?'⚔ WALKA Z BOSSEM':'PRZECIWNIK'}</span><h3>${escape(stage.name)}</h3><p class="arena-epithet">${escape(stage.epithet)}</p><p>${escape(stage.description)}</p><p class="arena-story">${escape(stage.story)}</p><div class="arena-stat-grid">${[['PŻ',stage.hp],['Obrażenia',stage.atk.join('–')],['Celność',stage.acc],['Unik',stage.dodge],['Pancerz',stage.armor],['Próby na etapie',Number(a.attempts[stage.level])||0]].map(([name,value])=>`<div><span>${name}</span><strong>${value}</strong></div>`).join('')}</div><div class="arena-enemy-actions"><button class="primary" data-arena-fight="${stage.level}" ${locked||state.mission?'disabled':''}>${state.mission?'Wyprawa w toku':locked?'🔒 Pokonaj poprzedniego przeciwnika':arenaTestMode?'🧪 Testuj starcie':stage.boss?'Zmierz się z bossem':'Rozpocznij starcie'}</button>${arenaTestMode?'<span class="tag">Bez nagród i postępu</span>':stage.level<=a.highest?'<span class="tag">✓ Pokonany · można powtórzyć</span>':''}</div><small class="a244-limit">Jeśli po 15 rundach obie strony mają PŻ, walka kończy się remisem.</small></div></article>
  <aside class="arena-sidebar"><div class="arena-note"><span class="tag">TWOJE POSTĘPY</span><div class="arena-progress-stats"><div><span>Wszystkie próby</span><strong>${attempts}</strong></div><div><span class="good">Zwycięstwa</span><strong class="good">${wins}</strong></div><div><span>Odsetek zwycięstw</span><strong>${winRate}</strong></div><div><span class="bad">Porażki</span><strong class="bad">${total(a.losses)}</strong></div><div><span class="arena-draw-text">Remisy</span><strong class="arena-draw-text">${total(a.draws)}</strong></div></div></div>${arena24Reward(stage,a)}</aside></div>
  ${last?arena24Archive(a.history):''}
 </div>${arenaReportOpen!==null?`<div class="arena-report-overlay" data-arena-overlay="1"><div class="arena-report-dialog" role="dialog" aria-modal="true" aria-label="Raport starcia, etap ${(arenaReportOpen===-1?arenaTestReport:a.history[arenaReportOpen]).stage}"><div class="arena-report-dialog-toolbar"><span>⚔ RAPORT STARCIA</span><button type="button" data-arena-report-close="1">✕ Wróć do Starć</button></div><div class="arena-report-dialog-scroll">${arenaBattleReport(arenaReportOpen===-1?arenaTestReport:a.history[arenaReportOpen],arenaReportOpen)}</div></div></div>`:''}</section>`;
@@ -3546,16 +3547,9 @@ function storyForExpedition(id){
  state.lastStoryIds[id]=[...recent,picked].slice(-3);
  return {text:list[picked],id:picked};
 }
-function reportLocId(r){return r.location?.includes('szpital')?'hospital':r.location?.includes('Posterunek')?'outpost':'ruins'}
+function reportLocId(r){if(r.route411?.length)return reportLocId(r.route411[0]);return r.location?.includes('szpital')?'hospital':r.location?.includes('Posterunek')?'outpost':'ruins'}
 function reportStory(r){return r.story||'Wśród ruin doszło do nieoczekiwanego spotkania. Szczegółowy zapis tej wyprawy pochodzi ze starszej wersji gry.'}
-function finish(){
- let m=state.mission;if(!m||Date.now()<m.ends)return;
- if(m.equipmentSnapshot&&JSON.stringify(zone255MissionSnapshot())!==JSON.stringify(m.equipmentSnapshot)){
-  message='Zestaw wyposażenia nie zgadza się z migawką wyprawy. Przywróć zapisane przedmioty i artefakty przed rozliczeniem.';
-  return;
- }
-
- const radioBackup=radioLevel40()&&state.bunkerII.communications.active?JSON.stringify(state):null;
+function resolveMissionStage411(m){
  let loc=locations.find(x=>x.id===m.id),enemy=loc.enemies[rand(0,loc.enemies.length-1)],result=fight(enemy,{expedition:true,combat060:true}),xp=result.won?rand(...loc.xp):Math.min(10,Math.ceil(loc.xp[0]*.15)),scrap=result.won?rand(...loc.scrap):0;
  xp=Math.ceil(xp*(1+0.03*(roomLevel('bedroom')-1))*(companionId()==='raven'?1+petPower('raven')/100:1));scrap=Math.ceil(scrap*(companionId()==='cat'?1+petPower('cat')/100:1)*(1+activeVehicleModule('cargo')*.05));state.xp+=xp;state.scrap+=scrap;state.battles++;if(result.won)state.wins++;
   // Porażka: bez przedmiotów wyposażenia; niezależne zapasy mogą nadal zostać odnalezione.
@@ -3608,7 +3602,26 @@ function finish(){
  // Lis wpływa na Szczęście przed zapisaniem migawki wyprawy; usunięto błędne nagrody z poprzedniej rewizji.
   if(result.won)gainCompanionXp(({ruins:12,hospital:23,outpost:35}[loc.id]||12));
  const radio40=radioResolve40(m,result.won);
- let levels=levelUp();const story=storyForExpedition(loc.id);state.reports.unshift({...(radio40?{radio40}:{}),equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date().toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels});
+ let levels=levelUp();const story=storyForExpedition(loc.id);return { ...(radio40?{radio40}:{}),equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date(m.ends).toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels};
+}
+function aggregateMission411(m,stages){
+ const sum=k=>stages.reduce((n,r)=>n+(Number(r[k])||0),0);
+ const merge=k=>{const out={};for(const r of stages)for(const [id,v] of Object.entries(r[k]||{}))out[id]=(out[id]||0)+v;return out;};
+ const drops=stages.flatMap(r=>r.drops||[]);
+ return {route411:stages,location:'Wyprawa wieloetapowa',at:stages.at(-1).at,won:stages.every(r=>r.won),xp:sum('xp'),scrap:sum('scrap'),levels:sum('levels'),drops,special:merge('special'),supplies:merge('supplies'),ratMaterials:merge('ratMaterials'),equipmentSnapshot:m.equipmentSnapshot};
+}
+function finish(){
+ let m=state.mission;if(!m||Date.now()<m.ends)return;
+ if(m.route411!==undefined&&!validMissionRoute411(m)){message='Nieprawidłowa trasa. Wyeksportuj zapis do diagnostyki.';return;}
+ if(m.equipmentSnapshot&&JSON.stringify(zone255MissionSnapshot())!==JSON.stringify(m.equipmentSnapshot)){
+  message='Zestaw wyposażenia nie zgadza się z migawką wyprawy. Przywróć zapisane przedmioty i artefakty przed rozliczeniem.';return;
+ }
+ const backup=JSON.stringify(state);
+ try{
+  let report;
+  if(m.route411){let at=m.started;const stages=m.route411.map(x=>{const start=at;at+=x.durationMs;const r=resolveMissionStage411({...m,id:x.id,started:start,ends:at,durationMs:x.durationMs});delete r.equipmentSnapshot;return r;});report=aggregateMission411(m,stages);}
+  else report=resolveMissionStage411(m);
+  state.reports.unshift(report);
  state.reports=state.reports.slice(0,30);missionArchiveItem=-1;missionArchivePage=0;missionExpand.report=false;state.mission=null;state.missionOutcomePending=true;
  storyUnlockFirstMission(); // Pierwszy powrót: także przy porażce; jednorazowy wpis fabularny.
  // Fabuła i dostęp do Starć nie zależą od samouczka. Zakończenie pierwszej
@@ -3623,7 +3636,8 @@ function finish(){
   ashenTourDeferred=null;ashenTourWaitAcknowledged=false;
  }
  message=''; // Pełny raport wyprawy jest już wyświetlany na ekranie Wypraw.
- if(!save()&&radioBackup){const restored=JSON.parse(radioBackup);for(const k of Object.keys(state))delete state[k];Object.assign(state,restored);message='Nie zapisano wyprawy i zlecenia radiowego. Rozliczenie zostało cofnięte.';}
+ if(!save())throw Error('save');
+ }catch(err){const restored=JSON.parse(backup);for(const k of Object.keys(state))delete state[k];Object.assign(state,restored);message='Nie zapisano wyprawy. Rozliczenie zostało cofnięte; ponowienie po odzyskaniu możliwości zapisu.';}
 }
 function sync(){if(!state.rooms||typeof state.rooms!=='object')state.rooms={};if(!state.roomUnlocked||typeof state.roomUnlocked!=='object')state.roomUnlocked={};for(const id of ['bedroom','storage','workshop','sanctuary','garage','infirmary']){const lv=roomLevel(id);state.rooms[id]=lv;state.roomUnlocked[id]=Math.max(lv,Math.min(5,Math.max(1,Number(state.roomUnlocked[id])||1)))}if(!state.companionLevels||typeof state.companionLevels!=='object')state.companionLevels={};
  if(state.companion==='falcon')state.companion='raven';
@@ -4545,7 +4559,7 @@ function missionRewardSummary(r){
  const rare= Math.max(0,Number(special.cores)||0)+Math.max(0,Number(special.schematics)||0);
  const n= drops.length;
  const label=n===1?'przedmiot':n>=2&&n<=4?'przedmioty':'przedmiotów';
- return `<div class="mission-reward-summary" aria-label="Podsumowanie zdobyczy"><span class="${n?'earned':'empty'}">${n} ${label} ekwipunku</span>${provisions?`<span>Zapasy × ${provisions}</span>`:''}${rare?`<span>${rare} rzadkich zasobów</span>`:''}${ratFinds.length?`<span>${ratFinds.map(([k,v])=>`+${Math.floor(Number(v))} ${escape(materialLabels[k]||k)}`).join(' · ')} · Szczur kanałowy</span>`:''}${!r.won?'<span class="empty">Bez gwarantowanego łupu</span>':''}</div>`;
+ return `<div class="mission-reward-summary" aria-label="Podsumowanie zdobyczy"><span class="${n?'earned':'empty'}">${n} ${label} ekwipunku</span>${provisions?`<span>Zapasy × ${provisions}</span>`:''}${rare?`<span>${rare} rzadkich zasobów</span>`:''}${ratFinds.length?`<span>${ratFinds.map(([k,v])=>`+${Math.floor(Number(v))} ${escape(materialLabels[k]||k)}`).join(' · ')} · Szczur kanałowy</span>`:''}${!r.won&&!r.route411?'<span class="empty">Bez gwarantowanego łupu</span>':''}</div>`;
 }
 function missionStoryBody(r){
  return `<p class="mission-story-copy">${escape(reportStory(r))}</p>`;
@@ -4561,11 +4575,13 @@ function missionDate23(value){
  return parts?`<span>${escape(parts[1])}</span><span>${escape(parts[2])}</span>`:`<span>${escape(raw)}</span>`;
 }
 function missionAwards22(r,archive=false){const signed=n=>Number(n||0)>=0?'+'+Number(n||0):String(Number(n||0));return `<span>${signed(r.xp)} PD</span><span>${missionResourceIcon22('scrap')}${signed(r.scrap)} złomu</span>${r.levels&&!archive?'<span class="good">Awans +'+Number(r.levels)+'</span>':''}`;}
+function missionOutcome411(r,win,loss){return r.route411? r.route411.filter(x=>x.won).length+'/'+r.route411.length+' zwycięstw':r.won?win:loss;}
 function missionReportDetail(r,showAwards=true){
+ if(Array.isArray(r.route411))return '<div class="b411-route-report">'+r.route411.map((stage,i)=>'<details><summary>Etap '+(i+1)+' · '+escape(stage.location)+' · '+missionOutcome411(stage,'Zwycięstwo','Porażka')+'</summary>'+missionReportDetail(stage,true)+'</details>').join('')+'</div>';
  return `<div class="mission-inline-report mission-v22-report"><div class="mission-result-columns"><div class="mission-v22-story"><h3>Historia wyprawy</h3>${missionStoryBody(r)}<p class="small muted">Przeciwnik: ${escape(r.enemy||'Nieznany przeciwnik')}</p>${showAwards?`<div class="mission-v22-awards">${missionAwards22(r)}</div>`:''}${radioReport40(r)}${anomalyReportPanel(r)}${explorationReportPanel(r)}</div><div class="mission-v22-loot"><h3>Zdobyte łupy</h3>${missionLootDetails(r)}</div></div><details class="mission-v22-combat"><summary>Szczegóły walki</summary>${damageReportPanel(r)}<h4>Przebieg walki</h4><div class="mission-battle-lines">${(r.lines||[]).map(line=>`<p>${escape(missionBattleLine22(line))}</p>`).join('')||'<p>Brak szczegółowego raportu z wcześniejszej wersji.</p>'}</div></details></div>`;
 }
 function missionRepeatButton23(r){
- if(!r||tutorialActive())return '';
+ if(!r||tutorialActive()||r.route411)return '';
  const name=String(r.location||'').trim();
  const loc=locations.find(x=>name===x.name||name===x.name.replace(/^.*—\s*/,''));
  if(!loc)return '';
@@ -4574,7 +4590,7 @@ function missionRepeatButton23(r){
 }
 function missionInstantResult(){
  const r=state.reports[0];if(!r||!state.missionOutcomePending)return '';
- return `<div class="mission-result-now ashen-frame-major ashen-mission-result-framed" id="mission-result-now"><div class="mission-result-head"><div class="mission-v22-result-title"><img src="${missionImage(reportLocId(r))}" alt=""><div><h2 class="${r.won?'good':'bad'}">${r.won?'Powrót ze zwycięstwem':'Powrót po porażce'}</h2><p>${escape(r.location||'Nieznana lokacja')} · ${escape(r.at||'')}</p><div class="mission-v22-awards">${missionAwards22(r)}</div></div></div><div class="mission-v23-result-actions">${missionRepeatButton23(r)}<button type="button" class="ashen-graphic-inventory-button ashen-mission-report-close" data-action="mission-dismiss-result" aria-label="Zamknij raport z wyprawy">Zamknij</button></div></div>${missionReportDetail(r,false)}</div>`;
+ return `<div class="mission-result-now ashen-frame-major ashen-mission-result-framed" id="mission-result-now"><div class="mission-result-head"><div class="mission-v22-result-title"><img src="${missionImage(reportLocId(r))}" alt=""><div><h2 class="${r.route411?'':r.won?'good':'bad'}">${missionOutcome411(r,'Powrót ze zwycięstwem','Powrót po porażce')}</h2><p>${escape(r.location||'Nieznana lokacja')} · ${escape(r.at||'')}</p><div class="mission-v22-awards">${missionAwards22(r)}</div></div></div><div class="mission-v23-result-actions">${missionRepeatButton23(r)}<button type="button" class="ashen-graphic-inventory-button ashen-mission-report-close" data-action="mission-dismiss-result" aria-label="Zamknij raport z wyprawy">Zamknij</button></div></div>${missionReportDetail(r,false)}</div>`;
 }
 // 30 entries retained, UI paging only; never modify saved reports.
 let missionArchiveVisible=false,missionArchiveItem=-1,missionArchivePage=0;
@@ -4591,7 +4607,7 @@ function missionArchiveView(){
   </button>
   ${missionArchiveVisible?`<div class="ashen-mission-archive-list">
    ${entries.length?entries.slice(start,start+MISSION_ARCHIVE_PAGE_SIZE22).map((r,offset)=>{const i=start+offset;return `<div class="ashen-mission-archive-entry">
-    <div class="ashen-mission-archive-row"><div><strong class="${r.won?'good':'bad'}">${r.won?'ZWYCIĘSTWO':'PORAŻKA'}</strong> · ${escape(r.location||'Nieznana lokacja')}<small class="mission-v23-date">${missionDate23(r.at)}${r.levels?'<span class="good">Awans +'+Number(r.levels)+'</span>':''}</small></div>
+    <div class="ashen-mission-archive-row"><div><strong class="${r.route411?'':r.won?'good':'bad'}">${missionOutcome411(r,'ZWYCIĘSTWO','PORAŻKA')}</strong> · ${escape(r.location||'Nieznana lokacja')}<small class="mission-v23-date">${missionDate23(r.at)}${r.levels?'<span class="good">Awans +'+Number(r.levels)+'</span>':''}</small></div>
     <div class="ashen-mission-archive-awards">${missionAwards22(r,true)}<span>${missionLootLabel22(r)}</span></div>
     <button type="button" class="ashen-graphic-inventory-button ashen-mission-archive-open" data-mission-archive-item="${i}" aria-expanded="${missionArchiveItem===i}">${missionArchiveItem===i?'Zwiń raport':'Zobacz raport'}</button></div>
     ${missionArchiveItem===i?`<div class="ashen-mission-archive-report">${missionReportDetail(r,false)}</div>`:''}
@@ -4602,7 +4618,7 @@ function missionArchiveView(){
 }
 function lastMissionCard(){
  const r=state.reports[0];if(!r)return '<div class="mission-empty">Nie masz jeszcze ukończonej wyprawy.</div>';
- return `<div class="mission-latest-card"><img src="${missionImage(reportLocId(r))}" alt="${escape(r.location||'')}"><div class="mission-latest-copy"><h4>${escape(r.location?.replace(/^.*—\s*/, '')||'Nieznana lokacja')}</h4><div class="state ${r.won?'good':'bad'}">${r.won?'Zwycięstwo':'Porażka'}</div><div class="minirow"><span>${escape(r.at||'')}</span>${missionAwards22(r)}</div>${missionExpand.report?'':missionRewardSummary(r)}</div><div class="mission-latest-actions"><button data-mission-detail="report" aria-expanded="${missionExpand.report}" class="ashen-graphic-inventory-button ashen-mission-report-button ${missionExpand.report?'ashen-graphic-inventory-selected':''}">${missionExpand.report?'Zwiń raport':'Zobacz raport'}</button>${missionRepeatButton23(r)}</div></div>${missionExpand.report?`<div class="mission-inline-section">${missionReportDetail(r,false)}</div>`:''}`;
+ return `<div class="mission-latest-card"><img src="${missionImage(reportLocId(r))}" alt="${escape(r.location||'')}"><div class="mission-latest-copy"><h4>${escape(r.location?.replace(/^.*—\s*/, '')||'Nieznana lokacja')}</h4><div class="state ${r.route411?'':r.won?'good':'bad'}">${missionOutcome411(r,'Zwycięstwo','Porażka')}</div><div class="minirow"><span>${escape(r.at||'')}</span>${missionAwards22(r)}</div>${missionExpand.report?'':missionRewardSummary(r)}</div><div class="mission-latest-actions"><button data-mission-detail="report" aria-expanded="${missionExpand.report}" class="ashen-graphic-inventory-button ashen-mission-report-button ${missionExpand.report?'ashen-graphic-inventory-selected':''}">${missionExpand.report?'Zwiń raport':'Zobacz raport'}</button>${missionRepeatButton23(r)}</div></div>${missionExpand.report?`<div class="mission-inline-section">${missionReportDetail(r,false)}</div>`:''}`;
 }
 function missionReadout22(icon,label,value,key){
  return `<span class="ashen-frame-mini ashen-v127-readout-box"><img src="${icon}" alt="" aria-hidden="true"><span class="ashen-v128-readout-copy"><b>${label}</b></span><strong>${value}</strong><button type="button" class="ashen-281-help-trigger mission-v22-help" data-attr-help="${key}" aria-label="Informacje: ${label}" aria-expanded="false">i</button></span>`;
@@ -4638,6 +4654,32 @@ function expeditionQualityDisplay(weights,quality){
  const bar=items.map(({w,j})=>`<span class="ashen-v88-bar-part ashen-v88-${cols[j]}" style="width:${Math.max(0,Math.min(100,w))}%" title="${escape(quality[j])}: ${expeditionPercentLabel(w)}"></span>`).join('');
  return `<div class="ashen-v88-quality-bar" role="img" aria-label="Szanse jakości znalezisk: ${items.map(({w,j})=>escape(quality[j])+': '+expeditionPercentLabel(w)).join(', ')}">${bar}</div><div class="ashen-v86-odds-values ashen-v88-odds-values">${labels}</div>`;
 }
+let routeOwner411=null,routeCounts411={},routeDraft411=[];
+function routeUiSync411(){if(routeOwner411!==state){routeOwner411=state;routeCounts411={};routeDraft411=[];}}
+function routeCanRepeat411(){return !!state.created&&roomLevel('garage')>=3&&!tutorialActive();}
+function routePlan411(ids){return ids.map(id=>{const l=locations.find(x=>x.id===id);return {id,durationMs:travelSeconds(l)*1000};});}
+function routeTotal411(ids){const ms=routePlan411(ids).reduce((n,x)=>n+x.durationMs,0),energy=ids.reduce((n,id)=>n+locations.find(x=>x.id===id).cost,0);return {ms,energy};}
+function routeSummary411(ids){if(!ids.length)return '';const {ms,energy}=routeTotal411(ids);return '<p class="small">Łącznie: <strong>'+ms/1000+' s</strong> · Energia: '+energy+' (koszt docelowy; test nie pobiera) · Powrót ok. '+new Date(Date.now()+ms).toLocaleTimeString('pl-PL')+'</p>';}
+function missionStart411(ids){
+ if(!Array.isArray(ids)||!ids.length||ids.some(id=>!locations.some(l=>l.id===id))||zone255EquipmentLocked())return false;
+ const multi=ids.length>1;
+ if(multi&&(!validRouteIds411(ids)||!routeCanRepeat411()||new Set(ids).size>1&&commandLevel41()<4))return false;
+ if(state.tutorial?.step==='mission'&&ids[0]!=='ruins')return false;
+ const started=Date.now(),route=routePlan411(ids),durationMs=route.reduce((n,x)=>n+x.durationMs,0),ends=started+durationMs;
+ const lock=window.ASHEN_EXPEDITIONS?.equipmentLock?.();if(multi&&lock?.nextLockAt&&ends>=Number(lock.nextLockAt)){message='Trasa koliduje z końcową fazą ekspedycji frakcyjnej.';render();return false;}
+ const old=JSON.stringify(state);
+ if(tutorialActive()&&!state.tutorial.firstMissionStarted){state.tutorial.firstMissionStarted=true;state.tutorial.step='waiting';ashenTourDeferred=null;}
+ state.missionOutcomePending=false;state.mission={id:ids[0],started,durationMs,ends,exploration:explorationStats(),equipmentSnapshot:zone255MissionSnapshot(),...(multi?{route411:route}:{})};
+ message='';let ok=false;try{ok=save()===true;}catch{}
+ if(!ok){const restored=JSON.parse(old);for(const k of Object.keys(state))delete state[k];Object.assign(state,restored);message='Nie zapisano rozpoczęcia wyprawy.';render();return false;}
+ setPage('missions');render();return true;
+}
+function missionStageLabel411(m,now=Date.now()){
+ if(!m.route411||!validMissionRoute411(m))return locations.find(l=>l.id===m.id)?.name||'Nieznana lokacja';
+ let end=m.started;const i=m.route411.findIndex(x=>{end+=x.durationMs;return now<end;});const index=i<0?m.route411.length-1:i;
+ return 'Etap '+(index+1)+'/'+m.route411.length+' · '+locations.find(l=>l.id===m.route411[index].id).name;
+}
+function routeCountHtml411(l){if(!routeCanRepeat411()||state.mission)return '';routeUiSync411();const n=routeCounts411[l.id]||1;return '<div class="b411-route"><span>Etapy w tej lokacji</span><div class="b41-tabs">'+[1,2,3,4,5].map(i=>'<button type="button" data-route-count411="'+l.id+':'+i+'" aria-pressed="'+(i===n)+'">'+i+'</button>').join('')+'</div>'+routeSummary411(Array(n).fill(l.id))+'</div>';}
 function missions(){
  const stats=expeditionDisplayStats();
  const active=state.mission;
@@ -4652,6 +4694,7 @@ function missions(){
     <div class="ashen-v86-site-stats ashen-v127-site-stats"><div class="ashen-v127-site-stat ashen-v127-stat-difficulty"><small>TRUDNOŚĆ</small><strong class="ashen-v86-difficulty ${diff.cls}">${diff.label}</strong></div><div class="ashen-v127-site-stat ashen-v127-stat-level"><small>ZALECANY POZIOM</small><strong>${l.level}+</strong></div><div class="ashen-v127-site-stat ashen-v127-stat-time"><small>CZAS</small><strong>${travelSeconds(l)} s</strong></div></div>
     <div class="ashen-v86-site-odds ashen-v95-plain-odds"><div class="ashen-v86-odds-head">AKTUALNE SZANSE JAKOŚCI <span title="Szczęście przed zjawiskiem Rezonansu">✧ +${stats.luck}</span></div>${found}</div>
     <div class="ashen-v86-site-footnote">⚔ Min. 1 przedmiot po zwycięstwie <span><button type="button" class="ashen-281-help-trigger mission-v22-help" data-attr-help="missionPhenomenon" aria-label="Informacje o zjawisku Rezonansu" aria-expanded="false">i</button> Zjawisko Rezonansu ${ANOMALY_FREQUENCY[l.id]}%</span></div>
+    ${routeCountHtml411(l)}
     <button type="button" class="ashen-v86-launch ashen-frame-action" data-mission="${l.id}" ${active?'disabled aria-disabled="true"':''} aria-label="${active?'Wyprawa już trwa':'Rozpocznij wyprawę: '+escape(l.name)}"><span class="ashen-v86-launch-symbol" aria-hidden="true">⌖</span><span>${active?'WYPRAWA W TOKU':'WYRUSZ NA WYPRAWĘ'}</span><span class="ashen-v86-launch-arrow" aria-hidden="true">➤</span></button>
     ${state.level<l.level?'<div class="mission-locked">Ryzykowna wyprawa dla Twojej postaci.</div>':''}
    </div>
@@ -4661,9 +4704,9 @@ function missions(){
   ${missionInstantResult()}
   <div class="ashen-v86-intro ashen-frame-major ashen-overview-banner"><img class="ashen-overview-art" src="./assets/ui-281/headers-v246/wyprawy.webp" alt="" aria-hidden="true"><h2>WYPRAWY NA PUSTKOWIA <button type="button" class="ashen-281-help-trigger mission-v22-help" data-attr-help="missionRules" aria-label="Zasady wypraw" aria-expanded="false">i</button></h2><p>Wybierz cel wyprawy.</p></div>
   <div class="ashen-v86-readout ashen-v127-readout">${missionReadout22('./assets/emblems-v26/arena.webp','SZANSA EKSPLORACJI',stats.chance+'%','missionExplore')}${missionReadout22('./assets/ui-281/icons/luck.webp','SZCZĘŚCIE','+'+stats.rawLuck,'luck')}${missionReadout22('./assets/emblems-v26/inventory.webp','ŁUPY','1–3','missionLoot')}</div>
-  ${active?`<div class="mission-active-strip ashen-v86-active" role="status"><div class="mission-active-main"><div><span class="mission-active-label">⌛ TRWA WYPRAWA</span><strong>${escape(locations.find(l=>l.id===active.id)?.name||'Nieznana lokacja')}</strong></div><div class="mission-active-time">Pozostało <strong id="countdown">${Math.max(0,Math.ceil((active.ends-Date.now())/1000))} s</strong></div></div><div class="mission-active-track"><div id="mission-progress-fill" style="width:${Math.max(0,Math.min(100,100*(1-(active.ends-Date.now())/(active.durationMs||travelSeconds(locations.find(l=>l.id===active.id)||locations[0])*1000))))}%"></div></div></div>`:''}
+  ${active?`<div class="mission-active-strip ashen-v86-active" role="status"><div class="mission-active-main"><div><span class="mission-active-label">⌛ TRWA WYPRAWA</span><strong id="mission-stage411">${escape(missionStageLabel411(active))}</strong></div><div class="mission-active-time">Pozostało <strong id="countdown">${Math.max(0,Math.ceil((active.ends-Date.now())/1000))} s</strong></div></div><div class="mission-active-track"><div id="mission-progress-fill" style="width:${Math.max(0,Math.min(100,100*(1-(active.ends-Date.now())/(active.durationMs||travelSeconds(locations.find(l=>l.id===active.id)||locations[0])*1000))))}%"></div></div></div>`:''}
   ${radioMissionHtml40()}
-  ${commandLevel41()?'<div class="b41-missions"><button class="ashen-graphic-inventory-button" data-command-open41>Centrum dowodzenia · rozpoznanie</button></div>':''}
+  ${commandLevel41()?'<div class="b41-missions"><button class="ashen-graphic-inventory-button" data-command-open41>Centrum dowodzenia · rozpoznanie i trasy</button></div>':''}
   <div class="ashen-v86-sites">${cards}</div>
   <div class="mission-latest ashen-v86-latest ashen-frame-major"><h3>OSTATNIA WYPRAWA</h3>${lastMissionCard()}</div>
   ${missionArchiveView()}
@@ -6682,7 +6725,7 @@ function setHideoutItem(slot,id){if(!['wall','light'].includes(slot)||!HIDEOUT_O
 
 const BUNKER_ROOMS={bedroom:{name:'Sypialnia',desc:'Osobiste pomieszczenie Wędrowca. Każdy poziom ma gotową scenę bez nakładanych mebli.',unlock:'Gotowe sceny rozwoju',future:'W przyszłości: komfort i odpoczynek'},storage:{name:'Magazyn',desc:'Pomieszczenie do przechowywania materiałów i zdobyczy. Stan surowców jest już dostępny w istniejącym Magazynie.',unlock:'Podgląd surowców',future:'W przyszłości: pojemność składowania'},workshop:{name:'Warsztat',desc:'Miejsce przerabiania zdobyczy i ulepszania ekwipunku. Korzysta z istniejącego systemu ulepszeń +1 do +5.',unlock:'Ulepszanie przedmiotów',future:'W przyszłości: nowe receptury i projekty'},
  sanctuary:{name:'Legowisko towarzyszy',desc:'Przestrzeń wypoczynku i treningu zwierząt. Każdy poziom wzmacnia bonus aktywnego towarzysza; tylko jedno zwierzę daje premie w danej chwili.',unlock:'Silniejszy aktywny towarzysz',future:'Kolekcja i trening towarzyszy'},
- garage:{name:'Garaż',desc:'Baza napraw i przygotowania pojazdów. Wzmacnia skrócenie czasu zwykłych wypraw wykonywanych pojazdem; nie dotyczy podróży pieszych ani ekspedycji frakcyjnych.',unlock:'Krótszy czas wypraw pojazdem',future:'W przyszłości: rozbudowa floty'},
+ garage:{name:'Garaż',desc:'Baza napraw i przygotowania pojazdów. Wzmacnia skrócenie czasu zwykłych wypraw wykonywanych pojazdem; nie dotyczy podróży pieszych ani ekspedycji frakcyjnych. Od poziomu 3 można planować do 5 etapów w jednej lokacji.',unlock:'Krótszy czas wypraw pojazdem',future:'W przyszłości: rozbudowa floty'},
  infirmary:{name:'Ambulatorium',desc:'Punkt medyczny Schronu 17. Rozbudowa zwiększa maksymalne PŻ postaci we wszystkich obliczeniach walki.',unlock:'Więcej punktów życia',future:'W przyszłości: leczenie i medykamenty'}};
 let activeBunkerRoom='bedroom';
 // Schron 17: poziom schronu nie jest poziomem ulepszenia pokoju (1–5).
@@ -6791,6 +6834,12 @@ function validRadio40(c){
  if(carry!==undefined&&(!carry||typeof carry!=='object'||Array.isArray(carry)||Object.keys(carry).length!==2||c.level!==5||!day(carry.day)||!id(carry.id)||carry.day>c.day+1))return false;
  return true;
 }
+function validRouteIds411(ids){return Array.isArray(ids)&&ids.length>=2&&ids.length<=5&&ids.every(id=>['ruins','hospital','outpost'].includes(id));}
+function validMissionRoute411(m){
+ const r=m?.route411;
+ return Array.isArray(r)&&validRouteIds411(r.map(x=>x?.id))&&r.every(x=>Number.isSafeInteger(x.durationMs)&&x.durationMs>=2000&&x.durationMs<=86400000)&&Number.isSafeInteger(m.started)&&m.started>0&&m.durationMs===r.reduce((n,x)=>n+x.durationMs,0)&&m.ends===m.started+m.durationMs&&Number.isSafeInteger(m.ends)&&m.id===r[0].id;
+}
+function validSavedRoutes411(c){return c.routes===undefined||c.level===5&&Array.isArray(c.routes)&&c.routes.length<=3&&c.routes.every(r=>r&&typeof r.name==='string'&&r.name.trim().length>0&&r.name.length<=32&&validRouteIds411(r.ids));}
 function validBunkerII38(b){
  if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).some(k=>!['power','hydroponics','anomalyLab','communications','command'].includes(k))||!Number.isInteger(b.power)||b.power<0||b.power>5)return false;
  const l=b.anomalyLab;
@@ -6800,7 +6849,7 @@ function validBunkerII38(b){
   const t=l.tuning;
   if(t!==undefined&&t!==null&&(!t||typeof t!=='object'||Array.isArray(t)||Object.keys(t).length!==3||typeof t.id!=='string'||!/^lab39:[0-9]+:[a-z0-9]*$/.test(t.id)||t.id.length>100||l.level<3||![2,3].includes(t.options)||![2,3].includes(t.cost)||t.options===3&&(l.level!==5||t.cost!==2)||t.cost===2&&l.level<4))return false;
  }
- const c=b.command;if(c!==undefined&&(!c||typeof c!=='object'||Array.isArray(c)||Object.keys(c).length!==1||!Number.isInteger(c.level)||c.level<1||c.level>3))return false;
+ const c=b.command;if(c!==undefined&&(!c||typeof c!=='object'||Array.isArray(c)||Object.keys(c).some(k=>!["level","routes"].includes(k))||!Number.isInteger(c.level)||c.level<1||c.level>5||!validSavedRoutes411(c)))return false;
  const h=b.hydroponics;if(!validRadio40(b.communications)||(l?.level||0)+(h?.level||0)+(b.communications?.level||0)+(c?.level||0)>b.power*5)return false;
  if(h===undefined)return true;
  return !!h&&typeof h==='object'&&!Array.isArray(h)&&Object.keys(h).every(k=>['level','at','buffer'].includes(k))&&Number.isInteger(h.level)&&h.level>=1&&h.level<=5&&h.level<=b.power*5&&Number.isSafeInteger(h.at)&&h.at>=0&&!!h.buffer&&typeof h.buffer==='object'&&!Array.isArray(h.buffer)&&Object.keys(h.buffer).length===3&&HYDRO_KEYS38.every((k,i)=>Number.isSafeInteger(h.buffer[k])&&h.buffer[k]>=0&&h.buffer[k]<=3*HYDRO_DAY38*HYDRO_RATES38[h.level][i]);
@@ -7139,7 +7188,9 @@ function radioPanel40(b){
 const COMMAND_COST41=[
  {level:0,credits:1600,scrap:550,czesci:75,elektronika:70},
  {level:30,credits:3800,scrap:1250,czesci:150,elektronika:150},
- {level:40,credits:7600,scrap:2450,czesci:260,elektronika:280,schematics:2}
+ {level:40,credits:7600,scrap:2450,czesci:260,elektronika:280,schematics:2},
+ {level:45,credits:13000,scrap:4200,czesci:420,elektronika:450,schematics:5},
+ {level:50,credits:22000,scrap:6500,czesci:620,elektronika:680,schematics:10}
 ];
 function commandLevel41(){return validBunkerII38(state.bunkerII)?state.bunkerII.command?.level||0:0;}
 function commandCost41(n){return Object.entries(COMMAND_COST41[n-1]||{}).filter(([k])=>k!=='level');}
@@ -7155,7 +7206,7 @@ function commandUpgrade41(n){
  const old=state.bunkerII,materials=state.materials,stocks=Object.fromEntries(cost.map(([k])=>[k,bunkerPowerStock37(k)]));
  state.materials={...materials};
  for(const [k,v] of cost){if(['czesci','elektronika'].includes(k))state.materials[k]-=v;else state[k]-=v;}
- state.bunkerII={...old,command:{level:n}};
+ state.bunkerII={...old,command:{...old.command,level:n}};
  let ok=false;try{ok=save()===true;}catch{}
  if(!ok){state.bunkerII=old;state.materials=materials;for(const [k] of cost)if(!['czesci','elektronika'].includes(k))state[k]=stocks[k];message='Nie udało się zapisać Centrum dowodzenia. Cofnięto rozbudowę i koszt.';render();return false;}
  message='Centrum dowodzenia · poziom '+n+'/5.';render();return true;
@@ -7163,7 +7214,7 @@ function commandUpgrade41(n){
 let commandOwner41=null,commandLoc41='ruins',commandView41='recon',commandChosen41=[];
 function commandUiSync41(){
  if(commandOwner41!==state){commandOwner41=state;commandLoc41='ruins';commandView41='recon';commandChosen41=[];}
- if(commandLevel41()<3)commandView41='recon';
+ if(commandLevel41()<3||commandView41==='routes'&&commandLevel41()<4)commandView41='recon';
  if(!locations.some(l=>l.id===commandLoc41))commandLoc41=locations[0]?.id||'ruins';
 }
 function commandLimit41(int){return int>=20?4:int>=10?3:2;}
@@ -7217,13 +7268,24 @@ function commandCompare41(){
  }catch{table='<p class="notice">Nie udało się obliczyć zestawów. Sprawdź ich wyposażenie.</p>';}
  return '<div class="b41-content"><h4>Porównanie zapisanych zestawów</h4><p>Inteligencja: '+itemCompareNum(attrs().int)+' · wybrane '+chosen.length+'/'+limit+' dodatkowych zestawów. Wybierz zestawy do porównania z aktualnym wyposażeniem.</p><div class="b41-presets">'+(options||'<p class="muted">Nie masz jeszcze zapisanych zestawów.</p>')+'</div>'+table+'<p class="small muted">Porównanie parametrów PvE z obecnym towarzyszem, bez warunkowych efektów przebiegu walki i dodatkowej ochrony pojazdu na wyprawie. Nie zakłada wyposażenia, nie uruchamia walki i nie gwarantuje zwycięstwa.</p></div>';
 }
+function commandRoutes411(lv){
+ routeUiSync411();const enabled=routeCanRepeat411(),ids=routeDraft411;
+ const saved=state.bunkerII.command.routes||[];
+ return '<div class="b41-content"><h4>Planowanie trasy</h4>'+(!enabled?'<p class="notice">Wymagany Garaż 3/5 i zakończony lub pominięty samouczek.</p>':'')+'<div class="b41-locations">'+locations.map(l=>'<button data-route-add411="'+l.id+'" '+(ids.length>=5||!enabled?'disabled':'')+'>+ '+escape(l.name.split(' — ').pop())+'</button>').join('')+'</div><ol>'+ids.map((id,i)=>'<li>'+escape(locations.find(l=>l.id===id).name)+' · '+travelSeconds(locations.find(l=>l.id===id))+' s <button data-route-remove411="'+i+'">Usuń</button></li>').join('')+'</ol>'+routeSummary411(ids)+'<button class="ashen-graphic-inventory-button" data-route-start411 '+(!enabled||ids.length<2||zone255EquipmentLocked()?'disabled':'')+'>Wyrusz w trasę</button>'+(lv>=5?'<h4>Zapisane trasy ('+saved.length+'/3)</h4>'+saved.map((r,i)=>'<div class="b411-saved"><strong>'+escape(r.name)+'</strong> · '+r.ids.length+' etapów <button data-route-load411="'+i+'">Wczytaj</button> <button data-route-delete411="'+i+'">Usuń</button></div>').join('')+'<button data-route-save411 '+(saved.length>=3||ids.length<2?'disabled':'')+'>Zapisz trasę</button>':'')+'</div>';
+}
+function commandSaveRoutes411(routes){
+ const old=state.bunkerII,owner=state;
+ if(!bunkerHydroContext38()||commandLevel41()!==5||!validSavedRoutes411({level:5,routes}))return false;
+ state.bunkerII={...old,command:{...old.command,routes}};
+ let ok=false;try{ok=save()===true;}catch{}if(!ok){owner.bunkerII=old;message='Nie zapisano tras.';}render();return ok;
+}
 function commandPanel41(b){
  if(!validBunkerII38(state.bunkerII))return '<p class="notice">Najpierw uruchom Elektrownię.</p>';
  const lv=b.command;commandUiSync41();
- let html=lv?'<div class="b41-tabs"><button data-command-view41="recon" aria-pressed="'+(commandView41==='recon')+'">Rozpoznanie</button>'+(lv>=3?'<button data-command-view41="compare" aria-pressed="'+(commandView41==='compare')+'">Porównaj zestawy</button>':'')+'</div>'+(commandView41==='compare'?commandCompare41():commandRecon41(lv)):'';
- if(lv>=3)return html+'<div class="notice">Następny poziom · planowanie tras między lokacjami (w przygotowaniu).</div>';
+ let html=lv?'<div class="b41-tabs"><button data-command-view41="recon" aria-pressed="'+(commandView41==='recon')+'">Rozpoznanie</button>'+(lv>=3?'<button data-command-view41="compare" aria-pressed="'+(commandView41==='compare')+'">Porównaj zestawy</button>':'')+(lv>=4?'<button data-command-view41="routes" aria-pressed="'+(commandView41==='routes')+'">Trasy</button>':'')+'</div>'+(commandView41==='routes'?commandRoutes411(lv):commandView41==='compare'?commandCompare41():commandRecon41(lv)):'';
+ if(lv>=5)return html;
  const n=lv+1,cfg=COMMAND_COST41[lv],cost=commandCost41(n);
- return html+'<div class="b37-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Centrum dowodzenia')+' · '+n+'/5</h4><p>Moc: '+lv+' → '+n+' · wolne: '+b.free+'</p><p>'+['Rozpoznanie możliwych przeciwników','Szczegółowe parametry przeciwników','Porównanie zapisanych zestawów · limit zależny od Inteligencji'][lv]+'</p>'+(cfg.level?'<p>Poziom postaci: '+state.level+' / '+cfg.level+'</p>':'')+'<div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v.toLocaleString('pl-PL')+' / '+(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')+'</strong></div>').join('')+'<button class="b37-build" data-command-build41="'+n+'" '+(commandAllowed41(n)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+n:'Zbuduj Centrum dowodzenia')+'</button></div>';
+ return html+'<div class="b37-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Centrum dowodzenia')+' · '+n+'/5</h4><p>Moc: '+lv+' → '+n+' · wolne: '+b.free+'</p><p>'+['Rozpoznanie możliwych przeciwników','Szczegółowe parametry przeciwników','Porównanie zapisanych zestawów · limit zależny od Inteligencji','Planowanie tras między lokacjami · Garaż 3/5','Zapisywanie do 3 tras'][lv]+'</p>'+(cfg.level?'<p>Poziom postaci: '+state.level+' / '+cfg.level+'</p>':'')+'<div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v.toLocaleString('pl-PL')+' / '+(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')+'</strong></div>').join('')+'<button class="b37-build" data-command-build41="'+n+'" '+(commandAllowed41(n)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+n:'Zbuduj Centrum dowodzenia')+'</button></div>';
 }
 
 function bunkerIIStatus37(){
@@ -7328,6 +7390,7 @@ function validImport(raw){
  }
  if(raw.materials!==undefined){if(!raw.materials||typeof raw.materials!=='object'||Array.isArray(raw.materials))throw Error('Nieprawidłowe materiały.');for(const v of Object.values(raw.materials)){if(!Number.isFinite(v)||v<0||v>1e12)throw Error('Nieprawidłowe ilości materiałów.');}}
  if(raw.hideout!==undefined&&(!raw.hideout||typeof raw.hideout!=='object'||Array.isArray(raw.hideout)))throw Error('Nieprawidłowe dane kryjówki.');
+ if(raw.mission?.route411!==undefined&&!validMissionRoute411(raw.mission))throw Error('Nieprawidłowa trasa wyprawy.');
  if(raw.bunkerII!==undefined&&!validBunkerII38(raw.bunkerII))throw Error('Nieprawidłowe dane poziomu II kryjówki.');
  if(raw.artifactDiscoveries39!==undefined&&!validLabDiscoveries39(raw.artifactDiscoveries39))throw Error('Nieprawidłowy katalog odkryć.');
  const json=JSON.stringify(raw);if(json.length>5*1024*1024)throw Error('Plik zapisu jest zbyt duży.');
@@ -8192,10 +8255,22 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(b.hasAttribute('data-bunker-upcoming-select')){if(page==='bunker'&&activeBunkerFloor===2&&bunkerUpcomingSelect282(b.dataset.bunkerUpcomingSelect)){render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});}return}
  if(b.hasAttribute('data-hydro-upgrade38')){bunkerHydroUpgrade38(Number(b.getAttribute('data-hydro-upgrade38')));return}
  if(b.hasAttribute('data-hydro-collect38')){bunkerHydroCollect38();return}
+ if(b.hasAttribute('data-route-count411')){routeUiSync411();const [id,n]=b.dataset.routeCount411.split(':');if(routeCanRepeat411()&&!state.mission&&locations.some(l=>l.id===id)&&[1,2,3,4,5].includes(Number(n))){routeCounts411[id]=Number(n);render()}return}
+ if(b.hasAttribute('data-route-add411')||b.hasAttribute('data-route-remove411')||b.hasAttribute('data-route-start411')||b.hasAttribute('data-route-save411')||b.hasAttribute('data-route-load411')||b.hasAttribute('data-route-delete411')){
+  if(!bunkerHydroContext38()||commandLevel41()<4)return;routeUiSync411();
+  if(b.hasAttribute('data-route-add411')&&routeCanRepeat411()&&routeDraft411.length<5&&locations.some(l=>l.id===b.dataset.routeAdd411))routeDraft411.push(b.dataset.routeAdd411);
+  else if(b.hasAttribute('data-route-remove411')){const i=Number(b.dataset.routeRemove411);if(Number.isInteger(i)&&i>=0&&i<routeDraft411.length)routeDraft411.splice(i,1);}
+  else if(b.hasAttribute('data-route-start411')){missionStart411(routeDraft411);return;}
+  else if(commandLevel41()===5){const r=state.bunkerII.command.routes||[];
+   if(b.hasAttribute('data-route-save411')&&r.length<3&&validRouteIds411(routeDraft411)){const name=prompt('Nazwa trasy (maks. 32 znaki)');if(name?.trim()&&name.trim().length<=32)commandSaveRoutes411([...r,{name:name.trim(),ids:[...routeDraft411]}]);return;}
+   if(b.hasAttribute('data-route-load411')&&r[Number(b.dataset.routeLoad411)])routeDraft411=[...r[Number(b.dataset.routeLoad411)].ids];
+   if(b.hasAttribute('data-route-delete411')&&r[Number(b.dataset.routeDelete411)]&&confirm('Usunąć zapisaną trasę?')){commandSaveRoutes411(r.filter((_,i)=>i!==Number(b.dataset.routeDelete411)));return;}
+  }render();return;
+ }
  if(b.hasAttribute('data-command-build41')){commandUpgrade41(Number(b.dataset.commandBuild41));return}
- if(b.hasAttribute('data-command-open41')){if(!commandLevel41())return;bunkerTestExit30();activeBunkerFloor=2;bunkerUpcomingSelect282('command');commandUiSync41();commandView41='recon';setPage('bunker');render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});return}
+ if(b.hasAttribute('data-command-open41')){if(!commandLevel41())return;bunkerTestExit30();activeBunkerFloor=2;bunkerUpcomingSelect282('command');commandUiSync41();commandView41=commandLevel41()>=4?'routes':'recon';setPage('bunker');render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});return}
  if(b.hasAttribute('data-command-missions41')){if(!bunkerHydroContext38()||!commandLevel41())return;setPage('missions');render();return}
- if(b.hasAttribute('data-command-view41')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();const v=b.dataset.commandView41;if(v==='recon'||v==='compare'&&commandLevel41()>=3){commandView41=v;render()}return}
+ if(b.hasAttribute('data-command-view41')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();const v=b.dataset.commandView41;if(v==='recon'||v==='compare'&&commandLevel41()>=3||v==='routes'&&commandLevel41()>=4){commandView41=v;render()}return}
  if(b.hasAttribute('data-command-loc41')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();const id=b.dataset.commandLoc41;if(locations.some(l=>l.id===id)){commandLoc41=id;render()}return}
  if(b.hasAttribute('data-command-preset41')){commandSelect41(Number(b.dataset.commandPreset41));return}
  if(b.hasAttribute('data-radio-open40')){if(!radioLevel40())return;bunkerTestExit30();activeBunkerFloor=2;bunkerUpcomingSelect282('communications');setPage('bunker');render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});return}
@@ -8217,7 +8292,7 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
  if(page==='clans')void window.ASHEN_CLANS?.refresh?.();
  if(page==='messages'||page==='pvp')void window.ASHEN_ONLINE?.refresh?.();
  if(page==='players')void window.ASHEN_PLAYERS?.refresh?.();
- return}if(b.dataset.action==='story-archive-open'){if(!state.storyIntroSeen)return;ashenComicFirstShownAt=0;ashenChronicleComicStep=0;render();return}if(b.dataset.action==='story-archive-next'){if(ashenChronicleComicStep!==null&&ashenComicFirstShownAt&&Date.now()-ashenComicFirstShownAt>=ASHEN_COMIC_MIN_READ_MS){ashenChronicleComicStep=1;render()}return}if(b.dataset.action==='story-archive-close'){ashenChronicleComicStep=null;render();return}if(b.dataset.action==='story-intro-prev'){if(!state.created||state.storyIntroSeen&&ashenChronicleComicStep===null)return;if(ashenChronicleComicStep!==null)ashenChronicleComicStep=0;else{state.storyIntroStep=0;save()}render();return}if(b.dataset.action==='story-intro-next'){if(!state.created||state.storyIntroSeen||!state.storyOrigin||Number(state.storyIntroStep)!==0||!ashenComicFirstShownAt||Date.now()-ashenComicFirstShownAt<ASHEN_COMIC_MIN_READ_MS)return;state.storyIntroStep=1;save();render();return}if(b.dataset.action==='story-intro-dismiss'){if(!state.created||Number(state.storyIntroStep)!==1)return;state.storyIntroSeen=true;state.storyIntroStep=0;ashenTourDeferred=null;setPage('character');save();render();return}if(b.dataset.action==='create'){let n=$('hero-name')?.value.trim();if(!n||n.length<2||n.length>24){message='Podaj imię od 2 do 24 znaków.';render();return}state.name=n;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(!state.storyOrigin){message='Wybierz pochodzenie postaci.';render();return}state.created=true;state.storyIntroSeen=false;state.storyIntroStep=0;state.tutorial={step:'character',basicFinished:false,fullUnlocked:false,openCombat:false,guides:{}};let bonus=origins[state.origin]?.bonus||{};for(const [k,v] of Object.entries(bonus))state.attrs[k]+=v;message='Witaj na Pustkowiach, '+n+'!';setPage('character');save();render();return}if(b.hasAttribute('data-workshop-help-open')){workshopHelpOpen=true;render();return}if(b.hasAttribute('data-workshop-help-close')){workshopHelpOpen=false;render();return}if(b.hasAttribute('data-workshop-bunker')){activeBunkerFloor=1;activeBunkerRoom='workshop';bunkerPreviewReset28();setPage('bunker');render();return}if(b.dataset.workshopSelect){workshopUid=b.dataset.workshopSelect;if(page==='workshop'){workshopApplyFilters();}else{workshopFilter={query:'',category:'all',rarity:'all',upgrade:'all',equipped:'all',afford:'all'};setPage('workshop');render();}return}if(b.dataset.workshopUpgrade){applyUpgrade(b.dataset.workshopUpgrade,b.dataset.workshopTarget??null);return}if(b.dataset.action==='workshop-test'){grantWorkshopTest();return}if(b.dataset.action==='faction-test-pack'){grantFactionTestPack();return}if(b.dataset.attr){showAttributeConfirm(b.dataset.attr);return}if(b.dataset.mission){let l=locations.find(x=>x.id===b.dataset.mission);if(!l||state.mission)return;if(state.tutorial?.step==='mission'&&l.id!=='ruins')return;/* Testy: energia nie jest zużywana */if(tutorialActive()&&!state.tutorial.firstMissionStarted){state.tutorial.firstMissionStarted=true;state.tutorial.step='waiting';ashenTourDeferred=null;}state.missionOutcomePending=false;state.mission={id:l.id,started:Date.now(),durationMs:travelSeconds(l)*1000,ends:Date.now()+travelSeconds(l)*1000,exploration:explorationStats(),equipmentSnapshot:zone255MissionSnapshot()};message='';save();render();if(b.hasAttribute('data-mission-repeat'))document.querySelector('.mission-active-strip')?.scrollIntoView({block:'center'});return}if(b.dataset.lock){const inst=instance(b.dataset.lock);if(inst){inst.locked=!inst.locked;message=inst.locked?'Przedmiot zabezpieczony.':'Zdjęto zabezpieczenie.';save();render()}return}
+ return}if(b.dataset.action==='story-archive-open'){if(!state.storyIntroSeen)return;ashenComicFirstShownAt=0;ashenChronicleComicStep=0;render();return}if(b.dataset.action==='story-archive-next'){if(ashenChronicleComicStep!==null&&ashenComicFirstShownAt&&Date.now()-ashenComicFirstShownAt>=ASHEN_COMIC_MIN_READ_MS){ashenChronicleComicStep=1;render()}return}if(b.dataset.action==='story-archive-close'){ashenChronicleComicStep=null;render();return}if(b.dataset.action==='story-intro-prev'){if(!state.created||state.storyIntroSeen&&ashenChronicleComicStep===null)return;if(ashenChronicleComicStep!==null)ashenChronicleComicStep=0;else{state.storyIntroStep=0;save()}render();return}if(b.dataset.action==='story-intro-next'){if(!state.created||state.storyIntroSeen||!state.storyOrigin||Number(state.storyIntroStep)!==0||!ashenComicFirstShownAt||Date.now()-ashenComicFirstShownAt<ASHEN_COMIC_MIN_READ_MS)return;state.storyIntroStep=1;save();render();return}if(b.dataset.action==='story-intro-dismiss'){if(!state.created||Number(state.storyIntroStep)!==1)return;state.storyIntroSeen=true;state.storyIntroStep=0;ashenTourDeferred=null;setPage('character');save();render();return}if(b.dataset.action==='create'){let n=$('hero-name')?.value.trim();if(!n||n.length<2||n.length>24){message='Podaj imię od 2 do 24 znaków.';render();return}state.name=n;state.gender=normalizeGender(state.gender);state.origin=normalizeOrigin(state.origin);state.storyOrigin=normalizeStoryOrigin(state.storyOrigin);if(!state.storyOrigin){message='Wybierz pochodzenie postaci.';render();return}state.created=true;state.storyIntroSeen=false;state.storyIntroStep=0;state.tutorial={step:'character',basicFinished:false,fullUnlocked:false,openCombat:false,guides:{}};let bonus=origins[state.origin]?.bonus||{};for(const [k,v] of Object.entries(bonus))state.attrs[k]+=v;message='Witaj na Pustkowiach, '+n+'!';setPage('character');save();render();return}if(b.hasAttribute('data-workshop-help-open')){workshopHelpOpen=true;render();return}if(b.hasAttribute('data-workshop-help-close')){workshopHelpOpen=false;render();return}if(b.hasAttribute('data-workshop-bunker')){activeBunkerFloor=1;activeBunkerRoom='workshop';bunkerPreviewReset28();setPage('bunker');render();return}if(b.dataset.workshopSelect){workshopUid=b.dataset.workshopSelect;if(page==='workshop'){workshopApplyFilters();}else{workshopFilter={query:'',category:'all',rarity:'all',upgrade:'all',equipped:'all',afford:'all'};setPage('workshop');render();}return}if(b.dataset.workshopUpgrade){applyUpgrade(b.dataset.workshopUpgrade,b.dataset.workshopTarget??null);return}if(b.dataset.action==='workshop-test'){grantWorkshopTest();return}if(b.dataset.action==='faction-test-pack'){grantFactionTestPack();return}if(b.dataset.attr){showAttributeConfirm(b.dataset.attr);return}if(b.dataset.mission){routeUiSync411();const n=b.hasAttribute('data-mission-repeat')||!routeCanRepeat411()?1:routeCounts411[b.dataset.mission]||1;if(missionStart411(Array(n).fill(b.dataset.mission))&&b.hasAttribute('data-mission-repeat'))document.querySelector('.mission-active-strip')?.scrollIntoView({block:'center'});return}if(b.dataset.lock){const inst=instance(b.dataset.lock);if(inst){inst.locked=!inst.locked;message=inst.locked?'Przedmiot zabezpieczony.':'Zdjęto zabezpieczenie.';save();render()}return}
 
 
 
@@ -8410,7 +8485,7 @@ document.addEventListener('keydown',event=>{
  document.querySelectorAll('.ashen-preset-tile').forEach(el=>{el.classList.remove('is-open');el.querySelector('.ashen-preset-trigger')?.setAttribute('aria-expanded','false')});
  document.querySelectorAll('.ashen-preset-trigger')[index]?.focus({preventScroll:true});
 });
-document.addEventListener('click',act);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&arenaReportOpen!==null){arenaReportOpen=null;render();showStoryPending()} });if(!state.created)setPage('character');render();setInterval(()=>{bunkerHydroRefresh38();updateZoneResonator();let prev=state.mission?.id;sync();if(prev&&!state.mission){if(page!=='missions')message='Wyprawa zakończona. Raport i znaleziska czekają w zakładce Wyprawy.';render();}else{let c=$('countdown');if(c&&state.mission)c.textContent=Math.max(0,Math.ceil((state.mission.ends-Date.now())/1000))+' s';let f=$('mission-progress-fill');if(f&&state.mission){const loc=locations.find(l=>l.id===state.mission.id)||locations[0];const duration=state.mission.durationMs||travelSeconds(loc)*1000;f.style.width=Math.max(0,Math.min(100,100*(1-(state.mission.ends-Date.now())/duration)))+'%'}}},1000);
+document.addEventListener('click',act);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&arenaReportOpen!==null){arenaReportOpen=null;render();showStoryPending()} });if(!state.created)setPage('character');render();setInterval(()=>{bunkerHydroRefresh38();updateZoneResonator();let prev=state.mission?.id;sync();if(prev&&!state.mission){if(page!=='missions')message='Wyprawa zakończona. Raport i znaleziska czekają w zakładce Wyprawy.';render();}else{let c=$('countdown');if(c&&state.mission)c.textContent=Math.max(0,Math.ceil((state.mission.ends-Date.now())/1000))+' s';let stage=$('mission-stage411');if(stage&&state.mission)stage.textContent=missionStageLabel411(state.mission);let f=$('mission-progress-fill');if(f&&state.mission){const loc=locations.find(l=>l.id===state.mission.id)||locations[0];const duration=state.mission.durationMs||travelSeconds(loc)*1000;f.style.width=Math.max(0,Math.min(100,100*(1-(state.mission.ends-Date.now())/duration)))+'%'}}},1000);
 // Build 281 V60: actual tooltip dimensions, viewport-aware vertical placement,
 // and touch/focus parity. Only presentation changes; no state/save mutations.
 function positionPremiumTooltip(target){
