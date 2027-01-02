@@ -140,3 +140,6 @@
 .b48-route-runs li{padding-right:4px}
 .b48-route-runs li>span{display:inline-block;margin-right:8px}
 .b48-route-runs button{padding:4px 10px;min-width:32px}
+
+/* V52: wyraźnie oddzielone obszary porównania. */
+.b41-table .b52-compare-group th{background:#192326;color:#e9c38b;font-weight:700;border-bottom:1px solid #6f6045;padding:9px 10px;}

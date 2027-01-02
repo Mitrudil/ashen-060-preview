@@ -3607,7 +3607,7 @@ function reportStory(r){return r.story||'Wśród ruin doszło do nieoczekiwanego
 function resolveMissionStage411(m){
  let loc=locations.find(x=>x.id===m.id),enemy=loc.enemies[rand(0,loc.enemies.length-1)],result=fight(enemy,{expedition:true,combat060:true}),xp=result.won?rand(...loc.xp):Math.min(10,Math.ceil(loc.xp[0]*.15)),scrap=result.won?rand(...loc.scrap):0;
  const spec=vehicleMissionSpec51(m);
- xp=Math.ceil(xp*(1+0.03*(roomLevel('bedroom')-1))*(companionId()==='raven'?1+petPower('raven')/100:1)*(1+(result.won?vehicleEffect51(spec,'xpPct'):0)/100));scrap=Math.ceil(scrap*(companionId()==='cat'?1+petPower('cat')/100:1)*(1+activeVehicleModule('cargo')*.05)*(1+(result.won?vehicleEffect51(spec,'scrapPct'):0)/100));state.xp+=xp;state.scrap+=scrap;state.battles++;if(result.won)state.wins++;
+ const factors=missionRewardFactors52(spec,result.won);xp=missionRewardAmount52(xp,factors.xp);scrap=missionRewardAmount52(scrap,factors.scrap);state.xp+=xp;state.scrap+=scrap;state.battles++;if(result.won)state.wins++;
   // Porażka: bez przedmiotów wyposażenia; niezależne zapasy mogą nadal zostać odnalezione.
   const snapshot=m.exploration||explorationStats();
   const anomaly=result.won?rollAnomaly(loc,snapshot):null;
@@ -3660,6 +3660,12 @@ function resolveMissionStage411(m){
  const radio40=radioResolve40(m,result.won);
  let levels=levelUp();const story=storyForExpedition(loc.id);return { ...(spec?{transport51:{name:spec.name,label:spec.label}}:{}),...(radio40?{radio40}:{}),...(m.operation47?{operation47:{...m.operation47}}:{}),equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date(m.ends).toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels};
 }
+// V52: te same czynniki w rzeczywistym rozliczeniu i podglądzie, bez zmiany kolejności mnożenia.
+function missionRewardFactors52(spec,won=true){
+ return {xp:[1+0.03*(roomLevel('bedroom')-1),companionId()==='raven'?1+petPower('raven')/100:1,1+(won?vehicleEffect51(spec,'xpPct'):0)/100],
+  scrap:[companionId()==='cat'?1+petPower('cat')/100:1,1+activeVehicleModule('cargo')*.05,1+(won?vehicleEffect51(spec,'scrapPct'):0)/100]};
+}
+function missionRewardAmount52(base,factors){return Math.ceil(factors.reduce((v,k)=>v*k,base));}
 function aggregateMission411(m,stages){
  const sum=k=>stages.reduce((n,r)=>n+(Number(r[k])||0),0);
  const merge=k=>{const out={};for(const r of stages)for(const [id,v] of Object.entries(r[k]||{}))out[id]=(out[id]||0)+v;return out;};
@@ -5042,7 +5048,7 @@ function itemCompareSnapshot(equip,options={}){
   state.equip=equip;
   const combat=pveCombatSummary(options),{attributes,defense}=combat;
   const sets=setEngineEffects(),luck=luckBreakdown().total;
-  return {attributes,defense,combat,sets,luck};
+  return {attributes,defense,combat,sets,luck,...(options.expedition52?{expedition:commandExpeditionMetrics52()}: {})};
  }finally{state.equip=original;}
 }
 function itemCompareNum(value){return Number.isInteger(value)?String(value):Number(value).toLocaleString('pl-PL',{maximumFractionDigits:1});}
@@ -7517,12 +7523,18 @@ function commandOperations47(lv){
  const blocked=zone255EquipmentLocked()||tutorialActive();
  return '<section class="b41-content b46-recon"><header class="b46-recon-head"><div><h3>Operacje poszukiwawcze</h3><span class="muted">Ukierunkuj poszukiwanie wyposażenia</span></div><details class="b46-recon-help"><summary aria-label="Zasady operacji poszukiwawczych">i</summary><div>Operacja trwa o 50% dłużej (czas zaokrąglony w górę). Wybrana grupa ma większą wagę w losowaniu każdego przedmiotu: ×2 na poziomie 1, ×3 od poziomu 2. Pozostałe przedmioty nadal mogą wypaść. Jakość, afiksy, liczba łupów i zasady walk pozostają takie jak na zwykłej wyprawie. Bez dodatkowych opłat; docelowo standardowy koszt energii. Wybór obowiązuje do końca operacji.</div></details></header><div class="b46-location-grid">'+locations.map(l=>commandLocationCard46(l,'data-command-loc41="'+l.id+'"',l.id===loc.id)).join('')+'</div><div class="b46-recon-detail"><h4>Poszukiwane wyposażenie</h4><p class="small muted">Szansa na grupę przy każdym łupie: zwykła wyprawa → operacja</p><div class="b47-targets">'+['weapon','armor','accessory'].map(group=>{const t={group,tier};return '<button type="button" class="b47-target" data-operation-group47="'+group+'" aria-pressed="'+(group===commandGroup47)+'"><strong>'+operationLabel47(group)+'</strong><span>'+percent(operationChance47(pool,{...t,tier:0},item))+' → '+percent(operationChance47(pool,t,item))+'</span></button>';}).join('')+'</div><div class="b46-recon-title"><h4>'+escape(loc.name.split(' — ').pop())+'</h4><div class="b46-recon-metrics"><span>Czas zwykły <strong>'+travelSeconds(loc)+' s</strong></span><span>Czas operacji <strong>'+operationDuration47(travelSeconds(loc))/1000+' s</strong></span></div></div><p class="small muted">Czas +50% (zaokrąglony w górę) · zwykłe szanse jakości · brak gwarancji konkretnego łupu.</p><div class="b46-recon-footer">'+(blocked?'<span class="muted small">Zakończ bieżącą aktywność lub samouczek.</span>':'')+'<button class="ashen-graphic-inventory-button" data-operation-start47 '+(blocked?'disabled':'')+'>Rozpocznij operację</button></div></div></section>';
 }
+// V52: projekcja zwykłej wyprawy dla tymczasowej konfiguracji; nie czyta trwającej migawki.
+function commandExpeditionMetrics52(){
+ const spec=vehicleSpecialization51(),stats=explorationStats(true),factors=missionRewardFactors52(spec,true);
+ return {specialization:spec?spec.scope+' · '+spec.label:'—',luck:stats.luck,explore:stats.chance,
+  timeReduction:(1-vehicleTimeFactor())*100,times:locations.map(l=>travelSeconds(l)),
+  scrapBonus:(factors.scrap.reduce((v,k)=>v*k,1)-1)*100,xpBonus:(factors.xp.reduce((v,k)=>v*k,1)-1)*100,
+  expeditionArmor:activeVehicleModule('armor')*2};
+}
 function commandMetrics41(equip,config=equipmentPresetSupport50(null)){
- // Use the same pure preview as the existing inventory comparison. It restores the
- // original equipment reference synchronously even if the calculator throws.
- const x=equipmentPresetWithSupport50(config,()=>itemCompareSnapshot(equip,{arena51:true})),c=x.combat;
- const spec=vehicleSpecialization51(config.vehicle);
- return {companion:presetSupportLabel50(config,'companion'),vehicle:presetSupportLabel50(config,'vehicle'),hp:c.hp,armor:c.armor,dodge:c.dodge,accuracy:c.accuracy,crit:c.crit,attacks:c.attacks,low:c.range.low,high:c.range.high,luck:x.luck+vehicleEffect51(spec,'luck'),int:x.attributes.int,sets:x.sets.active.map(s=>s.name)};
+ // Podgląd w jednym zakresie tymczasowych wyborów, przywracanych także przy wyjątku.
+ const x=equipmentPresetWithSupport50(config,()=>itemCompareSnapshot(equip,{arena51:true,expedition52:true})),c=x.combat;
+ return {companion:presetSupportLabel50(config,'companion'),vehicle:presetSupportLabel50(config,'vehicle'),hp:c.hp,armor:c.armor,dodge:c.dodge,accuracy:c.accuracy,crit:c.crit,attacks:c.attacks,low:c.range.low,high:c.range.high,int:x.attributes.int,sets:x.sets.active.map(s=>s.name),...x.expedition};
 }
 function commandCompare41(){
  const {limit,chosen}=commandSelection41();
@@ -7531,11 +7543,15 @@ function commandCompare41(){
  let table='';
  try{
   const columns=rows.map(r=>({...r,m:commandMetrics41(r.equip,r.config)}));
-  const labels=[['Towarzysz','companion'],['Transport','vehicle'],['PŻ','hp'],['Pancerz','armor'],['Unik','dodge'],['Celność głównej broni','accuracy'],['Szansa krytyka głównej broni','crit'],['Ataki na rundę','attacks'],['Obrażenia na rundę (przed pancerzem)','range'],['Szczęście','luck'],['Inteligencja','int'],['Aktywne zestawy','sets']];
-  const f=(m,k)=>k==='companion'||k==='vehicle'?m[k]:k==='range'?m.low+'–'+m.high:k==='sets'?m.sets.join(', ')||'—':itemCompareNum(m[k])+(k==='crit'?'%':'');
-  table='<div class="b41-table-wrap"><table class="b41-table"><thead><tr><th>Parametr</th>'+columns.map(c=>'<th>'+escape(c.name)+'</th>').join('')+'</tr></thead><tbody>'+labels.map(([label,k])=>'<tr><th>'+label+'</th>'+columns.map(c=>'<td>'+escape(f(c.m,k))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  const groups=[
+   ['Konfiguracja',[['Towarzysz','companion'],['Transport','vehicle'],['Specjalizacja transportu','specialization'],['Inteligencja','int'],['Aktywne zestawy','sets']]],
+   ['Wyprawy Pustkowi',[['Szczęście','luck'],['Szansa eksploracji','explore'],['Skrócenie czasu','timeReduction'],['Czas wypraw (bliska / średnia / daleka)','times'],['Premia do złomu','scrapBonus'],['Premia do PD','xpBonus'],['Pancerz z modułu pojazdu','expeditionArmor']]],
+   ['Starcia',[['PŻ','hp'],['Pancerz','armor'],['Unik','dodge'],['Celność głównej broni','accuracy'],['Szansa krytyka głównej broni','crit'],['Ataki na rundę','attacks'],['Obrażenia na rundę (przed pancerzem)','range']]]];
+  const pct=['crit','explore','timeReduction','scrapBonus','xpBonus'];
+  const f=(m,k)=>['companion','vehicle','specialization'].includes(k)?m[k]:k==='range'?m.low+'–'+m.high:k==='sets'?m.sets.join(', ')||'—':k==='times'?m.times.map(t=>t>=60?Math.floor(t/60)+' min '+t%60+' s':t+' s').join(' / '):(['scrapBonus','xpBonus','expeditionArmor'].includes(k)&&m[k]>0?'+':'')+itemCompareNum(m[k])+(pct.includes(k)?'%':'');
+  table='<div class="b41-table-wrap"><table class="b41-table"><thead><tr><th scope="col">Parametr</th>'+columns.map(c=>'<th scope="col">'+escape(c.name)+'</th>').join('')+'</tr></thead>'+groups.map(([group,labels])=>'<tbody><tr class="b52-compare-group"><th scope="rowgroup" colspan="'+(columns.length+1)+'">'+escape(group)+'</th></tr>'+labels.map(([label,k])=>'<tr><th scope="row">'+escape(label)+'</th>'+columns.map(c=>'<td>'+escape(f(c.m,k))+'</td>').join('')+'</tr>').join('')+'</tbody>').join('')+'</table></div>';
  }catch{table='<p class="notice">Nie udało się obliczyć zestawów. Sprawdź ich wyposażenie.</p>';}
- return '<div class="b41-content"><h4>Porównanie zapisanych zestawów</h4><p>Inteligencja: '+itemCompareNum(attrs().int)+' · wybrane '+chosen.length+'/'+limit+' dodatkowych zestawów. Wybierz zestawy do porównania z aktualnym wyposażeniem.</p><div class="b41-presets">'+(options||'<p class="muted">Nie masz jeszcze zapisanych zestawów.</p>')+'</div>'+table+'<p class="small muted">Porównanie parametrów Starć i Szczęścia zwykłych wypraw z zapisanym towarzyszem i transportem (nieodblokowane lub niezapisane wybory pozostają aktualnie wybrane), bez warunkowych efektów przebiegu walki i dodatkowej ochrony pojazdu na wyprawie. Nie zakłada wyposażenia, nie uruchamia walki i nie gwarantuje zwycięstwa.</p></div>';
+ return '<div class="b41-content"><h4>Porównanie zapisanych zestawów</h4><p>Inteligencja: '+itemCompareNum(attrs().int)+' · wybrane '+chosen.length+'/'+limit+' dodatkowych zestawów.</p><div class="b41-presets">'+(options||'<p class="muted">Nie masz jeszcze zapisanych zestawów.</p>')+'</div>'+table+'<p class="small muted">Wyprawy: szansa przed zjawiskiem Rezonansu, premie do bazowych nagród po zwycięstwie przed zaokrągleniem (uwzględniają towarzysza, specjalizację i ładowność oraz Sypialnię dla PD). Starcia: stałe parametry, bez warunkowych efektów walki. Nieodblokowane lub niezapisane wybory pozostają aktualne. Podgląd nie zakłada wyposażenia i nie uruchamia walki.</p></div>';
 }
 function commandRoutes411(lv){
  routeUiSync411();const enabled=routeCanRepeat411()&&lv>=4,ids=routeDraft411,max=routeLimit48();

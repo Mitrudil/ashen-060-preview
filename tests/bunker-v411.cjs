@@ -111,3 +111,10 @@ ctx.state.vehicle='van';ctx.state.vehicleUpgrades.van=1;
 assert(api.start(['ruins'],'weapon'));assert.equal(ctx.state.mission.exploration.vehicleStage511,1);
 now=ctx.state.mission.ends+1;resultSeq=[true];api.finish();assert.equal(ctx.state.reports[0].xp,23);
 console.log('PASS V51.1: actual mission start freezes stage through route and operation.');
+// V52: reward arithmetic remains identical, including fractional intermediate values.
+for(const base of [0,1,7,10,20,99,150,241])for(const bedroom of [1,3,5])for(const pet of [0,7.3,18.127])for(const stage of [0,1,2]){
+ const xp=[1+.03*(bedroom-1),1+pet/100,1+[5,12,20][stage]/100],scrap=[1+pet/100,1+stage*.05,1+[10,20,30][stage]/100];
+ assert.equal(ctx.missionRewardAmount52(base,xp),Math.ceil(base*xp[0]*xp[1]*xp[2]));
+ assert.equal(ctx.missionRewardAmount52(base,scrap),Math.ceil(base*scrap[0]*scrap[1]*scrap[2]));
+}
+console.log('PASS V52: original sequential arithmetic preserved, including fractional bonuses and rounding.');
