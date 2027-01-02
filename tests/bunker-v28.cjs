@@ -126,3 +126,10 @@ if(process.env.B28_FIXTURE){
  a.floor(1);a.open();a.bunkerPreviewAll28(3);a.select('bedroom');
  fs.writeFileSync(process.env.B28_FIXTURE,'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/panel-texture-preview.css"><link rel="stylesheet" href="css/bunker-v28.css"><style>body{margin:0;padding:16px;background:#101517;color:#e0d9c8}main{max-width:1260px;margin:auto}</style><main class="ashen-premium-shell">'+a.bunker()+'</main>');
 }
+
+// V50.1: real panel and simulated room progression are visibly distinct.
+a.exit();a.floor(1);a.select('sanctuary');assert(a.bunker().includes('Zapisywanie towarzysza w zestawach · od poziomu 3/5'));
+a.select('garage');assert(a.bunker().includes('Zapisywanie pojazdu w zestawach · od poziomu 3/5'));
+a.open();a.bunkerPreviewAll28(5);assert(a.bunker().includes('W podglądzie: Zapisywanie pojazdu w zestawach · odblokowane'));assert.equal(a.roomLevel('garage'),1);a.exit();
+ctx.state.rooms.garage=3;assert(a.bunker().includes('Zapisywanie pojazdu w zestawach · odblokowane'));
+console.log('PASS V50.1: room upgrade status, simulated versus real unlock.');

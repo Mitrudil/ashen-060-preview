@@ -8,3 +8,6 @@
 .ashen-preset-popover .p50-art img,.ashen-preset-popover .p50-art .ashen-companion-art-file{display:block;width:100%;height:100%;object-fit:contain}
 .ashen-preset-popover .p50-art .ashen-pet-art-placeholder{display:none}
 @media(max-width:480px){.ashen-preset-popover .p50-support{grid-template-columns:1fr}}
+/* V50.1 – room progression gates */
+.ashen-preset-popover .p50-support-row.p501-locked{background:#12191b;border-color:#424944}
+.ashen-preset-popover .p50-support-row.p501-locked strong{color:#a7aaa2}

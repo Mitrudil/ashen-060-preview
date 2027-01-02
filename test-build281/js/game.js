@@ -452,6 +452,11 @@ const ROOM_BONUSES={
  infirmary:['Standardowe maksymalne PŻ','+2,5% maksymalnych PŻ','+5% maksymalnych PŻ','+7,5% maksymalnych PŻ','+10% maksymalnych PŻ']
 };
 const roomBonusText=id=>ROOM_BONUSES[id]?.[roomLevel(id)-1]||'Brak premii';
+function roomPresetFeature501(id,level,simulation=false){
+ const name=id==='sanctuary'?'Zapisywanie towarzysza w zestawach':id==='garage'?'Zapisywanie pojazdu w zestawach':'';
+ if(!name)return '';
+ return '<p class="small '+(level>=3?'good':'muted')+'">'+(simulation?'W podglądzie: ':'')+name+' · '+(level>=3?'odblokowane':'od poziomu 3/5')+'</p>';
+}
 function roomUpgrade(id){
  if(!Object.prototype.hasOwnProperty.call(ROOM_COSTS,id))return;
  if(page==='bunker'&&(activeBunkerFloor===2||bunkerTestActive30()||bunkerPreviewActive28()))return;
@@ -461,7 +466,7 @@ function roomUpgrade(id){
  if(state.level<cfg.level){message='Rozbudowa wymaga poziomu postaci '+cfg.level+'.';render();return}
  if(state.credits<cfg.credits||state.scrap<cfg.scrap||getStock(cfg.mat)<cfg.qty){message='Brakuje materiałów na rozbudowę pomieszczenia.';render();return}
  const text=`${cfg.credits} kredytów, ${cfg.scrap} złomu, ${cfg.qty} × ${materialLabels[cfg.mat]}`;
- if(!confirm(`Rozbudować ${BUNKER_ROOMS[id].name} do poziomu ${current+1}?\nKoszt: ${text}\nNowa funkcja: ${ROOM_BONUSES[id][current]}`))return;
+ if(!confirm(`Rozbudować ${BUNKER_ROOMS[id].name} do poziomu ${current+1}?\nKoszt: ${text}\nNowa funkcja: ${ROOM_BONUSES[id][current]}${current===2&&id==='sanctuary'?' · Zapisywanie towarzysza w zestawach':current===2&&id==='garage'?' · Zapisywanie pojazdu w zestawach':''}`))return;
  if(state.level<cfg.level||state.credits<cfg.credits||state.scrap<cfg.scrap||getStock(cfg.mat)<cfg.qty)return;
  state.credits-=cfg.credits;state.scrap-=cfg.scrap;state.materials[cfg.mat]-=cfg.qty;state.rooms[id]=current+1;state.roomUnlocked[id]=Math.max(state.roomUnlocked[id]||1,current+1);
  message='Rozbudowano pomieszczenie: '+BUNKER_ROOMS[id].name+' · poziom '+roomLevel(id)+'.';save();render();
@@ -493,7 +498,7 @@ function roomUpgradePanel(id){
  const cost=cfg?`${cfg.credits} kredytów · ${cfg.scrap} złomu · ${cfg.qty} × ${materialLabels[cfg.mat]}`:'';
  const can=alreadyOwned||(!!cfg&&state.level>=cfg.level&&state.credits>=cfg.credits&&state.scrap>=cfg.scrap&&getStock(cfg.mat)>=cfg.qty);
  const nextBonus=ROOM_BONUSES[id]?.[lvl]||'';
- return `<div class="room-upgrade-panel"><div><span class="tag">ROZWÓJ MODUŁU · ${lvl}/5</span><h3>Rozbudowa: ${BUNKER_ROOMS[id].name}</h3><p class="small muted">Aktywny bonus: <strong>${roomBonusText(id)}</strong></p>${next!==null?`<p class="small muted">Poziom ${next}: ${nextBonus}</p><p class="small muted">${alreadyOwned?`Etap ${next} został wcześniej opłacony — przywrócenie jest bezpłatne.`:`Wymagany poziom postaci: ${cfg.level}<br>Koszt: ${cost}`}</p>`:'<p class="good small">Pomieszczenie rozbudowane do maksimum.</p>'}</div><div class="actions ashen-room-test-actions">${next!==null?`<button class="${can?'primary':''}" data-room-upgrade="${id}" ${can?'':'disabled'}>${alreadyOwned?'Przywróć poziom '+next:state.level<cfg.level?'Od poziomu '+cfg.level:'Rozbuduj do poziomu '+next}</button>`:'<span class="tag">MAKS. POZIOM</span>'}</div></div>`;
+ return `<div class="room-upgrade-panel"><div><span class="tag">ROZWÓJ MODUŁU · ${lvl}/5</span><h3>Rozbudowa: ${BUNKER_ROOMS[id].name}</h3><p class="small muted">Aktywny bonus: <strong>${roomBonusText(id)}</strong></p>${roomPresetFeature501(id,lvl)}${next!==null?`<p class="small muted">Poziom ${next}: ${nextBonus}</p><p class="small muted">${alreadyOwned?`Etap ${next} został wcześniej opłacony — przywrócenie jest bezpłatne.`:`Wymagany poziom postaci: ${cfg.level}<br>Koszt: ${cost}`}</p>`:'<p class="good small">Pomieszczenie rozbudowane do maksimum.</p>'}</div><div class="actions ashen-room-test-actions">${next!==null?`<button class="${can?'primary':''}" data-room-upgrade="${id}" ${can?'':'disabled'}>${alreadyOwned?'Przywróć poziom '+next:state.level<cfg.level?'Od poziomu '+cfg.level:'Rozbuduj do poziomu '+next}</button>`:'<span class="tag">MAKS. POZIOM</span>'}</div></div>`;
 }
 
 const materialKeys=['scrap','tkanina','skora','tworzywo','elektronika','czesci','food','water','medical'];
@@ -4361,7 +4366,7 @@ function companion(){
  const req=active?companionTrainRequirements(selected):null,block=active?companionTrainBlock(selected):'';
  const afford=req&&state.credits>=req.cost.credits&&state.scrap>=req.cost.scrap&&getStock('czesci')>=req.cost.parts;
  const count=companionFilterCount33();
- return section('Towarzysze Pustkowi',`<div class="c33"><div class="c33-header-wrap"><header class="c33-hero c33-frame"><img src="./assets/bunker/rooms/sanctuary-level${level}.webp?v=legowisko-nowa-seria-20261210" alt=""><div><h2>Towarzysze Pustkowi</h2><p>Legowisko ${level}/5 · Premia do siły zdolności <strong>+${fmt17(2.5*(level-1))}%</strong></p></div></header><details class="c33-help"><summary aria-label="Jak rozwijać towarzysza?" title="Jak rozwijać towarzysza?">i</summary><div class="c33-frame c33-help-copy"><h3>Rozwój towarzysza</h3><p>Aktywny towarzysz zdobywa PD za zwycięskie wyprawy i Starcia. Powtórzone Starcie daje 25% PD (minimum 1).</p><p>Każdy kolejny poziom dodaje 1,5% bazowej premii. Poziomy są bez limitu. Trzy treningi uruchamiasz ręcznie.</p><p>Premię zapewnia tylko aktywny towarzysz. Legowisko wzmacnia jego zdolność.</p></div></details></div>
+ return section('Towarzysze Pustkowi',`<div class="c33"><div class="c33-header-wrap"><header class="c33-hero c33-frame"><img src="./assets/bunker/rooms/sanctuary-level${level}.webp?v=legowisko-nowa-seria-20261210" alt=""><div><h2>Towarzysze Pustkowi</h2><p>Legowisko ${level}/5 · Premia do siły zdolności <strong>+${fmt17(2.5*(level-1))}%</strong></p></div></header><details class="c33-help"><summary aria-label="Jak rozwijać towarzysza?" title="Jak rozwijać towarzysza?">i</summary><div class="c33-frame c33-help-copy"><h3>Rozwój towarzysza</h3><p>Aktywny towarzysz zdobywa PD za zwycięskie wyprawy i Starcia. Powtórzone Starcie daje 25% PD (minimum 1).</p><p>Każdy kolejny poziom dodaje 1,5% bazowej premii. Poziomy są bez limitu. Trzy treningi uruchamiasz ręcznie.</p><p>Premię zapewnia tylko aktywny towarzysz. Legowisko wzmacnia jego zdolność. Od poziomu 3/5 pozwala zapisywać towarzysza w zestawach wyposażenia.</p></div></details></div>
  ${blocked?'<p class="notice">Zmiana towarzysza i trening są obecnie zablokowane.</p>':''}
  <section class="c33-active c33-frame">${active?`<button type="button" class="c33-active-image" data-companion-preview="${selected}" aria-label="Powiększ ilustrację i zobacz zdolność">${companionArt(selected)}</button><div class="c33-active-copy"><span class="c33-kicker">Aktywny towarzysz</span><h3>${escape(active.name)}</h3>${petSummary(selected)}${companionScope33(selected)}${companionXpBar33(selected)}${companionTrainingDetails(selected)}${req?`<button type="button" class="primary c33-train-btn" data-companion-upgrade ${blocked||block||!afford?'disabled':''}>Rozwiń trening ${req.step+1}/3</button>`:'<button type="button" data-page="bunker">Zobacz Legowisko</button>'}</div>`:'<div class="c33-no-active"><h3>Brak aktywnego towarzysza</h3><p>Wybierz towarzysza z kolekcji.</p></div>'}</section>
  <div class="c33-collection-head"><h3>Twoja kolekcja</h3><span>Posiadane: ${owned} / ${Object.keys(COMPANIONS).length} gatunków</span></div><div class="c33-filters"><div role="group" aria-label="Filtr towarzyszy">${Object.entries(COMPANION_FILTERS33).map(([id,label])=>`<button type="button" data-companion-filter33="${id}" aria-pressed="${companionFilter33===id}">${label}</button>`).join('')}</div></div>
@@ -4445,7 +4450,7 @@ document.addEventListener('keydown',e=>{
 });
 function transport(){
  const current=vehicleDef(),stage=vehicleStage(),owned=VEHICLES.filter(v=>v.id!=='foot'&&vehicleOwned34(v.id)).length,level=roomLevel('garage'),blocked=zone255EquipmentLocked();
- return section('Pojazdy Pustkowi',`<div class="t34"><div class="t34-header-wrap"><header class="t34-hero t34-frame"><img src="./assets/bunker/rooms/garage-level${level}.webp?v=garaz-nowa-seria-20261210" alt=""><div><h2>Pojazdy Pustkowi</h2><p>Garaż ${level}/5 · Skrócenie czasu wypraw pojazdem <strong>−${fmt17(2.5*(level-1))}%</strong></p></div></header><details class="t34-help"><summary aria-label="Jak działa transport?" title="Jak działa transport?">i</summary><div class="t34-frame t34-help-copy"><h3>Jak działa transport?</h3><p>Możesz zmieniać posiadany pojazd. Zakupione etapy są trwałe i nie można ich obniżyć.</p><p>Premie pojazdu, etapu, Garażu i silnika naliczane są kolejno od pozostałego czasu zwykłej wyprawy, a nie dodawane. Garaż nie wpływa na podróże piesze.</p><p>Moduły zachowują swoje poziomy po zmianie pojazdu. Nie działają w ekspedycjach frakcyjnych.</p></div></details></div>
+ return section('Pojazdy Pustkowi',`<div class="t34"><div class="t34-header-wrap"><header class="t34-hero t34-frame"><img src="./assets/bunker/rooms/garage-level${level}.webp?v=garaz-nowa-seria-20261210" alt=""><div><h2>Pojazdy Pustkowi</h2><p>Garaż ${level}/5 · Skrócenie czasu wypraw pojazdem <strong>−${fmt17(2.5*(level-1))}%</strong></p></div></header><details class="t34-help"><summary aria-label="Jak działa transport?" title="Jak działa transport?">i</summary><div class="t34-frame t34-help-copy"><h3>Jak działa transport?</h3><p>Możesz zmieniać posiadany pojazd. Zakupione etapy są trwałe i nie można ich obniżyć.</p><p>Premie pojazdu, etapu, Garażu i silnika naliczane są kolejno od pozostałego czasu zwykłej wyprawy, a nie dodawane. Garaż nie wpływa na podróże piesze.</p><p>Moduły zachowują swoje poziomy po zmianie pojazdu. Nie działają w ekspedycjach frakcyjnych. Garaż 3/5 odblokowuje zapisywanie pojazdu w zestawach wyposażenia.</p></div></details></div>
  ${blocked?'<p class="notice">Zmiana transportu i ulepszanie są obecnie zablokowane.</p>':''}
  <section class="t34-frame t34-active"><button type="button" class="t34-active-image" data-vehicle-preview="${current.id}" aria-label="Powiększ ilustrację pojazdu">${vehicleArt(current.id,stage)}</button><div class="t34-active-copy"><span class="t34-kicker">${current.id==='foot'?'Aktywny tryb podróży':'Aktywny pojazd'}</span><h3>${escape(current.name)}</h3>${current.id!=='foot'?'<span class="t34-muted">Etap '+(stage+1)+'/3</span>':''}${vehicleStats34(current)}${vehicleBonusSummary341(current)}${vehicleTimes34(current,true)}${vehicleStagePanel34(current,true)}<button type="button" data-transport-garage34>Garaż w Kryjówce</button></div></section>
  ${vehicleModulesPanel()}
@@ -6436,22 +6441,27 @@ function equipmentPresetItemName(inst){
 // V50: zapisujemy wyłącznie identyfikatory, bez kopii poziomów, treningów i modułów.
 function equipmentPresetSupport50(p){
  const has=(k)=>Object.prototype.hasOwnProperty.call(p||{},k);
- const hasCompanion=has('companion'),hasVehicle=has('vehicle');
+ const companionUnlocked=roomLevel('sanctuary')>=3,vehicleUnlocked=roomLevel('garage')>=3;
+ const storedCompanion=has('companion'),storedVehicle=has('vehicle');
+ const hasCompanion=companionUnlocked&&storedCompanion,hasVehicle=vehicleUnlocked&&storedVehicle;
  const companion=hasCompanion?p.companion:companionId(),vehicle=hasVehicle?p.vehicle:vehicleDef().id;
  const petValid=companion===null||typeof companion==='string'&&Object.prototype.hasOwnProperty.call(COMPANIONS,companion)&&isCompanionOwned(companion);
  const vehicleValid=typeof vehicle==='string'&&VEHICLES.some(v=>v.id===vehicle)&&vehicleOwned34(vehicle);
  const error=hasCompanion&&!petValid?'Zapisany towarzysz jest niedostępny.':hasVehicle&&!vehicleValid?'Zapisany pojazd jest niedostępny.':'';
- return {hasCompanion,hasVehicle,companion,vehicle,petValid,vehicleValid,error};
+ return {hasCompanion,hasVehicle,storedCompanion,storedVehicle,companionUnlocked,vehicleUnlocked,companion,vehicle,petValid,vehicleValid,error};
 }
 function presetSupportLabel50(config,key){
  return key==='companion'?(config.companion===null?'Brak towarzysza':config.petValid?COMPANIONS[config.companion].name:'Niedostępny'):(config.vehicleValid?VEHICLES.find(v=>v.id===config.vehicle).name:'Niedostępny');
 }
-function equipmentPresetSupportPreview50(c){
+function equipmentPresetSupportPreview50(c,isSaved=true){
  return '<div class="p50-support">'+['companion','vehicle'].map(key=>{
   const explicit=key==='companion'?c.hasCompanion:c.hasVehicle;
+  const unlocked=key==='companion'?c.companionUnlocked:c.vehicleUnlocked;
+  const stored=key==='companion'?c.storedCompanion:c.storedVehicle;
+  const lockedLabel=key==='companion'?'Legowisko 3/5':'Garaż 3/5';
   const valid=key==='companion'?c.petValid:c.vehicleValid;
   const art=explicit&&valid&&c[key]!==null?(key==='companion'?companionArt(c[key]):vehicleArt(c[key],vehicleStage(c[key]))):'';
-  return '<div class="p50-support-row">'+(art?'<div class="p50-art">'+art+'</div>':'')+'<div><small>'+(key==='companion'?'Towarzysz':'Transport')+'</small><strong>'+escape(explicit?presetSupportLabel50(c,key):'Bez zmiany')+'</strong></div></div>';
+  return '<div class="p50-support-row'+(!unlocked?' p501-locked':'')+'">'+(art?'<div class="p50-art">'+art+'</div>':'')+'<div><small>'+(key==='companion'?'Towarzysz':'Transport')+'</small><strong>'+escape(!unlocked?'🔒 '+lockedLabel:explicit?presetSupportLabel50(c,key):isSaved?'Bez zmiany':'Zapisze aktualny wybór')+'</strong>'+(!unlocked&&stored?'<small>Zapisany wybór zachowany, nieaktywny</small>':'')+'</div></div>';
  }).join('')+'</div>';
 }
 function equipmentPresetCommitSlots50(next){
@@ -6477,7 +6487,7 @@ function equipmentPresetCurrentlyWorn(preset){
 }
 function equipmentPresetPanel(){
  const slots=equipmentPresets();
- return `<section class="panel section ashen-presets-panel ashen-258-presets ashen-v95-preset-frame"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy</h3><details class="preset212-info"><summary aria-label="Jak używać zestawów?">i</summary><p>Zatrzymaj kursor na numerze, aby podejrzeć zestaw w oknie nad ekwipunkiem. Kliknij go lub dotknij, aby przypiąć podgląd i zarządzać zestawem. Wybierz przedmiot, aby zobaczyć jego parametry. Zielony numer oznacza aktywny zestaw. Zapis obejmuje wyposażenie, towarzysza i transport; wczytanie nie cofa ich rozwoju i nie kosztuje zasobów. Starsze zestawy bez tych danych pozostawiają aktualnego towarzysza i pojazd.</p></details></div>
+ return `<section class="panel section ashen-presets-panel ashen-258-presets ashen-v95-preset-frame"><div class="ashen-258-preset-heading"><h3>⚔ Zapisane zestawy</h3><details class="preset212-info"><summary aria-label="Jak używać zestawów?">i</summary><p>Zatrzymaj kursor na numerze, aby podejrzeć zestaw w oknie nad ekwipunkiem. Kliknij go lub dotknij, aby przypiąć podgląd i zarządzać zestawem. Wybierz przedmiot, aby zobaczyć jego parametry. Zielony numer oznacza aktywny zestaw. Zapis obejmuje wyposażenie, od Legowiska 3/5 także towarzysza, a od Garażu 3/5 transport. Wczytanie nie cofa rozwoju i nie kosztuje zasobów. Nieodblokowane lub niezapisane wybory pozostają bez zmiany. Po odblokowaniu nadpisz zestaw, aby zapisać aktualny wybór.</p></details></div>
  <div class="ashen-presets-grid" role="group" aria-label="10 zestawów wyposażenia">${Array.from({length:EQUIPMENT_PRESET_COUNT},(_,i)=>{
  const preset=slots[i],name=preset?.name||`Zestaw ${i+1}`;
  const entries=preset?.equip?Object.entries(preset.equip).filter(([,uid])=>!!uid):[];
@@ -6511,8 +6521,8 @@ function equipmentPresetPanel(){
    <div class="ashen-v90-counter">${preset?`${entries.length} ${entries.length===1?'zapisany przedmiot':entries.length>=2&&entries.length<=4?'zapisane przedmioty':'zapisanych przedmiotów'}`:'Pusty zestaw'} <span class="ashen-v90-legend">Modyfikatory: <b>prefiks</b> / <em>sufiks</em></span></div>
    ${missing?`<p class="bad small">Brak ${missing} przedmiotów — nie można założyć zestawu.</p>`:''}
    ${support.error?`<p class="bad small">${escape(support.error)} Nie można aktywować zestawu.</p>`:''}
-   ${preset?equipmentPresetSupportPreview50(support):''}
-   ${preview?`<div class="ashen-v33-groups">${preview}</div>`:preset?'<p class="small muted">Brak zapisanych przedmiotów.</p>':'<p class="small muted">Zapisz aktualne wyposażenie, towarzysza i transport.</p>'}
+   ${equipmentPresetSupportPreview50(support,!!preset)}
+   ${preview?`<div class="ashen-v33-groups">${preview}</div>`:preset?'<p class="small muted">Brak zapisanych przedmiotów.</p>':'<p class="small muted">Zapisz aktualne wyposażenie i odblokowane wybory.</p>'}
   </div>
  </div>`;
  }).join('')}</div></section>`;
@@ -6541,7 +6551,10 @@ function equipmentPresetSave(i){
  const clean=name.trim();if(!clean||clean.length>32)throw Error('Nazwa zestawu musi mieć od 1 do 32 znaków.');
  if(old&&!confirm(`Nadpisać zapisany zestaw „${old.name}”?`))return;
  const equip={};for(const slot of Object.keys(slotLabels))equip[slot]=state.equip[slot]||null;
- const candidate={name:clean,equip,companion:companionId(),vehicle:vehicleDef().id};
+ const gate=equipmentPresetSupport50(null),candidate={name:clean,equip};
+ // Zachowaj wybory zapisane w V50, jeśli poziom pokoju jeszcze nie pozwala ich używać.
+ if(gate.companionUnlocked)candidate.companion=companionId();else if(old&&Object.hasOwn(old,'companion'))candidate.companion=old.companion;
+ if(gate.vehicleUnlocked)candidate.vehicle=vehicleDef().id;else if(old&&Object.hasOwn(old,'vehicle'))candidate.vehicle=old.vehicle;
  const c=equipmentPresetSupport50(candidate);if(c.error)throw Error(c.error);
  const next=slots.slice();next[i]=candidate;equipmentPresetCommitSlots50(next);message=`Zapisano zestaw: ${clean}.`;ashenPresetOpenIndex=null;render();
 }
@@ -6846,7 +6859,7 @@ function bunkerPreviewPanel28(){
 }
 function bunkerSimDetails28(id){
  const actual=roomLevel(id),level=bunkerViewLevel28(id),cfg=ROOM_COSTS[id]?.[level];
- return `<div class="room-upgrade-panel b28-sim-details"><div><h3>Symulacja rozwoju</h3><p>Rzeczywisty poziom: <strong>${actual}/5</strong> · Podgląd: <strong>${level}/5</strong></p><p>Aktywna premia: <strong>${roomBonusText(id)}</strong></p><p>Premia w symulacji: <strong>${ROOM_BONUSES[id][level-1]}</strong></p>${cfg?`<p class="small muted">Kolejny poziom podglądu: ${level+1}/5 · Wymagany poziom postaci: ${cfg.level} · Koszt katalogowy: ${cfg.credits} kredytów · ${cfg.scrap} złomu · ${cfg.qty} × ${materialLabels[cfg.mat]}</p>`:'<p class="small muted">Maksymalny poziom podglądu.</p>'}</div></div>`;
+ return `<div class="room-upgrade-panel b28-sim-details"><div><h3>Symulacja rozwoju</h3><p>Rzeczywisty poziom: <strong>${actual}/5</strong> · Podgląd: <strong>${level}/5</strong></p><p>Aktywna premia: <strong>${roomBonusText(id)}</strong></p><p>Premia w symulacji: <strong>${ROOM_BONUSES[id][level-1]}</strong></p>${roomPresetFeature501(id,actual)}${roomPresetFeature501(id,level,true)}${cfg?`<p class="small muted">Kolejny poziom podglądu: ${level+1}/5 · Wymagany poziom postaci: ${cfg.level} · Koszt katalogowy: ${cfg.credits} kredytów · ${cfg.scrap} złomu · ${cfg.qty} × ${materialLabels[cfg.mat]}</p>`:'<p class="small muted">Maksymalny poziom podglądu.</p>'}</div></div>`;
 }
 
 // V28.2: visual catalogue separate from BUNKER_ROOMS; V37 adds actual power progression below.
@@ -7473,7 +7486,7 @@ function commandCompare41(){
   const f=(m,k)=>k==='companion'||k==='vehicle'?m[k]:k==='range'?m.low+'–'+m.high:k==='sets'?m.sets.join(', ')||'—':itemCompareNum(m[k])+(k==='crit'?'%':'');
   table='<div class="b41-table-wrap"><table class="b41-table"><thead><tr><th>Parametr</th>'+columns.map(c=>'<th>'+escape(c.name)+'</th>').join('')+'</tr></thead><tbody>'+labels.map(([label,k])=>'<tr><th>'+label+'</th>'+columns.map(c=>'<td>'+escape(f(c.m,k))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }catch{table='<p class="notice">Nie udało się obliczyć zestawów. Sprawdź ich wyposażenie.</p>';}
- return '<div class="b41-content"><h4>Porównanie zapisanych zestawów</h4><p>Inteligencja: '+itemCompareNum(attrs().int)+' · wybrane '+chosen.length+'/'+limit+' dodatkowych zestawów. Wybierz zestawy do porównania z aktualnym wyposażeniem.</p><div class="b41-presets">'+(options||'<p class="muted">Nie masz jeszcze zapisanych zestawów.</p>')+'</div>'+table+'<p class="small muted">Porównanie parametrów PvE z zapisanym towarzyszem i transportem (starsze zestawy używają aktualnie wybranych), bez warunkowych efektów przebiegu walki i dodatkowej ochrony pojazdu na wyprawie. Nie zakłada wyposażenia, nie uruchamia walki i nie gwarantuje zwycięstwa.</p></div>';
+ return '<div class="b41-content"><h4>Porównanie zapisanych zestawów</h4><p>Inteligencja: '+itemCompareNum(attrs().int)+' · wybrane '+chosen.length+'/'+limit+' dodatkowych zestawów. Wybierz zestawy do porównania z aktualnym wyposażeniem.</p><div class="b41-presets">'+(options||'<p class="muted">Nie masz jeszcze zapisanych zestawów.</p>')+'</div>'+table+'<p class="small muted">Porównanie parametrów PvE z zapisanym towarzyszem i transportem (nieodblokowane lub niezapisane wybory pozostają aktualnie wybrane), bez warunkowych efektów przebiegu walki i dodatkowej ochrony pojazdu na wyprawie. Nie zakłada wyposażenia, nie uruchamia walki i nie gwarantuje zwycięstwa.</p></div>';
 }
 function commandRoutes411(lv){
  routeUiSync411();const enabled=routeCanRepeat411()&&lv>=4,ids=routeDraft411,max=routeLimit48();
