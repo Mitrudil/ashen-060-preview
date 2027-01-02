@@ -14,7 +14,17 @@ a.floor(2);a.select('anomalyLab');assert(!a.upgrade(1));assert(a.power(1));asser
 accepted=false;const old=plain(ctx.state);assert(!a.upgrade(1));assert.deepEqual(plain(ctx.state),old);accepted=true;
 successful=false;assert(!a.upgrade(1));assert.deepEqual(plain(ctx.state),old);successful=true;
 assert(a.upgrade(1));assert.equal(ctx.state.credits,old.credits-1500);assert.equal(a.status().used,1);assert(a.catalog().includes('4 / 48'));assert(!a.catalog().includes('Artifact47'));assert(a.catalog().includes('Artifact0'));assert.equal(a.discover()[names[0]].power,4);assert(!a.assign(1,'b'));
-assert(a.hydro(1));assert.equal(a.status().used,2);assert(!a.upgrade(2));ctx.state.level=30;assert(a.upgrade(2));assert.equal(a.status().used,3);
+const catalogState=plain(ctx.state),catalogHtml=a.catalog();
+assert(catalogHtml.includes('value="4" max="48"'));assert.equal((catalogHtml.match(/class="b39-unknown"/g)||[]).length,44);
+assert.equal((catalogHtml.match(/data-lab-catalog39=/g)||[]).length,4);assert.equal((catalogHtml.match(/class="is-found"/g)||[]).length,4);
+for(const n of names.filter(n=>!a.discover()[n]))assert(!catalogHtml.includes('data-lab-catalog39="'+n+'"')&&!catalogHtml.includes('data-preview="'+n+'"'));
+assert(catalogHtml.includes('Rekord mocy <b>4/6</b> · posiadane <b>2</b>'));
+assert(!a.html().includes('data-lab-view39='));assert(a.html().includes('Bezpłatna symulacja rezonansu'));
+assert.deepEqual(plain(ctx.state),catalogState);
+const globalCss=fs.readFileSync('test-build281/css/bunker-v28.css','utf8'),labCss=fs.readFileSync('test-build281/css/bunker-v39.css','utf8');
+assert.equal((globalCss.match(/:not\(\.b44-lab :is\(\.b39-discovered,\[data-lab-stock-preview39\]\)\)/g)||[]).length,2);
+assert(labCss.includes('border-image:none!important'));assert(labCss.includes('repeat(3,minmax(0,1fr))'));
+assert(a.hydro(1));assert.equal(a.status().used,2);assert(!a.upgrade(2));ctx.state.level=30;assert(a.upgrade(2));assert.equal(a.status().used,3);assert(a.html().includes('data-lab-view39="sim"'));assert(!a.html().includes('data-lab-view39="essence"'));
 assert(a.valid(ctx.state.bunkerII));assert(!a.valid({power:0,anomalyLab:{level:1}}));assert(!a.valid({power:1,anomalyLab:{level:6}}));assert(a.validate(ctx.state.artifactDiscoveries39));assert(!a.validate({fake:{power:7,firstAt:null}}));
 const before=plain(ctx.state),count=saves;
 assert(a.assign(1,'b'));assert(!a.assign(2,'b'));assert(!a.assign(2,'d'));assert(!a.assign(2,'e'));assert(a.assign(2,'c'));assert(a.sim().includes('aktywny 3/6'));assert(a.assign(0,''));assert(a.assign(1,'a'));assert(!a.sim().includes('aktywny 3/6'));assert.deepEqual(plain(ctx.state),before);assert.equal(saves,count);
