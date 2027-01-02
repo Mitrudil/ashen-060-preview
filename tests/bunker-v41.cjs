@@ -8,13 +8,22 @@ let saved=true,accepted=true,saves=0,int=5,failCalc=false;
 const ctx={state:structuredClone(base),page:'bunker',roomLevel:()=>3,save:()=>{saves++;return saved},confirm:()=>accepted,render:()=>{},message:'',attrs:()=>({int}),instance:uid=>ctx.state.inventory.find(x=>x.uid===uid),def:x=>x,itemEquipSlots:x=>x.slot==='hand1'?['right','left']:x.slot==='hand2'?['right']:x.slot==='extra'?['extra','extra2','extra3']:[x.slot],emptyEquipment,escape:s=>String(s).replace(/</g,'&lt;').replace(/>/g,'&gt;'),missionImage:id=>id+'.webp',travelSeconds:()=>5,locations:[{id:'ruins',name:'Bliska — Ruiny',level:1,enemies:[{name:'Enemy A',hp:45,armor:1,atk:[5,10],acc:4,dodge:4},{name:'Enemy B',hp:52,armor:0,atk:[6,11],acc:4,dodge:3}]},{id:'hospital',name:'Średnia — Szpital',level:4,enemies:[{name:'Enemy C',hp:100,armor:3,atk:[11,19],acc:7,dodge:6}]}],
 pveCombatSummary:()=>{if(failCalc)throw Error('preview');const n=ctx.state.equip.right==='b'?20:10;return {attributes:{int},defense:{hp:n},hp:n,armor:2,dodge:3,accuracy:4,crit:5,attacks:1,range:{low:n,high:n+5},stats:{tiers:{}}}},setEngineEffects:()=>({active:[{name:'Set'}]}),luckBreakdown:()=>({total:ctx.state.equip.extra?9:0})};
 vm.createContext(ctx);
-vm.runInContext(range('const BUNKER_ROOMS=','\nconst BACKUP_KEY')+range('function itemCompareSnapshot(equip){','function comparisonChange(')+'\nglobalThis.api={floor:n=>{activeBunkerFloor=n},status:bunkerIIStatus37,valid:validBunkerII38,upgrade:commandUpgrade41,select:bunkerUpcomingSelect282,view:()=>bunkerUpcomingOverview(),recon:commandRecon41,compare:commandCompare41,choose:commandSelect41,selection:commandSelection41,limit:commandLimit41,preset:commandPreset41,metrics:commandMetrics41,test:()=>{bunkerTestOwner30=state},exit:bunkerTestExit30}',ctx);
+vm.runInContext(range('const BUNKER_ROOMS=','\nconst BACKUP_KEY')+range('function itemCompareSnapshot(equip){','function comparisonChange(')+'\nglobalThis.api={floor:n=>{activeBunkerFloor=n},status:bunkerIIStatus37,valid:validBunkerII38,upgrade:commandUpgrade41,select:bunkerUpcomingSelect282,view:()=>bunkerUpcomingOverview(),recon:commandRecon41,loc:id=>{commandLoc41=id},compare:commandCompare41,choose:commandSelect41,selection:commandSelection41,limit:commandLimit41,preset:commandPreset41,metrics:commandMetrics41,test:()=>{bunkerTestOwner30=state},exit:bunkerTestExit30}',ctx);
 const api=ctx.api,plain=x=>JSON.parse(JSON.stringify(x));api.floor(2);api.select('command');
 assert(api.view().includes('data-command-build41="1"'));assert(!api.view().includes('Enemy A'));assert(!api.choose(0));
 accepted=false;assert(!api.upgrade(1));assert.deepEqual(plain(ctx.state),base);accepted=true;saved=false;assert(!api.upgrade(1));assert.deepEqual(plain(ctx.state),base);saved=true;
 api.test();assert(!api.upgrade(1));assert(!api.view().includes('data-command-build41'));api.exit();
 assert(api.upgrade(1));assert.equal(api.status().used,3);assert(api.view().includes('Enemy A'));assert(!api.view().includes('<dt>PŻ</dt>'));assert(!api.upgrade(2));
-ctx.state.level=30;assert(api.upgrade(2));assert(api.view().includes('<dt>PŻ</dt><dd>45'));assert(!api.choose(0));assert(!api.upgrade(3));
+const reconBefore=plain(ctx.state),reconSaves=saves,html1=api.view();
+assert(html1.includes('src="ruins.webp"')&&html1.includes('src="hospital.webp"'));
+assert(html1.includes('data-command-loc41="ruins" aria-pressed="true"'));
+assert(html1.includes('data-command-loc41="hospital" aria-pressed="false"'));
+assert(!html1.includes('data-command-view41="recon"'));
+assert(!html1.includes('Enemy C'));assert(html1.includes('Szczegółowe parametry przeciwników dostępne po rozbudowie'));
+api.loc('hospital');const htmlH=api.view();assert(htmlH.includes('Enemy C')&&!htmlH.includes('Enemy A'));
+assert(htmlH.includes('data-command-loc41="hospital" aria-pressed="true"'));
+assert.deepEqual(plain(ctx.state),reconBefore);assert.equal(saves,reconSaves);api.loc('ruins');
+ctx.state.level=30;assert(api.upgrade(2));assert(!api.view().includes('Szczegółowe parametry przeciwników dostępne po rozbudowie'));assert(!api.view().includes('data-command-view41="recon"'));assert(api.view().includes('<dt>PŻ</dt><dd>45'));assert(!api.choose(0));assert(!api.upgrade(3));
 ctx.state.level=40;assert(api.upgrade(3));assert.equal(ctx.state.schematics,98);assert.equal(api.status().used,5);assert(!api.upgrade(4));assert(api.view().includes('Planowanie tras między lokacjami'));assert(!api.view().includes('command-level4.webp'));
 assert(api.valid(ctx.state.bunkerII));for(const bad of [{power:1,command:{level:6}},{power:0,command:{level:1}},{power:1,command:{level:1,foo:1}},{power:1,communications:{level:3},command:{level:3}}])assert(!api.valid(bad));
 for(const i of [4,5,6,7]){assert(api.preset(i).invalid);assert(!api.choose(i));}
@@ -26,3 +35,8 @@ failCalc=true;assert.throws(()=>api.metrics(api.preset(0).equip));assert.equal(c
 ctx.state=structuredClone(ctx.state);assert.equal(api.selection().chosen.length,0);api.test();assert(!api.choose(0));api.exit();
 ctx.state.level=45;assert(api.upgrade(4));api.select("command");assert(api.view().includes('data-command-view41="routes"'));assert.equal(api.status().used,6);ctx.state.level=50;assert(api.upgrade(5));assert.equal(api.status().used,7);assert(!api.upgrade(6));
 console.log('PASS V41: staged progression, shared capacity, recon, preset validation, INT limits, read-only snapshot incl error recovery, profile isolation, future graphics hidden.');
+
+const css=fs.readFileSync('test-build281/css/bunker-v28.css','utf8'),ownCss=fs.readFileSync('test-build281/css/bunker-v41.css','utf8');
+assert.equal((css.match(/:not\(\.b46-location-card\)/g)||[]).length,2);
+assert(ownCss.includes('border-image:none!important'));
+console.log('PASS V46: illustrated locations, selection, recon gating, no mutation and CSS isolation.');

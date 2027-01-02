@@ -1525,3 +1525,8 @@ Marcin zaakceptował dalsze poprawki V27. Powiększono portrety w kafelkach do 4
 ### V45.1 — Hydroponika: ilustracje Magazynu
 - Na podstawie zrzutu 518 zastąpiono małe ikony HUD pełnymi, istniejącymi ilustracjami Magazynu (storage-v3/food, water, medical), z większą powierzchnią po lewej, przenikaniem do ciemnego panelu i metalową ramką. Zablokowane zasoby pozostają wyciszone, ale rozpoznawalne. Zachowane liczniki, paski i odliczanie; responsywnie 3/2/1 kolumny. Fallback do istniejących ikon w przypadku błędu ładowania.
 - Żadnej zmiany produkcji, zapisu, kosztów i balansu; 24 zestawy testów, asercje prawidłowych ścieżek grafik, fallbacku i zachowania liczników. Wygląd do weryfikacji po synchronizacji.
+
+### V46 — Centrum dowodzenia: ergonomia rozpoznania
+- Trzy graficzne kafelki lokacji z istniejącymi ilustracjami Wypraw i zaznaczeniem wyboru, kompaktowy panel czasu i zalecanego poziomu oraz lista możliwych przeciwników. Pod „i” zasady losowości i odblokowywania szczegółów. Szczegółowe parametry nadal od poziomu 2; brak ujawniania kolejnego przeciwnika.
+- Usunięta pojedyncza zakładka Rozpoznanie na poziomach 1–2. Graficzne kafelki także w planowaniu tras; na wyższych poziomach zachowane zakładki porównania zestawów i tras. Rozbudowa ma czytelne statusy wymagań i kompaktowy przycisk jak w pozostałych pomieszczeniach.
+- Bez zmian mechaniki, kosztów, progresji i zapisu. 24 zestawy testów Node wraz z asercjami wyboru lokacji, blokad szczegółów, braku mutacji i izolacji stylów. Wygląd na żywo do weryfikacji po synchronizacji.
