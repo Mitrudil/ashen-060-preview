@@ -1012,7 +1012,7 @@ const COMMON_EXPEDITION_DROPS=(()=>{
 })();
 // Build 239: nowe artefakty 0.6 nie wypadają ze zwykłych wypraw.
 // Docelowo pozyskujemy je w Strefie Anomalii. Historyczne raporty zostają zachowane.
-function pickLoot(loc,exploration=null,forcedCount=null){
+function pickLoot(loc,exploration=null,forcedCount=null,operation=null){
  // Tylko zwycięstwa: jeden pewny przedmiot; maksymalnie trzy przedmioty lacznie z eksploracja, anomalia i towarzyszem.
   // Ruiny: drugi 10%, trzeci 1%; szpital: 14% / 2%; posterunek: 18% / 3%.
   const odds=({ruins:[.10,.01],hospital:[.14,.02],outpost:[.18,.03]})[loc.id]||[.10,.01];
@@ -1021,7 +1021,7 @@ function pickLoot(loc,exploration=null,forcedCount=null){
  // Artefakty są rzadkimi znaleziskami, niezależnymi od zwykłej puli akcesoriów.
  // Artefakty nie zajmują slotów akcesoriów; osobny magazyn (Build 237).
  // V64: brak premii za typ przedmiotu — losujemy ze wspólnej puli 100 baz.
- const pool=all.filter(x=>item(x.id));
+ const pool=operationPool47(all.filter(x=>item(x.id)),operation,item);
  const picks=[];
  const baseCount=Math.min(3,forcedCount===null?count:forcedCount);
  const actualCount=Math.min(3,baseCount+(exploration?.success?1:0));
@@ -3562,13 +3562,13 @@ function resolveMissionStage411(m){
   const exploration={...snapshot,startLuck:Math.max(0,Number(snapshot.luck)||0),startChance:Number(snapshot.chance)||0,
    anomalyLuck:Number(anomaly?.luck)||0,anomalyExplore:Number(anomaly?.explore)||0,
    chance,luck,success:result.won&&Math.random()*100<chance,rarityWeights:modernRarityWeightsFor(loc,luck)};
-  const rolledLoot=result.won?pickLoot(loc,exploration):[];
+  const rolledLoot=result.won?pickLoot(loc,exploration,null,m.operation47):[];
   // pickLoot appends the exploration bonus after base items, only if actually awarded.
   const lootSources=rolledLoot.map((_,i)=>exploration.bonusItemAwarded&&i===rolledLoot.length-1?'exploration':null);
   if(result.won&&anomaly?.bonusLoot){for(let i=0;i<anomaly.bonusLoot&&rolledLoot.length<3;i++){
-   const extra=pickLoot(loc,{...exploration,success:false},1)[0];if(extra){rolledLoot.push(extra);lootSources.push('resonance')}
+   const extra=pickLoot(loc,{...exploration,success:false},1,m.operation47)[0];if(extra){rolledLoot.push(extra);lootSources.push('resonance')}
   }}
-  if(result.won&&rolledLoot.length<3&&companionId()==='dog'&&Math.random()<Math.min(1,petPower('dog')/100)){const extra=pickLoot(loc,{...exploration,success:false},1)[0];if(extra){rolledLoot.push(extra);lootSources.push('companion')}}
+  if(result.won&&rolledLoot.length<3&&companionId()==='dog'&&Math.random()<Math.min(1,petPower('dog')/100)){const extra=pickLoot(loc,{...exploration,success:false},1,m.operation47)[0];if(extra){rolledLoot.push(extra);lootSources.push('companion')}}
  const drops=rolledLoot.map((inst,i)=>{const entry=lootRecord210(inst);return lootSources[i]?{...entry,lootSource:lootSources[i]}:entry});
  const artifactFind=null; // Nowe artefakty wyłącznie w przyszłej Strefie Anomalii.
  // Komponenty nie zaliczaja sie do limitu 1–3 przedmiotow ekwipunku po zwyciestwie.
@@ -3602,7 +3602,7 @@ function resolveMissionStage411(m){
  // Lis wpływa na Szczęście przed zapisaniem migawki wyprawy; usunięto błędne nagrody z poprzedniej rewizji.
   if(result.won)gainCompanionXp(({ruins:12,hospital:23,outpost:35}[loc.id]||12));
  const radio40=radioResolve40(m,result.won);
- let levels=levelUp();const story=storyForExpedition(loc.id);return { ...(radio40?{radio40}:{}),equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date(m.ends).toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels};
+ let levels=levelUp();const story=storyForExpedition(loc.id);return { ...(radio40?{radio40}:{}),...(m.operation47?{operation47:{...m.operation47}}:{}),equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date(m.ends).toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels};
 }
 function aggregateMission411(m,stages){
  const sum=k=>stages.reduce((n,r)=>n+(Number(r[k])||0),0);
@@ -3612,6 +3612,7 @@ function aggregateMission411(m,stages){
 }
 function finish(){
  let m=state.mission;if(!m||Date.now()<m.ends)return;
+ if(m.operation47!==undefined&&!validMissionOperation47(m)){message='Nieprawidłowa operacja poszukiwawcza. Wyeksportuj zapis do diagnostyki.';return;}
  if(m.route411!==undefined&&!validMissionRoute411(m)){message='Nieprawidłowa trasa. Wyeksportuj zapis do diagnostyki.';return;}
  if(m.equipmentSnapshot&&JSON.stringify(zone255MissionSnapshot())!==JSON.stringify(m.equipmentSnapshot)){
   message='Zestaw wyposażenia nie zgadza się z migawką wyprawy. Przywróć zapisane przedmioty i artefakty przed rozliczeniem.';return;
@@ -4578,10 +4579,11 @@ function missionAwards22(r,archive=false){const signed=n=>Number(n||0)>=0?'+'+Nu
 function missionOutcome411(r,win,loss){return r.route411? r.route411.filter(x=>x.won).length+'/'+r.route411.length+' zwycięstw':r.won?win:loss;}
 function missionReportDetail(r,showAwards=true){
  if(Array.isArray(r.route411))return '<div class="b411-route-report">'+r.route411.map((stage,i)=>'<details><summary>Etap '+(i+1)+' · '+escape(stage.location)+' · '+missionOutcome411(stage,'Zwycięstwo','Porażka')+'</summary>'+missionReportDetail(stage,true)+'</details>').join('')+'</div>';
- return `<div class="mission-inline-report mission-v22-report"><div class="mission-result-columns"><div class="mission-v22-story"><h3>Historia wyprawy</h3>${missionStoryBody(r)}<p class="small muted">Przeciwnik: ${escape(r.enemy||'Nieznany przeciwnik')}</p>${showAwards?`<div class="mission-v22-awards">${missionAwards22(r)}</div>`:''}${radioReport40(r)}${anomalyReportPanel(r)}${explorationReportPanel(r)}</div><div class="mission-v22-loot"><h3>Zdobyte łupy</h3>${missionLootDetails(r)}</div></div><details class="mission-v22-combat"><summary>Szczegóły walki</summary>${damageReportPanel(r)}<h4>Przebieg walki</h4><div class="mission-battle-lines">${(r.lines||[]).map(line=>`<p>${escape(missionBattleLine22(line))}</p>`).join('')||'<p>Brak szczegółowego raportu z wcześniejszej wersji.</p>'}</div></details></div>`;
+ return `<div class="mission-inline-report mission-v22-report"><div class="mission-result-columns"><div class="mission-v22-story"><h3>Historia wyprawy</h3>${validOperationTarget47(r.operation47)?'<p class="small good">Operacja poszukiwawcza · '+escape(operationLabel47(r.operation47.group))+'</p>':''}${missionStoryBody(r)}<p class="small muted">Przeciwnik: ${escape(r.enemy||'Nieznany przeciwnik')}</p>${showAwards?`<div class="mission-v22-awards">${missionAwards22(r)}</div>`:''}${radioReport40(r)}${anomalyReportPanel(r)}${explorationReportPanel(r)}</div><div class="mission-v22-loot"><h3>Zdobyte łupy</h3>${missionLootDetails(r)}</div></div><details class="mission-v22-combat"><summary>Szczegóły walki</summary>${damageReportPanel(r)}<h4>Przebieg walki</h4><div class="mission-battle-lines">${(r.lines||[]).map(line=>`<p>${escape(missionBattleLine22(line))}</p>`).join('')||'<p>Brak szczegółowego raportu z wcześniejszej wersji.</p>'}</div></details></div>`;
 }
 function missionRepeatButton23(r){
  if(!r||tutorialActive()||r.route411)return '';
+ if(validOperationTarget47(r.operation47))return commandLevel41()?'<button type="button" class="ashen-graphic-inventory-button" data-command-open41>Zaplanuj kolejną operację</button>':'';
  const name=String(r.location||'').trim();
  const loc=locations.find(x=>name===x.name||name===x.name.replace(/^.*—\s*/,''));
  if(!loc)return '';
@@ -4660,22 +4662,23 @@ function routeCanRepeat411(){return !!state.created&&roomLevel('garage')>=3&&!tu
 function routePlan411(ids){return ids.map(id=>{const l=locations.find(x=>x.id===id);return {id,durationMs:travelSeconds(l)*1000};});}
 function routeTotal411(ids){const ms=routePlan411(ids).reduce((n,x)=>n+x.durationMs,0),energy=ids.reduce((n,id)=>n+locations.find(x=>x.id===id).cost,0);return {ms,energy};}
 function routeSummary411(ids){if(!ids.length)return '';const {ms,energy}=routeTotal411(ids);return '<p class="small">Łącznie: <strong>'+ms/1000+' s</strong> · Energia: '+energy+' (koszt docelowy; test nie pobiera) · Powrót ok. '+new Date(Date.now()+ms).toLocaleTimeString('pl-PL')+'</p>';}
-function missionStart411(ids){
+function missionStart411(ids,operationGroup=null){
  if(!Array.isArray(ids)||!ids.length||ids.some(id=>!locations.some(l=>l.id===id))||zone255EquipmentLocked())return false;
- const multi=ids.length>1;
+ const multi=ids.length>1,operation=operationGroup===null?null:{group:operationGroup,tier:Math.min(2,commandLevel41())};
+ if(operation&&(!validOperationTarget47(operation)||multi||!state.created||tutorialActive()||!bunkerHydroContext38()))return false;
  if(multi&&(!validRouteIds411(ids)||!routeCanRepeat411()||new Set(ids).size>1&&commandLevel41()<4))return false;
  if(state.tutorial?.step==='mission'&&ids[0]!=='ruins')return false;
- const started=Date.now(),route=routePlan411(ids),durationMs=route.reduce((n,x)=>n+x.durationMs,0),ends=started+durationMs;
- const lock=window.ASHEN_EXPEDITIONS?.equipmentLock?.();if(multi&&lock?.nextLockAt&&ends>=Number(lock.nextLockAt)){message='Trasa koliduje z końcową fazą ekspedycji frakcyjnej.';render();return false;}
+ const started=Date.now(),route=routePlan411(ids),durationMs=operation?operationDuration47(route[0].durationMs/1000):route.reduce((n,x)=>n+x.durationMs,0),ends=started+durationMs;
+ const lock=window.ASHEN_EXPEDITIONS?.equipmentLock?.();if((multi||operation)&&lock?.nextLockAt&&ends>=Number(lock.nextLockAt)){message='Trasa koliduje z końcową fazą ekspedycji frakcyjnej.';render();return false;}
  const old=JSON.stringify(state);
  if(tutorialActive()&&!state.tutorial.firstMissionStarted){state.tutorial.firstMissionStarted=true;state.tutorial.step='waiting';ashenTourDeferred=null;}
- state.missionOutcomePending=false;state.mission={id:ids[0],started,durationMs,ends,exploration:explorationStats(),equipmentSnapshot:zone255MissionSnapshot(),...(multi?{route411:route}:{})};
+ state.missionOutcomePending=false;state.mission={id:ids[0],started,durationMs,ends,exploration:explorationStats(),equipmentSnapshot:zone255MissionSnapshot(),...(multi?{route411:route}:{}),...(operation?{operation47:operation}:{})};
  message='';let ok=false;try{ok=save()===true;}catch{}
  if(!ok){const restored=JSON.parse(old);for(const k of Object.keys(state))delete state[k];Object.assign(state,restored);message='Nie zapisano rozpoczęcia wyprawy.';render();return false;}
  setPage('missions');render();return true;
 }
 function missionStageLabel411(m,now=Date.now()){
- if(!m.route411||!validMissionRoute411(m))return locations.find(l=>l.id===m.id)?.name||'Nieznana lokacja';
+ if(!m.route411||!validMissionRoute411(m))return (validMissionOperation47(m)?'Poszukiwanie · '+operationLabel47(m.operation47.group)+' · ':'')+(locations.find(l=>l.id===m.id)?.name||'Nieznana lokacja');
  let end=m.started;const i=m.route411.findIndex(x=>{end+=x.durationMs;return now<end;});const index=i<0?m.route411.length-1:i;
  return 'Etap '+(index+1)+'/'+m.route411.length+' · '+locations.find(l=>l.id===m.route411[index].id).name;
 }
@@ -4706,7 +4709,7 @@ function missions(){
   <div class="ashen-v86-readout ashen-v127-readout">${missionReadout22('./assets/emblems-v26/arena.webp','SZANSA EKSPLORACJI',stats.chance+'%','missionExplore')}${missionReadout22('./assets/ui-281/icons/luck.webp','SZCZĘŚCIE','+'+stats.rawLuck,'luck')}${missionReadout22('./assets/emblems-v26/inventory.webp','ŁUPY','1–3','missionLoot')}</div>
   ${active?`<div class="mission-active-strip ashen-v86-active" role="status"><div class="mission-active-main"><div><span class="mission-active-label">⌛ TRWA WYPRAWA</span><strong id="mission-stage411">${escape(missionStageLabel411(active))}</strong></div><div class="mission-active-time">Pozostało <strong id="countdown">${Math.max(0,Math.ceil((active.ends-Date.now())/1000))} s</strong></div></div><div class="mission-active-track"><div id="mission-progress-fill" style="width:${Math.max(0,Math.min(100,100*(1-(active.ends-Date.now())/(active.durationMs||travelSeconds(locations.find(l=>l.id===active.id)||locations[0])*1000))))}%"></div></div></div>`:''}
   ${radioMissionHtml40()}
-  ${commandLevel41()?'<div class="b41-missions"><button class="ashen-graphic-inventory-button" data-command-open41>Centrum dowodzenia · rozpoznanie i trasy</button></div>':''}
+  ${commandLevel41()?'<div class="b41-missions"><button class="ashen-graphic-inventory-button" data-command-open41>Centrum dowodzenia · operacje i trasy</button></div>':''}
   <div class="ashen-v86-sites">${cards}</div>
   <div class="mission-latest ashen-v86-latest ashen-frame-major"><h3>OSTATNIA WYPRAWA</h3>${lastMissionCard()}</div>
   ${missionArchiveView()}
@@ -6773,7 +6776,7 @@ const BUNKER_UPCOMING_ROOMS=[
   stages:['Podstawowa obserwacja artefaktów','Analiza właściwości artefaktów','Pomiary energii anomalnej','Porównywanie i analiza rezonansu','Zaawansowane badania artefaktów i rezonansu']},
  {id:'hydroponics',name:'Hydroponika',detail:'Podziemne uprawy',art:true,
   stages:['Prowizoryczne uprawy warzyw','Podstawowa hydroponika z obiegiem wody','Zróżnicowane uprawy i filtracja','Rozbudowana hala uprawowa','Zautomatyzowane podziemne gospodarstwo']},
- {id:'command',name:'Centrum dowodzenia',detail:'Plany, zwiad i rozpoznanie',art:true,
+ {id:'command',name:'Centrum dowodzenia',detail:'Operacje poszukiwawcze i planowanie tras',art:true,
   stages:['Podstawowe planowanie wypraw','Kartografia i dokumentowanie rozpoznania','Cyfrowa analiza terenu','Zaawansowane planowanie i rozpoznanie','Zintegrowane centrum strategiczne']},
  {id:'power',name:'Elektrownia',detail:'Zasilanie schronu',art:true,
   stages:['Awaryjne zasilanie schronu','Rozbudowa magazynu energii','Sterowanie rozdziałem energii','Stabilne zasilanie modułów schronu','Zintegrowane zarządzanie energią schronu']}
@@ -6855,6 +6858,14 @@ function validRadio40(c){
  if(carry!==undefined&&(!carry||typeof carry!=='object'||Array.isArray(carry)||Object.keys(carry).length!==2||c.level!==5||!day(carry.day)||!id(carry.id)||carry.day>c.day+1))return false;
  return true;
 }
+// V47 — targeted ordinary loot. Scope is one mission, frozen at departure.
+function operationLabel47(id){return ({weapon:'Broń',armor:'Odzież i pancerze',accessory:'Akcesoria'})[id]||'';}
+function operationGroup47(d){const slot=d?.slot;return ['hand1','hand2','weapon'].includes(slot)?'weapon':['extra','extra2','extra3','accessory'].includes(slot)?'accessory':['armor','outer','head','shirt','pants','boots','hands'].includes(slot)?'armor':null;}
+function validOperationTarget47(t){return !!t&&typeof t==='object'&&!Array.isArray(t)&&Object.keys(t).length===2&&['weapon','armor','accessory'].includes(t.group)&&[1,2].includes(t.tier);}
+function operationPool47(pool,t,lookup){return validOperationTarget47(t)?pool.map(x=>({...x,w:x.w*(operationGroup47(lookup(x.id))===t.group?t.tier+1:1)})):pool;}
+function operationChance47(pool,t,lookup){const weighted=operationPool47(pool,t,lookup),total=weighted.reduce((n,x)=>n+x.w,0);return total?100*weighted.filter(x=>operationGroup47(lookup(x.id))===t.group).reduce((n,x)=>n+x.w,0)/total:0;}
+function operationDuration47(seconds){return Math.ceil(seconds*1.5)*1000;}
+function validMissionOperation47(m){return validOperationTarget47(m?.operation47)&&m.route411===undefined&&['ruins','hospital','outpost'].includes(m.id)&&Number.isSafeInteger(m.started)&&m.started>0&&Number.isSafeInteger(m.durationMs)&&m.durationMs>=3000&&m.durationMs<=86400000&&m.durationMs%1000===0&&Number.isSafeInteger(m.ends)&&m.ends===m.started+m.durationMs;}
 function validRouteIds411(ids){return Array.isArray(ids)&&ids.length>=2&&ids.length<=5&&ids.every(id=>['ruins','hospital','outpost'].includes(id));}
 function validMissionRoute411(m){
  const r=m?.route411;
@@ -7317,10 +7328,10 @@ function commandUpgrade41(n){
  if(!ok){state.bunkerII=old;state.materials=materials;for(const [k] of cost)if(!['czesci','elektronika'].includes(k))state[k]=stocks[k];message='Nie udało się zapisać Centrum dowodzenia. Cofnięto rozbudowę i koszt.';render();return false;}
  message='Centrum dowodzenia · poziom '+n+'/5.';render();return true;
 }
-let commandOwner41=null,commandLoc41='ruins',commandView41='recon',commandChosen41=[];
+let commandOwner41=null,commandLoc41='ruins',commandView41='operations',commandChosen41=[],commandGroup47='weapon';
 function commandUiSync41(){
- if(commandOwner41!==state){commandOwner41=state;commandLoc41='ruins';commandView41='recon';commandChosen41=[];}
- if(commandLevel41()<3||commandView41==='routes'&&commandLevel41()<4)commandView41='recon';
+ if(commandOwner41!==state){commandOwner41=state;commandLoc41='ruins';commandView41='operations';commandChosen41=[];commandGroup47='weapon';}
+ if(commandLevel41()<3||commandView41==='routes'&&commandLevel41()<4)commandView41='operations';
  if(!locations.some(l=>l.id===commandLoc41))commandLoc41=locations[0]?.id||'ruins';
 }
 function commandLimit41(int){return int>=20?4:int>=10?3:2;}
@@ -7355,11 +7366,12 @@ function commandLocationCard46(l,action,selected=false,disabled=false){
  const name=l.name.split(' — ').pop(),distance=l.name.split(' — ')[0];
  return '<button type="button" class="b46-location-card" '+action+(selected?' aria-pressed="true"':action.startsWith('data-command-loc41')?' aria-pressed="false"':'')+(disabled?' disabled':'')+'><img src="'+missionImage(l.id)+'" alt="" loading="lazy"><span class="b46-location-copy"><small>'+escape(distance)+'</small><strong>'+escape(name)+'</strong>'+(action.startsWith('data-route-add411')?'<span>+ Dodaj etap</span>':'')+'</span></button>';
 }
-function commandRecon41(lv){
- const loc=locations.find(l=>l.id===commandLoc41)||locations[0];
- return '<section class="b41-content b46-recon"><header class="b46-recon-head"><div><h3>Rozpoznanie Pustkowi</h3><span class="muted">Wybierz lokację wyprawy</span></div><details class="b46-recon-help"><summary aria-label="Jak działa rozpoznanie">i</summary><div>Rozpoznanie pokazuje listę możliwych spotkań, a nie następnego przeciwnika. Przeciwnik pozostaje losowy. Czas wyprawy uwzględnia obecny transport. '+(lv<2?'Szczegółowe parametry przeciwników odblokujesz na poziomie 2 Centrum dowodzenia.':'Parametry dotyczą przeciwników ze zwykłych wypraw.')+'</div></details></header><div class="b46-location-grid">'+locations.map(l=>commandLocationCard46(l,'data-command-loc41="'+l.id+'"',l.id===loc.id)).join('')+'</div><div class="b46-recon-detail"><div class="b46-recon-title"><h4>'+escape(loc.name.split(' — ').pop())+'</h4><div class="b46-recon-metrics"><span>Zalecany poziom <strong>'+loc.level+'+</strong></span><span>Czas wyprawy <strong>'+travelSeconds(loc)+' s</strong></span></div></div><div class="b46-enemy-head"><h4>Możliwi przeciwnicy <small>('+loc.enemies.length+')</small></h4><span class="muted">Wybór losowy</span></div><div class="b41-enemies">'+loc.enemies.map(e=>'<article><strong>'+escape(e.name)+'</strong>'+(lv>=2?'<dl><div><dt>PŻ</dt><dd>'+e.hp+'</dd></div><div><dt>Pancerz</dt><dd>'+e.armor+'</dd></div><div><dt>Obrażenia</dt><dd>'+e.atk[0]+'–'+e.atk[1]+'</dd></div><div><dt>Celność</dt><dd>'+e.acc+'</dd></div><div><dt>Unik</dt><dd>'+e.dodge+'</dd></div></dl>':'')+'</article>').join('')+'</div>'+(lv<2?'<p class="b46-recon-lock muted">Szczegółowe parametry przeciwników dostępne po rozbudowie do poziomu 2.</p>':'')+'<div class="b46-recon-footer"><button class="ashen-graphic-inventory-button" data-command-missions41>Przejdź do Wypraw</button></div></div></section>';
+function commandOperations47(lv){
+ const loc=locations.find(l=>l.id===commandLoc41)||locations[0],tier=Math.min(2,lv);
+ const pool=COMMON_EXPEDITION_DROPS.filter(x=>item(x.id)),percent=n=>n.toLocaleString('pl-PL',{maximumFractionDigits:1})+'%';
+ const blocked=zone255EquipmentLocked()||tutorialActive();
+ return '<section class="b41-content b46-recon"><header class="b46-recon-head"><div><h3>Operacje poszukiwawcze</h3><span class="muted">Ukierunkuj poszukiwanie wyposażenia</span></div><details class="b46-recon-help"><summary aria-label="Zasady operacji poszukiwawczych">i</summary><div>Operacja trwa o 50% dłużej (czas zaokrąglony w górę). Wybrana grupa ma większą wagę w losowaniu każdego przedmiotu: ×2 na poziomie 1, ×3 od poziomu 2. Pozostałe przedmioty nadal mogą wypaść. Jakość, afiksy, liczba łupów i zasady walk pozostają takie jak na zwykłej wyprawie. Bez dodatkowych opłat; docelowo standardowy koszt energii. Wybór obowiązuje do końca operacji.</div></details></header><div class="b46-location-grid">'+locations.map(l=>commandLocationCard46(l,'data-command-loc41="'+l.id+'"',l.id===loc.id)).join('')+'</div><div class="b46-recon-detail"><h4>Poszukiwane wyposażenie</h4><p class="small muted">Szansa na grupę przy każdym łupie: zwykła wyprawa → operacja</p><div class="b47-targets">'+['weapon','armor','accessory'].map(group=>{const t={group,tier};return '<button type="button" class="b47-target" data-operation-group47="'+group+'" aria-pressed="'+(group===commandGroup47)+'"><strong>'+operationLabel47(group)+'</strong><span>'+percent(operationChance47(pool,{...t,tier:0},item))+' → '+percent(operationChance47(pool,t,item))+'</span></button>';}).join('')+'</div><div class="b46-recon-title"><h4>'+escape(loc.name.split(' — ').pop())+'</h4><div class="b46-recon-metrics"><span>Czas zwykły <strong>'+travelSeconds(loc)+' s</strong></span><span>Czas operacji <strong>'+operationDuration47(travelSeconds(loc))/1000+' s</strong></span></div></div><p class="small muted">Czas +50% (zaokrąglony w górę) · zwykłe szanse jakości · brak gwarancji konkretnego łupu.</p><div class="b46-recon-footer">'+(blocked?'<span class="muted small">Zakończ bieżącą aktywność lub samouczek.</span>':'')+'<button class="ashen-graphic-inventory-button" data-operation-start47 '+(blocked?'disabled':'')+'>Rozpocznij operację</button></div></div></section>';
 }
-
 function commandMetrics41(equip){
  // Use the same pure preview as the existing inventory comparison. It restores the
  // original equipment reference synchronously even if the calculator throws.
@@ -7393,11 +7405,11 @@ function commandSaveRoutes411(routes){
 function commandPanel41(b){
  if(!validBunkerII38(state.bunkerII))return '<p class="notice">Najpierw uruchom Elektrownię.</p>';
  const lv=b.command;commandUiSync41();
- const tabs=lv>=3?'<div class="b41-tabs"><button data-command-view41="recon" aria-pressed="'+(commandView41==='recon')+'">Rozpoznanie</button><button data-command-view41="compare" aria-pressed="'+(commandView41==='compare')+'">Porównaj zestawy</button>'+(lv>=4?'<button data-command-view41="routes" aria-pressed="'+(commandView41==='routes')+'">Trasy</button>':'')+'</div>':'';
- const html=lv?'<div class="b46-command">'+tabs+(commandView41==='routes'?commandRoutes411(lv):commandView41==='compare'?commandCompare41():commandRecon41(lv))+'</div>':'';
+ const tabs=lv>=3?'<div class="b41-tabs"><button data-command-view41="operations" aria-pressed="'+(commandView41==='operations')+'">Operacje</button><button data-command-view41="compare" aria-pressed="'+(commandView41==='compare')+'">Porównaj zestawy</button>'+(lv>=4?'<button data-command-view41="routes" aria-pressed="'+(commandView41==='routes')+'">Trasy</button>':'')+'</div>':'';
+ const html=lv?'<div class="b46-command">'+tabs+(commandView41==='routes'?commandRoutes411(lv):commandView41==='compare'?commandCompare41():commandOperations47(lv))+'</div>':'';
  if(lv>=5)return html;
  const n=lv+1,cfg=COMMAND_COST41[lv],cost=commandCost41(n),powerOK=b.free>=1,levelOK=state.level>=cfg.level;
- return html+'<div class="b37-upgrade b46-command-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Centrum dowodzenia')+' · '+n+'/5</h4><p class="b46-command-next">'+['Rozpoznanie możliwych przeciwników','Szczegółowe parametry przeciwników','Porównanie zapisanych zestawów · limit zależny od Inteligencji','Planowanie tras między lokacjami · Garaż 3/5','Zapisywanie do 3 tras'][lv]+'</p><div class="b46-command-requirements"><span class="'+(powerOK?'good':'b37-short')+'">'+(powerOK?'✓':'✕')+' Moc: '+lv+' → '+n+' · wolne: '+b.free+'</span>'+(cfg.level?'<span class="'+(levelOK?'good':'b37-short')+'">'+(levelOK?'✓':'✕')+' Poziom postaci: '+state.level+' / '+cfg.level+'</span>':'')+'</div><div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v.toLocaleString('pl-PL')+' / '+(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')+'</strong></div>').join('')+'<button class="b37-build" data-command-build41="'+n+'" '+(commandAllowed41(n)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+n:'Zbuduj Centrum dowodzenia')+'</button></div>';
+ return html+'<div class="b37-upgrade b46-command-upgrade"><h4>'+(lv?'Następny poziom':'Budowa Centrum dowodzenia')+' · '+n+'/5</h4><p class="b46-command-next">'+['Operacje poszukiwawcze · zwiększona szansa wybranej grupy','Silniejsze ukierunkowanie łupów (waga ×3)','Porównanie zapisanych zestawów · limit zależny od Inteligencji','Planowanie tras między lokacjami · Garaż 3/5','Zapisywanie do 3 tras'][lv]+'</p><div class="b46-command-requirements"><span class="'+(powerOK?'good':'b37-short')+'">'+(powerOK?'✓':'✕')+' Moc: '+lv+' → '+n+' · wolne: '+b.free+'</span>'+(cfg.level?'<span class="'+(levelOK?'good':'b37-short')+'">'+(levelOK?'✓':'✕')+' Poziom postaci: '+state.level+' / '+cfg.level+'</span>':'')+'</div><div class="b37-cost-label">Potrzeba / posiadasz</div>'+cost.map(([k,v])=>'<div class="b37-cost-row"><span>'+BUNKER_POWER_LABEL37[k]+'</span><strong class="'+(bunkerPowerStock37(k)>=v?'good':'b37-short')+'">'+v.toLocaleString('pl-PL')+' / '+(Number(bunkerPowerStock37(k))||0).toLocaleString('pl-PL')+'</strong></div>').join('')+'<button class="b37-build" data-command-build41="'+n+'" '+(commandAllowed41(n)?'':'disabled')+'>'+(lv?'Rozbuduj do poziomu '+n:'Zbuduj Centrum dowodzenia')+'</button></div>';
 }
 
 function armoryLevel42(){return validBunkerII38(state.bunkerII)?state.bunkerII.armory?.level||0:0;}
@@ -7664,6 +7676,7 @@ function validImport(raw){
  }
  if(raw.materials!==undefined){if(!raw.materials||typeof raw.materials!=='object'||Array.isArray(raw.materials))throw Error('Nieprawidłowe materiały.');for(const v of Object.values(raw.materials)){if(!Number.isFinite(v)||v<0||v>1e12)throw Error('Nieprawidłowe ilości materiałów.');}}
  if(raw.hideout!==undefined&&(!raw.hideout||typeof raw.hideout!=='object'||Array.isArray(raw.hideout)))throw Error('Nieprawidłowe dane kryjówki.');
+ if(raw.mission?.operation47!==undefined&&(!validMissionOperation47(raw.mission)||!(raw.bunkerII?.command?.level>=raw.mission.operation47.tier)))throw Error('Nieprawidłowa operacja poszukiwawcza.');
  if(raw.mission?.route411!==undefined&&!validMissionRoute411(raw.mission))throw Error('Nieprawidłowa trasa wyprawy.');
  if(raw.bunkerII!==undefined&&!validBunkerII38(raw.bunkerII))throw Error('Nieprawidłowe dane poziomu II kryjówki.');
  if(raw.artifactDiscoveries39!==undefined&&!validLabDiscoveries39(raw.artifactDiscoveries39))throw Error('Nieprawidłowy katalog odkryć.');
@@ -8553,9 +8566,10 @@ if(b.dataset.missionDetail){const key=b.dataset.missionDetail;if(key==='report')
   render();return;
  }
  if(b.hasAttribute('data-command-build41')){commandUpgrade41(Number(b.dataset.commandBuild41));return}
- if(b.hasAttribute('data-command-open41')){if(!commandLevel41())return;bunkerTestExit30();activeBunkerFloor=2;bunkerUpcomingSelect282('command');bunkerViewRemember431();commandUiSync41();commandView41=commandLevel41()>=4?'routes':'recon';setPage('bunker');render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});return}
- if(b.hasAttribute('data-command-missions41')){if(!bunkerHydroContext38()||!commandLevel41())return;setPage('missions');render();return}
- if(b.hasAttribute('data-command-view41')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();const v=b.dataset.commandView41;if(v==='recon'||v==='compare'&&commandLevel41()>=3||v==='routes'&&commandLevel41()>=4){commandView41=v;render()}return}
+ if(b.hasAttribute('data-command-open41')){if(!commandLevel41())return;bunkerTestExit30();activeBunkerFloor=2;bunkerUpcomingSelect282('command');bunkerViewRemember431();commandUiSync41();commandView41='operations';setPage('bunker');render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});return}
+ if(b.hasAttribute('data-command-view41')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();const v=b.dataset.commandView41;if(v==='operations'||v==='compare'&&commandLevel41()>=3||v==='routes'&&commandLevel41()>=4){commandView41=v;render()}return}
+ if(b.hasAttribute('data-operation-group47')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();const group=b.dataset.operationGroup47;if(['weapon','armor','accessory'].includes(group)){commandGroup47=group;render()}return}
+ if(b.hasAttribute('data-operation-start47')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();missionStart411([commandLoc41],commandGroup47);return}
  if(b.hasAttribute('data-command-loc41')){if(!bunkerHydroContext38()||!commandLevel41())return;commandUiSync41();const id=b.dataset.commandLoc41;if(locations.some(l=>l.id===id)){commandLoc41=id;render()}return}
  if(b.hasAttribute('data-command-preset41')){commandSelect41(Number(b.dataset.commandPreset41));return}
  if(b.hasAttribute('data-radio-open40')){if(!radioLevel40())return;bunkerTestExit30();activeBunkerFloor=2;bunkerUpcomingSelect282('communications');bunkerViewRemember431();setPage('bunker');render();document.getElementById('b282-room-detail')?.scrollIntoView({block:'start'});return}

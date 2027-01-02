@@ -115,3 +115,10 @@
 .b46-command-requirements{display:flex;gap:10px 24px;flex-wrap:wrap;margin:10px 0 14px}
 .b46-command-upgrade .b37-build{width:auto;min-width:200px;max-width:100%;display:block;margin-left:auto}
 @container(max-width:620px){.b46-location-grid{grid-template-columns:1fr}.ashen-premium-shell .b28-screen .b46-command .b46-location-card{aspect-ratio:3/1;min-height:110px}}
+
+/* V47: only the selected loot category is highlighted. */
+.b47-targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 16px}
+.ashen-premium-shell .b28-screen .b47-target{min-width:0;min-height:64px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:8px 12px}
+.b47-target span{font-size:.87rem;font-weight:600;color:#c3d3cc}
+.b47-target[aria-pressed=true] span{color:#d8e6bd}
+@container(max-width:620px){.b47-targets{grid-template-columns:1fr}}

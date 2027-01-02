@@ -27,3 +27,9 @@ assert.equal(backups,1);assert.equal(activations,1);
 assert.deepEqual(JSON.parse(stored),unchanged);
 assert.equal(ctx.item('baton'),undefined);
 console.log('PASS save-import-v288 — legacy import, strict validation, backup ordering');
+
+const op={...raw,bunkerII:{power:1,command:{level:1}},mission:{id:'ruins',started:1000,ends:4000,durationMs:3000,operation47:{group:'weapon',tier:1}}};
+assert.equal(ctx.validate(op),op);
+assert.throws(()=>ctx.validate({...op,mission:{...op.mission,operation47:{group:'weapon',tier:2}}}));
+assert.throws(()=>ctx.validate({...op,mission:{...op.mission,operation47:{group:'bad',tier:1}}}));
+assert.throws(()=>ctx.validate({...op,mission:{...op.mission,ends:4001}}));
