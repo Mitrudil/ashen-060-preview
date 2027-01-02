@@ -5,7 +5,7 @@ let now=100000,failFight=false,garage=2,command=3,tutorial=false,saveOK=true,loc
 const initial={created:true,mission:null,missionOutcomePending:false,reports:[],xp:0,scrap:0,battles:0,wins:0,materials:{},cores:0,schematics:0,credits:0,inventory:[]};
 const ctx={state:structuredClone(initial),Date:class extends Date{static now(){return now}},locations:['ruins','hospital','outpost'].map((id,i)=>({id,name:id,cost:5*(i+1),xp:[20,20],scrap:[10,10],enemies:[{name:'Enemy'}]})),roomLevel:id=>id==='garage'?garage:1,tutorialActive:()=>tutorial,zone255EquipmentLocked:()=>!!ctx.state.mission||!!lock.locked,commandLevel41:()=>command,bunkerHydroContext38:()=>true,window:{ASHEN_EXPEDITIONS:{equipmentLock:()=>lock}},travelSeconds:l=>l.cost/5+1,explorationStats:()=>({chance:0,luck:0}),zone255MissionSnapshot:()=>snapshot,save:()=>{saveCount++;return saveOK},setPage:()=>{},render:()=>{},message:'',escape:s=>String(s).replace(/</g,"&lt;"),lastSaveError471:null,storyUnlockFirstMission:()=>{},missionArchiveItem:0,missionArchivePage:0,missionExpand:{},rand:(a)=>a,fight:()=>{if(failFight)throw Error('test engine error');return {won:resultSeq.shift()??true,lines:[]}},companionId:()=>null,activeVehicleModule:()=>0,rollAnomaly:()=>null,clamp:(n,a,b)=>Math.max(a,Math.min(b,n)),modernRarityWeightsFor:()=>[100],pickLoot:(l,e,n,t)=>{lootCalls.push(t);const x={name:'Loot'};ctx.state.inventory.push(x);return [x]},lootRecord210:x=>x,gainCompanionXp:()=>{},radioResolve40:(m,won)=>{stageCalls.push({id:m.id,start:m.started,end:m.ends,won});if(won)ctx.state.credits++;return null},levelUp:()=>0,storyForExpedition:()=>({text:'Story',id:'s'}),Math:Object.assign(Object.create(Math),{random:()=>.99})};
 vm.createContext(ctx);
-vm.runInContext(range('function operationLabel47','function validBunkerII38')+range('function resolveMissionStage411','function sync()')+range('let routeOwner411','function missions()')+'globalThis.api={start:missionStart411,finish,valid:validMissionRoute411,validOperation:validMissionOperation47,failure:missionFailure471,html:missionFailureHtml471,eq:missionSnapshotEqual471,saved:validSavedRoutes411,label:missionStageLabel411,total:routeTotal411,limit:routeLimit48,count:routeCountHtml411,runs:routeRuns48,ids:validRouteIds411}',ctx);
+vm.runInContext(range('const VEHICLE_SPECIALIZATIONS51=','function companionId(){')+range('function operationLabel47','function validBunkerII38')+range('function resolveMissionStage411','function sync()')+range('let routeOwner411','function missions()')+'globalThis.api={start:missionStart411,finish,valid:validMissionRoute411,validOperation:validMissionOperation47,failure:missionFailure471,html:missionFailureHtml471,eq:missionSnapshotEqual471,saved:validSavedRoutes411,label:missionStageLabel411,total:routeTotal411,limit:routeLimit48,count:routeCountHtml411,runs:routeRuns48,ids:validRouteIds411}',ctx);
 const api=ctx.api,plain=x=>JSON.parse(JSON.stringify(x));
 command=0;assert.equal(api.limit(),1);assert(!api.start(['ruins','ruins']));assert.equal(api.count(ctx.locations[0]),'');command=1;garage=1;assert(!api.start(['ruins','hospital']));assert(!api.start(Array(6).fill('ruins')));tutorial=true;assert(!api.start(['ruins','ruins']));tutorial=false;
 lock={nextLockAt:103999};assert(!api.start(['ruins','ruins']));lock={};saveOK=false;assert(!api.start(['ruins','ruins']));assert.deepEqual(plain(ctx.state),initial);saveOK=true;
@@ -72,3 +72,15 @@ assert.deepEqual(plain(api.runs(['ruins','ruins','hospital','ruins'])),[{id:'rui
 command=5;assert(api.start(['ruins','ruins']));command=0;now=ctx.state.mission.ends+1;api.finish();assert.equal(ctx.state.mission,null);
 assert(!api.start(['ruins','ruins']));assert(!api.ids(Array(26).fill('ruins')));
 console.log('PASS V48: command-gated limits, no garage gate, 25 independent offline results, mixed order, old active route, saved route cap and no duplicate rewards.');
+// V51: frozen mission selection drives rewards, only on victory, no retroactive or unowned bonus.
+ctx.state.ownedVehicles=['foot','bike','van','apc'];
+const resolve=(id,won=true)=>{resultSeq=[won];ctx.state.vehicle='foot';ctx.testMission={id:'ruins',started:now,ends:now+2000,exploration:{chance:0,luck:0,...(id?{vehicle51:id}:{})}};return vm.runInContext('resolveMissionStage411(testMission)',ctx)};
+assert.equal(resolve('bike').scrap,13);
+assert.equal(resolve('van').xp,24);
+assert.equal(resolve('van',false).xp,3);
+assert.equal(resolve('bike',false).scrap,0);
+assert.equal(resolve(null).scrap,10);
+assert.equal(resolve('motorbike').transport51,undefined);
+assert.equal(resolve('apc').scrap,10);
+assert.equal(resolve('bike').transport51.label,'+30% złomu');
+console.log('PASS V51 mission rewards: frozen selection, win only, ordinary missions and invalid/unowned ids.');

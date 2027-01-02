@@ -126,3 +126,7 @@
 .t34 .t34-loss{color:#f3b49a;font-weight:700}
 .t34 .t34-equal{color:#bac4c6}
 @media(max-width:440px){.t34 .t34-compare{padding:9px 5px}.t34 .t34-compare table{font-size:11px}.t34 .t34-compare :is(th,td){padding:5px 2px}}
+/* V51 - specializations, kept compact on existing transport cards */
+.t34 .t51-spec{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid #625641;border-radius:4px;background:#141e20}
+.t34 .t51-spec small{color:#d0b98b;font-weight:600}
+.t34 .t51-spec strong{color:#a7ceaa;font-size:.92em;line-height:1.35}

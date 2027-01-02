@@ -824,14 +824,16 @@ function ashenV81LuckCard(){
 // Odświeżanie zakładki nie może sugerować, że późniejsze bonusy zmienią trwające losowanie.
 function expeditionDisplayStats(){
  const stored=state.mission?.exploration;
- return stored&&Number.isFinite(Number(stored.luck))?stored:explorationStats();
+ return stored&&Number.isFinite(Number(stored.luck))?stored:explorationStats(true);
 }
-function explorationStats(){
- const a=attrs(),calc=luckBreakdown();
- const chance=clamp(Math.round(28+(a.per-5)*1.05+(a.int-5)*1.05+(a.dex-5)*0.45),15,80);
- return {chance,luck:calc.used,rawLuck:calc.total,sources:calc.sources,
+function explorationStats(includeTransport=false){
+ const a=attrs(),calc=luckBreakdown(),spec=includeTransport?vehicleSpecialization51():null,bonusLuck=vehicleEffect51(spec,'luck');
+ const base=clamp(Math.round(28+(a.per-5)*1.05+(a.int-5)*1.05+(a.dex-5)*0.45),15,80),chance=Math.min(90,base+vehicleEffect51(spec,'explore'));
+ const rawLuck=calc.total+bonusLuck,sources=bonusLuck?[...calc.sources,{name:vehicleDef().name+' · '+spec.name,value:bonusLuck,slot:'vehicle',kind:'vehicle'}]:calc.sources;
+ return {chance,luck:Math.max(0,Math.floor(rawLuck)),rawLuck,sources,
   per:a.per,int:a.int,dex:a.dex,
-  auditLuck:calc.total,auditSources:calc.sources,preCapLuck:calc.total};
+  auditLuck:rawLuck,auditSources:sources,preCapLuck:rawLuck,...(includeTransport?{vehicle51:spec?.scope==='Wyprawy'?vehicleDef().id:null}: {})};
+
 }
 function explorationRarityWeights(loc,luck=0){
  const base=rarityWeightsForExpedition(loc);
@@ -1876,10 +1878,12 @@ function heroDefense(options={}){
  const artifactEffects=artifactSocketPassives().totals;
  const setArmor=bonusEffects.armorPct||0;
  const pet=companionId()==='boar'?petPower('boar'):0;
- const vehicleArmor=options.expedition?2*activeVehicleModule('armor'):0;
- return {hp:maxHp(),acc:6+a.per*1.3+(companionId()==='hawk'?petPower('hawk'):0)+(bonusEffects.accuracy||0)+artifactEffects.accuracy,dodge:3+a.dex*1.1+pet+(bonusEffects.dodge||0)+artifactEffects.dodge,
+ const vehicleArmor=options.expedition?2*activeVehicleModule('armor'):0,spec=options.arena51&&!options.expedition?vehicleSpecialization51():null;
+ const base={hp:maxHp(),acc:6+a.per*1.3+(companionId()==='hawk'?petPower('hawk'):0)+(bonusEffects.accuracy||0)+artifactEffects.accuracy,dodge:3+a.dex*1.1+pet+(bonusEffects.dodge||0)+artifactEffects.dodge,
   armor:rawArmor+Math.round(rawArmor*setArmor/100)+Math.floor(a.end/4)+pet+vehicleArmor+(bonusEffects.armorFlat||0)+artifactEffects.armor,
   setArmor,pet,vehicleArmor,rawArmor};
+ if(spec?.scope==='Starcia'){base.hp=Math.round(base.hp*(1+vehicleEffect51(spec,'hpPct')/100));base.acc+=vehicleEffect51(spec,'accuracy');base.dodge+=vehicleEffect51(spec,'dodge');base.armor+=vehicleEffect51(spec,'armor');}
+ return base;
 }
 // ASHEN 0.6 etap 18: diagnostyka bez efektów ubocznych. Wywołaj w konsoli
 // window.ashen060CheckCharacter() — nie zapisuje danych i nie publikuje migawki.
@@ -1911,7 +1915,8 @@ window.ashen060CheckCharacter=function(){
 function fight(enemy,options={}){
  const a=options.testSnapshot?.attributes||attrs();
  const attacks=options.testSnapshot?.attacks||heroAttacks({combat060:options.combat060===true});
- const d=options.testSnapshot?.defense||heroDefense(options);
+ const arenaSpec=options.arena51&&options.combat060===true&&!options.expedition&&!options.testSnapshot?vehicleSpecialization51():null;
+ const d=options.testSnapshot?.defense||heroDefense({...options,arena51:!!arenaSpec});
  // Build 250: zamrożony snapshot rezonansów na początku walki. Wyłącznie lokalne PvE;
  // laboratorium, PvP oraz historyczne tryby nie są modyfikowane.
  const resonanceEngine=options.combat060===true&&!options.testSnapshot?window.Ashen250PveResonance:null;
@@ -1937,6 +1942,7 @@ function fight(enemy,options={}){
  const zLog=(r,text)=>lines.push(`Runda ${r}: Mistrzostwo Z — ${text}.`);
  const zShield=(r,amount,text)=>{hero.shield+=Math.max(1,Math.round(amount));zLog(r,`${text} (+${Math.round(amount)} osłony)`)};
  const foe={...enemy},lines=[];
+ if(arenaSpec?.scope==='Starcia')lines.push('Transport · '+arenaSpec.name+' · '+arenaSpec.label+'.');
  const activeAnomalous=options.combat060===true&&!options.testSnapshot&&companionStage(companionId())>=0?companionId():null;
  const anomalyCompanion={phantomLastRound:-100,crusherLastRound:0};
  if(zActive('accessory_persuasive'))zLog(1,'Przekonujący: autorytet (+3 celności)');
@@ -1955,7 +1961,7 @@ function fight(enemy,options={}){
    const zEarly=isHero&&zActive('accessory_persuasive')?3:0;
    const rp=isHero&&weapon&&resonanceEngine?resonanceEngine.weapon(pveResonance,resonanceSim,weaponType(weapon.weapon)):null;
    const tunedAttributes=rp?.perception?{...a,per:a.per+rp.perception}:a;
-   const accuracy=isHero&&weapon?weaponAccuracy(tunedAttributes,weapon.weapon)+(companionId()==='hawk'?petPower('hawk'):0)+(se.accuracy||0)+(rp?.accuracy||0)+(xy.missed?(se.afterMissAccuracy||0):0)+(xy.dodged?(se.afterDodgeAccuracy||0):0)+(r<=2?(se.earlyAccuracy||0):0)+zEarly:attacker.acc;
+   const accuracy=isHero&&weapon?weaponAccuracy(tunedAttributes,weapon.weapon)+(companionId()==='hawk'?petPower('hawk'):0)+(se.accuracy||0)+(rp?.accuracy||0)+(xy.missed?(se.afterMissAccuracy||0):0)+(xy.dodged?(se.afterDodgeAccuracy||0):0)+(r<=2?(se.earlyAccuracy||0):0)+zEarly+(arenaSpec?vehicleEffect51(arenaSpec,'accuracy'):0):attacker.acc;
    const chance=clamp(70+2*(accuracy-defender.dodge)+(isHero?(weapon?.weapon.accuracy||0):0),15,95);
    const handName=weapon?' ('+(weapon.hand==='right'?'prawa':'lewa')+' ręka, '+Math.round(weapon.power*100)+'%)':'';
    // Wspólny resolver 0.6.0: Starcia i samotne Wyprawy.
@@ -2066,6 +2072,7 @@ function fight(enemy,options={}){
      events:lines.slice(startLine)});
  }
  return {won:foe.hp<=0,lines,heroHp:hero.hp,enemyHp:foe.hp,damageSummary,
+  ...(arenaSpec?.scope==='Starcia'?{transport51:{name:arenaSpec.name,label:arenaSpec.label}}:{}),
   ...(recordRounds?{battleProfile,roundHistory,heroMaxHp,enemyMaxHp:foeMaxHp}:{})};
 }
 
@@ -2231,7 +2238,7 @@ function startArenaFight(number){
  const stage=ARENA_STAGES.find(s=>s.level===number),progress=arenaData();
  if(!stage||!state.created||(!arenaTestMode&&number>Math.min(ARENA_STAGES.length,progress.highest+1)))return;
  if(!confirm(`${arenaTestMode?'TEST · bez nagród i zapisu postępu\n\n':''}Etap ${number}/${ARENA_STAGES.length}: ${stage.name}${stage.boss?' (BOSS)':''}\n\nWalka trwa maksymalnie 15 rund. Zwyciężysz, jeśli pokonasz przeciwnika. Jeśli po 15 rundach obie strony nadal żyją, nastąpi REMIS: bez nagród i odblokowania kolejnego etapu.\n\nRozpocząć starcie?`))return;
- const result=fight(arenaEnemy(stage),{recordRounds:true,combat060:true,maxRounds:15});
+ const result=fight(arenaEnemy(stage),{recordRounds:true,combat060:true,maxRounds:15,arena51:true});
  result.combatEngine='060-pve-unified';
  // Profil taktyczny jest pochodną bazowych statystyk wroga; nie zmienia walki.
  result.battleProfile.enemy.attributes=arenaEnemyAttributes(stage);
@@ -2351,6 +2358,7 @@ function arenaBattleReport(entry,index=0){
  const maxHero=entry.heroMaxHp??entry.battleProfile?.hero?.hp;
  const maxEnemy=entry.enemyMaxHp??entry.battleProfile?.enemy?.hp??ARENA_STAGES.find(s=>s.level===entry.stage)?.hp;
  return `<div class="arena-report"><div class="arena-report-header"><div><span class="tag">RAPORT · ETAP ${entry.stage}</span><h3 class="${arenaOutcomeClass(entry)}">${arenaOutcomeLabel(entry)} — ${escape(entry.name)}</h3><p class="small muted">${escape(entry.at)} · ${entry.boss?'BOSS':'Przeciwnik'} · ${stats.rounds} ${stats.rounds===1?'runda':stats.rounds>=2&&stats.rounds<=4?'rundy':'rund'}</p></div></div>
+ ${entry.transport51?'<p class="small muted">Transport · '+escape(entry.transport51.name)+' · '+escape(entry.transport51.label)+'</p>':''}
  ${arenaCombatProfiles(entry,true)}
  <section class="arena-battle-finale"><div class="arena-outcome-reason is-${arenaOutcome(entry)}"><strong>${arenaOutcomeLabel(entry)} · Powód zakończenia</strong><p>${arenaOutcomeReason(entry)}</p><div class="arena-final-hp"><div><span>${escape(entry.battleProfile?.hero?.name||'Postać')} · PŻ po walce</span><strong>${arenaHpLabel(entry.heroHp,maxHero)}</strong>${arenaHpBar(entry.heroHp,maxHero)}</div><div><span>${escape(entry.name)} · PŻ po walce</span><strong>${arenaHpLabel(entry.enemyHp,maxEnemy)}</strong>${arenaHpBar(entry.enemyHp,maxEnemy,true)}</div></div></div></section>
  ${entry.testOnly||arenaOutcome(entry)!=='win'?'<p class="arena24-empty">'+(entry.testOnly?'Próba testowa bez nagród':'Brak nagród')+'</p>':` <div class="arena-report-reward"><strong>Nagrody:</strong> +${entry.xp} PD · +${entry.scrap} złomu · +${entry.credits} kredytów${entry.levels?' · Awans: '+entry.levels:''}${entry.rewardItem?`<div class="arena-special-loot">★ Łup bossa: ${lootDetailButton(entry.rewardItem)} ${lootDetailName(entry.rewardItem)}</div>`:''}</div>`}
@@ -3248,7 +3256,7 @@ function arena(){
  const chapterPicture=id=>`<img class="a24-landscape" src="./assets/ui-281/starcia-v242/rozdzial-${id}.webp" alt="" aria-hidden="true">`;
  return `<section class="section arena24"><div class="arena-screen">
  <div class="arena-hero" >${chapterPicture(activeChapter.id)}<div><h2>STARCIA <button class="a24-help" data-arena-toggle="help" aria-label="Zasady starć" aria-expanded="${arenaHelpOpen}">i</button></h2><strong>${activeChapter.tag} · ${activeChapter.title}</strong>${!completed&&!arenaTestMode&&arenaSelected<max?`<button class="a244-next" data-arena-select="${max}">Przejdź do etapu ${max}</button>`:''}</div><div class="arena-progress"><strong>${a.highest}<span>/${ARENA_STAGES.length}</span></strong><small>${completed?'WSZYSTKIE DOSTĘPNE ETAPY UKOŃCZONE':'POKONANYCH ETAPÓW'}</small><div class="arena-progress-track"><div style="width:${100*a.highest/ARENA_STAGES.length}%"></div></div></div></div>
- ${arenaHelpOpen?'<div class="arena-note">Walczysz automatycznie przez maksymalnie 15 rund. Jeśli obie strony przetrwają, pada remis. Tylko zwycięstwo daje nagrody i otwiera kolejny etap. Za powtórki otrzymujesz 25% PD, złomu i kredytów. Przedmiot bossa zdobywasz raz. Porażka i remis nie niszczą sprzętu.</div>':''}
+ ${arenaHelpOpen?'<div class="arena-note">Walczysz automatycznie przez maksymalnie 15 rund. Jeśli obie strony przetrwają, pada remis. Tylko zwycięstwo daje nagrody i otwiera kolejny etap. Za powtórki otrzymujesz 25% PD, złomu i kredytów. Przedmiot bossa zdobywasz raz. Porażka i remis nie niszczą sprzętu. Specjalizacja aktywnego pojazdu oznaczona jako Starcia działa również tutaj (informacja w raporcie).</div>':''}
  ${arenaTestMode?'<div class="ashen-lab-arena-flag">⚗ Aktywny tryb testowania Starć — bez nagród i zapisu postępu. <button data-page="laboratory">Narzędzia testowe</button></div>':''}
  <div class="arena-chapter-tabs" aria-label="Rozdziały Starć">${chapters.map(c=>!arenaTestMode&&c.start>max
  ?`<button type="button" disabled class="arena-chapter-tab" data-chapter-state="locked" aria-pressed="false">${chapterPicture(c.id)}<span>${c.tag}</span><strong>Nieodkryty</strong><small>Ukończ etap ${c.start-1}</small></button>`
@@ -3344,6 +3352,31 @@ const VEHICLES=[
  {id:'truck',name:'Ciężarówka opancerzona',level:35,credits:8000,scrap:1300,part:230,factor:.38,icon:'🚚'},
  {id:'apc',name:'Transporter pancerny',level:40,credits:11000,scrap:1800,part:320,factor:.34,icon:'🛡️'}
 ];
+// V51 — robocze specjalizacje, niezależne od etapów i modułów; wyłącznie określony tryb.
+const VEHICLE_SPECIALIZATIONS51=Object.freeze({
+ bike:{name:'Szabrownik',scope:'Wyprawy',key:'scrapPct',value:30,label:'+30% złomu'},
+ motorbike:{name:'Zwiad',scope:'Wyprawy',key:'explore',value:10,label:'+10 p.p. szansy eksploracji (maks. 90%)'},
+ quad:{name:'Tropienie',scope:'Wyprawy',key:'luck',value:4,label:'+4 Szczęścia'},
+ buggy:{name:'Manewrowość',scope:'Starcia',key:'dodge',value:6,label:'+6 uniku'},
+ car:{name:'Wsparcie celowania',scope:'Starcia',key:'accuracy',value:5,label:'+5 celności'},
+ van:{name:'Mobilne zaplecze',scope:'Wyprawy',key:'xpPct',value:20,label:'+20% PD za zwycięstwo'},
+ truck:{name:'Osłona pancerna',scope:'Starcia',key:'armor',value:12,label:'+12 pancerza'},
+ apc:{name:'Ochrona załogi',scope:'Starcia',key:'hpPct',value:8,label:'+8% maks. PŻ przed rezonansem'}
+});
+function vehicleSpecialization51(id=vehicleDef().id,preview=false){
+ if(!Object.hasOwn(VEHICLE_SPECIALIZATIONS51,id))return null;
+ return preview||Array.isArray(state.ownedVehicles)&&state.ownedVehicles.includes(id)?VEHICLE_SPECIALIZATIONS51[id]:null;
+}
+function vehicleEffect51(spec,key){return spec?.key===key?spec.value:0;}
+function vehicleMissionSpec51(m){
+ const id=m?.exploration?.vehicle51;
+ const spec=typeof id==='string'?vehicleSpecialization51(id):null;
+ return spec?.scope==='Wyprawy'?spec:null;
+}
+function vehicleSpecializationHtml51(v){
+ const spec=vehicleSpecialization51(v.id,true);
+ return spec?'<div class="t51-spec"><small>'+escape(spec.name)+' · '+spec.scope+'</small><strong>'+escape(spec.label)+'</strong></div>':'';
+}
 function companionId(){return COMPANIONS[state.companion]?state.companion:null}
 function vehicleDef(){return VEHICLES.find(v=>v.id===state.vehicle)||VEHICLES[0]}
 // V34: zakupiony etap jest trwały; poprzednie pojazdy nadal można aktywować.
@@ -3559,7 +3592,8 @@ function reportLocId(r){if(r.route411?.length)return reportLocId(r.route411[0]);
 function reportStory(r){return r.story||'Wśród ruin doszło do nieoczekiwanego spotkania. Szczegółowy zapis tej wyprawy pochodzi ze starszej wersji gry.'}
 function resolveMissionStage411(m){
  let loc=locations.find(x=>x.id===m.id),enemy=loc.enemies[rand(0,loc.enemies.length-1)],result=fight(enemy,{expedition:true,combat060:true}),xp=result.won?rand(...loc.xp):Math.min(10,Math.ceil(loc.xp[0]*.15)),scrap=result.won?rand(...loc.scrap):0;
- xp=Math.ceil(xp*(1+0.03*(roomLevel('bedroom')-1))*(companionId()==='raven'?1+petPower('raven')/100:1));scrap=Math.ceil(scrap*(companionId()==='cat'?1+petPower('cat')/100:1)*(1+activeVehicleModule('cargo')*.05));state.xp+=xp;state.scrap+=scrap;state.battles++;if(result.won)state.wins++;
+ const spec=vehicleMissionSpec51(m);
+ xp=Math.ceil(xp*(1+0.03*(roomLevel('bedroom')-1))*(companionId()==='raven'?1+petPower('raven')/100:1)*(1+(result.won?vehicleEffect51(spec,'xpPct'):0)/100));scrap=Math.ceil(scrap*(companionId()==='cat'?1+petPower('cat')/100:1)*(1+activeVehicleModule('cargo')*.05)*(1+(result.won?vehicleEffect51(spec,'scrapPct'):0)/100));state.xp+=xp;state.scrap+=scrap;state.battles++;if(result.won)state.wins++;
   // Porażka: bez przedmiotów wyposażenia; niezależne zapasy mogą nadal zostać odnalezione.
   const snapshot=m.exploration||explorationStats();
   const anomaly=result.won?rollAnomaly(loc,snapshot):null;
@@ -3610,7 +3644,7 @@ function resolveMissionStage411(m){
  // Lis wpływa na Szczęście przed zapisaniem migawki wyprawy; usunięto błędne nagrody z poprzedniej rewizji.
   if(result.won)gainCompanionXp(({ruins:12,hospital:23,outpost:35}[loc.id]||12));
  const radio40=radioResolve40(m,result.won);
- let levels=levelUp();const story=storyForExpedition(loc.id);return { ...(radio40?{radio40}:{}),...(m.operation47?{operation47:{...m.operation47}}:{}),equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date(m.ends).toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels};
+ let levels=levelUp();const story=storyForExpedition(loc.id);return { ...(spec?{transport51:{name:spec.name,label:spec.label}}:{}),...(radio40?{radio40}:{}),...(m.operation47?{operation47:{...m.operation47}}:{}),equipmentSnapshot:m.equipmentSnapshot||null,story:story.text,storyId:story.id,at:new Date(m.ends).toLocaleString('pl-PL'),location:loc.name,enemy:enemy.name,...result,xp,scrap,drops,artifactFind,special,supplies,ratMaterials,exploration,anomaly,drop:drops[0]?.name||null,dropRarity:drops[0]?.rarity||null,levels};
 }
 function aggregateMission411(m,stages){
  const sum=k=>stages.reduce((n,r)=>n+(Number(r[k])||0),0);
@@ -3732,8 +3766,8 @@ function companionVisual(id){return companionArt(id)}
 // Podsumowanie siły bojowej — wartości wyliczane tymi samymi regułami co walka.
 // Fixed PvE values for both the character sheet and attribute previews.
 // Conditional bonuses (round, target, dodge, miss) are resolved only in fight().
-function characterPveStats(a,attacks){
- const se=setEngineEffects().effects,pet=companionId(),d=heroDefense();
+function characterPveStats(a,attacks,options={}){
+ const se=setEngineEffects().effects,pet=companionId(),d=heroDefense(options),spec=options.arena51&&!options.expedition?vehicleSpecialization51():null;
  const engine=window.Ashen250PveResonance,sim=window.Ashen249Resonance;
  const tiers=engine?.snapshot(state.artifactStock||[],Object.values(state.equip||{}),window.Ashen060Catalog?.artifact_effects||[],sim,state.inventory||[])||{};
  const type=w=>weaponStyle(w)==='firearm'?(w.slot==='hand2'?'firearm2':'firearm1'):weaponStyle(w);
@@ -3743,7 +3777,7 @@ function characterPveStats(a,attacks){
  function shot(x){
   const w=x.weapon,rp=engine?.weapon(tiers,sim,type(w))||{};
   const tuned=rp.perception?{...a,per:a.per+rp.perception}:a;
-  const base=weaponAccuracy(a,w),acc=weaponAccuracy(tuned,w)+hawk+(se.accuracy||0)+(rp.accuracy||0);
+  const base=weaponAccuracy(a,w),acc=weaponAccuracy(tuned,w)+hawk+(se.accuracy||0)+(rp.accuracy||0)+(spec?vehicleEffect51(spec,'accuracy'):0);
   const crit=clamp(5+tuned.per*.5+(w.critPp||0)+(se.critChance||0),0,35);
   const factor=1+(se.damagePct||0)/100+(rp.damagePct||0)/100+wolf/100;
   const raw=weaponDamageRange(tuned,w,x.power);
@@ -3754,9 +3788,9 @@ function characterPveStats(a,attacks){
   defense:{...d,hp:d.hp+(def.hp||0),armor:d.armor+(def.armor||0),dodge:d.dodge+(def.dodge||0)}};
 }
 // Jeden podgląd lokalnego PvE 0.6 dla Postaci, Ekwipunku i zamiany sprzętu.
-function pveCombatSummary(){
+function pveCombatSummary(options={}){
  const attributes=attrs(),sequence=heroAttacks({combat060:true});
- const stats=characterPveStats(attributes,sequence),defense=stats.defense;
+ const stats=characterPveStats(attributes,sequence,options),defense=stats.defense;
  const attackRanges=sequence.map(x=>({...x,...stats.shot(x)}));
  const range=attackRanges.reduce((sum,x)=>({low:sum.low+x.low,high:sum.high+x.high}),{low:0,high:0});
  const main=attackRanges[0];
@@ -3823,7 +3857,7 @@ function combatPanel(){
 const MISSION_HELP22={
  zoneRules:{title:'Zasady Strefy Anomalii',icon:'./assets/emblems-v26/arena.webp',text:'Każdy region regeneruje się niezależnie (12 / 24 / 36 / 48 / 72 h). Możesz prowadzić jedną historię naraz. Po jej zakończeniu wybierz inny gotowy region. Dalsze regiony wymagają postępu w Starciach i ukończenia historii w poprzednim regionie. Ekwipunek jest zablokowany podczas historii. Szansa na artefakt na karcie to wartość bazowa — decyzje, wynik walki i Szczęście wpływają na końcowe losowanie.'},
  missionRules:{title:'Zasady wypraw',icon:'./assets/emblems-v26/arena.webp',text:'Ekwipunek jest zablokowany na czas wyprawy. Szczęście jest zapisywane przy wyruszeniu; zdarzenie Rezonansu może zmienić je dla tej wyprawy. Łupy przyznawane są automatycznie po zakończeniu. Szanse jakości na kartach uwzględniają Szczęście, przed wpływem zjawisk. Centrum dowodzenia od poziomu 1 pozwala zaplanować kilka wypraw naraz (5 na poziom, maksymalnie 25). Od poziomu 4 można łączyć lokacje w trasie. Łączny czas i koszt energii to suma wypraw, a każda ma własne wyniki. Jeden raport po powrocie; bez pauzy i zmian wyposażenia w trakcie.'},
- missionExplore:{title:'Szansa eksploracji',icon:'./assets/emblems-v26/arena.webp',text:'Szansa na dodatkowy przedmiot PO zwycięstwie, przed wpływem zjawisk. Zależy od Percepcji, Inteligencji i Zręczności; nie jest szansą zwycięstwa.'},
+ missionExplore:{title:'Szansa eksploracji',icon:'./assets/emblems-v26/arena.webp',text:'Szansa na dodatkowy przedmiot PO zwycięstwie, przed wpływem zjawisk. Zależy od Percepcji, Inteligencji i Zręczności. Motocykl zwiadowcy daje +10 p.p. (do 90% przed zjawiskiem). Nie jest szansą zwycięstwa.'},
  missionLoot:{title:'Łupy',icon:'./assets/emblems-v26/inventory.webp',text:'Po zwycięstwie otrzymujesz 1–3 przedmioty wyposażenia. Zapasy i materiały są liczone osobno. Łupy przyznawane są automatycznie.'},
  missionPhenomenon:{title:'Zjawisko Rezonansu',icon:'./assets/emblems-v26/arena.webp',text:'Szansa na losowe wydarzenie po zwycięstwie: może ułatwiać lub utrudniać eksplorację, zmieniać jakość znalezisk, liczbę łupów lub złom. To nie jest wejście do Strefy Anomalii.'}
 };
@@ -4295,7 +4329,7 @@ function chronicle(){
  }).join('');
  return section('Kronika',`<div class="ashen-chronicle journal19">${intro}<div class="j19-heading"><h3>Archiwum odkryć</h3><span>${known.length} / ${catalog.length}</span></div>${chapters}</div>`);
 }
-function character(){let a=attrs();const comp=companionId()?COMPANIONS[companionId()]:null;const vehicle=vehicleDef();const travelBonus=fmt17((1-vehicleTimeFactor())*100);return section('Postać',`<div class="character-screen-modern"><div class="character-top-grid"><div class="character-figure-panel"><div class="ashen-281-v9-portrait-caption"><span>OCALAŁY</span><span>ASHEN · KRONIKI UPADKU</span></div><div class="character-figure-frame"><img src="${characterFigure(state.origin,state.gender)}" alt="Pełna sylwetka postaci – ${originTitle(state.origin,state.gender)}"></div><div class="character-figure-caption">${originTitle(state.origin,state.gender)}</div><div class="character-sidecards"><div class="character-sidecard ashen-281-v13-sidecard ashen-281-v13-companion"><div class="character-sidevisual ${comp?'':'placeholder'}">${comp?companionVisual(state.companion):'<svg class="ashen-281-v13-empty-companion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="9" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="21" cy="9" r="2"/><path d="M12 12c-3 0-5 5-6 7-1 4 4 4 6 2 3-2 7 2 7-2 0-3-4-7-7-7Z"/></svg>'}</div><div class="character-sidecontent"><div class="tag">AKTYWNY TOWARZYSZ</div><h4>${comp?comp.name:'Brak towarzysza'}</h4><p class="small muted">${comp?comp.desc:`Nie wybrano towarzysza. ${state.level>=COMPANION_UNLOCK_LEVEL.cat?'Kot cieni jest dostępny od poziomu 1.':'Towarzysze odblokowują się wraz z poziomem.'}`}</p><p class="good small">${comp?companionBonus():'Sprawdź dostępne zwierzęta w zakładce Towarzysze.'}</p><button class="ashen-graphic-inventory-button" data-page="companion">${comp?'Zmień towarzysza':'Przejdź do towarzyszy'}</button></div></div><div class="character-sidecard ashen-281-v13-sidecard ashen-281-v13-transport"><div class="character-sidevisual transport">${vehicleArt(vehicle.id,vehicleStage())}</div><div class="character-sidecontent"><div class="tag">AKTUALNY TRANSPORT</div><h4>${vehicle.name}</h4><p class="small muted">Skrócenie czasu wypraw o <strong>${travelBonus}%</strong>. Usprawnienie: ${vehicleStage()+1}/3.</p><p class="good small">Silnik skraca czas; ładowność zwiększa złom, a pancerz pomaga podczas zwykłych wypraw (nie w Starciach ani PvP).</p><button class="ashen-graphic-inventory-button" data-page="transport">Zarządzaj transportem</button></div></div></div></div><div class="character-info-panel"><div class="ashen-281-v9-identity" aria-label="Dane bohatera"><div class="ashen-281-v9-identity-main"><div class="ashen-281-v9-identity-seal ashen-281-v11-seal" aria-hidden="true"><img class="ashen-281-v11-seal-frame" src="./assets/ui-281/medalion.webp" alt=""><img class="ashen-281-v11-seal-symbol" src="./assets/ui-281/icons/${state.origin==='fighter'?'str':state.origin==='scout'?'dex':'int'}.webp" alt=""></div><div class="ashen-281-v9-identity-copy"><span class="ashen-281-v9-kicker">KARTOTEKA OCALAŁEGO · ${escape(originTitle(state.origin,state.gender))}</span><div class="ashen-281-v9-identity-name"><h3>${escape(state.name)}</h3></div></div><div class="ashen-281-v9-identity-meta"><span class="ashen-281-v9-meta-item"><small>PŁEĆ POSTACI</small><strong>${genderLabel(state.gender)}</strong></span><span class="ashen-281-v9-meta-item"><small>POCHODZENIE</small><strong>${escape(storyOriginTitle(state.storyOrigin))}</strong></span><div class="ashen-281-v9-hand"><div><small>RĘKA DOMINUJĄCA</small><strong>${state.dominantHand==='left'?'Lewa':'Prawa'}</strong></div></div></div></div><div class="ashen-281-v9-identity-lower"><div class="ashen-281-v9-xp"><div class="ashen-281-v9-xp-caption"><strong>Doświadczenie</strong><span>${state.xp.toLocaleString('pl-PL')} / ${xpNeed().toLocaleString('pl-PL')} PD</span></div><div class="ashen-281-v9-xp-track" role="progressbar" aria-label="Postęp doświadczenia" aria-valuemin="0" aria-valuemax="${xpNeed()}" aria-valuenow="${Math.min(state.xp,xpNeed())}"><span style="width:${Math.max(0,Math.min(100,(state.xp/Math.max(1,xpNeed()))*100))}%"></span></div></div></div></div><section class="ashen-257-attributes ashen-281-attributes ashen-281-visual" aria-label="Atrybuty postaci"><div class="ashen-257-attributes-heading"><h3>Atrybuty postaci</h3><span class="ashen-281-guide">Wybierz +1, aby sprawdzić zmianę przed zatwierdzeniem.</span></div><div class="ashen-281-attribute-map"><svg class="ashen-281-branches" aria-hidden="true" focusable="false" preserveAspectRatio="none"><defs><filter id="ashen-281-line-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter></defs>${[1,2,3,4,5,6].map(i=>`<g class="ashen-281-branch" data-branch="${i}"><path class="ashen-281-branch-shadow" data-branch-shadow="${i}"/><path class="ashen-281-branch-tube" data-branch-tube="${i}"/><path class="ashen-281-branch-rail" data-branch-rail="${i}"/><path class="ashen-281-branch-halo" data-branch-halo="${i}"/><path class="ashen-281-branch-core" data-branch-core="${i}"/><circle class="ashen-281-branch-bolt" data-branch-bolt="${i}" r="5"/><circle class="ashen-281-branch-rivet" data-branch-rivet="${i}" r="2"/></g>`).join('')}</svg>${ashenV81LuckCard()}<div class="ashen-281-hub" aria-label="Poziom ${state.level}, punkty do rozdania ${state.points}"><span class="ashen-281-hub-label">POZIOM</span><strong class="ashen-281-hub-level">${state.level}</strong><span class="ashen-281-hub-points ashen-281-v14-counter" aria-label="Punkty do rozdania: ${state.points}"><span>PUNKTY DO ROZDANIA</span><strong>${state.points}</strong></span></div>${Object.entries(attrNames).map(([k,n],index)=>`<article class="ashen-281-node ashen-281-node-${index+1}" aria-label="${n}: ${a[k]}"><div class="ashen-281-node-head"><span class="ashen-281-node-icon" aria-hidden="true"><img src="./assets/ui-281/icons/${k}.webp" alt="" decoding="async"></span><div class="ashen-281-node-label"><span>${n.toLocaleUpperCase('pl-PL')}</span></div><strong class="ashen-281-node-value">${a[k]}</strong><button type="button" class="ashen-281-help-trigger ashen-281-v15-help" data-attr-help="${k}" aria-label="Opis atrybutu ${n}" aria-expanded="false">i</button></div><div class="ashen-281-node-foot"><div class="ashen-281-node-sources" aria-label="Wartość bazowa ${state.attrs[k]}, premia ${a[k]-state.attrs[k]}"><span class="ashen-281-source"><span>BAZA</span><strong>${state.attrs[k]}</strong></span><i aria-hidden="true"></i><span class="ashen-281-source"><span>PREMIA</span><strong class="${a[k]-state.attrs[k]>0?'positive':''}">${a[k]-state.attrs[k]>=0?'+':''}${a[k]-state.attrs[k]}</strong></span></div><button type="button" data-attr="${k}" aria-label="Rozwiń ${n} o 1 punkt" ${state.points<=0?'disabled':''}>+1</button></div></article>`).join('')}</div></section></div></div>${combatPanel()}${characterBonusesOverviewPanel()}</div>`)}
+function character(){let a=attrs();const comp=companionId()?COMPANIONS[companionId()]:null;const vehicle=vehicleDef();const travelBonus=fmt17((1-vehicleTimeFactor())*100);return section('Postać',`<div class="character-screen-modern"><div class="character-top-grid"><div class="character-figure-panel"><div class="ashen-281-v9-portrait-caption"><span>OCALAŁY</span><span>ASHEN · KRONIKI UPADKU</span></div><div class="character-figure-frame"><img src="${characterFigure(state.origin,state.gender)}" alt="Pełna sylwetka postaci – ${originTitle(state.origin,state.gender)}"></div><div class="character-figure-caption">${originTitle(state.origin,state.gender)}</div><div class="character-sidecards"><div class="character-sidecard ashen-281-v13-sidecard ashen-281-v13-companion"><div class="character-sidevisual ${comp?'':'placeholder'}">${comp?companionVisual(state.companion):'<svg class="ashen-281-v13-empty-companion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="9" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="21" cy="9" r="2"/><path d="M12 12c-3 0-5 5-6 7-1 4 4 4 6 2 3-2 7 2 7-2 0-3-4-7-7-7Z"/></svg>'}</div><div class="character-sidecontent"><div class="tag">AKTYWNY TOWARZYSZ</div><h4>${comp?comp.name:'Brak towarzysza'}</h4><p class="small muted">${comp?comp.desc:`Nie wybrano towarzysza. ${state.level>=COMPANION_UNLOCK_LEVEL.cat?'Kot cieni jest dostępny od poziomu 1.':'Towarzysze odblokowują się wraz z poziomem.'}`}</p><p class="good small">${comp?companionBonus():'Sprawdź dostępne zwierzęta w zakładce Towarzysze.'}</p><button class="ashen-graphic-inventory-button" data-page="companion">${comp?'Zmień towarzysza':'Przejdź do towarzyszy'}</button></div></div><div class="character-sidecard ashen-281-v13-sidecard ashen-281-v13-transport"><div class="character-sidevisual transport">${vehicleArt(vehicle.id,vehicleStage())}</div><div class="character-sidecontent"><div class="tag">AKTUALNY TRANSPORT</div><h4>${vehicle.name}</h4><p class="small muted">Skrócenie czasu wypraw o <strong>${travelBonus}%</strong>. Usprawnienie: ${vehicleStage()+1}/3.</p><p class="good small">Silnik, ładowność i pancerz wspierają zwykłe wyprawy.${vehicleSpecialization51()?'<br>'+escape(vehicleSpecialization51().scope+' · '+vehicleSpecialization51().label):''}</p><button class="ashen-graphic-inventory-button" data-page="transport">Zarządzaj transportem</button></div></div></div></div><div class="character-info-panel"><div class="ashen-281-v9-identity" aria-label="Dane bohatera"><div class="ashen-281-v9-identity-main"><div class="ashen-281-v9-identity-seal ashen-281-v11-seal" aria-hidden="true"><img class="ashen-281-v11-seal-frame" src="./assets/ui-281/medalion.webp" alt=""><img class="ashen-281-v11-seal-symbol" src="./assets/ui-281/icons/${state.origin==='fighter'?'str':state.origin==='scout'?'dex':'int'}.webp" alt=""></div><div class="ashen-281-v9-identity-copy"><span class="ashen-281-v9-kicker">KARTOTEKA OCALAŁEGO · ${escape(originTitle(state.origin,state.gender))}</span><div class="ashen-281-v9-identity-name"><h3>${escape(state.name)}</h3></div></div><div class="ashen-281-v9-identity-meta"><span class="ashen-281-v9-meta-item"><small>PŁEĆ POSTACI</small><strong>${genderLabel(state.gender)}</strong></span><span class="ashen-281-v9-meta-item"><small>POCHODZENIE</small><strong>${escape(storyOriginTitle(state.storyOrigin))}</strong></span><div class="ashen-281-v9-hand"><div><small>RĘKA DOMINUJĄCA</small><strong>${state.dominantHand==='left'?'Lewa':'Prawa'}</strong></div></div></div></div><div class="ashen-281-v9-identity-lower"><div class="ashen-281-v9-xp"><div class="ashen-281-v9-xp-caption"><strong>Doświadczenie</strong><span>${state.xp.toLocaleString('pl-PL')} / ${xpNeed().toLocaleString('pl-PL')} PD</span></div><div class="ashen-281-v9-xp-track" role="progressbar" aria-label="Postęp doświadczenia" aria-valuemin="0" aria-valuemax="${xpNeed()}" aria-valuenow="${Math.min(state.xp,xpNeed())}"><span style="width:${Math.max(0,Math.min(100,(state.xp/Math.max(1,xpNeed()))*100))}%"></span></div></div></div></div><section class="ashen-257-attributes ashen-281-attributes ashen-281-visual" aria-label="Atrybuty postaci"><div class="ashen-257-attributes-heading"><h3>Atrybuty postaci</h3><span class="ashen-281-guide">Wybierz +1, aby sprawdzić zmianę przed zatwierdzeniem.</span></div><div class="ashen-281-attribute-map"><svg class="ashen-281-branches" aria-hidden="true" focusable="false" preserveAspectRatio="none"><defs><filter id="ashen-281-line-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter></defs>${[1,2,3,4,5,6].map(i=>`<g class="ashen-281-branch" data-branch="${i}"><path class="ashen-281-branch-shadow" data-branch-shadow="${i}"/><path class="ashen-281-branch-tube" data-branch-tube="${i}"/><path class="ashen-281-branch-rail" data-branch-rail="${i}"/><path class="ashen-281-branch-halo" data-branch-halo="${i}"/><path class="ashen-281-branch-core" data-branch-core="${i}"/><circle class="ashen-281-branch-bolt" data-branch-bolt="${i}" r="5"/><circle class="ashen-281-branch-rivet" data-branch-rivet="${i}" r="2"/></g>`).join('')}</svg>${ashenV81LuckCard()}<div class="ashen-281-hub" aria-label="Poziom ${state.level}, punkty do rozdania ${state.points}"><span class="ashen-281-hub-label">POZIOM</span><strong class="ashen-281-hub-level">${state.level}</strong><span class="ashen-281-hub-points ashen-281-v14-counter" aria-label="Punkty do rozdania: ${state.points}"><span>PUNKTY DO ROZDANIA</span><strong>${state.points}</strong></span></div>${Object.entries(attrNames).map(([k,n],index)=>`<article class="ashen-281-node ashen-281-node-${index+1}" aria-label="${n}: ${a[k]}"><div class="ashen-281-node-head"><span class="ashen-281-node-icon" aria-hidden="true"><img src="./assets/ui-281/icons/${k}.webp" alt="" decoding="async"></span><div class="ashen-281-node-label"><span>${n.toLocaleUpperCase('pl-PL')}</span></div><strong class="ashen-281-node-value">${a[k]}</strong><button type="button" class="ashen-281-help-trigger ashen-281-v15-help" data-attr-help="${k}" aria-label="Opis atrybutu ${n}" aria-expanded="false">i</button></div><div class="ashen-281-node-foot"><div class="ashen-281-node-sources" aria-label="Wartość bazowa ${state.attrs[k]}, premia ${a[k]-state.attrs[k]}"><span class="ashen-281-source"><span>BAZA</span><strong>${state.attrs[k]}</strong></span><i aria-hidden="true"></i><span class="ashen-281-source"><span>PREMIA</span><strong class="${a[k]-state.attrs[k]>0?'positive':''}">${a[k]-state.attrs[k]>=0?'+':''}${a[k]-state.attrs[k]}</strong></span></div><button type="button" data-attr="${k}" aria-label="Rozwiń ${n} o 1 punkt" ${state.points<=0?'disabled':''}>+1</button></div></article>`).join('')}</div></section></div></div>${combatPanel()}${characterBonusesOverviewPanel()}</div>`)}
 // V33 — widok Towarzyszy używa tych samych formuł co walka i trening.
 const COMPANION_FILTERS33={all:'Wszystkie',owned:'Posiadane',available:'Dostępne',locked:'Zablokowane'};
 let companionFilter33='all';
@@ -4406,8 +4440,8 @@ function vehicleBonusSummary341(v,owned=vehicleOwned34(v.id)){
 function vehicleComparison341(v,owned=vehicleOwned34(v.id)){
  const current=vehicleDef();if(current.id===v.id)return '';
  const a=vehicleBenefits341(current),b=vehicleBenefits341(v,owned);
- const rows=[['Skrócenie czasu',a.time,b.time,'%',' p.p.'],['Premia do złomu',a.cargo,b.cargo,'%',' p.p.'],['Pancerz na wyprawie',a.armor,b.armor,'','']];
- return `<div class="t34-stage t34-compare"><h4>Porównanie z aktywnym transportem</h4><p class="t34-muted">${escape(current.name)} → ${escape(v.name)}${owned?'':' (po zdobyciu, etap 1, bez modułów)'}</p><table><thead><tr><th scope="col">Premia</th><th scope="col">Aktywny</th><th scope="col">Wybrany</th><th scope="col">Różnica</th></tr></thead><tbody>${rows.map(([label,from,to,unit,deltaUnit])=>{const delta=Math.round((to-from)*10)/10;return `<tr><th scope="row">${label}</th><td>${fmt17(from)}${unit}</td><td>${fmt17(to)}${unit}</td><td class="${delta>0?'t34-gain':delta<0?'t34-loss':'t34-equal'}">${delta===0?'—':(delta>0?'+':'−')+fmt17(Math.abs(delta))+deltaUnit}</td></tr>`}).join('')}</tbody></table><small>Dotyczy zwykłych wypraw; nie zmienia aktywnego transportu.</small></div>`;
+ const rows=[['Skrócenie czasu',a.time,b.time,'%',' p.p.'],['Premia ładowności do złomu',a.cargo,b.cargo,'%',' p.p.'],['Pancerz na wyprawie',a.armor,b.armor,'','']];
+ return `<div class="t34-stage t34-compare"><h4>Porównanie z aktywnym transportem</h4><p class="t34-muted">${escape(current.name)} → ${escape(v.name)}${owned?'':' (po zdobyciu, etap 1, bez modułów)'}</p><table><thead><tr><th scope="col">Premia</th><th scope="col">Aktywny</th><th scope="col">Wybrany</th><th scope="col">Różnica</th></tr></thead><tbody>${rows.map(([label,from,to,unit,deltaUnit])=>{const delta=Math.round((to-from)*10)/10;return `<tr><th scope="row">${label}</th><td>${fmt17(from)}${unit}</td><td>${fmt17(to)}${unit}</td><td class="${delta>0?'t34-gain':delta<0?'t34-loss':'t34-equal'}">${delta===0?'—':(delta>0?'+':'−')+fmt17(Math.abs(delta))+deltaUnit}</td></tr>`}).join('')}</tbody></table><small>Moduły i czas dotyczą zwykłych wypraw. Specjalizacja: ${escape(vehicleSpecialization51(current.id,true)?.label||'brak')} → ${escape(vehicleSpecialization51(v.id,true)?.label||'brak')}. Nie zmienia aktywnego transportu.</small></div>`;
 }
 function vehicleTimes34(v,owned){
  const preview=owned?{}:{stage:0,engine:0};
@@ -4425,7 +4459,7 @@ function vehicleCard34(v,selected,blocked){
  const status=vehicleStatus34(v),owned=status==='owned',locked=status==='locked',chosen=v.id===selected,
  visible=transportFilter34==='all'||transportFilter34===status,stage=owned?vehicleStage(v.id):0;
  const cost=vehicleCost34(v),afford=vehicleCanAfford34(cost);
- return `<article class="t34-frame t34-card ${chosen?'t34-selected':''}" data-t34-status="${status}" ${visible?'':'hidden'}><button type="button" data-vehicle-preview="${v.id}" class="t34-card-image ${locked?'t34-locked-art':''}" aria-label="Podgląd: ${escape(v.name)}">${vehicleArt(v.id,stage)}${chosen?'<span class="t34-active-mark" aria-hidden="true">✓ Aktywny</span>':''}</button><div class="t34-card-body"><button type="button" data-vehicle-preview="${v.id}" class="t34-name">${escape(v.name)}</button><strong class="t34-benefit">${v.id==='foot'?'Standardowy czas':'Łącznie −'+vehicleReduction34(v.id,owned?{}:{stage:0,engine:0})+' czasu'+(owned?'':' po zdobyciu')}</strong><span class="t34-muted">${v.id==='foot'?'Podróż bez pojazdu':owned?'Etap '+(stage+1)+'/3 · W garażu':'Wymagany poziom '+v.level}</span>${!owned?vehicleCosts34(cost):''}<button type="button" data-vehicle="${v.id}" class="${chosen?'premium-outline':'primary'}" ${chosen||blocked||locked||(!owned&&!afford)?'disabled':''}>${chosen?'✓ Aktywny':owned?'Aktywuj':locked?'Zablokowany':'Zdobądź'}</button></div></article>`;
+ return `<article class="t34-frame t34-card ${chosen?'t34-selected':''}" data-t34-status="${status}" ${visible?'':'hidden'}><button type="button" data-vehicle-preview="${v.id}" class="t34-card-image ${locked?'t34-locked-art':''}" aria-label="Podgląd: ${escape(v.name)}">${vehicleArt(v.id,stage)}${chosen?'<span class="t34-active-mark" aria-hidden="true">✓ Aktywny</span>':''}</button><div class="t34-card-body"><button type="button" data-vehicle-preview="${v.id}" class="t34-name">${escape(v.name)}</button><strong class="t34-benefit">${v.id==='foot'?'Standardowy czas':'Łącznie −'+vehicleReduction34(v.id,owned?{}:{stage:0,engine:0})+' czasu'+(owned?'':' po zdobyciu')}</strong><span class="t34-muted">${v.id==='foot'?'Podróż bez pojazdu':owned?'Etap '+(stage+1)+'/3 · W garażu':'Wymagany poziom '+v.level}</span>${vehicleSpecializationHtml51(v)}${!owned?vehicleCosts34(cost):''}<button type="button" data-vehicle="${v.id}" class="${chosen?'premium-outline':'primary'}" ${chosen||blocked||locked||(!owned&&!afford)?'disabled':''}>${chosen?'✓ Aktywny':owned?'Aktywuj':locked?'Zablokowany':'Zdobądź'}</button></div></article>`;
 }
 function transportSetFilter34(filter){
  if(!Object.hasOwn(TRANSPORT_FILTERS34,filter))return;
@@ -4437,7 +4471,7 @@ function transportSetFilter34(filter){
 function transportDetails34(){
  const v=VEHICLES.find(v=>v.id===transportDetail34);if(!v)return '';
  const owned=vehicleOwned34(v.id),stage=owned?vehicleStage(v.id):0,locked=vehicleStatus34(v)==='locked';
- return `<div class="t34-overlay" data-transport-overlay><section class="t34-dialog t34-frame" role="dialog" aria-modal="true" aria-labelledby="t34-dialog-title"><header><h3 id="t34-dialog-title">${escape(v.name)}</h3><button type="button" data-transport-close>✕ Zamknij</button></header><div class="t34-dialog-grid"><div class="t34-dialog-art ${locked?'t34-locked-art':''}">${vehicleArt(v.id,stage)}</div><div class="t34-dialog-copy">${v.id==='foot'?'':`<span class="t34-muted">${owned?'Etap '+(stage+1)+'/3':'Podgląd pierwszego etapu · wymagany poziom '+v.level}</span>`}${vehicleStats34(v,owned)}${vehicleTimes34(v,owned)}${vehicleComparison341(v,owned)}${v.id!=='foot'&&owned?`<div class="t34-stage">${Object.keys(VEHICLE_MODULES).map(key=>`<div class="t34-cost-row"><span>${VEHICLE_MODULES[key].name} ${vehicleModuleLevel(v.id,key)}/3</span><b>${vehicleModuleEffect34(key,vehicleModuleLevel(v.id,key))}</b></div>`).join('')}</div>${vehicleStagePanel34(v)}`:v.id!=='foot'?vehicleCosts34(vehicleCost34(v)):''}</div></div></section></div>`;
+ return `<div class="t34-overlay" data-transport-overlay><section class="t34-dialog t34-frame" role="dialog" aria-modal="true" aria-labelledby="t34-dialog-title"><header><h3 id="t34-dialog-title">${escape(v.name)}</h3><button type="button" data-transport-close>✕ Zamknij</button></header><div class="t34-dialog-grid"><div class="t34-dialog-art ${locked?'t34-locked-art':''}">${vehicleArt(v.id,stage)}</div><div class="t34-dialog-copy">${v.id==='foot'?'':`<span class="t34-muted">${owned?'Etap '+(stage+1)+'/3':'Podgląd pierwszego etapu · wymagany poziom '+v.level}</span>`}${vehicleStats34(v,owned)}${vehicleSpecializationHtml51(v)}${vehicleTimes34(v,owned)}${vehicleComparison341(v,owned)}${v.id!=='foot'&&owned?`<div class="t34-stage">${Object.keys(VEHICLE_MODULES).map(key=>`<div class="t34-cost-row"><span>${VEHICLE_MODULES[key].name} ${vehicleModuleLevel(v.id,key)}/3</span><b>${vehicleModuleEffect34(key,vehicleModuleLevel(v.id,key))}</b></div>`).join('')}</div>${vehicleStagePanel34(v)}`:v.id!=='foot'?vehicleCosts34(vehicleCost34(v)):''}</div></div></section></div>`;
 }
 function transportClose34(){
  const id=transportDetail34;transportDetail34=null;render();
@@ -4450,9 +4484,9 @@ document.addEventListener('keydown',e=>{
 });
 function transport(){
  const current=vehicleDef(),stage=vehicleStage(),owned=VEHICLES.filter(v=>v.id!=='foot'&&vehicleOwned34(v.id)).length,level=roomLevel('garage'),blocked=zone255EquipmentLocked();
- return section('Pojazdy Pustkowi',`<div class="t34"><div class="t34-header-wrap"><header class="t34-hero t34-frame"><img src="./assets/bunker/rooms/garage-level${level}.webp?v=garaz-nowa-seria-20261210" alt=""><div><h2>Pojazdy Pustkowi</h2><p>Garaż ${level}/5 · Skrócenie czasu wypraw pojazdem <strong>−${fmt17(2.5*(level-1))}%</strong></p></div></header><details class="t34-help"><summary aria-label="Jak działa transport?" title="Jak działa transport?">i</summary><div class="t34-frame t34-help-copy"><h3>Jak działa transport?</h3><p>Możesz zmieniać posiadany pojazd. Zakupione etapy są trwałe i nie można ich obniżyć.</p><p>Premie pojazdu, etapu, Garażu i silnika naliczane są kolejno od pozostałego czasu zwykłej wyprawy, a nie dodawane. Garaż nie wpływa na podróże piesze.</p><p>Moduły zachowują swoje poziomy po zmianie pojazdu. Nie działają w ekspedycjach frakcyjnych. Garaż 3/5 odblokowuje zapisywanie pojazdu w zestawach wyposażenia.</p></div></details></div>
+ return section('Pojazdy Pustkowi',`<div class="t34"><div class="t34-header-wrap"><header class="t34-hero t34-frame"><img src="./assets/bunker/rooms/garage-level${level}.webp?v=garaz-nowa-seria-20261210" alt=""><div><h2>Pojazdy Pustkowi</h2><p>Garaż ${level}/5 · Skrócenie czasu wypraw pojazdem <strong>−${fmt17(2.5*(level-1))}%</strong></p></div></header><details class="t34-help"><summary aria-label="Jak działa transport?" title="Jak działa transport?">i</summary><div class="t34-frame t34-help-copy"><h3>Jak działa transport?</h3><p>Możesz zmieniać posiadany pojazd. Zakupione etapy są trwałe i nie można ich obniżyć.</p><p>Premie pojazdu, etapu, Garażu i silnika naliczane są kolejno od pozostałego czasu zwykłej wyprawy, a nie dodawane. Garaż nie wpływa na podróże piesze.</p><p>Moduły zachowują swoje poziomy po zmianie pojazdu. Nie działają w ekspedycjach frakcyjnych. Garaż 3/5 odblokowuje zapisywanie pojazdu w zestawach wyposażenia.</p><p>Każdy pojazd ma jedną stałą specjalizację od pierwszego etapu. Działa tylko w podanym trybie (Wyprawy albo Starcia), nie w PvP, Strefie Anomalii ani ekspedycjach frakcyjnych. Premie procentowe do złomu i PD mnożą się z dotychczasowymi premiami. W Starciach premia PŻ działa przed rezonansem.</p></div></details></div>
  ${blocked?'<p class="notice">Zmiana transportu i ulepszanie są obecnie zablokowane.</p>':''}
- <section class="t34-frame t34-active"><button type="button" class="t34-active-image" data-vehicle-preview="${current.id}" aria-label="Powiększ ilustrację pojazdu">${vehicleArt(current.id,stage)}</button><div class="t34-active-copy"><span class="t34-kicker">${current.id==='foot'?'Aktywny tryb podróży':'Aktywny pojazd'}</span><h3>${escape(current.name)}</h3>${current.id!=='foot'?'<span class="t34-muted">Etap '+(stage+1)+'/3</span>':''}${vehicleStats34(current)}${vehicleBonusSummary341(current)}${vehicleTimes34(current,true)}${vehicleStagePanel34(current,true)}<button type="button" data-transport-garage34>Garaż w Kryjówce</button></div></section>
+ <section class="t34-frame t34-active"><button type="button" class="t34-active-image" data-vehicle-preview="${current.id}" aria-label="Powiększ ilustrację pojazdu">${vehicleArt(current.id,stage)}</button><div class="t34-active-copy"><span class="t34-kicker">${current.id==='foot'?'Aktywny tryb podróży':'Aktywny pojazd'}</span><h3>${escape(current.name)}</h3>${current.id!=='foot'?'<span class="t34-muted">Etap '+(stage+1)+'/3</span>':''}${vehicleStats34(current)}${vehicleBonusSummary341(current)}${vehicleSpecializationHtml51(current)}${vehicleTimes34(current,true)}${vehicleStagePanel34(current,true)}<button type="button" data-transport-garage34>Garaż w Kryjówce</button></div></section>
  ${vehicleModulesPanel()}
  <div class="t34-collection-head"><h3>Twoja kolekcja pojazdów</h3><span>Posiadane: ${owned} / ${VEHICLES.length-1} pojazdów</span></div><div class="t34-filters" role="group" aria-label="Filtr pojazdów">${Object.entries(TRANSPORT_FILTERS34).map(([id,label])=>`<button type="button" data-transport-filter34="${id}" aria-pressed="${transportFilter34===id}">${label}</button>`).join('')}</div>
  <div class="t34-grid">${VEHICLES.map(v=>vehicleCard34(v,current.id,blocked)).join('')}</div><p data-t34-empty role="status" ${VEHICLES.some(v=>transportFilter34==='all'||vehicleStatus34(v)===transportFilter34)?'hidden':''}>Brak pojazdów spełniających filtr.</p>
@@ -4614,7 +4648,7 @@ function missionAwards22(r,archive=false){const signed=n=>Number(n||0)>=0?'+'+Nu
 function missionOutcome411(r,win,loss){return r.route411? r.route411.filter(x=>x.won).length+'/'+r.route411.length+' zwycięstw':r.won?win:loss;}
 function missionReportDetail(r,showAwards=true){
  if(Array.isArray(r.route411))return '<div class="b411-route-report">'+r.route411.map((stage,i)=>'<details><summary>Wyprawa '+(i+1)+' · '+escape(stage.location)+' · '+missionOutcome411(stage,'Zwycięstwo','Porażka')+'</summary>'+missionReportDetail(stage,true)+'</details>').join('')+'</div>';
- return `<div class="mission-inline-report mission-v22-report"><div class="mission-result-columns"><div class="mission-v22-story"><h3>Historia wyprawy</h3>${validOperationTarget47(r.operation47)?'<p class="small good">Operacja poszukiwawcza · '+escape(operationLabel47(r.operation47.group))+'</p>':''}${missionStoryBody(r)}<p class="small muted">Przeciwnik: ${escape(r.enemy||'Nieznany przeciwnik')}</p>${showAwards?`<div class="mission-v22-awards">${missionAwards22(r)}</div>`:''}${radioReport40(r)}${anomalyReportPanel(r)}${explorationReportPanel(r)}</div><div class="mission-v22-loot"><h3>Zdobyte łupy</h3>${missionLootDetails(r)}</div></div><details class="mission-v22-combat"><summary>Szczegóły walki</summary>${damageReportPanel(r)}<h4>Przebieg walki</h4><div class="mission-battle-lines">${(r.lines||[]).map(line=>`<p>${escape(missionBattleLine22(line))}</p>`).join('')||'<p>Brak szczegółowego raportu z wcześniejszej wersji.</p>'}</div></details></div>`;
+ return `<div class="mission-inline-report mission-v22-report"><div class="mission-result-columns"><div class="mission-v22-story"><h3>Historia wyprawy</h3>${validOperationTarget47(r.operation47)?'<p class="small good">Operacja poszukiwawcza · '+escape(operationLabel47(r.operation47.group))+'</p>':''}${missionStoryBody(r)}<p class="small muted">Przeciwnik: ${escape(r.enemy||'Nieznany przeciwnik')}</p>${showAwards?`<div class="mission-v22-awards">${missionAwards22(r)}</div>`:''}${r.transport51?'<p class="small muted">Transport · '+escape(r.transport51.name)+' · '+escape(r.transport51.label)+'</p>':''}${radioReport40(r)}${anomalyReportPanel(r)}${explorationReportPanel(r)}</div><div class="mission-v22-loot"><h3>Zdobyte łupy</h3>${missionLootDetails(r)}</div></div><details class="mission-v22-combat"><summary>Szczegóły walki</summary>${damageReportPanel(r)}<h4>Przebieg walki</h4><div class="mission-battle-lines">${(r.lines||[]).map(line=>`<p>${escape(missionBattleLine22(line))}</p>`).join('')||'<p>Brak szczegółowego raportu z wcześniejszej wersji.</p>'}</div></details></div>`;
 }
 function missionRepeatButton23(r){
  if(!r||tutorialActive()||r.route411)return '';
@@ -4710,7 +4744,7 @@ function missionStart411(ids,operationGroup=null){
  const lock=window.ASHEN_EXPEDITIONS?.equipmentLock?.();if((multi||operation)&&lock?.nextLockAt&&ends>=Number(lock.nextLockAt)){message='Trasa koliduje z końcową fazą ekspedycji frakcyjnej.';render();return false;}
  const old=JSON.stringify(state);
  if(tutorialActive()&&!state.tutorial.firstMissionStarted){state.tutorial.firstMissionStarted=true;state.tutorial.step='waiting';ashenTourDeferred=null;}
- state.missionOutcomePending=false;state.mission={id:ids[0],started,durationMs,ends,exploration:explorationStats(),equipmentSnapshot:zone255MissionSnapshot(),...(multi?{route411:route}:{}),...(operation?{operation47:operation}:{})};
+ state.missionOutcomePending=false;state.mission={id:ids[0],started,durationMs,ends,exploration:explorationStats(true),equipmentSnapshot:zone255MissionSnapshot(),...(multi?{route411:route}:{}),...(operation?{operation47:operation}:{})};
  message='';let ok=false;try{ok=save()===true;}catch{}
  if(!ok){const restored=JSON.parse(old);for(const k of Object.keys(state))delete state[k];Object.assign(state,restored);message='Nie zapisano rozpoczęcia wyprawy.';render();return false;}
  finish.failure471=null;setPage('missions');render();return true;
@@ -4988,11 +5022,11 @@ function itemEquipAfter(inst,slot){
  }else equip[slot]=inst.uid;
  return equip;
 }
-function itemCompareSnapshot(equip){
+function itemCompareSnapshot(equip,options={}){
  const original=state.equip;
  try{
   state.equip=equip;
-  const combat=pveCombatSummary(),{attributes,defense}=combat;
+  const combat=pveCombatSummary(options),{attributes,defense}=combat;
   const sets=setEngineEffects(),luck=luckBreakdown().total;
   return {attributes,defense,combat,sets,luck};
  }finally{state.equip=original;}
@@ -7472,8 +7506,9 @@ function commandOperations47(lv){
 function commandMetrics41(equip,config=equipmentPresetSupport50(null)){
  // Use the same pure preview as the existing inventory comparison. It restores the
  // original equipment reference synchronously even if the calculator throws.
- const x=equipmentPresetWithSupport50(config,()=>itemCompareSnapshot(equip)),c=x.combat;
- return {companion:presetSupportLabel50(config,'companion'),vehicle:presetSupportLabel50(config,'vehicle'),hp:c.hp,armor:c.armor,dodge:c.dodge,accuracy:c.accuracy,crit:c.crit,attacks:c.attacks,low:c.range.low,high:c.range.high,luck:x.luck,int:x.attributes.int,sets:x.sets.active.map(s=>s.name)};
+ const x=equipmentPresetWithSupport50(config,()=>itemCompareSnapshot(equip,{arena51:true})),c=x.combat;
+ const spec=vehicleSpecialization51(config.vehicle);
+ return {companion:presetSupportLabel50(config,'companion'),vehicle:presetSupportLabel50(config,'vehicle'),hp:c.hp,armor:c.armor,dodge:c.dodge,accuracy:c.accuracy,crit:c.crit,attacks:c.attacks,low:c.range.low,high:c.range.high,luck:x.luck+vehicleEffect51(spec,'luck'),int:x.attributes.int,sets:x.sets.active.map(s=>s.name)};
 }
 function commandCompare41(){
  const {limit,chosen}=commandSelection41();
@@ -7486,7 +7521,7 @@ function commandCompare41(){
   const f=(m,k)=>k==='companion'||k==='vehicle'?m[k]:k==='range'?m.low+'–'+m.high:k==='sets'?m.sets.join(', ')||'—':itemCompareNum(m[k])+(k==='crit'?'%':'');
   table='<div class="b41-table-wrap"><table class="b41-table"><thead><tr><th>Parametr</th>'+columns.map(c=>'<th>'+escape(c.name)+'</th>').join('')+'</tr></thead><tbody>'+labels.map(([label,k])=>'<tr><th>'+label+'</th>'+columns.map(c=>'<td>'+escape(f(c.m,k))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }catch{table='<p class="notice">Nie udało się obliczyć zestawów. Sprawdź ich wyposażenie.</p>';}
- return '<div class="b41-content"><h4>Porównanie zapisanych zestawów</h4><p>Inteligencja: '+itemCompareNum(attrs().int)+' · wybrane '+chosen.length+'/'+limit+' dodatkowych zestawów. Wybierz zestawy do porównania z aktualnym wyposażeniem.</p><div class="b41-presets">'+(options||'<p class="muted">Nie masz jeszcze zapisanych zestawów.</p>')+'</div>'+table+'<p class="small muted">Porównanie parametrów PvE z zapisanym towarzyszem i transportem (nieodblokowane lub niezapisane wybory pozostają aktualnie wybrane), bez warunkowych efektów przebiegu walki i dodatkowej ochrony pojazdu na wyprawie. Nie zakłada wyposażenia, nie uruchamia walki i nie gwarantuje zwycięstwa.</p></div>';
+ return '<div class="b41-content"><h4>Porównanie zapisanych zestawów</h4><p>Inteligencja: '+itemCompareNum(attrs().int)+' · wybrane '+chosen.length+'/'+limit+' dodatkowych zestawów. Wybierz zestawy do porównania z aktualnym wyposażeniem.</p><div class="b41-presets">'+(options||'<p class="muted">Nie masz jeszcze zapisanych zestawów.</p>')+'</div>'+table+'<p class="small muted">Porównanie parametrów Starć i Szczęścia zwykłych wypraw z zapisanym towarzyszem i transportem (nieodblokowane lub niezapisane wybory pozostają aktualnie wybrane), bez warunkowych efektów przebiegu walki i dodatkowej ochrony pojazdu na wyprawie. Nie zakłada wyposażenia, nie uruchamia walki i nie gwarantuje zwycięstwa.</p></div>';
 }
 function commandRoutes411(lv){
  routeUiSync411();const enabled=routeCanRepeat411()&&lv>=4,ids=routeDraft411,max=routeLimit48();
